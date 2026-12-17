@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {ROOT} from '../cli/lib.mjs';
 import {decodeGray} from './video.mjs';
 import {detectFlashes, glitchFindings} from './flash.mjs';
 
@@ -55,7 +55,7 @@ test('flash: the change must cover at least 25% of the frame', () => {
 });
 
 test('flash: a lavfi clip generated and decoded by ffmpeg flags a strobe', () => {
-  const dir = fs.mkdtempSync(path.join(ROOT, 'out', 'audit-test-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'audit-test-'));
   const clip = path.join(dir, 'strobe.mp4');
   try {
     const gen = spawnSync(
