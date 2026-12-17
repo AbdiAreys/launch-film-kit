@@ -1,0 +1,158 @@
+# Agent briefs
+
+Each builder starts cold, and its brief is all it knows. Fill in the `<...>` parts, paste the shared block first, then
+the builder's own block. Builders own separate folders. Never let two agents write one file.
+
+## Who owns what
+
+- **You (the orchestrator)** write `films/<id>/treatment.md`, `brief.md`, `credits.md`, `brand/`,
+  `timing.ts` and `reference-analysis.md`.
+- **3D builder** writes `films/<id>/blender/`, `out/3d/<id>/` and `public/<id>/3d/`. It reads `timing.ts` and
+  `public/<id>/textures/`.
+- **Photos builder** writes `photos/raw/` and `public/<id>/photos/`. It reads `treatment.md`.
+- **Assembly builder** writes `films/<id>/theme.ts`, `kit.tsx`, `Film.tsx`, `index.ts`, `shots/`, `ui/` and
+  `public/<id>/textures/`. It reads `timing.ts` and the other builders' assets in `public/<id>/`.
+- **Sound builder** writes `films/<id>/sound/`, `out/<id>/sound/` and `public/<id>/audio/`. It reads `timing.ts`.
+
+Nobody edits `tools/`, `src/engine/` or `docs/`. If a script needs per-film settings, copy it into your folder first.
+Only you change `timing.ts`, because three builders read it. A builder who needs a different event frame reports it.
+
+## Shared block (every builder)
+
+```
+You are building one part of a product launch film. The single source of truth is films/<id>/treatment.md: read all of
+it first. Then read films/<id>/brief.md (the owner's rules, the budgets and the only claims
+allowed on screen) and films/<id>/timing.ts (every frame number). Read docs/ for your own part.
+
+Hard rules:
+- No AI video, no AI-generated faces or people. People come only from real photographs.
+- No crossfades or dissolves. Cuts land on the beat grid in timing.ts.
+- Every transition, type move, camera move and sound traces to the treatment's vocabulary.
+- No real brands, logos or domains unless the treatment lists them. Invented names only.
+- Never print, copy or commit an API key. Keys come from environment variables. Check the one you need is set, without
+  printing it. If it is not, skip that step and report it.
+- Read the account balance before and after any paid call, and report the spend. A paid step that spent nothing did
+  not happen: stop and say so.
+- You write only <your folders>. Do not edit anything else. Do not commit, push, install globally, or delete files you
+  did not make. Report credit lines (photos, fonts, logos, music) to the orchestrator.
+- Look at what you make (frames, sheets, stills) before you call it done.
+
+Report back in under 300 words: what you made (paths), what is missing or uncertain, the spend, what you need decided.
+```
+
+## 3D builder
+
+```
+<shared block; your folders: films/<id>/blender/, out/3d/<id>/, public/<id>/3d/>
+
+Build the shots marked Blender in treatment.md: <shot, frames, what it shows>. Read docs/05-blender.md, then
+tools/blender/common.py and films/cairn/blender/stack.py as a pattern (the pattern, not the look).
+Copy films/cairn/blender/look.py to films/<id>/blender/look.py and set the palette to <hex list>.
+Read each shot's event frames with events("<shot>") from timing.ts. Do not type frame numbers.
+For each shot: a test still at its key frame first (npm run 3d -- <id> <shot> --still <N> --samples 32), look at it,
+then the sequence at <samples> samples. Blender is <path or "on PATH">. Run one Blender at a time and keep nothing else
+on the GPU.
+UI textures arrive in public/<id>/textures/ from the assembly builder. Until they do, the harness draws a placeholder:
+list which shots need a re-render.
+Write a side file for anything Remotion overlays: <list: card corners, sphere centre and radius, bbox>.
+Deliver: packed sequences in public/<id>/3d/<shot>/, side files, a contact sheet per shot, the render time per frame,
+and the shots to re-render at --hi later.
+```
+
+## Photos builder
+
+```
+<shared block; your folders: photos/raw/, public/<id>/photos/>
+
+Find and prepare the photographs treatment.md asks for: <role, what it shows, orientation, shot>. Read
+docs/06-photos.md. UNSPLASH_ACCESS_KEY is set. Use npm run photos for each step.
+For each role: search once, look at the sheet, choose for light, expression, room for type and no visible brands.
+Download with get (the tracked download). Cut out people with birefnet-portrait and objects with birefnet-general. Check
+every cut-out edge on the film's grounds (<dark hex>, <light hex>) and look at it. Make black and white where the
+treatment says so.
+Never alter a person's face, body or clothes. Zoom into every sign, label and garment: if a photo has a brand mark you
+cannot crop out, choose another photo.
+Deliver: prepared files in public/<id>/photos/ named <role>.jpg and <role>-cutout.png, one alternate per role, and for
+each photo a credit line (photographer, link, role) for the orchestrator.
+```
+
+## Assembly builder (Remotion)
+
+```
+<shared block; your folders: films/<id>/theme.ts, kit.tsx, Film.tsx, index.ts, shots/, ui/, public/<id>/textures/>
+
+Build the whole film in Remotion from treatment.md. Read docs/04-picture-remotion.md and films/cairn/ as the example.
+You own theme.ts (palette <hex list>, fonts <fonts>, each loaded through registerFontLoad), Film.tsx (one component
+per shot id in timing.ts) and shots/. Take every key frame from T.<shot>.events. Measure text only with useWidths.
+Use the product's real UI where it exists (<paths to UI components and CSS>) with invented data, in ui/. Declare the UI
+as stills in index.ts and run npm run textures -- <id> early: Blender needs them. Say when they are there.
+Blender shots and photos arrive in parallel. Read them through Shot3D, side() and Photo. Each draws a labelled stand-in
+when its asset is missing, so the film always renders.
+Stepped motion reads grid(f). Smooth motion reads f.
+Deliver: a full 1080p30 render (npm run render -- <id>) with stand-ins where assets are missing, a contact sheet
+(npm run stills -- <id> every:15 --sheet 8), npm run typecheck clean, and any event frame you want changed.
+```
+
+## Sound builder
+
+```
+<shared block; your folders: films/<id>/sound/, out/<id>/sound/, public/<id>/audio/>
+
+Make the score and foley for the Sound section of treatment.md. Read docs/07-sound.md. films/cairn/sound/ is a worked
+example of every file.
+Path: if ELEVENLABS_API_KEY is set, use ElevenLabs with a budget of <n> credits. If it is not set, use the sampler
+(score.json, foley.json) and say so. Never print the key or write it down.
+1. Run node tools/sound/events.mjs <id>. Fix nothing in timing.ts: report problems.
+2. Music that follows the bar plan exactly (<BPM> BPM, <bars> bars, drop at bar <k>, no words).
+   ElevenLabs: write music-plan.json, check it with compose.mjs --dry-run, make <n> takes, measure every one with
+   analyze.py, choose by arrangement shape then warmth, write "pick", check it has no words (stems.mjs, stt.mjs), write
+   conform.json. Sampler: write score.json.
+3. Effects for <physical sounds>. ElevenLabs: sfx.json, one object, one action, the material, "close, dry"; look at the
+   takes with inspect_sfx.py and write "pick". Anything without a pick is modelled from foley.json. Tune only what has a
+   pitch, to <key, notes>.
+4. cues.json: one sound per visual moment, by event name. Events that stay silent go under "silent" with the reason.
+5. npm run sound -- <id> until it ends without an error, then npm run check -- <id>.
+6. Compare with the reference using measure.py, then get it listened to (npm run review) and check each claim by measuring.
+Deliver: the files in films/<id>/sound/, public/<id>/audio/mix.flac, loudness and true peak, the takes and why you chose
+the one you did, the credits spent (counter before and after), and what still sounds weak.
+```
+
+## Fresh reviewer (a new agent every round)
+
+```
+You are a creative director who has shipped launch films for top software companies. Review this film cold. You have not
+seen it and have no stake in it.
+
+Read: <path to the render>. Pull frames and contact sheets with ffmpeg or
+npm run stills -- <id> every:15 --sheet 8. Also read the reference films <paths> or their sheets <paths>,
+films/<id>/reference-analysis.md, and the rules section of films/<id>/treatment.md. Do not edit any file. Do not read
+earlier reviews.
+
+1. Say what the product does, from the first five seconds, then from the whole film.
+2. Score out of 10 against the references: concept, product clarity, craft, type, pacing, sound against picture,
+   uniqueness, brand fit, ending. Then one overall score.
+3. Must-fixes, most important first, each with a timestamp and a frame you pulled to prove it: anything broken, clipped,
+   misspelled, off the grid, out of sync, unreadable on a phone, a real brand or domain, a claim that looks false, a
+   placeholder, an ending that does not match its plan.
+4. Every cut where nothing new appears on screen.
+5. What reads as AI-made, generic, or copied from one reference.
+6. The three changes that would raise the score most.
+Under 600 words. Facts with timestamps. No compliments.
+```
+
+## Listener (a model that can hear, one run at a time)
+
+`npm run review -- <id>` does this with Gemini. For another route, such as an `agy` session or the Gemini app, give the
+model the mix, a reference track and the film, and ask it:
+
+```
+You are a senior music supervisor reviewing a <seconds>-second launch film. Read only the files given.
+Step 1, prove you can hear. If you cannot, say "CANNOT HEAR AUDIO" and stop. Give the mix's tempo, the time of its first
+big drop and its main instruments, then the reference's tempo and instruments.
+Step 2, against the reference and the picture: music (groove, arrangement, energy arc, anything cheap), sound design
+(one family, anything harsh, too loud, too quiet or misplaced), sync (seconds where a sound misses the picture), and the
+mix (music against effects, dynamics, low end). Score out of 10.
+Final message: the Step 1 answers, the score, then numbered changes with timestamps. Under 500 words.
+```
+
+Check its Step 1 tempo and drop against `analyze.py` before you trust the rest.

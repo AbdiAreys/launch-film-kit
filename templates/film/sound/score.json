@@ -1,0 +1,19 @@
+{
+ "about": __ABOUT_JSON__,
+ "bpm": __BPM__, "bars": __BARS__, "seed": 1, "swing": 0.1, "kick": "kick",
+
+ "chords": {"3-__BARS_M2__": "Dm9", "__BARS_M1__": "Bbmaj9", "__BARS__": "Dm9"},
+ "voicings": {"Dm9": "D2 : F3 A3 C4 E4", "Bbmaj9": "Bb1 : F3 A3 C4 D4"},
+
+ "tracks": {
+  "kick": {"instrument": "kick", "gain": 1, "velocity": 0.74, "human": [1, 0.03], "sends": {"room": -30},
+   "play": {"3-__BARS_M2__": "X.....o...x....."}},
+  "piano": {"instrument": "felt-piano", "gain": -9, "velocity": 0.7, "human": [5, 0.05], "sends": {"room": -15, "plate": -18},
+   "play": {"3-__BARS_M2__": ["@1/3 ./1 @2/4 ./2 @3/6", "@1/3 ./1 @3/4 ./2 @2/6"]}},
+  "pad": {"instrument": "cello-pad", "gain": -19, "velocity": 0.8, "human": [0, 0], "width": 1, "duck": 4, "sends": {"plate": -14},
+   "play": {"3-__BARS__": "@/16"}}
+ },
+
+ "stops": [{"at": "end.land", "except": ["pad"]}],
+ "master": {"lufs": -16, "glue": 2, "drive": 2}
+}

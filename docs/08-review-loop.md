@@ -1,0 +1,124 @@
+# Review rounds and owner changes
+
+The first film got good in rounds, not in the first build. Round 1 scored 6 out of 10 with a fresh reviewer, rounds 2 to
+4 found real defects, and the owner accepted round 5. Each round has four steps. Every skipped step let a defect reach
+the owner.
+
+## What you need before starting
+
+- A render of the film: `npm run render -- <id>`, or `npm run demo -- <id>` for a first look.
+- `reference-analysis.md`, `treatment.md`, `brief.md`.
+- `GEMINI_API_KEY` or the `agy` CLI for step 3, or an owner who will listen.
+
+## Steps
+
+### 1. Self-check, before anyone else sees it
+
+```bash
+npm run check -- <id> --picture                  # rules, assets, sync, flat or half-loaded frames
+npm run stills -- <id> every:15 --sheet 8        # a frame every half second, as one sheet
+npm run stills -- <id> ask:0,36,72 --scale 1     # full size around the cuts you doubt
+```
+
+Look at every frame you pull. Check for:
+
+- Text clipped, squeezed or overlapping.
+- A placeholder still showing, or a frame whose fill did not load.
+- A cut-out with a halo, and a brand mark in a photo.
+- A wrong digit or claim against `brief.md`.
+- A clock or counter that jumps (one reviewer found 07:59 followed by 07:09).
+- The last frame not what the ending promises.
+- Colour not tagged BT.709. `ffprobe -show_streams` must show `color_primaries=bt709`. Untagged output reads as BT.601.
+
+Then watch a 540p copy at phone size, start to end.
+
+### 2. A fresh reviewer: a new agent every round
+
+Start a new agent with the reviewer brief in `briefs.md`. Give it the film, the references or their contact sheets,
+`reference-analysis.md` and the rules section of the treatment. Never give it your opinion, an earlier review, or a
+score. A reviewer that has seen the film goes easy on it.
+
+Ask questions that force evidence:
+
+- What does the product do? Answer from the first five seconds, then from the whole film.
+- At every cut, what is new on screen? Name the cuts where the answer is "nothing".
+- Which shot would you cut first, and why?
+- Where can you not read a word at phone size?
+- What looks generated, templated, or copied from one reference?
+- Where does a sound feel early, late or doubled?
+- Does any number or claim contradict `brief.md`?
+- Does the ending match how the references end?
+
+Fresh reviewers on the first film caught sound 7 to 41 frames off, a cropped vertical card, missing colour tags, a clock
+reading wrong, a crest on a garment, and a fade that ended on grey.
+
+### 3. A model that watches and listens
+
+`npm run review -- <id>` has Gemini watch and listen to the render the way the study watched the references. It acts as
+a blunt editor and music supervisor, with `reference-analysis.md` as the standard and `treatment.md` as the intent, and
+writes `out/<id>/review/round-N.md`. It links every time it names to a contact sheet and the nearest cut's frame sheet.
+
+- Run one at a time. Two in parallel hung for over 40 minutes, and solo runs took 2.5 to 4 minutes.
+- Its first test is to prove it can hear: its tempo and first drop must match `analyze.py`. If not, it is guessing.
+- It names real things (an instrument, a late swoosh, a loud click) and it also invents things. Treat every line as a
+  claim.
+
+### 4. Verify, fix, re-render, send
+
+**Verify each claim before acting on it.** Reviewers were wrong on details often enough that an unchecked fix list
+wastes a round.
+
+1. Turn the time into a frame: seconds x 30. "0:12.4" is frame 372.
+2. Render that frame and its neighbours: `npm run stills -- <id> 371,372,373 --scale 1`. Or pull them from the movie:
+   `ffmpeg -ss 12.4 -i film.mp4 -frames:v 1 f.png`.
+3. Look. Is the thing the reviewer described there? If it is a fact, the frame settles it.
+4. For a number (tempo, loudness, a cue's offset), measure it: `analyze.py`, `ffmpeg ... ebur128`, `cues-placed.json`.
+5. For taste, there is no test. Record it as an opinion, and let the owner decide.
+6. Write down what you accepted and what you rejected, with the reason. Do not carry the list into the next reviewer's
+   brief.
+
+Then fix. Fix the treatment first if the claim is about the plan, and the code if it is about the build. Re-render. If
+picture timing moved, redo events and sound (`07-sound.md`). Run the self-check again.
+
+**Send the owner:** the phone preview (under 30 MiB), a keyframe sheet, and a short list of what changed and what is
+still open. No scores unless they ask.
+
+## When to stop
+
+Scores find defects. They do not decide the film. The owner accepted round 5 while the model still scored it 6.0 and its
+sound 5.5. Stop when one of these is true:
+
+- The owner says it is the finished film.
+- A fresh round yields no must-fix that survives verification, and `npm run check` is clean.
+
+Do not stop because a score reached a number, and do not chase one. When the owner says something feels off ("the
+transitions look wrong", "the name looks out of place"), that is the bar. Ask for a reference if the fix is a matter of
+taste.
+
+## Owner changes after acceptance
+
+- **Demo before spending.** For any change that needs a re-render longer than about 15 minutes, render only the changed
+  seconds at 720p (`npm run demo -- <id> --from <shot> --to <shot>`), send them, and wait for a yes. Match the demo spec
+  the owner asks for, including frame rate.
+- **Keep the mix.** Design the change onto the existing cue frames: the same number of letters, flaps and taps on the
+  same frames. Then the sound needs no new revision.
+- **Cut, do not append.** When the owner cuts shots, rebuild the music to the new bar count (`07-sound.md`). Expect cuts
+  near the end.
+- **Logo and wordmark.** Ask for a reference before designing. Five blind rounds of wordmarks from several sources were
+  all rejected. The one that worked came from a video the owner picked.
+- **A screen the owner does not understand gets replaced** with something that shows the product's value plainly. Do not
+  defend it.
+
+## When the owner is away
+
+- Keep working the round and queue the results.
+- Send one message if you are blocked, naming the one decision you need. Repeated "waiting" messages confuse more than
+  they help.
+- Hold anything that spends beyond the approved budgets or is hard to undo.
+
+## Common mistakes
+
+- Giving the reviewer your opinion, or the last round's scores.
+- Acting on a reviewer's timestamp without looking at the frame.
+- Running two listening reviews at once.
+- Treating a score as the goal.

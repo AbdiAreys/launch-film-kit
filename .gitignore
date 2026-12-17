@@ -1,0 +1,14 @@
+node_modules/
+out/
+.venv/
+__pycache__/
+*.blend1
+.env
+.env.*
+photos/raw/
+films/*/public/blender/
+.DS_Store
+src/engine/assets.generated.json
+references/
+films/zz-*/
+public/zz-*/

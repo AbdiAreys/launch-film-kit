@@ -1,0 +1,106 @@
+# Intake: settle the facts before any creative work
+
+Most of the lost hours on the first film came from something intake could have settled: a format dropped late, a
+wordmark that was never final, an image tool that was blocked, and sound tools that ran and spent nothing. Intake is
+one conversation plus a machine check. Do it first.
+
+"The owner" in these guides means the person who decides whether the film is good. It may be you.
+
+## What you need before starting
+
+- The product, running or described well enough to show.
+- The owner for about 30 minutes, or permission to take defaults (step 5).
+- A terminal in this repo with `npm install` done.
+
+## Steps
+
+### 1. Ask the owner, in one message
+
+1. **The product.** What does it do, in one sentence? Who is it for? What changes in someone's day once they have it?
+   Is there UI code or a demo account?
+2. **Claims.** Which numbers and promises may appear on screen? Nothing else is claimed.
+3. **Brand.** Logo as SVG. Is the wordmark final or open? A mascot and its geometry. Palette as hex. Fonts and their
+   licences. Banned looks: radii, pills, colours that may not be used as text.
+4. **References.** Four films they love, as files you can read, not links to a player. Two is the minimum: with one, you
+   will copy it. Which one is the main bar?
+   What exactly do they love in each?
+5. **Delivery.** 16:9 only, or 9:16 and 1:1 as well? A vertical cut is composed on its own, never cropped from 16:9, and
+   roughly doubles the picture work. Length: 40 to 60 s works best. Deadline. Where it will be posted.
+6. **Budgets** per paid tool. Say what each step costs before you spend it.
+7. **Hard rules.** No AI video and no AI faces unless they say otherwise. Real brands allowed or not. Words they hate.
+8. **The machine.** Can you use it fully, and when? Are games or other GPU programs running? Is it on mains power?
+
+### 2. Write the truth files
+
+Make the film's folder with `npm run new -- <id> --name "Product"`, then fill in `films/<id>/`:
+
+- `brief.md`: the answers, budgets, rules and every assumption you made. Its section **Claims allowed on screen** lists
+  each claim word for word with its source. Nothing outside that list is ever shown. `films/cairn/brief.md` is an example.
+- `banned.txt` (optional): words that must never appear on screen. `npm run check` reads it.
+- `brand/`: logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.
+- `credits.md`: start it now. Every photo, font, icon set, logo and music source gets a line as it arrives.
+
+### 3. Check the machine
+
+```bash
+npm run doctor
+```
+
+It lists what is missing and what each missing thing costs you. Fix or swap every red line before the study.
+
+| Needed | For | Without it |
+| --- | --- | --- |
+| Node 22.18 or newer, ffmpeg and ffprobe, installed dependencies, a browser Remotion can start | everything | stop |
+| `uv` | sound and photo tools | those steps cannot run |
+| Blender 4.2 or newer | 3D shots | use flat 2.5D stand-ins and say so in the treatment |
+| `GEMINI_API_KEY` (free works) or the `agy` CLI | study, review | the `app` engine: paste prompts into the Gemini app |
+| `ELEVENLABS_API_KEY` (paid plan for commercial use) | music, foley | the bundled CC0 sampler (`07-sound.md`) |
+| `UNSPLASH_ACCESS_KEY` (free) | photo search | download photos by hand |
+
+There is no other image, video or film service in this pipeline. Keys come from environment variables. `doctor` prints
+only "set" or "not set", and you must do the same: never print, paste or commit any part of a key.
+
+Prove each paid service works. Make one tiny real call, and read the account balance before and after. A call that
+"succeeds" and spends nothing did not happen. Two sound revisions on the first film ran with zero spend, because the key
+was unset in one shell and a connector was down in the other, and nobody looked for hours.
+
+### 4. Prepare the machine now, not at 2 am
+
+- **Windows:** set the power mode to "Best performance". "Best power efficiency" capped the CPU at about 22% of its
+  maximum and slowed a render to 0.2 to 0.4 frames a second, against about 1 with full power. Keep normal process
+  priority (below normal halved the speed). Stay plugged in.
+- **macOS:** turn Low Power Mode off (`pmset -g` shows it). Blender uses Metal. The first film has no Mac timings, so
+  render one test frame of your heaviest 3D shot before you promise a date, and plan fewer samples or more 2.5D shots.
+- **Linux:** `powerprofilesctl set performance`.
+- **A laptop GPU at its thermal limit** (about 87 C on the RTX laptop part of the first film): turn CPU boost off while
+  plugged in. That took the GPU to 78 to 80 C and raised its clock. Capping power changed nothing.
+- **Nothing else on the GPU during Blender renders.** A game running alongside took one shot from about 20 s to 40 to
+  250 s a frame.
+- **Disk:** 4K60 frame sequences and render chunks took about 20 to 40 GB on the first film. Treat that as an estimate
+  for a 50 s film and check free space before the master.
+
+### 5. If the owner is away
+
+Take defaults, write each one into `brief.md` as an assumption, and carry on: 16:9 only, 50 s, no AI video, no real
+brands, phone-size deliverables. Default budget: up to 15,000 ElevenLabs credits and $0 for everything else. A missing
+key is no reason to guess. Build everything else and leave that step for the owner.
+
+- **No UI code:** design the two to four key screens as Remotion stills in `films/<id>/ui/` before round 1 (about an
+  hour). The owner signs them off, or they go into `brief.md` as an assumption.
+- **No final logo or wordmark:** set a provisional typeset wordmark, mark it open in `brief.md`, and ask for a
+  reference. Five blind wordmark rounds on the first film were all rejected. The owner's reference video fixed it in
+  one.
+
+## Gate
+
+`brief.md` and `brand/` exist, and the claims list is filled in. `npm run doctor` shows no red line you have not decided about. Every
+paid service you plan to use has moved its balance on a test call. The owner has answered, or the defaults are written
+down.
+
+## Common mistakes
+
+- Asking about formats late. Dropping 9:16 saved about three hours on the first film, and asking earlier would have
+  saved more.
+- Starting creative work before the references are files you can read.
+- Trusting "the key is set" without a balance check.
+- Letting a game or a browser full of tabs share the GPU with a render.

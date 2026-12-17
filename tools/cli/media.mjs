@@ -1,0 +1,41 @@
+// ffmpeg and ffprobe, asked simple questions: how long, how many frames, how loud.
+import {capture} from './lib.mjs';
+
+export const duration = (file) => {
+  const r = capture('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]);
+  const n = parseFloat(r.out);
+  return r.ok && Number.isFinite(n) ? n : null;
+};
+
+/** Frames actually in the video stream (counts packets, so a short file is not trusted on its header), plus size and rate. */
+export const videoInfo = (file) => {
+  const r = capture('ffprobe', ['-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate,nb_read_packets', '-of', 'csv=p=0', file]);
+  if (!r.ok) return null;
+  const [width, height, rate, frames] = r.out.trim().split(',');
+  const [a, b = 1] = rate.split('/').map(Number);
+  return {width: +width, height: +height, fps: a / b, frames: +frames};
+};
+
+export const hasAudio = (file) => capture('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', file]).out.trim() === 'audio';
+
+/** Reads integrated loudness (LUFS) and true peak (dBTP) out of ffmpeg's ebur128 summary. */
+export const parseLoudness = (text) => {
+  const tail = text.slice(text.lastIndexOf('Summary:'));
+  const i = tail.match(/^\s*I:\s*(-?[\d.]+|-inf)\s*LUFS/m);
+  const p = tail.match(/True peak:[\s\S]*?Peak:\s*(-?[\d.]+|-inf)\s*dBFS/);
+  const num = (m) => (m && m[1] !== '-inf' ? parseFloat(m[1]) : m ? -Infinity : null);
+  return {lufs: num(i), peak: num(p)};
+};
+
+export const loudness = (file) => {
+  const r = capture('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-map', '0:a:0', '-af', 'ebur128=peak=true', '-f', 'null', '-']);
+  return r.ok ? parseLoudness(r.err) : null;
+};
+
+/** Frame `index` (default the first) as raw 8-bit RGB at w x h (area-averaged), or null. For the picture checks. */
+export const rawFrame = (file, w, h, index = 0) => {
+  // select=eq(n\,k) picks frame k of a video (the comma is escaped for ffmpeg's filter parser, not for a shell)
+  const pick = index ? `select=eq(n\\,${index}),` : '';
+  const r = capture('ffmpeg', ['-v', 'error', '-i', file, '-vf', `${pick}scale=${w}:${h}:flags=area`, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {encoding: 'buffer'});
+  return r.ok && r.out.length === w * h * 3 ? r.out : null;
+};

@@ -1,0 +1,28 @@
+# Text is stored with LF on every system, so a Windows checkout and a Linux one agree.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Media and fonts are never diffed or rewritten.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.mp4 binary
+*.mov binary
+*.webm binary
+*.wav binary
+*.flac binary
+*.mp3 binary
+*.m4a binary
+*.opus binary
+*.ogg binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.blend binary
+*.glb binary
+*.exr binary
+*.hdr binary

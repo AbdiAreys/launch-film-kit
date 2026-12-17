@@ -1,0 +1,164 @@
+{
+ "about": "Cairn's score as an ElevenLabs Music plan: the treatment's arrangement, said in words for a model that can play a whole band. Bars are the film's bars; compose.mjs turns them into exact lengths from timing.ts. A section has to be at least 3 seconds, so two bars at 100 BPM. The silences in bars 1 and 11 and the dead stop on the last stone are cut in by conform.json: a music model does not stop on a frame.",
+ "model": "music_v2_5",
+ "styles": [
+  "100 bpm, 4/4, steady tempo, light swing on the sixteenths",
+  "E minor with a bright sixth, opening into G major at the main section",
+  "organic electronic: modern, warm, confident, tactile",
+  "deep sub bass fused with a tight punchy kick",
+  "percussion of river stones, wood blocks and rim, dry and close",
+  "woody marimba hook, short, syncopated, easy to hum",
+  "warm electric piano chords, sidechained to the kick",
+  "swung micro hi-hats, crisp layered clap",
+  "expensive, spacious, great modern mix"
+ ],
+ "avoid": [
+  "singing",
+  "lyrics",
+  "words",
+  "rap",
+  "spoken word",
+  "vocal chops",
+  "corporate stock music",
+  "ukulele",
+  "whistling",
+  "EDM riser",
+  "supersaw",
+  "trap hi-hat rolls",
+  "tropical house",
+  "four on the floor for the whole track",
+  "cinematic trailer drums"
+ ],
+ "sections": [
+  {
+   "name": "Intro",
+   "bars": "1-2",
+   "text": "almost nothing: a very low soft drone swelling slowly, no drums, then a short breath of silence before the next section",
+   "styles": [
+    "low drone only",
+    "very quiet, then a slow swell",
+    "no drums",
+    "no melody"
+   ],
+   "avoid": [
+    "drums",
+    "melody",
+    "marimba"
+   ],
+   "adherence": "high"
+  },
+  {
+   "name": "Groove",
+   "bars": "3-5",
+   "text": "the groove drops hard on beat one: kick and sub together, stones and wood blocks in a three-three-two pattern, and the marimba plays the hook for the first time",
+   "styles": [
+    "the groove drops hard on beat one",
+    "kick and sub bass hit together",
+    "marimba hook of six notes, syncopated",
+    "stone and wood percussion",
+    "confident, a lot of space"
+   ]
+  },
+  {
+   "name": "Thin verse",
+   "bars": "6-7",
+   "text": "everything steps back: a muted bass note at the start of each bar, a soft wood tick, one held electric piano chord, no melody",
+   "styles": [
+    "sparse, quiet, a third of the energy",
+    "muted bass",
+    "soft wood block ticks",
+    "held warm chord"
+   ],
+   "avoid": [
+    "melody",
+    "clap",
+    "full drums"
+   ]
+  },
+  {
+   "name": "Half time",
+   "bars": "8-9",
+   "text": "half time: deep kick once a bar, warm electric piano chords ringing, the marimba hook returns softly and muffled, opening up slowly",
+   "styles": [
+    "half-time",
+    "deep soft kick once a bar",
+    "warm electric piano chords, left ringing",
+    "filter opening slowly"
+   ],
+   "avoid": [
+    "busy drums",
+    "clap on every beat"
+   ]
+  },
+  {
+   "name": "Return and stop",
+   "bars": "10-11",
+   "text": "one bar of hard unison hits on all four beats, then it stops dead for two beats, then one reversed piano swell into the next section",
+   "styles": [
+    "four unison hits, one on each beat",
+    "a sudden complete stop",
+    "a reversed piano swell into the next downbeat"
+   ],
+   "avoid": [
+    "noise riser",
+    "snare build"
+   ]
+  },
+  {
+   "name": "Main section",
+   "bars": "12-15",
+   "text": "the biggest section, sunlit: the key opens to G major, full drums with sub, clap and swung hats, the marimba hook in octaves with a plucked counter-melody and a high glassy bell line",
+   "styles": [
+    "the biggest moment of the track",
+    "bright G major",
+    "marimba hook in octaves",
+    "plucked strings counter-melody",
+    "high glassy bell",
+    "full groove with sub, clap and swung hats",
+    "joyful but held back"
+   ],
+   "adherence": "high"
+  },
+  {
+   "name": "Lift",
+   "bars": "16-17",
+   "text": "a lift: the bass climbs one step every two beats, the hook goes higher each time, all the parts together, then it chokes on the last beat",
+   "styles": [
+    "rising bass line",
+    "the hook at its highest",
+    "all parts together",
+    "a hard choke at the end"
+   ]
+  },
+  {
+   "name": "Break and play",
+   "bars": "18-19",
+   "text": "one bar with only dry stones and wood, no chords, then one playful bar: the marimba hook alone over two plucked bass notes",
+   "styles": [
+    "first bar only stone and wood percussion",
+    "then solo marimba, playful",
+    "plucked bass"
+   ],
+   "avoid": [
+    "chords",
+    "clap",
+    "hi-hat"
+   ]
+  },
+  {
+   "name": "Ending",
+   "bars": "20-21",
+   "text": "the marimba asks the hook once more, alone, then one wide G major chord on piano and bells struck once and left to ring into silence",
+   "styles": [
+    "solo marimba",
+    "one final open piano and bell chord",
+    "long natural decay"
+   ],
+   "avoid": [
+    "drums",
+    "fade out"
+   ],
+   "adherence": "high"
+  }
+ ]
+}

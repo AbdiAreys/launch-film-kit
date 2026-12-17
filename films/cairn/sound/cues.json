@@ -1,0 +1,57 @@
+{
+ "about": "Which sound plays on which picture event. Lists are dealt out over the matching events in order and start again when they run out.",
+ "bed": {"lufs": -16},
+ "cues": [
+  {"on": "hook.land.*", "play": ["tap-light", "tap-mid", "tap-mid", "tap-heavy"], "level": [-12, -10, -8, -5], "pan": [-0.25, 0.1, -0.1, 0.05], "class": "hero", "room": -11},
+  {"on": "nobody.land.*", "play": ["tap-mid", "tap-light"], "level": [-13, -15], "pan": [-0.15, 0.1], "class": "hero", "room": -11},
+  {"on": "nobody.fall", "play": "drag", "level": -17, "pan": 0.2, "class": "texture", "offset_ms": -330, "room": -12, "why": "the word starts to slip 11 frames before it hits the floor"},
+  {"on": "nobody.fall", "play": "floor-thud", "level": -9, "pan": 0.2, "class": "hero", "room": -9},
+  {"on": "flash.hit", "play": "clack", "level": -8, "class": "hero", "room": -8},
+
+  {"on": "stack.stone.*", "play": ["boulder", "boulder", "tap-heavy"], "level": [-5, -6, -6], "pan": [0, 0.06, -0.04], "class": "hero", "room": -11},
+  {"on": "stack.glide", "play": "drag", "level": -17, "pan": -0.2, "class": "texture", "room": -12},
+  {"on": "stack.line", "play": "tap-light", "level": -13, "pan": 0.25, "class": "secondary", "room": -14},
+
+  {"on": "fog.msg.*", "play": "felt-pop", "level": [-13, -15, -17, -19], "pan": [-0.3, 0.3, -0.15, 0.15], "class": "secondary", "room": [-14, -10, -7, -4]},
+
+  {"on": "ask.click", "play": "mouse", "level": -13, "class": "secondary", "room": -16},
+  {"on": "ask.keys.*", "play": "key", "level": [-27, -30, -28.5, -31, -27.5, -29.5, -29], "pan": [-0.12, 0.05, 0.1, -0.05, 0.14, -0.1, 0], "class": "key", "room": -18},
+  {"on": "ask.enter", "play": "return", "level": -7, "pan": 0.2, "class": "hero", "room": -13},
+  {"on": "ask.found.*", "play": "count", "level": [-13, -12, -11], "pan": [-0.25, 0, 0.25], "class": "secondary", "room": -12},
+
+  {"on": "table.cards", "play": "pages-slide", "level": -17, "class": "secondary", "room": -13},
+  {"on": "table.stone.*", "play": "set-down", "level": [-8, -7, -6], "pan": [-0.3, 0.25, 0], "class": "hero", "room": -10},
+  {"on": "table.wind", "play": "gust", "level": -16, "pan": 0.15, "class": "secondary", "room": -11},
+
+  {"on": "table.label.*", "play": "label", "level": [-25, -26, -25], "pan": [-0.3, 0.25, 0], "class": "texture", "room": -14, "why": "a pencil tick in the tail of the wind: felt more than heard"},
+
+  {"on": "pages.mark.*", "play": "marker", "level": [-18, -18, -18, -17], "pan": [-0.15, 0.15, -0.1, 0.1], "class": "secondary", "room": -15},
+  {"on": "blaze.stroke.*", "play": "paint-roll", "level": [-13, -12, -10], "pan": [-0.35, 0.35, 0], "class": "hero", "room": -11},
+  {"on": "blaze.word", "play": "tap-heavy", "level": -6, "class": "hero", "room": -8},
+
+  {"on": "receipt.settle", "play": "card", "level": -5, "class": "hero", "room": -9},
+  {"on": "answer.tick.*", "play": "tick", "level": [-12, -12, -11], "pan": -0.2, "class": "hero", "room": -14},
+  {"on": "answer.scroll", "play": "scroll", "level": -15, "pan": 0.1, "class": "texture", "room": -14},
+  {"on": "answer.revisit", "play": "tap-light", "level": -11, "pan": -0.1, "class": "secondary", "room": -13},
+  {"on": ["inline.doc", "inline.chat"], "play": "reply-pop", "level": -8, "pan": [-0.45, 0.45], "class": "hero", "room": -13},
+  {"on": "people.cut.*", "play": ["tap-mid", "clack", "tap-light", "tap-heavy"], "level": [-6, -7, -6, -5], "class": "hero", "room": -12},
+
+  {"on": "kept.land.*", "play": ["tap-mid", "tap-heavy"], "level": [-7, -4], "pan": [-0.1, 0.1], "class": "hero", "room": -9},
+  {"on": "barrage.material.*", "play": ["hit-slate", "hit-felt", "hit-chrome", "hit-clay", "hit-paper", "hit-brass"], "level": [-9, -8, -15, -9, -9, -13], "class": "hero", "room": -10},
+  {"on": "settled.hop", "play": "hop", "level": -14, "pan": 0.3, "class": "texture", "room": -14},
+  {"on": "settled.land", "play": "tap-mid", "level": -8, "pan": 0.05, "class": "hero", "room": -13},
+  {"on": "settled.wobble.*", "play": "wobble", "level": [-13, -15, -17], "pan": [0.2, -0.2, 0.1], "class": "secondary", "room": -14},
+  {"on": "settled.lock", "play": "lock", "level": -6, "class": "hero", "room": -11},
+
+  {"on": "sign.slip", "play": "drag", "level": -13, "class": "secondary", "room": -10},
+  {"on": "sign.dot", "play": "last-stone", "level": -5, "pan": -0.05, "class": "hero", "room": -7}
+ ],
+ "silent": {
+  "stack.word": "the third stone has just landed and the bar's chord carries the name up",
+  "inline.asked": "a question already on the page: only Cairn's two answers get a sound",
+  "sign.word": "the melody's first two notes lift the name",
+  "sign.glide": "a held breath: the melody is the flight",
+  "sign.tag": "after the last stone nothing else makes a sound, the chord has the room",
+  "sign.url": "as sign.tag"
+ }
+}

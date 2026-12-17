@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import {imageSize} from '../tools/cli/scan.mjs';
+import {blenderCandidates, cli, filmIds, pickFilm} from '../tools/cli/lib.mjs';
+import {shotRange} from '../tools/cli/remotion.mjs';
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lf-'));
+
+test('cli: parses flags and positionals, and rejects an unknown flag without a stack trace', () => {
+  const r = cli('usage', {scale: {type: 'string'}, picture: {type: 'boolean'}}, ['cairn', '--scale', '2', '--picture']);
+  assert.deepEqual([r.positionals, r.values.scale, r.values.picture], [['cairn'], '2', true]);
+  const exit = process.exit;
+  const err = console.error;
+  let said = '';
+  console.error = (m) => (said = m);
+  process.exit = (c) => {
+    throw new Error(`exit ${c}`);
+  };
+  try {
+    assert.throws(() => cli('usage', {}, ['--nope']), /exit 1/);
+    assert.match(said, /Unknown option '--nope'\. Run it with --help/);
+  } finally {
+    process.exit = exit;
+    console.error = err;
+  }
+});
+
+test('pickFilm: the film name is optional when there is one film, required when there are several', () => {
+  const root = tmp();
+  for (const id of ['one']) {
+    fs.mkdirSync(path.join(root, 'films', id), {recursive: true});
+    fs.writeFileSync(path.join(root, 'films', id, 'index.ts'), '');
+  }
+  assert.deepEqual(pickFilm(['stack'], root), {film: 'one', rest: ['stack']});
+  assert.deepEqual(pickFilm(['one', 'stack'], root), {film: 'one', rest: ['stack']});
+  fs.mkdirSync(path.join(root, 'films', 'two'));
+  fs.writeFileSync(path.join(root, 'films', 'two', 'index.ts'), '');
+  assert.deepEqual(filmIds(root), ['one', 'two']);
+  const exit = process.exit;
+  const err = console.error;
+  let said = '';
+  console.error = (m) => (said = m);
+  process.exit = () => {
+    throw new Error('exit');
+  };
+  try {
+    assert.throws(() => pickFilm(['stack'], root));
+    assert.match(said, /several films \(one, two\)/);
+  } finally {
+    process.exit = exit;
+    console.error = err;
+  }
+});
+
+test('shotRange: shot names to an inclusive frame range, at 30 or 60 fps', () => {
+  const timing = {grid: {total: 144}, shots: {a: {from: 0, to: 72}, b: {from: 72, to: 144}}};
+  assert.equal(shotRange(timing), null);
+  assert.deepEqual(shotRange(timing, 'b'), [72, 143]);
+  assert.deepEqual(shotRange(timing, 'a', 'a', 2), [0, 143]);
+  assert.throws(() => shotRange(timing, 'zz'), /There is no shot "zz"\. The shots are: a, b/);
+  assert.throws(() => shotRange(timing, 'b', 'a'), /comes before/);
+});
+
+test('blenderCandidates: BLENDER first, then the usual places for the system', () => {
+  assert.equal(blenderCandidates({BLENDER: '/x/blender'}, 'linux', '/home/a')[0], '/x/blender');
+  assert.ok(blenderCandidates({}, 'darwin', '/Users/a').includes('/Applications/Blender.app/Contents/MacOS/Blender'));
+  assert.ok(blenderCandidates({}, 'linux', '/home/a').includes('/snap/bin/blender'));
+});
+
+test('imageSize reads a PNG header', () => {
+  const dir = tmp();
+  const png = Buffer.alloc(33);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png);
+  png.writeUInt32BE(640, 16);
+  png.writeUInt32BE(360, 20);
+  fs.writeFileSync(path.join(dir, 'a.png'), png);
+  assert.deepEqual(imageSize(path.join(dir, 'a.png')), {width: 640, height: 360});
+});
