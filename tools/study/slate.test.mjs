@@ -40,17 +40,17 @@ test('slateInstruction explains the slate without revealing the code', () => {
   assert.match(text, /SLATE <code> <number of beeps>/);
   assert.match(text, /SLATE missing/);
   assert.ok(!text.includes(slate.code));
-  assert.match(slateInstruction({code: 'ABCDE', beeps: null}), /none/);
+  assert.match(slateInstruction({code: 'ACDEF', beeps: null}), /none/);
 });
 
 test('checkSlate accepts plain, lower case and markdown lines and strips the line', () => {
-  const slate = {code: 'ABCDE', beeps: 3};
+  const slate = {code: 'ACDEF', beeps: 3};
   for (const reply of [
-    'The shot is bright.\nSLATE ABCDE 3',
-    'The shot is bright.\nslate abcde 3',
-    'The shot is bright.\n**SLATE ABCDE 3**',
-    'The shot is bright.\n`slate ABCDE 3`',
-    'The shot is bright.\n- SLATE abcde 3.',
+    'The shot is bright.\nSLATE ACDEF 3',
+    'The shot is bright.\nslate acdef 3',
+    'The shot is bright.\n**SLATE ACDEF 3**',
+    'The shot is bright.\n`slate ACDEF 3`',
+    'The shot is bright.\n- SLATE acdef 3.',
   ]) {
     const r = checkSlate(reply, slate);
     assert.equal(r.ok, true, reply);
@@ -61,11 +61,11 @@ test('checkSlate accepts plain, lower case and markdown lines and strips the lin
 });
 
 test('checkSlate catches wrong code, wrong beeps, missing line and silent clips', () => {
-  const slate = {code: 'ABCDE', beeps: 3};
+  const slate = {code: 'ACDEF', beeps: 3};
   const wrongCode = checkSlate('Answer\nSLATE ZZZZZ 3', slate);
   assert.equal(wrongCode.ok, false);
   assert.equal(wrongCode.saw, false);
-  const wrongBeeps = checkSlate('Answer\nSLATE ABCDE 4', slate);
+  const wrongBeeps = checkSlate('Answer\nSLATE ACDEF 4', slate);
   assert.equal(wrongBeeps.ok, false);
   assert.equal(wrongBeeps.saw, true);
   assert.equal(wrongBeeps.heard, false);
@@ -77,18 +77,18 @@ test('checkSlate catches wrong code, wrong beeps, missing line and silent clips'
   assert.equal(saysMissing.ok, false);
   assert.equal(saysMissing.saw, false);
   assert.equal(saysMissing.text, 'Answer');
-  const silentSlate = {code: 'ABCDE', beeps: null};
-  const silentOk = checkSlate('Answer\nSLATE abcde none', silentSlate);
+  const silentSlate = {code: 'ACDEF', beeps: null};
+  const silentOk = checkSlate('Answer\nSLATE acdef none', silentSlate);
   assert.equal(silentOk.ok, true);
   assert.equal(silentOk.saw, true);
 });
 
 test('checkSlate works after a JSON reply and inside a code fence, leaving valid JSON', () => {
-  const slate = {code: 'ABCDE', beeps: 2};
-  const plain = checkSlate('{"answer":"hi"}\nSLATE ABCDE 2', slate);
+  const slate = {code: 'ACDEF', beeps: 2};
+  const plain = checkSlate('{"answer":"hi"}\nSLATE ACDEF 2', slate);
   assert.equal(plain.ok, true);
   assert.deepEqual(JSON.parse(plain.text), {answer: 'hi'});
-  const fenced = '```json\n{"answer":"hi"}\nSLATE abcde 2\n```';
+  const fenced = '```json\n{"answer":"hi"}\nSLATE acdef 2\n```';
   const r = checkSlate(fenced, slate);
   assert.equal(r.ok, true);
   assert.deepEqual(parseJsonReply(r.text), {answer: 'hi'});
@@ -97,13 +97,13 @@ test('checkSlate works after a JSON reply and inside a code fence, leaving valid
 test('addSlate round trip: a 2 s clip grows by 1.5 s with sound, and a silent clip stays silent', async () => {
   const before = await probe(clip);
   assert.ok(Math.abs(before.duration - 2) < 0.15);
-  await addSlate(clip, out, {code: 'ABCDE', beeps: 3, hasAudio: true, fps: 24, width: 64, height: 64});
+  await addSlate(clip, out, {code: 'ACDEF', beeps: 3, hasAudio: true, fps: 24, width: 64, height: 64});
   const after = await probe(out);
   assert.ok(Math.abs(after.duration - (before.duration + 1.5)) < 0.25, `duration ${after.duration}`);
   assert.equal(after.hasAudio, true);
   assert.equal(after.width, 64);
   assert.equal(after.height, 64);
-  await addSlate(silent, outSilent, {code: 'ABCDE', beeps: null, hasAudio: false, fps: 24, width: 64, height: 64});
+  await addSlate(silent, outSilent, {code: 'ACDEF', beeps: null, hasAudio: false, fps: 24, width: 64, height: 64});
   const afterSilent = await probe(outSilent);
   assert.ok(Math.abs(afterSilent.duration - 3.5) < 0.25, `silent duration ${afterSilent.duration}`);
   assert.equal(afterSilent.hasAudio, false);

@@ -29,6 +29,11 @@ jobs:
             macOS) brew install --quiet ffmpeg && brew install --quiet --cask blender ;;
             Windows) choco install ffmpeg blender --yes --no-progress ;;
           esac
+      # Ubuntu 24 lets only AppArmor-listed programs make the user namespaces Chrome's sandbox needs; allow them on
+      # this throwaway machine so the capture test runs with the sandbox on, as it does for users
+      - name: Allow Chrome's sandbox
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Install packages
         run: npm ci
       - name: Type-check

@@ -51,12 +51,12 @@ test('ensureWatchPack cuts with slate once, saves the JSON slate and prompt, and
 });
 
 test('proof line and check for a reply', () => {
-  const slate = {code: 'ABCDE', beeps: 3};
-  const check = checkSlate('A test answer\nSLATE ABCDE 3', slate);
+  const slate = {code: 'ACDEF', beeps: 3};
+  const check = checkSlate('A test answer\nSLATE ACDEF 3', slate);
   const coverage = {picture: 1, sound: 1, gaps: [], fps: 12};
   assert.equal(proofOk({check, coverage, hasAudio: true}), true);
   assert.equal(proofLine({check, slate, coverage, hasAudio: true}), 'Proof: slate read, 3 beeps heard, frames covered 100% at 12 fps, sound 100%.');
-  const failed = checkSlate('A test answer\nSLATE ABCDE 4', slate);
+  const failed = checkSlate('A test answer\nSLATE ACDEF 4', slate);
   assert.equal(proofOk({check: failed, coverage, hasAudio: true}), false);
   assert.equal(watchName('/x/My Clip.mp4', 'What is shown?'), 'my-clip-what-is-shown');
 });

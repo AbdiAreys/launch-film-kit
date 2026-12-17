@@ -93,6 +93,13 @@ key is no reason to guess. Build everything else and leave that step for the own
   reference. Five blind wordmark rounds on the first film were all rejected. The owner's reference video fixed it in
   one.
 
+### Capture on Linux
+
+`npm run capture` keeps Chrome's sandbox on, because the browser opens pages from the internet. Ubuntu 24 and later
+block the user namespaces that sandbox needs unless AppArmor allows the program. If the browser closes as soon as it
+starts, allow them for your session (`sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`, reset at the
+next boot), or add an AppArmor profile for the browser. Do not turn the sandbox off.
+
 ## Gate
 
 `brief.md` and `brand/` exist, and the claims list is filled in. `npm run doctor` shows no red line you have not decided about. Every

@@ -181,7 +181,14 @@ const waitForEndpoint = (proc, timeout = 30000) =>
     };
     const onExit = (code) => {
       cleanup();
-      reject(new Error(`The browser closed as soon as it started (code ${code}).`));
+      reject(
+        new Error(
+          `The browser closed as soon as it started (code ${code}).` +
+            (process.platform === 'linux'
+              ? ' On Ubuntu 24 and later, AppArmor may block the sandbox: see docs/01-intake.md, "Capture on Linux".'
+              : ''),
+        ),
+      );
     };
     const onError = (error) => {
       cleanup();

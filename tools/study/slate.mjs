@@ -1,7 +1,7 @@
 // A 1.5 s slate added to the end of a clip: a large white 5-character code on black and 2 to 6 short 1 kHz beeps.
 // A model that reports the right code saw the clip to its end; the right beep count means it could hear.
 import path from 'node:path';
-import {ensureDir, ffmpegOk, filterEscape, findFont} from './lib.mjs';
+import {ensureDir, ffmpegOk} from './lib.mjs';
 
 export const SLATE_SECONDS = 1.5;
 export const SLATE_ALPHABET = 'ACDEFHJKMNPRTUVWXY3479';
@@ -84,17 +84,64 @@ export function beepExpression(n) {
   return `sin(2*3.141592653589793*${BEEP_FREQ}*t)*gte(t,${BEEP_START})*lt(t,${end.toFixed(3)})*lt(${on}-${BEEP_GAP_MS / 1000}*floor(${on}/${BEEP_GAP_MS / 1000}),${BEEP_MS / 1000})`;
 }
 
+/** 5 by 7 letters for the slate, drawn with drawbox: every ffmpeg build has it, while drawtext needs a font library
+ * (Homebrew ffmpeg on macOS ships without it). */
+const GLYPHS = {
+  A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  C: ['.###.', '#...#', '#....', '#....', '#....', '#...#', '.###.'],
+  D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
+  E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
+  F: ['#####', '#....', '#....', '####.', '#....', '#....', '#....'],
+  H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  J: ['..###', '...#.', '...#.', '...#.', '...#.', '#..#.', '.##..'],
+  K: ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'],
+  M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'],
+  N: ['#...#', '#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#'],
+  P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
+  R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
+  T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
+  U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  V: ['#...#', '#...#', '#...#', '#...#', '#...#', '.#.#.', '..#..'],
+  W: ['#...#', '#...#', '#...#', '#.#.#', '#.#.#', '#.#.#', '.#.#.'],
+  X: ['#...#', '#...#', '.#.#.', '..#..', '.#.#.', '#...#', '#...#'],
+  Y: ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..'],
+  '3': ['#####', '...#.', '..#..', '...#.', '....#', '#...#', '.###.'],
+  '4': ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'],
+  '7': ['#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'],
+  '9': ['.###.', '#...#', '#...#', '.####', '....#', '...#.', '.##..'],
+};
+
+/** One drawbox per run of lit cells, the code centred; `cell` is the size of one cell in pixels. */
+export function slateBoxes(code, width, height) {
+  const chars = String(code).split('');
+  const cell = Math.max(2, Math.floor(Math.min((height * 0.5) / 7, (width * 0.86) / (chars.length * 6 - 1))));
+  const x0 = Math.round((width - (chars.length * 6 - 1) * cell) / 2);
+  const y0 = Math.round((height - 7 * cell) / 2);
+  const boxes = [];
+  chars.forEach((ch, i) => {
+    const rows = GLYPHS[ch];
+    if (!rows) throw new Error(`The slate has no letter for "${ch}".`);
+    rows.forEach((row, y) => {
+      for (let x = 0; x < 5; x++) {
+        if (row[x] !== '#' || row[x - 1] === '#') continue;
+        let w = 1;
+        while (row[x + w] === '#') w++;
+        boxes.push(`drawbox=x=${x0 + (i * 6 + x) * cell}:y=${y0 + y * cell}:w=${w * cell}:h=${cell}:color=white:t=fill`);
+      }
+    });
+  });
+  return boxes.join(',');
+}
+
 /**
  * Filter graph that appends the slate to a main video (and audio when hasAudio). The main video arrives as [0:v]
  * (or the labels given) and is re-encoded once together with the slate by concat.
  */
 export function slateFilter({code, beeps, hasAudio = false, fps, width, height, mainVideoPrefix = ''}) {
-  const font = findFont();
-  const fontSize = Math.max(8, Math.floor(Math.min(height * 0.5, (width * 0.86) / (String(code).length * 0.62))));
   const mainV = `[0:v]${mainVideoPrefix ? mainVideoPrefix + ',' : ''}format=yuv420p,setsar=1,setpts=PTS-STARTPTS[v0]`;
   const slateV =
     `color=c=black:s=${width}x${height}:r=${fps}:d=${SLATE_SECONDS},format=yuv420p,` +
-    `drawtext=fontfile='${filterEscape(font)}':text='${code}':fontcolor=white:fontsize=${fontSize}:x=(w-text_w)/2:y=(h-text_h)/2,setsar=1[v1]`;
+    `${slateBoxes(code, width, height)},setsar=1[v1]`;
   if (!hasAudio) {
     return {filterComplex: `${mainV};${slateV};[v0][v1]concat=n=2:v=1:a=0[v]`, hasAudio: false};
   }
