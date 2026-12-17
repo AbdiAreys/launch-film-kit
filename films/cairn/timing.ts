@@ -39,7 +39,7 @@ const shots = {
   inline: {from: at(15), to: at(16), events: {asked: 4, doc: 20, chat: 38}},
   // 6. Who it is for: someone new, and the trail they can follow
   person: {from: at(16), to: at(17), events: {day: 4, why: 36}},
-  trail: {from: at(17), to: at(19), events: {pass: [0, 18, 36, 54], arrive: 72, line: 90}},
+  trail: {from: at(17), to: at(19), events: {pass: [0, 18, 36, 54], arrive: 72, line: [90, 95, 99, 104]}},
   // 7. The character, and the sign-off
   settled: {from: at(19), to: at(20), events: {hop: 8, land: 20, wobble: [27, 34, 40], lock: 48}},
   sign: {from: at(20), to: at(22), events: {slip: 10, word: 16, glide: 24, dot: 44, tag: 54, url: 66}},

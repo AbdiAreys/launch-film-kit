@@ -1,0 +1,106 @@
+// Flash and glitch rules on made-up frames, plus one ffmpeg lavfi clip decoded the way the command decodes a film.
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import {ROOT} from '../cli/lib.mjs';
+import {decodeGray} from './video.mjs';
+import {detectFlashes, glitchFindings} from './flash.mjs';
+
+const W = 10;
+const H = 10;
+const solid = (value) => Uint8Array.from({length: W * H}, () => value);
+const withBox = (value, x0, y0, x1, y1) => {
+  const f = new Uint8Array(W * H);
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) f[y * W + x] = value;
+  return f;
+};
+const flashes = (frames) => detectFlashes(frames, {fps: 30, width: W, height: H});
+
+test('flash: more than three opposing 10% changes in a second is an error', () => {
+  const frames = Array.from({length: 45}, (_, i) => solid(Math.floor(i / 4) % 2 ? 255 : 0));
+  const r = flashes(frames);
+  assert.ok(r.flashes.length >= 4);
+  assert.equal(r.findings.length, 1);
+  assert.equal(r.findings[0].level, 'error');
+  assert.equal(r.findings[0].rule, 'flash');
+});
+
+test('flash: three flashes in one second passes', () => {
+  const frames = Array.from({length: 34}, (_, i) => solid(Math.floor(i / 5) % 2 ? 255 : 0));
+  const r = flashes(frames);
+  assert.equal(r.findings.length, 0);
+});
+
+test('flash: darker image at or over 0.8 luminance and changes under 10% do not count', () => {
+  const bright = Array.from({length: 45}, (_, i) => solid(Math.floor(i / 4) % 2 ? 255 : 220));
+  assert.equal(flashes(bright).findings.length, 0);
+  const small = Array.from({length: 45}, (_, i) => solid(Math.floor(i / 4) % 2 ? 20 : 0));
+  assert.equal(flashes(small).findings.length, 0);
+  const enough = Array.from({length: 45}, (_, i) => solid(Math.floor(i / 4) % 2 ? 26 : 0));
+  assert.equal(flashes(enough).findings.length, 1);
+  const lowerDark = Array.from({length: 45}, (_, i) => solid(Math.floor(i / 4) % 2 ? 200 : 100));
+  assert.equal(flashes(lowerDark).findings.length, 1);
+});
+
+test('flash: the change must cover at least 25% of the frame', () => {
+  const box = (value) => withBox(value, 0, 0, 5, 5);
+  const big = Array.from({length: 9}, (_, i) => (i % 2 ? box(255) : withBox(0, 0, 0, 5, 5)));
+  // every frame toggles the same 25 pixel square; 8 transitions make four flashes inside 0.3 s
+  assert.equal(flashes(big).findings.length, 1);
+  const tiny = Array.from({length: 9}, (_, i) => (i % 2 ? withBox(255, 0, 0, 4, 4) : withBox(0, 0, 0, 4, 4)));
+  const frames = tiny.map((f, i) => (i % 2 ? f : withBox(0, 0, 0, 4, 4)));
+  assert.equal(flashes(frames).findings.length, 0);
+});
+
+test('flash: a lavfi clip generated and decoded by ffmpeg flags a strobe', () => {
+  const dir = fs.mkdtempSync(path.join(ROOT, 'out', 'audit-test-'));
+  const clip = path.join(dir, 'strobe.mp4');
+  try {
+    const gen = spawnSync(
+      'ffmpeg',
+      ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=160x90:r=30:d=2', '-vf', "geq=lum='if(lt(mod(N,4),2),0,255)':cb=128:cr=128", '-c:v', 'libx264', '-pix_fmt', 'yuv420p', clip],
+      {windowsHide: true, encoding: 'utf8'},
+    );
+    assert.equal(gen.status, 0, gen.stderr);
+    const frames = decodeGray(clip);
+    assert.ok(frames && frames.length >= 45);
+    const r = detectFlashes(frames, {fps: 30, width: 160, height: 90});
+    assert.ok(r.findings.some((f) => f.level === 'error' && f.rule === 'flash'));
+  } finally {
+    fs.rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+const diffs = (n, values) => Array.from({length: n}, (_, i) => values[i] ?? 0);
+
+test('glitch: a picture change followed 1 to 3 frames later by another warns', () => {
+  const one = glitchFindings(diffs(20, {5: 20, 6: 20}), 30);
+  assert.equal(one.length, 1);
+  assert.equal(one[0].level, 'warn');
+  assert.equal(one[0].rule, 'glitch');
+  assert.equal(one[0].time, 0.167);
+  const three = glitchFindings(diffs(20, {5: 20, 8: 20}), 30);
+  assert.equal(three.length, 1);
+});
+
+test('glitch: a single change, a change over 12, or a change 4 frames later is not flagged', () => {
+  assert.equal(glitchFindings(diffs(20, {5: 20}), 30).length, 0);
+  assert.equal(glitchFindings(diffs(20, {5: 12, 6: 12}), 30).length, 0);
+  assert.equal(glitchFindings(diffs(20, {5: 20, 9: 20}), 30).length, 0);
+});
+
+test('glitch: a run of three or more quick cuts is a montage and a fast pan that keeps moving is not flagged', () => {
+  assert.equal(glitchFindings(diffs(30, {5: 20, 7: 20, 9: 20}), 30).length, 0);
+  assert.equal(glitchFindings(diffs(30, {5: 20, 7: 20, 9: 20, 11: 20}), 30).length, 0);
+  assert.equal(glitchFindings(diffs(20, {5: 20, 6: 20, 7: 15}), 30).length, 0);
+  assert.equal(glitchFindings(diffs(20, {5: 20, 6: 20, 7: 5}), 30).length, 1);
+});
+
+test('glitch: frame gaps are expressed at 30 fps equivalent', () => {
+  assert.equal(glitchFindings(diffs(30, {10: 20, 12: 20}), 60).length, 1);
+  assert.equal(glitchFindings(diffs(30, {10: 20, 11: 20}), 60).length, 0);
+  assert.equal(glitchFindings(diffs(30, {10: 20, 16: 20}), 60).length, 1);
+  assert.equal(glitchFindings(diffs(30, {10: 20, 17: 20}), 60).length, 0);
+});

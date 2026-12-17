@@ -33,3 +33,17 @@ test('a lower fps or resolution costs less', () => {
   assert.ok(estimateStudy({films, model: 'gemini-4-neon', fps: 12}).inputTokens < full.inputTokens);
   assert.ok(estimateStudy({films, model: 'gemini-4-neon', resolution: 'low'}).inputTokens < full.inputTokens);
 });
+
+test('astra tokens: four 768x432 frames are about 1,616 tokens and sound is 20 a second', () => {
+  assert.equal(videoTokens(4, 1, 'medium', 'astra'), 4 * 404 + 4 * 20);
+  assert.equal(videoTokens(4, 1, 'astra'), 1616 + 80);
+});
+
+test('astra price: $8 in, $0.40 cached, $40 out; above 272k input doubles in and 1.5x out', () => {
+  assert.equal(priceFor('gpt-6.3-astra').in, 8);
+  assert.ok(Math.abs(costOf('gpt-6.3-astra', 200000, 200000) - (200000 * 8 + 200000 * 40) / 1e6) < 1e-9);
+  assert.ok(Math.abs(costOf('gpt-6.3-astra', 200000, 0, {cached: 100000}) - (100000 * 8 + 100000 * 0.4) / 1e6) < 1e-9);
+  assert.ok(Math.abs(costOf('gpt-6.3-astra', 272000, 1000) - (272000 * 8 + 1000 * 40) / 1e6) < 1e-9);
+  assert.ok(Math.abs(costOf('gpt-6.3-astra', 300000, 1000) - (300000 * 16 + 1000 * 60) / 1e6) < 1e-9);
+  assert.equal(estimateStudy({films: [{duration: 60}], model: 'gpt-6.3-astra'}).usd > 0, true);
+});

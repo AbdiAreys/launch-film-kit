@@ -125,12 +125,17 @@ test('the api engine needs the key in the environment, and says so without print
   assert.throws(() => createEngine({name: 'api', env: {}}), /GEMINI_API_KEY is not set/);
 });
 
-test('engine choice: api with a key, agy if on PATH, else app', () => {
-  assert.equal(pickEngine({GEMINI_API_KEY: 'k', PATH: ''}), 'api');
+test('engine choice: one key picks it, both keys split by job, no key picks antigravity or app', () => {
+  assert.equal(pickEngine({GEMINI_API_KEY: 'k', PATH: ''}), 'gemini');
+  assert.equal(pickEngine({OPENAI_API_KEY: 'k', PATH: ''}), 'astra');
+  assert.equal(pickEngine({GEMINI_API_KEY: 'k', OPENAI_API_KEY: 'k', PATH: ''}, {job: 'study'}), 'gemini');
+  assert.equal(pickEngine({GEMINI_API_KEY: 'k', OPENAI_API_KEY: 'k', PATH: ''}, {job: 'review'}), 'astra');
+  assert.equal(pickEngine({GEMINI_API_KEY: 'k', OPENAI_API_KEY: 'k', PATH: ''}, {job: 'watch'}), 'astra');
   assert.equal(pickEngine({PATH: ''}), 'app');
   const bin = fs.mkdtempSync(path.join(tmp, 'bin-'));
   fs.writeFileSync(path.join(bin, process.platform === 'win32' ? 'agy.exe' : 'agy'), '');
-  assert.equal(pickEngine({PATH: bin, Path: bin}), 'agy');
+  assert.equal(pickEngine({PATH: bin, Path: bin}), 'antigravity');
+  assert.equal(createEngine({name: 'api', env: {GEMINI_API_KEY: KEY}, fetchImpl: async () => null}).name, 'gemini');
 });
 
 test('app engine writes a pack and asks for the reply file', async () => {
@@ -156,6 +161,7 @@ test('helpers: reply text, retry delay, scrub, inline size limit', () => {
   assert.equal(retryDelaySeconds(new Headers(), 'Please retry in 12s.'), 12);
   assert.equal(scrub(`a ${KEY} b`, KEY), 'a [key removed] b');
   assert.equal(scrub(`x AIza${'b'.repeat(30)} y`), 'x [key removed] y');
+  assert.equal(scrub(`x sk-FAKEKEY123456 y`), 'x [key removed] y');
   const big = path.join(tmp, 'big.mp4');
   fs.closeSync(fs.openSync(big, 'w'));
   fs.truncateSync(big, 96 * 1024 * 1024);

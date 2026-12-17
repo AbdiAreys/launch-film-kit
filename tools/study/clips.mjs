@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {ensureDir, ffmpegOk} from './lib.mjs';
+import {outputArgs, slateFilter} from './slate.mjs';
 
 /**
  * Plan clips of about `target` seconds whose edges sit on measured cuts where one is close enough.
@@ -40,18 +41,44 @@ export function clipName(c) {
   return `clip-${String(c.index).padStart(2, '0')}`;
 }
 
-/** Cut one clip: re-encoded small (at most 720 p high), original frame rate, audio kept. The clip's t=0 is film time clip.start. */
-export async function cutClip(file, info, clip, out, {maxHeight = 720} = {}) {
+/** Size of a cut clip after the optional scale down to maxHeight (same even width rule as scale=-2). */
+export function clipSize(info, maxHeight = 720) {
+  if (info.height <= maxHeight) return {width: info.width, height: info.height};
+  const width = Math.max(2, Math.round((info.width * maxHeight) / info.height / 2) * 2);
+  return {width, height: maxHeight};
+}
+
+/**
+ * Cut one clip: re-encoded small (at most 720 p high), original frame rate, audio kept. The clip's t=0 is film time clip.start.
+ * If slate is given ({code, beeps}), the 1.5 s slate is rendered in the same ffmpeg pass so the clip is encoded once.
+ */
+export async function cutClip(file, info, clip, out, {maxHeight = 720, slate = null} = {}) {
   if (fs.existsSync(out) && fs.statSync(out).size > 1000) return out;
   ensureDir(path.dirname(out));
   const fps = info.fps;
-  const scale = info.height > maxHeight ? ['-vf', `scale=-2:${maxHeight}`] : [];
+  if (!slate) {
+    const scale = info.height > maxHeight ? ['-vf', `scale=-2:${maxHeight}`] : [];
+    const args = [
+      '-y', '-ss', Math.max(0, clip.start - 0.5 / fps).toFixed(5), '-i', file, '-t', clip.length.toFixed(5),
+      ...scale, '-r', String(fps), '-c:v', 'libx264', '-crf', '27', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
+      ...(info.hasAudio ? ['-c:a', 'aac', '-b:a', '96k', '-ac', '2'] : ['-an']), '-movflags', '+faststart', out,
+    ];
+    await ffmpegOk(args, `clip ${clip.index}`);
+    return out;
+  }
+  const size = clipSize(info, maxHeight);
+  const hasAudio = slate.hasAudio ?? info.hasAudio;
+  const code = slate.code;
+  const beeps = hasAudio ? slate.beeps : null;
+  const mainVideoPrefix = `${info.height > maxHeight ? `scale=-2:${maxHeight},` : ''}fps=${fps}`;
+  const graph = slateFilter({
+    code, beeps, hasAudio, fps: slate.fps ?? fps, width: slate.width ?? size.width, height: slate.height ?? size.height, mainVideoPrefix,
+  });
   const args = [
-    '-y', '-ss', Math.max(0, clip.start - 0.5 / fps).toFixed(5), '-i', file, '-t', clip.length.toFixed(5),
-    ...scale, '-r', String(fps), '-c:v', 'libx264', '-crf', '27', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
-    ...(info.hasAudio ? ['-c:a', 'aac', '-b:a', '96k', '-ac', '2'] : ['-an']), '-movflags', '+faststart', out,
+    '-y', '-ss', Math.max(0, clip.start - 0.5 / fps).toFixed(5), '-t', clip.length.toFixed(5), '-i', file,
+    '-filter_complex', graph.filterComplex, ...outputArgs(slate.fps ?? fps, hasAudio, out),
   ];
-  await ffmpegOk(args, `clip ${clip.index}`);
+  await ffmpegOk(args, `clip ${clip.index} with slate`);
   return out;
 }
 

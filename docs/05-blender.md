@@ -1,7 +1,7 @@
 # 3D: Blender shots
 
-Blender gives the film its physical moments: the product as an object, the "engine" metaphor, a mascot in materials. It
-costs nothing and runs headless. Each shot is one Python script on a shared harness. It renders a PNG sequence that
+Blender is required. It gives the film its physical moments: the product as an object, the "engine" metaphor, a mascot in
+materials. It costs nothing and runs headless. Each shot is one Python script on a shared harness. It renders a PNG sequence that
 Remotion plays, plus a JSON side file of pixel positions that Remotion pins overlays to.
 
 ## What you need before starting
@@ -40,7 +40,7 @@ Environment variables: `LF_OUT` (where renders go), `LF_TEX` (where textures are
    cycles(sc, samples=96, transparent=True)
    ```
 
-2. **Build with real materials.** Roughness, a little sheen, subsurface for soft things. Light like the references: one
+2. **Start from a light.** [craft-look](craft-look.md) has twelve set-ups with lights, lens and what ruins each. **Build with real materials.** Roughness, a little sheen, subsurface for soft things. Light like the references: one
    key area light, a large fill, a gobo for window light, depth of field where a reference has it. Use `mark.py` to
    lift the brand's own SVG to 3D, so the mark is the real mark.
 3. **Animate in Python,** with the easing helpers or a frame handler. Keep motion slow and settled. Pushes stay small,

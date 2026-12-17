@@ -8,7 +8,7 @@ the owner.
 
 - A render of the film: `npm run render -- <id>`, or `npm run demo -- <id>` for a first look.
 - `reference-analysis.md`, `treatment.md`, `brief.md`.
-- `GEMINI_API_KEY` or the `agy` CLI for step 3, or an owner who will listen.
+- A model that can watch for step 3 (`GEMINI_API_KEY`, `OPENAI_API_KEY`, or files you attach by hand), or an owner who will listen.
 
 ## Steps
 
@@ -16,6 +16,9 @@ the owner.
 
 ```bash
 npm run check -- <id> --picture                  # rules, assets, sync, flat or half-loaded frames
+npm run audit -- <id>                            # what a viewer trips over: small or brief type, glitches, strobing, loudness
+npm run arc -- <id>                              # the sound over time: where it is flat, missing or cut off
+npm run motion -- <id>                           # movement as stills: paths, speed, overshoot
 npm run stills -- <id> every:15 --sheet 8        # a frame every half second, as one sheet
 npm run stills -- <id> ask:0,36,72 --scale 1     # full size around the cuts you doubt
 ```
@@ -30,7 +33,7 @@ Look at every frame you pull. Check for:
 - The last frame not what the ending promises.
 - Colour not tagged BT.709. `ffprobe -show_streams` must show `color_primaries=bt709`. Untagged output reads as BT.601.
 
-Then watch a 540p copy at phone size, start to end.
+Then watch a 540p copy at phone size, start to end. Watch the first five seconds again with the sound off. If a stranger could not say what the product does, fix that before anything else.
 
 ### 2. A fresh reviewer: a new agent every round
 
@@ -54,7 +57,7 @@ reading wrong, a crest on a garment, and a fade that ended on grey.
 
 ### 3. A model that watches and listens
 
-`npm run review -- <id>` has Gemini watch and listen to the render the way the study watched the references. It acts as
+`npm run review -- <id>` has Gemini or GPT-6.3 Astra watch and listen to the render the way the study watched the references. Use the one that did not write the study. It acts as
 a blunt editor and music supervisor, with `reference-analysis.md` as the standard and `treatment.md` as the intent, and
 writes `out/<id>/review/round-N.md`. It links every time it names to a contact sheet and the nearest cut's frame sheet.
 

@@ -21,13 +21,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install ffmpeg
+      - name: Install ffmpeg and Blender
         shell: bash
         run: |
           case "$RUNNER_OS" in
-            Linux) sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg ;;
-            macOS) brew install --quiet ffmpeg ;;
-            Windows) choco install ffmpeg --yes --no-progress ;;
+            Linux) sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && sudo snap install blender --classic ;;
+            macOS) brew install --quiet ffmpeg && brew install --quiet --cask blender ;;
+            Windows) choco install ffmpeg blender --yes --no-progress ;;
           esac
       - name: Install packages
         run: npm ci
@@ -35,9 +35,11 @@ jobs:
         run: npm run typecheck
       - name: Test
         run: npm test
-      # optional tools (Blender, uv, keys) are only "limited" lines, never failures
+      # fails without Blender; uv, a GPU and keys are only "limited" lines
       - name: Doctor
         run: npm run doctor
+      - name: One small Blender frame on the CPU
+        run: npm run 3d -- cairn stack --still 41 --quick
       - name: A still of the starter film
         run: |
           npm run new -- ci-starter --name "CI Starter" --bars 9

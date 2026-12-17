@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// node tools/study/review.mjs <film> [--video path] [--round N] [--engine api|agy|app] [--model id] [--fps 24] [--clip 8] [--fresh]
-// After a render, Gemini watches and listens to the film the way the study watched the references, then acts as a blunt
+// node tools/study/review.mjs <film> [--video path] [--round N] [--engine gemini|astra|antigravity|app] [--model id] [--fps 24] [--clip 8] [--fresh]
+// After a render, a video model watches and listens to the film the way the study watched the references, then acts as a blunt
 // senior editor and music supervisor with films/<film>/reference-analysis.md as the standard and films/<film>/treatment.md
 // as the intent. Writes out/<film>/review/round-N.md. Every claim in it must be checked on frames before anyone acts.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {costOf, fmtUsd} from './cost.mjs';
-import {createEngine, DEFAULT_MODELS, pickEngine} from './gemini.mjs';
+import {createEngine, DEFAULT_MODELS, normalizeEngineName, pickEngine, scrub} from './gemini.mjs';
 import {parseTime, ensureDir, fmtTime, readText, slug, writeText} from './lib.mjs';
 import {extractAudio} from './clips.mjs';
 import {Fatal, factsText, fillPrompt, getReply, logText, relLink, watchClips} from './pipeline.mjs';
@@ -74,7 +74,7 @@ export function referenceSound(analysis, cap = 9000) {
 export async function main(argv, {say = console.log, env = process.env} = {}) {
   const {positional, flags} = parseArgs(argv);
   if (flags.help || positional.length < 1) {
-    console.log('usage: node tools/study/review.mjs <film> [--video path] [--round N] [--engine api|agy|app] [--model id] [--fps 24] [--clip 8] [--fresh]');
+    console.log('usage: node tools/study/review.mjs <film> [--video path] [--round N] [--engine gemini|astra|antigravity|app] [--model id] [--fps 24] [--clip 8] [--fresh]');
     return flags.help ? 0 : 1;
   }
   const filmName = positional[0];
@@ -92,14 +92,14 @@ export async function main(argv, {say = console.log, env = process.env} = {}) {
   const round = Number(flags.round || nextRound(reviewDir));
   const outFile = path.join(reviewDir, `round-${round}.md`);
   const opts = {clip: Number(flags.clip ?? 8), fps: Math.min(24, Number(flags.fps ?? 24)), resolution: flags.resolution || 'medium'};
-  const engineName = flags.engine || pickEngine(env);
+  const engineName = normalizeEngineName(flags.engine || pickEngine(env, {job: 'review'}));
   if (engineName === 'app' && flags.clip === undefined) opts.clip = 30;
   const model = flags.model || DEFAULT_MODELS[engineName];
   say(`Review round ${round} of "${filmName}": ${path.basename(video)}, engine ${engineName}, model ${model}`);
 
   // The render is measured and watched exactly like a reference, in its own folder per round.
   const work = path.join(reviewDir, `round-${round}-work`);
-  const engine = createEngine({name: engineName, model, workDir: work, packDir: path.join(work, 'app-pack'), env, thinkingLevel: flags.thinking || 'medium', say});
+  const engine = createEngine({name: engineName, model, workDir: work, packDir: path.join(work, 'app-pack'), env, thinkingLevel: flags.thinking || 'medium', effort: flags.thinking || 'medium', say});
   const ctx = {engine, say, fresh: !!flags.fresh, pending: [], failures: []};
   const film = {name: `${filmName}-render`, file: video, dir: work};
   let state;
@@ -170,7 +170,11 @@ export async function main(argv, {say = console.log, env = process.env} = {}) {
   writeText(outFile, doc.join('\n'));
   const u = engine.usage;
   say(`\nWrote ${path.relative(REPO, outFile)}`);
-  say(engineName === 'api' ? `Real usage: ${u.calls} calls, ${u.input} in, ${u.output} out tokens, about ${fmtUsd(costOf(model, u.input, u.output))}.` : `Real usage: ${u.calls} calls.`);
+  say(
+    engineName === 'gemini' || engineName === 'astra'
+      ? `Real usage: ${u.calls} calls, ${u.input} in, ${u.output} out tokens, about ${fmtUsd(costOf(model, u.input, u.output, {cached: u.cached || 0}))}.`
+      : `Real usage: ${u.calls} calls.`,
+  );
   return 0;
 }
 
@@ -178,7 +182,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (e) => {
-      console.error(`Error: ${String(e.message || e).replace(/AIza[0-9A-Za-z_-]{20,}/g, '[key removed]')}`);
+      console.error(`Error: ${scrub(String(e.message || e))}`);
       process.exit(1);
     },
   );

@@ -5,6 +5,8 @@ fresh reviewer found a dozen sounds 7 to 41 frames away from the picture. What f
 film's bars, effects that belong to one family, every cue placed on a frame the picture really moves on, and a mixer that
 keeps the low end steady while every important sound stays audible.
 
+Plan what should sound, and where nothing should, with [craft-sound](craft-sound.md). This page is how to make it.
+
 A coding agent cannot hear. Measure everything, and get a model that can listen (`npm run review` uses Gemini) or the
 owner to check by ear.
 
@@ -51,6 +53,7 @@ of the tool that reads it.
 ## Before starting
 
 - `timing.ts` with named events, and a treatment Sound section that gives the arrangement bar by bar.
+- For a track the owner has the rights to: `npm run beats -- song.wav` finds its tempo and bars and proposes the window to build the film on. Do this before the treatment.
 - Either `ELEVENLABS_API_KEY` in the shell and a budget, or nothing. Never put the key in a file in the repo. If it is
   missing, say so and use the sampler: the film is not blocked.
 
@@ -129,7 +132,7 @@ uv run tools/sound/inspect_sfx.py <id>              # which takes are one clean 
 Then write `"pick": [2, 3]` beside each sound you like. About 40 credits a second.
 
 **Without a key, or for any sound with no pick.** `foley.py` models it from `foley.json`: stone, paper, keys, felt, paint
-roller, wind, slap, scrape, struck metal, and any recording in `assets/samples`, in layers. Give a sound at least 3 variants
+roller, wind, slap, scrape, struck metal, plain tones and clicks, and any recording in `assets/samples`, in layers. Give a sound at least 3 variants
 if it plays more than once. Impacts come out well. Paper, wind and wet paint are the weak ones: keep them short and quiet,
 and make those first if you have credits for only a few.
 
@@ -159,7 +162,12 @@ audio again, and how far it stands out.
 
 The film plays a FLAC. An AAC encoder adds a short silence in front, and not every player takes it off.
 
-### 8. Prove the picture moves where the events say
+### 8. Look at the arc
+
+`npm run arc -- <id>` draws loudness and the low, middle and high bands over the film's events, and lists what is flat, missing, cut off or silent by accident. `--ref film.mp4` lays your
+best reference underneath. Check that the bass leaves and returns where the treatment says, and that the biggest hit has a hole in front of it.
+
+### 9. Prove the picture moves where the events say
 
 `npm run check -- <id> --picture` renders small frames just before and after every event and flags events where nothing
 changes. Fix the shot or the event until they agree. After any change to `timing.ts`, run `npm run sound` again. When a cue

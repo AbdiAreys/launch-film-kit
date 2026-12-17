@@ -1,14 +1,25 @@
-// One interface over three ways of asking Gemini: api (key in the environment), agy (Antigravity CLI, Google sign-in), app (paste packs).
-//   const engine = createEngine({name: 'api', model, workDir});
+// One interface over four ways of asking a video model: gemini (key), astra (OpenAI key), antigravity (CLI, Google
+// sign-in) and app (paste packs). Old names api and agy are still accepted.
+//   const engine = createEngine({name: 'gemini', model, workDir});
 //   const text = await engine.ask({id, label, parts, schemaHint});
-// parts: {type:'video', path, fps, resolution, layers, startOffset, endOffset} | {type:'audio', path} | {type:'image', path, label}
-//        | {type:'text', text}. Text always goes after the media.
+// parts: {type:'video', path, fps, resolution, layers, startOffset, endOffset, coverage} | {type:'audio', path}
+//        | {type:'image', path, label} | {type:'text', text}. Text always goes after the media.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {createAstraEngine} from './astra.mjs';
 import {ensureDir, mb, run, sleep as realSleep, writeText} from './lib.mjs';
 
-export const DEFAULT_MODELS = {api: 'gemini-4-hydrogen', agy: 'gemini-4-neon-medium', app: 'Gemini app'};
+export const DEFAULT_MODELS = {gemini: 'gemini-4-hydrogen', astra: 'gpt-6.3-astra', antigravity: 'gemini-4-neon-medium', app: 'ChatGPT or Gemini app'};
+
+const ENGINE_ALIASES = {gemini: 'gemini', api: 'gemini', astra: 'astra', antigravity: 'antigravity', agy: 'antigravity', app: 'app'};
+
+/** Canonical engine name the user sees: gemini, astra, antigravity or app. api and agy are old names. */
+export function normalizeEngineName(name) {
+  const n = ENGINE_ALIASES[String(name ?? '').toLowerCase()];
+  if (!n) throw new Error(`unknown engine "${name}" (use gemini, astra, antigravity or app; api and agy are old names)`);
+  return n;
+}
 export const API_BASE = 'https://generativelanguage.googleapis.com';
 export const MAX_INLINE_BYTES = 95 * 1024 * 1024; // the API refuses inline requests of 100 MB
 
@@ -27,7 +38,8 @@ export class PendingReply extends Error {
 export function scrub(text, key) {
   let s = String(text ?? '');
   if (key) s = s.split(key).join('[key removed]');
-  return s.replace(/AIza[0-9A-Za-z_-]{20,}/g, '[key removed]');
+  s = s.replace(/AIza[0-9A-Za-z_-]{20,}/g, '[key removed]');
+  return s.replace(/\bsk-[0-9A-Za-z_-]{4,}/g, '[key removed]');
 }
 
 export function onPath(cmd, env = process.env) {
@@ -36,10 +48,19 @@ export function onPath(cmd, env = process.env) {
   return dirs.some((d) => exts.some((e) => fs.existsSync(path.join(d, cmd + e))));
 }
 
-/** api if GEMINI_API_KEY is set, else agy if it is on PATH, else app. */
-export function pickEngine(env = process.env) {
-  if (env.GEMINI_API_KEY) return 'api';
-  if (onPath('agy', env)) return 'agy';
+/**
+ * With both keys set, study uses gemini (dense reading at 24 fps is cheaper) and review and watch use astra (a
+ * different model from the one that wrote the study is the fairer critic). With one key, that one. No key:
+ * antigravity if agy is on PATH, else app.
+ */
+export function pickEngine(env = process.env, {job} = {}) {
+  const gemini = Boolean(env.GEMINI_API_KEY);
+  const astra = Boolean(env.OPENAI_API_KEY);
+  if (gemini && astra) return job === 'review' || job === 'watch' ? 'astra' : 'gemini';
+  if (gemini) return 'gemini';
+  if (astra) return 'astra';
+  // the Antigravity CLI sees stills and hears nothing, so it can never answer a watch question
+  if (job !== 'watch' && onPath('agy', env)) return 'antigravity';
   return 'app';
 }
 
@@ -50,7 +71,7 @@ const MIME = {
 };
 const mimeOf = (f) => MIME[path.extname(f).toLowerCase()] || 'application/octet-stream';
 
-function orderParts(parts, schemaHint) {
+export function orderParts(parts, schemaHint) {
   const media = parts.filter((p) => p.type !== 'text');
   const text = parts.filter((p) => p.type === 'text').map((p) => p.text);
   if (schemaHint) text.push(schemaHint);
@@ -102,60 +123,63 @@ export function retryDelaySeconds(headers, bodyText) {
   return m ? Number(m[1]) : null;
 }
 
+/**
+ * POST JSON with retries on 429, 5xx and network errors. Shared by the gemini and astra engines.
+ * Returns the parsed JSON. Every error message is scrubbed of keys and cut to 600 characters.
+ */
+export async function postWithRetry({fetchImpl, url, headers, payload, apiName, key, sleep, say, maxAttempts = 6, timeoutMs = 15 * 60 * 1000}) {
+  const body = typeof payload === 'string' ? payload : JSON.stringify(payload);
+  for (let attempt = 1; ; attempt++) {
+    let r;
+    let text;
+    try {
+      r = await fetchImpl(url, {method: 'POST', headers, body, signal: AbortSignal.timeout(timeoutMs)});
+      text = await r.text();
+    } catch (e) {
+      if (attempt < maxAttempts) {
+        const wait = Math.min(60, 2 ** attempt);
+        say?.(`    network error (${scrub(e.message, key)}); retrying in ${wait}s`);
+        await sleep(wait * 1000);
+        continue;
+      }
+      throw new Error(`${apiName} network error: ${scrub(e.message, key)}`);
+    }
+    if (r.status === 429 || r.status >= 500) {
+      if (attempt >= maxAttempts) throw new Error(`${apiName} ${r.status} after ${attempt} attempts: ${scrub(text, key).slice(0, 600)}`);
+      const wait = Math.min(120, Math.max(retryDelaySeconds(r.headers, text) ?? 0, 2 ** attempt));
+      say?.(`    HTTP ${r.status}; retrying in ${Math.round(wait)}s (attempt ${attempt} of ${maxAttempts})`);
+      await sleep(wait * 1000);
+      continue;
+    }
+    if (!r.ok) throw Object.assign(new Error(`${apiName} ${r.status}: ${scrub(text, key).slice(0, 600)}`), {status: r.status});
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error(`${apiName} returned something that is not JSON: ${scrub(text, key).slice(0, 600)}`);
+    }
+  }
+}
+
 function apiEngine({model, env, baseUrl, sleep, fetchImpl, thinkingLevel, say}) {
   const key = env.GEMINI_API_KEY;
-  if (!key) throw new Error('GEMINI_API_KEY is not set (the api engine reads it from the environment only)');
+  if (!key) throw new Error('GEMINI_API_KEY is not set (the gemini engine reads it from the environment only)');
   const usage = {calls: 0, input: 0, output: 0};
   const engine = {
-    name: 'api', model, usage, concurrency: 3, canSetFps: true,
+    name: 'gemini', model, usage, concurrency: 3, canSetFps: true,
     async ask(req) {
       const body = buildApiBody(model, req.parts, {schemaHint: req.schemaHint, maxOutputTokens: req.maxOutputTokens, thinkingLevel});
-      const url = `${baseUrl}/v1beta/interactions`;
-      const payload = JSON.stringify(body);
-      const maxAttempts = 6;
-      for (let attempt = 1; ; attempt++) {
-        let r;
-        let text;
-        try {
-          r = await fetchImpl(url, {
-            method: 'POST',
-            headers: {'content-type': 'application/json', 'x-goog-api-key': key},
-            body: payload,
-            signal: AbortSignal.timeout(15 * 60 * 1000),
-          });
-          text = await r.text();
-        } catch (e) {
-          if (attempt < maxAttempts) {
-            const wait = Math.min(60, 2 ** attempt);
-            say?.(`    network error (${scrub(e.message, key)}); retrying in ${wait}s`);
-            await sleep(wait * 1000);
-            continue;
-          }
-          throw new Error(`Gemini API network error: ${scrub(e.message, key)}`);
-        }
-        if (r.status === 429 || r.status >= 500) {
-          if (attempt >= maxAttempts) throw new Error(`Gemini API ${r.status} after ${attempt} attempts: ${scrub(text, key).slice(0, 300)}`);
-          const wait = Math.min(120, Math.max(retryDelaySeconds(r.headers, text) ?? 0, 2 ** attempt));
-          say?.(`    HTTP ${r.status}; retrying in ${Math.round(wait)}s (attempt ${attempt} of ${maxAttempts})`);
-          await sleep(wait * 1000);
-          continue;
-        }
-        if (!r.ok) throw Object.assign(new Error(`Gemini API ${r.status}: ${scrub(text, key).slice(0, 600)}`), {status: r.status});
-        let res;
-        try {
-          res = JSON.parse(text);
-        } catch {
-          throw new Error(`Gemini API returned something that is not JSON: ${scrub(text, key).slice(0, 200)}`);
-        }
-        usage.calls++;
-        usage.input += res.usage?.total_input_tokens ?? 0;
-        usage.output += (res.usage?.total_output_tokens ?? 0) + (res.usage?.total_thought_tokens ?? 0);
-        engine.lastStatus = res.status;
-        if (res.status === 'failed' || res.status === 'cancelled') throw new Error(`Gemini interaction ${res.status}`);
-        const out = replyText(res);
-        if (!out) throw new Error(`Gemini returned no text (status ${res.status})`);
-        return out;
-      }
+      const res = await postWithRetry({
+        fetchImpl, url: `${baseUrl}/v1beta/interactions`, headers: {'content-type': 'application/json', 'x-goog-api-key': key},
+        payload: body, apiName: 'Gemini API', key, sleep, say,
+      });
+      usage.calls++;
+      usage.input += res.usage?.total_input_tokens ?? 0;
+      usage.output += (res.usage?.total_output_tokens ?? 0) + (res.usage?.total_thought_tokens ?? 0);
+      engine.lastStatus = res.status;
+      if (res.status === 'failed' || res.status === 'cancelled') throw new Error(`Gemini interaction ${res.status}`);
+      const out = replyText(res);
+      if (!out) throw new Error(`Gemini returned no text (status ${res.status})`);
+      return out;
     },
   };
   return engine;
@@ -171,7 +195,7 @@ function agyEngine({model, workDir, timeoutSec = 900, say}) {
     '- Answer now, in this one turn. Do not write a plan file, ask permission, run commands or edit files.\n' +
     '- Your whole reply is the answer, in the format the task asks for.\n\n--- TASK ---\n\n';
   const engine = {
-    name: 'agy', model, usage, concurrency: 1, canSetFps: false, audioSeparate: true,
+    name: 'antigravity', model, usage, concurrency: 1, canSetFps: false, audioSeparate: true,
     // One run at a time: two agy runs in parallel hung for 40+ minutes.
     ask(req) {
       const job = agyChain.then(() => runAgy(req));
@@ -234,11 +258,12 @@ function appEngine({packDir}) {
       const pack = [
         `# ${req.label || req.id}`,
         '',
-        '1. Open a NEW chat in the Gemini app (a model that can watch video and listen, with thinking on).',
-        attach.length ? `2. Attach these files:\n${attach.join('\n')}` : '2. No files to attach for this one.',
+        '1. Open a NEW chat in the ChatGPT app or Codex (pick GPT-6.3 Astra, which can watch video) or in the Gemini app',
+        '   (pick a model that can watch video and listen, with thinking on).',
+        attach.length ? `2. Attach these files (a clip that ends with a 1.5 s test slate is expected):\n${attach.join('\n')}` : '2. No files to attach for this one.',
         '3. Paste everything under the line "PROMPT" into the chat.',
         `4. Copy the whole reply and save it as: ${path.resolve(req.replyFile)}`,
-        '5. Run the same command again: finished replies are skipped and the next prompts are written.',
+        '5. Run the same command again: finished replies are checked and skipped, and the next prompts are written.',
         '',
         '---- PROMPT ----',
         '',
@@ -252,13 +277,19 @@ function appEngine({packDir}) {
   };
 }
 
-/** name: api | agy | app. opts: {model, workDir, packDir, env, baseUrl, sleep, fetchImpl, thinkingLevel, say} */
-export function createEngine({name, model, workDir = path.join(os.tmpdir(), 'study'), packDir, env = process.env, baseUrl, sleep = realSleep, fetchImpl = globalThis.fetch, thinkingLevel = 'medium', say} = {}) {
-  if (name === 'api') return apiEngine({model: model || DEFAULT_MODELS.api, env, baseUrl: baseUrl || API_BASE, sleep, fetchImpl, thinkingLevel, say});
-  if (name === 'agy') {
-    if (!onPath('agy', env)) throw new Error('agy is not on PATH (install the Antigravity CLI and sign in, or use --engine app)');
-    return agyEngine({model: model || DEFAULT_MODELS.agy, workDir, say});
+/**
+ * name: gemini (old api) | astra | antigravity (old agy) | app.
+ * opts: {model, workDir, packDir, env, baseUrl, sleep, fetchImpl, thinkingLevel, effort, say}
+ */
+export function createEngine({name, model, workDir = path.join(os.tmpdir(), 'study'), packDir, env = process.env, baseUrl, sleep = realSleep, fetchImpl = globalThis.fetch, thinkingLevel = 'medium', effort = 'medium', say} = {}) {
+  const engineName = normalizeEngineName(name);
+  if (engineName === 'gemini') return apiEngine({model: model || DEFAULT_MODELS.gemini, env, baseUrl: baseUrl || API_BASE, sleep, fetchImpl, thinkingLevel, say});
+  if (engineName === 'astra') {
+    return createAstraEngine({model: model || DEFAULT_MODELS.astra, env, baseUrl: baseUrl || undefined, sleep, fetchImpl, effort, say, workDir});
   }
-  if (name === 'app') return appEngine({packDir: packDir || path.join(workDir, 'app-pack')});
-  throw new Error(`unknown engine "${name}" (use api, agy or app)`);
+  if (engineName === 'antigravity') {
+    if (!onPath('agy', env)) throw new Error('antigravity is not on PATH (install the Antigravity CLI and sign in, or use --engine app)');
+    return agyEngine({model: model || DEFAULT_MODELS.antigravity, workDir, say});
+  }
+  return appEngine({packDir: packDir || path.join(workDir, 'app-pack')});
 }

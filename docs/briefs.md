@@ -142,7 +142,7 @@ Under 600 words. Facts with timestamps. No compliments.
 
 ## Listener (a model that can hear, one run at a time)
 
-`npm run review -- <id>` does this with Gemini. For another route, such as an `agy` session or the Gemini app, give the
+`npm run review -- <id>` does this with Gemini or GPT-6.3 Astra. For another route, such as a ChatGPT, Codex or Gemini app chat, give the
 model the mix, a reference track and the film, and ask it:
 
 ```

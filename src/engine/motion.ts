@@ -13,6 +13,8 @@ export const grid = (f: number) => Math.floor(f + 1e-6);
 
 export const ease = {
   out: Easing.bezier(0.16, 1, 0.3, 1), // arrivals
+  arrive: Easing.bezier(0.15, 0.7, 0.25, 1), // windows, cards and pull-backs over about 18 frames, as measured on the films in docs/craft-motion.md
+  travel: Easing.bezier(0.35, 0.3, 0.05, 1), // a camera that starts from rest in view, over 22 to 35 frames
   inOut: Easing.bezier(0.65, 0, 0.35, 1), // camera moves
   in: Easing.bezier(0.55, 0, 0.9, 0.3), // exits: things leave fast
   snap: Easing.bezier(0.2, 0.9, 0.1, 1), // a hard snap with a soft landing

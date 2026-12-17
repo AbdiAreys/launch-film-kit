@@ -6,9 +6,10 @@ import {
   agreement, audioTable, checkBpm, countWords, motionTable, normalizeClipLog, parseBpm, parseJsonReply, shotBoundaries, shotTable, textTable,
 } from './check.mjs';
 import {clipName, cutClip, extractAudio, planClips} from './clips.mjs';
-import {fmtTime, ensureDir, pool, probe, readText, writeJson, writeText} from './lib.mjs';
+import {fmtTime, ensureDir, pool, probe, readJson, readText, writeJson, writeText} from './lib.mjs';
 import {describeMeasure, makeClipSheets, measureFilm} from './measure.mjs';
 import {PendingReply} from './gemini.mjs';
+import {checkSlate, makeSlate, slateInstruction} from './slate.mjs';
 
 const PROMPTS = path.join(path.dirname(fileURLToPath(import.meta.url)), 'prompts');
 
@@ -19,30 +20,75 @@ export function fillPrompt(name, vars) {
 
 export class Fatal extends Error {}
 
+function slateProblem(chk) {
+  if (!chk.saw) return 'the slate code was missing or wrong';
+  if (chk.heard === false) return 'the beep count was wrong';
+  return 'the slate check failed';
+}
+
+const SLATE_RETRY_HINT =
+  'Your last reply did not prove you watched this clip to the end. Answer again and follow the slate instruction exactly: after your answer, on a last line of its own, write the SLATE line with the code you saw and the number of beeps you heard (or none).';
+
 /**
  * ctx: {engine, say, fresh, pending: [], failures: []}.
- * Returns the reply text, or null when the reply is not there yet (app engine) or the call failed (recorded in ctx.failures).
+ * Returns the reply text (with a checked SLATE line removed), or null when the reply is not there yet (app engine)
+ * or the call failed (recorded in ctx.failures). When slate is given, a reply is checked before it is accepted or saved.
  */
-export async function getReply(ctx, replyDir, {id, label, parts, schemaHint, maxOutputTokens}) {
+export async function getReply(ctx, replyDir, {id, label, parts, schemaHint, maxOutputTokens, slate}) {
   const replyFile = path.join(replyDir, `${id}.txt`);
   if (!ctx.fresh) {
     const have = readText(replyFile);
-    if (have && have.trim()) return have;
+    if (have && have.trim()) {
+      if (!slate) return have;
+      const chk = checkSlate(have, slate);
+      if (chk.ok) return chk.text;
+      const why = slateProblem(chk);
+      if (ctx.engine.name === 'app') {
+        const error = `reply file ${replyFile} is not from this clip (${why}); delete it or save the reply for this clip again`;
+        ctx.failures.push({id, error});
+        ctx.say(`    FAILED ${id}: ${error}`);
+        return null;
+      }
+      fs.renameSync(replyFile, path.join(replyDir, `${id}.bad.txt`));
+    }
   }
-  try {
-    const text = await ctx.engine.ask({id, label, parts, schemaHint, replyFile, maxOutputTokens});
-    writeText(replyFile, text);
-    return text;
-  } catch (e) {
-    if (e instanceof PendingReply) {
-      ctx.pending.push(e);
+  const asks = slate && ctx.engine.name !== 'app' ? 2 : 1;
+  for (let attempt = 1; attempt <= asks; attempt++) {
+    const attemptLabel = attempt === 1 ? label : `${label} (second try)`;
+    const attemptHint = attempt === 1 ? schemaHint : [schemaHint, SLATE_RETRY_HINT].filter(Boolean).join(' ');
+    let text;
+    try {
+      text = await ctx.engine.ask({id, label: attemptLabel, parts, schemaHint: attemptHint, replyFile, maxOutputTokens});
+    } catch (e) {
+      if (e instanceof PendingReply) {
+        ctx.pending.push(e);
+        return null;
+      }
+      if (e.status && [400, 401, 403, 404].includes(e.status)) throw new Fatal(e.message);
+      ctx.failures.push({id, error: e.message});
+      ctx.say(`    FAILED ${id}: ${e.message}`);
       return null;
     }
-    if (e.status && [400, 401, 403, 404].includes(e.status)) throw new Fatal(e.message);
-    ctx.failures.push({id, error: e.message});
-    ctx.say(`    FAILED ${id}: ${e.message}`);
+    if (!slate) {
+      writeText(replyFile, text);
+      return text;
+    }
+    const chk = checkSlate(text, slate);
+    if (chk.ok) {
+      writeText(replyFile, text);
+      return chk.text;
+    }
+    const why = slateProblem(chk);
+    if (attempt < asks) {
+      ctx.say(`    ${id}: the reply did not prove it watched the clip (${why}); asking again`);
+      continue;
+    }
+    const error = `the model did not watch the clip (${why})`;
+    ctx.failures.push({id, error});
+    ctx.say(`    FAILED ${id}: ${error}`);
     return null;
   }
+  return null;
 }
 
 const frameMs = (fps) => (1000 / fps).toFixed(1);
@@ -96,14 +142,37 @@ export async function watchClips(ctx, film, opts) {
   const state = {film, measure, clips: [], clipLogs: [], done: false, clipsDone: false};
   for (const w of measure.warnings) say(`  WARNING: ${w}`);
 
-  say('Step 2: Gemini watches');
+  say(`Step 2: ${engine.name} watches`);
   const clips = planClips(info.duration, measure.cuts, opts.clip, info.fps);
   state.clips = clips;
   const sampleFps = Math.min(opts.fps, info.fps);
   const clipDir = ensureDir(path.join(film.dir, 'clips'));
+  const useSlate = ['gemini', 'api', 'astra', 'app'].includes(engine.name);
   for (const c of clips) {
-    c.file = path.join(clipDir, clipName(c) + '.mp4');
-    await cutClip(film.file, info, c, c.file);
+    const base = clipName(c);
+    if (!useSlate) {
+      c.file = path.join(clipDir, base + '.mp4');
+      await cutClip(film.file, info, c, c.file);
+      continue;
+    }
+    const slatedFile = path.join(clipDir, `${base}-slated.mp4`);
+    const slateFile = path.join(clipDir, `${base}-slated.json`);
+    const old = readJson(slateFile);
+    const oldValid = old && typeof old.code === 'string' &&
+      (info.hasAudio ? Number.isInteger(old.beeps) : old.beeps === null);
+    if (!oldValid && fs.existsSync(slatedFile)) fs.rmSync(slatedFile, {force: true});
+    let slate;
+    if (oldValid) slate = {code: old.code, beeps: info.hasAudio ? old.beeps : null};
+    else {
+      const fresh = makeSlate();
+      slate = {code: fresh.code, beeps: info.hasAudio ? fresh.beeps : null};
+    }
+    if (!fs.existsSync(slatedFile) || fs.statSync(slatedFile).size <= 1000) {
+      await cutClip(film.file, info, c, slatedFile, {slate: {code: slate.code, beeps: slate.beeps}});
+    }
+    writeJson(slateFile, slate);
+    c.file = slatedFile;
+    c.slate = slate;
   }
   const results = await pool(clips, engine.concurrency, async (c) => {
     const id = `${clipName(c)}`;
@@ -125,8 +194,9 @@ export async function watchClips(ctx, film, opts) {
       vars.extra += '- You cannot hear the video file\'s own audio, so its sound is the separate audio file (same time axis). Fill "audio" from that file.\n';
     }
     const schemaHint = 'Reply with the JSON object only.';
-    parts.push({type: 'text', text: fillPrompt('clip', vars)});
-    let text = await getReply(ctx, replyDir, {id, label: `${film.name} ${id}: ${fmtTime(c.start, 1)}-${fmtTime(c.end, 1)}`, parts, schemaHint});
+    const clipPrompt = fillPrompt('clip', vars);
+    parts.push({type: 'text', text: c.slate ? `${clipPrompt}\n\n${slateInstruction(c.slate)}` : clipPrompt});
+    let text = await getReply(ctx, replyDir, {id, label: `${film.name} ${id}: ${fmtTime(c.start, 1)}-${fmtTime(c.end, 1)}`, parts, schemaHint, slate: c.slate});
     if (text === null) return null;
     try {
       return normalizeClipLog(parseJsonReply(text), c.start);
@@ -137,7 +207,10 @@ export async function watchClips(ctx, film, opts) {
       }
       say(`    ${id}: reply was not valid JSON (${e.message}); asking again`);
       fs.renameSync(path.join(replyDir, `${id}.txt`), path.join(replyDir, `${id}.bad.txt`));
-      text = await getReply(ctx, replyDir, {id, label: `${film.name} ${id} (second try)`, parts, schemaHint: 'Your last reply could not be parsed. Reply with ONE valid JSON object only: no prose, no code fence, no comments, no trailing commas.'});
+      text = await getReply(ctx, replyDir, {
+        id, label: `${film.name} ${id} (second try)`, parts, slate: c.slate,
+        schemaHint: 'Your last reply could not be parsed. Reply with ONE valid JSON object only: no prose, no code fence, no comments, no trailing commas.',
+      });
       try {
         return text === null ? null : normalizeClipLog(parseJsonReply(text), c.start);
       } catch (e2) {

@@ -1,5 +1,5 @@
 {
- "about": "Cairn's foley: stone, paper, paint and wood, dry and close. Nothing pitched but the pops and the metals, which sit on F, C and A.",
+ "about": "Cairn's foley: stone, paper, paint and wood, dry and close. Nothing pitched but the pops, which sit on F and C.",
  "seed": 11,
  "sounds": {
   "tap-light":  {"variants": 3, "make": "stone", "size": 0.34, "hard": 0.8, "weight": 0.25, "grit": 0.3},
@@ -57,13 +57,9 @@
                   {"make": "stone", "size": 0.2, "hard": 0.7, "weight": 0.1, "grit": 0, "bounces": 0}, {"make": "key", "weight": 0.2, "gain": -4}]},
   "scroll":     {"variants": 1, "make": "paper", "seconds": 0.34, "bright": 0.3},
 
-  "hit-slate":  {"variants": 1, "make": "stone", "size": 0.5, "hard": 0.95, "weight": 0.5, "grit": 0.3, "bounces": 0},
-  "hit-felt":   {"variants": 1, "layers": [{"make": "felt", "note": "F", "size": 0.9}, {"make": "sample", "sample": "cajon-soft-*", "tune": -2, "gain": -6}]},
-  "hit-chrome": {"variants": 1, "layers": [{"make": "sample", "sample": "anvil", "tune": 2, "length": 0.12}, {"make": "struck", "material": "chrome", "note": "C", "ring": 0.06, "gain": -14}], "eq": ["lp 4000"]},
-  "hit-clay":   {"variants": 1, "layers": [{"make": "stone", "size": 0.42, "hard": 0.7, "weight": 0.3, "grit": 0.3, "bounces": 0}, {"make": "struck", "material": "clay", "note": "A", "ring": 0.035, "gain": -4}]},
-  "hit-paper":  {"variants": 1, "layers": [{"make": "slap", "size": 0.2}, {"make": "paper", "seconds": 0.14, "bright": 0.8, "gain": -5}]},
-  "hit-brass":  {"variants": 1, "layers": [{"make": "sample", "sample": "brake-soft", "length": 0.22}, {"make": "struck", "material": "brass", "note": "F", "ring": 0.22, "gain": -9}]},
 
+  "pass":       {"variants": 4, "layers": [
+                  {"make": "wind", "seconds": 0.6, "low": 110, "high": 800, "peak": 0.35}, {"make": "sample", "sample": "ocean", "tune": -5, "length": 0.3, "gain": -8, "eq": ["hp 120", "lp 1500"]}]},
   "hop":        {"variants": 1, "make": "stone", "size": 0.12, "hard": 0.6, "weight": 0, "grit": 0.5, "bounces": 0},
   "wobble":     {"variants": 3, "make": "stone", "size": 0.24, "hard": 0.9, "weight": 0.12, "grit": 0.15, "bounces": 1},
   "lock":       {"variants": 1, "layers": [

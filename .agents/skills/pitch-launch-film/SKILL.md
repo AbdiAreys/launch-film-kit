@@ -1,0 +1,55 @@
+---
+name: pitch-launch-film
+description: Find the idea for a launch film before anything is built. Writes three film ideas that differ in kind, each with its first three seconds, one image only this product could have, and its sound. Use when starting a launch film, when a film feels generic or like a template, or when someone asks for launch video ideas or hooks. Don't use for editing or polishing a film whose idea is settled.
+---
+
+# Pitch the film
+
+A competent film with an ordinary idea is the most common way to fail, and no polish fixes it later. Viewers save films that have one idea they can say in a sentence,
+show the product at once, and contain one picture they have not seen before. They mock films that look like every other launch.
+
+## 1. Collect raw material from the product, not from other films
+
+Write these down in `films/<film>/pitch.md` before any idea:
+
+- The moment it hurts: where is the person, what are they looking at, what do they say out loud? Use words real customers used.
+- What changes in their day, as something a camera could see.
+- Ten physical things the product is like, and what each one is bad at. Strike the first three: everyone thinks of those (rockets, puzzles, light bulbs, orbs, brains).
+- What is odd about this product, its name, its mark or its makers. Odd is worth more than impressive.
+- What a rival's launch film would look like. That is now off limits.
+- Answers to the fifteen questions in [the craft guide](../../../docs/craft.md#questions-that-force-an-original-idea). Throw away every answer that would fit a rival.
+
+## 2. Write nine one-line ideas, then keep three that differ in kind
+
+Three versions of one idea is one idea. Make them differ in what carries the film. For example: an object world built by hand; the product filmed doing one task in
+one unbroken take; pure type and sound; a true document (a bill, a log, a map); a game with one rule; a place the camera travels through. The craft guide lists the seven kinds of idea that
+launch films use and when each one fails. One real job followed to its end is the safest. Make that one of the nine.
+
+For each of the three write:
+
+| | |
+| --- | --- |
+| **One sentence** | What a viewer would say to a friend. No "reimagined", no "the future of". |
+| **0 to 3 seconds** | Frame by frame, picture and sound. Something is already moving. It works muted. |
+| **The image only this product could have** | The picture people would screenshot. Where it comes in the film, and how it is built in Blender: the object, its material, the light, what moves. |
+| **The product** | Which real screen, doing which task, at which second, how large. |
+| **The sound** | One unexpected music direction, and the family the effects come from. No upbeat corporate claps, no ukulele, no generic riser and boom. |
+| **The turn** | The moment the film stops, and what it is quiet for. |
+| **The last shot** | How it answers the first one. |
+| **Why it could fail** | Honestly. |
+
+## 3. Test each one before showing it
+
+- **Swap:** put a rival's name on it. If it still works, kill it.
+- **Nameless:** say the idea without the product's name. Would anyone still know which product it is?
+- **Muted, five seconds:** could a stranger say what the product does?
+- **Template:** is any part of it the first thing a model would suggest? Kinetic word-by-word type on black, a glowing orb, a dashboard floating at an angle, logos flying into a grid.
+- **Made:** can the hard shot be built this week with the tools here? Make one ugly still of it in an hour. If the still is dull, the shot is dull.
+- **Like Cairn:** nothing with stones, trail maps or paint strokes. The example film took those.
+
+Ask a second model to attack the three (Gemini and GPT disagree usefully). Give it the product facts and the pitches, not your favourite.
+
+## 4. The owner picks
+
+Show the three with their still, say which you would make and why, and stop. A mix of two usually loses what was good in both. Write the choice and the reason in `pitch.md`,
+then go on to the treatment ([docs/03-treatment.md](../../../docs/03-treatment.md)).

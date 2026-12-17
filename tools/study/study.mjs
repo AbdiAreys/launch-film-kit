@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// node tools/study/study.mjs <film> ref1.mp4 ref2.mp4 ref3.mp4 ref4.mp4 [--engine api|agy|app] [--model id] [--fps 24] [--clip 8]
+// node tools/study/study.mjs <film> ref1.mp4 ref2.mp4 ref3.mp4 ref4.mp4 [--engine gemini|astra|antigravity|app] [--model id] [--fps 24] [--clip 8]
 //                            [--only name] [--dry-run] [--resume] [--fresh] [--resolution low|medium|high] [--thinking level]
-// Measures each reference, has Gemini watch and listen to it, checks the model against the measurements, compares the films,
+// Measures each reference, has a video model watch and listen to it, checks the model against the measurements, compares the films,
 // and writes films/<film>/reference-analysis.md. Raw material goes to out/<film>/study/ (never committed).
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {costOf, estimateStudy, fmtTokens, fmtUsd} from './cost.mjs';
-import {createEngine, DEFAULT_MODELS, pickEngine} from './gemini.mjs';
+import {createEngine, DEFAULT_MODELS, normalizeEngineName, pickEngine, scrub} from './gemini.mjs';
 import {ensureDir, fmtTime, probe, slug, writeText} from './lib.mjs';
 import {detectCuts, shotStats} from './measure.mjs';
 import {planClips} from './clips.mjs';
@@ -35,7 +35,7 @@ const WHY_FOUR =
   'Four references is the recommended number: one for pace (cut rhythm and shot length), one for type and interface, one for image and emotion, and one for sound or the direct rival in your category. Fewer leave gaps in the comparison; more repeat each other.';
 
 function usage() {
-  console.log('usage: node tools/study/study.mjs <film> ref1.mp4 ref2.mp4 ref3.mp4 ref4.mp4 [--engine api|agy|app] [--model id] [--fps 24] [--clip 8] [--only name] [--dry-run] [--resume] [--fresh] [--blind]');
+  console.log('usage: node tools/study/study.mjs <film> ref1.mp4 ref2.mp4 ref3.mp4 ref4.mp4 [--engine gemini|astra|antigravity|app] [--model id] [--fps 24] [--clip 8] [--only name] [--dry-run] [--resume] [--fresh] [--blind]');
   console.log('\n' + WHY_FOUR);
 }
 
@@ -43,9 +43,9 @@ function printEstimate(est, engineName, model, say) {
   say('\nEstimate (before any call is made):');
   est.steps.forEach((s) => say(`  ${s.name.padEnd(38)} ${String(s.calls).padStart(3)} calls  ~${fmtTokens(s.input)} in  ~${fmtTokens(s.output)} out`));
   say(`  total: ${est.calls} calls, ~${fmtTokens(est.inputTokens)} input and ~${fmtTokens(est.outputTokens)} output tokens`);
-  if (engineName === 'api') say(`  cost on ${model}: about ${fmtUsd(est.usd)}`);
-  else if (engineName === 'agy') say('  cost: no key, uses your Google account quota in the Antigravity CLI; the token figures above show how much of it');
-  else say('  cost: your Gemini app plan; nothing is billed by this tool');
+  if (engineName === 'gemini' || engineName === 'astra') say(`  cost on ${model}: about ${fmtUsd(est.usd)}`);
+  else if (engineName === 'antigravity') say('  cost: no key, uses your Google account quota in the Antigravity CLI; the token figures above show how much of it');
+  else say('  cost: your ChatGPT or Gemini app plan; nothing is billed by this tool');
 }
 
 export async function main(argv, {say = console.log, env = process.env} = {}) {
@@ -65,8 +65,7 @@ export async function main(argv, {say = console.log, env = process.env} = {}) {
   };
   if (!(opts.clip >= 2 && opts.clip <= 60)) throw new Error('--clip must be between 2 and 60 seconds');
   if (!(opts.fps > 0)) throw new Error('--fps must be above 0 and at most 24');
-  const engineName = flags.engine || pickEngine(env);
-  if (!['api', 'agy', 'app'].includes(engineName)) throw new Error(`--engine must be api, agy or app (got ${engineName})`);
+  const engineName = normalizeEngineName(flags.engine || pickEngine(env, {job: 'study'}));
   if (engineName === 'app' && flags.clip === undefined) opts.clip = 30;
   const model = flags.model || DEFAULT_MODELS[engineName];
 
@@ -100,15 +99,17 @@ export async function main(argv, {say = console.log, env = process.env} = {}) {
       if (info.fps < 23.9) say(`    WARNING: under 24 fps`);
     }
   }
-  const est = estimateStudy({films: quick, model, fps: opts.fps, clip: opts.clip, resolution: opts.resolution, compare: !flags.only});
+  const est = estimateStudy({films: quick, model, fps: opts.fps, clip: opts.clip, resolution: opts.resolution, compare: !flags.only, engine: engineName === 'astra' ? 'astra' : 'gemini'});
   printEstimate(est, engineName, model, say);
   if (flags['dry-run']) {
-    if (engineName === 'api') say('\nA key is read from GEMINI_API_KEY only when a real run starts. Nothing was sent.');
+    if (engineName === 'gemini') say('\nA key is read from GEMINI_API_KEY only when a real run starts. Nothing was sent.');
+    else if (engineName === 'astra') say('\nA key is read from OPENAI_API_KEY only when a real run starts. Nothing was sent.');
+    else say('\nNothing was sent.');
     return 0;
   }
 
   ensureDir(outRoot);
-  const engine = createEngine({name: engineName, model, workDir: outRoot, packDir: path.join(outRoot, 'app-pack'), env, thinkingLevel: flags.thinking || 'medium', say});
+  const engine = createEngine({name: engineName, model, workDir: outRoot, packDir: path.join(outRoot, 'app-pack'), env, thinkingLevel: flags.thinking || 'medium', effort: flags.thinking || 'medium', say});
   const ctx = {engine, say, fresh: !!flags.fresh, pending: [], failures: []};
   const states = [];
   try {
@@ -122,7 +123,7 @@ export async function main(argv, {say = console.log, env = process.env} = {}) {
   }
   const report = () => {
     const u = engine.usage;
-    if (engineName === 'api') say(`Real usage: ${u.calls} calls, ${u.input} input and ${u.output} output tokens, about ${fmtUsd(costOf(model, u.input, u.output))}.`);
+    if (engineName === 'gemini' || engineName === 'astra') say(`Real usage: ${u.calls} calls, ${u.input} input and ${u.output} output tokens, about ${fmtUsd(costOf(model, u.input, u.output, {cached: u.cached || 0}))}.`);
     else say(`Real usage: ${u.calls} calls, ${u.input || 'n/a'} tokens reported.`);
     say(`Run time ${((Date.now() - t0) / 60000).toFixed(1)} min.`);
   };
@@ -206,7 +207,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (e) => {
-      console.error(`Error: ${String(e.message || e).replace(/AIza[0-9A-Za-z_-]{20,}/g, '[key removed]')}`);
+      console.error(`Error: ${scrub(String(e.message || e))}`);
       process.exit(1);
     },
   );

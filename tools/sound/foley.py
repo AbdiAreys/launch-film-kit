@@ -36,6 +36,9 @@ THE MAKERS
   wind     seconds, low, high (Hz), peak 0 to 1 (where in the sound it is strongest)
   slap     size 0 to 1: a card or a board put down flat
   scrape   seconds, size 0 to 1: stone dragged on stone
+  tone     from, to (Hz), glide (s), rise (s), fall (s until it is 10 dB down), partials ([[ratio, dB], ...]), wave sine |
+           triangle: booms, pops, chimes and chords. The recipes in docs/craft-sound.md are made of it
+  click    low, high (Hz), rise (s), fall (s until it is 10 dB down): a dry tick, a tap, the edge on top of a hit
   sample   sample (a name in assets/samples, * for any), tune (semitones)
 """
 import argparse
@@ -277,6 +280,32 @@ def scrape(rng, seconds=0.35, size=0.5, **_):
 _bank = {}
 
 
+def ten_db(t, rise, fall):
+    """An envelope that takes `rise` seconds to open and is 10 dB down `fall` seconds later."""
+    return np.clip(t / max(rise, 1 / SR), 0, 1) * np.exp(-np.clip(t - rise, 0, None) / fall * np.log(10) / 2)
+
+
+def tone(rng, to=45, glide=0.06, rise=0.01, fall=0.12, partials=((1, 0),), wave='sine', **more):
+    start = more.get('from', to)
+    if wave not in ('sine', 'triangle'):
+        raise SystemExit(f'tone: no wave {wave!r}. There are: sine, triangle')
+    if min(start, to, glide, fall) <= 0:
+        raise SystemExit('tone: from, to, glide and fall are above 0')
+    t = seconds(min(12, rise + fall * 6))           # 60 dB down
+    f = start * (to / start) ** np.clip(t / glide, 0, 1)
+    x = np.zeros(len(t))
+    for ratio, level in partials:
+        ph = 2 * np.pi * np.cumsum(f * ratio) / SR
+        one = np.sin(ph) if wave == 'sine' else signal.sawtooth(ph + np.pi / 2, 0.5)
+        x += one * (f * ratio < SR * 0.42) * lin(level)
+    return x * ten_db(t, rise, fall), int(rise * SR)
+
+
+def click(rng, low=800, high=9000, rise=0.0005, fall=0.006, **_):
+    t = seconds(max(0.02, rise + fall * 6))
+    return noise(rng, len(t), low, high) * ten_db(t, rise, fall), int(rise * SR)
+
+
 def sample(rng, sample=None, tune=0, variant=0, **_):
     if not _bank:
         _bank.update(json.loads((SAMPLES / 'index.json').read_text(encoding='utf-8')))
@@ -290,7 +319,7 @@ def sample(rng, sample=None, tune=0, variant=0, **_):
 
 
 MAKERS = dict(stone=stone, struck=struck, felt=felt, key=key, paper=paper, roller=roller, wind=wind, slap=slap,
-              scrape=scrape, sample=sample)
+              scrape=scrape, tone=tone, click=click, sample=sample)
 
 
 def make(name, spec, seed, variant):

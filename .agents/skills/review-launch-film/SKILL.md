@@ -1,0 +1,44 @@
+---
+name: review-launch-film
+description: Critique a launch film like a blunt senior editor, with proof for every claim, and turn it into a fix list. Use when a film in this repo has a new render, or when someone hands over any launch video and asks what is wrong with it, why it feels cheap, whether it is ready or how it compares with others. Don't use for reviewing code or websites.
+---
+
+# Review the film
+
+Come to it fresh. If you built it, start a new agent with the reviewer brief in [docs/briefs.md](../../../docs/briefs.md) and give it no opinions.
+
+## 1. Measure
+
+```sh
+npm run check -- <film> --picture   # the source: beats, missing things, sync
+npm run audit -- <film>             # the video: type too small or too brief, glitches, strobing, contrast, loudness
+npm run arc -- <film>               # the sound over time
+npm run motion -- <film>            # movement as stills: paths, speed, overshoot
+```
+
+Audit also takes any video file, so it works on a film from outside this repo.
+
+## 2. Watch
+
+`npm run review -- <film>` has a model watch and listen against the study and the treatment. Use the engine that did NOT write the study. If you are Astra or Gemini with the film attached,
+watch it yourself three times: once muted, once with your attention only on the sound, once for the cuts.
+
+## 3. Ask these, in this order
+
+1. **Muted, first five seconds:** what is the product and who is it for? If you cannot say, nothing else matters yet.
+2. Say the film's idea in one sentence. Is it about this product, or could a rival use it?
+3. Which single picture would you send to a friend? If there is none, the film is competent and will be forgotten.
+4. Where does it rest? Where does it get loud? If energy is even, cut or hold something.
+5. Where did you feel the film waiting, and where could you not read in time?
+6. Which shot would you cut first?
+7. What looks like a template, like generated work, or like one particular reference?
+8. Where does a sound come early, late, twice, or not at all?
+9. Does any number, name, date or claim contradict `brief.md`, or change between two shots?
+
+## 4. Prove, then fix
+
+Turn each claim into a frame (`npm run stills -- <film> 372`) or a measurement before acting. Reviewers, human and model, get details wrong even when their feeling is right.
+Write down what you accepted and what you refused. Fix the idea before the shots, the shots before the polish, the picture before the sound.
+
+Stop when the owner says it is finished, or a fresh round finds nothing that survives checking. Never chase a score. More in
+[docs/08-review-loop.md](../../../docs/08-review-loop.md).

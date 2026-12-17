@@ -83,8 +83,9 @@ from CC0 recordings. Foley is stone, paper, paint and wood, dry and close. One s
 - B10: full groove.
 - B11: silence for two beats, then a riser into the next bar.
 - B12 to B15: full groove plus the melody.
-- B16 to B17: a lift: open chords, the marimba doubles the melody.
-- B18: percussion only, six hits. B19: bass and one piano line, playful.
+- B16 to B17: a lift: open chords, the marimba doubles the melody, air moving past on every beat of B17.
+- B18: the camera stops and so does the music. One low held chord, far away, and four stones for the line. This is the film's long breath.
+- B19: bass and one piano line, playful.
 - B20 to B21: stops dead on the dot (frame 1412). One chord rings to the end.
 
 -14 LUFS, true peak at or under -1 dBTP.

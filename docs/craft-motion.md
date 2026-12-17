@@ -1,0 +1,114 @@
+# Craft: motion, type and interface
+
+Curves, durations, sizes and twelve moves, from 39 launch films ([how we studied them](craft.md)). Frames are at 30 per second. Sizes are shares of frame height (H).
+The curves are in `src/engine/motion.ts`.
+
+## Three rules
+
+1. **Fast start, long soft stop, no bounce.** Type, windows and cameras never overshoot: we saw no headline bounce in 39 films. Keep overshoot to one small round object at the moment
+   it is completed, at most 7%, gone in 5 frames.
+2. **The hardest hits have no easing.** A word jumps in size in one frame. What makes it land is the slow or still stretch before it.
+3. **Stillness is part of the move.** Ten of the 22 films we timed for this stand completely still for over three seconds in total. Every landing gets a rest before the next thing starts.
+
+## Curves
+
+Tracked frame by frame on the films and fitted.
+
+| Name | Curve | Use |
+| --- | --- | --- |
+| `ease.arrive` | `.15, .7, .25, 1` over 18 frames | Anything that lands: windows, cards, a camera pulling back. Half the trip is done by frame 3 |
+| `ease.travel` | `.35, .3, .05, 1` over 22 to 35 frames | A camera that starts from rest in view |
+| `ease.out` | `.16, 1, .3, 1` over 9 to 11 frames | Words and letters rising |
+| `ease.in` | accelerates | Leaving, and diving into a hole |
+| `ease.linear` | constant | Slow drifts, full turns, and one pull-back that stops dead |
+
+Stepped motion is a choice, not a fault. Films hold poses for two or more frames on purpose: a whole film about motion runs at 12 drawings a second. Step the subject
+and keep the camera smooth.
+
+## Durations
+
+From breakdowns, checked on frames for the moves that mattered most. Use them to start, then look at your own strip.
+
+| Move | Frames | Notes |
+| --- | --- | --- |
+| Type in, by cut | 0 | The most common. One word every 3 to 15 frames |
+| Type in, rising | 9 to 11 a word, the next word 3 to 4 later | Rise of 3% H or less. A longer rise looks like a slide template |
+| Type in, from blur | 7 to 8 | |
+| Type in, typed | 20 characters a second reads as a person, 40 and up as a machine | Pause once, as if thinking |
+| Type out | 0, or 10 to 13 accelerating | Never slower than it came |
+| Card or panel in | 6 to 18 | `arrive` |
+| Punch-in on interface | 12 to 25, to 135 to 185% | Or a plain cut to 2.5 times the size |
+| Slow camera drift | 60 to 170 | Linear |
+| Whip | 4 to 8, only one or two fully blurred | The next shot is sharp at once |
+| Dive through a hole | 10 to 28 | Fastest at the cut; the next shot is already moving |
+| Cursor travel | 10 to 26 | Slightly curved path |
+| Rest before a click | 2 to 5, or 15 when the click matters | |
+| Click | 2 to 3 down, to 92 to 96% of its size | |
+| Turn of a card or phone | 14 to 20 | Full turns are linear, 43 to 60 |
+| Stagger | 2 to 4 for objects, 3 to 6 for words | Up to 14 when each row must be read |
+
+## Type
+
+| Role | Height of a capital |
+| --- | --- |
+| Quiet headline, one line | 4 to 6.5% H. About 56 px at 1080 lines, a font size near 78 |
+| One word on a beat | 16 to 66% H |
+| End wordmark | 6 to 9% H |
+| Address | 4% H or more |
+| Interface text that must be read | 2.5% H or more |
+| Labels | 2.3% H or more |
+
+- **Quiet lines have 4 to 7 words.** Beat type has one.
+- **Contrast in size does the work, not size.** A line at 10% H, a cut, then the answer at five times that.
+- Regular or Medium weight. Tight tracking, -0.01 to -0.04 em, on anything large. Open tracking only on short capitals.
+- The line stays on one centre while its words change. Recentre during a change, never after it.
+- One voice for each job: a serif that speaks, a sans that works, a mono for data. Not all three because you can.
+- Measure text with `useWidths`. A model reading a video guesses type too small, sometimes by half, so never copy a size from a breakdown.
+
+## Interface
+
+- **Show the real product, rebuilt large.** Most films do not play a raw recording. They rebuild one or two parts as clean vectors on plain ground and take away the window frame, the menus and every panel
+  not in use. `npm run capture` gives you the real thing to rebuild from or to play. Change its layout for legibility, never what it does.
+- **Enlarge far past real size,** 140 to 280%. Text under 2.5% H is texture, so treat it as texture.
+- **Flat and square for work.** Tilting a working screen is rarer than it looks and costs legibility. Tilt to arrive, then lie flat.
+- **Keep it alive on arrival:** counters still running, one row still coming in.
+- **The cursor is optional.** 16 of 39 films have none. If you use one, make it larger than life, let it enter, rest and press, and take it away.
+
+## Twelve moves
+
+Descriptions, not components. The kit ships none of them ready-made on purpose: ready-made moves would give every film the same face. R is built in Remotion, B needs Blender.
+
+1. **Hidden-cut zoom (R).** Shot A scales 1.00 to 1.10 over 8 frames, gaining speed. Cut. Shot B starts 10% short of its final size and settles with `arrive`. The target stays on one point of the
+   screen. *Ruined by* starting B at rest.
+2. **Creep, then jump (R).** Text grows slowly for 45 frames. Then one frame, five times larger, aimed at the gap between two letters, on the drop. *Ruined by* easing into the
+   jump.
+3. **Word, word, WORD (R).** 14% H for 12 frames, 51% for 8, 84% and hold. One-frame steps, three hits of growing weight. *Ruined by* a fourth step.
+4. **The sentence edits itself (R).** The old ending rolls out of a mask in 10 frames and the new one rolls in, while the rest slides to stay centred. *Ruined by* recentring
+   afterwards.
+5. **Type behind the object (B, R).** Heavy flat type, then a Blender object with alpha crossing in front of part of one letter. The strongest cheap depth there is. *Ruined by* covering a
+   whole word.
+6. **Pinned object, changing material (B).** One camera, one animation, rendered in several materials. Each cut carries on at the next frame of the same movement. Cut every 3 to 6 frames, then hold 26.
+   *Ruined by* a few pixels of drift.
+7. **Change shape in mid-air (B).** Squash, leave the floor, change while airborne, land with one squashed pose. 21 frames, with poses held for two at each end. *Ruined by*
+   smooth motion between poses, or changing while standing.
+8. **Edge-on swap (B or CSS 3D).** A phone or card turns until only its edge shows, 15 frames and gaining speed. A flat picture opens from that line over 13. *Ruined by* swapping
+   early.
+9. **Cards fuse into a line (R).** Three cards widen until they touch, flatten to 2 px, and the name rises out of the line from behind a mask. *Ruined by* text left in the cards
+   while they stretch.
+10. **Bars crush the line (R).** Two thin bars close on a sentence and cover its letters, become one block, split, and the name comes out between them. *Ruined by* fading the
+    letters.
+11. **A click breaks the picture open (B, R).** The photo turns to dots in a ring growing from the click, and the dots settle as the same scene in 3D, from the matched camera. *Ruined by* points that do not match the
+    photo's perspective.
+12. **A dot carries the news (R).** A status dot leaves one panel, arcs over 20 frames, and lands on the row it changes. The eye follows with no cursor.
+
+## Mistakes
+
+- Interface text at 1% H. It is eleven pixels tall.
+- A good move used four times.
+- Every feature given the same weight, the same size and the same speed.
+- A finger or a cursor covering the control at the moment it matters.
+- Pale grey on white, or white type over leaves.
+- Motion blur left on after the stop.
+- The whole closing line on screen for four frames.
+
+Check with `npm run motion -- <film> --shot <name>`: it lays a move out as a strip and, when one thing moves, draws its curve.

@@ -13,6 +13,7 @@ content.
 - `films/<id>/reference-analysis.md` from `npm run study`, with its transition vocabulary checked
   (`02-reference-study.md`).
 - `brief.md` and `brand/` from intake.
+- `pitch.md` with the idea the owner chose ([pitch-launch-film](../.agents/skills/pitch-launch-film/SKILL.md)). If there is none, stop and pitch first.
 
 ## Steps
 
@@ -27,7 +28,8 @@ content.
 
 ### 2. Pick the arc
 
-Adapt it to the product. Aim for an average shot of about 1 to 1.5 s, faster in montages and slower on the product.
+Adapt it to the product. Plan lengths by section, not by average: [craft-edit](craft-edit.md) has typical lengths, reading times and eight pacing plans. [craft](craft.md) has four other
+shapes for the story.
 
 | Act | Bars (of about 21) | Job |
 | --- | --- | --- |
@@ -56,7 +58,8 @@ them were lost. Show the owner a rough cut on the grid, with placeholders, befor
 
 List the moves you will use and where each one comes from: a reference, with a time from `reference-analysis.md`. The
 brand's own devices (its logo, mascot, signature line) need no reference; say they are the brand's own. Everything
-else must trace. No crossfades or dissolves unless a reference has them. The ending is however a reference ends: a
+else must trace. Take **at most two** moves from [the craft pages](craft.md), and invent **at least one** that comes from this product's idea and that you have not seen in any film:
+that is the one people will ask about. Never take an order of shots, from a reference or from Cairn. No crossfades or dissolves unless a reference has them. The ending is however a reference ends: a
 hold, a cut, or a fade, and for how long.
 
 ### 4. Fill in the template
@@ -80,7 +83,7 @@ The owner's rules from brief.md, word for word.
 - Grounds and palette in hex, and what each colour may be used for (and may not).
 - Type per role, with sizes as a share of frame height. Thesis type at 8% of the short side or more.
 - Grain, corner radii, the brand device, how product UI is shown.
-- 3D: materials, light direction and softness, depth of field.
+- 3D (Blender, required): the objects, their materials, light direction and softness, depth of field.
 - People: how photos are treated.
 
 ## Moves (only these)
@@ -118,7 +121,11 @@ every problem it reports before anyone builds. `npm run check` runs it too.
 
 ## Gate
 
-The owner approves the treatment, or pre-authorised you and the treatment follows every rule in `brief.md`. Every move
+The film's idea fits in one sentence. Read the first five seconds of the shot list to someone who knows nothing about the product: they can say what it does. The plan says where the
+film rests and what the loudest moment is.
+
+The owner approves the treatment, or pre-authorised you and the treatment follows every rule in `brief.md`. At least
+the shot that carries the idea is built in Blender. Every move
 in the vocabulary has a reference time or is named as the brand's own. `timing.ts` has no timing problems.
 
 ## Common mistakes

@@ -51,9 +51,9 @@ It lists what is missing and what each missing thing costs you. Fix or swap ever
 | Needed | For | Without it |
 | --- | --- | --- |
 | Node 22.18 or newer, ffmpeg and ffprobe, installed dependencies, a browser Remotion can start | everything | stop |
+| Blender 4.2 or newer (free) | the 3D in every film | stop and install it |
 | `uv` | sound and photo tools | those steps cannot run |
-| Blender 4.2 or newer | 3D shots | use flat 2.5D stand-ins and say so in the treatment |
-| `GEMINI_API_KEY` (free works) or the `agy` CLI | study, review | the `app` engine: paste prompts into the Gemini app |
+| `GEMINI_API_KEY` (free works) or `OPENAI_API_KEY` | study, watch, review | the `app` engine: attach clips by hand in ChatGPT, Codex or the Gemini app |
 | `ELEVENLABS_API_KEY` (paid plan for commercial use) | music, foley | the bundled CC0 sampler (`07-sound.md`) |
 | `UNSPLASH_ACCESS_KEY` (free) | photo search | download photos by hand |
 
@@ -70,7 +70,7 @@ was unset in one shell and a connector was down in the other, and nobody looked 
   maximum and slowed a render to 0.2 to 0.4 frames a second, against about 1 with full power. Keep normal process
   priority (below normal halved the speed). Stay plugged in.
 - **macOS:** turn Low Power Mode off (`pmset -g` shows it). Blender uses Metal. The first film has no Mac timings, so
-  render one test frame of your heaviest 3D shot before you promise a date, and plan fewer samples or more 2.5D shots.
+  render one test frame of your heaviest 3D shot before you promise a date, and plan fewer samples or fewer, shorter 3D shots.
 - **Linux:** `powerprofilesctl set performance`.
 - **A laptop GPU at its thermal limit** (about 87 C on the RTX laptop part of the first film): turn CPU boost off while
   plugged in. That took the GPU to 78 to 80 C and raised its clock. Capping power changed nothing.
@@ -85,7 +85,9 @@ Take defaults, write each one into `brief.md` as an assumption, and carry on: 16
 brands, phone-size deliverables. Default budget: up to 15,000 ElevenLabs credits and $0 for everything else. A missing
 key is no reason to guess. Build everything else and leave that step for the owner.
 
-- **No UI code:** design the two to four key screens as Remotion stills in `films/<id>/ui/` before round 1 (about an
+- **A running product or site:** `npm run capture -- look <url> --film <id>` brings in its colours, fonts and logo, and `play` records real interactions. Viewers complain
+  most when the product is missing or unclear, so this comes before any drawing.
+- **No product to open:** design the two to four key screens as Remotion stills in `films/<id>/ui/` before round 1 (about an
   hour). The owner signs them off, or they go into `brief.md` as an assumption.
 - **No final logo or wordmark:** set a provisional typeset wordmark, mark it open in `brief.md`, and ask for a
   reference. Five blind wordmark rounds on the first film were all rejected. The owner's reference video fixed it in

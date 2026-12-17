@@ -1,5 +1,5 @@
 {
- "about": "Cairn's effects as ElevenLabs prompts, under the same names as foley.json, so either can fill a cue. A prompt is one object, one action, the material, then 'close, dry'. Listen, measure with inspect_sfx.py, then write the takes to use as \"pick\": [1, 3]. A sound without a pick is modelled from foley.json. Keys, pops and the metals stay modelled: they need many matched variants, or a note.",
+ "about": "Cairn's effects as ElevenLabs prompts, under the same names as foley.json, so either can fill a cue. A prompt is one object, one action, the material, then 'close, dry'. Listen, measure with inspect_sfx.py, then write the takes to use as \"pick\": [1, 3]. A sound without a pick is modelled from foley.json. Keys and pops stay modelled: they need many matched variants, or a note.",
  "model": "eleven_text_to_sound_v3", "takes": 3, "influence": 0.5, "seconds": 0.8,
  "sounds": {
   "tap-light":  {"prompt": "a small smooth river pebble set down once on a flat slate, one light dry click, close, dry", "seconds": 0.5},
@@ -18,9 +18,6 @@
   "card":       {"prompt": "a thick card slapped flat onto a limestone desk with the palm, one firm slap with a low knock, close, dry", "seconds": 0.7},
   "tick":       {"prompt": "a small wooden peg pressed into a wooden board, one short soft click, close, dry", "seconds": 0.5},
   "scroll":     {"prompt": "a single sheet of paper slid slowly across a desk, one soft airy swish, close, dry", "seconds": 0.6},
-  "hit-slate":  {"prompt": "a slate tile tapped once with a knuckle of stone, one dry hard knock, close, dry", "seconds": 0.5},
-  "hit-felt":   {"prompt": "a wool felt ball dropped onto a felt-covered table, one soft muffled thud, close, dry", "seconds": 0.5},
-  "hit-paper":  {"prompt": "a stiff sheet of card flicked once with a finger, one crisp short snap, close, dry", "seconds": 0.5},
   "hop":        {"prompt": "a tiny pebble skipping once off a rock, one very small dry tick, close, dry", "seconds": 0.5},
   "wobble":     {"prompt": "one balanced stone rocking once against another, a single small hollow click, close, dry", "seconds": 0.5, "takes": 4},
   "lock":       {"prompt": "a stone settling firmly into place on a stack, one low solid clunk, close, dry", "seconds": 0.6},
