@@ -1,0 +1,39 @@
+{
+ "about": "Hush's score. Bars 1-2 are a quiet, high, warm pad under the banners from frame 1, thinned and raised a little as they speed up. One low felt-piano note and a soft sub land on sweep.name, and from bar 4 a slow, warm, sparse two-chord figure (Dm9 / Bbmaj9) on felt piano and a soft cello pad, with a very soft kick from bar 7. A hole of silence before sweep.name includes the 18 frames of black. Everything stops on end.word except the pad and the last chord, which ring out.",
+ "bpm": 100, "bars": 13, "seed": 7, "swing": 0.12, "kick": "kick",
+
+ "chords": {"1": "Dm9", "2": "Bbmaj9", "4": "Dm9", "5": "Bbmaj9", "6": "Dm9", "7": "Bbmaj9", "8": "Dm9", "9": "Bbmaj9", "10": "Dm9", "11": "Bbmaj9", "12": "Dm9", "13": "Dm9"},
+ "voicings": {"Dm9": "D2 : F3 A3 C4 E4", "Bbmaj9": "Bb1 : F3 A3 C4 D4"},
+
+ "tracks": {
+  "open": {"instrument": "cello-pad", "gain": 0, "velocity": 0.6, "human": [0, 0], "width": 0.85, "eq": ["lp 1500"], "sends": {"plate": -18, "studio": -20},
+   "play": {"1-2": "[@]/16"}},
+
+  "name": {"instrument": "felt-piano", "gain": -3, "velocity": 0.62, "human": [0, 0], "strum": 6, "spread": 0.3, "width": 0.6,
+   "eq": ["hp 45", "bell 300 -2 0.8"], "sends": {"room": -15, "plate": -16},
+   "on": {"sweep.name": "D2/16~"}},
+  "sub": {"instrument": "cello-pad", "gain": -10, "velocity": 0.68, "human": [0, 0], "width": 0.3, "eq": ["hp 30", "lp 150"], "sends": {"plate": -22},
+   "on": {"sweep.name": "[D2]/8~"}},
+
+  "piano": {"instrument": "felt-piano", "gain": -8, "pan": -0.12, "velocity": 0.52, "human": [10, 0.08], "strum": 14, "late": 8, "spread": 0.35, "width": 0.55, "duck": 2.5,
+   "eq": ["hp 120", "bell 380 -2 0.8"], "sends": {"room": -15, "plate": -20},
+   "play": {"4-11": "R/4 @2/4 @3/4 @4/4"}},
+  "kick": {"instrument": "soft-kick", "gain": -12, "velocity": 0.42, "human": [3, 0.03], "eq": ["lp 900"], "sends": {"room": -26},
+   "play": {"7-11": "o.......o......."}},
+  "pad": {"instrument": "cello-pad", "gain": -18, "velocity": 0.60, "human": [0, 0], "width": 0.9, "eq": ["hp 45", "lp 1100"], "sends": {"plate": -16},
+   "play": {"4-13": "[R @]/16"}},
+  "last": {"instrument": "felt-piano", "gain": -4, "velocity": 0.62, "human": [0, 0], "strum": 22, "spread": 0.4, "width": 0.7,
+   "eq": ["hp 55", "bell 320 -1 0.8"], "sends": {"room": -14, "plate": -15},
+   "on": {"end.word": "[D2 A2 D3 F3 A3 C4 E4]/24~"}}
+ },
+
+ "rides": [
+  {"track": "open", "what": "gain", "points": [["1:1", -12], ["2:1", -9], ["2:4", -6]]},
+  {"track": "open", "what": "highpass", "points": [["1:1", 170], ["2:1", 230], ["2:4.5", 380]]}
+ ],
+ "stops": [
+  {"at": "sweep.lock", "until": "sweep.name", "tail": 0.05},
+  {"at": "end.word", "tail": 0.5, "except": ["pad", "last"]}
+ ],
+ "master": {"lufs": -16, "glue": 1.5, "drive": 1.5, "eq": ["bell 250 1 0.7", "high 4200 2.5"]}
+}

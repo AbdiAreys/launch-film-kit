@@ -1,0 +1,37 @@
+{
+ "about": "Which sound plays on which picture event. Lists are dealt out over the matching events in order and start again when they run out. Events that make no sound are under silent with a reason.",
+ "bed": {"lufs": -16},
+ "cues": [
+  {"on": "wrong.enter", "play": "enter-clack", "level": -5, "class": "hero", "room": -11},
+  {"on": "wrong.flash", "play": "flash-impact", "level": -5, "class": "hero", "room": -10},
+
+  {"on": "fork.keys.*", "play": "key", "level": [-22, -25, -23, -26, -24, -22.5, -25.5, -23.5, -26.5, -24.5, -22.8, -25.2], "pan": [-0.14, 0.08, -0.04, 0.12, -0.1, 0.04, 0.1, -0.08, 0.06, -0.12], "class": "key", "room": -18},
+  {"on": "fork.enter", "play": "return", "level": -7, "class": "hero", "room": -13},
+  {"on": "fork.out.0", "play": "soft-tick", "level": -15, "pan": -0.2, "class": "secondary", "room": -15},
+
+  {"on": "plates.detach", "play": "metal-slide", "level": -10, "pan": -0.1, "class": "hero", "room": -13},
+  {"on": "plates.delta.*", "play": "plate-drop", "level": [-4, -3], "pan": [-0.12, -0.08], "class": "hero", "room": -10},
+  {"on": "plates.tether", "play": "metal-zip", "level": -12, "pan": 0.18, "class": "hero", "room": -14},
+
+  {"on": "break.keys.*", "play": "key", "level": [-22, -25, -23, -26, -24, -22.5, -25.5, -23.5, -26.5, -24.5, -22.8, -25.2], "pan": [-0.14, 0.08, -0.04, 0.12, -0.1, 0.04, 0.1, -0.08, 0.06, -0.12], "class": "key", "room": -18},
+  {"on": "break.enter.*", "play": "return", "level": [-7, -7, -7], "pan": [0.06, -0.04, 0.08], "class": "hero", "room": -13},
+  {"on": "break.fail", "play": "fail-buzz", "level": -5, "class": "hero", "room": -12},
+  {"on": "break.reset", "play": "rev-swish", "level": -7, "class": "hero", "room": -14, "offset_ms": -180, "why": "the swish rises into the reset frame and ends on it"},
+  {"on": "break.pass", "play": "pass-chime", "level": -4, "class": "hero", "room": -12},
+
+  {"on": "merge.commit.*", "play": "tick-bright", "level": [-14, -13], "pan": [-0.25, 0.25], "class": "secondary", "room": -15},
+  {"on": "merge.merge", "play": "click-firm", "level": -8, "class": "hero", "room": -13},
+
+  {"on": "end.word", "play": "final-hit", "level": -4, "class": "hero", "room": -11}
+ ],
+ "silent": {
+  "wrong.out.*": "the two printed rows arrive inside the opening pad under the terminal; the terminal's one event is the enter clack",
+  "wrong.word.*": "the orange flash is one full-screen cut, not a separate full-screen cut for each word: the flash impact carries the frame and both words stay silent",
+  "fork.out.[12]": "the three output rows are one group printed on consecutive beats: one soft tick on the first row carries them",
+  "break.deleted": "two printed lines of the first command result (DELETE 412,890 then the failing tests) are one group: the fail buzz on break.fail carries both",
+  "merge.draw": "the prod line draws as one move; the first tick lands on the branch",
+  "merge.branch": "the branch line and its pointer are one move; the commits and the merge carry the ticks",
+  "merge.label": "a label printed under the join: text, not an event the ear needs",
+  "end.line": "the tagline is silent: the last downbeat rings and the frame holds"
+ }
+}

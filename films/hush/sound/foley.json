@@ -1,0 +1,35 @@
+{
+ "about": "Hush's foley: soft buzz/tick banners, a fast swish and small click, felt slides, a warm low thump with air, tiny secondary ticks, one clear chime, soft paper/pop lines and a short scratch. Rounded and close, never harsh.",
+ "seed": 9,
+ "sounds": {
+  "banner": {"variants": 6, "layers": [
+               {"make": "tone", "from": 210, "to": 150, "glide": 0.025, "rise": 0.002, "fall": 0.022, "partials": [[1, 0], [2, -8], [3, -15]]},
+               {"make": "click", "low": 800, "high": 3800, "rise": 0.0008, "fall": 0.004, "gain": -12, "delay": 0.001}]},
+  "swish": {"variants": 1, "layers": [
+              {"make": "wind", "seconds": 0.34, "low": 180, "high": 3200, "peak": 0.28},
+              {"make": "sample", "sample": "ocean", "tune": 3, "length": 0.18, "gain": -12, "eq": ["hp 300", "lp 3000"], "delay": 0.02}]},
+  "lock-click": {"variants": 1, "layers": [
+                   {"make": "click", "low": 1100, "high": 5200, "rise": 0.0008, "fall": 0.009},
+                   {"make": "tone", "from": 260, "to": 200, "glide": 0.02, "rise": 0.002, "fall": 0.018, "gain": -14}]},
+  "slide": {"variants": 4, "layers": [
+              {"make": "paper", "seconds": 0.16, "bright": 0.28},
+              {"make": "wind", "seconds": 0.20, "low": 220, "high": 1300, "peak": 0.4, "gain": -7}]},
+  "open-thump": {"variants": 1, "layers": [
+                   {"make": "tone", "from": 110, "to": 48, "glide": 0.07, "rise": 0.010, "fall": 0.32, "partials": [[1, 0], [2, -9], [3, -15]]},
+                   {"make": "tone", "from": 184, "to": 148, "glide": 0.06, "rise": 0.008, "fall": 0.14, "gain": -11},
+                   {"make": "click", "low": 400, "high": 2600, "fall": 0.012, "gain": -22, "delay": 0.003},
+                   {"make": "wind", "seconds": 0.45, "low": 160, "high": 1100, "peak": 0.2, "gain": -17, "delay": 0.01}]},
+  "tick-soft": {"variants": 4, "layers": [
+                  {"make": "click", "low": 1400, "high": 5200, "rise": 0.0006, "fall": 0.0045},
+                  {"make": "tone", "from": 520, "to": 480, "glide": 0.02, "rise": 0.001, "fall": 0.012, "gain": -18}]},
+  "chime": {"variants": 1, "layers": [
+              {"make": "tone", "from": 880, "to": 880, "glide": 0.5, "rise": 0.004, "fall": 0.55, "partials": [[1, 0], [2.01, -11], [3.02, -19], [4.2, -27]]},
+              {"make": "click", "low": 2400, "high": 10000, "rise": 0.0006, "fall": 0.003, "gain": -25, "delay": 0.001}]},
+  "digest-pop": {"variants": 6, "layers": [
+                   {"make": "felt", "note": "A", "size": 0.32},
+                   {"make": "paper", "seconds": 0.06, "bright": 0.25, "gain": -12, "delay": 0.002}]},
+  "strike": {"variants": 1, "layers": [
+               {"make": "scrape", "seconds": 0.11, "size": 0.12},
+               {"make": "paper", "seconds": 0.09, "bright": 0.6, "gain": -9, "delay": 0.001}]}
+ }
+}

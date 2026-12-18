@@ -3,10 +3,10 @@
 The code, the guides, the 3D scenes and their rendered frames, and Cairn's design are under the [MIT licence](LICENSE).
 The things below belong to other people and keep their own licence.
 
-## Photographs in the example film
+## Photographs in the example films
 
-From Unsplash, under the [Unsplash licence](https://unsplash.com/license), not MIT. They are here so that the example
-renders as it should. Do not resell them, do not collect them into a photo service, and replace them in your own film.
+From Unsplash, under the [Unsplash licence](https://unsplash.com/license), not MIT. They are here so that the examples
+render as they should. Do not resell them, do not collect them into a photo service, and replace them in your own film.
 
 | File | Photographer | Photo |
 | --- | --- | --- |
@@ -15,9 +15,19 @@ renders as it should. Do not resell them, do not collect them into a photo servi
 
 The person was cut out and made black and white, and does not know, use or endorse Cairn, which does not exist.
 
-## Fonts in the example film
+| File | Photographer | Photo |
+| --- | --- | --- |
+| `public/larder/photos/eggs.jpg` | [Leilani Angel](https://unsplash.com/@leilaniangel) | [GsA431IyQFw](https://unsplash.com/photos/three-white-eggs-GsA431IyQFw) |
+| `public/larder/photos/lemon.jpg` | [Moritz Nie](https://unsplash.com/@mo_jito) | [7WAGthfGJ9w](https://unsplash.com/photos/yellow-lemon-fruit-on-white-surface-7WAGthfGJ9w) |
+| `public/larder/photos/rice.jpg` | [Mehmet Keskin](https://unsplash.com/@keskinlerinmehmet) | [3zplOwmV6v0](https://unsplash.com/photos/a-bowl-of-rice-on-a-white-background-3zplOwmV6v0) |
+| `public/larder/photos/spinach.jpg` | [Kwang Javier](https://unsplash.com/@kwangjavier) | [qcRMfoIWxRo](https://unsplash.com/photos/green-leaf-on-white-surface-qcRMfoIWxRo) |
 
-Familjen Grotesk, Inter, Geist Mono and Source Serif 4, all under the SIL Open Font License 1.1. No font file is in this
+Larder does not exist either; the photographers and Unsplash have nothing to do with it.
+
+## Fonts in the example films
+
+Cairn: Familjen Grotesk, Inter, Geist Mono and Source Serif 4. Hush: Sora and Inter. Forkbase: Space Grotesk
+and JetBrains Mono. Larder: Fraunces and DM Sans. All under the SIL Open Font License 1.1. No font file is in this
 repository: Remotion loads them from Google Fonts when it renders.
 
 ## Sound

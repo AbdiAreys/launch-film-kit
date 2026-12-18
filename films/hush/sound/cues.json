@@ -1,0 +1,48 @@
+{
+ "about": "Which sound plays on which picture event. A cue names an event from timing.ts, never a frame. Lists are dealt out over the matching events in order and start again when they run out.",
+ "bed": {"lufs": -16},
+ "space": "studio",
+ "master": {"lufs": -14, "ceiling": -1.6, "fade": 0.25},
+ "bus": {"glue": 1.2, "drive": 1.5, "clip": 1.5},
+ "cues": [
+  {"on": ["calm.banner.0", "calm.banner.3", "calm.banner.5", "calm.banner.9", "calm.banner.13", "calm.banner.17", "calm.banner.21", "calm.banner.23"],
+   "play": "banner",
+   "level": [-20, -18, -21, -17, -20, -16, -19, -14],
+   "pan": [-0.45, 0.4, -0.3, 0.35, -0.5, 0.25, -0.35, 0.4],
+   "class": "texture", "room": -15},
+
+  {"on": "sweep.sweep", "play": "swish", "level": -8, "pan": 0, "class": "hero", "room": -13},
+  {"on": "sweep.lock", "play": "lock-click", "level": -13, "pan": 0, "class": "secondary"},
+
+  {"on": "slots.slide.*", "play": "slide", "level": [-15, -14, -15, -14, -15, -14, -13, -14], "pan": [-0.5, -0.4, -0.32, -0.4, -0.26, -0.34, -0.22, -0.3], "class": "texture", "room": -17},
+  {"on": "slots.open", "play": "open-thump", "level": -6, "pan": 0, "class": "hero", "room": -12},
+
+  {"on": "phone.tick.*", "play": "tick-soft", "level": [-19, -18, -19, -17], "pan": [0, 0.05, 0, -0.05], "class": "secondary", "room": -16},
+  {"on": "phone.jump", "play": "chime", "level": -5, "pan": 0, "class": "hero", "room": -11},
+
+  {"on": "digest.land.*", "play": "digest-pop", "level": [-15, -14, -14, -15, -14, -13], "pan": [-0.2, 0.1, -0.1, 0.2, 0.05, 0], "class": "secondary", "room": -15},
+  {"on": "digest.strike", "play": "strike", "level": -15, "pan": 0.1, "class": "secondary", "room": -18}
+ ],
+ "silent": {
+  "calm.banner.1": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.2": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.4": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.6": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.7": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.8": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.10": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.11": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.12": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.14": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.15": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.16": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.18": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.19": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.20": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "calm.banner.22": "thinned: the pad carries the build, only 8 of the 24 banner landings are marked",
+  "sweep.black": "18 frames of true silence after the lock click; nothing sounds in the black",
+  "sweep.name": "its one low felt-piano note and soft sub are written in score.json on this event (tracks name and sub), not in foley",
+  "end.word": "the last chord in score.json lands on this event (track last) with the pad ringing out, not a foley cue",
+  "end.line": "the amber line only rises; the last chord and pad ring out, and nothing else sounds"
+ }
+}

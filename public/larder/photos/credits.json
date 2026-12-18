@@ -1,0 +1,38 @@
+{
+  "film": "larder",
+  "note": "Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.",
+  "photos": {
+    "eggs": {
+      "file": "eggs.jpg",
+      "source": "Unsplash",
+      "photographer": "Leilani Angel",
+      "photographer_url": "https://unsplash.com/@leilaniangel",
+      "photo_url": "https://unsplash.com/photos/three-white-eggs-GsA431IyQFw",
+      "unsplash_id": "GsA431IyQFw"
+    },
+    "lemon": {
+      "file": "lemon.jpg",
+      "source": "Unsplash",
+      "photographer": "Moritz Nie",
+      "photographer_url": "https://unsplash.com/@mo_jito",
+      "photo_url": "https://unsplash.com/photos/yellow-lemon-fruit-on-white-surface-7WAGthfGJ9w",
+      "unsplash_id": "7WAGthfGJ9w"
+    },
+    "rice": {
+      "file": "rice.jpg",
+      "source": "Unsplash",
+      "photographer": "Mehmet Keskin",
+      "photographer_url": "https://unsplash.com/@keskinlerinmehmet",
+      "photo_url": "https://unsplash.com/photos/a-bowl-of-rice-on-a-white-background-3zplOwmV6v0",
+      "unsplash_id": "3zplOwmV6v0"
+    },
+    "spinach": {
+      "file": "spinach.jpg",
+      "source": "Unsplash",
+      "photographer": "Kwang Javier",
+      "photographer_url": "https://unsplash.com/@kwangjavier",
+      "photo_url": "https://unsplash.com/photos/green-leaf-on-white-surface-qcRMfoIWxRo",
+      "unsplash_id": "qcRMfoIWxRo"
+    }
+  }
+}

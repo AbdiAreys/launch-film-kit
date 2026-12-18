@@ -1,0 +1,59 @@
+{
+ "about": "Forkbase's score. A quiet high-passed pad runs under the production terminal from frame 1; bass and drums are held for the flash at bar 1 beat 4. From bar 3: kick on 1 and 3, short hats, a tight dry bass on the chord root. Bars 5-7 drop to hats only under the plates shot. Bars 8-10 bring the beat back for break/fix/pass. Bars 11-13 add a light marimba chime motif that follows the chords. Bars 14-16 are empty: the score stops on end.word, which the foley hits as the last downbeat.",
+ "bpm": 120, "bars": 16, "seed": 7, "swing": 0.0, "kick": "kick",
+
+ "chords": {
+  "1": "Dm9", "2": "Dm9",
+  "3": "Dm9", "4": "Dm9",
+  "8": "Dm9", "9": "Bbmaj9", "10": "Fmaj9",
+  "11": "Bbmaj9", "12": "Fmaj9", "13": "C9sus"
+ },
+ "voicings": {
+  "Dm9": "D2 : F3 A3 C4 E4",
+  "Bbmaj9": "Bb1 : F3 A3 C4 D4",
+  "Fmaj9": "F1 : E3 G3 A3 C4",
+  "C9sus": "C2 : F3 G3 Bb3 D4"
+ },
+
+ "tracks": {
+  "pad": {"instrument": "cello-pad", "gain": -10, "velocity": 0.64, "human": [0, 0], "width": 0.5, "eq": ["hp 180", "lp 2600"], "sends": {"plate": -16},
+   "play": {"1": "[F3 A3 C4 E4]/16", "2": "[D3 F3 A3 C4]/16"}},
+  "kick": {"instrument": "kick", "gain": 1.5, "drive": 4, "velocity": 0.74, "human": [1, 0.03], "sends": {"room": -24},
+   "play": {
+    "1": "............X...",
+    "2": "X.......X.......",
+    "3-4": ["X.......X.......", "X.......X......."],
+    "8-10": ["X.......X.......", "X.......X.......", "X.......X......."],
+    "11-13": ["X.......X.......", "X.......X.....o.", "X.......X......."]}},
+  "hat": {"instrument": "hat", "gain": -14, "pan": 0.3, "velocity": 0.58, "human": [3, 0.05], "sends": {"room": -23},
+   "play": {
+    "1": "............x.x.",
+    "2": "x.x.x.x.x.x.x.o.",
+    "3-4": ["x.x.x.x.x.x.x.x.", "x.x.x.o.x.x.x.o."],
+    "5-7": ["x.x.x.x.x.x.x.x.", "x.x.xox.x.x.xox.", "x.o.x.x.x.o.x.x."],
+    "8-10": ["x.x.x.x.x.x.x.x.", "x.x.x.x.x.x.xox.", "x.x.x.x.x.x.x.x."],
+    "11-13": ["x.x.x.x.x.x.x.o.", "x.x.x.x.x.x.xox.", "x.x.x.x.x.x.o.x."]}},
+  "bass": {"instrument": "round-bass", "gain": -2, "velocity": 0.72, "human": [2, 0.03], "late": 2, "drive": 4, "duck": 3, "eq": ["hp 35", "bell 700 -2 0.8"], "sends": {"room": -23},
+   "play": {
+    "1": "./12 R/4?",
+    "2": "R/2? R/2 ./2 R/2 R/2? R/2 ./2 R/2",
+    "3": "R/2? R/2 ./2 R/2 R/2? R/2 ./2 R/2",
+    "4": "R/2? R/2 ./2 R/2 R/2? R/2 ./2 R+/2",
+    "8": "R/2! R/2 ./2 R/2 R/2? R/2 ./2 R/2",
+    "9": "R/2! ./2 R/2 R/2 R/2? ./2 R/2 R+/2",
+    "10": "R/2! R/2 ./2 R/2 R/2? R/2 R/2 ./2",
+    "11": "R/2! R/2 ./2 R/2 R/2? R/2 ./2 R/2",
+    "12": "R/2! ./2 R/2 R/2 R/2? R/2 R+/2 ./2",
+    "13": "R/2! R/2 ./2 R/2 R/2? ./2 R/2 R/2"}},
+  "chime": {"instrument": "marimba", "gain": -12, "pan": -0.15, "velocity": 0.62, "human": [6, 0.07], "width": 0.4, "eq": ["hp 250", "bell 1800 2 0.8", "high 5000 2"], "sends": {"room": -15, "plate": -24},
+   "play": {
+    "11": "D5/2 A5/2 F5/2 A5/2 D6/2 A5/2 F5/4",
+    "12": "C5/2 G5/2 E5/2 G5/2 C6/2 G5/2 E5/4",
+    "13": "D5/2 G5/2 Bb5/2 G5/2 D6/2 Bb5/2 G5/4"}}
+ },
+
+ "stops": [
+  {"at": "end.word", "tail": 0.16}
+ ],
+ "master": {"lufs": -16, "glue": 2, "drive": 2, "eq": ["bell 2200 1.2 0.8", "high 6500 2"], "breathe": 2}
+}
