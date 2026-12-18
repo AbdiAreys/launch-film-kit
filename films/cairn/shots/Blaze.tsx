@@ -2,7 +2,8 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {ease, ramp} from '../../../src/engine/motion';
 import {Paint} from '../../../src/engine/Paint';
-import {Contours, Ground, Say} from '../kit';
+import {Beat} from '../../../src/engine/type';
+import {Contours, Ground, say} from '../kit';
 import {C, W} from '../theme';
 import {T} from '../timing';
 
@@ -36,7 +37,8 @@ export const Blaze: React.FC = () => {
           <Paint w={W + 520} h={BAND} p={ramp(f, at - 1, at + 9, ease.inOut)} color={C.blaze} seed={31 + i * 7} ragged={0.34} bristles={64} />
         </div>
       ))}
-      <Say words={['Found.']} land={[E.word]} size={430} y={682} weight={0} color={C.slate} />
+      {/* the word is cut in on the beat after the paint: no move, it is simply there */}
+      <Beat words={['Found.']} at={[E.word]} style={say(430, {weight: 600})} x={W / 2} y={682} />
     </Ground>
   );
 };

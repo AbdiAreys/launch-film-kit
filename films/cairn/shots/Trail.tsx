@@ -1,8 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {useWidths} from '../../../src/engine/measure';
-import {clamp01, knock} from '../../../src/engine/motion';
-import {Say, Word} from '../kit';
+import {clamp01} from '../../../src/engine/motion';
+import {Line} from '../../../src/engine/type';
+import {Word, say} from '../kit';
 import {C, SAY_TRACK, Shot3D, UI, W, sayFont, side} from '../theme';
 import {T} from '../timing';
 import {TRAIL} from '../ui/story';
@@ -45,9 +46,7 @@ export const Trail: React.FC = () => {
             </div>
           );
         })}
-      <div style={{position: 'absolute', inset: 0, transform: `translateY(${knock(f, line[2], 2.4, 6) * 3}px)`}}>
-        <Say words={['Nobody', 'gets', 'lost', 'twice.']} land={line} size={150} y={960} color={C.chalk} />
-      </div>
+      <Line words={['Nobody', 'gets', 'lost', 'twice.']} at={line} style={say(132, {color: C.chalk})} x={W / 2} y={960} />
     </AbsoluteFill>
   );
 };

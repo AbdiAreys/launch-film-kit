@@ -16,7 +16,8 @@ export const C = {
   quiet: '#8B8F94',
 };
 
-const display = loadDisplay('normal', {weights: ['700'], subsets: ['latin']});
+// quiet lines are set in 500; one emphasised word or the name can take 600. The films set almost nothing in bold.
+const display = loadDisplay('normal', {weights: ['500', '600'], subsets: ['latin']});
 const mono = loadBody('normal', {weights: ['400'], subsets: ['latin']});
 [display, mono].forEach((f) => registerFontLoad(f.waitUntilDone()));
 
@@ -24,7 +25,6 @@ const mono = loadBody('normal', {weights: ['400'], subsets: ['latin']});
 export const SAY = display.fontFamily;
 /** What a machine wrote: a timecode, a file name. */
 export const MONO = mono.fontFamily;
-export const SAY_TRACK = -0.03;
-export const sayFont = (px: number) => `700 ${px}px ${SAY}`;
+export const SAY_TRACK = -0.02;
 
 export const {Shot3D, side, photo, Photo, Mix} = assets('__ID__');

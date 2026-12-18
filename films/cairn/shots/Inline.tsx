@@ -2,7 +2,8 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Grain} from '../../../src/engine/Grain';
 import {ease, lerp, pop, ramp} from '../../../src/engine/motion';
-import {Say} from '../kit';
+import {Line} from '../../../src/engine/type';
+import {say} from '../kit';
 import {Mark} from '../mark';
 import {C, DOC, H, MONO, UI, W} from '../theme';
 import {T} from '../timing';
@@ -88,7 +89,7 @@ export const Inline: React.FC = () => {
       {[0, 1].map((k) => (
         <div key={k} style={{position: 'absolute', left: k * HALF, top: 0, width: HALF, height: H, overflow: 'hidden'}}>
           <div style={{position: 'absolute', left: -k * HALF, top: 0, width: W, height: H}}>
-            <Say words={[['Answers where', 'you’re arguing.'][k]]} land={[-99]} size={118} cx={k * HALF + HALF / 2} y={990} color={k ? C.chalk : C.slate} />
+            <Line words={[['Answers where', 'you’re arguing.'][k]]} at={[-999]} style={say(112, {color: k ? C.chalk : C.slate})} x={k * HALF + HALF / 2} y={990} enter={{how: 'cut'}} />
           </div>
         </div>
       ))}

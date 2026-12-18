@@ -28,7 +28,27 @@ export const makeGrid = (bpm: number, bars: number): Grid => {
 
 /** One shot: film frames [from, to), and the frames (counted from the shot's own start) where something happens that
  * the ear should notice. The shot's component animates from these same numbers, so sound cannot drift from picture. */
-export type ShotTiming = {from: number; to: number; events: Record<string, number | readonly number[]>};
+export type ShotTiming = {from: number; to: number; events: Record<string, number | readonly number[]>; join?: Join};
+
+/** How the cut INTO a shot joins it to the one before. The studied films hard-cut almost everywhere, but 12 of 17 carry
+ * something across the cut: a screen position, a shape, a word, the camera's speed. A cut that carries nothing reads as
+ * a jump. Cuts.tsx plays these; `carry` says the shots do it themselves (a word held over the cut, the same mark).
+ *   zoom   the hidden-cut zoom: the shot before pushes into point `at` (fractions of the frame), ease-in; this one starts
+ *          `amount` short and settles there, around `to` (default `at`)
+ *   pull   the same, backwards: the shot before pulls away, this one starts large and settles
+ *   whip   the shot before whips out towards `dir`, cut mid-blur, this one finishes the whip and is sharp by frame 4 */
+export type Join =
+  | {how: 'zoom' | 'pull'; at?: readonly [number, number]; to?: readonly [number, number]; amount?: number; frames?: number}
+  | {how: 'whip'; dir?: 'left' | 'right' | 'up' | 'down'; frames?: number}
+  | {how: 'carry'; what: string};
+
+/** The cuts that carry nothing across: every shot after the first needs a `join`. */
+export const bareCuts = (t: Timing): string[] =>
+  Object.entries(t.shots)
+    .sort((a, b) => a[1].from - b[1].from)
+    .slice(1)
+    .filter(([, s]) => !s.join)
+    .map(([id]) => id);
 
 export type Timing = {grid: Grid; shots: Record<string, ShotTiming>};
 

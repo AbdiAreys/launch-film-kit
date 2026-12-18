@@ -32,7 +32,8 @@ const landed = () => {
 export const Answer: React.FC = () => {
   const f = useCurrentFrame();
   const from = landed();
-  const punch = ramp(f, 0, 13, ease.snap);
+  // the cut lands on the same card in the same place, still; the push starts from rest so the join cannot be seen
+  const punch = ramp(f, 0, 22, ease.travel);
   const scroll = ramp(f, E.scroll, E.scroll + 15, ease.inOut);
   const back = ramp(f, 116, 136, ease.inOut);
   // the camera in card pixels: which point of the card is in the middle of the frame, and how big it is

@@ -18,8 +18,9 @@ are assets that the shots read. Anything still missing draws a labelled stand-in
 | `grid.ts` | `makeGrid(bpm, bars)`, `at(bar, beats)`, `timingProblems`, `filmEvents` |
 | `motion.ts` | `ease`, `ramp`, springs `sp` `snap` `settle` `pop`, `knock`, `press`, `rand`, `grid(f)` |
 | `assets.tsx` | `assets(film)` gives `Shot3D`, `side`, `photo`, `Photo`, `Mix`; also `Missing`, `RateContext` |
+| `type.tsx` | How words arrive, from the studied films: `Line` (cut, rise, blur, mask), `Beat`, `Edit`, `Typed` with `keystrokes`, `Decode`, `arrival`; and the joins `zoomOut`/`zoomIn`, `landIn`, `whipOut`/`whipIn`, `flashed`. See [craft-motion.md](craft-motion.md#type-moves-in-the-engine) |
 | `fontGate.ts`, `measure.ts` | `registerFontLoad` and `useWidths`: text measuring that waits for every font |
-| `Cuts.tsx` | The edit: each shot of `timing.ts` as a `<Sequence>`, hard cut to hard cut |
+| `Cuts.tsx` | The edit: each shot of `timing.ts` as a `<Sequence>`, joined to the one before by its `join` (zoom, pull, whip or carry; see craft-edit.md) |
 | `Grain.tsx`, `Paint.tsx`, `Fog.tsx`, `contours.ts` | Optional building blocks |
 
 `films/<id>/` is yours: `timing.ts` (frame numbers), `theme.ts` (colours, fonts, size), `kit.tsx` (helpers shared by
@@ -69,8 +70,8 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
 
 These came from the first film's references. Your vocabulary decides which you use, and each must trace to yours.
 
-- **Type cards.** Words land on the beat with a spring and the line takes the knock. A signal-colour rail may draw under
-  the key word.
+- **Type cards.** Words arrive on the beat where the finished line will stand: cut in, or risen a fraction of their
+  height out of nothing. They never fall into place. A signal-colour rail may draw under the key word.
 - **Full-bleed flash.** 0.6 s (one beat at 100 BPM) of a macro 3D shot with a focus rack, straight cut in and out.
 - **A mark built from parts,** then the name rising letter by letter, with a stagger of about 1.3 frames.
 - **Oversized cursor.** 2.5 to 3 times normal size, a press scale on click.

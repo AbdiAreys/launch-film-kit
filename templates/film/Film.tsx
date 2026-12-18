@@ -7,8 +7,8 @@ import {Title} from './shots/Title';
 import {C, Mix} from './theme';
 import {type ShotId, TIMING} from './timing';
 
-// Every shot in timing.ts needs a component here (npm run check says which are missing). Cuts plays them in order, hard
-// cut to hard cut, and the mix (when one exists) plays over all of it.
+// Every shot in timing.ts needs a component here (npm run check says which are missing). Cuts plays them in order, each
+// joined to the one before by the `join` it declares in timing.ts, and the mix (when one exists) plays over all of it.
 const shots: Record<ShotId, React.FC> = {title: Title, field: Field, end: End};
 
 export const Film: React.FC = () => (

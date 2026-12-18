@@ -1,22 +1,106 @@
 import React from 'react';
-import {AbsoluteFill, Sequence} from 'remotion';
-import type {Timing} from './grid';
+import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {Join, ShotTiming, Timing} from './grid';
+import {ease, ramp} from './motion';
+import {whipIn, whipOut, zoomIn} from './type';
 
-/** The edit: every shot of the timing, hard cut to hard cut. A shot's component reads useCurrentFrame() from 0. A shot
- * without a component yet shows its name, so a film plays end to end from its first day. */
-export const Cuts: React.FC<{timing: Timing; shots: Record<string, React.FC>}> = ({timing, shots}) => (
-  <>
-    {Object.entries(timing.shots).map(([id, s]) => {
-      const Shot = shots[id];
-      return (
-        <Sequence key={id} name={id} from={s.from} durationInFrames={s.to - s.from}>
-          {Shot ? (
-            <Shot />
-          ) : (
-            <AbsoluteFill style={{background: '#ddd', alignItems: 'center', justifyContent: 'center', font: '600 96px Arial, sans-serif', color: '#999'}}>{id}</AbsoluteFill>
-          )}
-        </Sequence>
-      );
-    })}
-  </>
+/** The edit: every shot of the timing, cut to cut, with the join each shot declares in timing.ts (see `Join` in grid.ts).
+ * A shot's component reads useCurrentFrame() from 0. A shot without a component yet shows its name, so a film plays end
+ * to end from its first day. */
+export const Cuts: React.FC<{timing: Timing; shots: Record<string, React.FC>}> = ({timing, shots}) => {
+  const list = Object.entries(timing.shots).sort((a, b) => a[1].from - b[1].from);
+  return (
+    <>
+      {list.map(([id, s], i) => {
+        const Shot = shots[id] ?? (() => <Missing id={id} />);
+        return (
+          <Sequence key={id} name={id} from={s.from} durationInFrames={s.to - s.from}>
+            <Joined id={id} shot={s} next={list[i + 1]?.[1]} Shot={Shot} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+};
+
+const Missing: React.FC<{id: string}> = ({id}) => (
+  <AbsoluteFill style={{background: '#ddd', alignItems: 'center', justifyContent: 'center', font: '600 96px Arial, sans-serif', color: '#999'}}>{id}</AbsoluteFill>
 );
+
+const DIR = {left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1]} as const;
+const pct = (p: readonly [number, number] | undefined) => `${(p?.[0] ?? 0.5) * 100}% ${(p?.[1] ?? 0.5) * 100}%`;
+
+type Move = {scale: number; origin: string; x: number; y: number; blur: number; vertical: boolean};
+const still = (): Move => ({scale: 1, origin: '50% 50%', x: 0, y: 0, blur: 0, vertical: false});
+
+/** Where a whip has carried the picture, in frame widths, at frame `f`; blur follows the speed. */
+const whip = (j: Extract<Join, {how: 'whip'}>, side: 'in' | 'out', f: number, len: number, width: number): Move => {
+  const [dx, dy] = DIR[j.dir ?? 'left'];
+  const reach = 0.32; // of the frame: the rest of the travel is hidden in the blur
+  const at = (n: number) => (side === 'out' ? whipOut(n, len, j.frames ?? 6) : -whipIn(n, j.frames ?? 4)) * reach;
+  const p = at(f);
+  const speed = Math.abs(at(f + 0.5) - at(f - 0.5)) * width;
+  return {...still(), x: dx * p, y: dy * p, blur: Math.min(140, speed * 0.45), vertical: dy !== 0};
+};
+
+/** The shot after the cut. A zoom keeps pushing, slowing to a stop (100% to 106% over 14 frames, and it stays there:
+ * starting smaller than the frame would show its edges). A pull starts large and settles back to 100%. */
+const moveIn = (j: Join | undefined, f: number, width: number): Move => {
+  if (!j || j.how === 'carry') return still();
+  if (j.how === 'whip') return whip(j, 'in', f, 0, width);
+  const n = j.frames ?? 14;
+  const scale = j.how === 'zoom' ? 1 + 0.06 * ramp(f, 0, n, ease.arrive) : zoomIn(f, -(j.amount ?? 0.12), n);
+  return {...still(), scale, origin: pct(j.to ?? j.at)};
+};
+
+/** The shot before the cut. A zoom pushes into `at`, speed building to the cut, and is all the way in on its last frame;
+ * the scale grows by a constant factor a frame, so a dive into a letter (amount 100 and more) reads as one move. A pull
+ * is all in the next shot: shrinking this one would show its edges. */
+const moveOut = (j: Join | undefined, f: number, len: number, width: number): Move => {
+  if (!j || j.how === 'carry' || j.how === 'pull') return still();
+  if (j.how === 'whip') return whip(j, 'out', f, len, width);
+  const n = j.frames ?? 10;
+  return {...still(), scale: Math.pow(1 + (j.amount ?? 0.35), ramp(f, len - 1 - n, len - 1, ease.in)), origin: pct(j.at)};
+};
+
+const Layer: React.FC<{m: Move; id: string; children: React.ReactNode}> = ({m, id, children}) => {
+  const blurred = m.blur > 0.5;
+  return (
+    <AbsoluteFill style={{transform: `translate(${m.x * 100}%, ${m.y * 100}%) scale(${m.scale})`, transformOrigin: m.origin, filter: blurred ? `url(#${id})` : undefined}}>
+      {blurred && (
+        <svg width={0} height={0} style={{position: 'absolute'}}>
+          <filter id={id} x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation={m.vertical ? `0 ${m.blur}` : `${m.blur} 0`} edgeMode="duplicate" />
+          </filter>
+        </svg>
+      )}
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+const Joined: React.FC<{id: string; shot: ShotTiming; next?: ShotTiming; Shot: React.FC}> = ({id, shot, next, Shot}) => {
+  const f = useCurrentFrame();
+  const {width} = useVideoConfig();
+  const len = shot.to - shot.from;
+  const a = moveIn(shot.join, f, width);
+  const b = moveOut(next?.join, f, len, width);
+  if (a.scale === 1 && b.scale === 1 && !a.x && !a.y && !b.x && !b.y && !a.blur && !b.blur) return <Shot />;
+  // a shot smaller than the frame, or moved off it, would show the film's ground at its edges: fill them with the same
+  // shot, still and soft, which nobody sees during a move this fast
+  const edges = a.scale < 1 || b.scale < 1 || a.x || a.y || b.x || b.y;
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      {edges ? (
+        <AbsoluteFill style={{filter: 'blur(36px)', transform: 'scale(1.08)'}}>
+          <Shot />
+        </AbsoluteFill>
+      ) : null}
+      <Layer m={b} id={`join-out-${id}`}>
+        <Layer m={a} id={`join-in-${id}`}>
+          <Shot />
+        </Layer>
+      </Layer>
+    </AbsoluteFill>
+  );
+};

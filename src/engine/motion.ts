@@ -16,7 +16,8 @@ export const ease = {
   arrive: Easing.bezier(0.15, 0.7, 0.25, 1), // windows, cards and pull-backs over about 18 frames, as measured on the films in docs/craft-motion.md
   travel: Easing.bezier(0.35, 0.3, 0.05, 1), // a camera that starts from rest in view, over 22 to 35 frames
   inOut: Easing.bezier(0.65, 0, 0.35, 1), // camera moves
-  in: Easing.bezier(0.55, 0, 0.9, 0.3), // exits: things leave fast
+  in: Easing.bezier(0.55, 0, 0.9, 0.3), // diving into a hole: speed builds to the cut
+  leave: Easing.bezier(0.7, 0, 0.84, 0), // type and panels leaving: faster than they came, 10 to 13 frames
   snap: Easing.bezier(0.2, 0.9, 0.1, 1), // a hard snap with a soft landing
   fall: (t: number) => t * t, // gravity
   linear: (t: number) => t, // constant camera drifts only

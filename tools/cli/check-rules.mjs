@@ -60,6 +60,47 @@ export const mixFindings = ({mixSeconds, filmSeconds, lufs, peak}, fps = 30) => 
   return out;
 };
 
+/** cues.json against the film's events: a cue that sounds on a run of 3 or more events under 11 frames apart is a tap on
+ * every word, card or count. The studied films give a group one sound, or none; only one of them measurably hits every
+ * word, and there each word is its own shouted cut. Typing (class "key") and texture are exempt, and so is a cue whose
+ * "why" says why the run needs it. */
+export const staggerFindings = (sheet, events) => {
+  const out = [];
+  const glob = (p) => new RegExp(`^${p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^.]+').replace(/\?/g, '.')}$`);
+  for (const c of sheet?.cues ?? []) {
+    if (['key', 'texture'].includes(c.class) || c.why) continue;
+    for (const p of [c.on].flat()) {
+      const frames = Object.entries(events).filter(([k]) => glob(p).test(k)).map(([, v]) => v).sort((a, b) => a - b);
+      let run = 1;
+      for (let i = 1; i < frames.length && run < 3; i++) run = frames[i] - frames[i - 1] < 11 ? run + 1 : 1;
+      if (run >= 3) out.push(f('warn', `"${p}" plays a sound on each of a run of events under 11 frames apart. If they are the words of a line or one group of things, give the group one sound or none (docs/craft-sound.md); if each really needs its own, say why in the cue's "why".`));
+    }
+  }
+  return out;
+};
+
+/** The music bus on its own (out/<film>/sound/music-only.wav): `levels` is its momentary loudness every 100 ms from the
+ * start, `lufs` its integrated loudness. Launch films have music or a real sound from the first frame and hold back the
+ * bass, not the whole score. A film that opens on silence with a few effects over it reads as unfinished. A silence on
+ * purpose before the first hit may last 0.7 s. */
+export const openingFindings = ({levels, lufs}, step = 0.1) => {
+  if (!levels?.length) return [];
+  const audible = -45;
+  const first = levels.findIndex((m) => m > audible);
+  // the 400 ms window means a sound at time t first shows at about t + 0.1 s
+  const start = first < 0 ? Infinity : Math.max(0, (first + 1) * step - 0.4);
+  if (start > 0.7) {
+    const when = Number.isFinite(start) ? `at ${start.toFixed(1)} s` : `after the first ${(levels.length * step).toFixed(0)} s`;
+    return [f('error', `The music starts ${when}. Start it on the first frame: a pad, a pulse, the motif on its own. Hold back the bass and drums, not the whole score. A silence on purpose before the first hit may last 0.7 s (docs/craft-sound.md).`)];
+  }
+  const opening = levels.slice(Math.round(0.5 / step), Math.round(2.5 / step)).filter(Number.isFinite).sort((a, b) => a - b);
+  if (opening.length && Number.isFinite(lufs)) {
+    const typical = opening[Math.floor(opening.length / 2)];
+    if (lufs - typical > 14) return [f('warn', `The first 2.5 s of music are ${(lufs - typical).toFixed(0)} LU under the rest of the score: under the effects it will sound like silence. Bring the opening within about 12 LU.`)];
+  }
+  return [];
+};
+
 /** out/<film>/events.json is what the sound tools built the mix from. When timing.ts has moved on, the mix is off. */
 export const staleEvents = (written, events) => {
   const a = written?.events ?? {};

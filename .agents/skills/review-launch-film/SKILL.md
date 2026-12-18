@@ -32,8 +32,12 @@ watch it yourself three times: once muted, once with your attention only on the 
 5. Where did you feel the film waiting, and where could you not read in time?
 6. Which shot would you cut first?
 7. What looks like a template, like generated work, or like one particular reference?
-8. Where does a sound come early, late, twice, or not at all?
-9. Does any number, name, date or claim contradict `brief.md`, or change between two shots?
+8. Where does a sound come early, late, twice, or not at all? Is there music under the first seconds, and does any line
+   tick on every word?
+9. Which cuts jump? On a strip of 5 frames each side, name what carries across each cut (a position, a shape, a word,
+   the speed of a move). A cut that carries nothing, or opens on empty ground, needs a join.
+10. Does any word fall, drop or bounce into place? None of the studied films does.
+11. Does any number, name, date or claim contradict `brief.md`, or change between two shots?
 
 ## 4. Prove, then fix
 

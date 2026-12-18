@@ -19,15 +19,19 @@ More sounds do not help. In 12 of 16 pairs we measured, the passage our breakdow
 | Arc | Timeline that works | Good for |
 | --- | --- | --- |
 | **Held bass** | 8 bars with no low end, the last second emptier still, bass on bar 9. Take it away once more before the last act | A build to one reveal |
-| **Cold open, then the wall** | 0.7 s of silence, 6 s of one instrument, then everything | A product with attitude |
-| **Room, then record** | 6 s of real room sounds and no music, 0.3 s of nothing, then the track | Physical worlds |
-| **Ticks become the beat** | One tick, half a second of silence, four ticks, then bass under the same ticks | Type-led films |
+| **Cold open, then the wall** | Up to 0.7 s of silence, 6 s of one instrument, then everything | A product with attitude |
+| **Room, then record** | 6 s of real room tone as the bed (in the bed, not as scattered cues), 0.3 s of nothing, then the track | Physical worlds |
+| **Ticks become the beat** | A quiet pad from frame 1, one tick, four ticks, then bass under the same ticks | Type-led films |
 | **Chapters** | Light, full, thin, no bass, peak, one chord | Films over a minute |
 | **Breakdown on the product** | The beat stops when the interface opens and only its own clicks remain. Bass returns on the result | Demos |
 
 Rules under all of them:
 
-- **Something sounds in the first 0.15 s,** or you leave 0.4 to 0.7 s of silence on purpose and break it with one hit.
+- **The bed starts on the first frame.** Music (or a room tone that plays the part of music) is there from frame 1, and what
+  is held back is the bass and the drums, not the whole score: a pad, a pulse, the motif on its own, high-passed at about
+  180 Hz, 6 to 10 LU under the body, rising into the first drop. Nearly every film we measured has music from the top
+  (one has no music at all); a film that opens on silence with a few effects over it sounds unfinished. A silence on purpose may last 0.7 s at most, broken by one hit. `npm run check` fails
+  a film whose music starts later than that, and warns when the first 2.5 s are more than 14 LU under the rest.
 - **To thin music, take out the low end and keep the top.** Open a high-pass at about 150 Hz. The "music through a wall" sound is the opposite, and models
   report it in films where the top never went away. Use it only for a thing that is being switched on, and open it in 8 to 12 frames.
 - **One full stop per film,** 0.5 to 0.7 s, for the moment that deserves it.
@@ -97,6 +101,12 @@ were measured, and the layers are our reading of them. The film's own material c
 
 Give a sound to a change of state, a landing and a press. Leave drifts, fades, hovers and small staggers silent: one sound for a group of cards, not one each. Every sound
 in an act comes from one family of material, and the family may change when the act does.
+
+**Words get no sound of their own.** A line arriving word by word is one idea, and the music carries it; a tap on every
+word turns it into typing. In the onset test only one studied film measurably hits every word, and there each word is
+its own shouted full-screen cut on the beat (motion study, move 3). Three more films are said to by a model's breakdown
+only, and those claims matched measured sound no better than chance. Give a line at most one sound, on the word that
+lands the idea, and usually none.
 
 **A sound may start before its picture:** a touch 1 to 2 frames, a voice 6 to 9, a whoosh 5 to 6, a new world 8 to 12. Tails run on across the cut. That overlap is what makes
 two shots feel like one place.

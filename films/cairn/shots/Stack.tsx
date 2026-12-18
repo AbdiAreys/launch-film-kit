@@ -1,7 +1,8 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {ease, lerp, ramp} from '../../../src/engine/motion';
-import {Contours, Ground, Say, Word} from '../kit';
+import {Line} from '../../../src/engine/type';
+import {Contours, Ground, Word, say} from '../kit';
 import {H, Shot3D, W} from '../theme';
 import {T} from '../timing';
 
@@ -9,6 +10,8 @@ import {T} from '../timing';
 
 const E = T.stack.events;
 const LAST = 71; // the stones are still from here on, so the last render is held and moved
+// the render starts 3 frames in, so the first stone is already falling on the cut instead of the shot opening on bare paper
+const IN = 3;
 
 export const Stack: React.FC = () => {
   const f = useCurrentFrame();
@@ -30,13 +33,11 @@ export const Stack: React.FC = () => {
         ) : null}
       </div>
       <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 55%', transform: `translateX(${x - W / 2}px) scale(${s})`}}>
-        <Shot3D name="stack" i={Math.min(f, LAST)} />
+        <Shot3D name="stack" i={Math.min(f + IN, LAST)} />
       </div>
-      <Say words={['Decisions']} land={[E.line]} size={176} x={860} y={H / 2 - 10} />
-      {/* the second line drops out from under the first one, not through it */}
-      <div style={{position: 'absolute', left: 0, top: H / 2 - 6, width: W, height: H / 2 + 6, overflow: 'hidden'}}>
-        <Say words={['that', 'stay', 'put.']} land={[E.line + 4, E.line + 7, E.line + 10]} size={176} x={860} y={176} />
-      </div>
+      {/* each line comes up from behind its own baseline, the second 4 frames behind the first, a word every 3 */}
+      <Line words={['Decisions']} at={[E.line]} style={say(150)} x={860} y={H / 2 - 18} align="left" enter={{how: 'mask'}} />
+      <Line words={['that', 'stay', 'put.']} at={E.line + 4} stagger={3} style={say(150)} x={860} y={H / 2 + 132} align="left" enter={{how: 'mask'}} />
     </Ground>
   );
 };

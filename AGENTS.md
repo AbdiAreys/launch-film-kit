@@ -51,6 +51,18 @@ Add `-- --help` to any of them.
 | Judge | `check` `audit` `motion` `arc` `review` |
 | Finish | `render` `master` |
 
+## Rules for the film
+
+The full list is in [make-launch-film](.agents/skills/make-launch-film/SKILL.md). Three are checked by `npm run check`
+because films here broke them:
+
+- **Music from the first frame.** Hold back the bass and drums, not the whole score. More than 0.7 s of silence at the
+  start fails the check.
+- **No sound on every word.** A line is one idea and the music carries it. A cue on a run of events a few frames apart is
+  flagged.
+- **Every cut carries something across:** a position, a shape, a word, the speed of a move. Each shot after the first
+  declares its `join` in `timing.ts`. And words cut in or rise; they never fall or bounce.
+
 ## Rules for code
 
 - `npm run check -- <film>`, `npm test` and `npm run typecheck` pass before you call anything done.

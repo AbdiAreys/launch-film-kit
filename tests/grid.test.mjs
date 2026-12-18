@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {filmEvents, makeGrid, timingProblems} from '../src/engine/grid.ts';
+import {bareCuts, filmEvents, makeGrid, timingProblems} from '../src/engine/grid.ts';
 
 test('makeGrid: 100 BPM is a beat of 18 frames and a bar of 72', () => {
   const g = makeGrid(100, 21);
@@ -30,4 +30,14 @@ test('timingProblems: finds a gap, an off-beat cut, an event outside its shot, a
 
 test('filmEvents: lists become numbered events in film frames', () => {
   assert.deepEqual(filmEvents(t({a: {from: 0, to: 72, events: {x: 3}}, b: {from: 72, to: 144, events: {y: [1, 5]}}})), {'a.x': 3, 'b.y.0': 73, 'b.y.1': 77});
+});
+
+test('bareCuts: every shot after the first says what carries across its cut', () => {
+  const shots = {
+    b: {from: 72, to: 108, events: {}},
+    a: {from: 0, to: 72, events: {}},
+    c: {from: 108, to: 144, events: {}, join: {how: 'zoom', at: [0.5, 0.5]}},
+    d: {from: 144, to: 216, events: {}, join: {how: 'carry', what: 'the same mark'}},
+  };
+  assert.deepEqual(bareCuts(t(shots, 3)), ['b']);
 });

@@ -2,7 +2,8 @@ import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
 import {useWidths} from '../../../src/engine/measure';
 import {clamp01, ease, knock, lerp, ramp} from '../../../src/engine/motion';
-import {Contours, Ground, Word, fall} from '../kit';
+import {Line} from '../../../src/engine/type';
+import {Contours, Ground, Word, say} from '../kit';
 import {Mark, stone} from '../mark';
 import {C, H, SAY_TRACK, UI, W, sayFont} from '../theme';
 import {T} from '../timing';
@@ -45,20 +46,15 @@ export const Settled: React.FC = () => {
       <Mark size={BIG} style={{position: 'absolute', left: AT.x, top: AT.y}} move={{middle: mid, top}}>
         <Pup {...pup} sx={1 + 0.16 * crouch + (f >= land ? 0.12 * hit : 0)} sy={1 - 0.22 * crouch - (f >= land ? 0.16 * hit : 0) + (f >= hop && f < land ? 0.1 * Math.sin(Math.PI * t) : 0)} />
       </Mark>
-      <Centred text="Room for one more." size={150} y={960} />
+      <Centred text="Room for one more." size={132} y={960} />
     </Ground>
   );
 };
 
-const Centred: React.FC<{text: string; size: number; y: number; color?: string; dy?: number}> = ({text, size, y, color, dy = 0}) => {
-  const m = useWidths([{text, font: sayFont(size), spacing: SAY_TRACK * size}]);
-  if (!m) return null;
-  return (
-    <Word size={size} x={W / 2 - m[0] / 2} y={y + dy} color={color}>
-      {text}
-    </Word>
-  );
-};
+// the same size, weight and baseline as the line over the trail, so the cut keeps the words where the eye already is
+const Centred: React.FC<{text: string; size: number; y: number; color?: string}> = ({text, size, y, color}) => (
+  <Line words={[text]} at={[-999]} style={say(size, color ? {color} : {})} x={W / 2} y={y} enter={{how: 'cut'}} />
+);
 
 // ------------------------------------------------------------------------------------------------- sign-off
 
@@ -74,10 +70,9 @@ export const Sign: React.FC = () => {
     {text: 'ca', font: sayFont(NAME), spacing: track},
     {text: 'ı', font: sayFont(NAME), spacing: track},
     {text: 'rn', font: sayFont(NAME), spacing: track},
-    {text: TAG, font: sayFont(112), spacing: SAY_TRACK * 112},
   ]);
   if (!m) return <Ground />;
-  const [ca, i, rn, tag] = m;
+  const [ca, i, rn] = m;
   const left = W / 2 - (ca + i + rn + track) / 2;
   const unit = BIG / 100;
 
@@ -98,7 +93,7 @@ export const Sign: React.FC = () => {
   const s = lerp(from.s, to.s, ramp(f, E.glide, E.dot - 2, ease.inOut));
   const squash = f >= E.dot ? hit : 0;
 
-  const line = fall(f, E.tag, 600, 8);
+
   return (
     <Ground>
       <Contours hills={[{x: to.x, y: to.y, r: 250, ax: 1.5}, {x: 260, y: 960, r: 130, h: 0.28}]} at={E.dot} step={2.2} draw={34} levels={18} seed={52} opacity={0.2} />
@@ -119,14 +114,8 @@ export const Sign: React.FC = () => {
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
         <path d={TOP.d} fill={C.blaze} transform={`translate(${x} ${y + (TOP.h / 2) * s + squash * 8}) rotate(${lerp(0, -8, Math.sin(Math.PI * u))}) scale(${s * (1 + 0.14 * squash)} ${s * (1 - 0.2 * squash)}) translate(${-TOP.cx} ${-(TOP.cy + TOP.h / 2)})`} />
       </svg>
-      {/* the line comes out from under the name, so it never crosses it */}
-      <div style={{position: 'absolute', left: 0, top: BASE + 14, width: W, height: H - BASE - 14, overflow: 'hidden'}}>
-        {line.shown ? (
-          <Word size={112} x={W / 2 - tag / 2} y={788 - BASE - 14 + line.y} sx={line.sx} sy={line.sy}>
-            {TAG}
-          </Word>
-        ) : null}
-      </div>
+      {/* the line comes up from behind its own baseline, under the name, a word every 2 frames */}
+      <Line words={TAG.split(' ')} at={E.tag} stagger={2} style={say(104)} x={W / 2} y={788} enter={{how: 'mask'}} />
       {f >= E.url ? <div style={{position: 'absolute', left: 0, right: 0, top: 884, textAlign: 'center', fontFamily: UI, fontWeight: 500, fontSize: 46, letterSpacing: '-0.01em', color: C.quiet}}>cairn.example</div> : null}
     </Ground>
   );

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, missingComponents, mixFindings, parseBanned, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
-import {parseLoudness} from '../tools/cli/media.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, missingComponents, mixFindings, openingFindings, parseBanned, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
 const timing = {grid: {total: 144}, shots: {hook: {from: 0, to: 72, events: {}}, stack: {from: 72, to: 144, events: {}}}};
 const levels = (list) => list.map((x) => x.level);
@@ -35,6 +35,34 @@ test('mix: length within one frame, -14 LUFS +-0.5, peak at or under -1', () => 
   assert.equal(mixFindings({mixSeconds: 4.8, filmSeconds: 4.8, lufs: -12.9, peak: -2}).length, 1);
   assert.equal(mixFindings({mixSeconds: 4.8, filmSeconds: 4.8, lufs: -14, peak: -0.3}).length, 1);
   assert.deepEqual(levels(mixFindings({mixSeconds: null, filmSeconds: 4.8, lufs: null, peak: null})), ['error']);
+});
+
+test('opening: music from the first frame, not silence with effects over it', () => {
+  const run = (head, rest, n = 40) => [...head, ...Array(n - head.length).fill(rest)];
+  // music from the top, about 8 LU under the body: fine
+  assert.deepEqual(openingFindings({levels: run([-60, -30], -23), lufs: -15}), []);
+  // a 0.5 s held breath, then music: fine
+  assert.deepEqual(openingFindings({levels: run(Array(8).fill(-Infinity), -22), lufs: -15}), []);
+  // silent for 2.5 s (Cairn before the fix): error
+  const late = openingFindings({levels: run(Array(28).fill(-163.5), -20), lufs: -14});
+  assert.deepEqual(levels(late), ['error']);
+  assert.match(late[0].msg, /starts at 2\.5 s/);
+  // never audible in the window
+  assert.match(openingFindings({levels: Array(40).fill(-Infinity), lufs: -14})[0].msg, /after the first 4 s/);
+  // there, but buried 20 LU under the score: warning
+  assert.deepEqual(levels(openingFindings({levels: run([-40], -34), lufs: -14})), ['warn']);
+  assert.deepEqual(openingFindings({levels: [], lufs: -14}), []);
+  assert.deepEqual(parseMomentary('[Parsed_ametadata_1] lavfi.r128.M=-120.691\nx lavfi.r128.M=-23.4\nlavfi.r128.M=-inf'), [-120.691, -23.4, -Infinity]);
+});
+
+test('stagger: a sound on every word of a line is flagged, typing and explained runs are not', () => {
+  const events = {'hook.land.0': 6, 'hook.land.1': 15, 'hook.land.2': 24, 'ask.keys.0': 20, 'ask.keys.1': 22, 'ask.keys.2': 24, 'msg.0': 2, 'msg.1': 20, 'msg.2': 38, 'n.0': 1, 'n.1': 5, 'n.2': 9};
+  assert.deepEqual(levels(staggerFindings({cues: [{on: 'hook.land.*', class: 'hero'}]}, events)), ['warn']);
+  assert.deepEqual(staggerFindings({cues: [{on: 'ask.keys.*', class: 'key'}]}, events), []);
+  assert.deepEqual(staggerFindings({cues: [{on: 'msg.*', class: 'secondary'}]}, events), []);
+  assert.deepEqual(staggerFindings({cues: [{on: ['n.*'], class: 'hero', why: 'three stones, three landings'}]}, events), []);
+  assert.deepEqual(staggerFindings({cues: [{on: 'hook.land.?', class: 'hero'}]}, events).length, 1);
+  assert.deepEqual(staggerFindings(undefined, events), []);
 });
 
 test('loudness is read from ffmpeg ebur128 output', () => {

@@ -1,7 +1,8 @@
 import React from 'react';
 import {Img, staticFile, useCurrentFrame} from 'remotion';
 import {ease, lerp, ramp} from '../../../src/engine/motion';
-import {Ground, Say} from '../kit';
+import {Line} from '../../../src/engine/type';
+import {Ground, say} from '../kit';
 import {stone} from '../mark';
 import {C, H, W, photo} from '../theme';
 import {T} from '../timing';
@@ -30,16 +31,10 @@ export const Person: React.FC = () => {
           style={{position: 'absolute', height: HEIGHT, width: (HEIGHT * img.width) / img.height, left: W + 24 - (HEIGHT * img.width) / img.height + lerp(80, 0, arrive) - 16 * drift, top: 44 + lerp(26, 0, arrive)}}
         />
       ) : null}
-      <Say words={['Day', 'one.']} land={[day, day + 7]} size={220} x={110} y={470} />
-      {/* each line drops out from under the one above it, not through it */}
-      {[
-        {words: ['Already'], land: [why], top: 524, y: 668},
-        {words: ['knows', 'why.'], land: [why + 6, why + 12], top: 706, y: 822},
-      ].map((l) => (
-        <div key={l.top} style={{position: 'absolute', left: 0, top: l.top, width: W, height: H - l.top, overflow: 'hidden'}}>
-          <Say words={l.words} land={l.land} size={150} x={116} y={l.y - l.top} />
-        </div>
-      ))}
+      {/* "Day one." rises with the picture; the answer comes up from behind its own baseline, line by line */}
+      <Line words={['Day', 'one.']} at={[day, day + 5]} style={say(196, {weight: 600})} x={112} y={460} align="left" />
+      <Line words={['Already']} at={[why]} style={say(132)} x={116} y={652} align="left" enter={{how: 'mask'}} />
+      <Line words={['knows', 'why.']} at={why + 4} stagger={4} style={say(132)} x={116} y={800} align="left" enter={{how: 'mask'}} />
     </Ground>
   );
 };

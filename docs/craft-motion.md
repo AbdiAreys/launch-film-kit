@@ -32,7 +32,7 @@ From breakdowns, checked on frames for the moves that mattered most. Use them to
 | Move | Frames | Notes |
 | --- | --- | --- |
 | Type in, by cut | 0 | The most common. One word every 3 to 15 frames |
-| Type in, rising | 9 to 11 a word, the next word 3 to 4 later | Rise of 3% H or less. A longer rise looks like a slide template |
+| Type in, rising | 9 a word, the next word 5 to 6 later | Rise of 2.5 to 3.5% H. Starts at 15 to 20% opacity, done moving by frame 4, still darkening for 8 to 10 more. A longer rise looks like a slide template |
 | Type in, from blur | 7 to 8 | |
 | Type in, typed | 20 characters a second reads as a person, 40 and up as a machine | Pause once, as if thinking |
 | Type out | 0, or 10 to 13 accelerating | Never slower than it came |
@@ -45,7 +45,7 @@ From breakdowns, checked on frames for the moves that mattered most. Use them to
 | Rest before a click | 2 to 5, or 15 when the click matters | |
 | Click | 2 to 3 down, to 92 to 96% of its size | |
 | Turn of a card or phone | 14 to 20 | Full turns are linear, 43 to 60 |
-| Stagger | 2 to 4 for objects, 3 to 6 for words | Up to 14 when each row must be read |
+| Stagger | 2 to 4 for objects, 5 to 6 for words | Up to 14 when each row must be read |
 
 ## Type
 
@@ -65,6 +65,32 @@ From breakdowns, checked on frames for the moves that mattered most. Use them to
 - One voice for each job: a serif that speaks, a sans that works, a mono for data. Not all three because you can.
 - Measure text with `useWidths`. A model reading a video guesses type too small, sometimes by half, so never copy a size from a breakdown.
 
+## Type moves in the engine
+
+`src/engine/type.tsx` has the moves the films use, with these numbers as defaults. They have no look: the film's theme
+gives them a font, a size and a colour.
+
+| Component | What the films do | Seen in |
+| --- | --- | --- |
+| `Line` with `enter: {how: 'cut'}` | Each word is simply there on its frame. The most common move of all | most films |
+| `Line` (default `rise`) | A sentence built word by word, each word at its final place in the finished line | 3 films measured, more by breakdown |
+| `Line` with `how: 'blur'` | The word clears from a blur in 7 to 8 frames | 5 films |
+| `Line` with `how: 'mask'` | Up from behind its own baseline. A name out of a line goes furthest: about 8.5% H | name reveals |
+| `Beat` | One word at a time on one fixed centre, cut on the beat, size stepped by cut (word, word, WORD) | 4 films |
+| `Edit` | The sentence edits itself: kept words stay, the old ending rolls out, the new one rolls in, the line slides to stay centred during the change | 1 film, the best one |
+| `Typed`, `keystrokes` | One character per frame with a block cursor for a machine; 20 a second, uneven, with one pause, for a person | 4 films |
+| `Decode` | Scrambled glyphs resolve in hard steps before the word can be read | 4 films |
+| `arrival` | The same numbers for anything else: counts, labels, a word over a photo | |
+
+**The most common link between type and picture is the word that stays while the picture changes.** Six of the films we
+measured keep a word or line pinned while the footage cuts under it, every 3 to 7 frames. Put the line in `Film.tsx` in a
+`Sequence` that spans the shots, or draw it at the same place, size and weight in both shots.
+
+**What none of the 39 films do:** drop a word in from above the frame, bounce or overshoot a headline, set a long line in
+bold (bold appears only in the two films built on single shouted words), grow a word by a smooth zoom (size changes by
+cut), or cross-dissolve. Overshoot appears only on an icon or a 3D badge, and a name may arrive 1.4 to 1.6 times too big
+and settle.
+
 ## Interface
 
 - **Show the real product, rebuilt large.** Most films do not play a raw recording. They rebuild one or two parts as clean vectors on plain ground and take away the window frame, the menus and every panel
@@ -76,7 +102,7 @@ From breakdowns, checked on frames for the moves that mattered most. Use them to
 
 ## Twelve moves
 
-Descriptions, not components. The kit ships none of them ready-made on purpose: ready-made moves would give every film the same face. R is built in Remotion, B needs Blender.
+Descriptions, not components: ready-made versions would give every film the same face. The type moves above and the joins in [craft-edit.md](craft-edit.md) are the parts they are built from; 1 and 4 are in the engine as `zoomOut`/`zoomIn` and `Edit`. R is built in Remotion, B needs Blender.
 
 1. **Hidden-cut zoom (R).** Shot A scales 1.00 to 1.10 over 8 frames, gaining speed. Cut. Shot B starts 10% short of its final size and settles with `arrive`. The target stays on one point of the
    screen. *Ruined by* starting B at rest.
@@ -110,5 +136,6 @@ Descriptions, not components. The kit ships none of them ready-made on purpose: 
 - Pale grey on white, or white type over leaves.
 - Motion blur left on after the stop.
 - The whole closing line on screen for four frames.
+- Words that fall, bounce or knock into place. It reads as a template and none of the studied films does it.
 
 Check with `npm run motion -- <film> --shot <name>`: it lays a move out as a strip and, when one thing moves, draws its curve.

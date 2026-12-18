@@ -5,8 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, cli, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, missingComponents, mixFindings, parseBanned, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
-import {duration, loudness, rawFrame} from './media.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, missingComponents, mixFindings, openingFindings, parseBanned, staggerFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
 
@@ -30,9 +30,11 @@ const dir = path.join(ROOT, 'films', film);
 const found = [];
 const add = (list) => found.push(...list);
 
-const {TIMING, timingProblems, filmEvents} = await loadTiming(film);
+const {TIMING, timingProblems, filmEvents, bareCuts} = await loadTiming(film);
 const events = filmEvents(TIMING);
 add(timingProblems(TIMING).map((msg) => ({level: 'error', msg})));
+const bare = bareCuts(TIMING);
+if (bare.length) add([{level: 'warn', msg: `${bare.length} cut${bare.length === 1 ? '' : 's'} carr${bare.length === 1 ? 'ies' : 'y'} nothing across (into ${bare.join(', ')}). Give each shot a join in timing.ts: zoom, pull, whip, or carry with what the two shots share (docs/craft-edit.md).`}]);
 
 // the film's own source, every .tsx under films/<film>
 const sources = {};
@@ -64,6 +66,12 @@ if (fs.existsSync(eventsFile)) add(staleEvents(readJson(eventsFile), events));
 // cues.json names events and never frames; cues-placed.json is what the mixer did with it, with every hit measured again
 const cueFile = path.join(ROOT, 'out', film, 'sound', 'cues-placed.json');
 if (fs.existsSync(cueFile)) add(cueFindings(readJson(cueFile), events));
+// a sound on every word or card of a group
+const cuesFile = path.join(dir, 'sound', 'cues.json');
+if (fs.existsSync(cuesFile)) add(staggerFindings(readJson(cuesFile), events));
+// the music on its own: does the film open on music, or on silence with a few effects over it
+const musicFile = path.join(ROOT, 'out', film, 'sound', 'music-only.wav');
+if (fs.existsSync(musicFile)) add(openingFindings({levels: momentary(musicFile, 4), lufs: loudness(musicFile)?.lufs ?? null}));
 
 // credits
 const creditsFile = path.join(ROOT, 'public', film, 'photos', 'credits.json');

@@ -98,6 +98,43 @@ f0 is the start of the link. Treat the frame counts as starting points.
 The cheapest camera move in the study is **two half zooms with a cut hidden at top speed**. Each half can have its own art at its own resolution. The speed must carry
 over the cut.
 
+### Every cut carries something
+
+The studied films hard-cut almost everywhere, yet a viewer feels a join, not a jump, because something crosses it: a
+screen position (12 of 17 films), a shape that becomes something else (9), a word or line (6), a picture going into or
+out of a frame in the product (5), the direction or speed of a move (4), a colour that fills the screen (3). A cut that
+carries none of these is the one that reads as "no transition".
+
+So every shot after the first declares its `join` in timing.ts, and `npm run check` lists the cuts that have none.
+`Cuts` (src/engine/Cuts.tsx) plays them:
+
+| `join` | What it does | Use it when |
+| --- | --- | --- |
+| `{how: 'zoom', at, to, amount}` | The shot before pushes into the point `at`, speed building to the cut (amount 0.35 = 135%); the next keeps pushing around `to` and slows to a stop | The next shot is the inside of something in this one: a card, a bubble, a highlighted line |
+| `zoom` with amount 100 or more | A dive into a letter or a full stop until its ink fills the frame | The next shot sits on the same dark or the same colour (Into the black) |
+| `{how: 'pull'}` | The next shot starts at 112% and settles: the camera was already pulling back | From a detail to the whole thing |
+| `{how: 'whip', dir}` | The shot before whips out, cut mid-blur, the next finishes the whip and is sharp by frame 4 | A change of place or of topic. At most once or twice a film |
+| `{how: 'carry', what}` | Nothing moves: the shots carry it themselves (a held word, the same mark, the counts staying put). Say what | Word stays, picture changes; same footprint |
+
+Find the point for `at` on a full-size still, not by eye: a dive misses by its own size times the amount. Start the next
+shot's subject already in frame (a render can start a few frames in), or the zoom lands on bare ground.
+
+`src/engine/type.tsx` has the same numbers for joins a shot builds itself: `zoomOut` and `zoomIn` for the hidden-cut zoom,
+`landIn` for the result after a click (106% to 100% in 9 frames), `whipOut` and `whipIn` for a whip cut mid-blur, and
+`flashed` for one or two inverted frames.
+
+### Joins that read as rough
+
+Found on our own films; check every cut for them on a strip of the 5 frames either side.
+
+- **A cut into nothing.** The next shot's first frames are empty while its subject is still on the way in. Carry
+  something over (the last shot's words, held, then leaving in 10 to 13 accelerating frames), or start the subject
+  already in frame.
+- **A match cut that jumps.** The shots match on the cut frame, then the second one leaps forward on frame 2 because its
+  move starts at full speed. After a still match, start the move from rest (`ease.travel`); after a moving one, keep the
+  speed it had.
+- **The same line, a new size.** A line that stays across a cut keeps its size, weight and baseline to the pixel.
+
 ## Eight pacing plans
 
 Starting points for a 45-second film of 1,350 frames. They are built from measured lengths and have not been tested as whole films. Rewrite them round your idea and never ship one

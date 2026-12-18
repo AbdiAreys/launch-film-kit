@@ -27,13 +27,13 @@ export const C = {
   slateQuiet: '#939B97',
 };
 
-const familjen = loadFamiljen('normal', {weights: ['600'], subsets: ['latin']});
+const familjen = loadFamiljen('normal', {weights: ['500', '600'], subsets: ['latin']});
 const inter = loadInter('normal', {weights: ['400', '500', '600'], subsets: ['latin']});
 const mono = loadGeistMono('normal', {weights: ['400'], subsets: ['latin']});
 const serif = loadSerif('normal', {weights: ['400', '600'], subsets: ['latin']});
 [familjen, inter, mono, serif].forEach((f) => registerFontLoad(f.waitUntilDone()));
 
-/** Everything said out loud: 600, tight, 104 px or larger. */
+/** Everything said out loud: 500 for lines, 600 for a word that is shouted and for the name. */
 export const SAY = familjen.fontFamily;
 /** The product's own interface. */
 export const UI = inter.fontFamily;

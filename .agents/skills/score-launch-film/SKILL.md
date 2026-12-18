@@ -15,6 +15,10 @@ attached, so measure, and get a model or a person to listen.
 3. **One family of effects**, made of the film's own materials. If the world is paper, a click is paper. Dry and close.
    craft-sound has fourteen measured sounds to start from.
 4. **One sound for one event.** Cues name events in `timing.ts`, never frames. Leave some events silent and write down why in `cues.json`.
+   Words get no sound each: a line arriving word by word is one idea, so it gets one sound on the word that lands it, or
+   none. Only one studied film measurably hits every word, and there each word is its own shouted cut.
+   The music starts on frame 1: hold back the bass and drums, not the score. `npm run check` fails a film whose music
+   starts after 0.7 s and warns on a cue that taps a run of events a few frames apart.
 5. `npm run sound -- <film>` makes, places, mixes and measures it all.
 6. `npm run arc -- <film>` draws the loudness over time against the picture and lists what is flat, missing or cut off. Compare with `--ref` and your best reference.
 7. **Listen.** `npm run watch -- out/<film>/demo.mp4 "Only the sound: what feels early, late, doubled, harsh, cheap or empty? Give film times."` Then check each claim on

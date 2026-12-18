@@ -36,15 +36,22 @@ you start. Learn how it is made and copy none of how it looks: a film that resem
    lit and rendered in Blender. No Blender on this machine means stop and ask for it, not flat stand-ins. People come from photographs.
 6. **Contrast, not speed.** A burst, then a hold. One long breath before the biggest moment. Loud, then nothing, then the product.
 7. **Cuts land on the beat and nothing crossfades,** unless a reference does it and the treatment cites it.
-8. **One file of frame numbers.** Shots animate from `timing.ts` and the mix places sounds from the same file.
-9. **One sound for one visible event, and silence is allowed.** Sound is what viewers praise most, so it gets as much time as the picture.
-10. **End on the brand moment.** Nothing comes after it. Hold it.
-11. **Look at frames, constantly.** `npm run stills` after every change, `npm run motion` for every move. Never call a shot done that you have not
+8. **Every cut carries something across.** A hard cut is right, a bare one is not: give each shot a `join` in `timing.ts`
+   (zoom into a point, pull back, whip, or `carry` with what the two shots share: a position, a shape, a word, a held
+   mark). A shot never opens on empty ground while its subject is on the way in. See [craft-edit](../../../docs/craft-edit.md).
+9. **Words cut in or rise; they never fall, drop or bounce.** Use `src/engine/type.tsx` (`Line`, `Beat`, `Typed`, `Edit`),
+   regular or medium weight, a few frames apart. See [craft-motion](../../../docs/craft-motion.md).
+10. **One file of frame numbers.** Shots animate from `timing.ts` and the mix places sounds from the same file.
+11. **Music from the first frame, one sound per visible change, none per word.** Hold back the bass and drums at the
+    start, not the whole score. A line arriving word by word is one idea: the music carries it. Silence is allowed, and
+    up to 0.7 s of it may open the film on purpose. See [craft-sound](../../../docs/craft-sound.md).
+12. **End on the brand moment.** Nothing comes after it. Hold it.
+13. **Look at frames, constantly.** `npm run stills` after every change, `npm run motion` for every move. Never call a shot done that you have not
     looked at.
-12. **Fresh eyes each round.** A new reviewer sees the film and the references, never your opinion. Check each claim on a frame or a
+14. **Fresh eyes each round.** A new reviewer sees the film and the references, never your opinion. Check each claim on a frame or a
     measurement before acting on it. The owner's taste beats every score.
-13. **Ask before money and before long renders.** Every paid step has `--dry-run`. Work at 720p; 4K60 is for the end.
-14. **Keys live in environment variables.** Never print, paste or commit one, and never take one in chat.
+15. **Ask before money and before long renders.** Every paid step has `--dry-run`. Work at 720p; 4K60 is for the end.
+16. **Keys live in environment variables.** Never print, paste or commit one, and never take one in chat.
 
 ## Phases
 

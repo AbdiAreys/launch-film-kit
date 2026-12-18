@@ -3,7 +3,8 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {contours, type Hill} from '../../src/engine/contours';
 import {Grain} from '../../src/engine/Grain';
 import {useWidths} from '../../src/engine/measure';
-import {clamp01, ease, knock, ramp} from '../../src/engine/motion';
+import {clamp01, ease, ramp} from '../../src/engine/motion';
+import type {TypeStyle} from '../../src/engine/type';
 import {C, H, SAY, SAY_TRACK, W, sayFont} from './theme';
 
 // The pieces every Cairn shot shares: the grounds, type with weight, contour lines, the cursor.
@@ -15,64 +16,11 @@ export const Ground: React.FC<{color?: string; grain?: number; children?: React.
   </AbsoluteFill>
 );
 
-/** How a thing falls: how far above its resting place it is at frame f, and how hard it lands at frame `at`. It falls
- * under gravity (slow, then fast), squashes a hair on contact, and is still within 8 frames. */
-export const fall = (f: number, at: number, height = 900, frames = 9) => {
-  const t = clamp01((f - (at - frames)) / frames);
-  const hit = knock(f, at, 2.2, 6);
-  return {
-    shown: f > at - frames,
-    y: f < at ? -height * (1 - t * t) : 0,
-    // stretched by speed on the way down, squashed on contact
-    sy: f < at ? 1 + 0.16 * t : 1 - 0.07 * hit,
-    sx: f < at ? 1 - 0.03 * t : 1 + 0.025 * hit,
-    landed: f >= at,
-  };
-};
+/** Cairn's speaking voice at a size, for the type moves in src/engine/type.tsx. Lines are 500; the shouted word and the
+ * name are 600. Nothing in this film falls into place: words rise a little out of nothing, come up from behind their
+ * own baseline, or cut in on the beat. */
+export const say = (size: number, o: Partial<TypeStyle> = {}): TypeStyle => ({family: SAY, size, weight: 500, tracking: SAY_TRACK, color: C.slate, base: 0.1, ...o});
 
-/** One line of spoken type, centred on (cx, baseline y). Words drop in one at a time and land on the frames in `land`;
- * everything already standing takes the knock. `children(i)` can replace a word that needs to do something else. */
-export const Say: React.FC<{
-  words: string[];
-  land: readonly number[];
-  size: number;
-  y: number;
-  cx?: number;
-  /** left edge instead of a centre */
-  x?: number;
-  color?: string;
-  weight?: number;
-  render?: (i: number, box: {x: number; y: number; w: number}, word: string) => React.ReactNode | undefined;
-}> = ({words, land, size, y, cx = W / 2, x, color = C.slate, weight = 7, render}) => {
-  const f = useCurrentFrame();
-  const track = SAY_TRACK * size;
-  const m = useWidths([...words, ' '].map((text) => ({text, font: sayFont(size), spacing: track})));
-  if (!m) return null;
-  const gap = m[words.length] + size * 0.015;
-  const total = words.reduce((a, _, i) => a + m[i], 0) + gap * (words.length - 1);
-  let left = x ?? cx - total / 2;
-  return (
-    <>
-      {words.map((word, i) => {
-        const box = {x: left, y, w: m[i]};
-        left += m[i] + gap;
-        const custom = render?.(i, box, word);
-        if (custom !== undefined) return <React.Fragment key={i}>{custom}</React.Fragment>;
-        const p = fall(f, land[i], y + size);
-        if (!p.shown) return null;
-        // the knock from every word that lands after this one, weaker with distance along the line
-        const bump = land.reduce((a, at, j) => (j > i ? a + knock(f, at, 2.4, 6) / (j - i) ** 0.6 : a), 0);
-        return (
-          <Word key={i} size={size} color={color} x={box.x} y={y + p.y + bump * weight} sx={p.sx} sy={p.sy}>
-            {word}
-          </Word>
-        );
-      })}
-    </>
-  );
-};
-
-/** A word standing on its baseline at (x, y); it squashes and turns about its foot. */
 export const Word: React.FC<{size: number; x: number; y: number; color?: string; sx?: number; sy?: number; rot?: number; origin?: string; children: React.ReactNode}> = ({
   size,
   x,

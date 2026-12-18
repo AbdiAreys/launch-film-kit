@@ -32,6 +32,13 @@ export const loudness = (file) => {
   return r.ok ? parseLoudness(r.err) : null;
 };
 
+/** Momentary loudness (LUFS over 400 ms), one value per 100 ms, for the first `seconds` of the file. Null when ffmpeg fails. */
+export const momentary = (file, seconds) => {
+  const r = capture('ffmpeg', ['-hide_banner', '-nostats', '-t', String(seconds), '-i', file, '-map', '0:a:0', '-af', 'ebur128=metadata=1,ametadata=print:key=lavfi.r128.M', '-f', 'null', '-']);
+  return r.ok ? parseMomentary(r.err) : null;
+};
+export const parseMomentary = (text) => [...text.matchAll(/lavfi\.r128\.M=(-?[\d.]+|-inf)/g)].map((m) => (m[1] === '-inf' ? -Infinity : parseFloat(m[1])));
+
 /** Frame `index` (default the first) as raw 8-bit RGB at w x h (area-averaged), or null. For the picture checks. */
 export const rawFrame = (file, w, h, index = 0) => {
   // select=eq(n\,k) picks frame k of a video (the comma is escaped for ffmpeg's filter parser, not for a shell)

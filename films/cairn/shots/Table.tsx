@@ -1,7 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {ease, ramp} from '../../../src/engine/motion';
-import {C, MONO, Shot3D, side} from '../theme';
+import {arrival} from '../../../src/engine/type';
+import {Word} from '../kit';
+import {C, MONO, Shot3D, UI, side} from '../theme';
 import {T} from '../timing';
 
 // Nine pages, three of them held down. When the wind has taken the rest, each page that stayed says where to look: the
@@ -15,6 +17,12 @@ const LABELS: [card: string, text: string][] = [
   ['8', 'page 1'],
 ];
 const SIZE = 56;
+// the counts from the ask shot, where it left them: they stay over the cut and go as the pages come in
+const COUNTS = [
+  {n: '3', what: 'meetings', x: 250},
+  {n: '41', what: 'messages', x: 730},
+  {n: '2', what: 'documents', x: 1300},
+];
 
 export const Table: React.FC = () => {
   const f = useCurrentFrame();
@@ -23,6 +31,18 @@ export const Table: React.FC = () => {
   return (
     <AbsoluteFill style={{background: C.slate}}>
       <Shot3D name="table" i={f} dark />
+      {COUNTS.map((c, i) => {
+        const p = arrival(f, -999, {how: 'cut'}, {at: 2 + i * 2, how: 'rise', frames: 11});
+        if (!p.shown) return null;
+        return (
+          <div key={c.n} style={{position: 'absolute', inset: 0, opacity: p.opacity, transform: `translateY(${p.y * 250}px)`}}>
+            <Word size={250} x={c.x} y={830} color={C.chalk}>
+              {c.n}
+            </Word>
+            <div style={{position: 'absolute', left: c.x + 6, top: 872, fontFamily: UI, fontWeight: 500, fontSize: 46, color: C.slateQuiet, letterSpacing: '-0.015em'}}>{c.what}</div>
+          </div>
+        );
+      })}
       {cards
         ? LABELS.map(([card, text], i) => {
             const p = ramp(f, T.table.events.label[i], T.table.events.label[i] + 9, ease.out);

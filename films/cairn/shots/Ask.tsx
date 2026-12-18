@@ -2,7 +2,8 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {useWidths} from '../../../src/engine/measure';
 import {ease, grid, lerp, press, ramp} from '../../../src/engine/motion';
-import {Cursor, Ground, Word, fall} from '../kit';
+import {arrival} from '../../../src/engine/type';
+import {Cursor, Ground, Word} from '../kit';
 import {C, UI, W} from '../theme';
 import {QUESTION, T} from '../timing';
 
@@ -59,21 +60,22 @@ export const Ask: React.FC = () => {
             </svg>
           </div>
         </div>
-        {/* the field hands the counts down: nothing is seen above its lower edge */}
-        <div style={{position: 'absolute', left: 0, top: F.y + F.h, width: W, height: 700, overflow: 'hidden'}}>
+        {/* each count comes up from behind its own baseline as the search finds it, its label a beat behind */}
         {COUNTS.map((c, i) => {
-          const p = fall(f, E.found[i], 900, 7);
+          const p = arrival(f, E.found[i], {how: 'mask', frames: 8});
           if (!p.shown) return null;
+          const label = arrival(f, E.found[i] + 3, {how: 'rise', frames: 9});
           return (
             <React.Fragment key={i}>
-              <Word size={250} x={c.x} y={830 - F.y - F.h + p.y} sx={p.sx} sy={p.sy} color={C.chalk}>
-                {c.n}
-              </Word>
-              {p.landed ? <div style={{position: 'absolute', left: c.x + 6, top: 872 - F.y - F.h, fontFamily: UI, fontWeight: 500, fontSize: 46, color: C.slateQuiet, letterSpacing: '-0.015em'}}>{c.what}</div> : null}
+              <div style={{position: 'absolute', left: c.x - 20, top: 830 - 250, width: 600, height: 250 * 1.08, overflow: 'hidden'}}>
+                <Word size={250} x={20} y={250 + p.y * 250 * 1.08} color={C.chalk}>
+                  {c.n}
+                </Word>
+              </div>
+              {label.shown ? <div style={{position: 'absolute', left: c.x + 6, top: 872 + label.y * 46, opacity: label.opacity, fontFamily: UI, fontWeight: 500, fontSize: 46, color: C.slateQuiet, letterSpacing: '-0.015em'}}>{c.what}</div> : null}
             </React.Fragment>
           );
         })}
-        </div>
         {away < 1 ? <Cursor x={lerp(1240, 690, hand) + away * 900} y={lerp(980, 424, hand) + away * 800} size={96} press={press(f, E.click)} /> : null}
       </div>
     </Ground>
