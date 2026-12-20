@@ -118,7 +118,10 @@ who made it. One film never did.
 
 - **Follow one example all the way through,** and make it particular and a little human: a plumber with one bad review, not "a customer".
 - **Show parts first, then the whole, when the result is the surprise.** Show the whole first when people must find their way around. Films split evenly.
-- **State one number, once, large.** A number that moves is better than a number that sits.
+- **State one number, once, large.** A number that moves is better than a number that sits. Never a run of them: three
+  full-screen number cards a beat each, each on a new ground, reads as a slide deck and looks cheap. Pick the one number
+  that matters, or let the numbers arrive inside the picture that proves them (the terminal prints them, the counter
+  rolls on the screen).
 - **Do it once at full length, then in half to two thirds of the time.** A loop that repeats at the same length sags.
 - **Show the result.** One film taught a feature for forty seconds and never showed what it made.
 
@@ -152,6 +155,7 @@ who made it. One film never did.
 - The message that explains the product is the smallest or the quickest thing in the film.
 - A middle that moves at one speed for twenty seconds, or the same trick four times.
 - Six looks in one film. One ground change with a reason beats ten without.
+- A run of full-screen cards slammed one per beat, the ground flipping at every cut. `npm run audit` calls it a card run.
 - A peak in the treatment that never reached the mix: the picture stops and the sound does not.
 - Masters that clip (17 of 38) or cannot be heard on a phone (5 of 38).
 - A typo on the calmest card, two labels that disagree, a date from another year. Keep every name, number and date in one file that all the screens read.

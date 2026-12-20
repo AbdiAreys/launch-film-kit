@@ -164,7 +164,7 @@ Headline, colours flipping every 45 180 · ten words, 9 each 90 · a typed sente
 Claim and name 120 · setup 180 · loop one 240 · loop two 180 · loop three 120 · all results together 180 · a line 120 · mark over the opening picture 210.
 
 **5. Wrong, fix, right.** For a tool that changes an outcome. 90 BPM.
-Name 60 · it goes wrong 140 · the tool 200 · it goes right 160 · second loop 300 · third loop, two thirds the length 200 · the best result 100 · three cards, near silence 190.
+Name 60 · it goes wrong 140 · the tool 200 · it goes right 160 · second loop 300 · third loop, two thirds the length 200 · the best result 100 · one line on the last picture's ground, near silence 190.
 Cut scene time as you repeat. Keep the tool on screen as long as before.
 
 **6. Follow the cursor.** For a working product where each step causes the next. 100 BPM.

@@ -8,7 +8,7 @@ import {ROOT, capture, cli, die, filmIds, pickFilm, rel, renderFor, which} from 
 import {hasAudio, loudness, videoInfo} from './media.mjs';
 import {decodeAudio, decodeGray, detectCuts, GRAY_H, GRAY_W} from '../audit/video.mjs';
 import {audioRms, motionSeries, pictureEnergyFindings, soundFindings} from '../audit/energy.mjs';
-import {detectFlashes, glitchFindings} from '../audit/flash.mjs';
+import {cardRunFindings, detectFlashes, glitchFindings} from '../audit/flash.mjs';
 import {joinText, textFindings} from '../audit/text.mjs';
 
 const {values: o, positionals} = cli(
@@ -16,7 +16,7 @@ const {values: o, positionals} = cli(
 npm run audit -- <film id | video file> [--no-ocr] [--json]
 
 Measures a finished render the way a viewer on a phone meets it: text height, time on screen and contrast;
-flashes and one-to-three frame glitch shots; a frozen opening, long stills and a short ending; a film whose pace never
+flashes and one-to-three frame glitch shots; runs of full-screen cards that flip the ground each beat; a frozen opening, long stills and a short ending; a film whose pace never
 changes; loudness, true peak and whether cuts get an audible onset.
 
 A film id picks the newest of out/<film>/demo.mp4, a preview and a master. A video path audits any file.
@@ -79,6 +79,7 @@ const motion = motionSeries(grayFrames);
 const cuts = detectCuts(file, duration);
 const flash = detectFlashes(grayFrames, {fps, width: GRAY_W, height: GRAY_H});
 const glitches = glitchFindings(motion, fps);
+const cardRuns = cardRunFindings(grayFrames, cuts, fps);
 const energy = pictureEnergyFindings({diffs: motion, fps, cuts, duration});
 const audioPresent = hasAudio(file);
 const loud = audioPresent ? loudness(file) : null;
@@ -127,7 +128,7 @@ if (ocrRan && ocrData?.frames?.length) {
 }
 
 const rank = {error: 0, warn: 1, info: 2};
-const found = [...flash.findings, ...glitches, ...energy.findings, ...sound.findings, ...textFindingsList];
+const found = [...flash.findings, ...glitches, ...cardRuns, ...energy.findings, ...sound.findings, ...textFindingsList];
 const sorted = found
   .map((f, i) => ({f, i}))
   .sort((a, b) => rank[a.f.level] - rank[b.f.level] || (a.f.time ?? Infinity) - (b.f.time ?? Infinity) || a.i - b.i)

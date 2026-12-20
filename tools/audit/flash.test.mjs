@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {decodeGray} from './video.mjs';
-import {detectFlashes, glitchFindings} from './flash.mjs';
+import {cardRunFindings, detectFlashes, glitchFindings} from './flash.mjs';
 
 const W = 10;
 const H = 10;
@@ -129,4 +129,22 @@ test('glitch: frame gaps are expressed at 30 fps equivalent', () => {
   assert.equal(glitchFindings(diffs(30, {10: 20, 11: 20}), 60).length, 0);
   assert.equal(glitchFindings(diffs(30, {10: 20, 16: 20}), 60).length, 1);
   assert.equal(glitchFindings(diffs(30, {10: 20, 17: 20}), 60).length, 0);
+});
+
+test('card run: three short cards that flip the ground at each cut is a warning', () => {
+  const card = (ground) => Array.from({length: 15}, () => withBox(255 - ground, 1, 3, 9, 6).map((v, p) => (v ? v : ground)));
+  const frames = [...card(20), ...card(240), ...card(110)];
+  const r = cardRunFindings(frames, [0.5, 1.0], 30);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].rule, 'card-run');
+  assert.equal(r[0].time, 0);
+});
+
+test('card run: two cards, one long card, one ground or photos pass', () => {
+  const flat = (v, n = 15) => Array.from({length: n}, () => solid(v));
+  const noise = (n) => Array.from({length: n}, (_, i) => Uint8Array.from({length: W * H}, (_, p) => (p * 37 + i * 11) % 256));
+  assert.equal(cardRunFindings([...flat(20), ...flat(240)], [0.5], 30).length, 0);
+  assert.equal(cardRunFindings([...flat(20), ...flat(240, 60), ...flat(110)], [0.5, 2.5], 30).length, 0);
+  assert.equal(cardRunFindings([...flat(20), ...flat(30), ...flat(25)], [0.5, 1.0], 30).length, 0);
+  assert.equal(cardRunFindings([...noise(15), ...noise(15), ...noise(15)], [0.5, 1.0], 30).length, 0);
 });

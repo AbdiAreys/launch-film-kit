@@ -101,6 +101,53 @@ export const detectFlashes = (frames, {fps = 30, width = 160, height = 90, area 
   return {transitions, flashes, findings};
 };
 
+/** A frame's flat ground: the brightness that half or more of its pixels sit within 12 of, or null for a picture. */
+export const groundOf = (frame) => {
+  const hist = new Uint32Array(256);
+  for (const v of frame) hist[v]++;
+  let best = 0;
+  let at = 0;
+  for (let c = 0; c < 256; c++) {
+    let n = 0;
+    for (let v = Math.max(0, c - 12); v <= Math.min(255, c + 12); v++) n += hist[v];
+    if (n > best) [best, at] = [n, c];
+  }
+  return best >= frame.length / 2 ? at : null;
+};
+
+/**
+ * Card runs: three or more shots in a row, each under `maxShot` seconds, each a card on a flat ground, and the ground
+ * jumping by `step` (of 255) or more at every cut. Slamming a run of full-screen cards on new grounds reads as a slide
+ * deck and looks cheap. One number on one ground, or the numbers inside the picture that proves them.
+ */
+export const cardRunFindings = (frames, cuts, fps, {maxShot = 1.2, step = 40, run = 3} = {}) => {
+  const duration = frames.length / fps;
+  const edges = [0, ...cuts.filter((t) => t > 0 && t < duration), duration];
+  const shots = edges.slice(1).map((to, i) => {
+    const from = edges[i];
+    const mid = Math.min(frames.length - 1, Math.floor(((from + to) / 2) * fps));
+    return {from, to, ground: to - from <= maxShot + 1e-9 ? groundOf(frames[mid]) : null};
+  });
+  const out = [];
+  let start = 0;
+  for (let i = 1; i <= shots.length; i++) {
+    const [a, b] = [shots[i - 1], shots[i]];
+    const joined = b && a.ground !== null && b.ground !== null && Math.abs(a.ground - b.ground) >= step;
+    if (joined) continue;
+    const n = i - start;
+    if (n >= run && shots[start].ground !== null) {
+      out.push({
+        level: 'warn',
+        time: round(shots[start].from),
+        rule: 'card-run',
+        msg: `${n} full-screen cards in a row, each on a new flat ground, ${(shots[i - 1].to - shots[start].from).toFixed(1)} s in all: it reads as a slide deck. Keep one ground and state one number, or put the numbers in the picture that proves them.`,
+      });
+    }
+    start = i;
+  }
+  return out;
+};
+
 /**
  * Glitch shots: a picture change (mean frame difference over 12 of 255) followed by another 1 to 3 frames later at 30
  * fps, unless the changes are part of a run of three or more quick cuts (a montage).

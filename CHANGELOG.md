@@ -2,6 +2,12 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- No more runs of full-screen number cards that flip the ground every beat. [The craft rules](docs/craft.md#showing-the-product) say one number, or numbers inside the picture that proves them, and `npm run audit` warns on a card run.
+
 ## [0.2.0] - 2026-12-19
 
 **One look, led by Hourfold.** Plain ground, crisp type, motion design and real photographs. [Watch the film](docs/media/hourfold-720p.mp4) or [follow the cut](films/hourfold).
