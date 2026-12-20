@@ -167,6 +167,75 @@ export const bannedFindings = (files, words) => {
   return out;
 };
 
+/** Effects from @remotion/effects that simulate a material or weather, which the house look bans. */
+const BANNED_EFFECTS = [
+  'paper',
+  'burlap',
+  'flannel',
+  'filmBurn',
+  'lightLeak',
+  'rainFall',
+  'snowFall',
+  'emboss',
+  'bevelAlpha',
+  'shine',
+  'speckle',
+  'starburst',
+  'lightning',
+  'tear',
+  'shatter',
+  'pageTurn',
+  'thermalVision',
+  'tvSignalOff',
+  'liquidContours',
+  'waves',
+  'wave',
+  'noiseDisplacement',
+  'turbulentDisplace',
+  'roughenEdges',
+  'fractalNoise',
+  'whiteNoise',
+  'noise',
+];
+const effectKey = (s) => String(s).replace(/\(\)\s*$/, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const BANNED_BY_KEY = new Map(BANNED_EFFECTS.map((name) => [effectKey(name), name]));
+
+/** Imports or calls of banned @remotion/effects effects in a film's source. `sources` maps path to source text. */
+export const effectFindings = (sources) => {
+  const out = [];
+  for (const [file, raw] of Object.entries(sources ?? {})) {
+    const text = stripComments(String(raw ?? ''));
+    const hits = new Set();
+    const note = (name) => {
+      const canonical = BANNED_BY_KEY.get(effectKey(name));
+      if (canonical) hits.add(canonical);
+    };
+    // subpaths name the effect, in imports, dynamic imports and require alike
+    for (const m of text.matchAll(/['"]@remotion\/effects\/([^'"]+)['"]/g)) note(m[1]);
+    // named imports from the main entry, where the effect name is inside the braces
+    for (const m of text.matchAll(/\bimport\s+(?:type\s+)?([\s\S]*?)\s+from\s+['"]@remotion\/effects(?:\/[^'"]+)?['"]/g)) {
+      const clause = m[1];
+      for (const b of clause.matchAll(/\{([\s\S]*?)\}/g)) {
+        for (const part of b[1].split(',')) {
+          const name = part.trim().replace(/^type\s+/, '').split(/\s+as\s+/i)[0].trim();
+          if (name) note(name);
+        }
+      }
+      for (const m2 of clause.matchAll(/\*\s+as\s+([A-Za-z_$][\w$]*)/g)) note(m2[1]);
+      const def = clause.match(/^\s*([A-Za-z_$][\w$]*)\s*(?:,|$)/);
+      if (def) note(def[1]);
+    }
+    // direct calls, including calls whose import was elsewhere or aliased
+    for (const name of BANNED_EFFECTS) {
+      if (new RegExp(`(?<![\\w$])${esc(name)}\\s*\\(`).test(text)) hits.add(name);
+    }
+    for (const name of BANNED_EFFECTS) {
+      if (hits.has(name)) out.push({level: 'error', rule: 'banned-effect', msg: `${file}: ${name} simulates a material or weather; the house look is real photographs. Use Print from src/engine/print.tsx.`});
+    }
+  }
+  return out;
+};
+
 /** The film's fonts. `fonts` is fonts.json's list or null, `files` {name: sha256 or null} for what is in public/<film>/fonts,
  * `voices` the voice of every other film, `common` the families every second film uses, `covered(ch)` whether any of the
  * film's fonts has a letter. */

@@ -43,7 +43,8 @@ correct film that looks like another film is not finished. You may break a guide
 
 1. **One idea, from the product.** Find one device that does what the product does, and develop it from the first frame to the mark: ground, colours, type,
    photographs, sound. If the idea would fit a rival, keep looking. Boxes and type with no subject are not a design, and neither is a simulated material.
-2. **Pitch before code.** Three ideas that differ in kind, one chosen by the owner. The skill `pitch-launch-film` has the steps.
+2. **Pitch before code.** Dig the facts, ban the obvious film, sketch many devices, and the owner picks from the
+   contact sheet (`npm run direct -- <film>` shows the stage). The skill `pitch-launch-film` has the steps.
    Then finish one still that holds up beside the best film you have. No second shot before it does. See [craft-look](../../../docs/craft-look.md#clean-real-lit).
 3. **Make the product clear.** By second 5, with the sound off, a stranger can say what it does. Show the real product (`npm run capture`), large,
    doing a task that person has. Invented data only, and only claims the owner confirmed in `brief.md`.

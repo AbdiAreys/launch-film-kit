@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, fontFindings, missingComponents, mixFindings, openingFindings, parseBanned, render3dFindings, staggerFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, fontFindings, missingComponents, mixFindings, openingFindings, parseBanned, render3dFindings, staggerFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
@@ -102,6 +102,9 @@ add(creditFindings(assets.photos, fs.existsSync(creditsFile) ? readJson(creditsF
 // banned words
 const bannedFile = path.join(dir, 'banned.txt');
 if (fs.existsSync(bannedFile)) add(bannedFindings(sources, parseBanned(fs.readFileSync(bannedFile, 'utf8'))));
+
+// banned effects from @remotion/effects (simulated materials and weather)
+add(effectFindings(sources));
 
 // pictures
 if (o.picture) {

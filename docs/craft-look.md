@@ -38,6 +38,20 @@ The standard for every film here is in [craft-world](craft-world.md): a plain gr
 - **Photographs keep their own grade inside a frame on plain ground.** This is the cheapest way to mix sources. Or give them one treatment: black and white, or two inks.
 - White type on a photograph needs the plate darkened by 30 to 45%, or a dark plate.
 
+## Printed photographs
+
+A photograph printed in one or two inks is still a real photograph, and it gives a film a look no other film has. Two
+files do it, and every pass renders the same pixels each time:
+
+- `src/engine/print.tsx`: `<Print>` with a `halftone` (dots on paper), a `duotone` (a hard two-ink stencil at a
+  threshold), `dots` (a fixed dot grid) or a `grade` (the film's own `.cube` file), through `@remotion/effects`.
+- `src/engine/inks.tsx`: `<Inked>` with `riso` (two inks that overprint, one plate a few pixels off), `lineScreen`
+  (a line screen that thickens in the dark) and `ordered` (an ordered dither in two inks). Use `riso` for a smooth
+  two-ink photograph.
+
+Pick one treatment and two or three inks for the whole film, from the brand, and keep them. Paper, grain, leaks, rain
+and every other simulated material stay banned: `npm run check` fails a film that imports one from `@remotion/effects`.
+
 ## Expensive or template
 
 | Looks expensive | Looks like a template |

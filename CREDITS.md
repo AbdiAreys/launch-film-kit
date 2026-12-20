@@ -57,6 +57,14 @@ from the [Google Fonts](https://github.com/google/fonts) repository.
 *Here:* added, and the interface file that made it a separate skill is left out.
 `src/engine/Handoff.tsx` and `src/engine/Ink.tsx` rebuild five of its effects for Remotion.
 
+## Shader-skills formulas
+
+`src/engine/inks.tsx` adapts formulas from [shader-skills](https://github.com/gokayfem/shader-skills) by gokayfem, under
+the [MIT licence](https://github.com/gokayfem/shader-skills/blob/main/LICENSE): the box-filtered stripe integral in
+`skills/shader-art-coding/glsl/pattern.glsl` (`filteredStripes`, generalized to a variable duty cycle for `lineScreen`) and
+the cell repetition and rotation coordinates in `skills/shader-art-coding/glsl/domain.glsl` (`domRepeatId` and its
+`rot2`/period grid) for the ordered dither and line screen. No `sdf2d.glsl` code is used.
+
 ## Sound
 
 Every bundled recording is CC0 (public domain), from the Versilian Community Sample Library and VSCO 2 Community Edition.

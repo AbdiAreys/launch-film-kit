@@ -3,10 +3,31 @@ import {Composition, Folder, Freeze, Still, useCurrentFrame} from 'remotion';
 import {FPS} from './engine/grid';
 import {RateContext} from './engine/assets';
 import type {FilmModule} from './engine/film';
+import type {Sketch} from './engine/sketch';
+import {SketchFrame} from './engine/sketch';
 
 // Every films/<name>/index.ts becomes a set of compositions. Nothing to register by hand.
 const found = require.context('../films', true, /^\.\/[^/]+\/index\.ts$/);
 const films = found.keys().map((k) => found(k).default as FilmModule);
+
+// Every films/<name>/direction/sketch/index.ts becomes one Still per sketch device in films/<name>-sketch/<name>-sketch-<id>.
+const foundSketches = require.context('../films', true, /^\.\/[^/]+\/direction\/sketch\/index\.ts$/);
+const safeId = (s: string) => s.replace(/[^A-Za-z0-9-]/g, '-');
+const framed = (Still: React.FC): React.FC<{label: string; struck: string}> => {
+  const Framed: React.FC<{label: string; struck: string}> = ({label, struck}) => <SketchFrame Still={Still} label={label} struck={struck} />;
+  return Framed;
+};
+const sketchSets = foundSketches.keys().map((k) => {
+  const film = k.split('/')[1];
+  const list = foundSketches(k).default as Sketch[];
+  return {
+    film,
+    stills: list.map((s) => ({
+      id: safeId(`${film}-sketch-${s.id}`),
+      component: framed(s.component),
+    })),
+  };
+});
 
 /** The film at 60 fps, natively (no frame blending, no interpolation): frame k shows the 30 fps time k / 2, so every cut
  * lands on an even frame. Freeze hands the half-frame time to the whole film (springs and ramps take it as it is,
@@ -42,6 +63,20 @@ export const Root: React.FC = () => (
         />
         {Object.entries(m.stills ?? {}).map(([name, s]) => (
           <Still key={name} id={`${m.id}-still-${name}`} component={s.component} width={s.width} height={s.height} />
+        ))}
+      </Folder>
+    ))}
+    {sketchSets.map((set) => (
+      <Folder key={`sketch-${set.film}`} name={`${set.film}-sketch`}>
+        {set.stills.map((s) => (
+          <Still
+            key={s.id}
+            id={s.id}
+            width={1920}
+            height={1080}
+            component={s.component}
+            defaultProps={{label: '', struck: ''}}
+          />
         ))}
       </Folder>
     ))}

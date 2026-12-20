@@ -4,7 +4,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A direction engine that finds the film's idea before anything is built. [The method](docs/direct.md): dig sourced facts, have another model write the obvious film so it is banned, write many "X is also Y" ideas, sketch one still each, and a person picks from a contact sheet. `npm run direct`, `npm run sketch` and `npm run pick`. Abstract and product films use the same steps; a dial says how much of the film shows the product working.
+- [Moves](docs/moves.md): the eight ways people found the idea in 41 studied launch films.
+- `npm run audit` measures a film's fixed region (from `score.md` or `--invariant`) across every cut. A film whose fixed thing holds may flip its ground at every cut; one whose fixed thing breaks fails.
+- Printed photographs: halftone, stencil, dot grid and grade through `@remotion/effects`, and two-ink riso, line screen and ordered dither ([craft-look](docs/craft-look.md#printed-photographs)). `npm run check` fails a film that simulates a material with an effect.
+- `memory/devices.log`: every idea a film picks is struck for later films.
+
 ### Changed
+
+- The pitch skill now runs the direction engine instead of asking for three ideas.
 
 - No more runs of full-screen number cards that flip the ground every beat. [The craft rules](docs/craft.md#showing-the-product) say one number, or numbers inside the picture that proves them, and `npm run audit` warns on a card run.
 

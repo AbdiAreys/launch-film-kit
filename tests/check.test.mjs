@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, missingComponents, mixFindings, openingFindings, parseBanned, render3dFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, missingComponents, mixFindings, openingFindings, parseBanned, render3dFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
 const timing = {grid: {total: 144}, shots: {hook: {from: 0, to: 72, events: {}}, stack: {from: 72, to: 144, events: {}}}};
@@ -113,4 +113,42 @@ test('banned words: only what is on screen, whole words, any case', () => {
 
 test('findings sort errors first', () => {
   assert.deepEqual(levels(sortFindings([{level: 'warn', msg: 'a'}, {level: 'error', msg: 'b'}, {level: 'warn', msg: 'c'}])), ['error', 'warn', 'warn']);
+});
+
+test('banned effects: flags imports and calls of material and weather effects from @remotion/effects', () => {
+  const importSub = `import {paper} from '@remotion/effects/paper';\nexport const A = () => <Img effects={[paper({})]} />;`;
+  const f = effectFindings({'films/x/shots/A.tsx': importSub});
+  assert.equal(f.length, 1);
+  assert.equal(f[0].level, 'error');
+  assert.equal(f[0].rule, 'banned-effect');
+  assert.equal(f[0].msg, 'films/x/shots/A.tsx: paper simulates a material or weather; the house look is real photographs. Use Print from src/engine/print.tsx.');
+
+  const mainEntry = `import {filmBurn as burn, noise} from '@remotion/effects';\nburn({});\nnoise();`;
+  const m = effectFindings({'films/x/shots/B.tsx': mainEntry});
+  assert.deepEqual(m.map((x) => x.rule), ['banned-effect', 'banned-effect']);
+  assert.match(m[0].msg, /B\.tsx: filmBurn simulates/);
+  assert.match(m[1].msg, /B\.tsx: noise simulates/);
+
+  // a direct call is caught too, and each effect is reported once per file
+  assert.equal(effectFindings({'a.tsx': `const a = rainFall({}); const b = rainFall({});`}).length, 1);
+  // kebab-case subpaths resolve to the documented effect name
+  assert.match(effectFindings({'a.tsx': `import {x} from '@remotion/effects/roughen-edges';`})[0].msg, /: roughenEdges simulates/);
+  // substrings are not other effects
+  assert.deepEqual(effectFindings({'a.tsx': `const x = waves({});`}).map((x) => /: (wave|waves) /.exec(x.msg)?.[1]), ['waves']);
+});
+
+test('banned effects: allowed print treatments, Print, comments and other packages pass', () => {
+  const ok = `// paper and filmBurn in a comment are not imports
+  import {Print} from '../../src/engine/print';
+  import {halftone} from '@remotion/effects/halftone';
+  import {duotone} from '@remotion/effects/duotone';
+  import {dotGrid} from '@remotion/effects/dot-grid';
+  import {grayscale} from '@remotion/effects/grayscale';
+  import {lut} from '@remotion/effects/lut';
+  import {something} from 'other-package';
+  export const A = () => <Print src="x" treatment={{kind: 'effects', effects: [halftone({}), duotone({}), dotGrid({}), grayscale({}), lut({content: ''})]}} />;
+  const paper = 1; const pick = (x: number) => x; pick(paper);`;
+  assert.deepEqual(effectFindings({'films/x/shots/Ok.tsx': ok}), []);
+  assert.deepEqual(effectFindings({}), []);
+  assert.deepEqual(effectFindings({'a.tsx': `import {halftoneLinearGradient, linearGradientTint, gridlines} from '@remotion/effects';`}), []);
 });
