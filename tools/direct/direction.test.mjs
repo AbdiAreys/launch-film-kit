@@ -180,6 +180,7 @@ test('devices parser: sentence, cites, still default and line', () => {
     cites: ['M2'],
     still: 'D1',
     line: 2,
+    group: '',
   });
   assert.deepEqual(parsed[1].cites, ['M1', 'M3']);
   assert.equal(parsed[1].still, 'D2alt');
@@ -325,4 +326,23 @@ test('score parser: invalid or missing invariants become null, other fields stil
   assert.equal(missing.secondReading, 0.4);
   assert.deepEqual(missing.cutsPerQuarter, []);
   assert.equal(parseScore('- second reading: nope\n').secondReading, null);
+});
+
+test('strikes the first three of each writer when devices.md has writer headings', () => {
+  const text = [
+    '## writer a',
+    '- D1: one | cites: M1',
+    '- D2: two | cites: M1',
+    '- D3: three | cites: M1',
+    '- D4: four | cites: M1',
+    '## writer b',
+    '- D5: five | cites: M1',
+    '- D6: six | cites: M1',
+    '- D7: seven | cites: M1',
+    '- D8: eight | cites: M1',
+  ].join('\n');
+  const devices = parseDevices(text);
+  assert.equal(devices[4].group, 'writer b');
+  const s = strikes(devices, '', '');
+  assert.deepEqual([...s.keys()], ['D1', 'D2', 'D3', 'D5', 'D6', 'D7']);
 });

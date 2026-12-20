@@ -113,7 +113,14 @@ export const materialFindings = (items, {min = 20} = {}) => {
 export const parseDevices = (text) => {
   const out = [];
   const lines = String(text ?? '').split(/\r?\n/);
+  // A `## heading` names the writer of the devices under it; with several writers, each one's first three die.
+  let group = '';
   lines.forEach((raw, i) => {
+    const h = raw.match(/^\s*##\s+(.+?)\s*$/);
+    if (h) {
+      group = h[1];
+      return;
+    }
     const m = raw.match(/^\s*-\s*(D\d+)\s*:\s*(.*)$/i);
     if (!m) return;
     const id = m[1];
@@ -129,7 +136,7 @@ export const parseDevices = (text) => {
       if (key === 'cites') cites = value.split(/[,\s]+/).map((s) => s.trim()).filter(Boolean);
       else if (key === 'still') still = value;
     }
-    out.push({id, device, cites, still: still || id, line: i + 1});
+    out.push({id, device, cites, still: still || id, line: i + 1, group});
   });
   return out;
 };
@@ -224,8 +231,12 @@ export const strikes = (devices, averageText, logText, {firstThree = true, share
     const o = overlap(a, b);
     return o.shared.length >= 2 && o.share >= share;
   };
-  (devices ?? []).forEach((d, i) => {
+  const seen = new Map();
+  (devices ?? []).forEach((d) => {
     if (out.has(d.id)) return;
+    const g = d.group ?? '';
+    const i = seen.get(g) ?? 0;
+    seen.set(g, i + 1);
     if (firstThree && i < 3) {
       out.set(d.id, 'first three ideas');
       return;
