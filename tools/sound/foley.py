@@ -5,14 +5,14 @@
 """Make a film's foley from a JSON list: stones, paper, keys, paint, wind, all modelled from physics and noise, plus the
 CC0 recordings in assets/samples. No key and no library to license.
 
-  uv run tools/sound/foley.py films/cairn/sound/foley.json out/cairn/sound/foley
-      --takes out/cairn/sound/takes/sfx --picks films/cairn/sound/sfx.json
+  uv run tools/sound/foley.py films/hourfold/sound/foley.json out/hourfold/sound/foley
+      --takes out/my-film/sound/takes/sfx --picks films/my-film/sound/sfx.json
                       use a generated take wherever sfx.json names one ("pick"), and model only the rest
 
 Writes <name>-1.wav, <name>-2.wav ... (mono, 48 kHz, peak -1 dBFS) and index.json, which says where in each file the
 hit is. The mixer reads the index and does not care where a sound came from.
 
-THE LIST (films/cairn/sound/foley.json is a whole one)
+THE LIST (films/hourfold/sound/foley.json is a whole one)
 
 {
   "seed": 5,

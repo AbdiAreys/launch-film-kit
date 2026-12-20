@@ -3,9 +3,9 @@
 //   out/3d/<film>/<shot>.json          ->  public/<film>/3d/<shot>.json
 // and draws a contact sheet next to the PNGs: out/3d/<film>/<shot>-sheet.jpg
 //
-//   node tools/blender/pack.mjs cairn stack          one shot
-//   node tools/blender/pack.mjs cairn all            every shot that has been rendered
-//   node tools/blender/pack.mjs cairn flash 2        with a JPEG quality: 2 is best, 3 is the default, 5 is small
+//   node tools/blender/pack.mjs my-film object       one shot
+//   node tools/blender/pack.mjs my-film all            every shot that has been rendered
+//   node tools/blender/pack.mjs my-film object 2      with a JPEG quality: 2 is best, 3 is the default, 5 is small
 //
 // Needs ffmpeg on the PATH (or its path in FFMPEG). LF_OUT is read the same way as in common.py.
 import {execFileSync} from 'node:child_process';

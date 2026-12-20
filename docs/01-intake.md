@@ -19,8 +19,8 @@ one conversation plus a machine check. Do it first.
 1. **The product.** What does it do, in one sentence? Who is it for? What changes in someone's day once they have it?
    Is there UI code or a demo account?
 2. **Claims.** Which numbers and promises may appear on screen? Nothing else is claimed.
-3. **Brand.** Logo as SVG. Is the wordmark final or open? A mascot and its geometry. Palette as hex. Fonts and their
-   licences. Banned looks: radii, pills, colours that may not be used as text.
+3. **Brand.** Logo as SVG. Is the wordmark final or open? A mascot and its geometry. Palette as hex. Its fonts, and
+   whether there is a licence for them in a film. Banned looks: radii, pills, colours that may not be used as text.
 4. **References.** Four films they love, as files you can read, not links to a player. Two is the minimum: with one, you
    will copy it. Which one is the main bar?
    What exactly do they love in each?
@@ -29,13 +29,14 @@ one conversation plus a machine check. Do it first.
 6. **Budgets** per paid tool. Say what each step costs before you spend it.
 7. **Hard rules.** No AI video and no AI faces unless they say otherwise. Real brands allowed or not. Words they hate.
 8. **The machine.** Can you use it fully, and when? Are games or other GPU programs running? Is it on mains power?
+9. **3D.** "Do you want rendered 3D in this film? The default is no." Write the answer in `brief.md`.
 
 ### 2. Write the truth files
 
 Make the film's folder with `npm run new -- <id> --name "Product"`, then fill in `films/<id>/`:
 
 - `brief.md`: the answers, budgets, rules and every assumption you made. Its section **Claims allowed on screen** lists
-  each claim word for word with its source. Nothing outside that list is ever shown. `films/cairn/brief.md` is an example.
+  each claim word for word with its source. Nothing outside that list is ever shown. `films/hourfold/brief.md` is an example.
 - `banned.txt` (optional): words that must never appear on screen. `npm run check` reads it.
 - `brand/`: logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.
 - `credits.md`: start it now. Every photo, font, icon set, logo and music source gets a line as it arrives.
@@ -51,7 +52,7 @@ It lists what is missing and what each missing thing costs you. Fix or swap ever
 | Needed | For | Without it |
 | --- | --- | --- |
 | Node 22.18 or newer, ffmpeg and ffprobe, installed dependencies, a browser Remotion can start | everything | stop |
-| Blender 4.2 or newer (free) | the 3D in every film | stop and install it |
+| Blender 4.2 or newer (free) | optional: only a film whose owner asks for rendered 3D | nothing; the default film uses type, product, photos and flat motion graphics |
 | `uv` | sound and photo tools | those steps cannot run |
 | `GEMINI_API_KEY` (free works) or `OPENAI_API_KEY` | study, watch, review | the `app` engine: attach clips by hand in ChatGPT, Codex or the Gemini app |
 | `ELEVENLABS_API_KEY` (paid plan for commercial use) | music, foley | the bundled CC0 sampler (`07-sound.md`) |

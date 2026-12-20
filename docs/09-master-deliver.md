@@ -94,6 +94,35 @@ The first film's master was about 99 MB. All of them land in `out/<id>/`. For a 
 - **Keep the previous master** in a dated folder until the owner confirms the new one.
 - Commit the source. Never commit `out/` (renders and generated files) or `.env`.
 
+## On Google Colab
+
+When your own machine is busy, or has no graphics card, a Colab GPU renders the same film. An L4 machine (12 processors,
+Colab Pro) drew 1080p at about 18 frames a second, close to a desktop RTX 5070, and its frames matched the desktop's.
+
+1. Here: `bash tools/colab/pack.sh <film> [film...]` writes `out/colab/kit.tgz`. Finish the mix first: the sound samples
+   stay behind. The pack holds your film, so upload it only to an account you trust with it.
+2. On Colab: Runtime, Change runtime type, L4 GPU. Upload the pack in the Files panel, then in a cell:
+
+   ```bash
+   %%bash
+   mkdir -p /content/kit && tar -xzf /content/kit.tgz -C /content/kit && bash /content/kit/tools/colab/setup.sh
+   ```
+
+3. Render in the background, so the notebook stays free to read the log:
+
+   ```bash
+   %%bash
+   cd /content/kit && LAUNCH_GL=angle-egl nohup npm run master -- <film> --scale 1 --fps 60 --concurrency 9 > /content/master.log 2>&1 &
+   ```
+
+- `LAUNCH_GL=angle-egl` is needed: plain `angle` finds no WebGL on Linux without a screen.
+- Compare a few stills with your own machine's before the long render. A missing font shows there.
+- A 2D canvas that makes tens of thousands of `drawImage` calls in one frame can hang there, although a desktop draws it.
+  Ask for `getContext('2d', {willReadFrequently: true})`, which draws on the processor instead.
+- Download one bundle (`tar`) instead of many files: Chrome asks before a site may download several in a row.
+- The machine and its files are deleted when it disconnects. Download the films, then choose Runtime, Disconnect and
+  delete runtime, because it uses compute units for as long as it is on.
+
 ## Gate
 
 `npm run master` ended with its table and no failed check. The keyframe sheet, the chunk seams, the brand moment and the

@@ -62,7 +62,8 @@ From breakdowns, checked on frames for the moves that mattered most. Use them to
 - **Contrast in size does the work, not size.** A line at 10% H, a cut, then the answer at five times that.
 - Regular or Medium weight. Tight tracking, -0.01 to -0.04 em, on anything large. Open tracking only on short capitals.
 - The line stays on one centre while its words change. Recentre during a change, never after it.
-- One voice for each job: a serif that speaks, a sans that works, a mono for data. Not all three because you can.
+- One font can do every job. When there are more, each has its own: one speaks, one works, one is for data, and one may
+  come in for a single moment that needs its own letters. The skill [set-film-type](../.agents/skills/set-film-type/SKILL.md) chooses and sets them.
 - Measure text with `useWidths`. A model reading a video guesses type too small, sometimes by half, so never copy a size from a breakdown.
 
 ## Type moves in the engine
@@ -102,7 +103,7 @@ and settle.
 
 ## Twelve moves
 
-Descriptions, not components: ready-made versions would give every film the same face. The type moves above and the joins in [craft-edit.md](craft-edit.md) are the parts they are built from; 1 and 4 are in the engine as `zoomOut`/`zoomIn` and `Edit`. R is built in Remotion, B needs Blender.
+Descriptions, not components: ready-made versions would give every film the same face. The type moves above and the joins in [craft-edit.md](craft-edit.md) are the parts they are built from; 1 and 4 are in the engine as `zoomOut`/`zoomIn` and `Edit`. R is built in Remotion and is the default. B needs Blender, so it needs an owner who asked for 3D; a cut-out photograph often does the same job.
 
 1. **Hidden-cut zoom (R).** Shot A scales 1.00 to 1.10 over 8 frames, gaining speed. Cut. Shot B starts 10% short of its final size and settles with `arrive`. The target stays on one point of the
    screen. *Ruined by* starting B at rest.

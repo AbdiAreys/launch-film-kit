@@ -22,7 +22,7 @@ Options:
 `;
 
 const {values: o, positionals} = cli(USAGE, {ref: {type: 'string'}});
-if (positionals.length !== 1) die('Name one film or one video or audio file, for example: npm run arc -- cairn\nRun it with --help to see what it takes.');
+if (positionals.length !== 1) die('Name one film or one video or audio file, for example: npm run arc -- hourfold\nRun it with --help to see what it takes.');
 const arg = positionals[0];
 const uv = which('uv');
 if (!uv) die('uv is not installed or not on your PATH, so arc.py cannot run. Install: https://docs.astral.sh/uv/');

@@ -4,18 +4,20 @@
 // then a verdict. Exit 1 when there is an error; warnings alone exit 0.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, cli, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, missingComponents, mixFindings, openingFindings, parseBanned, staggerFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, fontFindings, missingComponents, mixFindings, openingFindings, parseBanned, render3dFindings, staggerFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
+import {catalog, filmFontsDir, readFilmFonts, sha} from '../fonts/store.mjs';
+import {covers, readFont} from '../fonts/woff2.mjs';
 
 const {values: o, positionals} = cli(
   `
 npm run check -- [film] [--picture]
 
 Checks, without rendering: the timing (every cut on a beat, shots tile the film, events inside their shots), a component
-for every shot, every asset the film asks for, the mix (length, -14 LUFS +-0.5, true peak at or under -1 dBTP), the cue
+for every shot, every asset the film asks for, the film's fonts (files, reasons, letters), the mix (length, -14 LUFS +-0.5, true peak at or under -1 dBTP), the cue
 sheet against the picture events, a credit for every photo, and films/<film>/banned.txt against the text on screen.
 
 --picture also renders small frames around every event and flags events where nothing changes, flat or half-loaded
@@ -50,7 +52,27 @@ if (filmSource === undefined) add([{level: 'error', msg: `films/${film}/Film.tsx
 else add(missingComponents(TIMING, filmSource));
 
 const assets = scan()[film];
-add(assetFindings(TIMING, assets, referencedAssets(Object.values(sources))));
+const refs = referencedAssets(Object.values(sources));
+add(assetFindings(TIMING, assets, refs));
+const briefFile = path.join(dir, 'brief.md');
+add(render3dFindings([...refs.sequences], fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : ''));
+
+// the fonts
+const fonts = readFilmFonts(film)?.fonts ?? null;
+const fontDir = filmFontsDir(film);
+const fontFiles = Object.fromEntries((fs.existsSync(fontDir) ? fs.readdirSync(fontDir) : []).filter((n) => n.endsWith('.woff2')).map((n) => [n, fs.readFileSync(path.join(fontDir, n))]));
+const letters = Object.values(fontFiles).map((buf) => readFont(buf).chars);
+add(
+  fontFindings({
+    film,
+    fonts,
+    files: Object.fromEntries(Object.entries(fontFiles).map(([n, buf]) => [n, sha(buf)])),
+    sources,
+    voices: Object.fromEntries(filmIds().map((id) => [id, readFilmFonts(id)?.fonts?.voice?.family]).filter(([, v]) => v)),
+    common: catalog().families.filter((x) => x.common).map((x) => x.family),
+    covered: (ch) => letters.some((chars) => covers(chars, ch)),
+  }),
+);
 
 // the mix
 if (!assets.mix) add([{level: 'warn', msg: `No mix yet (public/${film}/audio/mix.flac, .m4a or .wav). The film is silent.`}]);
@@ -89,7 +111,7 @@ if (o.picture) {
   const {bundleFilm, pickComposition} = await import('./remotion.mjs');
   const {openBrowser, renderStill} = await import('@remotion/renderer');
   const serveUrl = await bundleFilm();
-  const browser = await openBrowser('chrome');
+  const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
   const composition = await pickComposition(serveUrl, film, browser);
   const tmp = path.join(ROOT, 'out', film, 'check');
   fs.mkdirSync(tmp, {recursive: true});
@@ -99,7 +121,7 @@ if (o.picture) {
     Array.from({length: 4}, async () => {
       for (let n = queue.shift(); n !== undefined; n = queue.shift()) {
         const output = path.join(tmp, `${String(n).padStart(5, '0')}.png`);
-        await renderStill({serveUrl, composition, frame: n, output, imageFormat: 'png', scale: SIZE[0] / 1920, puppeteerInstance: browser});
+        await renderStill({serveUrl, composition, frame: n, output, imageFormat: 'png', scale: SIZE[0] / 1920, puppeteerInstance: browser, timeoutInMilliseconds: FRAME_TIMEOUT});
         bytes.set(n, rawFrame(output, SIZE[0], SIZE[1]));
       }
     }),

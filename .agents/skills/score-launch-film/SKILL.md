@@ -13,7 +13,8 @@ attached, so measure, and get a model or a person to listen.
 2. **Choose the source of the music.** A track the owner has the rights to: `npm run beats -- song.wav` finds its bars and proposes a window, and the film is built on that grid.
    ElevenLabs with a key and a budget: takes from `music-plan.json`. No key: `score.json` on the bundled CC0 recordings.
 3. **One family of effects**, made of the film's own materials. If the world is paper, a click is paper. Dry and close.
-   craft-sound has fourteen measured sounds to start from.
+   craft-sound has fourteen measured sounds to start from. A landing is a soft low note of the key, not a recording of the thing:
+   literal knocks, slaps and hard clicks make a film feel cheap. Fix every line that says `SHARP`.
 4. **One sound for one event.** Cues name events in `timing.ts`, never frames. Leave some events silent and write down why in `cues.json`.
    Words get no sound each: a line arriving word by word is one idea, so it gets one sound on the word that lands it, or
    none. Only one studied film measurably hits every word, and there each word is its own shouted cut.

@@ -5,7 +5,7 @@
 """Look at sound-effect takes before choosing: which are clean, short and one hit, and which are three hits, a rumble or
 a room. Measuring does not say which one sounds right, but it throws out the ones that cannot work.
 
-  uv run tools/sound/inspect_sfx.py cairn                 every take the film has, sorted by sound, best first
+  uv run tools/sound/inspect_sfx.py hourfold                 every take the film has, sorted by sound, best first
   uv run tools/sound/inspect_sfx.py a.wav b.wav           any files
 
 Then write the numbers of the takes to use in films/<film>/sound/sfx.json: "card": {..., "pick": [2]}

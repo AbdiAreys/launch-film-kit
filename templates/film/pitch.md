@@ -15,6 +15,7 @@ Three ideas that differ in kind, before anything is built. How: `.agents/skills/
 - **One sentence:**
 - **0 to 3 seconds,** picture and sound, works muted:
 - **The image only this product could have,** and how it is made:
+- **The device:** "___ is ___, and it changes when ___"; the photographs it needs and where to find them:
 - **The product:** which real screen, which task, which second:
 - **The sound:**
 - **The turn:**
@@ -23,11 +24,11 @@ Three ideas that differ in kind, before anything is built. How: `.agents/skills/
 
 ## Idea B
 
-(the same eight lines)
+(the same nine lines)
 
 ## Idea C
 
-(the same eight lines)
+(the same nine lines)
 
 ## Choice
 

@@ -4,7 +4,7 @@
 # ///
 """Measure mixes side by side, because an agent cannot hear: loudness, punch, tone, width, and the shape over time.
 
-  uv run tools/sound/measure.py out/cairn/mix.wav                      one file
+  uv run tools/sound/measure.py out/hourfold/mix.wav                      one file
   uv run tools/sound/measure.py mix.wav reference.wav --bpm 100        against a track you admire, bar by bar
       --picture out/sound/look      also draw a spectrogram of each file into this folder (PNG): then look at it
 

@@ -17,7 +17,7 @@ There are two ways to make the sound, and they share everything after the music 
 | **ElevenLabs** (the main path) | `music-plan.json`, takes, cut to the bars | `sfx.json`, takes, the best ones picked | credits; needs `ELEVENLABS_API_KEY` |
 | **Sampler** (no key) | `score.json` played on CC0 recordings | `foley.json`, modelled from physics and noise | nothing |
 
-The sampler is a real way to finish a film, and it is how the example film in `films/cairn` ships. Its ceiling is lower:
+The sampler is a real way to finish a film, and it is how the example film in `films/hourfold` ships. Its ceiling is lower:
 it plays what you write, so it is as good as your arrangement, and its instruments are few.
 
 ## One command
@@ -36,7 +36,7 @@ puts the result in `public/<id>/audio/mix.flac`, where the film plays it from. I
 - It ends with an error when a cue is off its frame or cannot be heard, or when a picture event has no sound and no reason
   for it. The mix is still there to listen to.
 
-A film's sound lives in `films/<id>/sound/`. `films/cairn/sound/` is a whole set, and each format is explained at the top
+A film's sound lives in `films/<id>/sound/`. `films/hourfold/sound/` is a whole set, and each format is explained at the top
 of the tool that reads it.
 
 | File | What it says | Read by |

@@ -47,7 +47,7 @@ export const cover = (W: number, H: number, w: number, h: number, fx = 0.5, fy =
   return {left: Math.min(0, Math.max(w - iw, w / 2 - fx * iw)), top: Math.min(0, Math.max(h - ih, h / 2 - fy * ih)), width: iw, height: ih};
 };
 
-/** One film's assets: `const {Shot3D, side, Photo} = assets('cairn')`. */
+/** One film's assets: `const {Shot3D, side, Photo} = assets('hourfold')`. */
 export const assets = (film: string) => {
   const A: FilmAssets = ALL[film] ?? {sequences: {}, side: {}, photos: {}, mix: null};
 

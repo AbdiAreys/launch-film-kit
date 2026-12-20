@@ -2,8 +2,8 @@
 
 A shot script lives in films/<film>/blender/<shot>.py and runs headless from anywhere:
 
-    blender -b --factory-startup -P films/cairn/blender/stack.py -- --still 41 --samples 32    # look at one frame
-    blender -b --factory-startup -P films/cairn/blender/stack.py -- --samples 64               # render the sequence
+    blender -b --factory-startup -P films/my-film/blender/object.py -- --still 41 --samples 32    # look at one frame
+    blender -b --factory-startup -P films/my-film/blender/object.py -- --samples 64               # render the sequence
 
 Frame numbers are shot frames, counted from 0, the same numbers as films/<film>/timing.ts. Files count from 1, so shot
 frame k is file k + 1 (0001.png is frame 0).

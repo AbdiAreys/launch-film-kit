@@ -5,7 +5,7 @@ it. Write it yourself: taste matters here. A model may help you explore one shot
 `reference-analysis.md` and an originality rule, never "make something similar", and never one reference film's frame
 grid. On the first film a draft made that way copied the film it was shown, and the owner saw it at once.
 
-The worked example is `films/cairn/treatment.md`, for an invented product. Read it for the level of detail, not its
+The worked example is `films/hourfold/treatment.md`, for an invented product. Read it for the level of detail, not its
 content.
 
 ## What you need before starting
@@ -46,8 +46,8 @@ shapes for the story.
 line, and a fresh reviewer who saw it beside another film made with this kit called it a copy: same acts, same order, same kinds of
 shot. So before the shot list, write down:
 
-- the one image that only this product could have. In the example it is a trail marked through fog, because a cairn is a
-  trail marker. Give it the most time and the peak of the music;
+- the one image that only this product could have. In the example six people's days are six strips of real sky, and they turn
+  until nobody is in the dark. Give it the most time and the peak of the music;
 - which two acts you are merging, dropping or moving, and why the product asks for it;
 - for every other shot, the swap test: put a rival's logo on it. If it still works, change the shot.
 
@@ -59,7 +59,7 @@ them were lost. Show the owner a rough cut on the grid, with placeholders, befor
 List the moves you will use and where each one comes from: a reference, with a time from `reference-analysis.md`. The
 brand's own devices (its logo, mascot, signature line) need no reference; say they are the brand's own. Everything
 else must trace. Take **at most two** moves from [the craft pages](craft.md), and invent **at least one** that comes from this product's idea and that you have not seen in any film:
-that is the one people will ask about. Never take an order of shots, from a reference or from Cairn. No crossfades or dissolves unless a reference has them. The ending is however a reference ends: a
+that is the one people will ask about. Never take an order of shots, from a reference or from Hourfold. No crossfades or dissolves unless a reference has them. The ending is however a reference ends: a
 hold, a cut, or a fade, and for how long.
 
 ### 4. Fill in the template
@@ -71,6 +71,7 @@ Frame numbers live in timing.ts; this file says what they are for.
 
 **The product.** One or two sentences, from brief.md.
 **The idea.** The one metaphor the whole film is built on, and what it makes everything look like.
+**The device.** "___ is ___, and it changes when ___." The one shape that runs through the film, the photographs in it and where they come from, how it becomes the mark, and what no other film here shares with it.
 
 ## Binding rules
 The owner's rules from brief.md, word for word.
@@ -81,9 +82,10 @@ The owner's rules from brief.md, word for word.
 
 ## Look
 - Grounds and palette in hex, and what each colour may be used for (and may not).
-- Type per role, with sizes as a share of frame height. Thesis type at 8% of the short side or more.
-- Grain, corner radii, the brand device, how product UI is shown.
-- 3D (Blender, required): the objects, their materials, light direction and softness, depth of field.
+- Type: each font, its job and its reason (skill [set-film-type](../.agents/skills/set-film-type/SKILL.md)). Two sizes far apart, as a share of frame height. Thesis type at 8% of the short side or more.
+- The photographs: what each shows, the light they share, the simple shape they sit in, and the search that finds them.
+- Corner radii, the brand device, how product UI is shown.
+- 3D (Blender, only if the owner asked for it in brief.md): the objects, their materials, light direction and softness, depth of field.
 - People: how photos are treated.
 
 ## Moves (only these)
@@ -109,11 +111,11 @@ to the key). The sonic logo. Loudness: -14 LUFS, true peak at or under -1 dBTP.
 ### 5. Turn it into timing.ts
 
 Copy the shot table into `films/<id>/timing.ts`: `makeGrid(bpm, bars)`, then one entry per shot with `from`, `to` and
-named `events`, the frames (counted from the shot's own start) where a sound or an overlay must land. Cairn's looks like
+named `events`, the frames (counted from the shot's own start) where a sound or an overlay must land. Hourfold's looks like
 this:
 
 ```ts
-stack: {from: at(3), to: at(5), events: {stone: [5, 23, 41], word: 56, glide: 72, line: 92}},
+clocks: {from: at(9), to: at(12), events: {line: 24, shift: 60, move: 90}, join: {how: 'front', from: [0.5, 0.56]}},
 ```
 
 `timingProblems` in `src/engine/grid.ts` finds gaps, overlaps, cuts off the beat and events outside their shot. Fix
@@ -124,8 +126,11 @@ every problem it reports before anyone builds. `npm run check` runs it too.
 The film's idea fits in one sentence. Read the first five seconds of the shot list to someone who knows nothing about the product: they can say what it does. The plan says where the
 film rests and what the loudest moment is.
 
-The owner approves the treatment, or pre-authorised you and the treatment follows every rule in `brief.md`. At least
-the shot that carries the idea is built in Blender. Every move
+**One finished still exists**, with the film's own photographs ([craft-world](craft-world.md)), and holds up beside the best frame of the best film you have
+([craft-look](craft-look.md#clean-real-lit)). No second shot is built before it does.
+
+The owner approves the treatment, or pre-authorised you and the treatment follows every rule in `brief.md`. If the owner
+asked for rendered 3D, its shot has a job you can say in one sentence and gets its own still approved first. Every move
 in the vocabulary has a reference time or is named as the brand's own. `timing.ts` has no timing problems.
 
 ## Common mistakes

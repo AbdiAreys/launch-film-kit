@@ -29,7 +29,7 @@ const a = flags(process.argv.slice(2), {takes: Number, seed: Number, model: Stri
 const film = await loadFilm(a._[0]);
 const p = paths(film.film);
 const file = join(p.sound, 'music-plan.json');
-if (!existsSync(file)) die(`No ${rel(file)}. films/cairn/sound/music-plan.json is a worked example.`);
+if (!existsSync(file)) die(`No ${rel(file)}. The top of tools/sound/compose.mjs shows one.`);
 const plan = JSON.parse(readFileSync(file, 'utf8'));
 const model = a.model ?? plan.model ?? 'music_v2_5';
 const format = a.format ?? plan.format ?? 'mp3_48000_192';

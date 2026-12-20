@@ -1,4 +1,4 @@
-// A gate for text measuring. @remotion/google-fonts adds a face to document.fonts only once it has loaded, so until
+// A gate for text measuring. A font loader adds a face to document.fonts only once it has loaded, so until
 // then document.fonts.load() finds no matching face, resolves at once, and canvas measures the fallback font. A
 // render chunk that starts mid-shot then lays text out with the wrong widths (on the first film this squeezed the
 // wordmark in the 4K master, and only the owner's eye caught it). Every font loader registers its promise here, and

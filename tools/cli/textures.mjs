@@ -3,14 +3,14 @@
 // paper, cards and screens. Run it again after changing any of them, then re-render the 3D shots that use them.
 import fs from 'node:fs';
 import path from 'node:path';
-import {bundle} from '@remotion/bundler';
 import {getCompositions, openBrowser, renderStill} from '@remotion/renderer';
-import {ROOT, scan} from './scan.mjs';
+import {CHROMIUM} from './lib.mjs';
+import {bundleFilm} from './remotion.mjs';
+import {ROOT} from './scan.mjs';
 
-const film = process.argv[2] ?? 'cairn';
-scan();
-const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public')});
-const browser = await openBrowser('chrome');
+const film = process.argv[2] ?? 'hourfold';
+const serveUrl = await bundleFilm();
+const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
 const prefix = `${film}-still-`;
 const stills = (await getCompositions(serveUrl, {puppeteerInstance: browser})).filter((c) => c.id.startsWith(prefix));
 const dir = path.join(ROOT, 'public', film, 'textures');

@@ -1,34 +1,61 @@
 # Credits and licences
 
-The code, the guides, the 3D scenes and their rendered frames, and Cairn's design are under the [MIT licence](LICENSE).
+The code, the guides and Hourfold's design are under the [MIT licence](LICENSE).
 The things below belong to other people and keep their own licence.
 
-## Photographs in the example films
+## Photographs in Hourfold
 
-From Unsplash, under the [Unsplash licence](https://unsplash.com/license), not MIT. They are here so that the examples
-render as they should. Do not resell them, do not collect them into a photo service, and replace them in your own film.
+From Unsplash, under the [Unsplash licence](https://unsplash.com/license), not MIT. They are here so that the example
+renders as it should. Do not resell them, do not collect them into a photo service, and replace them in your own film.
 
-| File | Photographer | Photo |
+The skies in Hourfold, one an hour, in `public/hourfold/photos/` (`day.jpg` is a strip cut from all of them):
+
+| Photo | Photographer | Unsplash |
 | --- | --- | --- |
-| `public/cairn/photos/fog.jpg` | [Jan Canty](https://unsplash.com/@jcanty123) | [wyXdV4kveU4](https://unsplash.com/photos/green-trees-on-mountain-during-daytime-wyXdV4kveU4) |
-| `public/cairn/photos/person-api.webp` | [Smart Araromi](https://unsplash.com/@snazzysmart) | [_-Xjm9VzvmQ](https://unsplash.com/photos/man-in-black-crew-neck-long-sleeve-shirt-wearing-eyeglasses-_-Xjm9VzvmQ) |
+| `h00` | [Egor Litvinov](https://unsplash.com/@litvinov) | [IdsKb3VYRcY](https://unsplash.com/photos/blue-sky-with-stars-during-night-time-IdsKb3VYRcY) |
+| `h01`, `h02` | [MXI Art](https://unsplash.com/@mxi_art) | [id0A-td1JBk](https://unsplash.com/photos/blue-sky-with-stars-during-night-time-id0A-td1JBk) |
+| `h03`, `h04` | [Nathan Jennings](https://unsplash.com/@nathjennings_) | [phR4uxWNYZk](https://unsplash.com/photos/starry-night-sky-over-the-starry-night-phR4uxWNYZk) |
+| `h05` | [jim lin](https://unsplash.com/@ljmkof) | [dXdybznjO3s](https://unsplash.com/photos/a-plane-flying-in-the-sky-at-night-dXdybznjO3s) |
+| `h06` | [Diego PH](https://unsplash.com/@jdiegoph) | [BCuxVP5WEsU](https://unsplash.com/photos/red-clouds-in-the-sky-BCuxVP5WEsU) |
+| `h07` | [Hafsa Tj](https://unsplash.com/@lettersofmysoul) | [ffM5Vv7Gssg](https://unsplash.com/photos/white-clouds-and-blue-sky-ffM5Vv7Gssg) |
+| `h08` | [Enrico Fumagalli](https://unsplash.com/@enricofumagalli) | [ioK2PXHV91k](https://unsplash.com/photos/a-blue-sky-with-clouds-ioK2PXHV91k) |
+| `h09` | [Zbyněk Skrčený](https://unsplash.com/@skrcenyz) | [MSrUdvVrKEE](https://unsplash.com/photos/white-clouds-and-blue-sky-during-daytime-MSrUdvVrKEE) |
+| `h10` | [engin akyurt](https://unsplash.com/@enginakyurt) | [zlGobrmAuyE](https://unsplash.com/photos/white-clouds-and-blue-sky-during-daytime-zlGobrmAuyE) |
+| `h11` | [engin akyurt](https://unsplash.com/@enginakyurt) | [A9_IsUtjHm4](https://unsplash.com/photos/white-clouds-and-blue-sky-during-daytime-A9_IsUtjHm4) |
+| `h12` | [Iurii Bannov](https://unsplash.com/@osvalduix) | [CazwetR-sBc](https://unsplash.com/photos/a-clear-blue-sky-with-scattered-white-clouds-CazwetR-sBc) |
+| `h13` | [Kumiko SHIMIZU](https://unsplash.com/@shimikumi32) | [lNxMcE8mvIM](https://unsplash.com/photos/white-cloud-sky-lNxMcE8mvIM) |
+| `h14` | [ethan](https://unsplash.com/@andallthings) | [yrGn-av5WF8](https://unsplash.com/photos/white-clouds-and-blue-sky-yrGn-av5WF8) |
+| `h15` | [SLNC](https://unsplash.com/@riverse) | [zndRuT8ztME](https://unsplash.com/photos/white-cumulus-clouds-zndRuT8ztME) |
+| `h16` | [tori SAiRA](https://unsplash.com/@saira_tori) | [sDZo2Nm5rOo](https://unsplash.com/photos/passenger-airplane-in-blue-sky-sDZo2Nm5rOo) |
+| `h17` | [OMAR SABRA](https://unsplash.com/@omarsabra64) | [Gc4HWEPIXqo](https://unsplash.com/photos/a-plane-flying-through-a-cloudy-sky-Gc4HWEPIXqo) |
+| `h18` | [Jovan Yamin](https://unsplash.com/@jovanoc) | [nDcr08WksOE](https://unsplash.com/photos/dramatic-orange-clouds-during-sunset-nDcr08WksOE) |
+| `h19` | [Paolo Gregotti](https://unsplash.com/@paolo_gregotti) | [73LRkiJG2b8](https://unsplash.com/photos/orange-and-white-clouds-during-sunset-73LRkiJG2b8) |
+| `h20` | [Julien Maculan](https://unsplash.com/@maculan) | [KjBqVYNANOs](https://unsplash.com/photos/cloudy-sky-KjBqVYNANOs) |
+| `h21` | [Ernest Brillo](https://unsplash.com/@ernest_brillo) | [4IY6dRnKKsk](https://unsplash.com/photos/orange-and-blue-sky-4IY6dRnKKsk) |
+| `h22` | [Hon Chase](https://unsplash.com/@authenticityc) | [lsyHatkXbk8](https://unsplash.com/photos/a-plane-flying-through-a-cloudy-sky-at-dusk-lsyHatkXbk8) |
+| `h23` | [Tim Foster](https://unsplash.com/@timberfoster) | [Li3rM9HDuXY](https://unsplash.com/photos/blue-sky-with-stars-Li3rM9HDuXY) |
 
-The person was cut out and made black and white, and does not know, use or endorse Cairn, which does not exist.
+They were cropped, and graded into one day. Hourfold does not exist; the photographers and Unsplash have nothing to do with it.
 
-| File | Photographer | Photo |
-| --- | --- | --- |
-| `public/larder/photos/eggs.jpg` | [Leilani Angel](https://unsplash.com/@leilaniangel) | [GsA431IyQFw](https://unsplash.com/photos/three-white-eggs-GsA431IyQFw) |
-| `public/larder/photos/lemon.jpg` | [Moritz Nie](https://unsplash.com/@mo_jito) | [7WAGthfGJ9w](https://unsplash.com/photos/yellow-lemon-fruit-on-white-surface-7WAGthfGJ9w) |
-| `public/larder/photos/rice.jpg` | [Mehmet Keskin](https://unsplash.com/@keskinlerinmehmet) | [3zplOwmV6v0](https://unsplash.com/photos/a-bowl-of-rice-on-a-white-background-3zplOwmV6v0) |
-| `public/larder/photos/spinach.jpg` | [Kwang Javier](https://unsplash.com/@kwangjavier) | [qcRMfoIWxRo](https://unsplash.com/photos/green-leaf-on-white-surface-qcRMfoIWxRo) |
+## Fonts
 
-Larder does not exist either; the photographers and Unsplash have nothing to do with it.
+| Film | Fonts |
+| --- | --- |
+| Hourfold | Jost; Radio Canada Big, Cabin, Agbalumo, Baloo 2, Phudu and Tilt Neon for the six cities |
 
-## Fonts in the example films
+Starter fonts in `assets/fonts/starter/`: Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,
+Gabarito and IBM Plex Mono.
 
-Cairn: Familjen Grotesk, Inter, Geist Mono and Source Serif 4. Hush: Sora and Inter. Forkbase: Space Grotesk
-and JetBrains Mono. Larder: Fraunces and DM Sans. All under the SIL Open Font License 1.1. No font file is in this
-repository: Remotion loads them from Google Fonts when it renders.
+All are free under the SIL Open Font License 1.1. The files come from [Fontsource](https://fontsource.org), unchanged, and each
+one's licence with its makers' names is beside it as `<font>-LICENSE.txt`. The personality scores in `assets/fonts/catalog.json` are
+from the [Google Fonts](https://github.com/google/fonts) repository.
+
+## Bundled skill
+
+`.agents/skills/make-launch-film/cinetic/` is [Cinetic](https://github.com/Leonxlnx/cinetic) v3.0.0 by Leonxlnx, whole, from commit
+`ba59853731b5c1a8053fcdc979120f62921ce040` under the [MIT licence](.agents/skills/make-launch-film/cinetic/LICENSE.txt). Changed: its `SKILL.md` is now `GUIDE.md` with the lines marked
+*Here:* added, and the interface file that made it a separate skill is left out.
+`src/engine/Handoff.tsx` and `src/engine/Ink.tsx` rebuild five of its effects for Remotion.
 
 ## Sound
 

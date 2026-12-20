@@ -1,6 +1,14 @@
 # 3D: Blender shots
 
-Blender is required. It gives the film its physical moments: the product as an object, the "engine" metaphor, a mascot in
+Rendered 3D goes in only when the owner asks for it. The default film is type, the real product on screen, photographs
+and flat motion graphics. When the owner does ask for one:
+1. It has a job you can say in one sentence, and a viewer gets it with the sound off.
+2. It lives in the film's world: same ground, light direction, palette and type as the shots around it, joined to both.
+3. One still is designed and approved by the owner before any sequence is rendered: real materials, real light, real
+   detail, a considered crop. Plain primitives with a flat colour are a sketch, not a shot.
+4. If it is not clearly better than the flat version, the flat version stays.
+
+When a film has rendered 3D, Blender gives it its physical moments: the product as an object, the "engine" metaphor, a mascot in
 materials. It costs nothing and runs headless. Each shot is one Python script on a shared harness. It renders a PNG sequence that
 Remotion plays, plus a JSON side file of pixel positions that Remotion pins overlays to.
 
@@ -18,7 +26,8 @@ Remotion plays, plus a JSON side file of pixel positions that Remotion pins over
 | `tools/blender/common.py` | The harness: Cycles setup, camera, lights, easing, baking, projection, the render loop |
 | `tools/blender/mark.py` | Turns a flat mark or SVG logo into 3D without changing its silhouette |
 | `tools/blender/materials.py`, `nodes.py` | Procedural materials (stone, felt, chrome, paper, brass...) and worlds |
-| `films/<id>/blender/look.py` | Your film's palette and shared scene pieces. Copy Cairn's and change the hex values |
+| `films/<id>/blender/look.py` | Your film's palette and shared scene pieces. Copy `tools/blender/starter/` and change the hex values |
+| `tools/blender/starter/` | A palette, one good light and one object, ready to copy |
 | `films/<id>/blender/<shot>.py` | One script per shot |
 | `out/3d/<id>/<shot>/0001.png ...` | Raw renders (never committed) |
 | `public/<id>/3d/<shot>/` | Packed sequences that Remotion plays |
@@ -29,18 +38,15 @@ Environment variables: `LF_OUT` (where renders go), `LF_TEX` (where textures are
 ## Steps
 
 1. **Write one script per shot.** Shot frames count from 0 and match `timing.ts`. Image files count from 1, so shot
-   frame k is `k+1.png`. Read event frames with `events("stack")["stone"]`, so a landing frame is written down once.
-   Start from Cairn's `stack.py`:
+   frame k is `k+1.png`. Read event frames with `events("<shot>")["<event>"]`, so a landing frame is written down once.
+   Start from the starter, which is one object lit properly:
 
-   ```python
-   film(__file__)
-   a = args()
-   HITS = events("stack")["stone"]
-   sc = reset()
-   cycles(sc, samples=96, transparent=True)
+   ```bash
+   cp tools/blender/starter/*.py films/<id>/blender/
+   npm run 3d -- <id> object --still 48 --quick
    ```
 
-2. **Start from a light.** [craft-look](craft-look.md) has twelve set-ups with lights, lens and what ruins each. **Build with real materials.** Roughness, a little sheen, subsurface for soft things. Light like the references: one
+2. **Start from a light.** [craft-3d](craft-3d.md) has twelve set-ups with lights, lens and what ruins each. **Build with real materials.** Roughness, a little sheen, subsurface for soft things. Light like the references: one
    key area light, a large fill, a gobo for window light, depth of field where a reference has it. Use `mark.py` to
    lift the brand's own SVG to 3D, so the mark is the real mark.
 3. **Animate in Python,** with the easing helpers or a frame handler. Keep motion slow and settled. Pushes stay small,
@@ -53,17 +59,17 @@ Environment variables: `LF_OUT` (where renders go), `LF_TEX` (where textures are
 6. **Test one frame first,** and look at it:
 
    ```bash
-   npm run 3d -- <id> stack --still 41 --samples 32     # one frame, low samples
-   npm run 3d -- <id> stack                              # the sequence, then packed into public/<id>/3d/
+   npm run 3d -- <id> object --still 48 --samples 32     # one frame, low samples
+   npm run 3d -- <id> object                              # the sequence, then packed into public/<id>/3d/
    ```
 
-   The command finds Blender, runs `films/<id>/blender/stack.py`, then packs with `tools/blender/pack.mjs`. Packing
+   The command finds Blender, runs `films/<id>/blender/object.py`, then packs with `tools/blender/pack.mjs`. Packing
    makes JPEGs (WebP when the shot has transparency) and a contact sheet, `out/3d/<id>/<shot>-sheet.jpg`. Look at the
    sheet.
 
 The command takes `--still N`, `--frames a-b`, `--samples N`, `--quick` (half size, few samples) and `--hi`. The scripts
 know a few more: `--pct N` (a percentage of the full size), `--variant`, `--tag` and `--save` (also keep a `.blend`). For
-those, run Blender yourself: `blender -b --factory-startup -P films/<id>/blender/stack.py -- --still 41 --save`.
+those, run Blender yourself: `blender -b --factory-startup -P films/<id>/blender/object.py -- --still 48 --save`.
 
 Runs are resumable. A finished frame is kept, a stopped run picks up where it was, and `png_ok` rejects a half-written
 file. Delete the shot's folder to start again.

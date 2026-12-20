@@ -102,6 +102,18 @@ were measured, and the layers are our reading of them. The film's own material c
 Give a sound to a change of state, a landing and a press. Leave drifts, fades, hovers and small staggers silent: one sound for a group of cards, not one each. Every sound
 in an act comes from one family of material, and the family may change when the act does.
 
+**A landing is a note, not a knock.** Real stone on stone, a slap or a hard click on every landing makes a good picture feel cheap,
+however well it is synced. Give the landing a soft low note of the score's key: full level in 5 to 12 ms, contact at least 10 dB under the body, little
+above 3 kHz. Let the material be a trace on top, or leave it out. If the film still works with the sound muted to music only, that effect was decoration: lower it or cut it.
+`npm run sound` prints `SHARP` for a hero or secondary sound that is at full level in under 2 ms with its contact within 10 dB of its body. Change it, or write why you keep it under
+`"sharp"` on the cue, after someone has heard it in the film.
+
+```json
+"rest": {"variants": 3, "eq": ["lp 1600"], "layers": [
+  {"make": "tone", "from": 98, "to": 87.3, "glide": 0.05, "rise": 0.012, "fall": 0.25},
+  {"make": "felt", "note": "F", "size": 0.8, "gain": -7}]}
+```
+
 **Words get no sound of their own.** A line arriving word by word is one idea, and the music carries it; a tap on every
 word turns it into typing. In the onset test only one studied film measurably hits every word, and there each word is
 its own shouted full-screen cut on the beat (motion study, move 3). Three more films are said to by a model's breakdown
@@ -134,6 +146,7 @@ A chord as the name appears, 2 to 5 s of fade, then 0.3 s or more of true silenc
 | First sound | By 0.15 s, or after a deliberate 0.4 to 0.7 s |
 | No bass | At least one stretch of a second or more before the last act |
 | Gap before the biggest hit | 125 to 600 ms, 20 dB down or more |
+| Edge | No `SHARP` line from `npm run sound` |
 | The last hit | Still heard through a 150 Hz high-pass |
 
 **Do not trust a model that says what it hears.** Ours heard silence at a film's loudest point, muffled music that was bright, beats the cuts did not follow, and interface pops at

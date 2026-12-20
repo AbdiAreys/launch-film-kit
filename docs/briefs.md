@@ -7,7 +7,7 @@ the builder's own block. Builders own separate folders. Never let two agents wri
 
 - **You (the orchestrator)** write `films/<id>/treatment.md`, `brief.md`, `credits.md`, `brand/`,
   `timing.ts` and `reference-analysis.md`.
-- **3D builder** writes `films/<id>/blender/`, `out/3d/<id>/` and `public/<id>/3d/`. It reads `timing.ts` and
+- **3D builder** (only when the owner asked for rendered 3D) writes `films/<id>/blender/`, `out/3d/<id>/` and `public/<id>/3d/`. It reads `timing.ts` and
   `public/<id>/textures/`.
 - **Photos builder** writes `photos/raw/` and `public/<id>/photos/`. It reads `treatment.md`.
 - **Assembly builder** writes `films/<id>/theme.ts`, `kit.tsx`, `Film.tsx`, `index.ts`, `shots/`, `ui/` and
@@ -45,9 +45,9 @@ Report back in under 300 words: what you made (paths), what is missing or uncert
 ```
 <shared block; your folders: films/<id>/blender/, out/3d/<id>/, public/<id>/3d/>
 
+Use this builder only when `brief.md` says the owner asked for rendered 3D.
 Build the shots marked Blender in treatment.md: <shot, frames, what it shows>. Read docs/05-blender.md, then
-tools/blender/common.py and films/cairn/blender/stack.py as a pattern (the pattern, not the look).
-Copy films/cairn/blender/look.py to films/<id>/blender/look.py and set the palette to <hex list>.
+tools/blender/common.py. Copy tools/blender/starter/ to films/<id>/blender/, set the palette in look.py to <hex list>, and replace the object.
 Read each shot's event frames with events("<shot>") from timing.ts. Do not type frame numbers.
 For each shot: a test still at its key frame first (npm run 3d -- <id> <shot> --still <N> --samples 32), look at it,
 then the sequence at <samples> samples. Blender is <path or "on PATH">. Run one Blender at a time and keep nothing else
@@ -81,12 +81,12 @@ each photo a credit line (photographer, link, role) for the orchestrator.
 ```
 <shared block; your folders: films/<id>/theme.ts, kit.tsx, Film.tsx, index.ts, shots/, ui/, public/<id>/textures/>
 
-Build the whole film in Remotion from treatment.md. Read docs/04-picture-remotion.md and films/cairn/ as the example.
-You own theme.ts (palette <hex list>, fonts <fonts>, each loaded through registerFontLoad), Film.tsx (one component
+Build the whole film in Remotion from treatment.md. Read docs/04-picture-remotion.md and films/hourfold/ as the example.
+You own theme.ts (palette <hex list>, fonts already in fonts.json, loaded with filmFonts), Film.tsx (one component
 per shot id in timing.ts) and shots/. Take every key frame from T.<shot>.events. Measure text only with useWidths.
 Use the product's real UI where it exists (<paths to UI components and CSS>) with invented data, in ui/. Declare the UI
-as stills in index.ts and run npm run textures -- <id> early: Blender needs them. Say when they are there.
-Blender shots and photos arrive in parallel. Read them through Shot3D, side() and Photo. Each draws a labelled stand-in
+as stills in index.ts and run npm run textures -- <id> early: the 3D builder needs them. Say when they are there.
+3D shots (if the owner asked for them) and photos arrive in parallel. Read them through Shot3D, side() and Photo. Each draws a labelled stand-in
 when its asset is missing, so the film always renders.
 Stepped motion reads grid(f). Smooth motion reads f.
 Deliver: a full 1080p30 render (npm run render -- <id>) with stand-ins where assets are missing, a contact sheet
@@ -98,7 +98,7 @@ Deliver: a full 1080p30 render (npm run render -- <id>) with stand-ins where ass
 ```
 <shared block; your folders: films/<id>/sound/, out/<id>/sound/, public/<id>/audio/>
 
-Make the score and foley for the Sound section of treatment.md. Read docs/07-sound.md. films/cairn/sound/ is a worked
+Make the score and foley for the Sound section of treatment.md. Read docs/07-sound.md. films/hourfold/sound/ is a worked
 example of every file.
 Path: if ELEVENLABS_API_KEY is set, use ElevenLabs with a budget of <n> credits. If it is not set, use the sampler
 (score.json, foley.json) and say so. Never print the key or write it down.

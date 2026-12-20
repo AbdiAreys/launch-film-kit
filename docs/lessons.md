@@ -32,6 +32,31 @@ video from the owner fixed it at once. Rule: for a logo or wordmark, ask for a r
 began mid-shot measured the fallback font. Only a person's eye caught it, and it cost a second full master. Rules: gate
 every text measurement on font loading, and check the first frames of every render chunk.
 
+**A name ran off both sides of the frame, and every check passed.** The film was laid out before its real bold was installed, so each line
+grew when the font arrived: prices sat on top of words and the closing name was cropped. Only a sheet of the whole finished film showed it. Rules: install
+the fonts before the layout, size a line on a canvas by measuring it against the room it has, and look at one sheet of the entire film after the last change
+to anything.
+
+**Words trembled in a slow push.** The owner saw a line move by a pixel or two, up, down and sideways, for six seconds. A
+browser puts level text on whole pixels, so under a slow zoom each letter jumps to the next pixel at its own time. Measured:
+jumps of 0.84 px, and 0.08 px once the text was drawn under a very slight perspective. `type.tsx` now does that everywhere.
+
+**Every film spoke in the same voice.** Five invented products, five clean sans faces in three near sizes, and the owner
+said the type felt native to none of them. Rule: a font needs a reason that comes from the product, and the film needs one
+size that is at least three times the quiet one.
+
+**A film with no subject scored 3 out of 10, and the cure was worse.** One example was flat colour, rectangles and good type, and nothing to look at. The rule written after it said every film needs a material.
+Five films then computed one: sand, sea, cloth, paper, a darkroom, all in shaders. The owner said they looked like edited videos from 2012. What the 10 out of 10 film had was not a material. It was 24 real photographs, on
+a plain ground, in one simple shape that moved. Rules: clean ground, real photographs found online, motion design, a few things lit well, and never simulate ([craft-world](craft-world.md)).
+
+**The film the owner was proud of was the one that took longest to dress.** Twenty-four skies were found, graded into one day and given a font from each city before
+any shot was built. The owner asked for that from every film: gather, take care, and let the brand be felt. Rule: the photographs and the first still come first and get the most time;
+a film made by recolouring another is thrown away.
+
+**Nobody could tell what the marks were.** Small dashes flew into three clock times. They were meant to be notifications, and
+the owner asked what they were. Rule: a thing on screen looks like itself at the size and speed it is seen, with its icon, its name and its words, and is
+readable for half a second before it moves away.
+
 **A false number, a wrong clock and a real domain reached the picture.** A clock read 07:59 and then 07:09. Rule: every
 claim and every animated number comes from the facts file, and domains and names are invented unless listed.
 
@@ -55,6 +80,11 @@ listener involved early.
 **Foley was too loud and too busy.** Typing sat 6 to 8 dB too high with harsh 2 to 6 kHz. Game-like arpeggios fought a
 warm score. After delivery, two sounds on one move read as unnatural, and removing both was better. Rules: one sound per
 visual moment, silence is allowed, dry and close, and a mix that is a script so a change takes minutes.
+
+**The stones cheapened the best-looking film.** Every stone landed with a modelled knock of stone on stone, in sync and loud. The owner
+liked the picture and the music and called the knocks tacky. Measured, they reached full level at once and their contact was as loud as
+their body or louder. Each is now a soft low note of the key that takes 2 to 10 ms to arrive, and ten small sounds are gone. Rule: the score gives a landing
+its weight, not a recording of the thing. `npm run sound` names any sound that is all edge.
 
 **The beat tracker mislabelled a key.** A D major take came out as C-sharp minor. Rule: check the key from spectral
 peaks before tuning anything to it.

@@ -4,10 +4,10 @@
 # ///
 """Render a score from a JSON arrangement, with CC0 recordings: the way to a soundtrack with no key and no licence.
 
-  uv run tools/sound/score.py films/cairn/sound/score.json out/cairn/sound/score.wav --events out/cairn/events.json
+  uv run tools/sound/score.py films/hourfold/sound/score.json out/hourfold/sound/score.wav --events out/hourfold/events.json
       --stems     also write every track on its own, in a stems folder beside the output
 
-THE ARRANGEMENT (see films/cairn/sound/score.json for a whole one)
+THE ARRANGEMENT (see films/hourfold/sound/score.json for a whole one)
 
 {
   "bpm": 100, "bars": 21, "seed": 7,

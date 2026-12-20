@@ -1,0 +1,205 @@
+{
+  "film": "hourfold",
+  "note": "Unsplash asks for the photographer and a link to the photo to be credited. Every photo is cropped and graded; day.jpg is a strip cut from all of them.",
+  "photos": {
+    "h00": {
+      "file": "h00.jpg",
+      "source": "Unsplash",
+      "photographer": "Egor Litvinov",
+      "photographer_url": "https://unsplash.com/@litvinov",
+      "photo_url": "https://unsplash.com/photos/blue-sky-with-stars-during-night-time-IdsKb3VYRcY",
+      "unsplash_id": "IdsKb3VYRcY"
+    },
+    "h01": {
+      "file": "h01.jpg",
+      "source": "Unsplash",
+      "photographer": "MXI Art",
+      "photographer_url": "https://unsplash.com/@mxi_art",
+      "photo_url": "https://unsplash.com/photos/blue-sky-with-stars-during-night-time-id0A-td1JBk",
+      "unsplash_id": "id0A-td1JBk"
+    },
+    "h02": {
+      "file": "h02.jpg",
+      "source": "Unsplash",
+      "photographer": "MXI Art",
+      "photographer_url": "https://unsplash.com/@mxi_art",
+      "photo_url": "https://unsplash.com/photos/blue-sky-with-stars-during-night-time-id0A-td1JBk",
+      "unsplash_id": "id0A-td1JBk"
+    },
+    "h03": {
+      "file": "h03.jpg",
+      "source": "Unsplash",
+      "photographer": "Nathan Jennings",
+      "photographer_url": "https://unsplash.com/@nathjennings_",
+      "photo_url": "https://unsplash.com/photos/starry-night-sky-over-the-starry-night-phR4uxWNYZk",
+      "unsplash_id": "phR4uxWNYZk"
+    },
+    "h04": {
+      "file": "h04.jpg",
+      "source": "Unsplash",
+      "photographer": "Nathan Jennings",
+      "photographer_url": "https://unsplash.com/@nathjennings_",
+      "photo_url": "https://unsplash.com/photos/starry-night-sky-over-the-starry-night-phR4uxWNYZk",
+      "unsplash_id": "phR4uxWNYZk"
+    },
+    "h05": {
+      "file": "h05.jpg",
+      "source": "Unsplash",
+      "photographer": "jim lin",
+      "photographer_url": "https://unsplash.com/@ljmkof",
+      "photo_url": "https://unsplash.com/photos/a-plane-flying-in-the-sky-at-night-dXdybznjO3s",
+      "unsplash_id": "dXdybznjO3s"
+    },
+    "h06": {
+      "file": "h06.jpg",
+      "source": "Unsplash",
+      "photographer": "Diego PH",
+      "photographer_url": "https://unsplash.com/@jdiegoph",
+      "photo_url": "https://unsplash.com/photos/red-clouds-in-the-sky-BCuxVP5WEsU",
+      "unsplash_id": "BCuxVP5WEsU"
+    },
+    "h07": {
+      "file": "h07.jpg",
+      "source": "Unsplash",
+      "photographer": "Hafsa Tj",
+      "photographer_url": "https://unsplash.com/@lettersofmysoul",
+      "photo_url": "https://unsplash.com/photos/white-clouds-and-blue-sky-ffM5Vv7Gssg",
+      "unsplash_id": "ffM5Vv7Gssg"
+    },
+    "h08": {
+      "file": "h08.jpg",
+      "source": "Unsplash",
+      "photographer": "Enrico Fumagalli",
+      "photographer_url": "https://unsplash.com/@enricofumagalli",
+      "photo_url": "https://unsplash.com/photos/a-blue-sky-with-clouds-ioK2PXHV91k",
+      "unsplash_id": "ioK2PXHV91k"
+    },
+    "h09": {
+      "file": "h09.jpg",
+      "source": "Unsplash",
+      "photographer": "Zbyněk Skrčený",
+      "photographer_url": "https://unsplash.com/@skrcenyz",
+      "photo_url": "https://unsplash.com/photos/white-clouds-and-blue-sky-during-daytime-MSrUdvVrKEE",
+      "unsplash_id": "MSrUdvVrKEE"
+    },
+    "h10": {
+      "file": "h10.jpg",
+      "source": "Unsplash",
+      "photographer": "engin akyurt",
+      "photographer_url": "https://unsplash.com/@enginakyurt",
+      "photo_url": "https://unsplash.com/photos/white-clouds-and-blue-sky-during-daytime-zlGobrmAuyE",
+      "unsplash_id": "zlGobrmAuyE"
+    },
+    "h11": {
+      "file": "h11.jpg",
+      "source": "Unsplash",
+      "photographer": "engin akyurt",
+      "photographer_url": "https://unsplash.com/@enginakyurt",
+      "photo_url": "https://unsplash.com/photos/white-clouds-and-blue-sky-during-daytime-A9_IsUtjHm4",
+      "unsplash_id": "A9_IsUtjHm4"
+    },
+    "h12": {
+      "file": "h12.jpg",
+      "source": "Unsplash",
+      "photographer": "Iurii Bannov",
+      "photographer_url": "https://unsplash.com/@osvalduix",
+      "photo_url": "https://unsplash.com/photos/a-clear-blue-sky-with-scattered-white-clouds-CazwetR-sBc",
+      "unsplash_id": "CazwetR-sBc"
+    },
+    "h13": {
+      "file": "h13.jpg",
+      "source": "Unsplash",
+      "photographer": "Kumiko SHIMIZU",
+      "photographer_url": "https://unsplash.com/@shimikumi32",
+      "photo_url": "https://unsplash.com/photos/white-cloud-sky-lNxMcE8mvIM",
+      "unsplash_id": "lNxMcE8mvIM"
+    },
+    "h14": {
+      "file": "h14.jpg",
+      "source": "Unsplash",
+      "photographer": "ethan",
+      "photographer_url": "https://unsplash.com/@andallthings",
+      "photo_url": "https://unsplash.com/photos/white-clouds-and-blue-sky-yrGn-av5WF8",
+      "unsplash_id": "yrGn-av5WF8"
+    },
+    "h15": {
+      "file": "h15.jpg",
+      "source": "Unsplash",
+      "photographer": "SLNC",
+      "photographer_url": "https://unsplash.com/@riverse",
+      "photo_url": "https://unsplash.com/photos/white-cumulus-clouds-zndRuT8ztME",
+      "unsplash_id": "zndRuT8ztME"
+    },
+    "h16": {
+      "file": "h16.jpg",
+      "source": "Unsplash",
+      "photographer": "tori SAiRA",
+      "photographer_url": "https://unsplash.com/@saira_tori",
+      "photo_url": "https://unsplash.com/photos/passenger-airplane-in-blue-sky-sDZo2Nm5rOo",
+      "unsplash_id": "sDZo2Nm5rOo"
+    },
+    "h17": {
+      "file": "h17.jpg",
+      "source": "Unsplash",
+      "photographer": "OMAR SABRA",
+      "photographer_url": "https://unsplash.com/@omarsabra64",
+      "photo_url": "https://unsplash.com/photos/a-plane-flying-through-a-cloudy-sky-Gc4HWEPIXqo",
+      "unsplash_id": "Gc4HWEPIXqo"
+    },
+    "h18": {
+      "file": "h18.jpg",
+      "source": "Unsplash",
+      "photographer": "Jovan Yamin",
+      "photographer_url": "https://unsplash.com/@jovanoc",
+      "photo_url": "https://unsplash.com/photos/dramatic-orange-clouds-during-sunset-nDcr08WksOE",
+      "unsplash_id": "nDcr08WksOE"
+    },
+    "h19": {
+      "file": "h19.jpg",
+      "source": "Unsplash",
+      "photographer": "Paolo Gregotti",
+      "photographer_url": "https://unsplash.com/@paolo_gregotti",
+      "photo_url": "https://unsplash.com/photos/orange-and-white-clouds-during-sunset-73LRkiJG2b8",
+      "unsplash_id": "73LRkiJG2b8"
+    },
+    "h20": {
+      "file": "h20.jpg",
+      "source": "Unsplash",
+      "photographer": "Julien Maculan",
+      "photographer_url": "https://unsplash.com/@maculan",
+      "photo_url": "https://unsplash.com/photos/cloudy-sky-KjBqVYNANOs",
+      "unsplash_id": "KjBqVYNANOs"
+    },
+    "h21": {
+      "file": "h21.jpg",
+      "source": "Unsplash",
+      "photographer": "Ernest Brillo",
+      "photographer_url": "https://unsplash.com/@ernest_brillo",
+      "photo_url": "https://unsplash.com/photos/orange-and-blue-sky-4IY6dRnKKsk",
+      "unsplash_id": "4IY6dRnKKsk"
+    },
+    "h22": {
+      "file": "h22.jpg",
+      "source": "Unsplash",
+      "photographer": "Hon Chase",
+      "photographer_url": "https://unsplash.com/@authenticityc",
+      "photo_url": "https://unsplash.com/photos/a-plane-flying-through-a-cloudy-sky-at-dusk-lsyHatkXbk8",
+      "unsplash_id": "lsyHatkXbk8"
+    },
+    "h23": {
+      "file": "h23.jpg",
+      "source": "Unsplash",
+      "photographer": "Tim Foster",
+      "photographer_url": "https://unsplash.com/@timberfoster",
+      "photo_url": "https://unsplash.com/photos/blue-sky-with-stars-Li3rM9HDuXY",
+      "unsplash_id": "Li3rM9HDuXY"
+    },
+    "day": {
+      "file": "day.jpg",
+      "source": "Unsplash",
+      "photographer": "a strip cut from h00 to h23; see each of them",
+      "photographer_url": "https://unsplash.com",
+      "photo_url": "https://unsplash.com"
+    }
+  }
+}

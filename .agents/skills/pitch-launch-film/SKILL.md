@@ -8,6 +8,8 @@ description: Find the idea for a launch film before anything is built. Writes th
 A competent film with an ordinary idea is the most common way to fail, and no polish fixes it later. Viewers save films that have one idea they can say in a sentence,
 show the product at once, and contain one picture they have not seen before. They mock films that look like every other launch.
 
+Take your time here, and be bold: you have full artistic freedom. An idea that feels slightly too odd is usually the right one. [craft-world](../../../docs/craft-world.md) has the look every film here shares; the idea is what makes yours different.
+
 ## 1. Collect raw material from the product, not from other films
 
 Write these down in `films/<film>/pitch.md` before any idea:
@@ -31,7 +33,9 @@ For each of the three write:
 | --- | --- |
 | **One sentence** | What a viewer would say to a friend. No "reimagined", no "the future of". |
 | **0 to 3 seconds** | Frame by frame, picture and sound. Something is already moving. It works muted. |
-| **The image only this product could have** | The picture people would screenshot. Where it comes in the film, and how it is built in Blender: the object, its material, the light, what moves. |
+| **The image only this product could have** | The picture people would screenshot. Where it comes in the film, and how it is built: the photographs, the shape they are in, what moves. |
+| **The device** | "___ is ___, and it changes when ___." A row of skies is a day, and it turns until everyone is awake. One simple shape that does what the product does, runs through the whole film and becomes the mark. |
+| **What you will make or gather** | The photographs it needs, found online, and the searches that find them. The letters. What you have to look up to get it right. Nothing is simulated: if the idea needs a material no photograph can give, change the idea. |
 | **The product** | Which real screen, doing which task, at which second, how large. |
 | **The sound** | One unexpected music direction, and the family the effects come from. No upbeat corporate claps, no ukulele, no generic riser and boom. |
 | **The turn** | The moment the film stops, and what it is quiet for. |
@@ -44,8 +48,9 @@ For each of the three write:
 - **Nameless:** say the idea without the product's name. Would anyone still know which product it is?
 - **Muted, five seconds:** could a stranger say what the product does?
 - **Template:** is any part of it the first thing a model would suggest? Kinetic word-by-word type on black, a glowing orb, a dashboard floating at an angle, logos flying into a grid.
-- **Made:** can the hard shot be built this week with the tools here? Make one ugly still of it in an hour. If the still is dull, the shot is dull.
-- **Like Cairn:** nothing with stones, trail maps or paint strokes. The example film took those.
+- **Made:** can the hard shot be built this week with the tools here? Make one still of it in an hour and put it beside the best frame of the best film you have. If it is dull with the words covered, the film is dull.
+- **Covered:** hide the name. Is the brand still felt, in the device, the pace and the sound?
+- **Like a film that is here already:** look at one frame of every film in `films/`. Share no subject, device, voice font, way of arriving or ending with any of them.
 
 Ask a second model to attack the three (Gemini and GPT disagree usefully). Give it the product facts and the pitches, not your favourite.
 

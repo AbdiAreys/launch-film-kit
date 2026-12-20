@@ -40,24 +40,28 @@ jobs:
         run: npm run typecheck
       - name: Test
         run: npm test
-      # fails without Blender; uv, a GPU and keys are only "limited" lines
+      # doctor fails only when a needed thing is missing; Blender, uv, a GPU and keys are only "limited" lines
       - name: Doctor
         run: npm run doctor
-      - name: One small Blender frame on the CPU
-        run: npm run 3d -- cairn stack --still 41 --quick
       - name: A still of the starter film
         run: |
           npm run new -- ci-starter --name "CI Starter" --bars 9
           npm run stills -- ci-starter 60 --scale 0.5 --out out/ci/stills
       - name: Check the starter film
         run: npm run check -- ci-starter
+      - name: One small Blender frame on the CPU
+        shell: bash
+        run: |
+          mkdir -p films/ci-starter/blender
+          cp tools/blender/starter/*.py films/ci-starter/blender/
+          npm run 3d -- ci-starter object --still 48 --quick
       - uses: actions/upload-artifact@v4
         with:
           name: still-${{ matrix.os }}
           path: out/ci/stills/*.jpg
 
   demo:
-    name: cairn demo (720p)
+    name: hourfold demo (720p)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -67,8 +71,8 @@ jobs:
           cache: npm
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: npm ci
-      - run: npm run demo -- cairn
+      - run: npm run demo -- hourfold
       - uses: actions/upload-artifact@v4
         with:
-          name: cairn-demo
-          path: out/cairn/demo.mp4
+          name: hourfold-demo
+          path: out/hourfold/demo.mp4

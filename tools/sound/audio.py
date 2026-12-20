@@ -141,6 +141,22 @@ def rms_env(x, ms):
 
 
 # ---------------------------------------------------------------- loudness
+def edge(x):
+    """How sharp a hit is: (rise in ms to its loudest, dB of contact, 500 Hz to 4 kHz, against its body under 500 Hz)."""
+    e = rms_env(x, 1)
+    top = int(np.argmax(e))
+    under = np.flatnonzero(e[:top] <= 0.1 * e[top])
+    rise = (top - (under[-1] if len(under) else 0)) / SR * 1000
+    loud = lambda lo, hi: float(db(rms_env(band(x, lo, hi), 8).max()))
+    return rise, loud(500, 4000) - max(loud(30, 120), loud(120, 500))
+
+
+def is_sharp(x):
+    """A knock with no weight under it: full level at once, and the contact nearly as loud as the body, or louder."""
+    rise, contact = edge(x)
+    return rise < 2 and contact > -10
+
+
 def loudness(x):
     """Integrated LUFS, true peak in dBTP and loudness range of an array or a file, by ffmpeg's ebur128."""
     if isinstance(x, np.ndarray):

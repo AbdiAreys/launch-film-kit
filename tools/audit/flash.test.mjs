@@ -73,6 +73,32 @@ test('flash: a lavfi clip generated and decoded by ffmpeg flags a strobe', () =>
   }
 });
 
+const at160 = (n, value) => Array.from({length: n}, (_, i) => Uint8Array.from({length: 160 * 90}, (_, p) => value(i, p)));
+
+test('flash: grain that changes every frame and stays as bright overall passes', () => {
+  // a fixed shuffle: no two frames alike, half the specks light and half dark
+  const speck = (i, p) => ((Math.imul(p + 1, 2654435761) ^ Math.imul(i + 1, 1597334677)) >>> 15) & 1;
+  const r = detectFlashes(at160(45, (i, p) => (speck(i, p) ? 150 : 70)));
+  assert.equal(r.findings.length, 0);
+});
+
+test('flash: a quarter of the picture flashing is still an error', () => {
+  const r = detectFlashes(at160(45, (i, p) => (p % 160 < 80 && p < 160 * 48 && i % 6 < 3 ? 200 : 60)));
+  assert.equal(r.findings[0]?.rule, 'flash');
+});
+
+test('flash: stripes that slide past are not an error', () => {
+  const stripes = detectFlashes(at160(45, (i, p) => (((p % 160) + i) % 8 < 4 ? 200 : 60)));
+  assert.equal(stripes.findings.length, 0);
+});
+
+test('pulse: a whole picture that pulses by a few percent warns, a slow change does not', () => {
+  const r = detectFlashes(at160(45, (i) => 95 + [0, 9, -9][i % 3]));
+  assert.equal(r.findings[0]?.level, 'warn');
+  assert.equal(r.findings[0]?.rule, 'pulse');
+  assert.equal(detectFlashes(at160(45, (i) => 60 + i * 2)).findings.length, 0);
+});
+
 const diffs = (n, values) => Array.from({length: n}, (_, i) => values[i] ?? 0);
 
 test('glitch: a picture change followed 1 to 3 frames later by another warns', () => {

@@ -1,8 +1,8 @@
 {
   "name": "launch-film-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Make a 4K60 product launch film on your own machine: Remotion edit, Blender 3D, a scored and frame-synced mix, and the process that gets it good.",
+  "description": "Make a launch film for your product with a coding agent: motion design, real photographs, your real interface, type, a score and sound on the frame, and tools that check the result. Built on Remotion.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -11,7 +11,6 @@
   "dependencies": {
     "@remotion/bundler": "4.0.550",
     "@remotion/cli": "4.0.550",
-    "@remotion/google-fonts": "4.0.550",
     "@remotion/renderer": "4.0.550",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -40,9 +39,12 @@
     "watch": "node tools/cli/watch.mjs",
     "motion": "node tools/cli/motion.mjs",
     "photos": "node tools/cli/photos.mjs",
+    "fonts": "node tools/cli/fonts.mjs",
     "capture": "node tools/cli/capture.mjs",
     "check": "node tools/cli/check.mjs",
     "audit": "node tools/cli/audit.mjs",
+    "bar": "node tools/cli/bar.mjs",
+    "pace": "node tools/cli/pace.mjs",
     "master": "node tools/cli/master.mjs",
     "test": "node --test \"tests/**/*.test.mjs\" \"tools/**/*.test.mjs\"",
     "typecheck": "node tools/cli/scan.mjs && tsc --noEmit"

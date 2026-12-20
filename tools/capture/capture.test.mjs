@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const NODE = process.execPath;
 const CAPTURE = path.join(ROOT, 'tools', 'cli', 'capture.mjs');
 const FIXTURE = pathToFileURL(path.join(ROOT, 'tools', 'capture', 'fixture.html')).href;
-const FILM = 'cairn';
+const FILM = 'hourfold';
 
 const runCli = (args) => spawnSync(NODE, [CAPTURE, ...args], {cwd: ROOT, encoding: 'utf8', windowsHide: true, maxBuffer: 16 << 20});
 

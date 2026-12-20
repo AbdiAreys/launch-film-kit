@@ -25,7 +25,7 @@ export const paths = (film) => ({
 export const loadFilm = async (film) => {
   if (!film || film.startsWith('-')) die('Say which film: the name of a folder in films/');
   const file = join(paths(film).film, 'timing.ts');
-  if (!existsSync(file)) die(`No ${rel(file)}. A film's timing lives there; films/cairn/timing.ts shows the shape.`);
+  if (!existsSync(file)) die(`No ${rel(file)}. A film's timing lives there; films/hourfold/timing.ts shows the shape.`);
   const [major, minor] = process.versions.node.split('.').map(Number);
   if (major < 22 || (major === 22 && minor < 18)) die(`The sound tools read timing.ts directly, which needs Node 22.18 or newer (this is ${process.version}).`);
   const {TIMING} = await import(pathToFileURL(file).href);

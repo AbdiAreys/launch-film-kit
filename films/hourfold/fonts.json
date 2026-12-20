@@ -1,0 +1,137 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "The circle and line of 1927, the shape of station clocks and timetables: the one time everybody shares.",
+      "family": "Jost",
+      "kind": "geometric",
+      "id": "jost",
+      "package": "@fontsource-variable/jost",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.07,
+      "descent": 0.375,
+      "files": [
+        {
+          "file": "jost-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "100 900",
+          "sha256": "7726a5cd6f3c0e876c028ea2a643d45f7aad4b0f164b70966c669f4a4668f4b9"
+        }
+      ]
+    },
+    "toronto": {
+      "why": "Drawn for Canada's national broadcaster.",
+      "family": "Radio Canada Big",
+      "kind": "humanist",
+      "id": "radio-canada-big",
+      "package": "@fontsource-variable/radio-canada-big",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.995,
+      "descent": 0.305,
+      "files": [
+        {
+          "file": "radio-canada-big-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "137b9961143a088173e369e90b4913897c398b355e6e4c7fb1fb8cc88b89290a"
+        }
+      ]
+    },
+    "london": {
+      "why": "After the lettering of Edward Johnston, who drew the Underground's, and Eric Gill.",
+      "family": "Cabin",
+      "kind": "humanist",
+      "id": "cabin",
+      "package": "@fontsource-variable/cabin",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.965,
+      "descent": 0.25,
+      "files": [
+        {
+          "file": "cabin-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "f51448b0b7f024d139fb7598d21b4e06e8174268ac93fc26cc2d4196144cb672"
+        }
+      ]
+    },
+    "lagos": {
+      "why": "Brush-drawn for African languages by a Nigerian designer.",
+      "family": "Agbalumo",
+      "kind": "expressive",
+      "id": "agbalumo",
+      "package": "@fontsource/agbalumo",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.2,
+      "descent": 0.28,
+      "files": [
+        {
+          "file": "agbalumo-latin-400-normal.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "f927e9841d3c94a3815446464a4af808fb5d248d9322cec66c2d89ff2b2d8117"
+        }
+      ]
+    },
+    "mumbai": {
+      "why": "From an Indian studio, drawn together with its Devanagari, the script of Mumbai's signs.",
+      "family": "Baloo 2",
+      "kind": "rounded",
+      "id": "baloo-2",
+      "package": "@fontsource-variable/baloo-2",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.078,
+      "descent": 0.524,
+      "files": [
+        {
+          "file": "baloo-2-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 800",
+          "sha256": "26fb4610d4bc976d2584ca15e66c11465dbc1f267a10dca668fcb3080dfe59c1"
+        }
+      ]
+    },
+    "hanoi": {
+      "why": "Old hand-lettered shop signs in Vietnam, by a Vietnamese designer.",
+      "family": "Phudu",
+      "kind": "condensed",
+      "id": "phudu",
+      "package": "@fontsource-variable/phudu",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.025,
+      "descent": 0.2,
+      "files": [
+        {
+          "file": "phudu-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "300 900",
+          "sha256": "0ef4142ea57c5c47af785bb9aeb3292780d0e7c686c9be79e14b0662d1896aa3"
+        }
+      ]
+    },
+    "vancouver": {
+      "why": "A bent neon tube. Vancouver had some 19,000 neon signs in the 1950s.",
+      "family": "Tilt Neon",
+      "kind": "expressive",
+      "id": "tilt-neon",
+      "package": "@fontsource-variable/tilt-neon",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.99,
+      "descent": 0.272,
+      "files": [
+        {
+          "file": "tilt-neon-latin-xrot-normal.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "3b09d35673c80a8343430c73fea18e6d45420db6dcac3b37b088eb24e2d06af1"
+        }
+      ]
+    }
+  }
+}

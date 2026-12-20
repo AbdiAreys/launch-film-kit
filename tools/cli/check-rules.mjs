@@ -49,6 +49,15 @@ export const assetFindings = (timing, assets, refs) => {
   return out;
 };
 
+/** Rendered 3D only goes in when the owner asks for it in brief.md. Any 3D sequence without that line is a warning. */
+export const render3dFindings = (seqNames, briefText) => {
+  const names = [...seqNames].map(String).sort();
+  if (!names.length) return [];
+  const asked = String(briefText ?? '').split(/\r?\n/).some((line) => /\*\*Rendered 3D:\*\*\s*yes/i.test(line));
+  if (asked) return [];
+  return [f('warn', `The film uses rendered 3D (${names.map((n) => `"${n}"`).join(', ')}) but brief.md does not say the owner asked for it. Take it out, or ask and write "**Rendered 3D:** yes".`)];
+};
+
 /** The mix against the film: length within a frame, -14 LUFS +-0.5, true peak at or under -1 dBTP. */
 export const mixFindings = ({mixSeconds, filmSeconds, lufs, peak}, fps = 30) => {
   const out = [];
@@ -155,6 +164,36 @@ export const bannedFindings = (files, words) => {
       }
     }
   }
+  return out;
+};
+
+/** The film's fonts. `fonts` is fonts.json's list or null, `files` {name: sha256 or null} for what is in public/<film>/fonts,
+ * `voices` the voice of every other film, `common` the families every second film uses, `covered(ch)` whether any of the
+ * film's fonts has a letter. */
+export const fontFindings = ({film, fonts, files, sources, voices = {}, common = [], covered = () => true}) => {
+  const out = [];
+  for (const [file, source] of Object.entries(sources)) {
+    if (/from ['"]@remotion\/google-fonts/.test(source)) out.push(f('error', `${file} loads a font from the network. Put it in the film instead: npm run fonts -- use ${film} voice=<font>, then filmFonts in theme.ts.`));
+  }
+  if (!fonts) return [...out, f('error', `films/${film}/fonts.json is missing, so the film has no fonts of its own. Choose them with: npm run fonts (skill set-film-type).`)];
+  if (!fonts.voice) out.push(f('error', `films/${film}/fonts.json has no voice: the font for what the film says. Add it: npm run fonts -- use ${film} voice=<font>.`));
+  const code = Object.values(sources).map(stripComments).join('\n');
+  for (const [name, font] of Object.entries(fonts)) {
+    for (const x of font.files) {
+      const have = files[x.file];
+      if (have === x.sha256) continue;
+      out.push(f('error', `public/${film}/fonts/${x.file} is ${have ? 'not the file the film was made with' : 'missing'}. Run: npm run fonts -- fetch ${film}`));
+    }
+    if (/^placeholder/i.test(font.why ?? '')) out.push(f('warn', `${name} is still the starter film's ${font.family}. Choose one that belongs to this product: npm run fonts -- suggest <words>.`));
+    else if (!font.why && common.includes(font.family)) out.push(f('error', `${font.family} is on every second product. If it is right for this one, say why: npm run fonts -- use ${film} ${name}=${font.id ?? '<font>'} --why "...".`));
+    else if (!font.why) out.push(f('warn', `No reason is written for ${font.family} (${name}). Say what it has to do with the product: npm run fonts -- use ${film} ${name}=${font.id ?? '<font>'} --why "...".`));
+    if (font.kind === 'own') out.push(f('warn', `${font.family} (${name}) is a font you have a licence for. Most licences do not let you pass the file on: keep it out of a public repository.`));
+    if (!new RegExp(`\\.${esc(name)}\\b`).test(code)) out.push(f('warn', `${font.family} (${name}) is in fonts.json and nothing uses it. Use it, or: npm run fonts -- drop ${film} ${name}.`));
+  }
+  const same = Object.keys(voices).filter((id) => id !== film && fonts.voice && voices[id] === fonts.voice.family);
+  if (same.length) out.push(f('warn', `${same.join(' and ')} already speak${same.length > 1 ? '' : 's'} in ${fonts.voice.family}. Two films with one voice look like one brand.`));
+  const missing = [...new Set(Object.values(sources).flatMap(screenText).join(''))].filter((ch) => /[\p{L}\p{N}\p{P}\p{S}]/u.test(ch) && !covered(ch));
+  if (missing.length) out.push(f('warn', `None of the film's fonts has ${missing.slice(0, 8).join(' ')}, so the browser draws ${missing.length > 1 ? 'them' : 'it'} in a font nobody chose.`));
   return out;
 };
 

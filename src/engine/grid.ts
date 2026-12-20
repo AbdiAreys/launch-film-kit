@@ -36,11 +36,20 @@ export type ShotTiming = {from: number; to: number; events: Record<string, numbe
  *   zoom   the hidden-cut zoom: the shot before pushes into point `at` (fractions of the frame), ease-in; this one starts
  *          `amount` short and settles there, around `to` (default `at`)
  *   pull   the same, backwards: the shot before pulls away, this one starts large and settles
- *   whip   the shot before whips out towards `dir`, cut mid-blur, this one finishes the whip and is sharp by frame 4 */
+ *   whip   the shot before whips out towards `dir`, cut mid-blur, this one finishes the whip and is sharp by frame 4
+ * And four that keep both shots on screen for the first frames after the cut (Handoff.tsx):
+ *   seam   the old picture parts at `at` and slides away to both sides; the new one is already in the gap
+ *   bands  it leaves in strips, each on its own start: rows sideways, or columns with axis 'y'
+ *   front  the new picture spreads cell by cell from a point, with a thin edge of `ink` ahead of it
+ *   pixels it loses its detail, the cut hides on the coarsest grid, the new one finds its detail again */
 export type Join =
   | {how: 'zoom' | 'pull'; at?: readonly [number, number]; to?: readonly [number, number]; amount?: number; frames?: number}
   | {how: 'whip'; dir?: 'left' | 'right' | 'up' | 'down'; frames?: number}
-  | {how: 'carry'; what: string};
+  | {how: 'carry'; what: string}
+  | {how: 'seam'; axis?: 'x' | 'y'; at?: number; bend?: number; frames?: number}
+  | {how: 'bands'; axis?: 'x' | 'y'; cuts?: readonly number[]; order?: readonly number[]; lag?: number; dir?: 1 | -1; frames?: number}
+  | {how: 'front'; from?: readonly [number, number]; cell?: number; jitter?: number; rim?: number; ink?: string; frames?: number}
+  | {how: 'pixels'; at?: readonly [number, number]; cell?: number; peak?: number; frames?: number};
 
 /** The cuts that carry nothing across: every shot after the first needs a `join`. */
 export const bareCuts = (t: Timing): string[] =>

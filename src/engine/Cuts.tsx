@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Join, ShotTiming, Timing} from './grid';
+import {Handoff, handoffFrames, isHandoff} from './Handoff';
 import {ease, ramp} from './motion';
 import {whipIn, whipOut, zoomIn} from './type';
 
@@ -15,7 +16,7 @@ export const Cuts: React.FC<{timing: Timing; shots: Record<string, React.FC>}> =
         const Shot = shots[id] ?? (() => <Missing id={id} />);
         return (
           <Sequence key={id} name={id} from={s.from} durationInFrames={s.to - s.from}>
-            <Joined id={id} shot={s} next={list[i + 1]?.[1]} Shot={Shot} />
+            <Joined id={id} shot={s} next={list[i + 1]?.[1]} Shot={Shot} prev={i ? {shot: list[i - 1][1], Shot: shots[list[i - 1][0]]} : undefined} />
           </Sequence>
         );
       })}
@@ -46,7 +47,7 @@ const whip = (j: Extract<Join, {how: 'whip'}>, side: 'in' | 'out', f: number, le
 /** The shot after the cut. A zoom keeps pushing, slowing to a stop (100% to 106% over 14 frames, and it stays there:
  * starting smaller than the frame would show its edges). A pull starts large and settles back to 100%. */
 const moveIn = (j: Join | undefined, f: number, width: number): Move => {
-  if (!j || j.how === 'carry') return still();
+  if (!j || j.how === 'carry' || isHandoff(j)) return still();
   if (j.how === 'whip') return whip(j, 'in', f, 0, width);
   const n = j.frames ?? 14;
   const scale = j.how === 'zoom' ? 1 + 0.06 * ramp(f, 0, n, ease.arrive) : zoomIn(f, -(j.amount ?? 0.12), n);
@@ -57,7 +58,7 @@ const moveIn = (j: Join | undefined, f: number, width: number): Move => {
  * the scale grows by a constant factor a frame, so a dive into a letter (amount 100 and more) reads as one move. A pull
  * is all in the next shot: shrinking this one would show its edges. */
 const moveOut = (j: Join | undefined, f: number, len: number, width: number): Move => {
-  if (!j || j.how === 'carry' || j.how === 'pull') return still();
+  if (!j || j.how === 'carry' || j.how === 'pull' || isHandoff(j)) return still();
   if (j.how === 'whip') return whip(j, 'out', f, len, width);
   const n = j.frames ?? 10;
   return {...still(), scale: Math.pow(1 + (j.amount ?? 0.35), ramp(f, len - 1 - n, len - 1, ease.in)), origin: pct(j.at)};
@@ -79,12 +80,24 @@ const Layer: React.FC<{m: Move; id: string; children: React.ReactNode}> = ({m, i
   );
 };
 
-const Joined: React.FC<{id: string; shot: ShotTiming; next?: ShotTiming; Shot: React.FC}> = ({id, shot, next, Shot}) => {
+type JoinedProps = {id: string; shot: ShotTiming; next?: ShotTiming; Shot: React.FC; prev?: {shot: ShotTiming; Shot?: React.FC}};
+
+const Joined: React.FC<JoinedProps> = ({id, shot, next, Shot, prev}) => {
   const f = useCurrentFrame();
   const {width} = useVideoConfig();
   const len = shot.to - shot.from;
   const a = moveIn(shot.join, f, width);
   const b = moveOut(next?.join, f, len, width);
+  if (isHandoff(shot.join) && prev?.Shot && f < handoffFrames(shot.join)) {
+    const Old = prev.Shot;
+    const oldFrame = prev.shot.to - prev.shot.from - 1;
+    const held = moveIn(prev.shot.join, oldFrame, width); // a shot entered by a zoom is still at 106%
+    return (
+      <Handoff join={shot.join} f={f} id={`handoff-${id}`} oldFrame={oldFrame} old={held.scale === 1 ? <Old /> : <Layer m={held} id={`held-${id}`}><Old /></Layer>}>
+        <Shot />
+      </Handoff>
+    );
+  }
   if (a.scale === 1 && b.scale === 1 && !a.x && !a.y && !b.x && !b.y && !a.blur && !b.blur) return <Shot />;
   // a shot smaller than the frame, or moved off it, would show the film's ground at its edges: fill them with the same
   // shot, still and soft, which nobody sees during a move this fast

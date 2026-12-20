@@ -1,27 +1,29 @@
 # Picture: the Remotion edit
 
-Remotion is the backbone. Every shot is a React component on a fixed beat grid. Blender sequences, photos and the mix
-are assets that the shots read. Anything still missing draws a labelled stand-in, so the film always renders.
+Remotion is the backbone. Every shot is a React component on a fixed beat grid. Photographs, recordings of the product and the mix
+are assets that the shots read, and so are Blender sequences when the owner asked for 3D. Anything still missing draws a labelled stand-in, so the film always renders.
 
 ## What you need before starting
 
 - An approved `treatment.md` and a `timing.ts` with no timing problems (`03-treatment.md`).
 - `npm run new -- <id>` has made `films/<id>/` from the starter film.
-- The fonts the treatment names, and the brand colours as hex.
+- The fonts in `fonts.json` (skill [set-film-type](../.agents/skills/set-film-type/SKILL.md)), and the brand colours as hex.
 
 ## The files
 
-`src/engine/` is shared by every film. Do not edit it for one film's look.
+`src/engine/` is shared by every film. Do not edit it for one film's look: a film's own device is a file in that film's folder, and most good films have one.
 
 | File | What it gives you |
 | --- | --- |
 | `grid.ts` | `makeGrid(bpm, bars)`, `at(bar, beats)`, `timingProblems`, `filmEvents` |
-| `motion.ts` | `ease`, `ramp`, springs `sp` `snap` `settle` `pop`, `knock`, `press`, `rand`, `grid(f)` |
+| `motion.ts` | `ease`, `ramp`, `keyed` (a camera from rest to rest), springs `sp` `snap` `settle` `pop`, `knock`, `press`, `rand`, `grid(f)` |
 | `assets.tsx` | `assets(film)` gives `Shot3D`, `side`, `photo`, `Photo`, `Mix`; also `Missing`, `RateContext` |
 | `type.tsx` | How words arrive, from the studied films: `Line` (cut, rise, blur, mask), `Beat`, `Edit`, `Typed` with `keystrokes`, `Decode`, `arrival`; and the joins `zoomOut`/`zoomIn`, `landIn`, `whipOut`/`whipIn`, `flashed`. See [craft-motion.md](craft-motion.md#type-moves-in-the-engine) |
-| `fontGate.ts`, `measure.ts` | `registerFontLoad` and `useWidths`: text measuring that waits for every font |
-| `Cuts.tsx` | The edit: each shot of `timing.ts` as a `<Sequence>`, joined to the one before by its `join` (zoom, pull, whip or carry; see craft-edit.md) |
-| `Grain.tsx`, `Paint.tsx`, `Fog.tsx`, `contours.ts` | Optional building blocks |
+| `fonts.ts` | `filmFonts`: loads the film's own font files and knows each one's weights and baseline |
+| `fontGate.ts`, `measure.ts` | `useWidths`: text measuring that waits for every font |
+| `Cuts.tsx` | The edit: each shot of `timing.ts` as a `<Sequence>`, joined to the one before by its `join` (zoom, pull, whip, carry, seam, bands, front or pixels; see craft-edit.md) |
+| `Handoff.tsx` | The four joins that take the old picture apart over the new one |
+| `Ink.tsx` | `Ink`: a value that turns into the next out of its own ink (a time, a price, a name in another language). Real text at rest |
 
 `films/<id>/` is yours: `timing.ts` (frame numbers), `theme.ts` (colours, fonts, size), `kit.tsx` (helpers shared by
 your shots), `Film.tsx` (maps shot ids to components), `index.ts` (registers the film), `shots/`, `ui/` (product UI and
@@ -37,19 +39,19 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
 
 ## Steps
 
-1. **Write theme.ts.** Colours, fonts, `W` and `H`. Load each font through `@remotion/google-fonts` and register it, as
-   Cairn does:
+1. **Write theme.ts.** Colours, fonts, `W` and `H`. The fonts are files in `public/<id>/fonts`,
+   put there by `npm run fonts -- use`; each has its name in `fonts.json`:
 
    ```ts
-   [familjen, inter, mono, serif].forEach((f) => registerFontLoad(f.waitUntilDone()));
-   export const {Shot3D, side, photo, Photo, Mix} = assets('cairn');
+   const F = filmFonts('hourfold', fonts); // F.voice, F.worker, F.detail, and any name of your own
+   export const {Shot3D, side, photo, Photo, Mix} = assets('hourfold');
    ```
 
 2. **Fill `Film.tsx`.** A `Record<ShotId, React.FC>` of components, rendered by `<Cuts timing={TIMING} shots={shots}
    />`. A shot with no component yet shows its id, so the film plays end to end on day one.
 3. **Build one component per shot.** Each reads `useCurrentFrame()` counted from the shot's own start, and takes its
-   key frames from `timing.ts`, never from numbers typed into the component. Cairn's stack shot does
-   `const E = T.stack.events;` and animates from `E.word`, `E.glide`, `E.line`. The sound tools read the same numbers,
+   key frames from `timing.ts`, never from numbers typed into the component. Hourfold's `Clocks` does
+   `const E = T.clocks.events;` and animates from `E.line`, `E.shift`, `E.move`. The sound tools read the same numbers,
    so picture and sound cannot drift apart.
 4. **Look at every shot as you go:** `npm run stills -- <id> ask:8,20,108 --sheet 3` renders those shot-relative frames
    and a contact sheet to `out/<id>/stills/`. `every:18` gives one frame a beat. `npm run studio` plays it live.
@@ -57,8 +59,8 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
 ## The grid is law
 
 - Every shot starts and ends on a beat. `timing.ts` enforces it.
-- Name every frame that gets a sound, in `events`. Cairn types its question one frame per character from a `KEYS`
-  array, so each key gets its own cue.
+- Name every frame that gets a sound, in `events`. Hourfold's window tries an hour on each frame of
+  `hop: [45, 60, 75, 90]`, so each step gets its own cue.
 - Stepped motion (a typed letter, a flap, a 12 fps mascot pose) reads `grid(f)`. Smooth motion (springs, eases, camera)
   reads raw `f`. In the 60 fps composition `f` is fractional, so smooth motion gets its extra frames and stepped motion
   lands on the same frames as at 30 fps.
@@ -86,9 +88,11 @@ These came from the first film's references. Your vocabulary decides which you u
 - Thesis type about 8% of the short side or more (about 85 px at 1080 high). The first pass at about 5.8% was too small.
 - Keep the signal colour for marks: rails, squares, an eye, the primary button. Never for text on a pale ground.
 - Obey the brand's corner radii. Never pills unless the brand uses them.
-- **Measure text only through `useWidths`.** `@remotion/google-fonts` adds a face only after it loads. A render chunk
+- **Measure text only through `useWidths`.** A browser adds a face only after it loads. A render chunk
   that began mid-shot measured the fallback font, and the wordmark came out squeezed in the first film's 4K master. Only
   the owner's eye caught it, and it cost a second master.
+- **Slow moves and text.** A browser draws level text on whole pixels, so a line under a slow push trembles by a pixel.
+  `Line`, `Beat` and `Unit` already prevent it. Text a shot draws itself needs `transform: STEADY` from `type.tsx`.
 
 ## The product, for real
 
@@ -131,6 +135,10 @@ For one change by hand, `npx remotion render src/index.ts <id> out/clip.mp4 --fr
 The film renders at 1080p30 end to end, placeholders allowed. `npm run check` reports no timing or missing-component
 errors. You pulled a frame at every cut and every half second (`npm run stills -- <id> every:15 --sheet 8`) and looked
 at each.
+
+**Stills are not the film.** Each still starts the page fresh, so a fault that builds up while a film plays (a line laid out
+with the last line's widths, for one) never shows in them. Before you call a film done, pull frames out of the rendered
+`demo.mp4` with ffmpeg at every line of text and every cut, and look at those too.
 
 ## Common mistakes
 

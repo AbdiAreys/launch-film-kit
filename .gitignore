@@ -9,6 +9,7 @@ photos/raw/
 films/*/public/blender/
 .DS_Store
 src/engine/assets.generated.json
-references/
+/references/
 films/zz-*/
 public/zz-*/
+.impeccable/

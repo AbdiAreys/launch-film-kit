@@ -114,7 +114,16 @@ So every shot after the first declares its `join` in timing.ts, and `npm run che
 | `zoom` with amount 100 or more | A dive into a letter or a full stop until its ink fills the frame | The next shot sits on the same dark or the same colour (Into the black) |
 | `{how: 'pull'}` | The next shot starts at 112% and settles: the camera was already pulling back | From a detail to the whole thing |
 | `{how: 'whip', dir}` | The shot before whips out, cut mid-blur, the next finishes the whip and is sharp by frame 4 | A change of place or of topic. At most once or twice a film |
+| `{how: 'seam', axis, at, bend}` | The old picture parts at `at` and slides to both sides; the next is already playing in the gap | Something opens: an hour, a file, a door, a list item. Start the gap on a real edge in the picture |
+| `{how: 'bands', axis, cuts, order, lag}` | The old picture leaves in strips, each on its own start, pulling the next in behind it | The picture is already rows or columns: lanes, tracks, a table, a calendar. Put the cuts on those edges |
+| `{how: 'front', from, cell, ink}` | The next picture spreads in square cells from a point, behind a thin edge of one colour | The product spreads, syncs or fills something in. Start it on the thing that caused it |
+| `{how: 'pixels', at, cell}` | The old picture loses its detail, the cut hides on the coarsest grid, the next finds its detail again | Two pictures that share nothing but their colours |
 | `{how: 'carry', what}` | Nothing moves: the shots carry it themselves (a held word, the same mark, the counts staying put). Say what | Word stays, picture changes; same footprint |
+
+`seam`, `bands`, `front` and `pixels` (src/engine/Handoff.tsx) keep both shots on screen for 17 to 20 frames **after** the
+cut, so the cut itself stays on the beat. They follow the recipes in the bundled
+[effects guide](../.agents/skills/make-launch-film/cinetic/references/effects.md). They are loud: one or two in a film, each because
+of what the product does, never two of the same.
 
 Find the point for `at` on a full-size still, not by eye: a dive misses by its own size times the amount. Start the next
 shot's subject already in frame (a render can start a few frames in), or the zoom lands on bare ground.

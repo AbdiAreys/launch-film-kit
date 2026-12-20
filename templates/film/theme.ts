@@ -1,7 +1,6 @@
-import {loadFont as loadBody} from '@remotion/google-fonts/IBMPlexMono';
-import {loadFont as loadDisplay} from '@remotion/google-fonts/Manrope';
 import {assets} from '../../src/engine/assets';
-import {registerFontLoad} from '../../src/engine/fontGate';
+import {filmFonts} from '../../src/engine/fonts';
+import fonts from './fonts.json';
 
 // __NAME__'s look. Colours and type live here and nowhere else; treatment.md says what each one is for. Replace all of it.
 
@@ -16,15 +15,14 @@ export const C = {
   quiet: '#8B8F94',
 };
 
-// quiet lines are set in 500; one emphasised word or the name can take 600. The films set almost nothing in bold.
-const display = loadDisplay('normal', {weights: ['500', '600'], subsets: ['latin']});
-const mono = loadBody('normal', {weights: ['400'], subsets: ['latin']});
-[display, mono].forEach((f) => registerFontLoad(f.waitUntilDone()));
+// These two are placeholders. Choose __NAME__'s own with the skill set-film-type: npm run fonts -- use __ID__ voice=<font>.
+// A font of any other name in fonts.json is here as F.<name>.
+const F = filmFonts('__ID__', fonts);
 
 /** Everything said out loud. */
-export const SAY = display.fontFamily;
+export const SAY = F.voice;
 /** What a machine wrote: a timecode, a file name. */
-export const MONO = mono.fontFamily;
+export const MONO = F.detail;
 export const SAY_TRACK = -0.02;
 
 export const {Shot3D, side, photo, Photo, Mix} = assets('__ID__');

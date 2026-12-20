@@ -9,7 +9,7 @@ OCR when a frame is nearly identical to the last frame read. Every box is writte
 WCAG contrast between its text and ground estimated inside the box by a two-cluster split of luminance (text is the
 smaller cluster). Boxes under 0.6 confidence are dropped.
 
-  uv run tools/audit/ocr.py out/cairn/demo.mp4 --fps 6 --json out/audit/cairn/ocr.json
+  uv run tools/audit/ocr.py out/hourfold/demo.mp4 --fps 6 --json out/audit/hourfold/ocr.json
 """
 import argparse
 import json

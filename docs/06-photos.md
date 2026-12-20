@@ -1,8 +1,18 @@
-# Photos: real people and real places
+# Photos: the material every film is made of
 
-Real photographs carry the "for anyone" act, skies, places and any page that needs a picture. Never use generated faces:
-the owner of the first film saw them at once, and they helped get a film rejected. Unsplash plus local background
-removal cost nothing, and the first film's set took about 20 minutes.
+Anything real on screen is a real photograph, found online and credited: a sky, a kettle, a ball of yarn, a street, a face. Nothing is simulated in code, and nothing is generated. Unsplash and local background removal cost nothing.
+
+Hourfold is the proof. It is a scheduling app, which has nothing to look at, and the film is 24 photographs of the sky, one for each hour, graded until they made one day. That gathering took longer than any shot, and it is why the film works.
+
+## Gather before you draw
+
+1. **Find the subject.** What in this product's world is worth looking at? Ask for a thing, not a mood: "dusk sky orange", not "time" or "connection".
+2. **Search wide, keep little.** Three or four searches, forty pictures on the sheets, four kept. Hourfold's 24 hours were chosen one at a time, each beside its neighbours.
+3. **Make one family.** The same kind of light, angle and distance, then one grade over all of them. Put them side by side at thumbnail size: the one your eye stops on is the one to replace.
+4. **Give them a simple shape.** A strip, a circle, a band, a row: a shape that says what the product does and can slide, turn, open and fold. [Nine ways](craft-look.md#nine-ways-to-put-a-photograph-in-motion).
+5. **Finish one still** with the real words on it before you build a shot.
+
+Never use generated faces: the owner of the first film saw them at once, and they helped get a film rejected.
 
 ## What you need before starting
 
@@ -57,7 +67,8 @@ A cut-out removes background marks along with the background, which is one reaso
 - **Black and white cut-outs on a ground,** with a brand-colour graphic shape or fill behind or in the garments. A
   striped fill read as a glitch on the first film. A flat or softly graded fill worked.
 - **Sky or place plates** under UI, graded to the act's time of day.
-- **Photos on cards in 3D:** give Blender the prepared JPEGs as image textures.
+- **Places, skies, food and objects** keep their colour. Cut them to one shape, and grade them as a set.
+- **Photos on a rendered card,** when the owner asked for 3D: give Blender the prepared JPEGs as image textures.
 - Never put one photo behind every shot. Never let a photo fight the UI for attention.
 - Faces and gestures must read at phone size. Crop with `fx` and `fy` in `<Photo>`, and look at a 540p copy.
 

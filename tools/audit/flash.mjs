@@ -3,10 +3,32 @@
 
 const round = (n, d = 3) => Math.round(n * 10 ** d) / 10 ** d;
 
+/** Times where the mean brightness turns round, when it moved at least `swing` (of 255) since the last turn. */
+const turns = (frames, fps, swing) => {
+  const mean = frames.map((f) => f.reduce((s, v) => s + v, 0) / f.length);
+  const out = [];
+  let low = mean[0];
+  let high = mean[0];
+  let way = 0;
+  mean.forEach((v, i) => {
+    low = Math.min(low, v);
+    high = Math.max(high, v);
+    const next = way >= 0 && high - v >= swing ? -1 : way <= 0 && v - low >= swing ? 1 : 0;
+    if (!next) return;
+    out.push(i / fps);
+    way = next;
+    low = v;
+    high = v;
+  });
+  return out;
+};
+
 /**
  * Opposing changes of 10% or more of full scale, on a quarter or more of the frame, where the darker image is under
  * 0.8 relative luminance. Each pair of opposing changes is one flash. More than three flashes inside any one second is
- * an error.
+ * an error. Grain, and a camera that slides over a pattern, brighten as many pixels as they darken and are not flashes:
+ * each sixteenth of the frame counts only when its changes go at least two to one the same way. A whole picture that
+ * pulses by less than 10% is a warning: it is under the limit and still looks like a fault.
  */
 export const detectFlashes = (frames, {fps = 30, width = 160, height = 90, area = 0.25} = {}) => {
   const pixels = width * height;
@@ -15,14 +37,21 @@ export const detectFlashes = (frames, {fps = 30, width = 160, height = 90, area 
   const transitions = [];
   for (let i = 1; i < frames.length; i++) {
     const [prev, cur] = [frames[i - 1], frames[i]];
-    let up = 0;
-    let down = 0;
+    const ups = new Uint32Array(16);
+    const downs = new Uint32Array(16);
     for (let p = 0; p < pixels; p++) {
       const diff = cur[p] - prev[p];
       if (Math.abs(diff) >= minChange - 1e-9 && Math.min(prev[p], cur[p]) < darkMax - 1e-9) {
-        if (diff > 0) up++;
-        else down++;
+        const part = Math.floor((Math.floor(p / width) * 4) / height) * 4 + Math.floor(((p % width) * 4) / width);
+        if (diff > 0) ups[part]++;
+        else downs[part]++;
       }
+    }
+    let up = 0;
+    let down = 0;
+    for (let k = 0; k < 16; k++) {
+      if (ups[k] >= 2 * downs[k]) up += ups[k];
+      else if (downs[k] >= 2 * ups[k]) down += downs[k];
     }
     const share = Math.max(up, down) / pixels;
     if (share >= area - 1e-9) {
@@ -56,6 +85,18 @@ export const detectFlashes = (frames, {fps = 30, width = 160, height = 90, area 
       rule: 'flash',
       msg: `${maxCount} flashes in one second (WCAG 2.3.1 allows at most three).`,
     });
+  }
+  if (!findings.length && frames.length) {
+    const t = turns(frames, fps, 0.02 * 255);
+    const at = t.findIndex((x, i) => i >= 8 && x - t[i - 8] <= 1 + 1e-9);
+    if (at >= 0) {
+      findings.push({
+        level: 'warn',
+        time: round(t[at - 8]),
+        rule: 'pulse',
+        msg: 'The whole picture gets brighter and darker more than four times in one second; it looks like a fault. Move the light across the picture instead.',
+      });
+    }
   }
   return {transitions, flashes, findings};
 };

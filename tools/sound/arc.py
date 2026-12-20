@@ -4,8 +4,8 @@
 # ///
 """Draw a sound arc over time and list what a listener would punish, before anyone listens.
 
-  uv run tools/sound/arc.py public/cairn/audio/mix.flac --out out/cairn/sound/arc.png \
-      --events out/cairn/events.json --cues films/cairn/sound/cues.json
+  uv run tools/sound/arc.py public/hourfold/audio/mix.flac --out out/hourfold/sound/arc.png \
+      --events out/hourfold/events.json --cues films/hourfold/sound/cues.json
   uv run tools/sound/arc.py mix.wav --ref reference.mp4 --out out/mix/sound/arc.png
 
 The picture (2400 px wide) shows loudness over time (K-weighted, 400 ms windows), the low (under 200 Hz), mid

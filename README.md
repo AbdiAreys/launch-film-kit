@@ -1,115 +1,135 @@
-# Launch Film Kit
+<h1 align="center">
+  <a href="docs/media/hourfold-720p.mp4">
+    <img src="docs/media/hourfold.webp" alt="Hourfold, a launch film made with this kit. Six strips of real sky turn on a drum until everyone is awake, then fold into the mark." width="752">
+  </a>
+</h1>
 
-Tools and a method that let a coding agent make a launch film worth watching: real 3D, your real product, sound for everything that moves, cut to the beat, 4K60. It runs on
-your own computer.
+<p align="center">
+  <a href="docs/media/hourfold-720p.mp4"><b>Watch with sound</b></a> · 28 seconds · 720p copy of a 1080p60 film ·
+  <a href="films/hourfold">Source</a> ·
+  <a href="CREDITS.md">Credits</a>
+</p>
 
-![Nine frames from the example film](docs/media/cairn.jpg)
+**Launch Film Kit** gives a coding agent everything it needs to make a launch film for your product: motion design, real photographs, your real interface, type with a reason, a score and sound effects on the frame, and tools that tell it when something looks wrong. It runs on your own computer. You get the film **and the code to change it**.
 
-**[Watch the example (720p, sound on)](docs/media/cairn-720p.mp4)** · [its treatment](films/cairn/treatment.md) · [its source](films/cairn)
+The film above is Hourfold, for a scheduling app that does not exist. It is 24 photographs of the sky, one for each hour, and nothing in it was rendered in 3D or generated.
 
-The example is for a product that does not exist. Your film should look nothing like it.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#try-the-edit">Try the edit</a> ·
+  <a href="films/hourfold">Study the cut</a> ·
+  <a href="docs/craft.md">Field guide</a>
+</p>
 
-> **Before you use it at work:** the kit is MIT, but Remotion, which renders the film, is free only for individuals, non-profits and companies of up to three people.
-> [Larger companies need a licence](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+## Install
 
-> **Blender is required.** It is free, and it is where the objects, materials and light in a film come from. [Install 4.2 or newer](https://www.blender.org/download/) before you
-> start; `npm run doctor` fails without it.
-
-## Why this exists
-
-Agents can already write animation code. What they lack is eyes, ears and a standard. They cannot tell that a move lands late, that a line is gone before anyone reads it, or that the
-music never rests, so they ship the same floating dashboard as everyone else.
-
-This kit gives them a loop:
-
-1. **Watch.** GPT-6.3 Astra or Gemini goes through launch films you admire, frame by frame with sound. Every answer is tested: a hidden slate proves the model saw the last frame and heard the
-   audio, and its cut times are compared with measured ones.
-2. **Pitch.** Three ideas that differ in kind, each with one image only your product could have. You choose.
-3. **Build.** Objects, materials and light in Blender, type and interface in Remotion, your real product recorded frame by frame, real photographs.
-4. **Score.** Music and effects placed from the same file of frame numbers the picture uses.
-5. **Judge.** Tools measure what viewers punish: unreadable type, glitches, strobing, flat energy, sound that misses. Then fresh eyes, then yours.
-
-The [craft guide](docs/craft.md) holds what came out of studying 39 launch films and the replies under 77 launch posts. There is no AI video anywhere in this, and no presenter to camera.
-
-## Try it in five minutes
-
-Install [Node 22.18 or newer](https://nodejs.org), [ffmpeg](https://ffmpeg.org/download.html) and [Blender 4.2 or newer](https://www.blender.org/download/).
+You need [Node 22.18 or newer](https://nodejs.org) and [ffmpeg](https://ffmpeg.org/download.html). Run this in your terminal.
 
 ```sh
 git clone https://github.com/AbdiAreys/launch-film-kit
 cd launch-film-kit
 npm install
 npm run doctor
-npm run demo
 ```
 
-`doctor` says what works on this machine. `demo` renders the example to `out/cairn/demo.mp4`. It is quick because the example's finished 3D frames, photos and mix are in the repository.
-To see Blender do its part, render one of its frames yourself: `npm run 3d -- cairn stack --still 41 --quick`.
-
-## Make yours
-
-Open the folder in your agent and say:
+`doctor` says what works on this machine and what each missing thing costs you. Then open the folder in your agent and say:
 
 > Make a launch film for my product. Here is the site, and here are three launch films I love.
 
-| Agent | What it can do here |
+| Agent | How it starts |
 | --- | --- |
-| **Codex or ChatGPT with GPT-6.3 Astra** | Watches and hears video you attach. Finds the skills by itself; `$make-launch-film` calls one by name |
-| **Gemini** | In the API it watches up to 24 frames a second with sound. The Antigravity CLI finds the skills by itself, and sees stills, so it uses the API or files you attach in the Gemini app |
-| **Any other agent** | Reads [AGENTS.md](AGENTS.md) and asks one of the two above through `npm run watch` |
+| **Codex, ChatGPT** | Finds the skills in the folder by itself. With GPT-6.3 Astra it also watches and hears video you attach |
+| **Claude Code** | Reads [CLAUDE.md](CLAUDE.md) in the folder, or install the plugin below |
+| **Gemini** | Finds the skills through Antigravity. In the API it watches video with sound |
+| **Any other** | Reads [AGENTS.md](AGENTS.md) |
 
-No API key is needed. Without one, the tools write clips and questions for you to attach by hand in ChatGPT or the Gemini app, then check the answers the same way.
+**Claude Code plugin** · Run these one at a time inside Claude Code. The plugin brings the skills; the first film still clones the kit next to your product.
 
-You bring the taste. Choosing good references, saying "that looks cheap" and asking for another round is what makes the film good, and no tool here does that for you.
+```text
+/plugin marketplace add AbdiAreys/launch-film-kit
+/plugin install launch-film-kit@launch-film-kit
+```
 
-## The tools
-
-| Learn | |
-| --- | --- |
-| `npm run study -- acme a.mp4 b.mp4` | Break reference films down: shots, type, moves, sounds, with times checked against the file |
-| `npm run watch -- a.mp4 "How does the logo arrive?"` | One question about any video, answered with proof |
-| `npm run beats -- song.wav --film acme` | Tempo, bars and the best window of a track you own, turned into a film grid |
-
-| Build | |
-| --- | --- |
-| `npm run new -- acme --name "Acme"` | A film that already renders, with sound |
-| `npm run capture -- look https://acme.com --film acme` | Your product's colours, fonts and logo. Also records real interactions with every frame exact (`play`), lifts out one element (`piece`), and cleans a screen recording (`clean`) |
-| `npm run studio` | Scrub the film in a browser while the agent edits |
-| `npm run 3d -- acme` | Blender shots, resumable, with positions for anything drawn over them |
-| `npm run photos -- search "fog mountain"` | Find, cut out and credit photographs |
-| `npm run sound -- acme` | Score, effects, placement, mix and master |
-
-| Judge | |
-| --- | --- |
-| `npm run stills -- acme hook:0,6,12 --sheet 3` | Any frames, as one sheet |
-| `npm run motion -- acme` | Movement as stills: the path, the speed, the overshoot, frames to settle |
-| `npm run audit -- acme` | Type too small or too brief, contrast, glitch frames, strobing, pace, loudness. Works on any video |
-| `npm run arc -- acme` | Loudness over time against the picture: where it rests, what has no sound |
-| `npm run check -- acme --picture` | The source: cuts off the beat, events where nothing moves, missing credits |
-| `npm run review -- acme` | A model watches your film against your references and argues with it |
-
-| Finish | |
-| --- | --- |
-| `npm run demo -- acme` | 720p with sound, in minutes. Work at this size |
-| `npm run master -- acme` | Native 4K60 in chunks that survive a crash, plus a phone copy, poster and keyframe sheet |
-
-## What you need
+### What else helps
 
 | | For | Without it |
 | --- | --- | --- |
-| Node 22.18+, ffmpeg | Everything | Nothing runs |
-| [Blender](https://www.blender.org/download/) 4.2+ | Every film: the objects, materials and light. A recent graphics card makes renders quick; without one they are slow but work | You cannot make a film with this kit |
-| [uv](https://docs.astral.sh/uv/) | Sound, photos, audit, motion sheets (it fetches Python for you) | The example still renders, and films work with a finished mix |
-| `OPENAI_API_KEY` or `GEMINI_API_KEY` | Automatic watching. Gemini is several times cheaper for studying at high frame rates; Astra judges well | Attach files by hand |
-| `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score from public-domain recordings |
+| [uv](https://docs.astral.sh/uv/) | Sound, photo cut-outs, the film checks. It fetches Python for you | The example still renders |
 | `UNSPLASH_ACCESS_KEY` (free) | Finding photographs from the command line | Download them by hand |
+| `GEMINI_API_KEY` or `OPENAI_API_KEY` | A model that watches your references and your film | The tools write clips and questions for you to attach in a chat |
+| `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score on public-domain recordings. Hourfold was made that way |
+| [Blender](https://www.blender.org/download/) 4.2+ | Only a film where you ask for rendered 3D | Nothing |
 
-Keys are read from environment variables and never written down. Anything that spends money shows the price first.
+Keys are read from environment variables and never written down. Anything that spends money shows its price first.
 
-## Good to know
+## Inside Hourfold
 
-- **Time.** The first film made this way took about 22 hours over several days. Expect a long day or two, most of it in review.
-- **What has been tested.** `npm run doctor` and the example run on Windows, macOS and Linux in [CI](.github/workflows), which also renders one small Blender frame on each. The full 3D renders were made on Windows with an
-  NVIDIA card.
-- **Licences.** The code is [MIT](LICENSE). The example's photographs keep the Unsplash licence. Everything else is in [CREDITS.md](CREDITS.md).
-- **Reference films** belong to whoever made them. Study them on your machine, learn the craft, and do not publish or copy them.
+![Six frames from Hourfold: Your 9:00 over a strip of skies, six cities and their times, the drum with the hour that works, 16:00 in Lagos, the clocks changing, and the mark](docs/media/hourfold.jpg)
+
+### Try the edit
+
+**Put everyone to bed an hour earlier.** In [`films/hourfold/ui/people.ts`](films/hourfold/ui/people.ts), change `SLEEP = 23` to `SLEEP = 22`. Then render one frame:
+
+```sh
+npm run stills -- hourfold find:110
+```
+
+Hanoi goes dark, and "6 of 6" becomes "5 of 6". The picture is drawn from the product's own arithmetic. Put it back and watch the whole film with `npm run demo -- hourfold`.
+
+**See how the cut works.** [Follow the film second by second](films/hourfold), with the decision behind each moment and where it lives in the code.
+
+## Try a brief
+
+> Make a 25-second launch film for our recipe app. It tells you what to cook from what is already in the kitchen. Find real photographs of the ingredients, all in the same light.
+
+A good cut makes one dinner, from things you can name. It does not show a grid of food.
+
+> Make a 20-second film for our invoice tool. One plumber, one late invoice, paid by the end. Use the real interface.
+
+A good cut follows that one invoice until the money arrives, with the screen big enough to read on a phone.
+
+> Re-cut this launch film. Keep the music. People say they don't know what the product does.
+
+A good cut says it by second five, with the sound off.
+
+## What the kit gives your agent
+
+| Creative decision | What it gets |
+| --- | --- |
+| What is the idea? | [Three pitches](.agents/skills/pitch-launch-film/SKILL.md) that differ in kind, each with one picture only your product could have. You choose |
+| What should it look like? | [One standard](docs/craft-world.md): plain ground, crisp type, real photographs, one device, lots of space. The idea, colours and letters are the agent's to invent |
+| Where do the pictures come from? | [Real photographs](docs/06-photos.md), searched, compared, cut out, graded as a family and credited |
+| How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
+| How does one shot become the next? | [Joins](docs/craft-edit.md) that carry a shape, a word or a speed across every cut. No crossfades |
+| Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |
+| What does it sound like? | [Music from the first frame and one sound for each visible change](.agents/skills/score-launch-film/SKILL.md), placed from the same frame numbers as the picture |
+| Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
+| Can it have 3D? | [If you ask](docs/05-blender.md). One object, lit like a photograph, approved as a still first |
+
+There is no AI video here, no generated faces and nobody talking to camera. Water, cloth, paper and metal are never faked in code: if it is real, it is a photograph.
+
+## See it work
+
+```sh
+npm run new -- acme --name "Acme"       # a film that already renders, with sound
+npm run capture -- look https://acme.com --film acme
+npm run photos -- search kettle "copper kettle white background"
+npm run fonts -- suggest calm outdoors
+npm run studio                          # scrub it while the agent edits
+npm run bar -- acme                     # beside the studied films
+npm run master -- acme                  # native 4K60 and a phone copy
+```
+
+Add `-- --help` to any command. [AGENTS.md](AGENTS.md) lists them all. [What's new](CHANGELOG.md).
+
+**Time.** The first film made this way took about 22 hours over several days, most of it in review. You bring the taste: choosing good references and saying "that looks cheap" is what makes the film good.
+
+## Contributing
+
+Open an issue with the brief, the film and what looked wrong. Run `npm test`, `npm run typecheck` and `npm run check -- <film>` before a pull request. Reference films belong to whoever made them: study them on your own machine, and never add one here.
+
+## License
+
+[MIT](LICENSE) for the code, the guides and Hourfold's design. The photographs keep the Unsplash licence, the fonts the Open Font License, and Cinetic its own [MIT licence](.agents/skills/make-launch-film/cinetic/LICENSE.txt). [CREDITS.md](CREDITS.md) lists everything.
+
+**Before you use it at work:** Remotion, which renders the film, is free for individuals, non-profits and companies of up to three people. [Larger companies need a licence](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).

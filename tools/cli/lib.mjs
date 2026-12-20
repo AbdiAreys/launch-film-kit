@@ -40,7 +40,7 @@ export const filmIds = (root = ROOT) => {
 };
 
 /** The film a command is about. `named` is the first argument if there is one. Returns {film, rest}: `rest` is whatever
- * followed, so `3d stack` (one film in films/) and `3d cairn stack` both work. */
+ * followed, so `3d object` (one film in films/) and `3d my-film object` both work. */
 export const pickFilm = (args, root = ROOT) => {
   const ids = filmIds(root);
   if (!ids.length) return die('There is no film in films/ yet. Make one with: npm run new -- <name>');
@@ -49,12 +49,22 @@ export const pickFilm = (args, root = ROOT) => {
   return die(`There are several films (${ids.join(', ')}). Say which one: put its name first.`);
 };
 
+/** Newest render of a film in out/<film>/: demo.mp4, a preview or a master. */
+export const renderFor = (film, root = ROOT) => {
+  const dir = path.join(root, 'out', film);
+  const names = ['demo.mp4', `${film}-preview.mp4`, 'preview.mp4', `${film}-master.mp4`, 'master.mp4'];
+  const files = names.map((n) => path.join(dir, n)).filter((p) => fs.existsSync(p));
+  if (!files.length) return null;
+  files.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+  return files[0];
+};
+
 export const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
 
 /** A film's TIMING, read from timing.ts. The helpers in src/engine/grid.ts come with it. */
 export const loadTiming = async (film, root = ROOT) => {
   const file = path.join(root, 'films', film, 'timing.ts');
-  if (!fs.existsSync(file)) return die(`films/${film}/timing.ts is missing. A film's timing lives there; see films/cairn/timing.ts.`);
+  if (!fs.existsSync(file)) return die(`films/${film}/timing.ts is missing. A film's timing lives there; see films/hourfold/timing.ts.`);
   const grid = await import(pathToFileURL(path.join(ROOT, 'src', 'engine', 'grid.ts')).href);
   const {TIMING} = await import(pathToFileURL(file).href);
   if (!TIMING) return die(`films/${film}/timing.ts does not export TIMING.`);
@@ -161,3 +171,11 @@ export const blenderOk = (v) => v.major > BLENDER_MIN[0] || (v.major === BLENDER
 export const fmtSeconds = (s) => (s >= 90 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${s.toFixed(1)} s`);
 export const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
 export const stamp = () => new Date().toTimeString().slice(0, 8);
+
+/** How Chrome draws. Anything drawn with WebGL needs it, and headless Chrome gives it only when asked: `angle` uses
+ * the graphics card. On a machine without one set LAUNCH_GL=swiftshader; it is slower and draws the same. On Linux with an NVIDIA card
+ * and no screen (Google Colab) set LAUNCH_GL=angle-egl. */
+export const CHROMIUM = {gl: process.env.LAUNCH_GL || 'angle'};
+
+/** How long one frame may take. Remotion gives up after 30 s, which a heavy frame on a busy machine can pass. */
+export const FRAME_TIMEOUT = 180_000;

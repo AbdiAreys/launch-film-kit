@@ -1,0 +1,175 @@
+// npm run fonts -- <what> ...: chooses, downloads and locks a film's fonts. Nobody has to install or host a font.
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT, cli, die, filmIds, readJson, rel} from './lib.mjs';
+import {fromBrand, partners, rank, spread} from '../fonts/pick.mjs';
+import {catalog, filmFontsDir, filmFontsFile, getFont, ownFont, packageFile, parseChoice, readFilmFonts, sha} from '../fonts/store.mjs';
+
+const {values: o, positionals} = cli(
+  `
+npm run fonts -- suggest <words...> [--job voice|worker|detail] [--brand out/<film>/capture/brand.json] [--count 8]
+npm run fonts -- sheet <film> "voice=<font> worker=<font> detail=<font>" "voice=..." [--line "..."] [--small "..."] [--data "..."]
+npm run fonts -- use <film> <name>=<font> [<name>=<font> ...] [--why "..."]
+npm run fonts -- drop <film> <name>
+npm run fonts -- fetch [film]
+npm run fonts -- list [film]
+
+suggest   Say what the product feels like, or where it comes from, in three to six words. Prints a shortlist of very different
+          families with partners. --brand starts from the fonts on the product's own site (npm run capture -- look).
+sheet     Sets the film's real words in up to six sets of fonts, side by side: out/<film>/fonts.jpg. Look at it, then choose.
+          --line is the headline (repeat it for two lines), --small what the interface says, --data a time or a number.
+          --ground, --ink and --accent take the film's colours. Fonts with names of your own get a frame to themselves;
+          --say "hanoi=22:00 / Hanoi" gives one its words ( / starts a new line).
+use       Downloads the fonts, puts them in public/<film>/fonts with their licences, and writes films/<film>/fonts.json.
+          voice is what the film says. Most films need one or two fonts. Add any others under names of your own when the
+          idea wants them (hanoi=phudu lagos=agbalumo). --why says what each has to do with the product.
+          <font> is an id and, if you like, weights: overpass, overpass:400,600, literata:500,500i. Any family on
+          fontsource.org works, and so does a .woff2 file you have a licence for: voice=./Brand.woff2 --family "Brand Sans"
+fetch     Puts back font files that are missing, and checks every file is the one the film was made with.
+`,
+  {
+    job: {type: 'string', default: 'voice'},
+    brand: {type: 'string'},
+    count: {type: 'string', default: '8'},
+    line: {type: 'string', multiple: true},
+    small: {type: 'string'},
+    data: {type: 'string'},
+    say: {type: 'string', multiple: true},
+    ground: {type: 'string', default: '#F3F1EC'},
+    ink: {type: 'string', default: '#15171A'},
+    accent: {type: 'string'},
+    out: {type: 'string'},
+    why: {type: 'string'},
+    family: {type: 'string'},
+  },
+);
+const [what, ...args] = positionals;
+const theFilm = (id) => (filmIds().includes(id) ? id : die(id ? `There is no film called "${id}" in films/. There is: ${filmIds().join(', ')}.` : 'Say which film: put its name after the command.'));
+const weights = (f) => f.files.map((x) => `${x.weight.replace(' ', '-')}${x.style === 'italic' ? 'i' : ''}`).join(' ');
+
+const suggest = () => {
+  const {families, like} = catalog();
+  if (!['voice', 'worker', 'detail'].includes(o.job)) die('--job is voice, worker or detail.');
+  if (o.brand) {
+    if (!fs.existsSync(o.brand)) die(`${o.brand} is not there. Make it with: npm run capture -- look <address>`);
+    const names = [...new Set((readJson(o.brand).fonts ?? []).map((f) => f.family))];
+    console.log(names.length ? "The product's own fonts:" : 'That page names no fonts of its own.');
+    for (const b of fromBrand(families, like, names)) {
+      if (b.free) console.log(`  ${b.name}: free. Use it: ${b.free}`);
+      else if (b.near) console.log(`  ${b.name}: not in the catalogue. If you have a licence, use your .woff2 file. The nearest free one is ${b.near}.`);
+      else console.log(`  ${b.name}: not in the catalogue. Try its id from fontsource.org, or use your .woff2 file if you have a licence.`);
+    }
+    console.log('');
+  }
+  if (!args.length) return o.brand ? undefined : die('Say what the product feels like: npm run fonts -- suggest calm outdoors solid dry');
+  const list = spread(rank(families, args, o.job), Number(o.count) || 8).filter((x) => x.points > 0);
+  if (!list.length) die(`Nothing in the catalogue answers to "${args.join(' ')}". Try plainer words: warm, technical, heavy, elegant, old, playful.`);
+  for (const {font, because} of list) {
+    console.log(`${font.id}  (${font.kind})${font.common ? '  seen everywhere: needs a reason' : ''}\n  ${font.feel}`);
+    if (because.length) console.log(`  for: ${because.join(', ')}`);
+    if (o.job === 'voice') for (const p of partners(families, font)) console.log(`  with: voice=${font.id} worker=${p.worker.id}${p.detail ? ` detail=${p.detail.id}` : ''}`);
+  }
+  console.log('\nScores only shorten the list. Set the film\'s real words in three or four of these and look: npm run fonts -- sheet <film> "voice=..." "voice=..."');
+};
+
+const sheet = async () => {
+  const [id, ...sets] = args;
+  const film = theFilm(id);
+  if (!sets.length || sets.length > 6) die('Give one to six sets of fonts, each in quotes: "voice=young-serif worker=overpass detail=overpass-mono"');
+  const {drawSheet, parseSet} = await import('../fonts/sheet.mjs');
+  const name = film[0].toUpperCase() + film.slice(1);
+  const out = path.resolve(o.out ?? path.join(ROOT, 'out', film, 'fonts.jpg'));
+  await drawSheet({
+    sets: sets.map(parseSet),
+    words: {name, lines: o.line ?? ['What the film', 'says out loud'], small: o.small ?? 'What the interface says, at the size it is read.', data: o.data ?? '10:30  412,890', cast: Object.fromEntries((o.say ?? []).map((s) => [s.slice(0, s.indexOf('=')), s.slice(s.indexOf('=') + 1)]))},
+    ground: o.ground,
+    ink: o.ink,
+    accent: o.accent ?? o.ink,
+    out,
+  });
+  console.log(`${rel(out)}: ${sets.length} set${sets.length === 1 ? '' : 's'}. Look at it at full size, then: npm run fonts -- use ${film} <your choice>`);
+};
+
+const save = (film, fonts) => fs.writeFileSync(filmFontsFile(film), `${JSON.stringify({fonts}, null, 2)}\n`);
+const tidy = (film, fonts) => {
+  const dir = filmFontsDir(film);
+  if (!fs.existsSync(dir)) return;
+  const keep = new Set(Object.values(fonts).flatMap((f) => [...f.files.map((x) => x.file), ...(f.id ? [`${f.id}-LICENSE.txt`] : [])]));
+  for (const name of fs.readdirSync(dir)) if (!keep.has(name)) fs.rmSync(path.join(dir, name));
+};
+
+const use = async () => {
+  const [id, ...choices] = args;
+  const film = theFilm(id);
+  if (!choices.length) die('Say which fonts: voice=young-serif worker=overpass:400,600');
+  const fonts = readFilmFonts(film)?.fonts ?? {};
+  const dir = filmFontsDir(film);
+  for (const c of choices) {
+    const i = c.indexOf('=');
+    const name = c.slice(0, i);
+    const pick = c.slice(i + 1);
+    if (i < 1 || !/^[a-z][a-zA-Z0-9]*$/.test(name)) die(`"${c}" needs a name in front, in letters and digits: voice=${c.replace(/^.*=/, '')}`);
+    const file = /\.woff2$/i.test(pick);
+    if (file && !fs.existsSync(pick)) die(`There is no file ${pick}.`);
+    if (file && !o.family) die('Give the font its name: --family "Brand Sans"');
+    const {font, files} = file ? ownFont({file: pick, family: o.family}) : await getFont(parseChoice(pick));
+    const why = o.why ?? (fonts[name]?.family === font.family ? fonts[name].why : undefined);
+    fonts[name] = {...(why ? {why} : {}), ...font};
+    fs.mkdirSync(dir, {recursive: true});
+    for (const f of files) fs.writeFileSync(path.join(dir, f.name), f.buf);
+    console.log(`${name}: ${font.family}, ${weights(font)} (${Math.round(files.reduce((a, f) => a + f.buf.length, 0) / 1024)} KB)`);
+  }
+  save(film, fonts);
+  tidy(film, fonts);
+  const bare = Object.keys(fonts).filter((n) => !fonts[n].why);
+  if (bare.length) console.log(`No reason written for ${bare.join(', ')}. Run use again with --why "what this font has to do with the product".`);
+};
+
+const drop = () => {
+  const film = theFilm(args[0]);
+  const fonts = readFilmFonts(film)?.fonts ?? {};
+  if (!fonts[args[1]]) die(`films/${film}/fonts.json has no font called "${args[1] ?? ''}". It has: ${Object.keys(fonts).join(', ') || 'none'}.`);
+  delete fonts[args[1]];
+  save(film, fonts);
+  tidy(film, fonts);
+  console.log(`${args[1]} is gone from ${film}.`);
+};
+
+const fetchAll = async () => {
+  const films = args[0] ? [theFilm(args[0])] : filmIds().filter((f) => readFilmFonts(f));
+  for (const film of films) {
+    const fonts = readFilmFonts(film)?.fonts;
+    if (!fonts) die(`films/${film}/fonts.json is missing. Choose fonts with: npm run fonts -- use ${film} voice=<font>`);
+    let back = 0;
+    for (const f of Object.values(fonts)) {
+      for (const x of f.files) {
+        const p = path.join(filmFontsDir(film), x.file);
+        if (fs.existsSync(p) && sha(fs.readFileSync(p)) === x.sha256) continue;
+        if (!f.package) die(`public/${film}/fonts/${x.file} is missing or changed, and it is your own font, so it cannot be downloaded. Put the file back.`);
+        const buf = await packageFile({pkg: f.package, version: f.version, file: `files/${x.file}`, want: x.sha256});
+        fs.mkdirSync(path.dirname(p), {recursive: true});
+        fs.writeFileSync(p, buf);
+        back++;
+      }
+    }
+    console.log(`${film}: ${back ? `${back} file${back === 1 ? '' : 's'} put back` : 'every font file is there and is the right one'}.`);
+  }
+};
+
+const list = () => {
+  if (!args[0]) {
+    const {families} = catalog();
+    for (const kind of [...new Set(families.map((f) => f.kind))]) console.log(`${kind}: ${families.filter((f) => f.kind === kind).map((f) => f.id).join(', ')}`);
+    return;
+  }
+  const film = theFilm(args[0]);
+  for (const [name, f] of Object.entries(readFilmFonts(film)?.fonts ?? {})) console.log(`${name}: ${f.family} (${f.kind}), ${weights(f)}\n  ${f.why ?? 'no reason written'}`);
+};
+
+const run = {suggest, sheet, use, drop, fetch: fetchAll, list}[what];
+if (!run) die(`Say what to do: suggest, sheet, use, drop, fetch or list. Run it with --help to see each one.`);
+try {
+  await run();
+} catch (e) {
+  die(e.message);
+}

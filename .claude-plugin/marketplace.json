@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "launch-film-kit",
+  "owner": {
+    "name": "AbdiAreys",
+    "url": "https://github.com/AbdiAreys"
+  },
+  "description": "Launch films made by coding agents.",
+  "plugins": [
+    {
+      "name": "launch-film-kit",
+      "source": "./",
+      "description": "Make a launch film for your product with a coding agent: motion design, real photographs, your real interface, type, a score and sound on the frame, and tools that check the result. Built on Remotion."
+    }
+  ]
+}

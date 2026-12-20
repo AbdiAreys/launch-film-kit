@@ -4,8 +4,8 @@
 # ///
 """Cut a piece of music to a film's bars: a generated take, a licensed track, your own recording. Nothing is stretched.
 
-  uv run tools/sound/conform.py cairn out/cairn/sound/takes/music/take-2.mp3
-      writes out/cairn/sound/bed.wav, exactly as long as the film, ready for mix.py --bed
+  uv run tools/sound/conform.py my-film out/my-film/sound/takes/music/take-2.mp3
+      writes out/my-film/sound/bed.wav, exactly as long as the film, ready for mix.py --bed
 
 It measures the track's tempo and downbeats (analyze.py), cuts it on them, and lays the bars on the film's bars. Where two
 bars that were not neighbours meet, the cut sits a few ms before the downbeat and crosses over in 8 ms, so the hit stays

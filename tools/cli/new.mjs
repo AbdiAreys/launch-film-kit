@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {ROOT, cli, die, rel} from './lib.mjs';
+import {ROOT, cli, die, readJson, rel} from './lib.mjs';
 
 const TEXT = /\.(ts|tsx|md|json|txt)$/;
 
@@ -20,7 +20,7 @@ export const tokens = ({id, name, bpm, bars}) => {
     ID: id,
     NAME: title,
     NAME_JSON: JSON.stringify(title),
-    ABOUT_JSON: JSON.stringify(`A starter score for ${title}: a kick and a soft piano line from bar 3, a pad under everything. Written the way films/cairn/sound/score.json is; docs/07-sound.md explains every field. Replace it with the film's own.`),
+    ABOUT_JSON: JSON.stringify(`A starter score for ${title}: a kick and a soft piano line from bar 3, a pad under everything. Written the way films/hourfold/sound/score.json is; docs/07-sound.md explains every field. Replace it with the film's own.`),
     BPM: String(bpm),
     BARS: String(bars),
     BARS_M1: String(bars - 1),
@@ -60,6 +60,13 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
   };
   fs.mkdirSync(to, {recursive: true});
   walk('');
+  // the two placeholder fonts come with the kit, so a new film renders with no network
+  const starter = path.join(kit, 'assets', 'fonts', 'starter');
+  const fonts = path.join(root, 'public', t.ID, 'fonts');
+  fs.mkdirSync(fonts, {recursive: true});
+  for (const f of Object.values(readJson(path.join(to, 'fonts.json')).fonts)) {
+    for (const name of [...f.files.map((x) => x.file), `${f.id}-LICENSE.txt`]) fs.copyFileSync(path.join(starter, name), path.join(fonts, name));
+  }
   return written.sort();
 };
 
@@ -69,7 +76,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 npm run new -- <id> [--name "Product"] [--bpm 100] [--bars 21]
 
 Makes films/<id> from the starter film: three shots (a line of type, a field, the end card), a timing on the beat grid,
-a treatment and an intake brief to fill in, a starter score. It renders as it is. <id> is a lower-case folder name.
+a treatment and an intake brief to fill in, a starter score, two placeholder fonts. It renders as it is. <id> is a lower-case folder name.
 --bpm must give a whole number of frames per beat at 30 fps (90, 100, 112.5, 120). 21 bars at 100 BPM is 50 seconds.
 `,
     {name: {type: 'string'}, bpm: {type: 'string', default: '100'}, bars: {type: 'string', default: '21'}},
@@ -77,7 +84,7 @@ a treatment and an intake brief to fill in, a starter score. It renders as it is
   if (!positionals[0]) die('Name the film: npm run new -- <id> --name "Product"');
   try {
     const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars)});
-    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: npm run studio, then fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}.`);
+    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: npm run studio, then fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}. Its fonts are placeholders: choose its own with npm run fonts.`);
   } catch (e) {
     die(e.message);
   }

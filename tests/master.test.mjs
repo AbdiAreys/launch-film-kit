@@ -92,6 +92,13 @@ test('pictureFindings: flags a dead event, a flat shot and a cut that changes no
   assert.equal(bad.filter((x) => x.level === 'error').length, 2);
 });
 
+test('pictureFindings: a join that takes over the old picture may start on it', () => {
+  const [w, h] = [64, 64];
+  const still = {a: {from: 0, to: 20, events: {}}, b: {from: 20, to: 40, events: {}, join: {how: 'seam'}}};
+  const text = JSON.stringify(pictureFindings({events: {}, shots: still, total: 40, frame: () => solid(w, h, [240, 240, 235]), size: [w, h]}));
+  assert.doesNotMatch(text, /changes almost nothing/);
+});
+
 test('pictureFrames: before and after every event, the ends and the middle of every shot, clamped and unique', () => {
   const f = pictureFrames({events: {x: 1, y: 38}, shots: {a: {from: 0, to: 20}, b: {from: 20, to: 40}}, total: 40});
   assert.deepEqual(f, [0, 3, 10, 19, 20, 30, 36, 39]);

@@ -8,8 +8,9 @@ import {pickEngine} from '../study/gemini.mjs';
 cli(`
 npm run doctor
 
-Checks Node, ffmpeg, the installed packages, Remotion's browser, Blender and free disk (all needed), then the tools some
-steps need (uv, a GPU) and which services have a key (shown only as "set" or "not set"; no value is ever printed).
+Checks Node, ffmpeg, the installed packages, Remotion's browser and free disk (all needed), then the tools some
+steps need (uv, Blender for rendered 3D, a GPU) and which services have a key (shown only as "set" or "not set"; no
+value is ever printed).
 Exits 1 only when a needed thing is missing.
 `);
 
@@ -45,8 +46,8 @@ if (depsInstalled()) {
 } else row('missing', "Remotion's browser", 'not tried', 'Install the packages first.');
 
 const blender = findBlender();
-const getBlender = 'Every film has real 3D, so Blender is required. Install 4.2 or newer (free) from https://www.blender.org/download/ or set BLENDER to its path.';
-row(blender && blenderOk(blender.version) ? 'ok' : 'missing', 'Blender', blender ? `${blender.version.text}${blenderOk(blender.version) ? '' : ', too old'}` : 'not found', getBlender);
+const getBlender = 'Only for films with rendered 3D, which go in when the owner asks. Install 4.2 or newer (free) from https://www.blender.org/download/ or set BLENDER to its path.';
+row(blender && blenderOk(blender.version) ? 'ok' : 'warn', 'Blender', blender ? `${blender.version.text}${blenderOk(blender.version) ? '' : ', too old'}` : 'not found', getBlender);
 
 try {
   const s = fs.statfsSync(ROOT);

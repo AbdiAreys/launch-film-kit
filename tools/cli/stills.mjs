@@ -6,19 +6,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
-import {bundle} from '@remotion/bundler';
 import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
-import {ROOT, scan} from './scan.mjs';
+import {CHROMIUM, FRAME_TIMEOUT} from './lib.mjs';
+import {bundleFilm} from './remotion.mjs';
+import {ROOT} from './scan.mjs';
 
 const {values: o, positionals: p} = parseArgs({
   allowPositionals: true,
   options: {scale: {type: 'string', default: '1'}, out: {type: 'string'}, sheet: {type: 'string'}, png: {type: 'boolean', default: false}},
 });
-const [id = 'cairn', ...which] = p;
+const [id = 'hourfold', ...which] = p;
 if (!which.length) which.push('every:18');
-scan();
-const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public')});
-const browser = await openBrowser('chrome');
+const serveUrl = await bundleFilm();
+const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
 const composition = await selectComposition({serveUrl, id, puppeteerInstance: browser});
 const timingFile = path.join(ROOT, 'films', id, 'timing.ts');
 const shots = fs.existsSync(timingFile) ? (await import(pathToFileURL(timingFile).href)).TIMING.shots : {};
@@ -37,7 +37,7 @@ const queue = frames.map((f, i) => [f, files[i]]);
 await Promise.all(
   Array.from({length: 4}, async () => {
     for (let job = queue.shift(); job; job = queue.shift()) {
-      await renderStill({serveUrl, composition, frame: job[0], output: job[1], imageFormat: ext, jpegQuality: ext === 'jpeg' ? 92 : undefined, scale: +o.scale, puppeteerInstance: browser});
+      await renderStill({serveUrl, composition, frame: job[0], output: job[1], imageFormat: ext, jpegQuality: ext === 'jpeg' ? 92 : undefined, scale: +o.scale, puppeteerInstance: browser, timeoutInMilliseconds: FRAME_TIMEOUT});
     }
   }),
 );

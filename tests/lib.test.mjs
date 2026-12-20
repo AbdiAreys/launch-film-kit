@@ -10,8 +10,8 @@ import {shotRange} from '../tools/cli/remotion.mjs';
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lf-'));
 
 test('cli: parses flags and positionals, and rejects an unknown flag without a stack trace', () => {
-  const r = cli('usage', {scale: {type: 'string'}, picture: {type: 'boolean'}}, ['cairn', '--scale', '2', '--picture']);
-  assert.deepEqual([r.positionals, r.values.scale, r.values.picture], [['cairn'], '2', true]);
+  const r = cli('usage', {scale: {type: 'string'}, picture: {type: 'boolean'}}, ['hourfold', '--scale', '2', '--picture']);
+  assert.deepEqual([r.positionals, r.values.scale, r.values.picture], [['hourfold'], '2', true]);
   const exit = process.exit;
   const err = console.error;
   let said = '';

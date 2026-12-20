@@ -5,7 +5,7 @@
 """Draw out/audit/<name>/timeline.png: 24 thumbnails, the motion curve, the audio waveform, cut lines and red flags
 numbered to match the printed findings. White ground, dark grey lines, one red for flags.
 
-  uv run tools/audit/timeline.py out/cairn/demo.mp4 --data out/audit/cairn/audit.json --out out/audit/cairn/timeline.png
+  uv run tools/audit/timeline.py out/hourfold/demo.mp4 --data out/audit/hourfold/audit.json --out out/audit/hourfold/timeline.png
 """
 import argparse
 import json

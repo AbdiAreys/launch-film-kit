@@ -5,7 +5,7 @@
 """Listen to a piece of music by measuring it: tempo, downbeats, what every bar does, key. A music model's plan is a
 request; this says what you got.
 
-  uv run tools/sound/analyze.py out/cairn/sound/takes/music/take-1.mp3 --bpm 100
+  uv run tools/sound/analyze.py out/hourfold/sound/takes/music/take-1.mp3 --bpm 100
       --from 5 --to 40      only trust this stretch for the tempo (a long soft intro has no beats to find)
       --json take-1.json    also write everything down
 

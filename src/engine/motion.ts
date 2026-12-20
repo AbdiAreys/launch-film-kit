@@ -1,5 +1,5 @@
 import {Easing, interpolate, spring} from 'remotion';
-import {FPS} from './grid';
+import {FPS} from './grid.ts';
 
 // The motion curves. They are tuned as a set: use these before inventing another.
 
@@ -21,6 +21,7 @@ export const ease = {
   snap: Easing.bezier(0.2, 0.9, 0.1, 1), // a hard snap with a soft landing
   fall: (t: number) => t * t, // gravity
   linear: (t: number) => t, // constant camera drifts only
+  sway: (t: number) => 0.5 - Math.cos(Math.PI * t) / 2, // water, cloth, a hand: no hurry at either end
 };
 
 /** 0..1 between frames a and b with an easing curve. */
@@ -52,4 +53,35 @@ export const press = (f: number, at: number, hold = 2) =>
 export const rand = (seed: number) => {
   const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
+};
+
+/** A smooth path through keyed values: [frame, value...]. The camera never stops at a key, it passes through it. */
+export const track = (f: number, keys: readonly (readonly number[])[]): number[] => {
+  const n = keys.length;
+  if (f <= keys[0][0]) return keys[0].slice(1);
+  if (f >= keys[n - 1][0]) return keys[n - 1].slice(1);
+  const i = keys.findIndex((k, j) => f >= k[0] && f < keys[j + 1][0]);
+  const [a, b] = [keys[i], keys[i + 1]];
+  const span = b[0] - a[0];
+  const t = (f - a[0]) / span;
+  const [t2, t3] = [t * t, t * t * t];
+  return a.slice(1).map((v0, d) => {
+    const v1 = b[d + 1];
+    // the slope through a key is that of its neighbours, and the path starts and ends at rest
+    const m0 = i > 0 ? ((v1 - keys[i - 1][d + 1]) / (b[0] - keys[i - 1][0])) * span : 0;
+    const m1 = i + 2 < n ? ((keys[i + 2][d + 1] - v0) / (keys[i + 2][0] - a[0])) * span : 0;
+    return (2 * t3 - 3 * t2 + 1) * v0 + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * v1 + (t3 - t2) * m1;
+  });
+};
+
+/** A value that rests at its keys: [frame, value, easing into it]. Between two keys it moves with the second one's easing
+ * (ease.inOut when none is given). For a tide, a focus, a camera that stops to look; `track` is for one that passes through. */
+export const keyed = (f: number, keys: readonly (readonly [number, number, ((t: number) => number)?])[]): number => {
+  if (f <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [b, to, e] = keys[i];
+    const [a, from] = keys[i - 1];
+    if (f <= b) return lerp(from, to, (e ?? ease.inOut)(clamp01((f - a) / Math.max(1e-6, b - a))));
+  }
+  return keys[keys.length - 1][1];
 };

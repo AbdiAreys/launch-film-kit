@@ -7,6 +7,9 @@ Fill in every section before building a shot.
 
 **The idea.** The one metaphor the whole film plays out. Everything on screen should be an instance of it.
 
+**The device.** "___ is ___, and it changes when ___." The one shape that runs through the film and becomes the mark. The photographs in it, and where they come from. Which still proved it
+(`out/__ID__/...`). What it shares with no other film in `films/`. Nothing is simulated. See docs/craft-world.md, and take your time over this part.
+
 ## Format
 
 16:9, 1920x1080 at 30 fps, with a native 4K60 master. __BPM__ BPM: a beat is __BEAT__ frames, a bar is __BAR__. __BARS__ bars = __FRAMES__ frames
@@ -15,10 +18,11 @@ Fill in every section before building a shot.
 ## Look
 
 - **Grounds.** The colours, with hex, and what each is for.
-- **Type.** The faces, their weights, the sizes; what is spoken and what is interface.
+- **Type.** Each font, its job, and what it has to do with __NAME__ (skill `set-film-type`). One quiet size, one size at least
+  three times that, and where the jump between them happens.
 - **Corners.** One radius for everything (8 px at most). No pills.
 - **People.** Real photographs, how they are treated. No generated faces.
-- **3D.** What is made in Blender, the light, the materials.
+- **3D.** Only if the owner asked for it: what is made in Blender, the light, the materials.
 
 ## Moves (only these)
 

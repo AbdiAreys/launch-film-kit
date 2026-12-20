@@ -1,0 +1,217 @@
+{
+ "about": "Hourfold's foley: wood, paper and air. Rows slide like drawers, the drum whirs round, the window steps like a knuckle on a table, the sky rushes past between two cities, and the one bright sound is the hour that works.",
+ "seed": 17,
+ "sounds": {
+  "rows": {
+   "variants": 2,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "riffle",
+     "length": 0.7,
+     "eq": [
+      "hp 400"
+     ]
+    },
+    {
+     "make": "wind",
+     "seconds": 0.85,
+     "low": 350,
+     "high": 9000,
+     "peak": 0.62,
+     "gain": -3
+    }
+   ]
+  },
+  "land": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "stone",
+     "size": 0.5,
+     "hard": 0.6,
+     "weight": 0.8,
+     "grit": 0,
+     "bounces": 0
+    },
+    {
+     "make": "tone",
+     "from": 130,
+     "to": 98,
+     "glide": 0.05,
+     "rise": 0.004,
+     "fall": 0.16,
+     "gain": -4
+    }
+   ]
+  },
+  "hop": {
+   "variants": 4,
+   "layers": [
+    {
+     "make": "struck",
+     "material": "clay",
+     "note": "D",
+     "ring": 0.1
+    },
+    {
+     "make": "click",
+     "low": 900,
+     "high": 5200,
+     "rise": 0.0006,
+     "fall": 0.008,
+     "gain": -8
+    }
+   ]
+  },
+  "lock": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "struck",
+     "material": "brass",
+     "note": "G",
+     "ring": 0.6
+    },
+    {
+     "make": "struck",
+     "material": "glass",
+     "note": "D",
+     "ring": 0.5,
+     "gain": -8,
+     "delay": 0.004
+    },
+    {
+     "make": "stone",
+     "size": 0.35,
+     "hard": 0.7,
+     "weight": 0.6,
+     "grit": 0,
+     "bounces": 0,
+     "gain": -5
+    }
+   ]
+  },
+  "open": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 1.05,
+     "low": 260,
+     "high": 10000,
+     "peak": 0.62
+    },
+    {
+     "make": "tone",
+     "from": 98,
+     "to": 196,
+     "glide": 0.6,
+     "rise": 0.3,
+     "fall": 0.3,
+     "gain": -8
+    }
+   ]
+  },
+  "ink": {
+   "variants": 5,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "cabasa-*",
+     "gain": -3
+    },
+    {
+     "make": "struck",
+     "material": "clay",
+     "note": "B",
+     "ring": 0.08,
+     "gain": -7,
+     "delay": 0.09
+    },
+    {
+     "make": "wind",
+     "seconds": 0.55,
+     "low": 300,
+     "high": 9000,
+     "peak": 0.45,
+     "gain": -4
+    }
+   ]
+  },
+  "cells": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "riffle",
+     "tune": 5,
+     "length": 0.6,
+     "eq": [
+      "hp 900"
+     ]
+    },
+    {
+     "make": "wind",
+     "seconds": 0.6,
+     "low": 1200,
+     "high": 12000,
+     "peak": 0.45,
+     "gain": -7
+    }
+   ]
+  },
+  "block": {
+   "variants": 3,
+   "layers": [
+    {
+     "make": "stone",
+     "size": 0.35,
+     "hard": 0.8,
+     "weight": 0.6,
+     "grit": 0,
+     "bounces": 0
+    },
+    {
+     "make": "tone",
+     "from": 440,
+     "to": 587,
+     "glide": 0.03,
+     "rise": 0.002,
+     "fall": 0.08,
+     "gain": -5
+    },
+    {
+     "make": "click",
+     "low": 2000,
+     "high": 11000,
+     "rise": 0.0005,
+     "fall": 0.008,
+     "gain": -9
+    }
+   ]
+  },
+  "spin": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 1.15,
+     "low": 220,
+     "high": 8000,
+     "peak": 0.35
+    },
+    {
+     "make": "sample",
+     "sample": "riffle",
+     "tune": -4,
+     "length": 0.9,
+     "gain": -4,
+     "eq": [
+      "hp 300"
+     ]
+    }
+   ]
+  }
+ }
+}

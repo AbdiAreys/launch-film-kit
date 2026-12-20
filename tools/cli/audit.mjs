@@ -4,7 +4,7 @@
 // worst first, with a number that matches the flags on out/audit/<name>/timeline.png.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, capture, cli, die, filmIds, pickFilm, rel, which} from './lib.mjs';
+import {ROOT, capture, cli, die, filmIds, pickFilm, rel, renderFor, which} from './lib.mjs';
 import {hasAudio, loudness, videoInfo} from './media.mjs';
 import {decodeAudio, decodeGray, detectCuts, GRAY_H, GRAY_W} from '../audit/video.mjs';
 import {audioRms, motionSeries, pictureEnergyFindings, soundFindings} from '../audit/energy.mjs';
@@ -44,15 +44,6 @@ const lastLine = (r) => {
     .filter(Boolean)
     .pop();
   return text ? text.slice(0, 160) : '';
-};
-
-const renderFor = (film) => {
-  const dir = path.join(ROOT, 'out', film);
-  const names = ['demo.mp4', `${film}-preview.mp4`, 'preview.mp4', `${film}-master.mp4`, 'master.mp4'];
-  const files = names.map((n) => path.join(dir, n)).filter((p) => fs.existsSync(p));
-  if (!files.length) return null;
-  files.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
-  return files[0];
 };
 
 const arg = positionals[0];

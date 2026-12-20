@@ -1,15 +1,29 @@
 // Remotion, the way every render command uses it: scan the assets, bundle once, render a frame range to H.264.
 // The Remotion packages load only when a command actually renders, so --help and the checks start fast.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import {ROOT, needDeps, stamp} from './lib.mjs';
+import {CHROMIUM, FRAME_TIMEOUT, ROOT, needDeps, stamp} from './lib.mjs';
 import {scan} from './scan.mjs';
 
+/** Bundles every film. Without `outDir` the bundle is a temporary folder of 100 MB or more, removed when the command ends. */
 export const bundleFilm = async (outDir) => {
   needDeps();
   scan();
   const {bundle} = await import('@remotion/bundler');
-  return bundle({entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public'), ...(outDir ? {outDir} : {})});
+  const dir = await bundle({entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public'), ...(outDir ? {outDir} : {})});
+  if (!outDir && path.dirname(path.resolve(dir)) === path.resolve(os.tmpdir())) {
+    const remove = () => {
+      try {
+        fs.rmSync(dir, {recursive: true, force: true, maxRetries: 3});
+      } catch {
+        // still open in the browser; the next clean-up of the temp folder takes it
+      }
+    };
+    process.once('exit', remove);
+    for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => process.exit(1));
+  }
+  return dir;
 };
 
 export const pickComposition = async (serveUrl, id, browser) => {
@@ -58,6 +72,8 @@ export const renderVideo = async ({serveUrl, composition, out, scale = 1, crf = 
     concurrency,
     frameRange: range,
     puppeteerInstance: browser,
+    chromiumOptions: CHROMIUM,
+    timeoutInMilliseconds: FRAME_TIMEOUT,
     onProgress: ({renderedFrames}) => {
       const k = Math.floor(renderedFrames / composition.fps);
       if (k !== last) {

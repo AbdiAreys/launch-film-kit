@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, missingComponents, mixFindings, openingFindings, parseBanned, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, missingComponents, mixFindings, openingFindings, parseBanned, render3dFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
 const timing = {grid: {total: 144}, shots: {hook: {from: 0, to: 72, events: {}}, stack: {from: 72, to: 144, events: {}}}};
@@ -28,6 +28,16 @@ test('assets: a missing sequence, photo and side file are errors; a short or hal
   assert.ok(f.some((x) => x.level === 'warn' && /4K60 master will use the 1080p/.test(x.msg)));
 });
 
+test('render3d: warns when the film uses a 3D sequence and brief.md does not record the owner asking', () => {
+  assert.deepEqual(render3dFindings([], '# no 3d'), []);
+  assert.deepEqual(render3dFindings(['stack'], '**Rendered 3D:** yes'), []);
+  assert.deepEqual(render3dFindings(['stack'], 'x\n**Rendered 3D:**  YES\ny'), []);
+  const f = render3dFindings(new Set(['b', 'a']), '**Rendered 3D:** no');
+  assert.deepEqual(levels(f), ['warn']);
+  assert.equal(f[0].msg, 'The film uses rendered 3D ("a", "b") but brief.md does not say the owner asked for it. Take it out, or ask and write "**Rendered 3D:** yes".');
+  assert.deepEqual(levels(render3dFindings(['stack'], '')), ['warn']);
+});
+
 test('mix: length within one frame, -14 LUFS +-0.5, peak at or under -1', () => {
   assert.deepEqual(mixFindings({mixSeconds: 4.8, filmSeconds: 4.8, lufs: -14.2, peak: -1.2}), []);
   assert.deepEqual(mixFindings({mixSeconds: 4.82, filmSeconds: 4.8, lufs: -14, peak: -1}), []);
@@ -43,7 +53,7 @@ test('opening: music from the first frame, not silence with effects over it', ()
   assert.deepEqual(openingFindings({levels: run([-60, -30], -23), lufs: -15}), []);
   // a 0.5 s held breath, then music: fine
   assert.deepEqual(openingFindings({levels: run(Array(8).fill(-Infinity), -22), lufs: -15}), []);
-  // silent for 2.5 s (Cairn before the fix): error
+  // silent for 2.5 s (an early film here): error
   const late = openingFindings({levels: run(Array(28).fill(-163.5), -20), lufs: -14});
   assert.deepEqual(levels(late), ['error']);
   assert.match(late[0].msg, /starts at 2\.5 s/);

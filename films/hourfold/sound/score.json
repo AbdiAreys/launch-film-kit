@@ -1,0 +1,565 @@
+{
+ "about": "Hourfold's score: 120 BPM in G major, wood and plucked strings, a morning that gets going. Music from the first frame: the marimba figure is already running while the day goes by, the band lands when the rows do (bar 2). Bars 3 and 4 thin out to the pulse while the window tries the hours, a step lower each time, and the hour that works is the chord that finally resolves (bar 4, beat 4). Bar 5 holds its breath; the hour opens on bar 6 and that is the peak. Bars 9 and 10 step down for the clocks, bar 11 climbs back, bar 12 folds down to almost nothing, and the name lands with the whole band on bar 13.",
+ "bpm": 120,
+ "bars": 14,
+ "seed": 41,
+ "swing": 0.06,
+ "kick": "kick",
+ "chords": {
+  "1": "G69",
+  "2": "G69",
+  "3": "Cmaj9",
+  "4": "Am9 D9sus",
+  "5": "G69",
+  "6": "Cmaj9",
+  "7": "G69",
+  "8": "Em9 D9sus",
+  "9": "Cmaj9",
+  "10": "Am9",
+  "11": "Cmaj9 D9sus",
+  "12": "G69",
+  "13": "Cmaj9 D9sus",
+  "14": "G69"
+ },
+ "voicings": {
+  "G69": "G1 : D3 A3 B3 E4",
+  "Cmaj9": "C2 : E3 G3 B3 D4",
+  "Am9": "A1 : E3 G3 B3 C4",
+  "D9sus": "D2 : E3 G3 A3 C4",
+  "Em9": "E1 : D3 G3 B3 F#4"
+ },
+ "tracks": {
+  "kick": {
+   "instrument": "kick",
+   "gain": 2.5,
+   "drive": 5,
+   "velocity": 0.78,
+   "human": [
+    1,
+    0.03
+   ],
+   "sends": {
+    "room": -25
+   },
+   "play": {
+    "1": "............x.x.",
+    "2": "X...x...X...x...",
+    "4": "............X...",
+    "6-7": [
+     "X...x...X...x...",
+     "X...x...X...x.x."
+    ],
+    "8": "X...x...X...x.xx",
+    "10": "X...x...X...x...",
+    "11": "X...x...X.x.x.xx",
+    "13": "X...x...X...x...",
+    "14": "X..............."
+   }
+  },
+  "boom": {
+   "instrument": "boom",
+   "gain": 0,
+   "velocity": 0.95,
+   "human": [
+    0,
+    0
+   ],
+   "sends": {
+    "room": -16
+   },
+   "play": {
+    "2": "X...............",
+    "4": "............X...",
+    "6": "X...............",
+    "9": "x...............",
+    "10": "x...............",
+    "13": "x...............",
+    "14": "x..............."
+   }
+  },
+  "clap": {
+   "instrument": "clap",
+   "gain": -7.5,
+   "velocity": 0.74,
+   "human": [
+    4,
+    0.06
+   ],
+   "late": 5,
+   "widen": 0.9,
+   "sends": {
+    "room": -12,
+    "plate": -20
+   },
+   "play": {
+    "2": "....x.......x...",
+    "6-8": "....x.......x...",
+    "10-11": "....x.......x...",
+    "13": "....x.......x..."
+   }
+  },
+  "rim": {
+   "instrument": "rim",
+   "gain": -7,
+   "drive": 5,
+   "pan": 0.2,
+   "velocity": 0.6,
+   "human": [
+    4,
+    0.1
+   ],
+   "widen": 0.5,
+   "eq": [
+    "hp 200"
+   ],
+   "sends": {
+    "room": -15
+   },
+   "play": {
+    "1": "..-..x..-..x..-.",
+    "3-4": [
+     "..-..x....-..x..",
+     "..-..x..-..x...."
+    ],
+    "6-8": [
+     "..-..x..-..x..-.",
+     "..-..x..-.x..x-."
+    ],
+    "9-11": "..-..x..-..x..-.",
+    "13": "..-..x..-.x..x-."
+   }
+  },
+  "hat": {
+   "instrument": "hat",
+   "gain": -6,
+   "pan": -0.35,
+   "velocity": 0.64,
+   "human": [
+    3,
+    0.1
+   ],
+   "accent": 0.12,
+   "width": 0.8,
+   "widen": 1,
+   "eq": [
+    "hp 500",
+    "high 8000 4"
+   ],
+   "sends": {
+    "room": -22
+   },
+   "play": {
+    "1": "..o...o...o.o.x.",
+    "2": "o-x-o-x-o-x-o-x-",
+    "3-4": "..o...o...o...o.",
+    "6-8": [
+     "o-x-o-x-o-x-o-x-",
+     "o-x-o-xoo-x-oox-"
+    ],
+    "10-11": "o-x-o-x-o-x-o-x-",
+    "13": "o-x-o-xoo-x-oox-"
+   }
+  },
+  "shaker": {
+   "instrument": "shaker",
+   "gain": -9,
+   "pan": 0.55,
+   "velocity": 0.6,
+   "human": [
+    5,
+    0.12
+   ],
+   "width": 0.7,
+   "widen": 1,
+   "eq": [
+    "hp 600",
+    "high 7000 4"
+   ],
+   "sends": {
+    "room": -18
+   },
+   "play": {
+    "2": "x-o-x-o-x-o-x-o-",
+    "6-8": "x-oxx-o-x-oxx-o-",
+    "10-11": "x-o-x-o-x-o-x-ox",
+    "13": "x-oxx-o-x-oxx-o-"
+   }
+  },
+  "crash": {
+   "instrument": "crash",
+   "gain": -10,
+   "velocity": 0.78,
+   "human": [
+    0,
+    0
+   ],
+   "eq": [
+    "hp 300",
+    "bell 600 -5 0.8",
+    "high 5000 7"
+   ],
+   "sends": {
+    "room": -20
+   },
+   "play": {
+    "2": "x...............",
+    "6": "X...............",
+    "12": "o...............",
+    "13": "x..............."
+   }
+  },
+  "tom": {
+   "instrument": "tom",
+   "gain": -4,
+   "velocity": 0.7,
+   "human": [
+    3,
+    0.05
+   ],
+   "sends": {
+    "room": -13
+   },
+   "play": {
+    "1": ".........o.x.xxX",
+    "8": "............o.xX",
+    "11": "..........o.x.xX"
+   }
+  },
+  "bass": {
+   "instrument": "round-bass",
+   "gain": -1.5,
+   "velocity": 0.76,
+   "human": [
+    2,
+    0.04
+   ],
+   "drive": 9,
+   "duck": 4.5,
+   "eq": [
+    "hp 30",
+    "low 60 2",
+    "bell 700 1 0.8"
+   ],
+   "play": {
+    "2": "./2 R/2! R+/1 ./1 R/2 ./2 R/2! R+/2 R/2",
+    "4": "./12 R/4!",
+    "5": "R/6!~ ./10",
+    "6": "R/2! ./2 R/2! R+/1 ./1 R/2! ./2 R/2! R+/2",
+    "7": "./2 R/2! R+/1 ./1 R/2 ./2 R/2! R+/2 R/2",
+    "8": "R/2! ./2 R/2! R+/1 ./1 R/2! ./2 R/2! R+/2",
+    "10": "./2 R/2! R+/1 ./1 R/2 ./2 R/2! R+/2 R/2",
+    "11": "R/2! ./2 R/2! ./2 R/2! R/2 R+/2 R/2",
+    "12": "./10 R/4! 5/2",
+    "13": "./2 R/2! R+/1 ./1 R/2 ./2 R/2! R+/2 R/2",
+    "14": "R/10!~ ./6"
+   }
+  },
+  "pulse": {
+   "instrument": "marimba",
+   "gain": -4,
+   "pan": -0.25,
+   "velocity": 0.66,
+   "human": [
+    3,
+    0.06
+   ],
+   "duck": 4,
+   "width": 0.8,
+   "widen": 0.7,
+   "eq": [
+    "hp 200",
+    "high 4000 3"
+   ],
+   "sends": {
+    "room": -17,
+    "echo": -19
+   },
+   "play": {
+    "1-2": "G4/1! B4/1? D5/1 A4/1? B4/1 E5/1 D5/1? B4/1 G4/1! B4/1? D5/1 A5/1 G5/1? E5/1 D5/1 B4/1?",
+    "3": "G4/1! ./1 D5/1 ./1 B4/1? ./1 D5/1 ./1 G4/1! ./1 D5/1 ./1 E5/1! ./3",
+    "4": "A5/2! ./2 G5/2! ./2 E5/2! ./2 D5/1! G5/1 B5/2!",
+    "5": "./8 D5/1? ./3 B4/1? ./3",
+    "6": "G4/1! B4/1? D5/1 E5/1? B4/1 G5/1 D5/1? B4/1 G4/1! C5/1? D5/1 G5/1 E5/1? D5/1 B4/1 G4/1?",
+    "7": "G4/1! B4/1? D5/1 A4/1? B4/1 E5/1 D5/1? B4/1 G4/1! B4/1? D5/1 A5/1 G5/1? E5/1 D5/1 B4/1?",
+    "8": "G4/1! B4/1? D5/1 A4/1? B4/1 E5/1 D5/1? B4/1 G4/1! B4/1? D5/1 A5/1 G5/1? E5/1 D5/1 B4/1?",
+    "9": "G4/1! ./1 D5/1 ./1 B4/1? ./1 E5/1 ./1 G4/1! ./1 D5/1 ./1 B4/1 ./3",
+    "10": "G4/1! B4/1? D5/1 E5/1? B4/1 G5/1 D5/1? B4/1 G4/1! C5/1? D5/1 G5/1 E5/1? D5/1 B4/1 G4/1?",
+    "11": "G4/1! B4/1? D5/1 E5/1? B4/1 G5/1 D5/1? B4/1 G4/1! C5/1? D5/1 G5/1 E5/1? D5/1 B4/1 G4/1?",
+    "12": "G4/1! ./3 D5/1 ./3 G5/1! ./3 A5/1 ./3",
+    "13": "G4/1! B4/1? D5/1 A4/1? B4/1 E5/1 D5/1? B4/1 G4/1! B4/1? D5/1 A5/1 G5/1? E5/1 D5/1 B4/1?",
+    "14": "G4/1! B4/1? D5/1 A4/1? B4/1 E5/1 D5/1? ./9"
+   }
+  },
+  "chords": {
+   "instrument": "epiano",
+   "gain": -7.5,
+   "pan": 0.12,
+   "velocity": 0.62,
+   "human": [
+    5,
+    0.05
+   ],
+   "strum": 6,
+   "drive": 4,
+   "duck": 4.5,
+   "tremolo": [
+    "1/8",
+    0.3
+   ],
+   "width": 1,
+   "widen": 0.8,
+   "eq": [
+    "hp 170",
+    "bell 420 -3 0.8"
+   ],
+   "sends": {
+    "room": -16,
+    "plate": -15
+   },
+   "play": {
+    "2": "./2 @/2! ./2 @/1 ./3 @/2! ./2 @/2",
+    "3": "@/8~ ./8",
+    "4": "@/6~ ./6 @/4!",
+    "5": "./16",
+    "6-7": "./2 @/2! ./2 @/1 ./3 @/2! ./2 @/2",
+    "8": "@/8!~ @/8!~",
+    "9": "@/8~ ./8",
+    "10": "./2 @/2! ./2 @/1 ./3 @/2! ./2 @/2",
+    "11": "@/8!~ @/8!~",
+    "12": "@/8!~ ./8",
+    "13": "./2 @/2! ./2 @/1 ./1 @/2! ./2 @/2 ./2",
+    "14": "@/12!~ ./4"
+   }
+  },
+  "pad": {
+   "instrument": "cello-pad",
+   "gain": -13,
+   "velocity": 0.7,
+   "human": [
+    0,
+    0
+   ],
+   "width": 1,
+   "widen": 0.6,
+   "duck": 3,
+   "eq": [
+    "hp 150",
+    "lp 4000"
+   ],
+   "sends": {
+    "plate": -14
+   },
+   "play": {
+    "1": "[D3 A3 E4]/16",
+    "3-4": "@/16",
+    "5": "[D3 G3 B3]/16",
+    "6-8": "@/16",
+    "9-13": "@/16",
+    "14": "@/14 ./2"
+   }
+  },
+  "lead": {
+   "instrument": "plucked",
+   "gain": 0,
+   "pan": 0.18,
+   "velocity": 0.7,
+   "human": [
+    4,
+    0.06
+   ],
+   "width": 0.7,
+   "widen": 0.6,
+   "eq": [
+    "hp 250",
+    "high 5000 2"
+   ],
+   "sends": {
+    "room": -14,
+    "plate": -18,
+    "echo": -20
+   },
+   "play": {
+    "6": "B5/4! ./2 D6/2 B5/3? A5/3 G5/2",
+    "7": "A5/4! ./2 B5/2 G5/3? E5/3 D5/2",
+    "8": "G5/4! ./2 A5/2 B5/3 A5/3 D6/2",
+    "11": "./8 D5/2 E5/2 G5/2 A5/2",
+    "12": "./8 B5/4! A5/2 G5/2",
+    "13": "D6/3! B5/3 A5/2 G5/3! E5/3 A5/2"
+   }
+  },
+  "last": {
+   "instrument": "open-piano",
+   "gain": -1,
+   "velocity": 0.95,
+   "human": [
+    0,
+    0
+   ],
+   "sends": {
+    "room": -11
+   },
+   "play": {
+    "5": "[G2 D3 G3]/8 ./8",
+    "14": "[G2 D3 G3]/8! ./8"
+   }
+  },
+  "chime": {
+   "instrument": "chimes",
+   "gain": -12,
+   "pan": 0.2,
+   "velocity": 0.7,
+   "human": [
+    0,
+    0
+   ],
+   "sends": {
+    "room": -10,
+    "plate": -12
+   },
+   "play": {
+    "4": "./12 [G5 D6]/4!",
+    "14": "[G5 B5 D6]/12! ./4"
+   }
+  }
+ },
+ "swells": [
+  {
+   "into": "2:1",
+   "instrument": "cymbal-swell",
+   "beats": 1.5,
+   "gain": -17,
+   "gap": 0.03,
+   "eq": [
+    "hp 400"
+   ]
+  },
+  {
+   "into": "6:1",
+   "instrument": "cymbal-swell",
+   "beats": 2,
+   "gain": -14,
+   "gap": 0.04,
+   "eq": [
+    "hp 400"
+   ]
+  },
+  {
+   "into": "6:1",
+   "instrument": "drum-swell",
+   "beats": 1,
+   "gain": -10,
+   "gap": 0.03,
+   "eq": [
+    "hp 40"
+   ]
+  },
+  {
+   "into": "13:1",
+   "instrument": "open-piano",
+   "play": "[G3 D4 B4]",
+   "beats": 1,
+   "gain": -15,
+   "gap": 0.03
+  }
+ ],
+ "rides": [
+  {
+   "track": "all",
+   "what": "gain",
+   "points": [
+    [
+     "1:1",
+     -2.5
+    ],
+    [
+     "1:4.9",
+     -1.5
+    ],
+    [
+     "2:1",
+     1
+    ],
+    [
+     "2:4.9",
+     1
+    ],
+    [
+     "3:1",
+     -4
+    ],
+    [
+     "4:3.9",
+     -3
+    ],
+    [
+     "4:4",
+     0.5
+    ],
+    [
+     "5:2",
+     -4.5
+    ],
+    [
+     "5:4",
+     -5
+    ],
+    [
+     "6:1",
+     1.5
+    ],
+    [
+     "8:4.9",
+     1.5
+    ],
+    [
+     "9:1",
+     -4.5
+    ],
+    [
+     "9:4.9",
+     -3
+    ],
+    [
+     "10:1",
+     0
+    ],
+    [
+     "11:4.9",
+     1
+    ],
+    [
+     "12:1",
+     -3.5
+    ],
+    [
+     "12:4.9",
+     -2
+    ],
+    [
+     "13:1",
+     2
+    ],
+    [
+     "14:1",
+     1
+    ]
+   ]
+  }
+ ],
+ "stops": [
+  {
+   "at": "5:4.5",
+   "until": "6:1",
+   "tail": 0.14
+  }
+ ],
+ "master": {
+  "lufs": -15,
+  "glue": 2.2,
+  "drive": 3,
+  "eq": [
+   "bell 900 -1.5 0.7",
+   "high 5500 3"
+  ]
+ }
+}

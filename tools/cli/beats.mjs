@@ -26,7 +26,7 @@ Options:
 `;
 
 const {values: o, positionals} = cli(USAGE, {film: {type: 'string'}, seconds: {type: 'string'}, write: {type: 'boolean'}});
-if (positionals.length !== 1) die('Name one track file, for example: npm run beats -- song.wav --film cairn\nRun it with --help to see what it takes.');
+if (positionals.length !== 1) die('Name one track file, for example: npm run beats -- song.wav --film hourfold\nRun it with --help to see what it takes.');
 const track = path.resolve(positionals[0]);
 if (!fs.existsSync(track) || !fs.statSync(track).isFile()) die(`No such track: ${rel(track)}.`);
 const seconds = o.seconds === undefined ? 45 : Number(o.seconds);

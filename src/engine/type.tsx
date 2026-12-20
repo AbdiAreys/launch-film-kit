@@ -1,5 +1,6 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
+import {fontFacts} from './fonts';
 import {useWidths} from './measure';
 import {ease, grid, lerp, ramp, rand} from './motion';
 
@@ -19,13 +20,23 @@ export type TypeStyle = {
   italic?: boolean;
   /** letter-spacing in em; tight on anything large, -0.01 to -0.04 */
   tracking?: number;
+  /** extra room between words in em: display cuts of book faces set them very close */
+  space?: number;
   color?: string;
-  /** where the baseline sits above the bottom of a line box as tall as the type, in em. It depends on the font:
-   * Familjen Grotesk and Manrope sit near 0.1. Get it wrong and every line sits a little high or low. */
+  /** where the baseline sits above the bottom of a line box as tall as the type, in em. Leave it out: it is read from
+   * the font's own file (fonts.ts). Only a family loaded some other way needs it. */
   base?: number;
 };
 
-export const fontOf = (s: TypeStyle) => `${s.italic ? 'italic ' : ''}${s.weight ?? 400} ${s.size}px ${s.family}`;
+/** The CSS font of a style. A weight the film did not bring stops the render: a browser would draw a fake one. */
+export const fontOf = (s: TypeStyle) => {
+  const facts = fontFacts(s.family);
+  if (facts && !facts.offers(s.weight ?? 400, !!s.italic)) {
+    throw new Error(`${s.family} has no ${s.weight ?? 400}${s.italic ? ' italic' : ''} in this film (it has ${facts.has}). Add it with npm run fonts -- use, or pick another weight.`);
+  }
+  return `${s.italic ? 'italic ' : ''}${s.weight ?? 400} ${s.size}px ${s.family}`;
+};
+const baseOf = (s: TypeStyle) => s.base ?? fontFacts(s.family)?.base ?? 0.1;
 const spacing = (s: TypeStyle) => (s.tracking ?? -0.02) * s.size;
 
 /** How a unit (a word, or a letter) comes in.
@@ -101,7 +112,7 @@ export const Line: React.FC<{
   const font = fontOf(style);
   const m = useWidths([...words, ' '].map((text) => ({text, font, spacing: spacing(style)})));
   if (!m) return null;
-  const gap = m[words.length];
+  const gap = m[words.length] + (style.space ?? 0) * style.size;
   const total = words.reduce((a, _, i) => a + m[i], 0) + gap * (words.length - 1);
   let left = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
   const frames = typeof at === 'number' ? words.map((_, i) => at + i * stagger) : at;
@@ -123,6 +134,11 @@ export const Line: React.FC<{
   );
 };
 
+/** A browser puts each letter on a whole pixel, so type inside a slow zoom or drift shivers by a pixel as it goes. Any
+ * perspective at all makes it draw the outlines instead, exactly where they belong; this much moves nothing you can see.
+ * Put it on text a shot draws without `Line` or `Unit` when that text moves slowly. */
+export const STEADY = 'perspective(20000px) rotateX(0.05deg)';
+
 /** One run of text placed by its baseline, with an arrival applied. `mask` clips it to its own line box. */
 export const Unit: React.FC<{
   x: number;
@@ -135,25 +151,28 @@ export const Unit: React.FC<{
   children: React.ReactNode;
 }> = ({x, y, style, color, a, mask, width, children}) => {
   const s = style.size;
-  const base = (style.base ?? 0.1) * s;
+  const base = baseOf(style) * s;
+  const drop = Math.max(0.25, (fontFacts(style.family)?.drop ?? 0) + 0.03) * s;
   const look: React.CSSProperties = {
     position: 'absolute',
-    height: s * 1.25,
-    lineHeight: `${s}px`,
+    height: s + drop,
     font: fontOf(style),
+    lineHeight: `${s}px`,
     letterSpacing: `${style.tracking ?? -0.02}em`,
+    wordSpacing: style.space ? `${style.space}em` : undefined,
     color: color ?? style.color,
     whiteSpace: 'pre',
     opacity: a.opacity,
     filter: a.blur > 0.001 ? `blur(${(a.blur * s).toFixed(2)}px)` : undefined,
+    transform: STEADY,
   };
   if (!mask) return <div style={{...look, left: x, top: y - s + base + a.y * s}}>{children}</div>;
   // the clip box is the line itself: from a cap height above the baseline to just under the descenders, a little wider
   // than the word so overhanging letters keep their edges
   const pad = s * 0.1;
   return (
-    <div style={{position: 'absolute', left: x - pad, top: y - s, width: (width ?? s * 4) + pad * 2, height: s * 1.25, overflow: 'hidden'}}>
-      <div style={{...look, left: pad, top: base + a.y * s * 1.25}}>{children}</div>
+    <div style={{position: 'absolute', left: x - pad, top: y - s, width: (width ?? s * 4) + pad * 2, height: s + drop, overflow: 'hidden'}}>
+      <div style={{...look, left: pad, top: base + a.y * (s + drop)}}>{children}</div>
     </div>
   );
 };
@@ -240,7 +259,7 @@ export const Typed: React.FC<{
           style={{
             position: 'absolute',
             left: x + w + s * 0.04,
-            top: y - s * 0.78 + (style.base ?? 0.1) * s - s * 0.1,
+            top: y - s * 0.78,
             width: caret === 'block' ? s * 0.55 : Math.max(2, s * 0.06),
             height: s * 0.92,
             background: caretColor ?? style.color,
@@ -272,7 +291,7 @@ export const Edit: React.FC<{
   const all = [...from, ...to.slice(keep), ' '];
   const m = useWidths(all.map((text) => ({text, font, spacing: spacing(style)})));
   if (!m) return null;
-  const gap = m[all.length - 1];
+  const gap = m[all.length - 1] + (style.space ?? 0) * style.size;
   const wOld = from.map((_, i) => m[i]);
   const wNew = to.map((_, i) => (i < keep ? m[i] : m[from.length + i - keep]));
   const width = (ws: number[]) => ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1);

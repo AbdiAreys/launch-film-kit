@@ -23,7 +23,7 @@ const a = flags(process.argv.slice(2), {only: String, takes: Number, format: Str
 const film = await loadFilm(a._[0]);
 const p = paths(film.film);
 const file = join(p.sound, 'sfx.json');
-if (!existsSync(file)) die(`No ${rel(file)}. films/cairn/sound/sfx.json is a worked example.`);
+if (!existsSync(file)) die(`No ${rel(file)}. The top of tools/sound/sfx.mjs shows one.`);
 const list = JSON.parse(readFileSync(file, 'utf8'));
 const format = a.format ?? list.format ?? 'wav_48000';
 const ext = format.split('_')[0];

@@ -4,7 +4,7 @@
 # ///
 """Mix and master a film: put every sound on its picture event, make room for it in the music, and bring it to level.
 
-  uv run tools/sound/mix.py cairn --bed out/cairn/sound/score.wav      (npm run sound -- cairn runs this for you)
+  uv run tools/sound/mix.py hourfold --bed out/hourfold/sound/score.wav      (npm run sound -- hourfold runs this for you)
 
 Reads   out/<film>/events.json            from events.mjs: every picture event and its frame
         films/<film>/sound/cues.json      which sound plays on which event (below)
@@ -20,9 +20,10 @@ What it does
   4. Audibility: every cue against the dipped music in its own 50 ms, in whichever band it is strongest. A cue under
      its class's target is raised, within a limit, and a hero still masked after that gets a deeper dip.
   5. Master: gain to the loudness target, 4x oversampled limiter, a short closing fade, exact length.
-  6. Checks itself: finds every cue's hit again in its own audio and compares it with the event's frame.
+  6. Checks itself: finds every cue's hit again in its own audio and compares it with the event's frame, and names the
+     sounds that are all edge and no weight.
 
-THE CUES (films/cairn/sound/cues.json is a whole one)
+THE CUES (films/hourfold/sound/cues.json is a whole one)
 
 {
   "bed": {"lufs": -16, "bars": {"8": -1.5}},
@@ -37,7 +38,8 @@ THE CUES (films/cairn/sound/cues.json is a whole one)
      "pan": [-0.3, 0.3],             -1 to 1; a rule of thumb is (x - 0.5) * 1.2 for a thing at x across the screen
      "class": "hero",                hero | secondary | texture | key: how far it must stand out, how far the music dips
      "room": -15,                    dB of the score's own room on it, so both sound recorded in one place
-     "offset_ms": -330}],            only when the sound must start before the thing it belongs to; say why in "why"
+     "offset_ms": -330,              only when the sound must start before the thing it belongs to; say why in "why"
+     "sharp": "why"}],               keeps a sound the check calls SHARP: someone heard it in the film and wants the edge
   "dips": [{"on": "stack.stone.0", "db": 4, "hold": 0.3, "release": 0.4}],     a dip of your own
   "silent": {"sign.url": "why"}      events that make no sound on purpose: any event in neither list is reported
 }
@@ -52,7 +54,7 @@ from pathlib import Path
 
 import numpy as np
 
-from audio import REPO, SR, band, db, decode, drive, encode, ffmpeg, lin, loudness, rms_env, rng_for
+from audio import REPO, SR, band, db, decode, drive, edge, encode, ffmpeg, is_sharp, lin, loudness, rms_env, rng_for
 from score import convolve, glue, impulse, round_peaks
 
 #            stand out by  raise at most  peak limit  dip under it  deeper dip if still masked
@@ -99,7 +101,7 @@ def place(sheet, film, foley):
             at = events[ev] / film['fps'] + c.get('offset_ms', 0) / 1000
             placed.append(dict(event=ev, sound=name, file=f['file'], source=f['from'], frame=events[ev], at=at, x=x, start=int(round((at - f['hit']) * SR)),
                                level=float(deal(c.get('level'), i, -10)), pan=float(deal(c.get('pan'), i, 0)), room=deal(c.get('room'), i), cls=c.get('class', 'secondary'), gain=0.0,
-                               offset=c.get('offset_ms', 0)))
+                               offset=c.get('offset_ms', 0), sharp_ok=bool(c.get('sharp'))))
     return sorted(placed, key=lambda p: p['at'])
 
 
@@ -196,6 +198,7 @@ def main():
         bed *= lin(np.convolve(np.pad(g, 600, 'edge'), np.ones(1200) / 1200, 'same')[600:-600])[:, None]
 
     placed = place(sheet, film, Path(a.foley) if a.foley else out / 'sound' / 'foley')
+    sharp = {p['sound']: edge(p['x']) for p in placed if p['cls'] in ('hero', 'secondary') and not p['sharp_ok'] and is_sharp(p['x'])}
     for p in placed:
         p['bands'] = {}
         if p['start'] < 0:
@@ -254,7 +257,7 @@ def main():
         report.append(row)
         off += [row] if abs(err) > 0.5 else []
         lost += [row] if s < CLASSES[p['cls']][0] - LOST else []
-    (work / 'cues-placed.json').write_text(json.dumps(dict(masters=masters, off_frame=off, inaudible=lost, no_sound=forgotten, cues=report), indent=1) + '\n', encoding='utf-8')
+    (work / 'cues-placed.json').write_text(json.dumps(dict(masters=masters, off_frame=off, inaudible=lost, no_sound=forgotten, sharp=sorted(sharp), cues=report), indent=1) + '\n', encoding='utf-8')
 
     for k, v in masters.items():
         print(f"{k:11s} {v['samples'] / SR:.3f} s  {v['lufs']:.1f} LUFS  true peak {v['true_peak']:.1f} dBTP  range {v['range']:.1f} LU  limiter at most {v['limiter_db']:.1f} dB")
@@ -267,6 +270,9 @@ def main():
         print(f"OFF FRAME   {r['event']} ({r['sound']}) is {r['error_frames']:+.2f} frames from its event")
     for r in lost:
         print(f"INAUDIBLE   {r['event']} ({r['sound']}) is {r['stands_out_db']:+.1f} dB against the music, a {r['cls']} needs {CLASSES[r['cls']][0]:+.0f}")
+    for k, (rise, contact) in sorted(sharp.items()):
+        print(f"SHARP       {k} is at full level in {rise:.1f} ms with its contact {contact:+.0f} dB against its body: a dry knock, and knocks make a film feel cheap. "
+              'Make it a soft low note of the key (docs/craft-sound.md), or keep it with a "sharp" reason on the cue')
     for e in forgotten:
         print(f'NO SOUND    {e}: give it a cue, or say why not under "silent"')
     sys.exit(3 if off or lost or forgotten else 0)

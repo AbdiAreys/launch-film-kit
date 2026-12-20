@@ -27,7 +27,7 @@ const {film, rest} = pickFilm(positionals);
 const dir = path.join(ROOT, 'films', film, 'blender');
 // a shot script calls args(); look.py and other helpers do not
 const all = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.py') && /\bargs\(/.test(fs.readFileSync(path.join(dir, f), 'utf8'))).map((f) => f.slice(0, -3)) : [];
-if (!all.length) die(`films/${film}/blender/ has no shot scripts yet. A shot script is a .py file that calls args(); see films/cairn/blender/ and docs/05-blender.md.`);
+if (!all.length) die(`films/${film}/blender/ has no shot scripts yet. A shot script is a .py file that calls args(); start from tools/blender/starter/ (copy it there) and read docs/05-blender.md.`);
 const shots = rest.length ? rest : all;
 for (const s of shots) if (!all.includes(s)) die(`There is no shot script films/${film}/blender/${s}.py. The shots are: ${all.join(', ')}.`);
 

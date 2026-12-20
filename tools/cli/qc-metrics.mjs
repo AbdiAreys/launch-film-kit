@@ -44,6 +44,7 @@ export const saturation = (rgb) => {
   return sum / (rgb.length / 3);
 };
 
+const CONTINUOUS = new Set(['carry', 'seam', 'bands', 'front', 'pixels']);
 /** The picture findings for a set of small frames. `frame(n)` gives the RGB bytes of film frame n (clamped). */
 export const pictureFindings = ({events, shots, total, frame, size: [w, h]}) => {
   const out = [];
@@ -60,7 +61,8 @@ export const pictureFindings = ({events, shots, total, frame, size: [w, h]}) => 
     if (lumaStd(frame(mid)) < 0.5) out.push({level: 'error', msg: `Shot "${id}" is one flat colour in the middle (frame ${mid}). Something did not load, or nothing is drawn.`});
     const next = list[i + 1];
     if (!next) return;
-    if (meanAbsDiff(frame(clamp(s.to - 1)), frame(clamp(next[1].from))) < 2) out.push({level: 'warn', msg: `The cut from "${id}" to "${next[0]}" (frame ${s.to}) changes almost nothing.`});
+    // a carry or a handoff starts on the picture it takes over, so the two sides of the cut are meant to match
+    if (!CONTINUOUS.has(next[1].join?.how) && meanAbsDiff(frame(clamp(s.to - 1)), frame(clamp(next[1].from))) < 2) out.push({level: 'warn', msg: `The cut from "${id}" to "${next[0]}" (frame ${s.to}) changes almost nothing.`});
     else if (meanAbsDiff(frame(mid), frame(clamp(Math.floor((next[1].from + next[1].to) / 2)))) < 4) out.push({level: 'warn', msg: `"${id}" and "${next[0]}" look the same in the middle: two shots in a row should not.`});
   });
   return out;

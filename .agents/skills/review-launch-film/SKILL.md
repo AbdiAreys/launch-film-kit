@@ -12,6 +12,7 @@ Come to it fresh. If you built it, start a new agent with the reviewer brief in 
 ```sh
 npm run check -- <film> --picture   # the source: beats, missing things, sync
 npm run audit -- <film>             # the video: type too small or too brief, glitches, strobing, contrast, loudness
+npm run bar -- <film>               # picture and sound against the studied films; below the bar is not finished
 npm run arc -- <film>               # the sound over time
 npm run motion -- <film>            # movement as stills: paths, speed, overshoot
 ```
@@ -37,7 +38,10 @@ watch it yourself three times: once muted, once with your attention only on the 
 9. Which cuts jump? On a strip of 5 frames each side, name what carries across each cut (a position, a shape, a word,
    the speed of a move). A cut that carries nothing, or opens on empty ground, needs a join.
 10. Does any word fall, drop or bounce into place? None of the studied films does.
-11. Does any number, name, date or claim contradict `brief.md`, or change between two shots?
+11. Is it clean? Is every real thing a real photograph, or does something pretend to be a material? Cover the words: is there still a subject? Does each thing look like
+    what it stands for, and can you read it before it leaves?
+12. Which sound is a hard literal knock? Would the music alone carry that landing better?
+13. Does any number, name, date or claim contradict `brief.md`, or change between two shots?
 
 ## 4. Prove, then fix
 
