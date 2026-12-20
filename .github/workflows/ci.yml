@@ -11,6 +11,7 @@ jobs:
   checks:
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -49,8 +50,12 @@ jobs:
           npm run stills -- ci-starter 60 --scale 0.5 --out out/ci/stills
       - name: Check the starter film
         run: npm run check -- ci-starter
+      # GitHub's Macs have a virtual graphics card that Blender waits on forever, so say CPU out loud
       - name: One small Blender frame on the CPU
         shell: bash
+        timeout-minutes: 10
+        env:
+          LF_DEVICE: CPU
         run: |
           mkdir -p films/ci-starter/blender
           cp tools/blender/starter/*.py films/ci-starter/blender/
@@ -63,6 +68,7 @@ jobs:
   demo:
     name: hourfold demo (720p)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
