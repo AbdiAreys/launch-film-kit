@@ -20,7 +20,7 @@ How: `.agents/skills/pitch-launch-film/SKILL.md`.
 - **The sound:** a marimba morning; the hour that works is the chord that resolves.
 - **The turn:** the clocks change.
 - **The last shot:** the chart folds into the mark.
-- **Why it could fail:** 24 photographs side by side can turn to noise. They are graded into one day, each keeps its own hour's light, and the ground around the drum is plain.
+- **Why it could fail:** 24 strips of sky side by side can turn to noise. They are graded into one day, each keeps its own hour's light, and the ground around the drum is plain.
 
 ## Idea B: one phone call in six rooms
 

@@ -109,7 +109,7 @@ export const materialFindings = (items, {min = 20} = {}) => {
   return findings;
 };
 
-/** Devices of devices.md: id, sentence, cited material ids, still id, 1-based line. */
+/** Devices of devices.md: id, sentence, cited material ids, still id, why the director cut it (if so), 1-based line. */
 export const parseDevices = (text) => {
   const out = [];
   const lines = String(text ?? '').split(/\r?\n/);
@@ -128,6 +128,7 @@ export const parseDevices = (text) => {
     const device = parts[0] ?? '';
     let cites = [];
     let still = '';
+    let cut = '';
     for (const field of parts.slice(1)) {
       const at = field.indexOf(':');
       if (at < 0) continue;
@@ -135,8 +136,9 @@ export const parseDevices = (text) => {
       const value = field.slice(at + 1).trim();
       if (key === 'cites') cites = value.split(/[,\s]+/).map((s) => s.trim()).filter(Boolean);
       else if (key === 'still') still = value;
+      else if (key === 'cut') cut = value;
     }
-    out.push({id, device, cites, still: still || id, line: i + 1, group});
+    out.push({id, device, cites, still: still || id, line: i + 1, group, cut});
   });
   return out;
 };
@@ -222,7 +224,7 @@ export const parseLog = (text) => {
   return out;
 };
 
-/** Devices struck from the sketchbook: first three, anything like the obvious film, anything used before. */
+/** Devices struck from the sketchbook: first three, any the director cut with a reason, anything like the obvious film, anything used before. */
 export const strikes = (devices, averageText, logText, {firstThree = true, share = 0.5} = {}) => {
   const out = new Map();
   const items = averageItems(averageText);
@@ -239,6 +241,10 @@ export const strikes = (devices, averageText, logText, {firstThree = true, share
     seen.set(g, i + 1);
     if (firstThree && i < 3) {
       out.set(d.id, 'first three ideas');
+      return;
+    }
+    if (d.cut) {
+      out.set(d.id, `cut: ${d.cut}`);
       return;
     }
     for (const item of items) {

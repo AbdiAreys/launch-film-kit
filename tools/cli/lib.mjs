@@ -49,6 +49,15 @@ export const pickFilm = (args, root = ROOT) => {
   return die(`There are several films (${ids.join(', ')}). Say which one: put its name first.`);
 };
 
+/** The film whose photos or fonts a command is about. A film still in its direction stage has a folder and no index.ts yet,
+ * and its sketches need real photos and type. */
+export const filmForAssets = (name, root = ROOT) => {
+  if (!name) return pickFilm([], root).film;
+  if (filmIds(root).includes(name)) return name;
+  if (/^[\w-]+$/.test(name) && fs.existsSync(path.join(root, 'films', name, 'direction'))) return name;
+  return die(`There is no film called "${name}" in films/. There is: ${filmIds(root).join(', ') || 'none'}.`);
+};
+
 /** Newest render of a film in out/<film>/: demo.mp4, a preview or a master. */
 export const renderFor = (film, root = ROOT) => {
   const dir = path.join(root, 'out', film);

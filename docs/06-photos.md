@@ -2,7 +2,7 @@
 
 Anything real on screen is a real photograph, found online and credited: a sky, a kettle, a ball of yarn, a street, a face. Nothing is simulated in code, and nothing is generated. Unsplash and local background removal cost nothing.
 
-Hourfold is the proof. It is a scheduling app, which has nothing to look at, and the film is 24 photographs of the sky, one for each hour, graded until they made one day. That gathering took longer than any shot, and it is why the film works.
+Hourfold is the proof. It is a scheduling app, which has nothing to look at, and the film is the sky at each of the 24 hours, cut from 22 photographs, graded until they made one day. That gathering took longer than any shot, and it is why the film works.
 
 ## Gather before you draw
 

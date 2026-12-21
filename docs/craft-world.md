@@ -36,7 +36,7 @@ use that.
 A rushed film looks like every other film, because the first idea and the first layout are the ones everybody has. Spend the time where it shows:
 
 1. **Think about the product until something is odd.** What does it do to a thing you can touch? Ten answers, then strike the first three.
-2. **Gather before you draw.** Hourfold began with 24 photographs of real skies, graded until they made one day. Look at forty pictures to keep four. Choose for light, for a plain background and for an
+2. **Gather before you draw.** Hourfold began with 22 photographs of real skies, one or two hours from each, graded until they made one day. Look at forty pictures to keep four. Choose for light, for a plain background and for an
    edge you can cut. One family: the same kind of light, the same angle, the same distance.
 3. **Find the geometry.** Put the photographs into one simple shape (a strip, a circle, a band, a row) that also says what the product does, and that can grow, turn, split and fold.
 4. **Finish one still,** at full size, and put it beside Hourfold and the best film you have. Then one more from another part of the film. Only then build shots.

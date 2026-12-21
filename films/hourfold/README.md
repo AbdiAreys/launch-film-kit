@@ -4,7 +4,7 @@
 
 Watch the column at 00:09. It is the hour when all six people are awake. The outline around it opens until it is the whole frame, and you are standing inside that hour's sky. The answer to the search is the next scene.
 
-The product is invented: an app that finds a meeting time across time zones. The film is 24 photographs of the sky, one for each hour, graded until they made one day. Everything you see is those photographs, type, and plain ground. There is no 3D
+The product is invented: an app that finds a meeting time across time zones. The film is the sky at each of the 24 hours, cut from 22 photographs, graded until they made one day. Everything you see is those photographs, type, and plain ground. There is no 3D
 render: the drum is drawn flat, in slices, with one gradient for its light.
 
 ## Follow six decisions

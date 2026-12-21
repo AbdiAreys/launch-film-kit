@@ -4,7 +4,7 @@
 // face, a body or clothes.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, cli, die, filmIds, pickFilm, readJson, rel, run, which} from './lib.mjs';
+import {ROOT, cli, die, filmForAssets, readJson, rel, run, which} from './lib.mjs';
 
 const USAGE = `
 npm run photos -- <command> ...
@@ -76,13 +76,13 @@ if (cmd === 'search') {
   console.log(`cut-out: ${rel(out)}. Look at its edges on your dark and light grounds before using it.`);
 } else if (cmd === 'bw') {
   const input = findInput(args[0], 'any');
-  const {film} = pickFilm(args.slice(1).filter((a) => filmIds().includes(a)));
+  const film = filmForAssets(args[1]);
   const name = baseName(input);
   const out = path.join(ROOT, 'public', film, 'photos', `${name}.${o['keep-colour'] ? 'jpg' : 'webp'}`);
   uv(['pillow', 'numpy'], 'finish.py', [input, out, ...(o['keep-colour'] ? ['--keep-colour'] : [])]);
   console.log(`${rel(out)}. Next: npm run photos -- credits ${film}`);
 } else if (cmd === 'credits') {
-  const {film} = pickFilm(args);
+  const film = filmForAssets(args[0]);
   const dir = path.join(ROOT, 'public', film, 'photos');
   const file = path.join(dir, 'credits.json');
   const old = fs.existsSync(file) ? readJson(file).photos ?? {} : {};

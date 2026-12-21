@@ -12,7 +12,7 @@
 
 **Launch Film Kit** gives a coding agent everything it needs to make a launch film for your product: motion design, real photographs, your real interface, type with a reason, a score and sound effects on the frame, and tools that tell it when something looks wrong. It runs on your own computer. You get the film **and the code to change it**.
 
-The film above is Hourfold, for a scheduling app that does not exist. It is 24 photographs of the sky, one for each hour, and nothing in it was rendered in 3D or generated.
+The film above is Hourfold, for a scheduling app that does not exist. It is the sky at each of the 24 hours, cut from 22 photographs, and nothing in it was rendered in 3D or generated.
 
 <p align="center">
   <a href="#install">Install</a> ·

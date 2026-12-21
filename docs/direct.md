@@ -65,6 +65,10 @@ Y" or "the one thing that never changes is Z", and cites the facts it rests on. 
 - it is one of the first three written (everyone thinks of those);
 - it matches the obvious film or a device used before.
 
+Before anyone draws, cut the ideas that cannot become a good picture: they need a photo nobody has, only exist between two
+frames, or repeat a better one. Add `| cut: <reason>` to the idea's line. It stays on the sheet as struck, so the person
+picking can overrule you.
+
 When you can, split the work: three agents, each with a different forced constraint (only the mark; only interface
 strings; only history), write eight devices each without seeing the others.
 

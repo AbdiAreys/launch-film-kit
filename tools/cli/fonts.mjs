@@ -1,7 +1,7 @@
 // npm run fonts -- <what> ...: chooses, downloads and locks a film's fonts. Nobody has to install or host a font.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, cli, die, filmIds, readJson, rel} from './lib.mjs';
+import {ROOT, cli, die, filmForAssets, filmIds, readJson, rel} from './lib.mjs';
 import {fromBrand, partners, rank, spread} from '../fonts/pick.mjs';
 import {catalog, filmFontsDir, filmFontsFile, getFont, ownFont, packageFile, parseChoice, readFilmFonts, sha} from '../fonts/store.mjs';
 
@@ -44,7 +44,7 @@ fetch     Puts back font files that are missing, and checks every file is the on
   },
 );
 const [what, ...args] = positionals;
-const theFilm = (id) => (filmIds().includes(id) ? id : die(id ? `There is no film called "${id}" in films/. There is: ${filmIds().join(', ')}.` : 'Say which film: put its name after the command.'));
+const theFilm = (id) => (id ? filmForAssets(id) : die('Say which film: put its name after the command.'));
 const weights = (f) => f.files.map((x) => `${x.weight.replace(' ', '-')}${x.style === 'italic' ? 'i' : ''}`).join(' ');
 
 const suggest = () => {

@@ -82,7 +82,7 @@ try {
   const comps = new Map(all.filter((c) => c.id.startsWith(prefix)).map((c) => [c.id, c]));
   registeredIds = [...comps.keys()].map((id) => id.slice(prefix.length));
   const deviceStillIds = new Set(devices.map((d) => safeId(d.still)));
-  const unregistered = devices.filter((d) => !comps.has(compIdOf(d)));
+  const unregistered = devices.filter((d) => !comps.has(compIdOf(d)) && !reasonOf(d.id));
   const strays = registeredIds.filter((id) => !deviceStillIds.has(id));
   for (const d of unregistered) console.log(`no registered still for ${d.id} (expected composition ${compIdOf(d)})`);
   for (const id of strays) console.log(`still with no device in devices.md: ${id}`);

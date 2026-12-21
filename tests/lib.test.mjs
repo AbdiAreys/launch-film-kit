@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {imageSize} from '../tools/cli/scan.mjs';
-import {blenderCandidates, cli, filmIds, pickFilm} from '../tools/cli/lib.mjs';
+import {blenderCandidates, cli, filmForAssets, filmIds, pickFilm} from '../tools/cli/lib.mjs';
 import {shotRange} from '../tools/cli/remotion.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lf-'));
@@ -49,6 +49,31 @@ test('pickFilm: the film name is optional when there is one film, required when 
   try {
     assert.throws(() => pickFilm(['stack'], root));
     assert.match(said, /several films \(one, two\)/);
+  } finally {
+    process.exit = exit;
+    console.error = err;
+  }
+});
+
+test('filmForAssets: takes a film that only has a direction folder, and never falls back to another film', () => {
+  const root = tmp();
+  fs.mkdirSync(path.join(root, 'films', 'one'), {recursive: true});
+  fs.writeFileSync(path.join(root, 'films', 'one', 'index.ts'), '');
+  fs.mkdirSync(path.join(root, 'films', 'sketched', 'direction'), {recursive: true});
+  assert.equal(filmForAssets(undefined, root), 'one');
+  assert.equal(filmForAssets('one', root), 'one');
+  assert.equal(filmForAssets('sketched', root), 'sketched');
+  const exit = process.exit;
+  const err = console.error;
+  let said = '';
+  console.error = (m) => (said = m);
+  process.exit = () => {
+    throw new Error('exit');
+  };
+  try {
+    assert.throws(() => filmForAssets('nope', root));
+    assert.match(said, /no film called "nope"/);
+    assert.throws(() => filmForAssets('../films/one', root));
   } finally {
     process.exit = exit;
     console.error = err;

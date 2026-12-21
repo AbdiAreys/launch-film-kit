@@ -11,12 +11,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `npm run audit` measures a film's fixed region (from `score.md` or `--invariant`) across every cut. A film whose fixed thing holds may flip its ground at every cut; one whose fixed thing breaks fails.
 - Printed photographs: halftone, stencil, dot grid and grade through `@remotion/effects`, and two-ink riso, line screen and ordered dither ([craft-look](docs/craft-look.md#printed-photographs)). `npm run check` fails a film that simulates a material with an effect.
 - `memory/devices.log`: every idea a film picks is struck for later films.
+- `| cut: <reason>` on a line of `devices.md` strikes an idea before anyone draws it, and the contact sheet keeps the reason.
+- `npm run photos` and `npm run fonts` work for a film that only has a `direction/` folder, so sketches use real photos and type.
 
 ### Changed
 
 - The pitch skill now runs the direction engine instead of asking for three ideas.
 
 - No more runs of full-screen number cards that flip the ground every beat. [The craft rules](docs/craft.md#showing-the-product) say one number, or numbers inside the picture that proves them, and `npm run audit` warns on a card run.
+
+### Fixed
+
+- `npm run photos -- bw` and `credits` stop on a film name they do not know. They used to write into the only film there was.
+- The docs said Hourfold is 24 photographs. It is 24 hours of sky cut from 22 photographs.
 
 ## [0.2.0] - 2026-12-19
 

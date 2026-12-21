@@ -181,6 +181,7 @@ test('devices parser: sentence, cites, still default and line', () => {
     still: 'D1',
     line: 2,
     group: '',
+    cut: '',
   });
   assert.deepEqual(parsed[1].cites, ['M1', 'M3']);
   assert.equal(parsed[1].still, 'D2alt');
@@ -239,6 +240,16 @@ test('strikes: the first three are struck, a fresh fourth is kept', () => {
   assert.equal(struck.has('D4'), false);
   // D2 also matches the log line, but the first reason wins
   assert.equal(struck.get('D2'), 'first three ideas');
+});
+
+test('strikes: a device the director cut is struck with the reason, and first-three still comes first', () => {
+  const list = parseDevices(['- D1: One | cites: M1 | cut: dull', '- D2: Two | cites: M1', '- D3: Three | cites: M1', '- D4: Four | cites: M1 | cut: no still can show it', '- D5: Five | cites: M1'].join('\n'));
+  assert.equal(list[3].cut, 'no still can show it');
+  assert.equal(list[4].cut, '');
+  const struck = strikes(list, '', '');
+  assert.equal(struck.get('D1'), 'first three ideas');
+  assert.equal(struck.get('D4'), 'cut: no still can show it');
+  assert.equal(struck.has('D5'), false);
 });
 
 test('strikes: a device matching an average item is struck with that item named', () => {
