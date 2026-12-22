@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, faceFindings, effectFindings, fontFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, faceFindings, effectFindings, fontFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
@@ -58,7 +58,9 @@ const refs = referencedAssets(Object.values(sources));
 add(assetFindings(TIMING, assets, refs));
 const briefFile = path.join(dir, 'brief.md');
 if (!film.startsWith('zz-')) add(starterFindings(sources));
-add(codeFindings(sources, fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : ''));
+const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
+add(codeFindings(sources, brief));
+add(briefFindings(brief));
 
 // the fonts
 const fonts = readFilmFonts(film)?.fonts ?? null;
@@ -74,6 +76,7 @@ add(
     voices: Object.fromEntries(filmIds().map((id) => [id, readFilmFonts(id)?.fonts?.voice?.family]).filter(([, v]) => v)),
     common: catalog().families.filter((x) => x.common).map((x) => x.family),
     covered: (ch) => letters.some((chars) => covers(chars, ch)),
+    brand: briefField(brief, 'Brand typeface') ?? '',
   }),
 );
 const lettersFile = path.join(dir, 'letters.json');

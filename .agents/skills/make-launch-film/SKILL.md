@@ -5,8 +5,8 @@ description: Make a faceless product launch film of 20 to 75 seconds, from a pit
 
 # Make a launch film
 
-You are the director. Find one chain of things, each turning into the next, that shows what somebody will have with this
-product. Prove it moving in eight seconds. Then build it, look at it, and fix it until a stranger stops for it.
+You are the director. Start from what only this company has: its product at work, its colours, its letters. Motion design is what the film is made of. Find one chain of things, each
+turning into the next, that shows what somebody will have with it. Prove it moving in eight seconds. Then build it, look at it, and fix it until a stranger stops for it.
 
 Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe sheet and a credits list, and a native
 3840x2160 60 fps master at -14 LUFS when the owner asks for it.
@@ -19,16 +19,16 @@ film next to it again before you show it to anybody. Open the rest when you get 
 
 | Step | Open |
 | --- | --- |
-| 1. One page | [Intake](../../../docs/01-intake.md). [Brand](../../../docs/brand.md) if there is only a name and a mark. Skill `study-launch-films` for the owner's references |
+| 1. One page | [Intake](../../../docs/01-intake.md). [Brand](../../../docs/brand.md) for the key picture. Skill `study-launch-films` for the owner's references |
 | 2. Chains | Skill `pitch-launch-film`, when the ideas are all ordinary |
-| 3. The proof | [Worlds](../../../docs/worlds.md) for the things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
-| 4. Building | [Picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
+| 3. The proof | [Worlds](../../../docs/worlds.md) for what a place is made of, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
+| 4. Building | [Picture](../../../docs/04-picture-remotion.md), skill `set-film-type`, skill `score-launch-film`. Only if the film has them: [photographs](../../../docs/06-photos.md), [Blender](../../../docs/05-blender.md) |
 | 5. Fresh eyes | Skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
 | A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
-`films/press` is the finished example. Read its `timing.ts`, one Blender script and one shot to learn how it is made. Never
+`films/press` is the finished example. Read its `timing.ts` and one shot to learn how it is made. It leans on photographs and 3D more than your film should. Never
 use its things, its chain or its look: a film that resembles one that is here has failed.
 
 ## Work inside the kit
@@ -59,10 +59,11 @@ not depend on the answer.
 Six steps. Each has one gate, and a gate is something you look at, never a form you fill in.
 
 **1. One page.** `npm run new -- <film>`, then `brief.md`: what the viewer will be able to do, the claims the owner
-confirmed, and six to ten specific things to show. Strike everything that names a part of the product or of the film.
-If the brand is only a name and a mark, make its set-up first.
+confirmed, and six to ten specific things to show. One of them is the product itself, doing what people would switch for. Strike feature names.
+Then what is this company's and nobody else's: `npm run capture -- look <address>` reads its colours and typeface off its site, and you make
+one [key picture](../../../docs/brand.md), finished, before any chain.
 Watch two to four films the owner loves: they set the level and are never the source.
-*Gate: every thing on the list could be photographed.*
+*Gate: a child could name everything on the list, and with the name covered the key picture still belongs to this company.*
 
 **2. Chains.** Write ten, one line each: "A becomes B becomes C, becomes the mark". Write three out.
 *Gate: a fresh agent can repeat the chain and say why each link follows.*
@@ -76,7 +77,7 @@ Then write the plan, one line for each place, and `timing.ts`.
 
 **4. Build every world, then every join.** One finished still each, then the whole film in `npm run demo` with the score,
 then the joins one at a time.
-*Gate: `npm run check -- <film> --picture` names no word that is cut off or covered, `npm run bar` says it meets the bar, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
+*Gate: `npm run check -- <film> --picture` names no word that is cut off or covered, `npm run bar` says it meets the bar, `npm run audit` has no error and you have read every sentence it lists at speed, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
 join and every scene playing, with the words on. Then [show it early](../../../docs/level.md#show-it-early).*
 
 **5. Two rounds of fresh eyes** on the whole film. A new reviewer sees the film and the
@@ -89,7 +90,8 @@ score. *Gate: nothing on the list would make somebody scroll on.*
 ### When you work alone
 
 Some gates need a fresh agent, a watching model or the owner. If you can reach none of them, do the review yourself, and do not skip it. Put the work
-down, open the contact sheet and full-size frames as if a stranger had sent them, and answer the gate's question from the pictures only. Write
+down, open the contact sheet and full-size frames as if a stranger had sent them, and answer the gate's question from the pictures only. A sentence that never settles looks
+like a bold poster on a sheet, so lay every sentence out with `npm run motion` too, and read it once at speed. Write
 what you found, with frame numbers, in `films/<film>/review.md`, and mark the gate "self-reviewed". Tell the owner which gates were
 self-reviewed when you send the film. It is weaker than a fresh eye, so ask for one when you can.
 
@@ -105,17 +107,18 @@ and list those choices at the end. Spending money and publishing still need a ye
 2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
    and nothing pops. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
-4. **Real things.** Photographs, the real product, or renders with a real texture that somebody can name. 3D is a short accent, never the subject. Never a
-   plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
+4. **Motion design carries it.** The product's own screen and parts, letters, shapes, lines, light and colour that act. A photograph or a render is an
+   [accent with a reason](../../../docs/level.md#what-carries-it), and most films need neither. Never a stock picture to fill a frame, never a plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
 5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred.
-6. **A burst, then a rest, and the rest is alive.** The thing floats, sways, flickers or is weathered: nothing on screen is ever frozen.
-7. **The look belongs to the product.** `brief.md` names it: [tech](../../../docs/tech.md) or colour, chosen from the product, never bright by habit. In both, many places,
-   and one rule that holds them together from the first frame to the mark.
+6. **Things move, sentences stand.** One thing moves, for a reason, and lands: the product did something, or this carries us to what is next. Then the line beside it
+   stands whole and still while it is read. At rest the frame is a [composed picture](../../../docs/level.md#the-frame-at-rest).
+7. **The look belongs to this company.** `brief.md` names [tech](../../../docs/tech.md) or colour, never bright by habit, and the key picture. Its material, its light and its
+   shape are in every place, up to the mark.
 
 **The words**
 
 8. One short sentence for each thing, as a person says it ([the words](../../../docs/chains.md#the-words)). They arrive through `src/engine/type.tsx` or a helper
-   of the film's own. Nothing ever covers a line that is being read. Fonts belong to this film and to no other.
+   of the film's own. Nothing ever covers a line that is being read. The brand's own typeface comes first; without one, choose one no other film here has. Regular or medium, never bold by habit.
 
 **The sound**
 
@@ -139,6 +142,6 @@ You may break a rule for a better idea. Say which and why.
 ## Working with other agents
 
 Work on the chain and the proof alone: they are one taste. After that, agents can build at once because they own different
-folders: one world each (`films/<film>/blender/<world>.py`), photographs (`public/<film>/photos`), sound
-(`films/<film>/sound`). You own `brief.md`, `timing.ts`, the joins and the credits. Only one Blender runs at a time.
+folders: one world each (`films/<film>/shots/`), sound
+(`films/<film>/sound`). You own `brief.md`, `timing.ts`, the joins and the credits. If the film has photographs or 3D, each is one more folder, and only one Blender runs at a time.
 Ready-made briefs are in [docs/briefs.md](../../../docs/briefs.md).

@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [What carries a film](docs/level.md#what-carries-it): motion design. Counted over 80 recent launch films, type, interface and flat graphics carry 52, and a rendered object carries 4.
+  [What can act](docs/parts.md#what-can-act) lists the cast of a flat film.
+- `npm run audit` finds sentences that never stand still long enough to read, letters that are bold most of the time, and pale boxes with nothing in them. The limits come
+  from 82 recent launch films ([the numbers](docs/craft-look.md#measured)).
+- `brief.md` asks for the company's own colours, typeface, key picture and what a rival could not show. `npm run check` says which are still blank.
+- [The frame at rest](docs/level.md#the-frame-at-rest): what a still moment has to look like.
+- `data-word` marks letters drawn as shapes, so `--no-words` hides them and `check --picture` sees when they are cut off or covered.
 - [The tech look](docs/tech.md), and `**Look:** tech` or `colour` in `brief.md`. New films start dark, with one signal colour. `npm run bar` holds each look to its own
   numbers, measured on twelve software and AI launches, and no longer pushes every film towards bright grounds.
 - The example film ends on its melon wedge turning into a chrome play mark, one move from the shot before (`films/press/blender/chrome.py`).
@@ -48,7 +55,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- One limit for time standing still, 10%, in `npm run bar` and the docs. The numbers of both looks are in [one table](docs/level.md#in-numbers), and the smallest sizes of
+- Photographs and rendered 3D are now accents that have to pass a test, not the starting point. The order of choice in [worlds](docs/worlds.md), the skills, the brief and the messages of the checks all say so.
+- Things move, sentences stand. The rules that kept everything moving at all times are gone. A line arrives once, settles and is read.
+- A film starts from one finished picture that only this company could have, before the chain. The brand's own typeface comes first.
+- A tech film needs less movement (5, was 8, and 4 in the first 1.5 seconds). Both looks may stand still for 15.5% of the time, as the studied films do.
+- The starter film uses medium letters, turns its card once for each thing, and carries a dashed outline instead of a blank white card. Films made from it had copied both.
+- One limit for time standing still in `npm run bar` and the docs. The numbers of both looks are in [one table](docs/level.md#in-numbers), and the smallest sizes of
   type in [another](docs/craft-motion.md#type).
 - The Colab guide says how to read the log, bring back one file and check that it arrived whole.
 - The example briefs are tech launches: a monitor, a coding agent, a gadget.

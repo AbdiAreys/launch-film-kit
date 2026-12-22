@@ -10,8 +10,8 @@ The curves are in `src/engine/motion.ts`.
 
 1. **Fast start, long soft stop, no bounce.** Type, windows and cameras never overshoot: we saw no headline bounce in 39 films. Keep overshoot to one small round object at the moment
    it is completed, at most 7%, gone in 5 frames.
-2. **The hardest hits have no easing.** A word jumps in size in one frame. What makes it land is the slow or still stretch before it.
-3. **A landing gets a rest, and the rest is alive.** The thing keeps its place while it is looked at, and it floats, sways or flickers there. Ten of the 22 films we timed stand completely still for over three seconds in total; on a phone those are the seconds in which people leave.
+2. **The hardest hits are short:** 3 to 6 frames, blurred. What makes one land is the still stretch before it. Many of the films do it in one frame; here that reads as a jump.
+3. **A landing gets a rest.** The thing keeps its place and its shape while it is looked at, and the words with it. A rest is for reading, not for waiting: ten of the 22 films we timed stand completely still for over three seconds in total; on a phone those are the seconds in which people leave.
 
 ## Curves
 
@@ -34,7 +34,7 @@ From breakdowns, checked on frames for the moves that mattered most. Use them to
 
 | Move | Frames | Notes |
 | --- | --- | --- |
-| Type in, by cut | 0 | The most common. One word every 3 to 15 frames |
+| Type in, by cut | 0 | The most common. The whole line at once, or a word on each beat |
 | Type in, rising | 9 a word, the next word 5 to 6 later | Rise of 2.5 to 3.5% H. Starts at 15 to 20% opacity, done moving by frame 4, still darkening for 8 to 10 more. A longer rise looks like a slide template |
 | Type in, from blur | 7 to 8 | |
 | Type in, typed | 20 characters a second reads as a person, 40 and up as a machine | Pause once, as if thinking |
@@ -112,8 +112,8 @@ Descriptions, not components: ready-made versions would give every film the same
 
 1. **Hidden-cut zoom (R).** Shot A scales 1.00 to 1.10 over 8 frames, gaining speed. Cut. Shot B starts 10% short of its final size and settles with `arrive`. The target stays on one point of the
    screen. *Ruined by* starting B at rest.
-2. **Still, then jump (R).** Text stands perfectly still for 45 frames. Then one frame, five times larger, aimed at the gap between two letters, on the drop. *Ruined by* easing into the jump, or by growing the text slowly while it waits: never do that ([lessons](lessons.md)).
-3. **Word, word, WORD (R).** 14% H for 12 frames, 51% for 8, 84% and hold. One-frame steps, three hits of growing weight. *Ruined by* a fourth step.
+2. **Still, then jump (R).** Text stands perfectly still for 45 frames. Then, in 4 blurred frames, five times larger, aimed at the gap between two letters, on the drop. *Ruined by* growing the text slowly while it waits: never do that ([lessons](lessons.md)).
+3. **Word, word, WORD (R).** 14% H for 12 frames, 51% for 8, 84% and hold. Each step takes 3 or 4 frames, three hits of growing size. *Ruined by* a fourth step.
 4. **The sentence edits itself (R).** The old ending rolls out of a mask in 10 frames and the new one rolls in, while the rest slides to stay centred. *Ruined by* recentring
    afterwards.
 5. **Type behind the object (B, R).** Heavy flat type, then a Blender object with alpha crossing in front of part of one letter. The strongest cheap depth there is. *Ruined by* covering a

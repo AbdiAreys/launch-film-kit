@@ -2,7 +2,7 @@
   "name": "launch-film-kit",
   "version": "0.2.0",
   "private": true,
-  "description": "Make a launch film for your product with a coding agent: motion design, real photographs, your real interface, type, a score and sound on the frame, and tools that check the result. Built on Remotion.",
+  "description": "Make a launch film for your product with a coding agent: motion design, your real interface, type, a score and sound on the frame, and tools that check the result. Built on Remotion.",
   "license": "MIT",
   "type": "module",
   "engines": {

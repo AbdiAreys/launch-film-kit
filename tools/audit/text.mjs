@@ -123,6 +123,20 @@ const dropFragments = (apps) => {
   return apps.filter((a) => !apps.some((b) => b !== a && b.words > a.words && over(a, b) && containsWords(b.text, a.text)));
 };
 
+/** How long, in seconds, a line stood in one place at one size: the longest run of neighbouring samples whose boxes agree. The room is for
+ * a reader's jitter from one sample to the next. A line that is stretched, slid or shaken has no such run, however long it is on screen. */
+export const restOf = (obs, step) => {
+  let [best, run] = [1, 1];
+  for (let i = 1; i < obs.length; i++) {
+    const [a, b] = [obs[i - 1].box, obs[i].box];
+    const placed = Math.abs(a.x + a.w / 2 - b.x - b.w / 2) < 0.006 && Math.abs(a.y + a.h / 2 - b.y - b.h / 2) < 0.006;
+    const sized = Math.abs(a.w - b.w) < 0.08 * b.w && Math.abs(a.h - b.h) < 0.12 * b.h;
+    run = placed && sized && obs[i].time - obs[i - 1].time < step * 1.5 && similarity(a.text, b.text) >= 0.8 ? run + 1 : 1;
+    best = Math.max(best, run);
+  }
+  return best * step;
+};
+
 const finishTrack = (track, step, duration) => {
   const obs = track.obs;
   const lengths = obs.map((o) => compactText(o.box.text).length);
@@ -146,12 +160,13 @@ const finishTrack = (track, step, duration) => {
     height: round(median(complete.map((o) => o.box.h)) ?? 0),
     contrast: contrasts.length ? round(median(contrasts), 2) : null,
     words: wordCount(text),
+    rest: round(Math.min(restOf(complete, step), to - from)),
     _seenFrom: obs[0].time,
   };
 };
 
 /**
- * Join OCR frames into appearances {text, from, to, height, contrast, words}. Frames are [{time, items: [{text, x, y,
+ * Join OCR frames into appearances {text, from, to, height, contrast, words, rest}. Frames are [{time, items: [{text, x, y,
  * w, h, contrast}]}] with boxes as fractions of the frame. `to` is the end of the last sample that showed the text.
  * Typed text that grows is one appearance, timed from the sample where the complete string first appeared.
  */
@@ -231,6 +246,8 @@ const shotAt = (shots, time) => {
  * - warn when the largest text of a moment is complete on screen for under 70% of 0.3 s + 0.25 s a word (one word
  *   held 0.25 s is enough); a line that lives inside a stretch the film declares ([{from, to, why}] in seconds) is a
  *   note that carries the reason;
+ * - warn when a sentence (4 words or more, over 7% of the height) is on screen and never stands still for that long; three of
+ *   them is an error, because then the words are what the film animates;
  * - warn on contrast under 3:1 for text over 4% height, under 4.5:1 otherwise.
  */
 export const textFindings = (appearances, {shots = [], declared = []} = {}) => {
@@ -302,6 +319,34 @@ export const textFindings = (appearances, {shots = [], declared = []} = {}) => {
     }
   }
 
+  const restless = [];
+  for (const app of apps) {
+    if (app.words < 4 || app.height < 0.07 || app.rest === undefined) continue;
+    const needed = base.timeFactor * (0.3 + 0.25 * app.words);
+    if (app.rest >= needed - 1e-9) continue;
+    if (declared.some((d) => d.from <= app.from + 1e-3 && d.to >= app.to - 1 / 6 - 1e-3)) continue;
+    // a sentence that is being bent reads differently in every sample: it is still one sentence
+    if (restless.some((r) => Math.abs(r.from - app.from) < 2 && similarity(r.text, app.text) >= 0.5)) continue;
+    restless.push(app);
+    if (app.to - app.from < needed - 1e-9) continue; // too short is said above
+    out.push({
+      level: 'info', // a third of the studied films have one: look at it, do not count it
+      time: app.from,
+      rule: 'text-rest',
+      msg: `Text "${app.text}" stands still for ${app.rest.toFixed(2)} s; it needs ${needed.toFixed(2)} s to read. Let it arrive once and stand; move the thing beside it.`,
+    });
+  }
+  const seconds = Math.max(0, ...apps.map((a) => a.to), ...(shots ?? []).map((s) => s.to));
+  const rate = seconds ? (restless.length * 60) / seconds : 0;
+  if (restless.length >= 3 && rate > RESTLESS.warn) {
+    out.push({
+      level: rate > RESTLESS.error ? 'error' : 'warn',
+      time: restless[0].from,
+      rule: 'words-never-rest',
+      msg: `${restless.length} sentences never stand still long enough to read, ${Math.round(rate)} a minute; nine of ten studied films have ${RESTLESS.warn} or fewer (${restless.slice(0, 3).map((a) => `"${a.text}"`).join(', ')}). Words arrive once and stand; the things move.`,
+    });
+  }
+
   for (const app of apps) {
     // small print beside larger text is counted in one line above, not warned for contrast either
     if (!isLargestAtSomeMoment(app, apps)) continue;
@@ -317,5 +362,39 @@ export const textFindings = (appearances, {shots = [], declared = []} = {}) => {
       });
     }
   }
+  return out;
+};
+
+/** What nine of ten studied films stay under. */
+export const LOOK_MAX = {bold: 0.4, boxes: 0.02};
+
+/** Large sentences a minute that never stand still long enough to read: nine of ten of the 82 studied films stay under the first, 19 of 20 under the second. */
+export const RESTLESS = {warn: 7.5, error: 12};
+
+/** Letters this thick are bold: regular is near 0.12 of a letter's height, medium 0.15, bold 0.2. */
+export const BOLD = 0.19;
+
+/**
+ * How a film's largest letters and flat boxes compare with the studied films (docs/craft-look.md#measured has the numbers). For each
+ * sample, the tallest line with four letters or more; for each sample, the pale rectangles with nothing in them.
+ * {stroke: middle thickness, bold: share of the samples that is bold, boxes: share of the film with a pale box}.
+ */
+export const lookOf = (frames) => {
+  const lines = (frames ?? []).map((f) => (f.items ?? []).filter((b) => b.stroke && b.h > 0.04 && compactText(b.text).replace(/[^\p{L}]/gu, '').length >= 4).sort((a, b) => b.h - a.h)[0]).filter(Boolean);
+  const boxed = (frames ?? []).filter((f) => (f.panels ?? []).filter((q) => q.l > 0.9 && q.flat > 0.97).reduce((s, q) => s + q.a, 0) > 0.03);
+  return {
+    stroke: lines.length > 5 ? round(median(lines.map((b) => b.stroke))) : null,
+    bold: lines.length > 5 ? round(lines.filter((b) => b.stroke > BOLD).length / lines.length) : null,
+    boxes: frames?.length ? round(boxed.length / frames.length) : null,
+    boxedAt: boxed[0]?.time ?? null,
+  };
+};
+
+export const lookFindings = (frames, max = LOOK_MAX) => {
+  const {bold, boxes, boxedAt} = lookOf(frames);
+  const pc = (v) => `${Math.round(v * 100)}%`;
+  const out = [];
+  if (bold > max.bold) out.push({level: 'warn', time: null, rule: 'type-bold', msg: `The largest words are bold ${pc(bold)} of the time; in nine of ten studied films it is under ${pc(max.bold)}. Use regular or medium, and make the line larger where it matters.`});
+  if (boxes > max.boxes) out.push({level: 'warn', time: boxedAt, rule: 'plain-box', msg: `A pale box with nothing in it is on screen ${pc(boxes)} of the time; in nine of ten studied films it is under ${pc(max.boxes)}. Put the real part of the product there, the thing itself drawn, or bare ground.`});
   return out;
 };

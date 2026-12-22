@@ -11,16 +11,31 @@ and nothing about how yours should look. Read it before the first shot, and agai
 | When | What has happened by then |
 | --- | --- |
 | Frame 1 | Something large is already moving, in strong colour or strong light. No fade in, no logo, no empty ground |
-| Second 2 | The viewer knows what the product does, because a person has asked for something and it is being made. Works muted |
+| Second 2 | The viewer knows what the product does, because somebody is using it, or already has what it gives. Works muted |
 | Second 3 | The first thing has turned into something else |
-| Every second after | Something new: the thing acts, the ground changes, the next thing arrives. Nobody waits |
+| After that | Burst, rest, burst. In a burst the thing acts, the ground changes, the next thing arrives. In a rest one line is read |
 | Every 4 to 6 seconds | A new place, unlike the one before it. In the colour look it has its own ground, light and instruments. In the tech look the grounds are few ([tech](tech.md#what-it-is-made-of)), so the place is another object, another part of the screen or another state, on one of them |
 | Two thirds in | The biggest change in the film, after a hole in the music |
-| Before the end | The product's own part in all this, plainly: everything the viewer saw, being made |
-| Last 3 seconds | The name, what it is in about five words, where to get it. Moving until the last frame, with the last note under it. Nothing comes after |
+| Before the end | The product, large, finishing the job, held until it is read |
+| Last 3 seconds | The name, what it is in about five words, where to get it. It lands, and stands while the last note rings. Nothing comes after |
 
 **A launch film sells one thing.** Motion is how it says it. Take any five seconds: do they show something a person gets
 with this product, or what it does for them? A beautiful section that could advertise something else is cut, however long it took.
+
+## What carries it
+
+**Motion design.** We went through 80 recent launch films that did well, twelve frames of each. In 52 of them type, the interface and flat or drawn graphics carry the film.
+Photographs or footage carry 24, and in about half of those they show the product or what it makes. A rendered object carries 4. (Counted by eye.)
+
+| | How much | When |
+| --- | --- | --- |
+| The product's own screen and parts, letters, shapes, lines, charts, light, colour | The film | Always. [What can act](parts.md#what-can-act) |
+| A photograph | None, or one or two places | It is the product, what the product makes, or the one real thing the idea is about. A film about the hours of a day may be made of skies |
+| A render | None, or a second or two | It lets something move in a way flat cannot, it is lit and textured, and the frame is better for it than without |
+
+- **The test for both:** take it out. If the film still says the same, it was decoration, and it stays out. A stock picture of a desk, a city or a server room fails this every time.
+- **Never fetch a picture because a frame looks empty.** Make the thing larger, give it a move, or let the ground be empty on purpose.
+- **Flat is not plain.** It has depth from size, overlap, light and shadow, a camera that lands, a colour that arrives with a reason. It fails when nothing on it can be named.
 
 ## In numbers
 
@@ -28,35 +43,47 @@ with this product, or what it does for them? A beautiful section that could adve
 
 | | Colour look | Tech look | The example (colour) | Twelve tech launches, the middle one |
 | --- | --- | --- | --- | --- |
-| Movement in the first 1.5 s | 10 or more | 8 or more | 22 | 2.1 |
-| Movement, whole film | 14 or more | 8 or more | 27 | 8.7 |
+| Movement in the first 1.5 s | 10 or more | 4 or more | 22 | 2.1 |
+| Movement, whole film | 14 or more | 5 or more | 27 | 8.7 |
 | Longest wait for something new | 4 s or less | 4 s or less | 3.1 s | 7 s |
-| Time standing still | 10% or less | 10% or less | 0.5% | 13% |
+| Time standing still | 15.5% or less | 15.5% or less | 0.5% | 13% |
 | Changes of ground in 30 s | 7 or more | 2 or more | 11 | 2.3 |
 | Strong colour, average over the film | 30% or more | 25% or less | 61% | 3% |
 | Dark to light over the film | 0.35 or more | 0.25 or more | 0.53 | 0.52 |
 
-Both looks are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
+These floors find a dead film. Above them, more movement is not better. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 
-**Never add something to reach a number.** An extra message, row or card to fill a still moment is noise. Make what is there move with a
-purpose, or shorten the hold. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
+**Never add something to reach a number.** An extra message, row or card to fill a still moment is noise. Shorten the hold, and never
+set the words moving to fill it. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
 
 ## Fast and still clear
 
-- **Fast is many changes, not short words.** A line that matters stays 1.2 s or more, and one that answers something 1.5 s. The picture changes round it.
-- **One thing leads at a time.** The rest keeps a small life of its own.
+- **Things move, sentences stand.** Fast is many changes, not restless words. A line arrives once and then stands whole and still: 1.2 s or more when it matters,
+  1.5 s when it answers something. One thing acts beside it. Two lines never ask to be read at once. A word may stretch or jump once in a film, when that is what it means.
+- **One thing leads at a time.** Everything else holds still, so the move is seen.
 - **Nothing covers the words,** at any frame: not the thing they are about, not an edge going past while they are being read.
 - **Vary the move.** Push, turn over, open, pour, grow, swap ([ways](chains.md#ways-one-thing-becomes-another)).
 - **Every boundary moves.** `npm run smooth` lists the frames where the picture jumps and the stretches where nothing moves. Fix them all. A wide front
   or a fast turn is on the list too: look at those, slow down the ones that strobe, and [declare](08-review-loop.md#a-jump-that-is-meant) the ones that are meant.
-- **Neighbours differ.** Dark beside light, a photograph beside flat letters, close beside far. Two places in a row at the same
+- **Neighbours differ.** Dark beside light, one huge word beside a full screen, close beside far. Two places in a row at the same
   brightness, made of the same stuff, read as one long shot.
+
+## The frame at rest
+
+Stop the film wherever it rests. That frame is a picture somebody would keep.
+
+- **One leader:** the largest or the brightest thing, and the eye goes there first. What supports it is clearly smaller.
+- **Clear ground round it.** The words have a side of their own, never a busy part of the picture.
+- **Things line up.** The line and the thing share an edge, a centre or a baseline, and the margins agree.
+- **No plain boxes.** An empty rectangle, a white panel or a blank card is a hole. Put the real part of the product there, the thing itself drawn, or bare ground.
+- **No stock devices.** No stamps, stickers or labels at a tilt, no run of full-screen numbers, no three screens in a row, no glow behind everything.
+- **The next rest is built differently:** left, centred, very close, filling the frame.
 
 ## Depth
 
-3D is a short accent that lets something move in a way it otherwise could not: a slice that turns, a can that opens. It has a real
-texture and stands on a flat, strong colour or in a real place. It is never the subject for more than about four seconds in a row, and
-never a plain-coloured shape. If a section starts to look like an advertisement for the 3D itself, replace it.
+Depth comes first from flat things: one in front of another, a shadow that follows one light, a plane that tilts as the camera passes, layers that come apart. Rendered 3D is a short
+accent on top of that, [when it earns it](#what-carries-it). It is never the subject for more than about four seconds in a row, and never a plain-coloured shape. If a section starts to
+look like an advertisement for the 3D itself, replace it.
 
 The product's own screen is filmed like a thing: very close, one action, the control large enough to press with a thumb. A whole
 dashboard, flat and centred, is a slide.
@@ -66,7 +93,7 @@ dashboard, flat and centred, is a slide.
 - One tune from frame 1 to the last, played on real instruments. Each place has its own.
 - Plan the bass and the drums place by place: where they are, and where they leave. Take them out before the biggest change and
   bring them back on it. A film at one level from start to finish has no peak.
-- The end has a last note. No silent, frozen tail.
+- The end has a last note, and no silence after it.
 - When the owner likes the music, it stays when the picture changes. Fit the picture to it, or ask.
 
 ## Show it early

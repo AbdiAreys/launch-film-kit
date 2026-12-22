@@ -47,20 +47,34 @@ const paints = (el: Element, x: number, y: number) => {
   return el instanceof HTMLElement && !clear(s.backgroundColor);
 };
 
+/** The box round several shapes. */
+const around = (els: Element[]) => {
+  const all = els.map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0);
+  const [left, top] = [Math.min(...all.map((b) => b.left)), Math.min(...all.map((b) => b.top))];
+  const [right, bottom] = [Math.max(...all.map((b) => b.right)), Math.max(...all.map((b) => b.bottom))];
+  return all.length ? new DOMRect(left, top, right - left, bottom - top) : new DOMRect();
+};
+
 export const readWords = (root: ParentNode = document): Word[] => {
   const out: Word[] = [];
   for (const el of root.querySelectorAll('*')) {
+    // letters drawn as shapes (docs/parts.md) say which word they are
+    const drawn = el.getAttribute('data-word');
     const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent?.trim());
-    if (!own.length || /^(STYLE|SCRIPT|NOSCRIPT|TITLE)$/i.test(el.tagName)) continue;
+    if ((!own.length && !drawn) || /^(STYLE|SCRIPT|NOSCRIPT|TITLE)$/i.test(el.tagName)) continue;
     const style = getComputedStyle(el);
     if (clear(style.color) || seen(el) < 0.5) continue;
+    const label = drawn || (el.textContent ?? '');
     const range = document.createRange();
-    range.setStartBefore(own[0]);
-    range.setEndAfter(own[own.length - 1]);
-    const r = el instanceof SVGElement ? el.getBoundingClientRect() : range.getBoundingClientRect();
+    if (own.length) {
+      range.setStartBefore(own[0]);
+      range.setEndAfter(own[own.length - 1]);
+    }
+    const r = drawn ? around([...el.querySelectorAll('path')]) : el instanceof SVGElement ? el.getBoundingClientRect() : range.getBoundingClientRect();
     if (r.width < 4 || r.height < 14) continue;
-    // a line's box is taller than its letters
-    const [x0, x1, y0, y1] = [r.left, r.right, r.top + r.height * 0.22, r.bottom - r.height * 0.22];
+    // a line's box is taller than its letters; drawn letters fill theirs
+    const air = drawn ? 0 : 0.22;
+    const [x0, x1, y0, y1] = [r.left, r.right, r.top + r.height * air, r.bottom - r.height * air];
     if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
     const faults: string[] = [];
     if (x0 < -6 || x1 > W + 6 || y0 < -6 || y1 > H + 6) faults.push('is cut off by the edge of the frame');
@@ -84,7 +98,7 @@ export const readWords = (root: ParentNode = document): Word[] => {
     for (const [x, y] of points) {
       for (const top of document.elementsFromPoint(x, y)) {
         if (top === el || el.contains(top) || top.contains(el)) break;
-        if (top.textContent?.includes(el.textContent ?? '')) break;
+        if (!drawn && top.textContent?.includes(el.textContent ?? '')) break;
         if (paints(top, x, y) && seen(top) > 0.6) {
           hidden += 1;
           break;
@@ -92,7 +106,7 @@ export const readWords = (root: ParentNode = document): Word[] => {
       }
     }
     if (points.length && hidden / points.length >= 0.4) faults.push('is covered by something in front of it');
-    out.push({text: (el.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], faults});
+    out.push({text: label.trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], faults});
   }
   return out;
 };

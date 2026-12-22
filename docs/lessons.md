@@ -53,10 +53,11 @@ size that is at least three times the quiet one.
 
 **A film with no subject scored 3 out of 10, and the cure was worse.** One example was flat colour, rectangles and good type, and nothing to look at. The rule written after it said every film needs a material.
 Five films then computed one: sand, sea, cloth, paper, a darkroom, all in shaders. The owner said they looked like edited videos from 2012. What the 10 out of 10 film had was not a material. It was 22 real photographs, on
-a plain ground, in one simple shape that moved. Rules: clean ground, real photographs found online, motion design, a few things lit well, and never simulate ([worlds](worlds.md)).
+a plain ground, in one simple shape that moved. Rules: clean ground, motion design, a real photograph
+where the idea is one, and never simulate ([worlds](worlds.md)).
 
 **The film the owner was proud of was the one that took longest to dress.** Twenty-four skies were found, graded into one day and given a font from each city before
-any shot was built. The owner asked for that from every film: gather, take care, and let the brand be felt. Rule: the photographs and the first still come first and get the most time;
+any shot was built. The owner asked for that from every film: gather, take care, and let the brand be felt. Rule: the first still comes first and gets the most time;
 a film made by recolouring another is thrown away.
 
 **Nobody could tell what the marks were.** Small dashes flew into three clock times. They were meant to be notifications, and
@@ -87,8 +88,17 @@ such words now, and every place gets looked at at full size, at rest, with its w
 **The last card was a name on half a frame.** The other half was empty, and the film ended weaker than it began. Rule: the end card is a picture too. What
 the film was about is still there, under or around the name.
 
-**The slow part was the part people would leave in.** Half the film was fast and colourful and half was admired and slow. Rule: something new
-every second, all the way through, and the first two seconds are the fastest.
+**The slow part was the part people would leave in.** Half the film was fast and colourful and half was admired and slow. Rule: a burst in
+every place, and the first two seconds are the fastest.
+
+**Then every word danced.** A test film for a voice product stretched each word while it was being said, for up to three and a half seconds without a rest. It met every
+number, and nobody could read it. The kit had asked for movement on every frame, and letters are the cheapest thing to move. Rule: things move, sentences stand.
+
+**Thick letters and white boxes.** The starter film set every line in bold and carried one blank white card through every cut, so the films made from it did too. Rule: a
+placeholder must look like one. Regular or medium letters, and a picture where the box was.
+
+**Then every film was made of stock pictures.** Hourfold's skies were right for Hourfold, so this kit told every film to start from a photograph, and to render what it could not find. Films for
+software came back with server rooms and desks. The owner: photographs and renders "too central". In 52 of 80 good launch films neither carries the film. Rule: motion design carries it, and a picture has to [pass a test](level.md#what-carries-it).
 
 ## Sound
 

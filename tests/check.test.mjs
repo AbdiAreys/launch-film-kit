@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -147,7 +147,7 @@ test('imitated materials: flags imports and calls of material and weather effect
   assert.equal(f.length, 1);
   assert.equal(f[0].level, 'warn');
   assert.equal(f[0].rule, 'imitated-material');
-  assert.equal(f[0].msg, 'films/x/shots/A.tsx: paper imitates a material or weather. Put a frame of it beside a photograph of the real thing; if it loses, use the photograph, or a scanned surface in Blender (docs/worlds.md).');
+  assert.equal(f[0].msg, 'films/x/shots/A.tsx: paper imitates a material or weather. Imitations look dated beside the real thing. Draw the idea flat instead, as a line, a shape or a field that moves (docs/parts.md).');
 
   const mainEntry = `import {filmBurn as burn, noise} from '@remotion/effects';\nburn({});\nnoise();`;
   const m = effectFindings({'films/x/shots/B.tsx': mainEntry});
@@ -177,4 +177,16 @@ test('imitated materials: allowed print treatments, Print, comments and other pa
   assert.deepEqual(effectFindings({'films/x/shots/Ok.tsx': ok}), []);
   assert.deepEqual(effectFindings({}), []);
   assert.deepEqual(effectFindings({'a.tsx': `import {halftoneLinearGradient, linearGradientTint, gridlines} from '@remotion/effects';`}), []);
+});
+
+test('brief: the lines that make a film this company\'s own are asked for while they are empty', () => {
+  const brief = '**Look:** tech\n\n**Brand colours:** #0B1026\n**Brand typeface:** \n**Key picture:**\n**Only ours:** the night desk\n';
+  assert.equal(briefField(brief, 'Brand colours'), '#0B1026');
+  assert.equal(briefField(brief, 'Brand typeface'), '');
+  assert.equal(briefField(brief, 'Tempo'), null);
+  const [one] = briefFindings(brief);
+  assert.equal(one.level, 'warn');
+  assert.match(one.msg, /brand typeface, key picture\./);
+  assert.deepEqual(briefFindings('**Look:** tech\n'), [], 'a brief from before these lines');
+  assert.equal(briefFindings(fs.readFileSync('templates/film/brief.md', 'utf8')).length, 1, 'the empty template is asked');
 });

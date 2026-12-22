@@ -3,7 +3,7 @@
   "name": "launch-film-kit",
   "displayName": "Launch Film Kit",
   "version": "0.2.0",
-  "description": "Make a launch film for your product with a coding agent: motion design, real photographs, your real interface, type, a score and sound on the frame, and tools that check the result. Built on Remotion.",
+  "description": "Make a launch film for your product with a coding agent: motion design, your real interface, type, a score and sound on the frame, and tools that check the result. Built on Remotion.",
   "author": {
     "name": "AbdiAreys",
     "url": "https://github.com/AbdiAreys"
@@ -19,7 +19,7 @@
     "product-video",
     "sound-design",
     "typography",
-    "photography"
+    "motion-graphics"
   ],
   "skills": "./.agents/skills/"
 }

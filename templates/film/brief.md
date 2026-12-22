@@ -23,6 +23,14 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 "tech": near-black or near-white, one signal colour, the real screen filmed close (`docs/tech.md`). For software, AI, developer tools and hardware. "colour": many strong
 grounds, for things people eat, wear, play or give. Choose from the product.
 
+**Brand colours:** 
+**Brand typeface:** 
+**Key picture:** 
+**Only ours:** 
+
+The colours and letters of the product's own site (`npm run capture -- look <address>`), the one image it is known by with the name covered (`docs/brand.md`), and what a
+rival could not show or say. "none yet" is an answer for the first two.
+
 **Code on screen:** no
 
 It becomes "yes" only when the people the film is for write code.
@@ -35,7 +43,8 @@ Word for word, each with who said it. Nothing else is claimed.
 
 ## What the film shows
 
-Six to ten specific things somebody will have with this product. Things that could be photographed, not features.
+Six to ten specific things somebody will have with this product. Things a child could name, not features: a message, a light that goes green, a line on a chart.
+Motion design carries the film. Name a photograph or a render here only with the reason the film needs it (`docs/level.md`).
 
 1.
 

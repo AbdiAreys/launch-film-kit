@@ -1,52 +1,38 @@
 # Parts: moves you can build on
 
 The moves in [the example film](../films/press/README.md) that kept working, as shared code with no look. Each one is a way for *your*
-thing to act. Pick the ones your chain asks for: two or three in a film, never the same one twice, and always with your own
-colours, letters and pictures. A film that uses them the way the example does is a copy.
+thing to act. Use one only when your product already behaves that way: two or three in a film at most, never the same one twice, and always
+with your own colours, letters and pictures. A film that uses them the way the example does is a copy.
+
+## What can act
+
+A flat film has a cast, and each of these can carry a place with no photograph and no 3D. Every one is in the films we studied. Pick two or three that your product already has.
+
+| | What it does | It fails when |
+| --- | --- | --- |
+| **One real part of the screen** | Leaves its window and stands alone, very large: the button, the row, the message, the toggle. Pressed, it changes the whole frame | It is a made-up card with grey bars |
+| **The cursor, or the caret** | Is the person. It arrives, points, drags, draws a line, becomes the full stop | It wanders |
+| **A line** | Draws a route, a plot, a waveform, a horizon. Bends, goes flat, underlines the name | It is there to decorate |
+| **A field of the same thing** | A hundred cells, rows or dots. One is different, and the change spreads out from it | They all twinkle |
+| **A word that holds a picture** | A sentence with a real icon, a key or a tiny screen in place of a word | Every line has one |
+| **A shape from the mark** | Its cut, its angle, its curve becomes the mask, the wipe, the grid | It could be any circle |
+| **Layers coming apart** | A screen lifts into the planes it is made of, each named, and closes again | Three of them float in a row |
+| **Light** | Falls on the thing that matters and leaves the rest. A state changes and the light changes with it | It is a glow behind everything |
+| **Scale** | From inside one pixel to the whole, or from the whole into one word, and it lands | It creeps |
+
+## Shared code
 
 | Part | Use it when | File |
 | --- | --- | --- |
-| [Letters that take the room they are given](#letters-that-take-the-room-they-are-given) | the name or the claim can act out what it says | `stretch.ts` |
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
-| [A front that makes it real](#a-front-that-makes-it-real) | the flat version becomes the photograph or the product | `Reveal.tsx` |
+| [A front that makes it real](#a-front-that-makes-it-real) | the drawing becomes the working product, or one state becomes the next | `Reveal.tsx` |
+| [Letters that take the room they are given](#letters-that-take-the-room-they-are-given) | one word, once in the film, acts out what it says | `stretch.ts` |
 | [Letters as windows](#letters-as-windows) | one word has to carry a moving picture | `stretch.ts` |
 | [The film shows its own shots](#the-film-shows-its-own-shots) | the product makes things, and you want them all at once | `Reveal.tsx` |
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
-
-## Letters that take the room they are given
-
-Real letters from a variable font, redrawn at any width and weight, so a word fills any box and its strokes stay true. Nothing
-is scaled. The word can swell, be pulled, get tall by getting narrow, or make room for the next one.
-
-```sh
-npm run fonts -- stretch acme "Everything these letters say."
-```
-
-```tsx
-import {type StretchFont, letterPath, share} from '../../../src/engine/stretch';
-import letters from '../letters.json';
-const FONT = letters as StretchFont;
-
-// each letter's share of the line; the one that is plucked takes room and the others give it up
-const word = 'acme';
-const parts = share([...word].map((_, i) => 1 + 2 * pluck(f, E.land + 3 * i)), 60, W - 120);
-<svg width={W} height={H}>
-  {[...word].map((ch, i) => (
-    <path key={i} fill={C.ink} d={letterPath(FONT, ch, {x: parts[i].at + 8, y: 200, w: parts[i].size - 16, h: 680}, 500 + 400 * pluck(f, E.land + 3 * i))} />
-  ))}
-</svg>
-```
-
-- This is an option, not the house style. The starter film does not use it.
-- Without `uv`, copy `assets/fonts/starter/letters.json` to `films/acme/`: every letter of Anybody, ready drawn. Credit it like any font.
-- Draw the letters from the film's own voice when it goes from narrow to wide (`width` in `assets/fonts/catalog.json`). `npm run check` warns when the
-  two are different designs; `--why "..."` says it is meant.
-- `of` is how tall the box is in font units: `FONT.cap` for capitals, so they fill it. Leave it out when there is lower case.
-- A box wider than twice its height turns an l or an i into a block. Make the word narrower as it gets taller.
-- It is for a word somebody should remember, not for sentences to read.
 
 ## Things that push each other
 
@@ -83,17 +69,50 @@ const [from, to] = [along(letterPoints(FONT, 'O', box, 700), 140), headset.all a
 ## A front that makes it real
 
 `<Reveal p={0..1}>` brings its children in behind a moving edge (`straight`, `chevron`, `slant`, `roll`) from any side, with bands of flat
-colour running ahead. The two pictures are lined up first, so what the edge passes over is the same thing made real: a drawing
-and the photograph, a wireframe and the product, summer and winter.
+colour running ahead. The two pictures are lined up first, so what the edge passes over is the same thing changed: a wireframe
+and the product, before and after, night and day.
 
 ```tsx
-<Drawing />
+<Wireframe />
 <Reveal p={ramp(f, E.real, E.real + 20)} shape="slant" from="left" slope={0.3} bands={[C.hot, C.sun]}>
-  <Photo name="headset" w={W} h={H} />
+  <Dashboard f={f} />
 </Reveal>
 ```
 
 Take the slope of the edge from something in the picture, such as the side of the letter or the angle of the mark. Use two bands at most, in colours of the shot before.
+
+## Letters that take the room they are given
+
+**One word, one moment in the film, and it ends at rest in its true shape. Never a sentence:** a line that stretches while it is read is not read.
+
+Real letters from a variable font, redrawn at any width and weight, so a word fills any box and its strokes stay true. Nothing
+is scaled. The word can swell, be pulled, get tall by getting narrow, or make room for the next one.
+
+```sh
+npm run fonts -- stretch acme "Everything these letters say."
+```
+
+```tsx
+import {type StretchFont, letterPath, share} from '../../../src/engine/stretch';
+import letters from '../letters.json';
+const FONT = letters as StretchFont;
+
+// each letter's share of the line; the one that is plucked takes room and the others give it up
+const word = 'acme';
+const parts = share([...word].map((_, i) => 1 + 2 * pluck(f, E.land + 3 * i)), 60, W - 120);
+<svg width={W} height={H} data-word={word}>
+  {[...word].map((ch, i) => (
+    <path key={i} fill={C.ink} d={letterPath(FONT, ch, {x: parts[i].at + 8, y: 200, w: parts[i].size - 16, h: 680}, 500 + 400 * pluck(f, E.land + 3 * i))} />
+  ))}
+</svg>
+```
+
+- `data-word` tells the checks that these shapes are a word. Without it they cannot see it.
+- Without `uv`, copy `assets/fonts/starter/letters.json` to `films/acme/`: every letter of Anybody, ready drawn. Credit it like any font.
+- Draw the letters from the film's own voice when it goes from narrow to wide (`width` in `assets/fonts/catalog.json`). `npm run check` warns when the
+  two are different designs; `--why "..."` says it is meant.
+- `of` is how tall the box is in font units: `FONT.cap` for capitals, so they fill it. Leave it out when there is lower case.
+- A box wider than twice its height turns an l or an i into a block. Make the word narrower as it gets taller.
 
 ## Letters as windows
 
@@ -119,8 +138,6 @@ the viewer has just seen each one full size. Show the parts moving, never a wall
 after the last one, and add it to a size or a weight. The row is played instead of appearing. In the score, give the instrument the same
 frames (`on` in `score.json`), so the notes are what the picture plucks.
 
-A small wave that never stops (`Math.sin` with a place in the row as its phase) keeps a word alive while it is being read.
-
 ## An open shutter
 
 `<Shutter when={[[36, 50]]}>` draws the fast stretches as a camera would. Put it round every flat shot in which something crosses more
@@ -128,6 +145,5 @@ than about 3% of the frame in one frame. Without it fast flat motion stutters, a
 
 ## What none of them replace
 
-- Something real to look at. These are for the changes. The things are photographs, your product, or renders with a
-  real texture ([worlds](worlds.md)).
+- Something to look at that people can name. These are for the changes. The things are your product and [what can act](#what-can-act).
 - A reason. "The A is the mountain" works because the next thing is a mountain.

@@ -9,7 +9,7 @@ Leave it empty unless you use that.)
 `npm run new -- <film>` makes it. Fill in the answers, the six to ten things and ten chains ([chains](chains.md)). Then, for the chain
 you chose, one line for each place in the film:
 
-| Seconds | The thing, and what it does | What the viewer learns about the product | Ground and ink | Light or dark | Made of | Turns into the next by | Instruments, bass in or out |
+| Seconds | The thing, and what it does | What the viewer learns about the product | Ground and ink | Fast or quiet, and the line it rests on | Made of | Turns into the next by | Instruments, bass in or out |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Read the third column on its own, top to bottom. It should be the sales pitch. An empty box there is a section to cut.

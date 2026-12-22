@@ -7,15 +7,18 @@
 Decodes the video at 1280 wide with ffmpeg, samples at --fps (6 by default), runs RapidOCR on each sample, and skips
 OCR when a frame is nearly identical to the last frame read. Every box is written as fractions of the frame, with the
 WCAG contrast between its text and ground estimated inside the box by a two-cluster split of luminance (text is the
-smaller cluster). Boxes under 0.6 confidence are dropped.
+smaller cluster). Boxes under 0.6 confidence are dropped. Large letters get their thickness, and every frame its flat
+rectangles.
 
   uv run tools/audit/ocr.py out/hourfold/demo.mp4 --fps 6 --json out/audit/hourfold/ocr.json
 """
+
 import argparse
 import json
 import subprocess
 from pathlib import Path
 
+import cv2
 import numpy as np
 from rapidocr_onnxruntime import RapidOCR
 
@@ -80,6 +83,63 @@ def box_contrast(arr, x0, y0, x1, y1):
     return min(21.0, (lighter + 0.05) / (darker + 0.05))
 
 
+def stroke(arr, it):
+    """How thick the letters are: the middle stroke as a share of the tallest letter. Regular is near 0.12, medium 0.15, bold 0.2."""
+    H, W = arr.shape[:2]
+    x0, x1 = int(it['x'] * W), int((it['x'] + it['w']) * W)
+    y0, y1 = int(it['y'] * H), int((it['y'] + it['h']) * H)
+    c = arr[max(0, y0) : y1, max(0, x0) : x1]
+    if c.shape[0] < 24 or c.shape[1] < 24:
+        return None
+    k = max(1, round(160 / c.shape[0]))
+    g = cv2.cvtColor(c, cv2.COLOR_RGB2GRAY)
+    g = cv2.resize(g, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+    _, m = cv2.threshold(g, 0, 1, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    if m.mean() > 0.5:
+        m = 1 - m
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8))
+    big = [i for i in range(1, n) if st[i, 3] > 0.35 * m.shape[0] and st[i, 2] < 0.9 * m.shape[1] or n == 2]
+    if not big:
+        return None
+    cap = np.percentile([st[i, 3] for i in big], 90)
+    mm = np.isin(lab, big).astype(np.uint8)
+    d = cv2.distanceTransform(cv2.copyMakeBorder(mm, 2, 2, 2, 2, cv2.BORDER_CONSTANT), cv2.DIST_L2, 5)
+    ridge = d[(d >= cv2.dilate(d, np.ones((3, 3)))) & (d > 1)]
+    return round(float(2 * np.median(ridge) / cap), 3) if ridge.size > 20 else None
+
+
+def panels(arr):
+    """Flat rectangles standing on something else: the share of the frame, how light, how much of the inside is one flat colour."""
+    s = cv2.resize(arr, (320, max(2, round(320 * arr.shape[0] / arr.shape[1]))), interpolation=cv2.INTER_AREA)
+    H, W = s.shape[:2]
+    out = []
+    q = cv2.cvtColor(s, cv2.COLOR_RGB2LAB).astype(np.int16)
+    seen = np.zeros((H, W), np.uint8)
+    key = (q[..., 0] // 8) * 4096 + (q[..., 1] // 8) * 64 + (q[..., 2] // 8)
+    for v, c in sorted(zip(*np.unique(key, return_counts=True)), key=lambda t: -t[1])[:6]:
+        if c < 0.02 * H * W:
+            break
+        m = (np.abs(q - q[key == v].mean(0)).max(-1) < 7).astype(np.uint8)
+        for ct in cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
+            x, y, w, h = cv2.boundingRect(ct)
+            a = w * h / (W * H)
+            if not 0.03 < a < 0.7 or cv2.contourArea(ct) < 0.93 * (w - 1) * (h - 1):
+                continue
+            if (x <= 1) + (y <= 1) + (x + w >= W - 1) + (y + h >= H - 1) >= 2:
+                continue
+            if seen[y + h // 2, x + w // 2]:
+                continue
+            seen[y : y + h, x : x + w] = 1
+            out.append(
+                {
+                    'a': round(a, 3),
+                    'l': round(float(q[key == v][:, 0].mean()) / 255, 2),
+                    'flat': round(float(m[y : y + h, x : x + w].mean()), 2),
+                }
+            )
+    return out
+
+
 def read_frame(engine, arr):
     height, width = arr.shape[:2]
     bgr = np.ascontiguousarray(arr[:, :, ::-1])
@@ -108,6 +168,8 @@ def read_frame(engine, arr):
                 'contrast': round(box_contrast(arr, x0, y0, x1, y1), 2),
             }
         )
+        if items[-1]['h'] > 0.04 and items[-1]['contrast'] > 2.5:
+            items[-1]['stroke'] = stroke(arr, items[-1])
     items.sort(key=lambda it: (round(it['y'], 2), it['x']))
     return items
 
@@ -130,6 +192,7 @@ def main():
     frames = []
     last_frame = None
     last_items = []
+    last_panels = []
     idx = 0
     while True:
         buf = proc.stdout.read(frame_bytes)
@@ -137,12 +200,12 @@ def main():
             break
         arr = np.frombuffer(buf, dtype=np.uint8).reshape(height, width, 3)
         if last_frame is not None and near_identical(last_frame, arr):
-            items = last_items
+            items, flat = last_items, last_panels
         else:
-            items = read_frame(engine, arr)
+            items, flat = read_frame(engine, arr), panels(arr)
             last_frame = arr.copy()
-            last_items = items
-        frames.append({'time': round(idx / a.fps, 4), 'items': items})
+            last_items, last_panels = items, flat
+        frames.append({'time': round(idx / a.fps, 4), 'items': items, 'panels': flat})
         idx += 1
     proc.stdout.close()
     err = proc.stderr.read().decode('utf-8', 'replace').strip()

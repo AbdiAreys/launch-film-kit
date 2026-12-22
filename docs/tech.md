@@ -4,20 +4,21 @@ For developer tools, AI, infrastructure, apps for work and hardware. `**Look:** 
 `colour`: many strong grounds, for things people eat, wear, play or give. Choose from the product and its viewers, never from habit.
 
 We measured twelve launches of this kind. In the middle one, strong colour fills **3%** of the picture. Bright grounds are the quickest way to make a serious product look
-like a snack. Everything else in [the level](level.md) still holds: moving on frame 1, clear by second 2, something new every second, no bare cuts.
+like a snack. Everything else in [the level](level.md) still holds: moving on frame 1, clear by second 2, no bare cuts. This page is a place to start, never a
+house style: your [key picture](brand.md) decides the material, the light and the shape.
 
 ## What it is made of
 
 1. **A ground that is a place.** Near-black with a little light falling on it from one side ([`Night`](../src/engine/tech.tsx)), or a clean near-white. Pure `#000` is a hole, and a glow
-   behind everything is a template. Two or three grounds in a film: dark, light, and one shock of the signal colour, once.
-2. **One signal colour, and it means something.** Found, failing, live, yours. It is on screen when that is true and gone when it is not. Under a tenth of any one picture, until the one
-   moment it takes all of it. (The [limit](level.md#in-numbers) for the whole film also counts the colour in your screens and photographs.) Choose it from the brand. Purple into blue is nobody's.
+   behind everything is a template. Two or three grounds in a film.
+2. **One signal colour, and it means something.** Found, failing, live, yours. It is on screen when that is true and gone when it is not. Under a tenth of any one picture. (The [limit](level.md#in-numbers) for the whole film also counts the colour in your screens.) Choose it from the brand. Purple into blue is nobody's.
 3. **The real screen, filmed like an object.** So close that letters are as tall as a hand, at an angle, sharp where something happens and falling into the dark at the edges
    ([`Filmed`](../src/engine/tech.tsx)). The camera flies from one real thing on it to the next and lands. One action at a time. Never the whole window, flat, in the middle.
-4. **Real objects on black.** A wafer, a lens, a connector, a cooling fan, a satellite dish: macro photographs with one hard light. Ask for the thing: "silicon wafer macro", "fiber optic
-   cable dark", "server rack blue light". They are the texture this look is otherwise short of.
-5. **Small, exact type.** One neutral sans or one mono with a character of its own ([the skill](../.agents/skills/set-film-type/SKILL.md)), two sizes, medium weight, set on a grid you can feel. The big moment is one
-   line across the whole frame. A phone still has to read it: [the smallest sizes](craft-motion.md#type).
+   **No screen to show? Do not invent apps.** Made-up windows are white boxes with words in them. Show what the product acts on, or the person's thing that changes: the message, the waveform, the row, the number.
+4. **One gesture that is the product.** What does it do to a thing: sort it, catch it, split it, wake it, undo it? Draw that as a move, once, large, and let it come back in every place. It is
+   worth more than any picture of an office or a server room. [What can act](parts.md#what-can-act) has the cast.
+5. **Exact type, not thick type.** One neutral sans or one mono with a character of its own ([the skill](../.agents/skills/set-film-type/SKILL.md)), two sizes, regular or medium weight, set on a grid you can feel. The big moment
+   is larger, not bolder. A phone still has to read it: [the smallest sizes](craft-motion.md#type).
 6. **One material that everything is made of.** Lamps, pixels, a line, a grid of cells. Words, pictures and numbers all turn into each other through it, and that is the film's rule
    ([chains](chains.md)).
 
@@ -29,14 +30,14 @@ In `src/engine/tech.tsx`. None has a colour, and none is a look by itself.
 | --- | --- |
 | `<Night light={[x, y]}>` | The dark that is a place. Move the light slowly behind something fast, and the room is alive |
 | `<Filmed size={[w, h]} shot={{x, y, zoom, tilt, turn, roll}}>` | Your interface as a component or a capture, filmed close. Feed `shot` from `track` or `keyed`, with the camera at rest while somebody reads |
-| `<Lamps from={[...]} to={[...]} front={sweep(f, 30, 14)}>` | A screen of lamps that shows words or photographs, and turns one into the other lamp by lamp. `spread` starts the change at a point: the click, the alarm |
+| `<Lamps from={[...]} to={[...]} front={sweep(f, 30, 14)}>` | A screen of lamps that shows words, shapes or a picture, and turns one into the other lamp by lamp. `spread` starts the change at a point: the click, the alarm |
 | `<Cells text="03:12:07">` | What a machine says: each letter has a cell and turns up in it |
 | `plot(values, box, p)` | A measurement being drawn in one ink. It gives you the last point: hang the light, the label or the next shot on it |
 
 ```tsx
-// the alarm: the photograph of the rack becomes the word, from the lamp that failed
+// the alarm: the word goes over, lamp by lamp, from the one that failed
 <Night light={[0.3 + 0.1 * Math.sin(f / 40), 0.15]}>
-  <Lamps f={f} from={[{photo: 'acme/photos/rack.jpg'}]} to={[{text: 'down', font: SAY, size: 620}]} front={spread(f, E.fail, [1310, 420])} hot={C.signal} />
+  <Lamps f={f} from={[{text: 'up', font: SAY, size: 620}]} to={[{text: 'down', font: SAY, size: 620}]} front={spread(f, E.fail, [1310, 420])} hot={C.signal} />
 </Night>
 ```
 
@@ -53,7 +54,6 @@ const [x, y, zoom, tilt, turn, roll] = track(f, [[0, 300, 200, 5, 38, -14, 8], [
 - **The line that was the alarm becomes something calm:** a horizon, a rule under the name, the edge of a door.
 - **A state changes and everything answers.** One word goes from failing to fixed, and the change runs out from it across the frame.
 - **Fast, then dead still for a beat, in the dark,** with one cursor alive. Silence is louder here than in a colourful film.
-- **The shock.** Eight seconds of near-black, then the frame is the signal colour, for one word.
 
 ## What gives it away as a template
 

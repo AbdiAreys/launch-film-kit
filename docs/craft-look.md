@@ -1,4 +1,4 @@
-# Craft: ground, colour, light and photographs
+# Craft: ground, colour and light
 
 > For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
 > most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
@@ -26,6 +26,19 @@ The standard for every film here is [the level](level.md). Three things to do be
 - **For software and AI, almost none.** Twelve such launches, measured: strong colour fills 3% of the picture in the middle one. See [tech](tech.md).
 - **Strong colour stands out.** Average saturation is 0.10 or less in 17 of the 39 films, so a colourful one is seen. Two strong colours that belong to the thing, never a rainbow.
 - An accent rarely works on both cream and black. Make two versions.
+
+## Measured
+
+82 recent launch films that did well, read six times a second. `npm run audit` compares yours with the last column.
+
+| | The middle film | Nine of ten stay under |
+| --- | --- | --- |
+| Thickness of the largest letters, as a share of their height | 0.14, which is regular to medium (bold is near 0.2) | 0.18 |
+| Time the largest words are bold | 8% | 40% |
+| Time a pale box with nothing in it is on screen | 0% | 2% |
+| Large sentences a minute that never stand still long enough to read | 1.3 | 7.4 |
+
+Text inside a moving screen counts as a sentence too, so a film full of interface sits higher in the last row.
 
 ## Light
 
@@ -61,14 +74,15 @@ and every other simulated material stay banned: `npm run check` fails a film tha
 | --- | --- |
 | One light that every shadow obeys | A glow behind a floating card |
 | Highlights held under white | White highlights on every edge |
-| One family of photographs: same light, same angle, same distance | A collage of stock pictures |
+| One part of the real product, very large | A stock picture behind a sentence |
+| Photographs, if there are any, in one family: same light, angle and distance | A collage of them |
 | One idea through every shot | A new metaphor every few seconds |
 | Particular names, dates and numbers in the interface | A dashboard too small to read |
 | Empty space around the subject | A purple to orange gradient, a neon grid floor, an android's head |
 
 ## Nine ways to put a photograph in motion
 
-The default film is made of these, type and the product. The first six are in [Hourfold](../films/hourfold/README.md), at the times listed there. **The sizes are our starting values, not measurements.** Every one is flat, and every one
+For the film whose idea is a photograph ([when that is](level.md#what-carries-it)). The first six are in [Hourfold](../films/hourfold/README.md), at the times listed there. **The sizes are our starting values, not measurements.** Every one is flat, and every one
 runs in Remotion with no render farm.
 
 1. **The strip.** Many photographs of one thing, the same width, edge to edge: hours, places, versions, orders. It reads as a chart and as a picture. Each slice is 8 to 12% of the frame's width. *Ruined by* mixed light: grade

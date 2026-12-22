@@ -11,12 +11,12 @@ average film, well described. So collect real things, ban the average, write man
 1. **Collect.** Read what the owner gave you, in their words. Then list twenty facts with a source: what people really made,
    booked, sent or fixed with this product, the name taken literally, the mark turned and cropped, one true thing about the
    person watching. Facts, not feelings.
-2. **Turn them into things.** Six to ten that could be photographed and that a child could name. "Automated incident response" is not
+2. **Turn them into things.** Six to ten that a child could name: a message, a light that goes green, a line on a chart, an object. "Automated incident response" is not
    a thing. "The phone that did not ring at 3 am" is.
 3. **Ban the obvious.** Ask an agent that has seen none of this for the launch film it would make. Strike everything on its
    list, everything an earlier film in `films/` did, and anything a rival could use without changing a word.
 4. **Write ten chains,** one line each, with [chains](../../../docs/chains.md) open. If you can, let three agents write ten
-   each under different limits: only photographs, only one object, only one colour changing.
+   each under different limits: only the product's own parts, only letters, only one line. No photographs and no 3D in any of them: add one later if the idea turns out to be one.
 5. **Pick three and write them out.** For each: what is moving on frame 1; the middle frame of every change; the picture
    people would send to a friend; how the last shot answers the first; the tune's instruments in each world; and why it
    could fail, honestly.

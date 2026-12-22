@@ -1,7 +1,8 @@
 // Score a finished film against the studied launch films, picture and sound. Pure functions only.
 
-/** The most of a film that may stand still: the middle of the studied films, which run from 4.3% to 15.5%. docs/level.md says the same. */
-export const STILL_MAX = 0.1;
+/** The most of a film that may stand still: the top of the middle half of the studied films, which runs from 4.3% to 15.5%. docs/level.md says the same.
+ * The middle tech launch stands still for 13%, because that is when its lines are read. */
+export const STILL_MAX = 0.155;
 
 /** Ordered list of the metrics bar.py measures and bar.json ranks. `worse` is the side that is a problem. `limit`
  * is a number of our own, used in place of the studied films' p75. `advice` rows are said
@@ -12,7 +13,7 @@ export const METRICS = [
     label: 'movement',
     unit: '',
     worse: 'low',
-    fix: 'More of the subjects should act: open, turn, land, change. Never answer this with a slow push or drift.',
+    fix: 'More of the things should act: open, turn, land, change. Never answer this with a slow push or drift, or with moving words.',
   },
   {
     key: 'still_share',
@@ -20,14 +21,14 @@ export const METRICS = [
     unit: '%',
     worse: 'high',
     limit: STILL_MAX,
-    fix: `At most ${STILL_MAX * 100}%. Shorten the rests that show nothing new, or let what is there move with a purpose. Never add messages, rows or cards to fill them.`,
+    fix: `At most ${STILL_MAX * 100}%. Shorten the rests in which nobody is reading. Never add messages, rows or cards to fill them, and never set the words moving.`,
   },
   {
     key: 'longest_still',
     label: 'longest still',
     unit: 's',
     worse: 'high',
-    fix: 'Let something small happen in the longest rest, or end it sooner. The last card may hold.',
+    fix: 'End the longest rest sooner. The last card may hold.',
   },
   {
     key: 'fill',
@@ -48,7 +49,7 @@ export const METRICS = [
     label: 'flat, empty colour',
     unit: '%',
     worse: 'none',
-    fix: 'Give the thing a place to stand, or fill the frame with it: a photograph, a lit surface, the product (docs/worlds.md).',
+    fix: 'Give the thing a place to stand, or fill the frame with it: the product very large, a letter, a second ground (docs/worlds.md).',
   },
   {
     key: 'ground_changes_30s',
@@ -161,9 +162,9 @@ export const score = (m = {}, bar = {}) => {
  * numbers with room to spare, checked against fast films other people made. brief.md says "**Energy:** calm" to leave them out. */
 export const LIVELY = [
   {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 10, fix: 'Start in the middle of something happening, large, on frame 1. No fade in, no empty ground, no slow title.'},
-  {key: 'motion', label: 'movement', unit: '', min: 14, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift.'},
+  {key: 'motion', label: 'movement', unit: '', min: 14, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift, and never the words.'},
   {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 4, fix: 'Somewhere the picture is nearly the same a second later, for this long. Let the thing do something there, or leave sooner.'},
-  {key: 'still_share', label: 'time standing still', unit: '%', max: STILL_MAX, fix: 'Find the still stretches with npm run smooth. Make what is there move with a purpose, or shorten the hold. Never add things to fill it.'},
+  {key: 'still_share', label: 'time standing still', unit: '%', max: STILL_MAX, fix: 'Find the still stretches with npm run smooth. Shorten the holds in which nobody is reading. Never add things to fill them.'},
   {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 7, fix: 'Give each thing a place and a colour of its own, and change the place when the thing changes.'},
   {key: 'colour', label: 'strong colour', unit: '%', min: 0.3, fix: 'Strong grounds, each with one ink that belongs to it, taken from the things themselves. Grey and off-white are places too, not all of them.'},
   {key: 'light_range', label: 'dark to light over the film', unit: '', min: 0.35, fix: 'Put a dark place next to a light one. Every world at one brightness reads as one long shot.'},
@@ -171,9 +172,9 @@ export const LIVELY = [
 
 /** What changes when brief.md says "**Look:** tech" (docs/tech.md), from twelve launches of software and AI: the median one has 3% strong colour. */
 export const TECH = {
-  hook: {min: 8},
-  motion: {min: 8},
-  ground_changes_30s: {min: 2, fix: 'Dark, light, and once the signal colour: change the ground when the state changes.'},
+  hook: {min: 4},
+  motion: {min: 5},
+  ground_changes_30s: {min: 2, fix: 'Dark and light: change the ground when the state changes.'},
   colour: {min: null, max: 0.25, fix: 'Too much colour for a tech film. Near-black or near-white grounds, and one signal colour that is on only when it means something (docs/tech.md).'},
   light_range: {min: 0.25},
 };

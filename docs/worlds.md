@@ -1,27 +1,23 @@
-# Worlds: making things that look real
+# Worlds: what a place is made of
 
-Every thing in the chain stands in a place, and is made of something. Flat colour behind crisp type is one good place among
-many. It is not a house style, and a whole film of it looks empty. For software, AI and hardware start from [tech](tech.md): a dark room, the real screen, real
-objects under one light.
+Every link in the chain stands somewhere. For software, AI and hardware start from [tech](tech.md). This page is for the colour look, and for any film that wants a place with more in it.
 
-## Choose the cheapest way that looks real
+## Choose in this order
 
-1. **A photograph,** whenever one exists. Search for the light and the angle, not only the subject. With a cut-out
-   (`tools/photos/cutout.py`) it becomes two or three planes, and lettering can stand between them.
-2. **The real product,** captured large (`npm run capture`).
-3. **A photograph wrapped on a shape.** A disc of cut melon on a wedge, a painted label on a can, a tulip field on the mark.
-   This is most of what good small 3D is.
-4. **Scanned surfaces and plants** in Blender: free and public domain at [Poly Haven](https://polyhaven.com). Grass, rock,
-   canvas, wood, a whole sky as the light. `python tools/blender/polyhaven.py <folder> <id>` downloads them.
-5. **A made material,** last. It has to survive being put beside a photograph of the real thing.
+1. **Flat, and full.** One strong ground, one thing on it that acts, one light. Shapes with an edge somebody drew on purpose, a pattern that means something, letters as large as the frame.
+   Most places in most films are this. The [cast](parts.md#what-can-act) is the same as in a tech film; the grounds are stronger.
+2. **The real product,** captured large (`npm run capture`), or built as a component so its parts can move on their own.
+3. **A drawing,** in one hand all the way through: one line weight, two or three inks. Draw a thing the way its own craft draws it: music as real notation, a route as a real map.
+4. **A photograph,** when it passes [the test](level.md#what-carries-it): the product, what the product makes, or the one real thing the idea is about. Cut out
+   (`tools/photos/cutout.py`), it becomes two or three planes, and lettering can stand between them.
+5. **A render,** last, for a second or two: a real picture wrapped on a shape that turns, or a scanned surface ([Poly Haven](https://polyhaven.com), free, `python tools/blender/polyhaven.py <folder> <id>`).
 
-A plain-coloured 3D shape is never the answer: a glossy triangle, a clay hand, a plastic letter, a gradient blob. If there
-is no texture, no reason for it to be round and no name for it, draw it flat instead.
+A flat place fails when it is only a coloured rectangle with a line of type. It needs something on it that a person can name, doing something.
 
-3D is there to make a movement possible: a thing that turns over, opens, is flown through. If the camera and the thing both
-stand still, use a photograph.
+**Never simulate a material in code:** sand, water, cloth, smoke. **Never a plain-coloured 3D shape:** a glossy triangle, a clay hand, a plastic letter, a gradient blob. If there is no
+texture, no reason for it to be round and no name for it, draw it flat. If the camera and the thing both stand still, it did not need 3D.
 
-## What makes a render look like a photograph
+## If there is a render: what makes it look real
 
 - **One big soft light and a real sky.** An area light the size of the scene at 45 degrees, and an HDRI for what is
   reflected. A second, warm or cool, only to lift an edge.
@@ -59,6 +55,6 @@ different speeds: sky, lettering, the cut-out in front.
 
 ## Before it goes in
 
-- Put the frame beside the best photograph in the film. The weaker one is redone.
+- Put the frame beside the best frame in the film. The weaker one is redone.
 - Could somebody name the thing, and what it is made of, in one second?
-- Does it have a line in `CREDITS.md`? Every photograph, scan, sky and font does.
+- Does it have a line in the film's `credits.md`? Every photograph, scan, sky and font does.

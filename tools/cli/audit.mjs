@@ -10,7 +10,7 @@ import {decodeAudio, decodeGray, detectCuts, GRAY_H, GRAY_W} from '../audit/vide
 import {audioRms, motionSeries, pictureEnergyFindings, soundFindings} from '../audit/energy.mjs';
 import {cardRunFindings, detectFlashes, glitchFindings} from '../audit/flash.mjs';
 import {invariantFindings, parseInvariant} from '../audit/invariant.mjs';
-import {joinText, textFindings} from '../audit/text.mjs';
+import {joinText, lookFindings, textFindings} from '../audit/text.mjs';
 
 const {values: o, positionals} = cli(
   `
@@ -133,7 +133,7 @@ if (film && fs.existsSync(path.join(ROOT, 'films', film, 'timing.ts'))) {
 }
 if (ocrRan && ocrData?.frames?.length) {
   appearances = joinText(ocrData.frames, {duration});
-  textFindingsList = [...textFindingsList, ...textFindings(appearances, {shots, declared})];
+  textFindingsList = [...textFindingsList, ...textFindings(appearances, {shots, declared}), ...lookFindings(ocrData.frames)];
 }
 
 const rank = {error: 0, warn: 1, info: 2};

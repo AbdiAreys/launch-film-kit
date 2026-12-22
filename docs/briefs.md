@@ -27,7 +27,7 @@ Hard rules:
 - No AI video, and no faces: not generated, and not strangers from a photo site (docs/06-photos.md).
 - No crossfades, no bare cuts. Every join is a movement, on the beat grid in timing.ts.
 - The look is the one brief.md names: docs/tech.md for tech, strong grounds for colour.
-- Something new every second, nothing covering the words: docs/level.md is the standard.
+- Things move, sentences stand. One thing leads each frame, nothing covers the words, no plain boxes: docs/level.md is the standard.
 - Every transition, type move, camera move and sound comes from the plan in brief.md, docs/parts.md or docs/chains.md.
 - No real brands, logos or domains unless brief.md lists them. Invented names only.
 - Never print, copy or commit an API key. Keys come from environment variables. Check the one you need is set, without
@@ -42,6 +42,8 @@ Report back in under 300 words: what you made (paths), what is missing or uncert
 ```
 
 ## 3D builder
+
+Only when the plan has a render that passes [the test](level.md#what-carries-it). Most films have no such builder.
 
 ```
 <shared block; your folders: films/<id>/blender/, out/3d/<id>/, public/<id>/3d/>
@@ -61,6 +63,8 @@ and the shots to re-render at --hi later.
 ```
 
 ## Photos builder
+
+Only when the plan names a photograph that passes [the test](level.md#what-carries-it). Most films have no such builder.
 
 ```
 <shared block; your folders: photos/raw/, public/<id>/photos/>
@@ -136,7 +140,7 @@ earlier reviews.
 3. Must-fixes, most important first, each with a timestamp and a frame you pulled to prove it: anything broken, clipped,
    misspelled, off the grid, out of sync, unreadable on a phone, a real brand or domain, a claim that looks false, a
    placeholder, an ending that does not match its plan.
-4. Every second in which nothing new happens, every join that is a bare cut or pops, every frame where something covers the
+4. Every stretch where the film waits, every sentence that does not stand still long enough to read, every plain box, every join that is a bare cut or pops, every frame where something covers the
    words, and every section that could advertise a different product.
 5. What reads as AI-made, generic, or copied from one reference.
 6. The three changes that would raise the score most.

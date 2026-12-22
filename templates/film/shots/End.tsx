@@ -24,10 +24,10 @@ const Scene: React.FC = () => {
   const p = ramp(f, 0, land, ease.inOut);
   return (
     <Ground color={ground}>
-      <Card x={lerp(sideOf(LAST), W / 2, p)} y={lerp(float(T.end.from + f), 210, p)} size={lerp(BIG, 200, p)} turn={p + ramp(f, url - 4, url + 10, ease.inOut)} color={p < 0.5 ? ink : C.accent} ink={ground} />
+      <Card x={lerp(sideOf(LAST), W / 2, p)} y={lerp(float(T.end.from + f), 210, p)} size={lerp(BIG, 200, p)} turn={p + ramp(f, url - 4, url + 10, ease.inOut)} color={p < 0.5 ? ink : C.accent} />
       {/* a long name is set smaller, so it stays inside the frame */}
-      <Line words={[NAME]} at={land} style={say(Math.min(300, 2600 / NAME.length), {weight: 700, color: ink})} x={W / 2} y={620} enter={{how: 'mask'}} />
-      <Line words={['What', 'it', 'is,', 'in', 'five', 'words.']} at={line} stagger={2} style={say(126, {weight: 700, color: ink})} x={W / 2} y={800} enter={{how: 'mask'}} />
+      <Line words={[NAME]} at={land} style={say(Math.min(300, 2600 / NAME.length), {color: ink})} x={W / 2} y={620} enter={{how: 'mask'}} />
+      <Line words={['What', 'it', 'is,', 'in', 'five', 'words.']} at={line} stagger={2} style={say(126, {color: ink})} x={W / 2} y={800} enter={{how: 'mask'}} />
       <Line words={['yourproduct.com']} at={url} style={say(72, {color: ink})} x={W / 2} y={940} enter={{how: 'mask'}} />
     </Ground>
   );

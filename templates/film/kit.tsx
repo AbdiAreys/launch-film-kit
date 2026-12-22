@@ -14,14 +14,15 @@ export const Ground: React.FC<{color?: string; children?: React.ReactNode}> = ({
  * more and a quiet one 70 px or more. One word on a beat can be five times that. */
 export const say = (size: number, o: Partial<TypeStyle> = {}): TypeStyle => ({family: SAY, size, weight: 500, tracking: SAY_TRACK, color: C.ink, ...o});
 
-/** The film's one object, and a stand-in: a plain card that every shot shares, so something crosses each cut. `turn` counts half
- * turns, so at 0.5 it is seen from its edge. Put the product, a photograph or a rendered thing in its place. */
-export const Card: React.FC<{x: number; y: number; size: number; turn?: number; color: string; ink: string; children?: React.ReactNode}> = ({x, y, size, turn = 0, color, ink, children}) => (
+/** An empty picture frame: the stand-in for the thing every shot shares, so something crosses each cut. It is a dashed outline
+ * because a filled box looks finished, and films kept it. `turn` counts half turns, so at 0.5 it is seen from its edge. Replace all of it with the
+ * product, or the thing itself drawn. */
+export const Card: React.FC<{x: number; y: number; size: number; turn?: number; color: string; children?: React.ReactNode}> = ({x, y, size, turn = 0, color, children}) => (
   <div
     style={{
-      position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size, borderRadius: size * 0.03, background: color, color: ink,
+      position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size, color, boxSizing: 'border-box', border: `${Math.max(3, size * 0.006)}px dashed ${color}`,
       transform: `scaleX(${Math.max(0.03, Math.abs(Math.cos(Math.PI * turn)))})`,
-      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: SAY, fontWeight: 700, letterSpacing: '-0.02em',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: SAY, fontWeight: 500, letterSpacing: '-0.02em',
     }}
   >
     {children}
@@ -33,7 +34,7 @@ export const BIG = 700;
 export const sideOf = (i: number) => (i % 2 === 0 ? 530 : W - 530);
 /** The ground and ink behind thing `i`: they change every second time. */
 export const pairOf = (i: number) => PAIRS[Math.floor((i + 1) / 2) % 2];
-/** A small float, so the card is never frozen. It reads the film's own frame, so it runs on across a cut. */
+/** A small float for the thing, never for the words. It reads the film's own frame, so it runs on across a cut. */
 export const float = (filmFrame: number) => H / 2 + Math.sin(filmFrame / 9) * 12;
 
 export {H, W};

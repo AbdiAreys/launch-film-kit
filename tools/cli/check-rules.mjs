@@ -264,16 +264,25 @@ export const effectFindings = (sources) => {
       if (new RegExp(`(?<![\\w$])${esc(name)}\\s*\\(`).test(text)) hits.add(name);
     }
     for (const name of BANNED_EFFECTS) {
-      if (hits.has(name)) out.push({level: 'warn', rule: 'imitated-material', msg: `${file}: ${name} imitates a material or weather. Put a frame of it beside a photograph of the real thing; if it loses, use the photograph, or a scanned surface in Blender (docs/worlds.md).`});
+      if (hits.has(name)) out.push({level: 'warn', rule: 'imitated-material', msg: `${file}: ${name} imitates a material or weather. Imitations look dated beside the real thing. Draw the idea flat instead, as a line, a shape or a field that moves (docs/parts.md).`});
     }
   }
   return out;
 };
 
+/** What brief.md says after `**Name:**`, '' when the line is empty, null when there is no such line. */
+export const briefField = (brief, name) => new RegExp(`^\\*\\*${name}:\\*\\*[ \\t]*(.*)$`, 'm').exec(brief)?.[1].trim() ?? null;
+
+/** A film that never said what belongs to this company looks like any other. Briefs from before these lines existed are left alone. */
+export const briefFindings = (brief) => {
+  const empty = ['Brand colours', 'Brand typeface', 'Key picture', 'Only ours'].filter((name) => briefField(brief, name) === '');
+  return empty.length ? [f('warn', `brief.md does not say: ${empty.join(', ').toLowerCase()}. That is what makes the film this company's and nobody else's (docs/brand.md).`)] : [];
+};
+
 /** The film's fonts. `fonts` is fonts.json's list or null, `files` {name: sha256 or null} for what is in public/<film>/fonts,
  * `voices` the voice of every other film, `common` the families every second film uses, `covered(ch)` whether any of the
- * film's fonts has a letter. */
-export const fontFindings = ({film, fonts, files, sources, voices = {}, common = [], covered = () => true}) => {
+ * film's fonts has a letter, `brand` the typeface brief.md says is the product's own. */
+export const fontFindings = ({film, fonts, files, sources, voices = {}, common = [], covered = () => true, brand = ''}) => {
   const out = [];
   for (const [file, source] of Object.entries(sources)) {
     if (/from ['"]@remotion\/google-fonts/.test(source)) out.push(f('error', `${file} loads a font from the network. Put it in the film instead: npm run fonts -- use ${film} voice=<font>, then filmFonts in theme.ts.`));
@@ -294,7 +303,8 @@ export const fontFindings = ({film, fonts, files, sources, voices = {}, common =
     if (!new RegExp(`\\.${esc(name)}\\b`).test(code)) out.push(f('warn', `${font.family} (${name}) is in fonts.json and nothing uses it. Use it, or: npm run fonts -- drop ${film} ${name}.`));
   }
   const same = Object.keys(voices).filter((id) => id !== film && fonts.voice && voices[id] === fonts.voice.family);
-  if (same.length) out.push(f('warn', `${same.join(' and ')} already speak${same.length > 1 ? '' : 's'} in ${fonts.voice.family}. Two films with one voice look like one brand.`));
+  const theirs = fonts.voice && brand.toLowerCase().includes(fonts.voice.family.toLowerCase());
+  if (same.length && !theirs) out.push(f('warn', `${same.join(' and ')} already speak${same.length > 1 ? '' : 's'} in ${fonts.voice.family}. Two films with one voice look like one brand.`));
   const missing = [...new Set(Object.values(sources).flatMap(screenText).join(''))].filter((ch) => /[\p{L}\p{N}\p{P}\p{S}]/u.test(ch) && !covered(ch));
   if (missing.length) out.push(f('warn', `None of the film's fonts has ${missing.slice(0, 8).join(' ')}, so the browser draws ${missing.length > 1 ? 'them' : 'it'} in a font nobody chose.`));
   return out;

@@ -68,7 +68,7 @@ Y" or "the one thing that never changes is Z", and cites the facts it rests on. 
 - it is one of the first three written (everyone thinks of those);
 - it matches the obvious film or a device used before.
 
-Before anyone draws, cut the ideas that cannot become a good picture: they need a photo nobody has, only exist between two
+Before anyone draws, cut the ideas that cannot become a good picture: they need a picture nobody has, only exist between two
 frames, or repeat a better one. Add `| cut: <reason>` to the idea's line. It stays on the sheet as struck, so the person
 picking can overrule you.
 
@@ -78,7 +78,7 @@ strings; only history), write eight devices each without seeing the others.
 ## 5. Sketch
 
 One still per living device, 1920 x 1080, in `films/<film>/direction/sketch/`. A sketch is a frame from the film, not
-a diagram of it: real photographs where the film would have them, real type, the real colour. `npm run sketch -- <film>`
+a diagram of it: the real part of the product, real type, the real colour. `npm run sketch -- <film>`
 renders them all, strikes the dead ones and makes `out/<film>/sketch/contact.html`. Judge pictures, not prose: a
 well-written idea that makes a dull still is a dull film.
 

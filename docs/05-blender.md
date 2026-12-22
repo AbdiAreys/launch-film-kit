@@ -5,7 +5,7 @@
 
 What to render, how to light it and what makes it look real is in [worlds](worlds.md). This page is the harness.
 
-Blender gives a film its physical moments: the product as an object, the "engine" metaphor, a mascot in materials. It costs
+Most films need no 3D: [motion design carries them](level.md#what-carries-it). Blender is for a second or two in which a real thing turns, opens or is flown through. It costs
 nothing and runs headless. Each shot is one Python script on a shared harness. It renders a PNG sequence that
 Remotion plays, plus a JSON side file of pixel positions that Remotion pins overlays to.
 

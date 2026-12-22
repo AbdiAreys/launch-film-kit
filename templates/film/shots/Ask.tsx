@@ -29,9 +29,9 @@ const Scene: React.FC = () => {
   return (
     <Ground color={ground}>
       {LINES.map((text, i) => (
-        <Line key={text} words={text.split(' ')} at={land[i]} stagger={0} style={say(200, {weight: 700, color: ink})} x={110} y={row(i) + 70} align="left" enter={{how: i ? 'mask' : 'cut'}} leave={{at: T.ask.to - T.ask.from - 8, how: 'mask', frames: 7}} />
+        <Line key={text} words={text.split(' ')} at={land[i]} stagger={0} style={say(200, {color: ink})} x={110} y={row(i) + 70} align="left" enter={{how: i ? 'mask' : 'cut'}} leave={{at: T.ask.to - T.ask.from - 8, how: 'mask', frames: 7}} />
       ))}
-      <Card x={sideOf(-1)} y={lerp(small, float(f), big)} size={lerp(230, BIG, big)} turn={ramp(f, TURN - 4, TURN + 10, ease.inOut)} color={ink} ink={ground} />
+      <Card x={sideOf(-1)} y={lerp(small, float(f), big)} size={lerp(230, BIG, big)} turn={ramp(f, TURN - 4, TURN + 10, ease.inOut)} color={ink} />
     </Ground>
   );
 };

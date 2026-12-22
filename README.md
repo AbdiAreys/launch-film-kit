@@ -10,7 +10,7 @@
   <a href="CREDITS.md">Credits</a>
 </p>
 
-**Launch Film Kit** gives a coding agent everything it needs to make a launch film for your product: motion design, real photographs, your real interface, type with a reason, a score and sound effects on the frame, and tools that tell it when something looks wrong. It runs on your own computer. You get the film **and everything it is made of, to change**.
+**Launch Film Kit** gives a coding agent everything it needs to make a launch film for your product: motion design, your real interface, type with a reason, a score and sound effects on the frame, and tools that tell it when something looks wrong. It runs on your own computer. You get the film **and everything it is made of, to change**.
 
 The film above is about this kit, and the kit made it, music included. The soda, the font, the climbing app and the guitar do not exist.
 
@@ -26,7 +26,7 @@ The film above is about this kit, and the kit made it, music included. The soda,
 
 | | For | What it is |
 | --- | --- | --- |
-| **[Tech](docs/tech.md)**, where a new film starts | Software, AI, developer tools, hardware | Near-black or near-white, one signal colour that means something, your real screen filmed close, words and photographs made of lamps |
+| **[Tech](docs/tech.md)**, where a new film starts | Software, AI, developer tools, hardware | Near-black or near-white, one signal colour that means something, your real screen filmed close, and motion design that says what the product does |
 | **Colour**, the film above | Things people eat, wear, play or give | A strong ground for every thing in the film |
 
 ## Install
@@ -63,10 +63,10 @@ npm run doctor
 | | For | Without it |
 | --- | --- | --- |
 | [uv](https://docs.astral.sh/uv/) | Sound, photo cut-outs, the film checks. It fetches Python for you | The example still renders |
-| `UNSPLASH_ACCESS_KEY` (free) | Finding photographs from the command line | Download them by hand |
+| `UNSPLASH_ACCESS_KEY` (free) | Finding a photograph, in the few films that need one | Download it by hand |
 | `GEMINI_API_KEY` or `OPENAI_API_KEY` | A model that watches your references and your film | The tools write clips and questions for you to attach in a chat |
 | `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score on public-domain recordings. Both films here were made that way |
-| [Blender](https://www.blender.org/download/) 4.2+ | Short rendered accents: a thing that turns, opens or is flown through | A flat film, which is a fine film |
+| [Blender](https://www.blender.org/download/) 4.2+ | A rendered accent, a second or two | Nothing. Motion design carries the film |
 
 Keys are read from environment variables and never written down. Anything that spends money shows its price first.
 
@@ -109,14 +109,14 @@ A good cut says it by second two, with the sound off.
 | How good does it have to be? | [The level](docs/level.md): what a finished film does second by second, with numbers the tools check: how fast it starts, how long you wait for something new, how much colour |
 | What is the idea? | [A chain](docs/chains.md): one thing turns into the next until it is your mark. Written as one line, proved in eight moving seconds before anything else is built |
 | What if I only have a name? | [A brand set-up](docs/brand.md) first: one key picture, two or three colours, one typeface, and the mark in real places |
-| What should it look like? | [Real things in real places](docs/worlds.md): photographs, your product, textured objects somebody can name. Every film here has its own colours, letters and world |
-| Where do the pictures come from? | [Real photographs](docs/06-photos.md), searched, compared, cut out, graded as a family and credited |
+| What is it made of? | [Motion design](docs/level.md#what-carries-it): your product's own parts, letters, lines, light and colour, and [a cast of what can act](docs/parts.md#what-can-act) |
+| Can it have photographs? | [When the idea is one](docs/06-photos.md): searched, compared, cut out, graded as a family and credited. Most films need none |
 | How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
 | How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and [the code for them](docs/parts.md). No bare cuts, no crossfades |
 | Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |
 | What does it sound like? | [Music from the first frame and one sound for each visible change](.agents/skills/score-launch-film/SKILL.md), placed from the same frame numbers as the picture |
 | Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
-| Can it have 3D? | [Yes](docs/worlds.md), in Blender, on your own computer, when it makes a movement possible. Never a plain-coloured shape |
+| Can it have 3D? | [Yes](docs/worlds.md), in Blender, on your own computer, for a second or two, when it makes a movement possible. Never a plain-coloured shape |
 
 There is no AI video here and nobody talking to camera. There are no faces either: a stock licence does not cover the person in the picture, so the photo tools refuse them. Nothing on screen is code either: a film shows what people will have, not how it works.
 

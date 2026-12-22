@@ -1,10 +1,13 @@
-# Photos: the material every film is made of
+# Photos: when a film has them
 
-Anything real on screen is a real photograph, found online and credited: a sky, a circuit board, a desk at 2 am, a row of servers, a street at night. Nothing is simulated in code, and nothing is generated. Unsplash and local background removal cost nothing.
+**Most films need none.** [Motion design carries a film](level.md#what-carries-it). A photograph comes in when it is the product, what the product makes, or the one real thing the idea is about, and it goes when the film says
+the same without it. Generic stock is worse than bare ground: a desk, a skyline, hands on a keyboard, a server room.
 
-Hourfold is the proof. It is a scheduling app, which has nothing to look at, and the film is the sky at each of the 24 hours, cut from 22 photographs, graded until they made one day. That gathering took longer than any shot, and it is why the film works.
+When something real is on screen, it is a real photograph, found online and credited, never imitated in code and never generated. Unsplash and local background removal cost nothing.
 
-## Gather before you draw
+[Hourfold](../films/hourfold/README.md) is the case for a film made of them: it schedules across time zones, so the film is the sky at each of the 24 hours, cut from 22 photographs, graded until they made one day. The skies *are* the idea. Take them out and there is no film.
+
+## Gather with care
 
 1. **Find the subject.** What in this product's world is worth looking at? Ask for a thing, not a mood: "dusk sky orange", not "time" or "connection".
 2. **Search wide, keep little.** Three or four searches, forty pictures on the sheets, four kept. Choose for light, for a plain background and for an edge you can cut. Hourfold's 24 hours were chosen one at a time, each beside its neighbours.

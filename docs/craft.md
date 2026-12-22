@@ -12,7 +12,7 @@ Start here, then open the page for the job in front of you:
 | [craft-edit](craft-edit.md) | Deciding how long shots last, where the film rests, how one shot hands over to the next. Eight pacing plans |
 | [craft-motion](craft-motion.md) | Animating type, interface, cursor or camera. Curves, durations, sizes, twelve moves |
 | [craft-sound](craft-sound.md) | Planning music, silence and effects. Levels, the inside of a hit, fourteen sounds you can build |
-| [craft-look](craft-look.md) | Choosing ground, colour and light. Nine ways to put a photograph in motion |
+| [craft-look](craft-look.md) | Choosing ground, colour and light. Nine ways to move a photograph, for a film that has them |
 | [craft-3d](craft-3d.md) | Only when the owner asked for rendered 3D. Light first, then twelve Blender set-ups |
 
 ## Where this comes from, and how far to trust it

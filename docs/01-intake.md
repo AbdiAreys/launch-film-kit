@@ -58,11 +58,11 @@ It lists what is missing and what each missing thing costs you. Fix or swap ever
 | Needed | For | Without it |
 | --- | --- | --- |
 | Node 22.18 or newer, ffmpeg and ffprobe, installed dependencies, a browser Remotion can start | everything | stop |
-| Blender 4.2 or newer (free) | rendered worlds and objects | photographs, cut-outs in layers and flat motion graphics |
+| Blender 4.2 or newer (free) | a rendered accent | nothing: a film is motion design first |
 | `uv` | sound and photo tools | those steps cannot run |
 | `GEMINI_API_KEY` (free works) or `OPENAI_API_KEY` | study, watch, review | the `app` engine: attach clips by hand in ChatGPT, Codex or the Gemini app |
 | `ELEVENLABS_API_KEY` (paid plan for commercial use) | music, foley | the bundled CC0 sampler (`07-sound.md`) |
-| `UNSPLASH_ACCESS_KEY` (free) | photo search | download photos by hand |
+| `UNSPLASH_ACCESS_KEY` (free) | photo search, in the few films that need one | download photos by hand |
 
 There is no other image, video or film service in this pipeline. Keys come from environment variables. `doctor` prints
 only "set" or "not set", and you must do the same: never print, paste or commit any part of a key.

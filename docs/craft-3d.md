@@ -3,7 +3,7 @@
 > For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
 > most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
 
-Only for a film whose owner asked for rendered 3D ([05-blender](05-blender.md) has the rules and the commands). Everything else is made of type, the product, photographs and flat motion: [craft-look](craft-look.md).
+Only for a film whose owner asked for rendered 3D ([05-blender](05-blender.md) has the rules and the commands). Everything else is type, the product and flat motion: [what can act](parts.md#what-can-act).
 
 **The light is the work.** The owner of this kit said constant rendering made films look like videos edited in 2012, and named proper lighting as what made two others look good. One key from one side, one shadow, a dark card or a pale one so that the
 edges draw themselves. `tools/blender/starter/` is a scene lit that way: replace its object and keep its light. If the render is not clearly better lit than a photograph of the same thing, use the photograph.

@@ -70,10 +70,10 @@ test('score: a high-ranked metric is below over p75 and far below over p90', () 
 });
 
 test('score: time standing still has one limit, the same in both tables', () => {
-  assert.equal(STILL_MAX, 0.1);
+  assert.equal(STILL_MAX, 0.155);
   for (const look of Object.values(LOOKS)) assert.equal(row(look, 'still_share').max, STILL_MAX);
-  assert.equal(score({still_share: 0.1}, bar)[1].verdict, 'ok');
-  assert.equal(score({still_share: 0.101}, bar)[1].verdict, 'below');
+  assert.equal(score({still_share: 0.155}, bar)[1].verdict, 'ok');
+  assert.equal(score({still_share: 0.156}, bar)[1].verdict, 'below');
   assert.equal(score({still_share: 0.322}, bar)[1].verdict, 'below');
   assert.equal(score({still_share: 0.323}, bar)[1].verdict, 'far below');
 });

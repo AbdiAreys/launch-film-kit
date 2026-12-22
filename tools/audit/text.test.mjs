@@ -1,7 +1,7 @@
 // Text rules on made-up OCR samples: joining lines, height, reading time, contrast and the small print report.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {joinText, isLargestAtSomeMoment, similarity, textFindings, wordCount} from './text.mjs';
+import {LOOK_MAX, joinText, isLargestAtSomeMoment, lookFindings, lookOf, similarity, textFindings, wordCount} from './text.mjs';
 
 const box = (text, {x = 0.1, y = 0.4, w = 0.5, h = 0.05, contrast = 10} = {}) => ({text, conf: 0.95, x, y, w, h, contrast});
 const at = (time, ...items) => ({time, items});
@@ -168,4 +168,37 @@ test('text-time: a line inside a declared stretch becomes a note with the reason
   // only the reading time can be declared: small and pale words stay warnings
   const pale = textFindings([app({contrast: 1.5})], {shots: shot, declared: [{from: 0, to: 10, why}]});
   assert.deepEqual(pale.map((x) => [x.rule, x.level]), [['text-contrast', 'warn']]);
+});
+
+const samples = (n, make) => Array.from({length: n}, (_, i) => ({time: i / 6, items: [make(i)]}));
+
+test('rest: a sentence that is stretched for a second and a half never stands still; one that arrives and stays does', () => {
+  const line = 'Your refund went out today';
+  const stretched = joinText(samples(9, (i) => box(line, {w: 0.4 + 0.05 * i, h: 0.1})), {duration: 3});
+  assert.equal(stretched.length, 1);
+  assert.ok(stretched[0].rest < 0.2);
+  assert.deepEqual(rules(textFindings(stretched)), ['text-rest']);
+  const still = joinText(samples(9, (i) => box(line, {x: i < 2 ? 0.3 - 0.1 * i : 0.1 + 0.001 * (i % 2), h: 0.1})), {duration: 3});
+  assert.ok(still[0].rest > 1);
+  assert.deepEqual(textFindings(still), []);
+});
+
+test('rest: many sentences a minute that never stand still are an error, fewer a warning; declared ones and short words are not counted', () => {
+  const restless = (text, from) => app({text, words: 5, from, to: from + 2, height: 0.1, rest: 0.2});
+  const three = [restless('one two three four five', 0), restless('red green blue black white', 3), restless('up down left right centre', 6)];
+  const level = (seconds) => textFindings(three, {shots: [{from: 0, to: seconds}]}).find((x) => x.rule === 'words-never-rest')?.level;
+  assert.deepEqual([level(10), level(20), level(60)], ['error', 'warn', undefined]);
+  assert.equal(textFindings(three.slice(1)).filter((x) => x.rule === 'words-never-rest').length, 0);
+  assert.deepEqual(textFindings(three, {declared: [{from: 0, to: 9, why: 'the words are the product'}]}), []);
+  assert.deepEqual(textFindings([app({text: 'Say it now', words: 3, height: 0.1, rest: 0.2})]), []);
+});
+
+test('look: bold letters and pale boxes are named above what nine of ten studied films do', () => {
+  const film = (stroke, panels) => samples(12, () => ({...box('Say it plainly', {h: 0.1}), stroke})).map((f) => ({...f, panels}));
+  assert.deepEqual(lookFindings(film(0.15, [])), []);
+  assert.deepEqual(rules(lookFindings(film(0.22, [{a: 0.2, l: 0.97, flat: 0.99}]))), ['type-bold', 'plain-box']);
+  // a dark panel, a pale one full of picture and a small one are not empty boxes
+  assert.equal(lookOf(film(0.15, [{a: 0.2, l: 0.3, flat: 1}, {a: 0.2, l: 0.97, flat: 0.9}, {a: 0.02, l: 0.97, flat: 1}])).boxes, 0);
+  assert.ok(LOOK_MAX.bold < 1 && LOOK_MAX.boxes < 1);
+  assert.deepEqual(lookFindings([]), []);
 });

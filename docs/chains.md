@@ -6,7 +6,8 @@ however well each picture is made. So the idea is written as a chain, and the jo
 ## Write the chain first
 
 1. **List six to ten specific things** the product lets somebody have. Not features: things. "A night with no
-   alarm", "the bug that is gone", "Friday's demo, working". If a caption would name a part of the product, strike it.
+   alarm", "the bug that is gone", "Friday's demo, working". If a caption would name a part of the product, strike it. A thing can be a message, a line on a chart, a cursor, a key, a row
+   that turns green: it does not have to be an object somebody could photograph.
 2. **Look at their shapes, colours, darkness and movement,** and find what two of them already share. A wedge of melon is
    a play button. Six wedges are a lid. The inside of a can is black, and so is a night.
 3. **Write ten chains, one line each:** "A becomes B becomes C, becomes the mark". Write the best three out with the
@@ -16,11 +17,14 @@ however well each picture is made. So the idea is written as a chain, and the jo
 
 One rule can run under the whole chain, and films that have one hold together with any subjects at all: every change goes
 through the same grid of tiles; the same sentence keeps being typed while the worlds behind it swap; the same shape is
-there in every material. One rule, kept from the first frame to the mark.
+there in every place. One rule, kept from the first frame to the mark.
 
 `films/press` is written this way: a wedge of melon, pressed, is a melon, is a can's lid; inside the can it is black, and
 in the black a line of type opens; one of its letters grows into a mountain; the route up it pulls tight into a
 guitar string; the pick that plays it is the play button again. Learn how it is made, from [its parts](parts.md). Never use its chain.
+
+Most chains for software need no object at all: the red cell that failed is a full stop, the full stop is the cursor, the cursor draws the line that stays flat all night, and the line is the
+rule under the name. Five changes, all flat, and each says something about the product.
 
 ## Ways one thing becomes another
 
@@ -42,9 +46,8 @@ says that two shots share a colour or a position, nothing is moving and it is a 
 
 - **The change happens on a hit in the music,** and is over in 4 to 12 frames. The way in is longer than the change.
 - **Look at the middle frame of every join, large.** This is where a film shows whether it was made by hand.
-- **Then rest, alive.** After a change the new thing keeps its place long enough to be looked at: 20 frames or more, and
-  [longer](level.md#fast-and-still-clear) when there is something to read. It still moves a little by itself: it floats, sways, flickers, or weather goes by.
-  That is the thing moving, not the camera. Two changes in a row without a rest are one blur.
+- **Then rest.** After a change the new thing keeps its place long enough to be looked at: 20 frames or more, and
+  [longer](level.md#fast-and-still-clear) when there is something to read. Two changes in a row without a rest are one blur.
 - **Nothing pops.** A turn of more than about 20 degrees a frame strobes, and a colour that fills the frame at once is a hard
   cut. Slow it down until each frame can be read as a step from the last. A new colour runs out across the ground; a new
   material comes up as the thing turns.
@@ -54,7 +57,7 @@ says that two shots share a colour or a position, nothing is moving and it is a 
 
 - One short sentence for each thing, said as a person says it. "I made a font."
 - A sentence is already there while its thing moves, and leaves before the change.
-- Words cut in, rise or are typed. A word may jump, stretch or land when that is what the word means.
+- Words cut in, rise or are typed, then stand. One word in the film may jump or stretch, if that is what it means.
 - The thing's own lettering belongs to the thing: painted on the can, made of the bulbs, cut around the sound hole.
   It is the best lettering in the film because nobody reads it as a caption.
 

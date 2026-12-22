@@ -5,7 +5,7 @@ description: Choose and set the fonts of a launch film so the type belongs to th
 
 # Set a film's type
 
-The words are most of what a launch film shows, so the font is most of how it looks. A font belongs when you can say what
+Words explain the picture and never replace it. A font belongs when you can say what
 it has to do with the product, and when a rival could not use it without looking borrowed.
 
 Nobody installs, hosts or signs up for a font. `npm run fonts` downloads each one once, checks it, and puts it in the film
@@ -58,6 +58,8 @@ If two fonts do the same job, drop one.
 - **Two sizes far apart, not five near each other.** One quiet size for lines, and one at least three times that for the word or number
   the film turns on. 150 beside 590 is a decision; 190 beside 230 looks like a mistake.
 - Let the font decide how big. A narrow heavy face can fill the frame with a number; a light wide one cannot.
+- **Emphasis comes from size, not weight.** Regular or medium for everything said. Bold makes every film look like the same poster, so it needs a reason: the brand's own
+  letters are heavy, or one single word is the picture.
 - A font with one weight has size and colour for emphasis. That is enough.
 - Fonts with different proportions need different sizes to look equal. Match the height of the figures, as `OWN` does in
   `films/hourfold/theme.ts`.
@@ -67,7 +69,7 @@ If two fonts do the same job, drop one.
 
 - **A reason for every font,** in one sentence a stranger would accept. "Clean and modern" fits everything, so it is not one.
 - **Inter, Space Grotesk, Sora, Outfit, Manrope** and the others the list marks as common need a better reason than the rest.
-- **Two films never share a voice.** `npm run check` compares them.
+- **Two films never share a voice,** unless it is the brand's own (`**Brand typeface:**` in `brief.md`). `npm run check` compares them.
 - **Letters from a place need a true tie:** drawn there, drawn for something there, or modelled on signs there, and you can name the
   source. Never costume lettering, the fake brush or bamboo kind that only a visitor would draw. If there is no honest tie, use the voice.
   Check that the font has that language's letters.

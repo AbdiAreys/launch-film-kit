@@ -1,6 +1,6 @@
 # Launch Film Kit
 
-Make a product launch film on one computer: motion design in Remotion, real photographs, the real product on screen, a
+Make a product launch film on one computer: motion design in Remotion, the real product on screen, type, light and colour, a
 score and foley locked to the picture. This file is the map; the skills hold the method.
 
 ## Start here
@@ -17,7 +17,7 @@ score and foley locked to the picture. This file is the map; the skills hold the
 
 ## Read these first
 
-For a film, five files before the first frame, about 40 KB in all. Everything else waits until its step.
+For a film, five files before the first frame, about 44 KB in all. Everything else waits until its step.
 
 1. [make-launch-film](.agents/skills/make-launch-film/SKILL.md): the method, its gates and the rules. It has a table of
    [what to open at each step](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when).
@@ -33,7 +33,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | Path | What is there |
 | --- | --- |
 | `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
-| `films/press/` | The finished example, about this kit. Learn how it is made, never reuse its look |
+| `films/press/` | The finished example, about this kit. It leans on photographs and 3D more than yours should. Learn how it is made, never reuse its look |
 | `films/hourfold/` | An older example, for an invented product: one device on plain ground |
 | `public/<film>/` | What the film loads: `photos/`, `captures/` (the real product), `audio/`, `fonts/`; `3d/` and `textures/` only with rendered 3D |
 | `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, and the [parts](docs/parts.md) |

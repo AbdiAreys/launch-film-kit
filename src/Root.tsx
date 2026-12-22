@@ -49,7 +49,7 @@ const at60 = (Film: React.FC): React.FC => {
 };
 /** The film with its words taken out (`npm run stills -- <film> --no-words`): what is left must still say what the film
  * is about. Everything drawn as a picture stays, so lettering that is part of a rendered object stays too. */
-const WORDLESS = '*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}text{fill:transparent!important;stroke:transparent!important}';
+const WORDLESS = '*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}text{fill:transparent!important;stroke:transparent!important}[data-word]{visibility:hidden!important}';
 /** Says where every word is, and what cuts it off or covers it, through the console (`npm run check -- <film> --picture`). */
 const Words: React.FC = () => {
   const f = useCurrentFrame();
