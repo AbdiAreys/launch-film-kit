@@ -24,7 +24,7 @@ All of it is in the [make-launch-film rules](.agents/skills/make-launch-film/SKI
   cuts. It has numbers, and `npm run bar` checks them.
 - **Write a chain, not a list.** One specific thing visibly turns into the next, until it is the mark: [chains](docs/chains.md).
 - **Real things in real places.** Photographs, the real product, textured renders somebody can name. Never a plain-coloured
-  3D shape, never AI video or AI faces: [worlds](docs/worlds.md).
+  3D shape, never AI video, and never a face, generated or from a photo site: [worlds](docs/worlds.md).
 - **Prove it moving first.** Eight finished seconds with music, words hidden, shown to somebody who was told nothing.
 - **Never describe motion or sound you have not perceived or measured.** GPT-6.3 Astra and Gemini watch and hear video.
   Every other model sees stills and hears nothing: ask one of those two through `npm run watch`, and measure before you act

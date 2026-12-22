@@ -89,6 +89,11 @@ the [MIT licence](https://github.com/gokayfem/shader-skills/blob/main/LICENSE): 
 the cell repetition and rotation coordinates in `skills/shader-art-coding/glsl/domain.glsl` (`domRepeatId` and its
 `rot2`/period grid) for the ordered dither and line screen. No `sdf2d.glsl` code is used.
 
+## Face detector
+
+`tools/photos/yunet/` is [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) by Shiqi Yu, 230 KB, unchanged, under the
+[MIT licence](tools/photos/yunet/LICENSE). The photo tools use it to turn faces away.
+
 ## Sound
 
 Every bundled recording is CC0 (public domain), from the Versilian Community Sample Library and VSCO 2 Community Edition.

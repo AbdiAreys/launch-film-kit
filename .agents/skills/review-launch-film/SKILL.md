@@ -10,7 +10,7 @@ The standard is [the level](../../../docs/level.md). Come to it fresh. If you bu
 ## 1. Measure
 
 ```sh
-npm run check -- <film> --picture   # the source: beats, missing things, sync
+npm run check -- <film> --picture   # the source: beats, missing things, sync, words cut off or covered
 npm run audit -- <film>             # the video: type too small or too brief, glitches, strobing, contrast, loudness
 npm run bar -- <film>               # pace, colour and sound, in numbers; below the bar is not finished
 npm run smooth -- <film>            # every frame that jumps, every stretch that stands still

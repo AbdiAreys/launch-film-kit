@@ -5,10 +5,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, fontFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, faceFindings, effectFindings, fontFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
-import {pictureFindings, pictureFrames} from './qc-metrics.mjs';
+import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
+import {WORDS_TAG} from '../../src/engine/words.ts';
+import {facesIn} from '../photos/faces.mjs';
 import {catalog, filmFontsDir, readFilmFonts, sha} from '../fonts/store.mjs';
 import {covers, readFont} from '../fonts/woff2.mjs';
 
@@ -18,10 +20,10 @@ npm run check -- [film] [--picture]
 
 Checks, without rendering: the timing (every cut on a beat, shots tile the film, events inside their shots), a component
 for every shot, every asset the film asks for, the film's fonts (files, reasons, letters), the mix (length, -14 LUFS +-0.5, true peak at or under -1 dBTP), the cue
-sheet against the picture events, a credit for every photo, and films/<film>/banned.txt against the text on screen.
+sheet against the picture events, a credit for every photo and no face in any, and films/<film>/banned.txt against the text on screen.
 
 --picture also renders small frames around every event and flags events where nothing changes, flat or half-loaded
-frames, and two shots in a row that look the same. It takes a minute or two.
+frames, two shots in a row that look the same, and words that are cut off, covered or outside their box. It takes a few minutes.
 
 Exit 1 when there is an error; warnings alone exit 0.
 `,
@@ -100,6 +102,12 @@ if (fs.existsSync(musicFile)) add(openingFindings({levels: momentary(musicFile, 
 const creditsFile = path.join(ROOT, 'public', film, 'photos', 'credits.json');
 add(creditFindings(assets.photos, fs.existsSync(creditsFile) ? readJson(creditsFile).photos : {}));
 
+// faces
+const photoDir = path.join(ROOT, 'public', film, 'photos');
+const photoFiles = fs.existsSync(photoDir) ? fs.readdirSync(photoDir).filter((n) => /\.(jpe?g|png|webp)$/i.test(n)) : [];
+const seen = facesIn(photoFiles.map((n) => path.join(photoDir, n)), path.join(ROOT, 'out', film, 'faces.json'));
+add(faceFindings({...seen, hits: seen.hits.map((h) => ({...h, file: rel(h.file)}))}));
+
 // banned words
 const bannedFile = path.join(dir, 'banned.txt');
 if (fs.existsSync(bannedFile)) add(bannedFindings(sources, parseBanned(fs.readFileSync(bannedFile, 'utf8'))));
@@ -130,6 +138,34 @@ if (o.picture) {
       }
     }),
   );
+  // the words: read off the page every ten frames
+  const every = Array.from({length: Math.ceil(TIMING.grid.total / 10)}, (_, i) => i * 10);
+  const reads = new Map();
+  const asked = {...composition, props: {...composition.props, words: true}};
+  const words = every.slice();
+  await Promise.all(
+    Array.from({length: 4}, async () => {
+      for (let n = words.shift(); n !== undefined; n = words.shift()) {
+        await renderStill({
+          serveUrl,
+          composition: asked,
+          inputProps: {words: true},
+          frame: n,
+          output: path.join(tmp, `words-${n}.jpg`),
+          imageFormat: 'jpeg',
+          scale: 0.1,
+          puppeteerInstance: browser,
+          timeoutInMilliseconds: FRAME_TIMEOUT,
+          onBrowserLog: ({text}) => {
+            const at = text.indexOf(WORDS_TAG);
+            if (at >= 0) reads.set(n, JSON.parse(text.slice(at + WORDS_TAG.length)).words);
+          },
+        });
+      }
+    }),
+  );
+  if (reads.size < every.length) add([{level: 'warn', msg: `${every.length - reads.size} frames did not answer where their words are.`}]);
+  add(wordFindings(every.filter((n) => reads.has(n)).map((n) => ({f: n, words: reads.get(n)}))));
   await browser.close({silent: true});
   fs.rmSync(tmp, {recursive: true, force: true});
   if ([...bytes.values()].some((b) => !b)) add([{level: 'error', msg: 'ffmpeg could not read some rendered frames, so the picture checks did not run.'}]);

@@ -190,9 +190,9 @@ const Screen: React.FC<{f: number}> = ({f}) => {
         // turns: it arrives from its edge, and turns over once as the light goes; the lit ones turn again when a wave passes
         const come = first ? 1 : ramp(t, b, b + 7, ease.out);
         const over = ramp(t, out, out + 10, ease.inOut);
-        const waves = [E.wave[0] + (c + HALF) * 0.42, E.wave[1] + (HALF - c) * 0.42, E.wave[2] + d * 0.3];
+        const waves = [E.wave[0] + (c + HALF) * 0.42, E.wave[1] + (HALF - c) * 0.42, E.wave[2] + d * 0.3, E.wave[3] + (c + HALF) * 0.36];
         const passed = waves.map((w) => ramp(t, w, w + 9, ease.inOut));
-        const flips = over + (me && !me.dot ? passed[0] + passed[1] + passed[2] : 0);
+        const flips = over + (me && !me.dot ? passed.reduce((a, b) => a + b, 0) : 0);
         const face = Math.abs(Math.cos(Math.PI * flips)) * come;
         const near = waves.reduce((n, w) => Math.max(n, swell(t, w + 3, 3.2)), 0);
         if (first && t < dark(0) + 6) continue;
@@ -250,7 +250,7 @@ export const Name: React.FC = () => {
   const open = ramp(f, E.clone - 10, E.clone + 2, ease.out);
   const wide = (CLONE.length + 5) * CELL;
   const left = (W - wide) / 2;
-  const typed = Math.min(CLONE.length, Math.max(0, (f - E.clone - 2) / 0.5));
+  const typed = Math.min(CLONE.length, Math.max(0, (f - E.clone - 1) / 0.5 + 1));
   const say = 'Your AI agent makes your launch film.';
   const free = 'Free and open source.';
   return (

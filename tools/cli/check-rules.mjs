@@ -149,6 +149,12 @@ export const cueFindings = (placed, events) => {
   return out;
 };
 
+/** Photos that show a face. `seen` is what facesIn() answered. */
+export const faceFindings = ({checked, hits}) => [
+  ...(checked ? [] : [f('warn', 'Nobody looked for faces in the photos: that needs uv (https://docs.astral.sh/uv/). The kit does not use faces from online photos.')]),
+  ...hits.map((h) => f('error', `${h.file} shows ${h.count === 1 ? 'a face' : `${h.count} faces`}. The kit does not use faces from online photos: choose one without (docs/06-photos.md).`)),
+];
+
 /** Every photo in public/<film>/photos/ needs a photographer and a link. */
 export const creditFindings = (photos, credits) =>
   Object.keys(photos)

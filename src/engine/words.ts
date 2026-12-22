@@ -1,0 +1,98 @@
+// Every line of type on the frame, and what is wrong with where it sits. `npm run check -- <film> --picture` turns this on; it
+// runs in the browser, after the frame is drawn, and answers through the console.
+
+export type Word = {text: string; box: [number, number, number, number]; faults: string[]};
+export const WORDS_TAG = 'launch-film-kit:words ';
+
+const W = 1920;
+const H = 1080;
+
+const seen = (el: Element) => {
+  let o = 1;
+  for (let e: Element | null = el; e; e = e.parentElement) {
+    const s = getComputedStyle(e);
+    if (s.display === 'none' || s.visibility === 'hidden') return 0;
+    o *= Number(s.opacity);
+  }
+  return o;
+};
+const clear = (colour: string) => /^(transparent|rgba\(.*, 0\))$/.test(colour);
+
+/** Where a cut-out is see-through nothing is covered. Pictures from elsewhere cannot be read and count as solid. */
+const solid = (img: HTMLImageElement, x: number, y: number) => {
+  if (!/\.(png|webp)/i.test(img.src)) return true;
+  const r = img.getBoundingClientRect();
+  const fit = getComputedStyle(img).objectFit;
+  const sx = r.width / img.naturalWidth;
+  const sy = r.height / img.naturalHeight;
+  const k = fit === 'cover' ? Math.max(sx, sy) : fit === 'contain' ? Math.min(sx, sy) : 0;
+  const u = k ? (x - (r.left + r.width / 2)) / k + img.naturalWidth / 2 : (x - r.left) / sx;
+  const v = k ? (y - (r.top + r.height / 2)) / k + img.naturalHeight / 2 : (y - r.top) / sy;
+  const c = document.createElement('canvas');
+  c.width = c.height = 1;
+  const g = c.getContext('2d');
+  if (!g) return true;
+  try {
+    g.drawImage(img, -Math.round(u), -Math.round(v));
+    return g.getImageData(0, 0, 1, 1).data[3] > 128;
+  } catch {
+    return true;
+  }
+};
+const paints = (el: Element, x: number, y: number) => {
+  if (el instanceof HTMLImageElement) return solid(el, x, y);
+  if (el instanceof HTMLVideoElement) return true;
+  if (el instanceof SVGGeometryElement) return !clear(getComputedStyle(el).fill) && getComputedStyle(el).fill !== 'none';
+  const s = getComputedStyle(el);
+  return el instanceof HTMLElement && !clear(s.backgroundColor);
+};
+
+export const readWords = (root: ParentNode = document): Word[] => {
+  const out: Word[] = [];
+  for (const el of root.querySelectorAll('*')) {
+    const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent?.trim());
+    if (!own.length || /^(STYLE|SCRIPT|NOSCRIPT|TITLE)$/i.test(el.tagName)) continue;
+    const style = getComputedStyle(el);
+    if (clear(style.color) || seen(el) < 0.5) continue;
+    const range = document.createRange();
+    range.setStartBefore(own[0]);
+    range.setEndAfter(own[own.length - 1]);
+    const r = el instanceof SVGElement ? el.getBoundingClientRect() : range.getBoundingClientRect();
+    if (r.width < 4 || r.height < 14) continue;
+    // a line's box is taller than its letters
+    const [x0, x1, y0, y1] = [r.left, r.right, r.top + r.height * 0.22, r.bottom - r.height * 0.22];
+    if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
+    const faults: string[] = [];
+    if (x0 < -6 || x1 > W + 6 || y0 < -6 || y1 > H + 6) faults.push('is cut off by the edge of the frame');
+    let boxed = false;
+    for (let e: Element | null = el; e && e !== document.body; e = e.parentElement) {
+      const s = getComputedStyle(e);
+      const b = e.getBoundingClientRect();
+      if (b.width >= W * 0.98 && b.height >= H * 0.98) break;
+      const out = x0 < b.left - 4 || x1 > b.right + 4 || y0 < b.top - 4 || y1 > b.bottom + 4;
+      if (out && s.overflow !== 'visible') {
+        faults.push('is cut off by the box it is in');
+        break;
+      }
+      if (!boxed && s.display !== 'inline' && !clear(s.backgroundColor)) {
+        boxed = true;
+        if (out) faults.push('spills out of its box');
+      }
+    }
+    let hidden = 0;
+    const points = [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => [x0 + (x1 - x0) * k, (y0 + y1) / 2]).filter(([x, y]) => x > 0 && x < W && y > 0 && y < H);
+    for (const [x, y] of points) {
+      for (const top of document.elementsFromPoint(x, y)) {
+        if (top === el || el.contains(top) || top.contains(el)) break;
+        if (top.textContent?.includes(el.textContent ?? '')) break;
+        if (paints(top, x, y) && seen(top) > 0.6) {
+          hidden += 1;
+          break;
+        }
+      }
+    }
+    if (points.length && hidden / points.length >= 0.4) faults.push('is covered by something in front of it');
+    out.push({text: (el.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], faults});
+  }
+  return out;
+};

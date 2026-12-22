@@ -1,10 +1,10 @@
 // npm run photos -- search|sheet|get|cut|bw|outline|credits ...: one entry over tools/photos/*.py, run through `uv` so there is
 // no Python to set up. Raw downloads and cut-outs live in photos/raw/ (never committed); finished photos go to
-// public/<film>/photos/. The rule for people: black and white, colour and background removal only; never alter a
-// face, a body or clothes.
+// public/<film>/photos/. No faces: a search for people is refused, and so is a photo that shows a face.
 import fs from 'node:fs';
 import path from 'node:path';
 import {creditsPage} from '../photos/credits.mjs';
+import {NO_FACES, facesIn, personWord} from '../photos/faces.mjs';
 import {ROOT, cli, die, filmForAssets, readJson, rel, run, which} from './lib.mjs';
 
 const USAGE = `
@@ -15,10 +15,9 @@ npm run photos -- <command> ...
   get <slug> <index> <name>                                               download result <index> (with Unsplash's required
                                                                           download ping) to photos/raw/<name>_<id>.jpg and
                                                                           save the photographer's details beside it
-  cut <name|file> [--object | --ellipse cx,cy,rx,ry[,turn]]               remove the background (rembg, birefnet-portrait;
-                                                                          --object uses birefnet-general, for things that
-                                                                          are not people) -> photos/raw/<name>-cut.png.
-                                                                          The first use of each model downloads about 1 GB.
+  cut <name|file> [--ellipse cx,cy,rx,ry[,turn]]                          remove the background (rembg, birefnet-general)
+                                                                          -> photos/raw/<name>-cut.png.
+                                                                          The first use downloads a model of about 1 GB.
                                                                           --ellipse cuts a round thing by its shape, no
                                                                           model: a plate, a cup from above (0.5,0.5,0.3,0.4
                                                                           are shares of the width and the height)
@@ -35,7 +34,9 @@ npm run photos -- <command> ...
                                                                           films/<film>/credits.md, to post with the film
 
 Needs uv (https://docs.astral.sh/uv/) and, for search/sheet/get, UNSPLASH_ACCESS_KEY (50 requests an hour on a free key).
-Look at every photo at full size before using it: logos, text and crests on clothes must not be in it.
+No faces: a search for people is refused, a result with a face is a blank on the sheet, and get and bw refuse it. The licence of
+a stock photo covers the picture, not the person in it.
+Look at every photo at full size before using it: logos and text must not be in it.
 `;
 const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}, ellipse: {type: 'string'}});
 const [cmd, ...args] = positionals;
@@ -53,6 +54,8 @@ const uv = (withs, script, scriptArgs, python) => {
   const code = run('uv', [...flags, 'python', path.join(py, script), ...scriptArgs], {cwd: ROOT, env: {...process.env, LF_RAW_DIR: RAW}});
   if (code !== 0) process.exit(code);
 };
+/** What unsplash.py needs: it looks for faces too. */
+const SEE = ['pillow', 'opencv-python-headless', 'numpy'];
 const needKey = () => {
   if (!process.env.UNSPLASH_ACCESS_KEY && process.platform !== 'win32') die('UNSPLASH_ACCESS_KEY is not set. Get a free key at https://unsplash.com/developers, or download photos by hand into photos/raw/.');
 };
@@ -71,25 +74,28 @@ const baseName = (file) => path.basename(file).replace(/\.[^.]+$/, '').replace(/
 if (cmd === 'search') {
   needKey();
   if (args.length < 2) die('Say what to search for: photos search <slug> <query...>');
-  uv(['pillow'], 'unsplash.py', ['search', args[0], o.orientation, ...args.slice(1)]);
+  const who = personWord(args.slice(1).join(' '));
+  if (who) die(`"${who}" asks for a person. ${NO_FACES}`);
+  uv(SEE, 'unsplash.py', ['search', args[0], o.orientation, ...args.slice(1)]);
 } else if (cmd === 'sheet') {
   if (!args[0]) die('Say which search: photos sheet <slug>');
-  uv(['pillow'], 'unsplash.py', ['sheet', ...args]);
+  uv(SEE, 'unsplash.py', ['sheet', ...args]);
 } else if (cmd === 'get') {
   needKey();
   if (args.length < 3) die('photos get <slug> <index> <name>');
-  uv(['pillow'], 'unsplash.py', ['get', ...args.slice(0, 3)]);
+  uv(SEE, 'unsplash.py', ['get', ...args.slice(0, 3)]);
 } else if (cmd === 'cut') {
   const input = findInput(args[0], 'raw');
   const out = path.join(RAW, `${baseName(input)}-cut.png`);
   if (o.ellipse) uv(['pillow'], 'shape.py', [input, out, o.ellipse]);
   // rembg wants Python 3.12 or older for its numba dependency; uv fetches it if needed. The model downloads on first use.
-  else uv(['rembg[cpu]', 'pillow', 'numpy'], 'cutout.py', [o.object ? 'birefnet-general' : 'birefnet-portrait', input, out], '3.12');
+  else uv(['rembg[cpu]', 'pillow', 'numpy'], 'cutout.py', ['birefnet-general', input, out], '3.12');
   console.log(`cut-out: ${rel(out)}. Look at its edges on your dark and light grounds before using it.`);
 } else if (cmd === 'bw') {
   const input = findInput(args[0], 'any');
   const film = filmForAssets(args[1]);
   const name = baseName(input);
+  if (facesIn([input]).hits.length) die(`${name} shows a face. ${NO_FACES}`);
   const out = path.join(ROOT, 'public', film, 'photos', `${name}.${o['keep-colour'] && !/\.(png|webp)$/i.test(input) ? 'jpg' : 'webp'}`);
   uv(['pillow', 'numpy'], 'finish.py', [input, out, ...(o['keep-colour'] ? ['--keep-colour'] : [])]);
   console.log(`${rel(out)}. Next: npm run photos -- credits ${film}`);

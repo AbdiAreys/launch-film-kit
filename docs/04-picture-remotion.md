@@ -111,7 +111,7 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
 
 ```tsx
 <Shot3D name="stack" i={Math.min(f, LAST)} />      // a labelled stand-in until public/<id>/3d/stack exists
-<Photo name="kettle" w={W} h={H} fx={0.5} fy={0.3} />
+<Photo name="desk" w={W} h={H} fx={0.5} fy={0.3} />
 ```
 
 - `Shot3D` clamps past the last image, so a still shot can be held. In the 60 fps film it plays the `-4k60` render,

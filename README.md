@@ -78,13 +78,17 @@ npm run demo -- press
 
 ## Try a brief
 
-> Make a 25-second launch film for our recipe app. It tells you what to cook from what is already in the kitchen. Find real photographs of the ingredients, all in the same light.
+> Make a 25-second launch film for our uptime monitor. One site goes down at 3:12 in the morning and is back before anybody wakes. Use the real interface.
 
-A good cut makes one dinner, from things you can name. It does not show a grid of food.
+A good cut follows that one outage from the first red line to the quiet morning. It does not show a grid of charts.
 
-> Make a 20-second film for our invoice tool. One plumber, one late invoice, paid by the end. Use the real interface.
+> Make a 30-second film for our coding agent. It fixes the bug while you are on the train. Show what you come back to, not the code.
 
-A good cut follows that one invoice until the money arrives, with the screen big enough to read on a phone.
+A good cut makes one bug worth hating, then lets the viewer see it gone, with the screen big enough to read on a phone.
+
+> We are launching a pocket recorder that writes up your meetings. Photograph the real thing on a desk, all in the same light.
+
+A good cut turns one messy meeting into one page somebody would send.
 
 > Re-cut this launch film. Keep the music. People say they don't know what the product does.
 
@@ -106,14 +110,14 @@ A good cut says it by second two, with the sound off.
 | Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
 | Can it have 3D? | [Yes](docs/worlds.md), in Blender, on your own computer, when it makes a movement possible. Never a plain-coloured shape |
 
-There is no AI video here, no generated faces and nobody talking to camera. Nothing on screen is code either: a film shows what people will have, not how it works.
+There is no AI video here and nobody talking to camera. There are no faces either: a stock licence does not cover the person in the picture, so the photo tools refuse them. Nothing on screen is code either: a film shows what people will have, not how it works.
 
 ## See it work
 
 ```sh
 npm run new -- acme --name "Acme"       # a film that already moves, with sound, to replace piece by piece
 npm run capture -- look https://acme.com --film acme
-npm run photos -- search kettle "copper kettle white background"
+npm run photos -- search rack "server rack blue light"
 npm run fonts -- suggest calm outdoors
 npm run studio                          # scrub it while the agent edits
 npm run stills -- acme every:4 --no-words --sheet 10   # do the pictures say it without the words?

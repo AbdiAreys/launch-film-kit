@@ -4,7 +4,7 @@
 # ///
 """finish.py <in.png|jpg> <out.webp|jpg> [--keep-colour]
 
-Makes a photo ready for the film. The default is the black-and-white treatment used for people: grey from the cut-out
+Makes a photo ready for the film. The default is black and white: grey from the cut-out
 (or the whole photo), contrast stretched between the 1.5th and 98.5th percentile of the opaque pixels, a soft S-curve
 mixed in, blacks and whites pulled slightly in so nothing is pure 0 or 255, the alpha edge tightened, cropped to what is
 visible, at most 1800 px tall, saved as WebP with alpha.
@@ -12,8 +12,7 @@ visible, at most 1800 px tall, saved as WebP with alpha.
 --keep-colour leaves the colours alone: a plain place photo, 3200 px wide, saved as JPEG; or, when the output is a .webp, a
 cut-out in colour with its alpha, cropped to what is visible, at most 1800 px tall.
 
-THE RULE: this changes tone and background only. It never reshapes, retouches or recolours a person's face, body or
-clothes. If a photo needs more than this, choose another photo.
+THE RULE: this changes tone and background only. If a photo needs more than this, choose another photo.
 """
 import sys
 from pathlib import Path
@@ -29,7 +28,7 @@ def mono(src: Path, dst: Path) -> None:
     g = np.asarray(im.convert("L"), dtype=np.float32) / 255
     solid = np.asarray(a) > 200
     if not solid.any():
-        sys.exit(f"{src.name} has no opaque pixels: cut the person out first (photos cut).")
+        sys.exit(f"{src.name} has no opaque pixels: cut the thing out first (photos cut).")
     lo, hi = np.percentile(g[solid], [1.5, 98.5])
     g = np.clip((g - lo) / max(hi - lo, 1e-3), 0, 1)
     g = g * g * (3 - 2 * g) * 0.45 + g * 0.55

@@ -30,7 +30,7 @@ If the owner is there, they see this page. If they asked you to run without stop
 One entry for each shot, with `from`, `to`, its `events` (frames counted from the shot's own start) and its `join`:
 
 ```ts
-kettle: {from: at(9), to: at(12), events: {line: 24, boil: 60, pour: 90}, join: {how: 'carry', what: 'the steam becomes the cloud'}},
+outage: {from: at(9), to: at(12), events: {line: 24, drop: 60, back: 90}, join: {how: 'carry', what: 'the flat red line becomes the horizon'}},
 ```
 
 An event is a frame where a sound or a word lands. Shots, Blender scripts and the mix all read them here. `npm run check` finds gaps, overlaps,

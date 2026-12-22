@@ -62,7 +62,7 @@ Then write the plan, one line for each place, and `timing.ts`: [the plan](../../
 **4. Build every world, then every join.** One finished still each, then the whole film in `npm run demo` with the score,
 then the joins one at a time. [Picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md),
 skill `set-film-type`, skill `score-launch-film`.
-*Gate: `npm run bar` says it meets the bar, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
+*Gate: `npm run check -- <film> --picture` names no word that is cut off or covered, `npm run bar` says it meets the bar, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
 join and every scene playing, with the words on. Send the owner this rough cut before any polish.*
 
 **5. Two rounds of fresh eyes** on the whole film, skill `review-launch-film`. A new reviewer sees the film and the
@@ -87,7 +87,7 @@ and list those choices at the end. Spending money and publishing still need a ye
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
    and nothing pops: a new colour runs out across the ground, a new material comes up as the thing turns.
 4. **Real things.** Photographs, the real product, or renders with a real texture that somebody can name. 3D is a short accent, never the subject. Never a
-   plain-coloured 3D shape. No AI video, no AI faces, no founder to camera.
+   plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
 5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred.
 6. **A burst, then a rest, and the rest is alive.** A changed thing keeps its place 20 frames or more, but it floats, sways,
    flickers or is weathered. Nothing on screen is ever frozen. A line that answers something stays 1.5 s.

@@ -61,17 +61,17 @@ Give each row its own ground and letter colour. This is how a film gets a lot of
 it. The change can run along the shape, from its top down, because `turn` is asked for each point.
 
 ```sh
-npm run photos -- outline acme kettle      # a cut-out photograph's outline -> films/acme/kettle.outline.json
+npm run photos -- outline acme headset     # a cut-out photograph's outline -> films/acme/headset.outline.json
 ```
 
 ```tsx
-const [from, to] = [along(letterPoints(FONT, 'O', box, 700), 140), kettle.all as Point[]];
+const [from, to] = [along(letterPoints(FONT, 'O', box, 700), 140), headset.all as Point[]];
 <path d={outline(morph(from, to, (u) => ramp(f, 30 + 8 * u, 42 + 8 * u, ease.inOut)))} fill={C.ink} />
 ```
 
 - **Start both at the same place and go the same way round,** or the shape turns inside out. `all` starts at the highest point and runs
   clockwise; `left` and `right` go down each side, which is easier when the shapes stand on something.
-- Choose shapes that already agree: a peaked letter and a mountain, a round one and a plate. Then only the edge changes.
+- Choose shapes that already agree: a peaked letter and a mountain, a round one and a lens. Then only the edge changes.
 - Holes close to a point while it happens. Add one flat shade on the side away from the light just before the photograph
   comes: a flat shape that waits for its picture looks unfinished.
 
@@ -84,7 +84,7 @@ and the photograph, a wireframe and the product, summer and winter.
 ```tsx
 <Drawing />
 <Reveal p={ramp(f, E.real, E.real + 20)} shape="slant" from="left" slope={0.3} bands={[C.hot, C.sun]}>
-  <Photo name="kettle" w={W} h={H} />
+  <Photo name="headset" w={W} h={H} />
 </Reveal>
 ```
 
@@ -104,7 +104,7 @@ Heavy letters, one short word, and a picture with strong colour that moves insid
 
 ## The film shows its own shots
 
-`<Live Shot={Kettle} at={40 + f} w={592} />` is a whole shot, small, playing. When the product makes things, end on all of
+`<Live Shot={Outage} at={40 + f} w={592} />` is a whole shot, small, playing. When the product makes things, end on all of
 them at work: a row of cards where each is drawn, then filmed, then scored. It is the strongest proof there is, because
 the viewer has just seen each one full size. Show the parts moving, never a wall of still pictures. Pick frames with one clear thing in them.
 

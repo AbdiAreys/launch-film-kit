@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- No faces from online photos. `npm run photos` turns down a search for people, leaves people out of the results and stops at a photo that shows a face, and
+  `npm run check` fails a film with one. A stock licence covers the picture, not the person in it ([photos](docs/06-photos.md#no-faces)).
 - [Chains](docs/chains.md) and [worlds](docs/worlds.md): the kit's method is now one thing turning into the next, in real places, instead of a device on plain ground.
 - [Brand](docs/brand.md): a one-page set-up for a product that has only a name and a mark.
 - [The level](docs/level.md): what a finished film does second by second, and the numbers it is held to. `npm run bar` now measures how fast a film starts,
@@ -31,9 +33,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `| cut: <reason>` on a line of `devices.md` strikes an idea before anyone draws it, and the contact sheet keeps the reason.
 - `npm run photos` and `npm run fonts` work for a film that only has a `direction/` folder, so sketches use real photos and type.
 - The sampler can slide between notes, and has vibraphone, upright bass and brushed drums.
+- `npm run check -- <film> --picture` reads every word off the page and names the ones that are cut off, covered, or outside their box.
 
 ### Changed
 
+- The example briefs are tech launches: a monitor, a coding agent, a gadget.
+- `npm run photos -- cut` always uses the model for objects. `--object` still works and changes nothing.
 - The treatment and pitch files are gone. The plan is one page, `brief.md`, and `timing.ts` ([how](docs/03-treatment.md)).
 - `npm run new` starts at 120 BPM and 36 seconds, and takes 150.
 - A steady bass or level is advice in `npm run bar`, not a failure.

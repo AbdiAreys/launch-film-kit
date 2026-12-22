@@ -24,7 +24,7 @@ You are building one part of a product launch film. The single source of truth i
 it first (the chain, the owner's rules, the budgets and the only claims allowed on screen). Then read films/<id>/timing.ts (every frame number). Read docs/ for your own part.
 
 Hard rules:
-- No AI video, no AI-generated faces or people. People come only from real photographs.
+- No AI video, and no faces: not generated, and not strangers from a photo site (docs/06-photos.md).
 - No crossfades, no bare cuts. Every join is a movement, on the beat grid in timing.ts.
 - Something new every second, strong colour, nothing covering the words: docs/level.md is the standard.
 - Every transition, type move, camera move and sound comes from the plan in brief.md, docs/parts.md or docs/chains.md.
@@ -67,10 +67,10 @@ and the shots to re-render at --hi later.
 Find and prepare the photographs brief.md asks for: <role, what it shows, orientation, shot>. Read
 docs/06-photos.md. UNSPLASH_ACCESS_KEY is set. Use npm run photos for each step.
 For each role: search once, look at the sheet, choose for light, expression, room for type and no visible brands.
-Download with get (the tracked download). Cut out people with birefnet-portrait and objects with birefnet-general. Check
+Download with get (the tracked download). Cut things out with cut. Check
 every cut-out edge on the film's grounds (<dark hex>, <light hex>) and look at it. Make black and white where brief.md
 says so.
-Never alter a person's face, body or clothes. Zoom into every sign, label and garment: if a photo has a brand mark you
+No faces: the tools refuse them. Zoom into every sign and label: if a photo has a brand mark you
 cannot crop out, choose another photo.
 Name each photo after its role. get saves photos/raw/<role>_<id>.jpg, cut saves photos/raw/<role>-cut.png, and bw writes the
 finished public/<id>/photos/<role>.webp, or <role>.jpg with --keep-colour. Finish with npm run photos -- credits <id>.

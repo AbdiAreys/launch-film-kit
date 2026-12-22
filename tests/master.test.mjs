@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {estimateSeconds, fingerprint, phoneKbps, planChunks, resumePlan} from '../tools/cli/master-plan.mjs';
-import {lumaStd, maxTileDiff, meanAbsDiff, pictureFindings, pictureFrames, saturation} from '../tools/cli/qc-metrics.mjs';
+import {lumaStd, maxTileDiff, meanAbsDiff, pictureFindings, pictureFrames, saturation, wordFindings} from '../tools/cli/qc-metrics.mjs';
 
 test('planChunks: whole film in order, last chunk shorter, no gaps', () => {
   const c = planChunks(3024, 1000);
@@ -102,4 +102,16 @@ test('pictureFindings: a join that takes over the old picture may start on it', 
 test('pictureFrames: before and after every event, the ends and the middle of every shot, clamped and unique', () => {
   const f = pictureFrames({events: {x: 1, y: 38}, shots: {a: {from: 0, to: 20}, b: {from: 20, to: 40}}, total: 40});
   assert.deepEqual(f, [0, 3, 10, 19, 20, 30, 36, 39]);
+});
+
+test('wordFindings: a fault that stays is named once; one that passes, moves or belongs to a line in strips is not', () => {
+  const line = (text, x, faults = []) => ({text, box: [x, 0, x + 100, 40], faults});
+  const film = (at) => [0, 10, 20, 30].map((f, i) => ({f, words: at(i)}));
+  const cut = 'is cut off by the edge of the frame';
+  const [one, ...rest] = wordFindings(film(() => [line('I\'m in!', 0, [cut]), line('fine', 300)]));
+  assert.equal(rest.length, 0);
+  assert.match(one.msg, /"I'm in!" is cut off by the edge of the frame \(frames 0 to 30\)/);
+  assert.deepEqual(wordFindings(film((i) => [line('passing', 0, i > 1 ? [cut] : [])])), []);
+  assert.deepEqual(wordFindings(film((i) => [line('moving', i * 90, [cut])])), []);
+  assert.deepEqual(wordFindings(film(() => [line('Your', 0, [cut]), line('Your', 2, [cut])])), []);
 });

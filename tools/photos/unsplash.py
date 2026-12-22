@@ -5,17 +5,21 @@ Usage:
   python unsplash.py sheet <slug> [cols]
   python unsplash.py get <slug> <index> <outname>
 The access key is read from UNSPLASH_ACCESS_KEY (on Windows also the user Environment registry key); it is never printed.
+No faces: results described as people are left out of a search, a result that shows a face is a blank on the sheet, and get refuses it.
 Downloads go to LF_RAW_DIR (default ./photos/raw). Unsplash allows 50 requests an hour on a demo key.
 """
 import io
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
 
 
 from PIL import Image, ImageDraw, ImageFont
+
+from faces import faces
 
 RAW = os.environ.get("LF_RAW_DIR") or os.path.join(os.getcwd(), "photos", "raw")
 os.makedirs(RAW, exist_ok=True)
@@ -63,6 +67,13 @@ def fetch(url):
         return r.read()
 
 
+PEOPLE = re.compile(r"\b(faces?|portraits?|selfies?|headshots?|wom[ae]n|m[ae]n|girls?|boys?|guys?|lad(y|ies)|child(ren)?|kids?|bab(y|ies)|person|people|crowds?)\b", re.I)
+
+
+def words(p):
+    return f"{p.get('alt_description') or ''} {p.get('description') or ''}"
+
+
 def search(slug, orientation, query, pages=1):
     results = []
     for page in range(1, pages + 1):
@@ -72,7 +83,8 @@ def search(slug, orientation, query, pages=1):
         url = "https://api.unsplash.com/search/photos?" + urllib.parse.urlencode(params)
         data = api(url)
         print("total:", data.get("total"))
-        results += data["results"]
+        results += [p for p in data["results"] if not PEOPLE.search(words(p))]
+        print("left out, people in them:", sum(1 for p in data["results"] if PEOPLE.search(words(p))))
     path = os.path.join(RAW, f"search_{slug}.json")
     old = []
     if os.path.exists(path):
@@ -113,9 +125,12 @@ def sheet(slug, cols=6, start=0, count=60):
             except Exception as e:
                 print("thumb fail", p["id"], e)
                 continue
+        x, y = (n % cols) * tw, (n // cols) * th
+        if faces(thumb_path):
+            d.text((x + 12, y + th // 2 - 14), f"{i}: a face, not used", fill=(150, 150, 150), font=font)
+            continue
         t = Image.open(thumb_path).convert("RGB")
         t.thumbnail((tw - 6, th - 6))
-        x, y = (n % cols) * tw, (n // cols) * th
         img.paste(t, (x + (tw - t.width) // 2, y + (th - t.height) // 2))
         label = str(i) + ("P" if (p.get("premium") or p.get("plus")) else "")
         d.rectangle([x, y, x + 52, y + 32], fill=(0, 0, 0))
@@ -129,6 +144,8 @@ def get(slug, index, outname):
     p = load(slug)[int(index)]
     if p.get("premium") or p.get("plus"):
         sys.exit("refusing premium/plus photo")
+    if faces(fetch(p["urls"]["regular"])):
+        sys.exit(f"Photo {index} shows a face, and the kit does not use faces from online photos. Choose another.")
     # Unsplash rule: trigger the download endpoint once per photo used.
     marker = os.path.join(RAW, f"dl_tracked_{p['id']}.txt")
     if not os.path.exists(marker):
@@ -166,34 +183,3 @@ if __name__ == "__main__":
               int(sys.argv[4]) if len(sys.argv) > 4 else 0)
     elif cmd == "get":
         get(sys.argv[2], sys.argv[3], sys.argv[4])
-
-
-def prev(slug, idxs, size=900):
-    photos = load(slug)
-    ims = []
-    for i in idxs:
-        p = photos[int(i)]
-        path = os.path.join(RAW, "thumbs", f"{p['id']}_reg.jpg")
-        if not os.path.exists(path):
-            open(path, "wb").write(fetch(p["urls"]["regular"]))
-        im = Image.open(path).convert("RGB")
-        im.thumbnail((size, size))
-        ims.append((i, im))
-    cols = min(3, len(ims))
-    rows = (len(ims) + cols - 1) // cols
-    W = size
-    sheet_img = Image.new("RGB", (cols * W, rows * W), (30, 30, 30))
-    d = ImageDraw.Draw(sheet_img)
-    font = label_font(36)
-    for n, (i, im) in enumerate(ims):
-        x, y = (n % cols) * W, (n // cols) * W
-        sheet_img.paste(im, (x + (W - im.width) // 2, y + (W - im.height) // 2))
-        d.rectangle([x, y, x + 70, y + 44], fill=(0, 0, 0))
-        d.text((x + 6, y + 2), str(i), fill=(255, 230, 0), font=font)
-    out = os.path.join(RAW, f"prev_{slug}_{'-'.join(idxs)}.jpg")
-    sheet_img.save(out, quality=88)
-    print(out)
-
-
-if __name__ == "__main__" and sys.argv[1] == "prev":
-    prev(sys.argv[2], sys.argv[3].split(","))

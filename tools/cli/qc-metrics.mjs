@@ -69,6 +69,27 @@ export const pictureFindings = ({events, shots, total, frame, size: [w, h]}) => 
 };
 
 /** Every film frame pictureFindings will ask for, so they can all be rendered first. */
+/** Words that sit wrong and stay there. `reads` is [{f, words}] in frame order, from src/engine/words.ts. A fault counts when the same
+ * words have it on three readings in a row and have hardly moved: a line on its way in or out, and a join passing over it, are left alone.
+ * Words that are on the frame twice are one line cut into strips on purpose. */
+export const wordFindings = (reads, near = 16) => {
+  const same = (a, b) => a.text === b.text && a.box.every((v, k) => Math.abs(v - b.box[k]) <= near);
+  const out = new Map();
+  for (let i = 2; i < reads.length; i++) {
+    for (const w of reads[i].words) {
+      if (reads[i].words.filter((x) => x.text === w.text).length > 1) continue;
+      const before = [reads[i - 2], reads[i - 1]].map((r) => r.words.find((b) => same(b, w)));
+      for (const fault of w.faults) {
+        if (!before.every((b) => b?.faults.includes(fault))) continue;
+        const key = `${w.text}|${fault}`;
+        if (!out.has(key)) out.set(key, {text: w.text, fault, from: reads[i - 2].f});
+        out.get(key).to = reads[i].f;
+      }
+    }
+  }
+  return [...out.values()].map((x) => ({level: 'warn', msg: `"${x.text}" ${x.fault} (frames ${x.from} to ${x.to}). Look at frame ${x.from + 10} at full size.`}));
+};
+
 export const pictureFrames = ({events, shots, total}) => {
   const clamp = (n) => Math.max(0, Math.min(total - 1, n));
   const set = new Set();

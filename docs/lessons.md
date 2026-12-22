@@ -80,6 +80,13 @@ something the product gives people, and 3D is a short accent.
 **A spinning object covered the sentence about it.** The object and the words were each right alone. Rule: look at the frames where the thing is
 largest, with the words on.
 
+**Words ran out of their box and nobody looked.** An agent built a whole film from this kit alone. The story was good, and one line was cut off at
+the bottom of the frame, one sat behind a blanket and one spilled out of its panel. Every measurement passed. Rule: `npm run check -- <film> --picture` names
+such words now, and every place gets looked at at full size, at rest, with its words on, before it counts as built.
+
+**The last card was a name on half a frame.** The other half was empty, and the film ended weaker than it began. Rule: the end card is a picture too. What
+the film was about is still there, under or around the name.
+
 **The slow part was the part people would leave in.** Half the film was fast and colourful and half was admired and slow. Rule: something new
 every second, all the way through, and the first two seconds are the fastest.
 

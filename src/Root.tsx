@@ -1,10 +1,11 @@
 import React from 'react';
-import {Composition, Folder, Freeze, Still, useCurrentFrame} from 'remotion';
+import {Composition, Folder, Freeze, Still, continueRender, delayRender, useCurrentFrame} from 'remotion';
 import {FPS} from './engine/grid';
 import {RateContext} from './engine/assets';
 import type {FilmModule} from './engine/film';
 import type {Sketch} from './engine/sketch';
 import {SketchFrame} from './engine/sketch';
+import {WORDS_TAG, readWords} from './engine/words';
 
 // Every films/<name>/index.ts becomes a set of compositions. Nothing to register by hand.
 const found = require.context('../films', true, /^\.\/[^/]+\/index\.ts$/);
@@ -49,11 +50,29 @@ const at60 = (Film: React.FC): React.FC => {
 /** The film with its words taken out (`npm run stills -- <film> --no-words`): what is left must still say what the film
  * is about. Everything drawn as a picture stays, so lettering that is part of a rendered object stays too. */
 const WORDLESS = '*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}text{fill:transparent!important;stroke:transparent!important}';
-const withWords = (Film: React.FC): React.FC<{wordless: boolean}> => {
-  const Worded: React.FC<{wordless: boolean}> = ({wordless}) => (
+/** Says where every word is, and what cuts it off or covers it, through the console (`npm run check -- <film> --picture`). */
+const Words: React.FC = () => {
+  const f = useCurrentFrame();
+  React.useEffect(() => {
+    const wait = delayRender('reading the words');
+    const t = setTimeout(() => {
+      console.log(WORDS_TAG + JSON.stringify({f, words: readWords()}));
+      continueRender(wait);
+    }, 60);
+    return () => {
+      clearTimeout(t);
+      continueRender(wait);
+    };
+  }, [f]);
+  return <style>{'*{pointer-events:auto!important}'}</style>;
+};
+type FilmProps = {wordless: boolean; words?: boolean};
+const withWords = (Film: React.FC): React.FC<FilmProps> => {
+  const Worded: React.FC<FilmProps> = ({wordless, words}) => (
     <>
       {wordless && <style>{WORDLESS}</style>}
       <Film />
+      {words && <Words />}
     </>
   );
   return Worded;
@@ -65,7 +84,7 @@ export const Root: React.FC = () => (
   <>
     {films.map((m) => (
       <Folder key={m.id} name={m.id}>
-        <Composition id={m.id} component={worded.get(m.id) as React.FC<{wordless: boolean}>} defaultProps={{wordless: false}} durationInFrames={m.timing.grid.total} fps={FPS} width={1920} height={1080} />
+        <Composition id={m.id} component={worded.get(m.id) as React.FC<FilmProps>} defaultProps={{wordless: false}} durationInFrames={m.timing.grid.total} fps={FPS} width={1920} height={1080} />
         <Composition
           id={`${m.id}-60`}
           component={sixty.get(m.id) as React.FC}
