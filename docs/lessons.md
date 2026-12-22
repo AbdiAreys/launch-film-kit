@@ -119,6 +119,10 @@ its weight, not a recording of the thing. `npm run sound` names any sound that i
 **The beat tracker mislabelled a key.** A D major take came out as C-sharp minor. Rule: check the key from spectral
 peaks before tuning anything to it.
 
+**The music tripped before the first big hit.** A marimba followed the picture's six quick landings, four frames apart, while the band kept playing eighths:
+two rising tunes 8 to 70 ms out of step, then a fill on every drum, then a dead stop. Rule: when the picture sets notes (`on`), the whole bar plays on that grid,
+one part leads, and the others get out of its way. Look for attacks that nearly meet, and for any fall of more than 10 dB nobody asked for.
+
 ## Photos
 
 **Real photos carry brands.** Six marks came out of one street photo, and a fresh reviewer still found a crest on a
@@ -137,10 +141,6 @@ GPU sits at its thermal limit, switch CPU boost off on mains power.
 
 **The power mode capped the CPU.** The laptop's saving mode held the processor to about a fifth of its speed, and a low
 process priority halved it again. Rule: check power mode, priority and temperature before every long render.
-
-**The music tripped before the first big hit.** A marimba followed the picture's six quick landings, four frames apart, while the band kept playing eighths:
-two rising tunes 8 to 70 ms out of step, then a fill on every drum, then a dead stop. Rule: when the picture sets notes (`on`), the whole bar plays on that grid,
-one part leads, and the others get out of its way. Look for attacks that nearly meet, and for any fall of more than 10 dB nobody asked for.
 
 ## Process
 
