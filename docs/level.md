@@ -1,5 +1,8 @@
 # The level: what a finished film here does
 
+There are two looks, and `brief.md` names one: [tech](tech.md), near-black or near-white with one signal colour, or `colour`, many strong grounds. This page holds for both. Where it
+asks for strong colour, a tech film reads: strong light, strong contrast, and the signal colour when it means something.
+
 Every film made with this kit is held to this page. It says what [the example](../films/press/README.md) does, second by second and in numbers,
 and nothing about how yours should look. Read it before the first shot, and again when the film is whole.
 
@@ -7,7 +10,7 @@ and nothing about how yours should look. Read it before the first shot, and agai
 
 | When | What has happened by then |
 | --- | --- |
-| Frame 1 | Something large is already moving, in strong colour. No fade in, no logo, no empty ground |
+| Frame 1 | Something large is already moving, in strong colour or strong light. No fade in, no logo, no empty ground |
 | Second 2 | The viewer knows what the product does, because a person has asked for something and it is being made. Works muted |
 | Second 3 | The first thing has turned into something else |
 | Every second after | Something new: the thing acts, the ground changes, the next thing arrives. Nobody waits |
@@ -21,9 +24,9 @@ with this product, or what it does for them? A beautiful section that could adve
 
 ## In numbers
 
-`npm run bar -- <film>` measures these. A film that is quiet on purpose says `**Energy:** calm` in its `brief.md`.
+`npm run bar -- <film>` measures these for the colour look, and [these](tech.md#numbers) for the tech look. A film that is quiet on purpose says `**Energy:** calm` in its `brief.md`.
 
-| | A lively film | The example |
+| | A lively film, colour look | The example |
 | --- | --- | --- |
 | Movement in the first 1.5 s | 10 or more | 22 |
 | Movement, whole film | 14 or more | 27 |

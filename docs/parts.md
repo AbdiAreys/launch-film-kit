@@ -13,6 +13,7 @@ colours, letters and pictures. A film that uses them the way the example does is
 | [Letters as windows](#letters-as-windows) | one word has to carry a moving picture | `stretch.ts` |
 | [The film shows its own shots](#the-film-shows-its-own-shots) | the product makes things, and you want them all at once | `Reveal.tsx` |
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
+| [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
 
 ## Letters that take the room they are given

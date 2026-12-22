@@ -28,6 +28,7 @@ one conversation plus a machine check. Do it first.
    saved the first film about three hours, and asking earlier would have saved more. A vertical cut is composed on its own, never cropped from 16:9, and
    roughly doubles the picture work. Length: 30 to 45 s works best. Deadline. Where it will be posted.
 6. **Budgets** per paid tool. Say what each step costs before you spend it.
+   **The look:** tech or colour? Software, AI, developer tools and hardware start from [tech](tech.md): dark or white, one signal colour. Do not make a serious product bright by habit.
 7. **Hard rules.** No AI video. No faces, generated or from a photo site. Real brands allowed or not. Words they hate.
 8. **The machine.** Can you use it fully, and when? Are games or other GPU programs running? Is it on mains power?
 9. **3D.** A flat film is a complete film, and the default. Rendered 3D is worth it when it lets a real thing move in a way it otherwise

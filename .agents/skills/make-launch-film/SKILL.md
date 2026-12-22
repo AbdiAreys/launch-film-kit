@@ -91,7 +91,9 @@ and list those choices at the end. Spending money and publishing still need a ye
 5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred.
 6. **A burst, then a rest, and the rest is alive.** A changed thing keeps its place 20 frames or more, but it floats, sways,
    flickers or is weathered. Nothing on screen is ever frozen. A line that answers something stays 1.5 s.
-7. **Many colours and places,** and one rule that holds them together from the first frame to the mark. A new place every 4 to 6 seconds, unlike
+7. **The look belongs to the product.** `brief.md` names it. [Tech](../../../docs/tech.md) for software, AI, developer tools and hardware: near-black or near-white, one signal colour that
+   means something, the real screen filmed close. Colour for things people eat, wear, play or give: many strong grounds. Never bright by habit. In both, many places, and one rule that holds
+   them together from the first frame to the mark. A new place every 4 to 6 seconds, unlike
    the one before it.
 8. **End on the brand:** the name, what it is in five words, where to get it, moving until the last frame. Nothing comes after it.
 

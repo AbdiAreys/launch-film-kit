@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [The tech look](docs/tech.md), and `**Look:** tech` or `colour` in `brief.md`. New films start dark, with one signal colour. `npm run bar` holds each look to its own
+  numbers, measured on twelve software and AI launches, and no longer pushes every film towards bright grounds.
+- Tech parts: `Night`, `Filmed`, `Lamps`, `Cells` and `plot` (`src/engine/tech.tsx`).
 - No faces from online photos. `npm run photos` turns down a search for people, leaves people out of the results and stops at a photo that shows a face, and
   `npm run check` fails a film with one. A stock licence covers the picture, not the person in it ([photos](docs/06-photos.md#no-faces)).
 - [Chains](docs/chains.md) and [worlds](docs/worlds.md): the kit's method is now one thing turning into the next, in real places, instead of a device on plain ground.

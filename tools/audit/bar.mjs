@@ -164,9 +164,19 @@ export const LIVELY = [
   {key: 'light_range', label: 'dark to light over the film', unit: '', min: 0.35, fix: 'Put a dark place next to a light one. Every world at one brightness reads as one long shot.'},
 ];
 
-/** The rows of LIVELY for one film: {key, label, value, need, verdict: 'ok' | 'short'}. */
-export const lively = (m = {}) =>
-  LIVELY.map(({key, label, min, max}) => {
+/** What changes when brief.md says "**Look:** tech" (docs/tech.md), from twelve launches of software and AI: the median one has 3% strong colour. */
+export const TECH = {
+  hook: {min: 8},
+  motion: {min: 8},
+  ground_changes_30s: {min: 2, fix: 'Dark, light, and once the signal colour: change the ground when the state changes.'},
+  colour: {min: null, max: 0.25, fix: 'Too much colour for a tech film. Near-black or near-white grounds, and one signal colour that is on only when it means something (docs/tech.md).'},
+  light_range: {min: 0.25},
+};
+export const LOOKS = {colour: LIVELY, tech: LIVELY.map((row) => ({...row, ...TECH[row.key]}))};
+
+/** The rows of a look for one film: {key, label, value, need, verdict: 'ok' | 'short'}. */
+export const lively = (m = {}, look = 'colour') =>
+  LOOKS[look].map(({key, label, min, max}) => {
     const value = finite(m?.[key]) ? m[key] : null;
     const ok = value != null && (min == null || value >= min) && (max == null || value <= max);
     return {key, label, value, need: min ?? max, side: min == null ? 'at most' : 'at least', verdict: ok ? 'ok' : 'short'};

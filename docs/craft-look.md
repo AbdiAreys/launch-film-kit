@@ -23,6 +23,7 @@ The standard for every film here is [the level](level.md). Three things to do be
 - **Light and dark are equally common** (18 and 17). Light grounds are mostly a warm off-white near `#F8F7F4`, not pure white. Pure black means "no place at all". A lifted black near `#141414`
   to `#191918` suits interface.
 - **One accent and neutrals.** The strongest use gives the accent a meaning, such as found, active or wrong, and shows it only then.
+- **For software and AI, almost none.** Twelve such launches, measured: strong colour fills 3% of the picture in the middle one. See [tech](tech.md).
 - **Strong colour stands out.** Average saturation is 0.10 or less in 17 of the 39 films, so a colourful one is seen. Two strong colours that belong to the thing, never a rainbow.
 - An accent rarely works on both cream and black. Make two versions.
 

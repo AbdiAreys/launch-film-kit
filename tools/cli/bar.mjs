@@ -4,11 +4,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, capture, cli, die, readJson, rel, videoTarget, which} from './lib.mjs';
-import {LIVELY, METRICS, lively, score, summary} from '../audit/bar.mjs';
+import {LOOKS, METRICS, lively, score, summary} from '../audit/bar.mjs';
 
 const {values: o, positionals} = cli(
   `
-npm run bar -- <film id | video file> [...more] [--energy lively|calm] [--json]
+npm run bar -- <film id | video file> [...more] [--energy lively|calm] [--look tech|colour] [--json]
 
 Scores a finished film against the studied launch films, in picture and in sound:
 movement, time standing still, frame used, colour, loudness, bass, top end, stereo width and more.
@@ -16,13 +16,14 @@ Prints one table per film: label, value, the studied films' p25 to p75, verdict,
 A film meets the bar with no "far below" and at most two "below", and, unless it is meant to be calm, with every row of the
 second table: how fast it starts, how long you wait for something new, how much colour and how many places.
 Write "**Energy:** calm" in brief.md for a quiet film. For a video file, say --energy.
+"**Look:** tech" (docs/tech.md) and "**Look:** colour" are held to different numbers. For a video file, say --look; without it, colour.
 
 A film id picks its newest render in out/<film>/. A video path measures any file.
 --json prints the scores and rows as JSON instead of tables.
 
 Requires uv and ffmpeg. Exit 1 only when a film does not meet the bar, or when a tool or file is missing.
 `,
-  {json: {type: 'boolean'}, energy: {type: 'string'}},
+  {json: {type: 'boolean'}, energy: {type: 'string'}, look: {type: 'string'}},
 );
 
 const targets = (positionals.length ? positionals : [undefined]).map((arg) => videoTarget(arg));
@@ -52,9 +53,12 @@ const reports = targets.map((t, i) => {
   if (!got || got.error || !got.m) die(`Could not measure ${t.name}: ${got?.error || 'no output from bar.py'}.`);
   const rows = score(got.m, bar);
   const brief = path.join(ROOT, 'films', t.name, 'brief.md');
-  const said = fs.existsSync(brief) ? /\*\*Energy:\*\*\s*(\w+)/i.exec(fs.readFileSync(brief, 'utf8'))?.[1].toLowerCase() : undefined;
-  const energy = o.energy ?? said ?? 'lively';
-  const pace = energy === 'calm' ? [] : lively(got.m);
+  const text = fs.existsSync(brief) ? fs.readFileSync(brief, 'utf8') : '';
+  const said = (field) => new RegExp(`\\*\\*${field}:\\*\\*\\s*(\\w+)`, 'i').exec(text)?.[1].toLowerCase();
+  const energy = o.energy ?? said('Energy') ?? 'lively';
+  const look = o.look ?? said('Look') ?? 'colour';
+  if (!LOOKS[look]) die(`"${look}" is not a look. Write tech or colour.`);
+  const pace = energy === 'calm' ? [] : lively(got.m, look);
   const sum = summary(rows);
   return {
     name: t.name,
@@ -62,6 +66,7 @@ const reports = targets.map((t, i) => {
     metrics: got.m,
     rows,
     energy,
+    look,
     lively: pace,
     summary: {...sum, meets: sum.meets && pace.every((p) => p.verdict === 'ok')},
   };
@@ -107,18 +112,18 @@ const printFilm = (rep) => {
   }
   const short = rep.lively.filter((p) => p.verdict !== 'ok');
   if (rep.lively.length) {
-    console.log('\n  a lively film');
+    console.log(`\n  a lively film, ${rep.look} look`);
     for (const p of rep.lively) {
-      const unit = LIVELY.find((l) => l.key === p.key).unit;
+      const unit = LOOKS[rep.look].find((l) => l.key === p.key).unit;
       console.log(`  ${p.label.padEnd(32)}  ${fmtValue(p.value, unit).padStart(vw)}  ${`${p.side} ${fmtValue(p.need, unit)}`.padEnd(20)}  ${p.verdict}`);
     }
-    for (const p of short) console.log(`  fix: ${p.label}: ${LIVELY.find((l) => l.key === p.key).fix}`);
+    for (const p of short) console.log(`  fix: ${p.label}: ${LOOKS[rep.look].find((l) => l.key === p.key).fix}`);
   }
   console.log(rep.summary.meets ? 'Meets the bar.' : `Below the bar on ${rep.summary.failing} of ${rep.rows.length}${rep.lively.length ? `, short of a lively film on ${short.length} of ${rep.lively.length}` : ''}.`);
 };
 
 if (o.json) {
-  const data = reports.map(({name, file, metrics, rows, energy, lively: pace, summary: sum}) => ({name, file, metrics, rows, energy, lively: pace, summary: sum}));
+  const data = reports.map(({name, file, metrics, rows, energy, look, lively: pace, summary: sum}) => ({name, file, metrics, rows, energy, look, lively: pace, summary: sum}));
   console.log(JSON.stringify(data.length === 1 ? data[0] : data, null, 2));
 } else {
   reports.forEach((rep, i) => {

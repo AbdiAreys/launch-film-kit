@@ -26,7 +26,8 @@ it first (the chain, the owner's rules, the budgets and the only claims allowed 
 Hard rules:
 - No AI video, and no faces: not generated, and not strangers from a photo site (docs/06-photos.md).
 - No crossfades, no bare cuts. Every join is a movement, on the beat grid in timing.ts.
-- Something new every second, strong colour, nothing covering the words: docs/level.md is the standard.
+- The look is the one brief.md names: docs/tech.md for tech, strong grounds for colour.
+- Something new every second, nothing covering the words: docs/level.md is the standard.
 - Every transition, type move, camera move and sound comes from the plan in brief.md, docs/parts.md or docs/chains.md.
 - No real brands, logos or domains unless brief.md lists them. Invented names only.
 - Never print, copy or commit an API key. Keys come from environment variables. Check the one you need is set, without

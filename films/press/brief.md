@@ -8,6 +8,8 @@ must be able to say what the kit does.
 **Claims allowed.** Your AI agent draws the shots, makes them real, changes them when asked and writes the music. Free and
 open source. The address.
 
+**Look:** colour
+
 **Code on screen:** no
 
 ## What the film shows

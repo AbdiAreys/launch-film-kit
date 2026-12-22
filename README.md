@@ -17,9 +17,17 @@ The film above is about this kit, and the kit made it, music included. The soda,
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#inside-the-film">Inside the film</a> ·
+  <a href="docs/tech.md">The tech look</a> ·
   <a href="docs/level.md">The level</a> ·
   <a href="docs/parts.md">The parts</a>
 </p>
+
+## Two looks
+
+| | For | What it is |
+| --- | --- | --- |
+| **[Tech](docs/tech.md)**, where a new film starts | Software, AI, developer tools, hardware | Near-black or near-white, one signal colour that means something, your real screen filmed close, words and photographs made of lamps |
+| **Colour**, the film above | Things people eat, wear, play or give | A strong ground for every thing in the film |
 
 ## Install
 

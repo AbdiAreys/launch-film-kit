@@ -20,7 +20,7 @@ score and foley locked to the picture. This file is the map; the skills hold the
 All of it is in the [make-launch-film rules](.agents/skills/make-launch-film/SKILL.md#rules). The six that matter most:
 
 - **Show what people will have, never how the product works.** No code, commands or feature names on screen.
-- **Reach [the level](docs/level.md).** Moving on frame 1, what it does by second 2, something new every second, strong colour, no bare
+- **Reach [the level](docs/level.md).** Moving on frame 1, what it does by second 2, something new every second, no bare
   cuts. It has numbers, and `npm run bar` checks them.
 - **Write a chain, not a list.** One specific thing visibly turns into the next, until it is the mark: [chains](docs/chains.md).
 - **Real things in real places.** Photographs, the real product, textured renders somebody can name. Never a plain-coloured

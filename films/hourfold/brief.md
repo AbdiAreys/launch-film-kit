@@ -14,3 +14,5 @@
 7. **Hard rules.** Invented brands only. No AI video, no AI faces, no people. Words never fall, drop or bounce. No
    crossfades: every cut has a join. `banned.txt` lists words that must not appear.
 8. **Rendered 3D:** no. Everything is photographs and type, drawn in Remotion.
+
+**Look:** colour

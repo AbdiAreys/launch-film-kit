@@ -18,6 +18,11 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 
 "calm" for a quiet film on purpose. Lively films are held to numbers for pace and colour (`npm run bar`, `docs/level.md`).
 
+**Look:** tech
+
+"tech": near-black or near-white, one signal colour, the real screen filmed close (`docs/tech.md`). For software, AI, developer tools and hardware. "colour": many strong
+grounds, for things people eat, wear, play or give. Choose from the product.
+
 **Code on screen:** no
 
 It becomes "yes" only when the people the film is for write code.

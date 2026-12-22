@@ -1,7 +1,8 @@
 # Worlds: making things that look real
 
 Every thing in the chain stands in a place, and is made of something. Flat colour behind crisp type is one good place among
-many. It is not a house style, and a whole film of it looks empty.
+many. It is not a house style, and a whole film of it looks empty. For software, AI and hardware start from [tech](tech.md): a dark room, the real screen, real
+objects under one light.
 
 ## Choose the cheapest way that looks real
 

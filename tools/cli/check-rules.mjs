@@ -70,7 +70,7 @@ export const starterFindings = (sources) => {
     const text = String(source);
     const left = ['a real thing goes here', 'and here it does something', "'What do', 'they get'", "'Say', 'it'", 'yourproduct.com', "'What', 'it', 'is,'"].filter((s) => text.includes(s));
     if (left.length) out.push(f('error', `${file} still shows the starter film (${left[0]}). Put the film's own thing there.`));
-    if (text.includes("[['#FF5A1F', '#2B0A1E'], ['#FFD21F', '#1B2AD0']")) out.push(f('error', `${file} still has the starter film's colours in PAIRS. Take them from the things in the film and from the brand.`));
+    if (text.includes("[['#0D0E10', '#ECEDEE'], ['#ECEDEE', '#0D0E10'], ['#FF5A1F', '#0D0E10']")) out.push(f('error', `${file} still has the starter film's colours in PAIRS. Take them from the things in the film and from the brand.`));
   }
   return out;
 };
