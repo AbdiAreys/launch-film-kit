@@ -110,7 +110,9 @@ rides and hard stops. `score.py` plays it on the recordings in `assets/samples/`
 with a player's timing, and the same file always gives the same audio. What made the biggest difference, by measurement and
 by a listening model's notes:
 
-- **Contrast.** Leave the bar before a drop nearly empty, with a short silence right before it. Four parts in the first
+- **Contrast.** Leave the bar before a drop thinner, and lead into it: one line of melody that runs across the bar line, harmony that wants to
+  go home, a bass that walks there. A hard stop (`stops`) is for a picture that goes still. As a habit it is a hole: on the example film a tenth of a second of
+  it, 24 dB down, was the one thing its owner heard. Four parts in the first
   groove and everything in the last one beats eight parts all the way.
 - **Vary every two bars.** A drum line takes several bars in turn; write four that differ.
 - **One short hook** with its own rhythm that comes back higher, not a new tune in each section.

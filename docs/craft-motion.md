@@ -1,7 +1,7 @@
 # Craft: motion, type and interface
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
-> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
+> most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
 
 Curves, durations, sizes and twelve moves, from 39 launch films ([how we studied them](craft.md)). Frames are at 30 per second. Sizes are shares of frame height (H).
 The curves are in `src/engine/motion.ts`.

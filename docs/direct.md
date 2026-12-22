@@ -1,7 +1,7 @@
 # Direct: from what the user gave to one picked idea
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
-> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
+> most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
 
 A model asked for a launch film writes the average launch film, and writes it well. Adding rules makes the average
 tighter, not better: the kit's own rules once produced three full-screen number cards in a row. So the idea is not

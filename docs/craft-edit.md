@@ -1,7 +1,7 @@
 # Craft: the edit
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
-> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
+> most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
 
 How long shots last, where a film rests, and how one shot hands over to the next. From 39 launch films ([how we studied them](craft.md)). Frames are at 30 per
 second.

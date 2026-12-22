@@ -1,7 +1,7 @@
 # Craft: ground, colour, light and photographs
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
-> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
+> most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
 
 Ground, colour, light and photographs, from 39 launch films ([how we studied them](craft.md)), and nine ways to put a photograph in motion. Rendered objects have [their own page](craft-3d.md),
 for a film whose owner asked for them.
