@@ -41,7 +41,7 @@ Make the film's folder with `npm run new -- <id> --name "Product"`, then fill in
 - `brief.md`: the answers, budgets, rules and every assumption you made. Its section **Claims allowed on screen** lists
   each claim word for word with its source. Nothing outside that list is ever shown. `films/hourfold/brief.md` is an example.
 - **Code on screen** in `brief.md`: "no" for almost every film. The one exception is the last card of something people install: the single
-  line that gets it, whole, so that it works when it is copied.
+  line that gets it, whole, so that it works when it is copied. Write "last card" for that.
 - `banned.txt` (optional): words that must never appear on screen. `npm run check` reads it.
 - `brand/`, when there is anything to put in it: logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.
 - `credits.md` writes itself: `npm run photos -- credits <id>` lists the photographs and fonts. Add scans, logos and music by hand under

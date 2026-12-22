@@ -75,7 +75,7 @@ const compIdOf = (d) => `${prefix}${safeId(d.still)}`;
 
 needDeps();
 const {getCompositions, openBrowser, renderStill, selectComposition} = await import('@remotion/renderer');
-const serveUrl = await bundleFilm();
+const serveUrl = await bundleFilm(film);
 const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
 try {
   const all = await getCompositions(serveUrl, {puppeteerInstance: browser});

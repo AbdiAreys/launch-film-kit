@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {ease, keyed} from '../src/engine/motion.ts';
+import {ease, keyed, ramp} from '../src/engine/motion.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -35,4 +35,15 @@ test('keyed moves in time order in every film that uses it', () => {
       }
     }
   }
+});
+
+test('ramp refuses frames that are not numbers or run backwards, and says which', () => {
+  assert.equal(ramp(5, 0, 10, ease.linear), 0.5);
+  assert.equal(ramp(5, 1e6, 1e6 + 10), 0);
+  assert.throws(() => ramp(5, Infinity, Infinity), /ramp\(5, Infinity, Infinity\).*1e6/);
+  assert.throws(() => ramp(5, 0, NaN), /ramp\(5, 0, NaN\)/);
+  assert.throws(() => ramp(NaN, 0, 10), /ramp\(NaN, 0, 10\)/);
+  assert.throws(() => ramp(5, undefined, 10), /ramp\(5, undefined, 10\)/);
+  assert.throws(() => ramp(5, 10, 10), /second frame after its first.*ramp\(5, 10, 10\)/);
+  assert.throws(() => ramp(5, 10, 4), /starts at 10 and ends at 4/);
 });

@@ -14,38 +14,41 @@ and nothing about how yours should look. Read it before the first shot, and agai
 | Second 2 | The viewer knows what the product does, because a person has asked for something and it is being made. Works muted |
 | Second 3 | The first thing has turned into something else |
 | Every second after | Something new: the thing acts, the ground changes, the next thing arrives. Nobody waits |
-| Every 4 to 6 seconds | A new place, with its own colours, its own light and its own instruments |
+| Every 4 to 6 seconds | A new place, unlike the one before it. In the colour look it has its own ground, light and instruments. In the tech look the grounds are few ([tech](tech.md#what-it-is-made-of)), so the place is another object, another part of the screen or another state, on one of them |
 | Two thirds in | The biggest change in the film, after a hole in the music |
 | Before the end | The product's own part in all this, plainly: everything the viewer saw, being made |
-| Last 3 seconds | The name, what it is in about five words, where to get it. Moving until the last frame, with the last note under it |
+| Last 3 seconds | The name, what it is in about five words, where to get it. Moving until the last frame, with the last note under it. Nothing comes after |
 
 **A launch film sells one thing.** Motion is how it says it. Take any five seconds: do they show something a person gets
 with this product, or what it does for them? A beautiful section that could advertise something else is cut, however long it took.
 
 ## In numbers
 
-`npm run bar -- <film>` measures these for the colour look, and [these](tech.md#numbers) for the tech look. A film that is quiet on purpose says `**Energy:** calm` in its `brief.md`.
+`npm run bar -- <film>` holds a film to the column of its look. A film that is quiet on purpose says `**Energy:** calm` in its `brief.md`.
 
-| | A lively film, colour look | The example |
-| --- | --- | --- |
-| Movement in the first 1.5 s | 10 or more | 22 |
-| Movement, whole film | 14 or more | 27 |
-| Longest wait for something new | 4 s or less | 3.1 s |
-| Time standing still | 5% or less | 0.5% |
-| Changes of ground in 30 s | 7 or more | 11 |
-| Strong colour | 30% or more | 61% |
-| Dark to light over the film | 0.35 or more | 0.53 |
+| | Colour look | Tech look | The example (colour) | Twelve tech launches, the middle one |
+| --- | --- | --- | --- | --- |
+| Movement in the first 1.5 s | 10 or more | 8 or more | 22 | 2.1 |
+| Movement, whole film | 14 or more | 8 or more | 27 | 8.7 |
+| Longest wait for something new | 4 s or less | 4 s or less | 3.1 s | 7 s |
+| Time standing still | 10% or less | 10% or less | 0.5% | 13% |
+| Changes of ground in 30 s | 7 or more | 2 or more | 11 | 2.3 |
+| Strong colour, average over the film | 30% or more | 25% or less | 61% | 3% |
+| Dark to light over the film | 0.35 or more | 0.25 or more | 0.53 | 0.52 |
 
-Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
+Both looks are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
+
+**Never add something to reach a number.** An extra message, row or card to fill a still moment is noise. Make what is there move with a
+purpose, or shorten the hold. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
 
 ## Fast and still clear
 
-- **Fast is many changes, not short words.** A line that matters stays 1.2 s or more. The picture changes round it.
+- **Fast is many changes, not short words.** A line that matters stays 1.2 s or more, and one that answers something 1.5 s. The picture changes round it.
 - **One thing leads at a time.** The rest keeps a small life of its own.
 - **Nothing covers the words,** at any frame: not the thing they are about, not an edge going past while they are being read.
-- **Vary the move.** Push, turn over, open, pour, grow, swap. The same join three times is a template.
-- **Every boundary moves.** `npm run smooth` lists the frames where the picture jumps. A wide front or a fast turn is on the list too: look
-  at those, and slow down the ones that strobe.
+- **Vary the move.** Push, turn over, open, pour, grow, swap ([ways](chains.md#ways-one-thing-becomes-another)).
+- **Every boundary moves.** `npm run smooth` lists the frames where the picture jumps and the stretches where nothing moves. Fix them all. A wide front
+  or a fast turn is on the list too: look at those, slow down the ones that strobe, and [declare](08-review-loop.md#a-jump-that-is-meant) the ones that are meant.
 - **Neighbours differ.** Dark beside light, a photograph beside flat letters, close beside far. Two places in a row at the same
   brightness, made of the same stuff, read as one long shot.
 
@@ -64,7 +67,7 @@ dashboard, flat and centred, is a slide.
 - Plan the bass and the drums place by place: where they are, and where they leave. Take them out before the biggest change and
   bring them back on it. A film at one level from start to finish has no peak.
 - The end has a last note. No silent, frozen tail.
-- When the owner likes the music, it stays. Change the picture to fit it, or ask.
+- When the owner likes the music, it stays when the picture changes. Fit the picture to it, or ask.
 
 ## Show it early
 

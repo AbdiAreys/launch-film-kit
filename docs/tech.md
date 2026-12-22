@@ -10,14 +10,14 @@ like a snack. Everything else in [the level](level.md) still holds: moving on fr
 
 1. **A ground that is a place.** Near-black with a little light falling on it from one side ([`Night`](../src/engine/tech.tsx)), or a clean near-white. Pure `#000` is a hole, and a glow
    behind everything is a template. Two or three grounds in a film: dark, light, and one shock of the signal colour, once.
-2. **One signal colour, and it means something.** Found, failing, live, yours. It is on screen when that is true and gone when it is not. Under a tenth of the picture until the one
-   moment it takes all of it. Choose it from the brand. Purple into blue is nobody's.
+2. **One signal colour, and it means something.** Found, failing, live, yours. It is on screen when that is true and gone when it is not. Under a tenth of any one picture, until the one
+   moment it takes all of it. (The [limit](level.md#in-numbers) for the whole film also counts the colour in your screens and photographs.) Choose it from the brand. Purple into blue is nobody's.
 3. **The real screen, filmed like an object.** So close that letters are as tall as a hand, at an angle, sharp where something happens and falling into the dark at the edges
    ([`Filmed`](../src/engine/tech.tsx)). The camera flies from one real thing on it to the next and lands. One action at a time. Never the whole window, flat, in the middle.
 4. **Real objects on black.** A wafer, a lens, a connector, a cooling fan, a satellite dish: macro photographs with one hard light. Ask for the thing: "silicon wafer macro", "fiber optic
    cable dark", "server rack blue light". They are the texture this look is otherwise short of.
 5. **Small, exact type.** One neutral sans or one mono with a character of its own ([the skill](../.agents/skills/set-film-type/SKILL.md)), two sizes, medium weight, set on a grid you can feel. The big moment is one
-   line across the whole frame. A phone still has to read it: 5% of the height or more for anything that matters.
+   line across the whole frame. A phone still has to read it: [the smallest sizes](craft-motion.md#type).
 6. **One material that everything is made of.** Lamps, pixels, a line, a grid of cells. Words, pictures and numbers all turn into each other through it, and that is the film's rule
    ([chains](chains.md)).
 
@@ -62,18 +62,4 @@ angle. Made-up code scrolling by. A wall of numbers counting up. If the frame wo
 
 Code stays off screen unless the people watching write it (`**Code on screen:**` in `brief.md`), and then it is one real line, large.
 
-## Numbers
-
-`npm run bar -- <film>` holds a tech film to these instead of the colourful ones.
-
-| | A tech film | The twelve we measured, middle one |
-| --- | --- | --- |
-| Movement in the first 1.5 s | 8 or more | 2.1 |
-| Movement, whole film | 8 or more | 8.7 |
-| Longest wait for something new | 4 s or less | 7 s |
-| Time standing still | 5% or less | 13% |
-| Changes of ground in 30 s | 2 or more | 2.3 |
-| Strong colour | 25% or less | 3% |
-| Dark to light over the film | 0.25 or more | 0.52 |
-
-They are quicker than most of the films we measured, on purpose.
+The numbers `npm run bar` holds a tech film to are in [the level](level.md#in-numbers), beside those of the colour look.

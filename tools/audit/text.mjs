@@ -229,10 +229,11 @@ const shotAt = (shots, time) => {
  * - warn when text of 3 or more words is under 2.2% and no larger text shares the screen; smaller print beside
  *   larger text is counted in one report line;
  * - warn when the largest text of a moment is complete on screen for under 70% of 0.3 s + 0.25 s a word (one word
- *   held 0.25 s is enough);
+ *   held 0.25 s is enough); a line that lives inside a stretch the film declares ([{from, to, why}] in seconds) is a
+ *   note that carries the reason;
  * - warn on contrast under 3:1 for text over 4% height, under 4.5:1 otherwise.
  */
-export const textFindings = (appearances, {shots = []} = {}) => {
+export const textFindings = (appearances, {shots = [], declared = []} = {}) => {
   const apps = appearances ?? [];
   const out = [];
   const base = {height: 0.022, error: 0.016, large: 0.04, minContrast: 4.5, largeContrast: 3, timeFactor: 0.7};
@@ -290,11 +291,13 @@ export const textFindings = (appearances, {shots = []} = {}) => {
     const held = Math.max(0, app.to - app.from);
     const oneWordShort = app.words === 1 && held >= 0.25 - 1e-9;
     if (held < needed - 1e-9 && !oneWordShort) {
+      // `to` runs one sample (1/6 s) past the last time the line was seen
+      const why = declared.find((d) => d.from <= app.from + 1e-3 && d.to >= app.to - 1 / 6 - 1e-3)?.why;
       out.push({
-        level: 'warn',
+        level: why ? 'info' : 'warn',
         time: app.from,
         rule: 'text-time',
-        msg: `Text "${app.text}" (${app.words} word${app.words === 1 ? '' : 's'}) is complete on screen for ${held.toFixed(2)} s; it needs ${needed.toFixed(2)} s to read (70% of ${required.toFixed(2)} s).`,
+        msg: `Text "${app.text}" (${app.words} word${app.words === 1 ? '' : 's'}) is complete on screen for ${held.toFixed(2)} s; it needs ${needed.toFixed(2)} s to read (70% of ${required.toFixed(2)} s).${why ? ` declared: ${why}` : ''}`,
       });
     }
   }

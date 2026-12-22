@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, die, loadTiming, needDeps, pickFilm} from './lib.mjs';
 import {contactSheet} from './media.mjs';
-import {bundleFilm, pickComposition} from './remotion.mjs';
+import {bundleFilm, filmOf, pickComposition} from './remotion.mjs';
 
 const {values: o, positionals} = cli(
   `
@@ -34,7 +34,7 @@ if (!(+o.scale > 0)) die('--scale must be a number above 0.');
 const shots = fs.existsSync(path.join(ROOT, 'films', id, 'timing.ts')) ? (await loadTiming(id)).TIMING.shots : {};
 
 const {openBrowser, renderStill} = await import('@remotion/renderer');
-const serveUrl = await bundleFilm();
+const serveUrl = await bundleFilm(filmOf(id));
 const inputProps = o['no-words'] ? {wordless: true} : {};
 const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
 const composition = await pickComposition(serveUrl, id, browser, inputProps).catch((e) => die(e.message));

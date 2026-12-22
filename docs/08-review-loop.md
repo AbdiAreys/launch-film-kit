@@ -36,7 +36,21 @@ Look at every frame you pull. Check for:
 
 Then watch a 540p copy at phone size, start to end. Watch the first five seconds again with the sound off. If a stranger could not say what the product does, fix that before anything else.
 
+#### A jump that is meant
+
+A word that grows out of one letter looks like a cut to `smooth` and like an unreadable line to `audit`. When you have looked at it and it is
+right, say so in the film's `timing.ts`, in film frames, with the reason:
+
+```ts
+export const TIMING: Timing = {grid: G, shots, declared: [{from: 96, to: 108, why: 'the name grows out of its first letter'}]};
+```
+
+Both reports still print it, marked `declared:` with your reason, and a reviewer can disagree. It covers jumps and reading time only, never a
+picture that stands still. All of them together may cover 15% of the film. Above that `npm run check` fails and none of them count.
+
 ### 2. A fresh reviewer: a new agent every round
+
+Working alone? [Do it yourself](../.agents/skills/make-launch-film/SKILL.md#when-you-work-alone), and say so.
 
 Start a new agent with the reviewer brief in `briefs.md`. Give it the film, the references or their contact sheets,
 `reference-analysis.md` and [the level](level.md). Never give it your opinion, an earlier review, or a

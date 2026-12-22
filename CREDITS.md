@@ -57,14 +57,14 @@ From Unsplash, under the [Unsplash licence](https://unsplash.com/license), not M
 They were cropped, cut out, graded and wrapped on shapes. The soda, the font called Taffy, the climbing app and the guitar do not exist; the
 photographers and Unsplash have nothing to do with them.
 
-The cloth and the woods are scans from [Poly Haven](https://polyhaven.com),
+The cloth, the woods and the photo studio that the chrome mirrors are from [Poly Haven](https://polyhaven.com),
 public domain (CC0).
 
 ## Fonts
 
 | Film | Fonts |
 | --- | --- |
-| Press | Bricolage Grotesque, Anton, Instrument Sans; Chango on the can, Alfa Slab One on the guitar, Anybody for everything the font launch says, and Martian Mono on the last card |
+| Press | Bricolage Grotesque, Anton, Instrument Sans; Chango on the can, Alfa Slab One on the guitar, Anybody for everything the font launch says, and Host Grotesk and Geist Mono on the last card |
 | Hourfold | Jost; Radio Canada Big, Cabin, Agbalumo, Baloo 2, Phudu and Tilt Neon for the six cities |
 
 Starter fonts in `assets/fonts/starter/`: Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,

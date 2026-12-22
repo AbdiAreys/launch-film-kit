@@ -6,12 +6,19 @@ import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, filmIds, needDeps, stamp} from './lib.mjs';
 import {scan} from './scan.mjs';
 
-/** Bundles every film. Without `outDir` the bundle is a temporary folder of 100 MB or more, removed when the command ends. */
-export const bundleFilm = async (outDir) => {
+/** The film a composition belongs to: `acme`, `acme-60` and `acme-still-card` are all acme's. Undefined when there is none. */
+export const filmOf = (id, ids = filmIds()) => ids.filter((film) => id === film || id.startsWith(`${film}-`)).sort((a, b) => b.length - a.length)[0];
+
+/** Tells the bundle which film is being rendered, so src/engine/fonts.ts loads that film's fonts and leaves the others alone. */
+export const onlyFonts = (webpack, film) => (config) => (film ? {...config, plugins: [...(config.plugins ?? []), new webpack.DefinePlugin({LAUNCH_FILM: JSON.stringify(film)})]} : config);
+
+/** Bundles every film, with the fonts of `film` only (all of them when it is left out). Without `outDir` the bundle is a temporary
+ * folder of 100 MB or more, removed when the command ends. */
+export const bundleFilm = async (film, outDir) => {
   needDeps();
   scan();
-  const {bundle} = await import('@remotion/bundler');
-  const dir = await bundle({entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public'), ...(outDir ? {outDir} : {})});
+  const {bundle, webpack} = await import('@remotion/bundler');
+  const dir = await bundle({entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public'), webpackOverride: onlyFonts(webpack, film), ...(outDir ? {outDir} : {})});
   if (!outDir && path.dirname(path.resolve(dir)) === path.resolve(os.tmpdir())) {
     const remove = () => {
       try {

@@ -15,20 +15,18 @@ score and foley locked to the picture. This file is the map; the skills hold the
 | Say what is wrong with a film | [review-launch-film](.agents/skills/review-launch-film/SKILL.md) |
 | Design a move, a transition or a slow stretch | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), another author's work, bundled whole. Where it and this kit disagree, the kit's rules win |
 
-## What every film here keeps to
+## Read these first
 
-All of it is in the [make-launch-film rules](.agents/skills/make-launch-film/SKILL.md#rules). The six that matter most:
+For a film, five files before the first frame, about 40 KB in all. Everything else waits until its step.
 
-- **Show what people will have, never how the product works.** No code, commands or feature names on screen.
-- **Reach [the level](docs/level.md).** Moving on frame 1, what it does by second 2, something new every second, no bare
-  cuts. It has numbers, and `npm run bar` checks them.
-- **Write a chain, not a list.** One specific thing visibly turns into the next, until it is the mark: [chains](docs/chains.md).
-- **Real things in real places.** Photographs, the real product, textured renders somebody can name. Never a plain-coloured
-  3D shape, never AI video, and never a face, generated or from a photo site: [worlds](docs/worlds.md).
-- **Prove it moving first.** Eight finished seconds with music, words hidden, shown to somebody who was told nothing.
-- **Never describe motion or sound you have not perceived or measured.** GPT-6.3 Astra and Gemini watch and hear video.
-  Every other model sees stills and hears nothing: ask one of those two through `npm run watch`, and measure before you act
-  on what they say.
+1. [make-launch-film](.agents/skills/make-launch-film/SKILL.md): the method, its gates and the rules. It has a table of
+   [what to open at each step](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when).
+2. [The level](docs/level.md): what a finished film does, second by second and in numbers.
+3. [Chains](docs/chains.md): the idea, and how one thing becomes the next.
+4. The look: [tech](docs/tech.md) for software, AI and hardware, or [worlds](docs/worlds.md) for the colour look.
+5. [Parts](docs/parts.md): the moves that are ready as code.
+
+Each rule has one home and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
 
 ## Files
 
@@ -42,7 +40,7 @@ All of it is in the [make-launch-film rules](.agents/skills/make-launch-film/SKI
 | `templates/film/` | What `npm run new` copies |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
 | `memory/` | The devices earlier films used and what owners picked, so no film repeats one |
-| `docs/` | [The level](docs/level.md), [chains](docs/chains.md), [worlds](docs/worlds.md) and [parts](docs/parts.md) first, and [brand](docs/brand.md) when there is only a name. Then a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
+| `docs/` | The five above, a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
 | `references/`, `out/` | Other people's films, and everything generated. Never committed |
 
 ## Commands

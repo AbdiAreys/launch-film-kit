@@ -48,7 +48,7 @@ if (!o.resume) fs.rmSync(parts, {recursive: true, force: true});
 fs.mkdirSync(parts, {recursive: true});
 
 await loadTiming(film); // fails early with a plain message when the film has no timing
-const serveUrl = await bundleFilm(path.join(work, 'bundle')); // a fresh bundle every run: never a stale one
+const serveUrl = await bundleFilm(film, path.join(work, 'bundle')); // a fresh bundle every run: never a stale one
 const {openBrowser, renderStill} = await import('@remotion/renderer');
 const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
 const composition = await pickComposition(serveUrl, fps === 60 ? `${film}-60` : film, browser);

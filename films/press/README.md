@@ -17,7 +17,7 @@ last thing is the mark.
 | 22.4 to 27.2 | The route pulls tight and is a guitar string | It writes the music too |
 | 27.2 to 29.6 | The pick lands again and again, each time made of something else | Whatever you made |
 | 29.6 to 33.6 | Every shot again, small and playing: drawn, then filmed, then scored | It draws. It films. It scores |
-| 33.6 to 38.4 | The mark is one pixel: the camera snaps back to a screen of play buttons, the light goes out, and the ones still lit are the name | The name, what it does, the line that gets it |
+| 33.6 to 38.4 | The melon takes off, turns over and is chrome, and the colour runs out of the table; the name opens beside it | The name, what it does, the line that gets it |
 
 One tune runs through it, played in every place by that place's own instruments.
 
@@ -35,6 +35,8 @@ uv run --with opencv-python-headless films/press/ridge.py   # the outline the A 
 uv run --with pillow --with numpy --with fonttools --with brotli films/press/blender/ground.py   # the words on the ground
 uv run --with pillow --with numpy films/press/blender/sprites.py                                 # the notes of the score
 blender -b --factory-startup -P films/press/blender/soda.py -- --samples 44      # and strings, marks
+python tools/blender/polyhaven.py public/press/textures studio_small_09:4k       # the room the chrome mirrors
+blender -b --factory-startup -P films/press/blender/chrome.py -- --samples 112
 node tools/blender/pack.mjs press soda                                           # and the others
 blender -b --factory-startup -P films/press/blender/soda.py -- --pen 1 --frames 134-246   # the drawings: a flat pass,
                                                                                           # and a pen over it

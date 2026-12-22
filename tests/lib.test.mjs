@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {imageSize} from '../tools/cli/scan.mjs';
 import {blenderCandidates, cli, filmForAssets, filmIds, pickFilm, renderFor, videoTarget} from '../tools/cli/lib.mjs';
-import {shotRange} from '../tools/cli/remotion.mjs';
+import {filmOf, onlyFonts, shotRange} from '../tools/cli/remotion.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lf-'));
 
@@ -124,4 +124,16 @@ test('imageSize reads a PNG header', () => {
   png.writeUInt32BE(360, 20);
   fs.writeFileSync(path.join(dir, 'a.png'), png);
   assert.deepEqual(imageSize(path.join(dir, 'a.png')), {width: 640, height: 360});
+});
+
+test('a render brings the fonts of its own film: the bundle is told which one', () => {
+  assert.deepEqual(['acme', 'acme-60', 'acme-two-still-card', 'other'].map((id) => filmOf(id, ['acme', 'acme-two'])), ['acme', 'acme', 'acme-two', undefined]);
+  class DefinePlugin {
+    constructor(values) {
+      this.values = values;
+    }
+  }
+  assert.deepEqual(onlyFonts({DefinePlugin}, 'acme')({plugins: ['kept']}).plugins, ['kept', new DefinePlugin({LAUNCH_FILM: '"acme"'})]);
+  const config = {plugins: []};
+  assert.equal(onlyFonts({DefinePlugin}, undefined)(config), config, 'with no film named, every font loads');
 });

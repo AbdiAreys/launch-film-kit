@@ -66,8 +66,8 @@ readable for half a second before it moves away.
 **A false number, a wrong clock and a real domain reached the picture.** A clock read 07:59 and then 07:09. Rule: every
 claim and every animated number comes from the facts file, and domains and names are invented unless listed.
 
-**Type was too small on a phone.** The first pass used about 5.8% of the frame height for thesis type. Rule: about 8% or
-more, and watch a 540p copy at phone size.
+**Type was too small on a phone.** The first pass used about 5.8% of the frame height for thesis type. Rule: keep to the
+[smallest sizes](craft-motion.md#type), and watch a 540p copy at phone size.
 
 **Music drawn as plain lines looked like no work at all.** A shot about the score showed its notes as arcs on rings. The owner
 called it low effort. The same notes, set as real sheet music with a proper music font, beside photographs of the instruments that

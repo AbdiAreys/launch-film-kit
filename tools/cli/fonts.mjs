@@ -1,6 +1,7 @@
 // npm run fonts -- <what> ...: chooses, downloads and locks a film's fonts. Nobody has to install or host a font.
 import fs from 'node:fs';
 import path from 'node:path';
+import {letterFindings} from './check-rules.mjs';
 import {ROOT, capture, cli, die, filmForAssets, filmIds, readJson, rel, which} from './lib.mjs';
 import {fromBrand, partners, rank, spread} from '../fonts/pick.mjs';
 import {catalog, filmFontsDir, filmFontsFile, findFamily, getFont, ownFont, packageFile, parseChoice, readFilmFonts, sha} from '../fonts/store.mjs';
@@ -11,7 +12,7 @@ npm run fonts -- suggest <words...> [--job voice|worker|detail] [--brand out/<fi
 npm run fonts -- sheet <film> "voice=<font> worker=<font> detail=<font>" "voice=..." [--line "..."] [--small "..."] [--data "..."]
 npm run fonts -- use <film> <name>=<font> [<name>=<font> ...] [--why "..."]
 npm run fonts -- drop <film> <name>
-npm run fonts -- stretch <film> "<everything these letters say>" [--font anybody]
+npm run fonts -- stretch <film> "<everything these letters say>" [--font anybody] [--why "..."]
 npm run fonts -- fetch [film]
 npm run fonts -- list [film]
 
@@ -28,6 +29,7 @@ use       Downloads the fonts, puts them in public/<film>/fonts with their licen
           fontsource.org works, and so does a .woff2 file you have a licence for: voice=./Brand.woff2 --family "Brand Sans"
 stretch   Letters that take any room they are given, for src/engine/stretch.ts: writes films/<film>/letters.json from a free font
           with a width and a weight axis, and its licence. Only what is needed: give it every word the letters will say. Needs uv.
+          When the font is not one of the film's own, --why says why the big letters are a different design.
 fetch     Puts back font files that are missing, and checks every file is the one the film was made with.
 `,
   {
@@ -94,14 +96,18 @@ const sheet = async () => {
   console.log(`${rel(out)}: ${sets.length} set${sets.length === 1 ? '' : 's'}. Look at it at full size, then: npm run fonts -- use ${film} <your choice>`);
 };
 
+const lettersFile = (film) => path.join(ROOT, 'films', film, 'letters.json');
+const readLetters = (film) => (fs.existsSync(lettersFile(film)) ? readJson(lettersFile(film)) : null);
+const lettersNote = (film) => letterFindings({film, letters: readLetters(film), fonts: readFilmFonts(film)?.fonts}).forEach((x) => console.log(`Note: ${x.msg}`));
+
 const save = (film, fonts) => fs.writeFileSync(filmFontsFile(film), `${JSON.stringify({fonts}, null, 2)}\n`);
 const tidy = (film, fonts) => {
   const dir = filmFontsDir(film);
   if (!fs.existsSync(dir)) return;
   const keep = new Set(Object.values(fonts).flatMap((f) => [...f.files.map((x) => x.file), ...(f.id ? [`${f.id}-LICENSE.txt`] : [])]));
   // the stretch letters are drawn from a font that is not in fonts.json; letters.json says which
-  const letters = path.join(ROOT, 'films', film, 'letters.json');
-  if (fs.existsSync(letters)) keep.add(`${readJson(letters).from ?? 'anybody'}-LICENSE.txt`);
+  const letters = readLetters(film);
+  if (letters) keep.add(`${letters.from ?? 'anybody'}-LICENSE.txt`);
   for (const name of fs.readdirSync(dir)) if (!keep.has(name)) fs.rmSync(path.join(dir, name));
 };
 
@@ -130,6 +136,7 @@ const use = async () => {
   tidy(film, fonts);
   const bare = Object.keys(fonts).filter((n) => !fonts[n].why);
   if (bare.length) console.log(`No reason written for ${bare.join(', ')}. Run use again with --why "what this font has to do with the product".`);
+  lettersNote(film);
 };
 
 const drop = () => {
@@ -142,6 +149,9 @@ const drop = () => {
   console.log(`${args[1]} is gone from ${film}.`);
 };
 
+/** The fonts of the catalogue that go from narrow to wide, widest range first: the ones `stretch` can draw. */
+const wide = () => catalog().families.filter((x) => x.width && x.width[1] / x.width[0] >= 1.6).sort((a, b) => b.width[1] / b.width[0] - a.width[1] / a.width[0]).map((x) => x.id).join(', ');
+
 const stretch = async () => {
   const [id, ...words] = args;
   const film = theFilm(id);
@@ -153,19 +163,22 @@ const stretch = async () => {
   const from = {pkg: f.package, version: f.version};
   let buf = null;
   for (const part of ['standard', 'wdth', 'full']) buf ??= await packageFile({...from, file: `files/${o.font}-latin-${part}-normal.woff2`}).catch(() => null);
-  if (!buf) die(`${f.family} has no file with a width axis. Good ones: anybody, archivo, roboto-flex.`);
+  if (!buf) die(`${f.family} has no file with a width axis. Good ones: ${wide()}.`);
   const work = path.join(ROOT, 'out', film, 'fonts');
   fs.mkdirSync(work, {recursive: true});
   const src = path.join(work, `${o.font}-stretch.woff2`);
   fs.writeFileSync(src, buf);
-  const out = path.join(ROOT, 'films', film, 'letters.json');
+  const out = lettersFile(film);
+  const old = readLetters(film);
+  const why = o.why ?? (old?.from === o.font ? old.why : undefined);
   const r = capture(uv, ['run', '--quiet', '--no-project', '--with', 'fonttools', '--with', 'brotli', 'python', '-B', path.join(ROOT, 'tools', 'fonts', 'stretch.py'), src, text, out], {cwd: ROOT});
   if (!r.ok) die((r.err || r.out || '').trim().split(/\r?\n/).pop());
-  fs.writeFileSync(out, JSON.stringify({from: o.font, ...readJson(out)}));
+  fs.writeFileSync(out, JSON.stringify({from: o.font, family: f.family, ...(why ? {why} : {}), ...readJson(out)}));
   const dir = filmFontsDir(film);
   fs.mkdirSync(dir, {recursive: true});
   fs.writeFileSync(path.join(dir, `${o.font}-LICENSE.txt`), await packageFile({...from, file: 'LICENSE'}));
-  console.log(`${rel(out)}: ${f.family}, ${r.out.trim()}. How to use it: docs/parts.md. Add ${f.family} (${f.license}) to CREDITS.md.`);
+  console.log(`${rel(out)}: ${f.family}, ${r.out.trim()}. How to use it: docs/parts.md. Add ${f.family} (${f.license}) to films/${film}/credits.md, under "Everything else".`);
+  lettersNote(film);
 };
 
 const fetchAll = async () => {

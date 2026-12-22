@@ -14,7 +14,7 @@ paper, cards and screens. Run it again after changing one of them, then re-rende
 const {film} = pickFilm(positionals);
 needDeps();
 const {getCompositions, openBrowser, renderStill} = await import('@remotion/renderer');
-const serveUrl = await bundleFilm();
+const serveUrl = await bundleFilm(film);
 const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
 const prefix = `${film}-still-`;
 const stills = (await getCompositions(serveUrl, {puppeteerInstance: browser})).filter((c) => c.id.startsWith(prefix));

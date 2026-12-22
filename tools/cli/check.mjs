@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, faceFindings, effectFindings, fontFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, faceFindings, effectFindings, fontFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
@@ -76,6 +76,8 @@ add(
     covered: (ch) => letters.some((chars) => covers(chars, ch)),
   }),
 );
+const lettersFile = path.join(dir, 'letters.json');
+if (fs.existsSync(lettersFile)) add(letterFindings({film, letters: readJson(lettersFile), fonts}));
 
 // the mix
 if (!assets.mix) add([{level: 'warn', msg: `No mix yet (public/${film}/audio/mix.flac, .m4a or .wav). The film is silent.`}]);
@@ -122,7 +124,7 @@ if (o.picture) {
   console.error(`Rendering ${need.length} small frames...`);
   const {bundleFilm, pickComposition} = await import('./remotion.mjs');
   const {openBrowser, renderStill} = await import('@remotion/renderer');
-  const serveUrl = await bundleFilm();
+  const serveUrl = await bundleFilm(film);
   const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
   const composition = await pickComposition(serveUrl, film, browser);
   const tmp = path.join(ROOT, 'out', film, 'check');

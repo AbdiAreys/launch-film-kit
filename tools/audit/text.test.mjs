@@ -155,3 +155,17 @@ test('contrast is not warned for small print shadowed by a larger line', () => {
   const f = textFindings([big, small], {shots: shot});
   assert.equal(f.filter((x) => x.rule === 'text-contrast').length, 0);
 });
+
+test('text-time: a line inside a declared stretch becomes a note with the reason; others still warn', () => {
+  const half = app({text: 'HEL', words: 3, from: 1, to: 1.4});
+  const [plain] = textFindings([half], {shots: shot});
+  assert.equal(plain.level, 'warn');
+  const why = 'the word grows out of the H';
+  const [said] = textFindings([half], {shots: shot, declared: [{from: 1, to: 1.3, why}]});
+  assert.equal(said.level, 'info');
+  assert.match(said.msg, /declared: the word grows out of the H$/);
+  for (const d of [{from: 1.1, to: 2, why}, {from: 0, to: 1.1, why}]) assert.equal(textFindings([half], {shots: shot, declared: [d]})[0].level, 'warn');
+  // only the reading time can be declared: small and pale words stay warnings
+  const pale = textFindings([app({contrast: 1.5})], {shots: shot, declared: [{from: 0, to: 10, why}]});
+  assert.deepEqual(pale.map((x) => [x.rule, x.level]), [['text-contrast', 'warn']]);
+});

@@ -51,12 +51,15 @@ From breakdowns, checked on frames for the moves that mattered most. Use them to
 
 ## Type
 
+The smallest sizes for a phone. H is the height of the frame, or its short side when it is upright. A capital is about 0.7 of the font size.
+
 | Role | Height of a capital |
 | --- | --- |
-| Quiet headline, one line | 4 to 6.5% H. About 56 px at 1080 lines, a font size near 78 |
+| Main line: what the film says | 8% H or more. 86 px at 1080 lines, a font size near 123 |
+| Quiet line beside it | 4.5% H or more, usually up to 6.5%. 49 px, a font size near 70 |
 | One word on a beat | 16 to 66% H |
-| End wordmark | 6 to 9% H |
-| Address | 4% H or more |
+| End wordmark | 8% H or more. The films use 6 to 9% |
+| Address | 4.5% H or more |
 | Interface text that must be read | 2.5% H or more |
 | Labels | 2.3% H or more |
 

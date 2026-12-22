@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -37,6 +37,11 @@ test('code on screen: warns about commands, code and file names that are drawn, 
   assert.deepEqual(levels(f), ['warn', 'warn']);
   assert.match(f[0].msg, /A\.tsx: "npm run film" puts code on screen/);
   assert.deepEqual(codeFindings({'a.tsx': `<p>npm run film</p>`}, '**Code on screen:** yes'), []);
+  // "last card" is one install line and nothing else
+  const last = '**Code on screen:** last card';
+  assert.deepEqual(codeFindings({'a.tsx': `<Line text="git clone https://example.com/x" />`}, last), []);
+  assert.equal(codeFindings({'a.tsx': `<Line text="git clone https://example.com/x" />`, 'b.tsx': `<p>npm install</p>`}, last).length, 1);
+  assert.equal(codeFindings({'a.tsx': `<p>Film.tsx</p>`}, last).length, 1);
 });
 
 test('the starter film may not be left in a finished one', () => {
@@ -44,6 +49,19 @@ test('the starter film may not be left in a finished one', () => {
   const found = starterFindings(starter);
   for (const p of Object.keys(starter)) assert.ok(found.some((x) => x.level === 'error' && x.msg.startsWith(p)), `${p} is found`);
   assert.deepEqual(starterFindings({'a.tsx': `<Line words={['Say', 'less.']} />`}), []);
+});
+
+test('letters: warns when they are drawn from a font the film does not have', () => {
+  const fonts = {voice: {id: 'archivo', family: 'Archivo'}, data: {id: 'dm-mono', family: 'DM Mono'}};
+  const look = (letters) => letterFindings({film: 'x', letters, fonts});
+  assert.deepEqual(look(null), []);
+  assert.deepEqual(look({glyphs: {}}), [], 'an old file does not say where it came from');
+  assert.deepEqual(look({from: 'archivo'}), []);
+  assert.deepEqual(look({from: 'anybody', why: 'The big word is a poster of its own.'}), []);
+  const [f] = look({from: 'anybody', family: 'Anybody'});
+  assert.equal(f.level, 'warn');
+  assert.match(f.msg, /are Anybody, and the film's fonts are Archivo, DM Mono/);
+  assert.match(f.msg, /--font archivo\)/);
 });
 
 test('mix: length within one frame, -14 LUFS +-0.5, peak at or under -1', () => {

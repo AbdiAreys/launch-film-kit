@@ -11,7 +11,22 @@ product. Prove it moving in eight seconds. Then build it, look at it, and fix it
 Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe sheet and a credits list, and a native
 3840x2160 60 fps master at -14 LUFS when the owner asks for it.
 
-The standard is one page: [the level](../../../docs/level.md). Read it now, and put the film next to it before you show it to anybody.
+## What to read, and when
+
+Before the first frame, five files: this one, [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
+([tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level is the standard: put the
+film next to it again before you show it to anybody. Open the rest when you get there:
+
+| Step | Open |
+| --- | --- |
+| 1. One page | [Intake](../../../docs/01-intake.md). [Brand](../../../docs/brand.md) if there is only a name and a mark. Skill `study-launch-films` for the owner's references |
+| 2. Chains | Skill `pitch-launch-film`, when the ideas are all ordinary |
+| 3. The proof | [Worlds](../../../docs/worlds.md) for the things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
+| 4. Building | [Picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
+| 5. Fresh eyes | Skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
+| 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
+| A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
+| Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
 `films/press` is the finished example. Read its `timing.ts`, one Blender script and one shot to learn how it is made. Never
 use its things, its chain or its look: a film that resembles one that is here has failed.
@@ -22,8 +37,8 @@ The commands, engine and fonts are beside this skill. If the folder you are in h
 `https://github.com/AbdiAreys/launch-film-kit` next to the product, run `npm install` there, and make the film in that copy.
 Never build inside a plugin's cache.
 
-The starter film from `npm run new` already moves, has colour and sound, and is full of stand-ins: numbered cards and a question. All of it goes. If any
-of its cards, colours or words are still there at the end, the film is not finished.
+The starter film from `npm run new` already moves and has a tune. It is plain on purpose, one card and simple type, so it suggests no idea. All of it goes. If its
+card, colours or words are still there at the end, the film is not finished.
 
 Then send the owner **one** message: what you read about the product, the three things only they can answer (what it must
 say, two to four films they love, deadline and format), and the defaults you will use for the rest. Keep working on what does
@@ -31,10 +46,12 @@ not depend on the answer.
 
 ## Know what you can see and hear
 
+- **Never describe motion or sound you have not perceived or measured.**
 - **GPT-6.3 Astra and Gemini** can watch a video and hear it. Codex and ChatGPT take an attached MP4 when the model is Astra.
 - **Every other model sees stills and hears nothing**, and so does Antigravity when it opens a video file. Say which you are.
 - Any model can use a watching model through `npm run watch -- film.mp4 "question"`. It needs a key, or `--pack` makes files for the owner to
-  attach by hand. Every answer carries a proof that the model saw the last frame and heard the sound. No proof, no answer.
+  attach by hand. Every answer carries a proof that the model saw the last frame and heard the sound. No proof, no answer. Measure what it says
+  before you act on it.
 - `npm run motion` turns movement into stills you can read. `npm run audit` and `npm run arc` measure what a viewer will notice.
 
 ## The method
@@ -43,34 +60,38 @@ Six steps. Each has one gate, and a gate is something you look at, never a form 
 
 **1. One page.** `npm run new -- <film>`, then `brief.md`: what the viewer will be able to do, the claims the owner
 confirmed, and six to ten specific things to show. Strike everything that names a part of the product or of the film.
-If the brand is only a name and a mark, make its [set-up](../../../docs/brand.md) first.
-Watch two to four films the owner loves (skill `study-launch-films`): they set the level and are never the source.
-*Gate: every thing on the list could be photographed.* [Intake](../../../docs/01-intake.md)
+If the brand is only a name and a mark, make its set-up first.
+Watch two to four films the owner loves: they set the level and are never the source.
+*Gate: every thing on the list could be photographed.*
 
-**2. Chains.** Write ten, one line each: "A becomes B becomes C, becomes the mark". Write three out. Read
-[chains](../../../docs/chains.md) first. Skill `pitch-launch-film` helps when the ideas are all ordinary.
+**2. Chains.** Write ten, one line each: "A becomes B becomes C, becomes the mark". Write three out.
 *Gate: a fresh agent can repeat the chain and say why each link follows.*
 
 **3. The moving proof. This is the main gate.** Eight seconds, with music: the opening and the hardest change, in their
-final materials. No second scene before it. Read [worlds](../../../docs/worlds.md) for the things and [parts](../../../docs/parts.md) for the changes:
-letters that push each other, an outline that becomes a photograph, a front that makes a drawing real. They are code you can use today.
+final materials. No second scene before it. The changes in [parts](../../../docs/parts.md) are code you can use today.
 *Gate: hide the words (`--no-words`) and a fresh agent names what it sees. Then the owner sees it, or two of them side by
 side. If it is dull, change the idea. Polish never saved one.*
 
-Then write the plan, one line for each place, and `timing.ts`: [the plan](../../../docs/03-treatment.md).
+Then write the plan, one line for each place, and `timing.ts`.
 
 **4. Build every world, then every join.** One finished still each, then the whole film in `npm run demo` with the score,
-then the joins one at a time. [Picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md),
-skill `set-film-type`, skill `score-launch-film`.
+then the joins one at a time.
 *Gate: `npm run check -- <film> --picture` names no word that is cut off or covered, `npm run bar` says it meets the bar, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
-join and every scene playing, with the words on. Send the owner this rough cut before any polish.*
+join and every scene playing, with the words on. Then [show it early](../../../docs/level.md#show-it-early).*
 
-**5. Two rounds of fresh eyes** on the whole film, skill `review-launch-film`. A new reviewer sees the film and the
+**5. Two rounds of fresh eyes** on the whole film. A new reviewer sees the film and the
 references and never your opinion of it. Check each claim on a frame before acting on it. The owner's taste beats every
 score. *Gate: nothing on the list would make somebody scroll on.*
 
 **6. Lock the picture, finish the sound, deliver.** `npm run check -- <film>` clean, then `npm run render`, and
-`npm run master` for 4K60. [Delivery](../../../docs/09-master-deliver.md). *Gate: you have watched the file you send.*
+`npm run master` for 4K60. *Gate: you have watched the file you send.*
+
+### When you work alone
+
+Some gates need a fresh agent, a watching model or the owner. If you can reach none of them, do the review yourself, and do not skip it. Put the work
+down, open the contact sheet and full-size frames as if a stranger had sent them, and answer the gate's question from the pictures only. Write
+what you found, with frame numbers, in `films/<film>/review.md`, and mark the gate "self-reviewed". Tell the owner which gates were
+self-reviewed when you send the film. It is weaker than a fresh eye, so ask for one when you can.
 
 If the owner asked you to run without stopping, write your assumptions in `brief.md`, choose the chain yourself, keep going,
 and list those choices at the end. Spending money and publishing still need a yes.
@@ -80,43 +101,37 @@ and list those choices at the end. Spending money and publishing still need a ye
 **The picture**
 
 1. **Show what the product makes, never how it works.** No code, commands, file names, check marks or feature names on screen.
-   By second 2, with the sound off, a stranger knows what the product does for them. Every section after that adds to it: a section that
-   could advertise something else goes, however good it looks.
-2. **Start inside something happening, and never let them wait.** Something specific and large is moving on frame 1, the first change comes before
-   second 3, and there is something new every second until the end.
+   Every section sells this product and no other.
+2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
-   and nothing pops: a new colour runs out across the ground, a new material comes up as the thing turns.
+   and nothing pops. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
 4. **Real things.** Photographs, the real product, or renders with a real texture that somebody can name. 3D is a short accent, never the subject. Never a
    plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
 5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred.
-6. **A burst, then a rest, and the rest is alive.** A changed thing keeps its place 20 frames or more, but it floats, sways,
-   flickers or is weathered. Nothing on screen is ever frozen. A line that answers something stays 1.5 s.
-7. **The look belongs to the product.** `brief.md` names it. [Tech](../../../docs/tech.md) for software, AI, developer tools and hardware: near-black or near-white, one signal colour that
-   means something, the real screen filmed close. Colour for things people eat, wear, play or give: many strong grounds. Never bright by habit. In both, many places, and one rule that holds
-   them together from the first frame to the mark. A new place every 4 to 6 seconds, unlike
-   the one before it.
-8. **End on the brand:** the name, what it is in five words, where to get it, moving until the last frame. Nothing comes after it.
+6. **A burst, then a rest, and the rest is alive.** The thing floats, sways, flickers or is weathered: nothing on screen is ever frozen.
+7. **The look belongs to the product.** `brief.md` names it: [tech](../../../docs/tech.md) or colour, chosen from the product, never bright by habit. In both, many places,
+   and one rule that holds them together from the first frame to the mark.
 
 **The words**
 
-9. One short sentence for each thing, as a person says it. Cut in, rise or typed, all from `src/engine/type.tsx` or a helper
-   of the film's own. A word may leap when it means it. Nothing ever covers a line that is being read. Fonts belong to this film and to no other. [Motion](../../../docs/craft-motion.md)
+8. One short sentence for each thing, as a person says it ([the words](../../../docs/chains.md#the-words)). They arrive through `src/engine/type.tsx` or a helper
+   of the film's own. Nothing ever covers a line that is being read. Fonts belong to this film and to no other.
 
 **The sound**
 
-10. **One tune, played by each world's own instruments,** from the first frame. The cut lands on the beat because the music
-    was written to the timing. Music the owner likes stays when the picture changes.
-11. **What touches is heard, in its own material. Words are silent.** No sound for every card or word, no dry knocks. Leave
+9. **One tune, played by each world's own instruments,** from the first frame ([sound in the level](../../../docs/level.md#sound)). The cut lands on the beat because the
+   music was written to the timing.
+10. **What touches is heard, in its own material. Words are silent.** No sound for every card or word, no dry knocks. Leave
     a hole before the biggest moment. [Sound](../../../docs/craft-sound.md)
-12. **Clear, not boomy.** Under 120 Hz stays below a third of the energy. Most of it sits between 120 Hz and 2 kHz.
+11. **Clear, not boomy.** Under 120 Hz stays below a third of the energy. Most of it sits between 120 Hz and 2 kHz.
 
 **The work**
 
-13. **One file of frame numbers.** Shots, Blender scripts and the mix all read or repeat `timing.ts`.
-14. **Look constantly.** `npm run stills` after every change, a low-resolution demo for every move. Never call a shot done
-    that you have not watched. `npm run smooth` names each frame that jumps and each stretch where nothing moves: fix them all.
-15. **Checks find defects and never certify quality.** `check`, `audit` and `bar` can all pass on a dull film.
-16. **Ask before money and before publishing.** Every paid step has `--dry-run`. Keys live in environment variables: never
+12. **One file of frame numbers.** Shots, Blender scripts and the mix all read or repeat `timing.ts`.
+13. **Look constantly.** `npm run stills` after every change, a low-resolution demo for every move. Never call a shot done
+    that you have not watched.
+14. **Checks find defects and never certify quality.** `check`, `audit` and `bar` can all pass on a dull film.
+15. **Ask before money and before publishing.** Every paid step has `--dry-run`. Keys live in environment variables: never
     print, paste or commit one, and never take one in chat.
 
 You may break a rule for a better idea. Say which and why.
@@ -127,6 +142,3 @@ Work on the chain and the proof alone: they are one taste. After that, agents ca
 folders: one world each (`films/<film>/blender/<world>.py`), photographs (`public/<film>/photos`), sound
 (`films/<film>/sound`). You own `brief.md`, `timing.ts`, the joins and the credits. Only one Blender runs at a time.
 Ready-made briefs are in [docs/briefs.md](../../../docs/briefs.md).
-
-[Cinetic](cinetic/GUIDE.md) is another author's motion guide, bundled whole, for when a move will not come.
-[Lessons](../../../docs/lessons.md) lists what went wrong on the films behind this kit.

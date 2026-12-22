@@ -95,22 +95,41 @@
         }
       ]
     },
-    "tech": {
-      "why": "the last card: every letter is as wide as one pixel of the screen the name is written on",
-      "family": "Martian Mono",
-      "kind": "mono",
-      "id": "martian-mono",
-      "package": "@fontsource-variable/martian-mono",
+    "plain": {
+      "why": "the last card: the name set plain and quiet beside the chrome, and the one line you type",
+      "family": "Host Grotesk",
+      "kind": "grotesk",
+      "id": "host-grotesk",
+      "package": "@fontsource-variable/host-grotesk",
       "version": "5.3.1",
       "license": "OFL-1.1",
-      "ascent": 1,
-      "descent": 0.2,
+      "ascent": 1.015,
+      "descent": 0.315,
       "files": [
         {
-          "file": "martian-mono-latin-wght-normal.woff2",
+          "file": "host-grotesk-latin-wght-normal.woff2",
           "style": "normal",
-          "weight": "100 800",
-          "sha256": "d0be3a78a854bcea53a9dc26b6620ba322eaa515ccbd92bb4b6ec20a3c91b291"
+          "weight": "300 800",
+          "sha256": "ce9c9db8a488852eb7e4a52f51fd8ce0c93ef61a8d3bfa054b509ec92958dcfe"
+        }
+      ]
+    },
+    "type": {
+      "why": "the last card: the name set plain and quiet beside the chrome, and the one line you type",
+      "family": "Geist Mono",
+      "kind": "mono",
+      "id": "geist-mono",
+      "package": "@fontsource-variable/geist-mono",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.005,
+      "descent": 0.295,
+      "files": [
+        {
+          "file": "geist-mono-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "100 900",
+          "sha256": "684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc"
         }
       ]
     }

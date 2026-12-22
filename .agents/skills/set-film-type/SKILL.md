@@ -72,7 +72,7 @@ If two fonts do the same job, drop one.
   source. Never costume lettering, the fake brush or bamboo kind that only a visitor would draw. If there is no honest tie, use the voice.
   Check that the font has that language's letters.
 - **No fake bold or italic.** The render stops if a shot asks for a weight the film did not bring.
-- **Keep the licence file** next to the font, and add a line to `CREDITS.md`. A font you bought usually may not be passed on.
+- **Keep the licence file** next to the font, and its line in `films/<film>/credits.md` (`npm run photos -- credits <film>` writes it). A font you bought usually may not be passed on.
 - Text that a shot draws itself, without `Line` or `Unit`, and that moves slowly needs `STEADY` from `src/engine/type.tsx` as its
   transform. Without it the letters step from pixel to pixel and the line trembles.
 

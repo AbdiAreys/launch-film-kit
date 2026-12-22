@@ -1,42 +1,39 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {pluck, swell} from '../../src/engine/motion';
-import {type StretchFont, letterPath, share} from '../../src/engine/stretch';
 import type {TypeStyle} from '../../src/engine/type';
-import letters from './letters.json';
-import {C, H, SAY, SAY_TRACK, W} from './theme';
+import {C, H, PAIRS, SAY, SAY_TRACK, W} from './theme';
 
 // The smallest useful pieces. Every shot starts from a Ground. Type to read comes from src/engine/type.tsx (Line, Beat, Edit,
-// Typed, Decode). The changes come from docs/parts.md.
+// Typed, Decode). The changes come from docs/parts.md: letters that stretch, outlines that become pictures, fronts, windows.
 
 export const Ground: React.FC<{color?: string; children?: React.ReactNode}> = ({color = C.paper, children}) => (
   <AbsoluteFill style={{background: color, overflow: 'hidden'}}>{children}</AbsoluteFill>
 );
 
-/** The film's speaking voice at a size. Quiet lines sit near 78 px (a capital about 5% of the frame height) in a regular
- * or medium weight; one word on a beat can be five times that. */
+/** The film's speaking voice at a size. The smallest sizes are in docs/craft-motion.md, "Type": with this font a main line is 123 px or
+ * more and a quiet one 70 px or more. One word on a beat can be five times that. */
 export const say = (size: number, o: Partial<TypeStyle> = {}): TypeStyle => ({family: SAY, size, weight: 500, tracking: SAY_TRACK, color: C.ink, ...o});
 
-// Every letter of a free font (Anybody), so the starter can say anything. Make your own with npm run fonts -- stretch.
-const FONT = letters as StretchFont;
+/** The film's one object, and a stand-in: a plain card that every shot shares, so something crosses each cut. `turn` counts half
+ * turns, so at 0.5 it is seen from its edge. Put the product, a photograph or a rendered thing in its place. */
+export const Card: React.FC<{x: number; y: number; size: number; turn?: number; color: string; ink: string; children?: React.ReactNode}> = ({x, y, size, turn = 0, color, ink, children}) => (
+  <div
+    style={{
+      position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size, borderRadius: size * 0.03, background: color, color: ink,
+      transform: `scaleX(${Math.max(0.03, Math.abs(Math.cos(Math.PI * turn)))})`,
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: SAY, fontWeight: 700, letterSpacing: '-0.02em',
+    }}
+  >
+    {children}
+  </div>
+);
 
-/** A line of letters that fills the frame's width in a strip `h` tall. Each letter takes extra room when it is plucked, and a small
- * wave keeps them alive afterwards. */
-export const Word: React.FC<{text: string; y: number; h: number; at: number; f: number; ground: string; ink: string}> = ({text, y, h, at, f, ground, ink}) => {
-  const all = [...text].filter((ch) => ch === ' ' || FONT.letters[ch]);
-  const force = all.map((_, i) => pluck(f, at + 2 * i) + 0.35 * swell((f - at) % 48, 24 + 3 * i, 4));
-  const parts = share(all.map((ch, i) => (ch === ' ' ? 0.35 : /[il.,!:'1Ifjrt]/.test(ch) ? 0.55 : /[mwMW]/.test(ch) ? 1.4 : 1) * (1 + 1.6 * force[i])), 40, W - 80);
-  const pad = Math.min(46, h * 0.14);
-  const low = /[gjpqy,]/.test(text) ? 0.17 * h : 0; // room for what hangs under the line
-  if (h < 1) return null;
-  return (
-    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <rect x={0} y={y} width={W} height={h + 2} fill={ground} />
-      {h > 2 * pad + low + 4 && all.map((ch, i) => ch !== ' ' && (
-        <path key={i} d={letterPath(FONT, ch, {x: parts[i].at + 9, y: y + pad, w: Math.max(2, parts[i].size - 18), h: h - 2 * pad - low}, 560 + 340 * Math.min(1, force[i]))} fill={ink} />
-      ))}
-    </svg>
-  );
-};
+/** How the card stands in the middle of the film: this large, on the left for the first thing, then on the other side each time. */
+export const BIG = 700;
+export const sideOf = (i: number) => (i % 2 === 0 ? 530 : W - 530);
+/** The ground and ink behind thing `i`: they change every second time. */
+export const pairOf = (i: number) => PAIRS[Math.floor((i + 1) / 2) % 2];
+/** A small float, so the card is never frozen. It reads the film's own frame, so it runs on across a cut. */
+export const float = (filmFrame: number) => H / 2 + Math.sin(filmFrame / 9) * 12;
 
 export {H, W};

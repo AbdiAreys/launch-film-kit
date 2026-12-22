@@ -68,10 +68,7 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
   for (const f of Object.values(readJson(path.join(to, 'fonts.json')).fonts)) {
     for (const name of [...f.files.map((x) => x.file), `${f.id}-LICENSE.txt`]) fs.copyFileSync(path.join(starter, name), path.join(fonts, name));
   }
-  // and every letter of a stretch font, for the words that act (docs/parts.md)
-  fs.copyFileSync(path.join(starter, 'letters.json'), path.join(to, 'letters.json'));
-  fs.copyFileSync(path.join(starter, 'anybody-LICENSE.txt'), path.join(fonts, 'anybody-LICENSE.txt'));
-  return [...written, 'letters.json'].sort();
+  return written.sort();
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -79,7 +76,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     `
 npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 18]
 
-Makes films/<id> from the starter film: three shots (a hook, a row of stand-ins for your things, the end card), a timing on the beat
+Makes films/<id> from the starter film: three shots (a hook, stand-ins for your things, the end card) that share one plain card, a timing on the beat
 grid, a brief to fill in, a starter score, placeholder fonts. It renders as it is. <id> is a lower-case folder name.
 --bpm must give a whole number of frames per beat at 30 fps (90, 100, 112.5, 120, 150). Fast films sit at 120 to 150. 18 bars at 120 BPM is 36 seconds.
 `,

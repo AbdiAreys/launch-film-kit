@@ -40,6 +40,10 @@ const parts = share([...word].map((_, i) => 1 + 2 * pluck(f, E.land + 3 * i)), 6
 </svg>
 ```
 
+- This is an option, not the house style. The starter film does not use it.
+- Without `uv`, copy `assets/fonts/starter/letters.json` to `films/acme/`: every letter of Anybody, ready drawn. Credit it like any font.
+- Draw the letters from the film's own voice when it goes from narrow to wide (`width` in `assets/fonts/catalog.json`). `npm run check` warns when the
+  two are different designs; `--why "..."` says it is meant.
 - `of` is how tall the box is in font units: `FONT.cap` for capitals, so they fill it. Leave it out when there is lower case.
 - A box wider than twice its height turns an l or an i into a block. Make the word narrower as it gets taller.
 - It is for a word somebody should remember, not for sentences to read.

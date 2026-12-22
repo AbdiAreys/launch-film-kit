@@ -12,9 +12,9 @@ const shots = {
   // 2. The middle: one thing a bar. A list of events can be built, so it grows with the film. When you know your things, give each a shot
   // of its own. Every shot after the first says how it is joined (`join`, explained in src/engine/grid.ts): `carry` names the
   // thing that visibly crosses.
-  things: {from: at(3), to: at(G.bars - 1), events: {step: Array.from({length: G.bars - 4}, (_, i) => i * G.bar)}, join: {how: 'carry', what: 'the last line is still there, and the first thing comes in behind an edge that runs over it'}},
-  // 3. The name, then what it is, then where to get it. The last shot ends exactly on the last frame of the film.
-  end: {from: at(G.bars - 1), to: at(G.bars + 1), events: {land: 0, line: G.bar, url: G.bar + G.beat}, join: {how: 'front', from: [0.5, 0.5]}},
+  things: {from: at(3), to: at(G.bars - 1), events: {step: Array.from({length: G.bars - 4}, (_, i) => i * G.bar)}, join: {how: 'carry', what: 'the card stands where it was, and crosses to be the first thing'}},
+  // 3. The card becomes the mark, then the name, what it is, and where to get it. The last shot ends exactly on the last frame of the film.
+  end: {from: at(G.bars - 1), to: at(G.bars + 1), events: {land: G.beat, line: G.bar, url: G.bar + G.beat}, join: {how: 'carry', what: 'the card, which shrinks into the mark'}},
 } satisfies Timing['shots'];
 
 export const T = shots;

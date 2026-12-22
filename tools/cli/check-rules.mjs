@@ -51,14 +51,16 @@ export const assetFindings = (timing, assets, refs) => {
 };
 
 /** Code, commands and file names on screen. Nobody a launch film is for reads code: show what the product makes. A film
- * whose viewers write code for a living may show it, and says so in brief.md with "**Code on screen:** yes". */
+ * whose viewers write code for a living may show it, and says so in brief.md with "**Code on screen:** yes". "last card" allows the one line
+ * that installs the thing, once. */
 export const codeFindings = (sources, briefText = '') => {
   if (/\*\*Code on screen:\*\*\s*yes/i.test(String(briefText))) return [];
   const looks = [/\b(?:npm|npx|pnpm|yarn|git|uv|pip) (?:run|install|i|clone|add|x)\b/, /=>|\bfunction\s*\(|\bimport .+ from\b|\bconst \w+ =/, /<\/?[A-Z]\w+[ />]/, /\b[\w-]+\.(?:tsx?|jsx?|mjs|py|json|sh)\b/];
   const out = [];
+  let left = /\*\*Code on screen:\*\*\s*last card/i.test(String(briefText)) ? 1 : 0;
   for (const [file, source] of Object.entries(sources ?? {})) {
-    const hit = jsxText(source).find((t) => looks.some((re) => re.test(t)));
-    if (hit) out.push(f('warn', `${file}: "${hit.trim().slice(0, 60)}" puts code on screen. Show what the product makes instead. If the viewers write code, put "**Code on screen:** yes" in brief.md.`));
+    const hit = jsxText(source).find((t) => looks.some((re) => re.test(t)) && !(looks[0].test(t) && left-- > 0));
+    if (hit) out.push(f('warn', `${file}: "${hit.trim().slice(0, 60)}" puts code on screen. Show what the product makes instead. If the viewers write code, put "**Code on screen:** yes" in brief.md; for the one line that installs it, "last card".`));
   }
   return out;
 };
@@ -296,6 +298,15 @@ export const fontFindings = ({film, fonts, files, sources, voices = {}, common =
   const missing = [...new Set(Object.values(sources).flatMap(screenText).join(''))].filter((ch) => /[\p{L}\p{N}\p{P}\p{S}]/u.test(ch) && !covered(ch));
   if (missing.length) out.push(f('warn', `None of the film's fonts has ${missing.slice(0, 8).join(' ')}, so the browser draws ${missing.length > 1 ? 'them' : 'it'} in a font nobody chose.`));
   return out;
+};
+
+/** The stretched letters (films/<film>/letters.json) against the film's own fonts. `from` is the font they were drawn from. A file
+ * without it is older than this check and is left alone; so is one that says why it is a different design. */
+export const letterFindings = ({film, letters, fonts}) => {
+  if (!letters?.from || letters.why || Object.values(fonts ?? {}).some((x) => x.id === letters.from)) return [];
+  const own = Object.values(fonts ?? {}).map((x) => x.family).join(', ') || 'no font at all';
+  const voice = fonts?.voice?.id ?? '<font>';
+  return [f('warn', `The stretched letters in films/${film}/letters.json are ${letters.family ?? letters.from}, and the film's fonts are ${own}: two designs side by side. Draw them again from the film's font (npm run fonts -- stretch ${film} "<words>" --font ${voice}), or say why they differ (--font ${letters.from} --why "...").`)];
 };
 
 const rank = {error: 0, warn: 1};

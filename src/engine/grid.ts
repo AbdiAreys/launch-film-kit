@@ -58,7 +58,36 @@ export const bareCuts = (t: Timing): string[] =>
     .filter(([, s]) => !s.join)
     .map(([id]) => id);
 
-export type Timing = {grid: Grid; shots: Record<string, ShotTiming>};
+/** Film frames [from, to) where something is meant to look wrong to a measurement, and why: a word that grows out of one letter reads
+ * as a cut to `npm run smooth` and as an unreadable line to `npm run audit`. Both still print it, with "declared: <why>". */
+export type Declared = {from: number; to: number; why: string};
+
+export type Timing = {grid: Grid; shots: Record<string, ShotTiming>; declared?: readonly Declared[]};
+
+/** The share of a film that `declared` may cover. More than this and it hides the film instead of explaining a moment. */
+export const DECLARED_MAX = 0.15;
+
+/** What is wrong with a film's `declared` list, in words. While there is anything, no measurement uses the list. */
+export const declaredProblems = (t: Timing): string[] => {
+  const out: string[] = [];
+  const covered = new Set<number>();
+  for (const {from, to, why} of t.declared ?? []) {
+    const name = `the declared frames ${from} to ${to}`;
+    if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to <= from || to > t.grid.total) {
+      out.push(`${name} are not a stretch of the film (0 to ${t.grid.total}, whole frames, the first before the last)`);
+      continue;
+    }
+    if (!why?.trim()) out.push(`${name} have no reason: say in "why" what moves there and why it is meant`);
+    for (let f = from; f < to; f++) covered.add(f);
+  }
+  const share = covered.size / t.grid.total;
+  if (share > DECLARED_MAX) out.push(`declared covers ${(share * 100).toFixed(1)}% of the film; the most is ${DECLARED_MAX * 100}%. Keep the moments that need it and fix the rest`);
+  return out;
+};
+
+/** The reason declared for film frames [from, to), when one declared stretch holds all of them. */
+export const declaredAt = (t: Timing, from: number, to = from + 1): string | undefined =>
+  declaredProblems(t).length ? undefined : t.declared?.find((d) => d.from <= from && d.to >= to)?.why;
 
 /** Every event as a film frame: `ask.keys` with three entries becomes `ask.keys.0`, `ask.keys.1`, `ask.keys.2`. */
 export const filmEvents = (t: Timing): Record<string, number> => {
@@ -73,7 +102,7 @@ export const filmEvents = (t: Timing): Record<string, number> => {
 };
 
 /** Problems with a film's timing, in words. Empty means every cut is on a beat, the shots tile the film with no gap or
- * overlap, and every event falls inside its shot. */
+ * overlap, every event falls inside its shot, and `declared` keeps to its limits. */
 export const timingProblems = (t: Timing): string[] => {
   const out: string[] = [];
   const list = Object.entries(t.shots).sort((a, b) => a[1].from - b[1].from);
@@ -90,5 +119,5 @@ export const timingProblems = (t: Timing): string[] => {
     end = s.to;
   }
   if (end !== t.grid.total) out.push(`the shots end at frame ${end}, the film at ${t.grid.total}`);
-  return out;
+  return [...out, ...declaredProblems(t)];
 };

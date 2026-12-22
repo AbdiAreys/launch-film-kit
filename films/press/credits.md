@@ -21,12 +21,13 @@
 - Instrument Sans, OFL-1.1
 - Covered By Your Grace, OFL-1.1
 - Alfa Slab One, OFL-1.1
-- Martian Mono, OFL-1.1
+- Host Grotesk, OFL-1.1
+- Geist Mono, OFL-1.1
 
 ## Everything else
 
 Scans, music, samples, icons and logos that are not yours, one line each. This part is kept as you write it.
 
 - Chango (on the can) and Anybody (the font launch), OFL-1.1
-- Gingham cloth, oak and rosewood: scans from [Poly Haven](https://polyhaven.com), CC0
+- Gingham cloth, oak, rosewood and the photo studio the chrome mirrors: from [Poly Haven](https://polyhaven.com), CC0
 - The score is this kit's own, played on the recordings in `assets/samples/` (each is credited in `assets/samples/CREDITS.md`)

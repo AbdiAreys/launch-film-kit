@@ -24,7 +24,7 @@ try {
   die(e.message);
 }
 const out = path.resolve(o.out ?? path.join(ROOT, 'out', film, `${film}-1080p.mp4`));
-const serveUrl = await bundleFilm();
+const serveUrl = await bundleFilm(film);
 const composition = await pickComposition(serveUrl, film);
 const secs = await renderVideo({serveUrl, composition, out, scale: o.scale ? +o.scale : 1, crf: 14, imageFormat: 'png', range});
 console.log(`${rel(out)}  ${mb(fs.statSync(out).size)}  rendered in ${fmtSeconds(secs)}`);

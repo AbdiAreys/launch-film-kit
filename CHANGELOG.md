@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - [The tech look](docs/tech.md), and `**Look:** tech` or `colour` in `brief.md`. New films start dark, with one signal colour. `npm run bar` holds each look to its own
   numbers, measured on twelve software and AI launches, and no longer pushes every film towards bright grounds.
+- The example film ends on its melon wedge turning into a chrome play mark, one move from the shot before (`films/press/blender/chrome.py`).
 - The example film's music runs into the can lid without a gap, and the sound guide no longer tells you to stop the band before a drop.
 - Tech parts: `Night`, `Filmed`, `Lamps`, `Cells` and `plot` (`src/engine/tech.tsx`).
 - No faces from online photos. `npm run photos` turns down a search for people, leaves people out of the results and stops at a photo that shows a face, and
@@ -19,7 +20,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [Parts](docs/parts.md): the moves of the example film as shared code. Letters that take any width and push each other, one outline becoming another,
   moving fronts, words as windows, a film showing its own shots.
 - `npm run fonts -- stretch` turns any words into letters that can be redrawn at every width and weight. `npm run photos -- outline` finds the outline of a cut-out photograph.
-- A new starter film: it moves on frame 1, changes place and colour every bar and has a real tune. `npm run check` fails a film that still shows its stand-ins.
+- A new starter film: plain type and one card that crosses every cut, so it moves on frame 1 and suggests no idea. It has a real tune. `npm run check` fails a film that
+  still shows its stand-ins.
+- `declared` in `timing.ts`: a jump or a half-made word that is meant, with its reason. `npm run smooth` and `npm run audit` still print it, marked. It may cover 15% of a film.
+- `**Code on screen:** last card` in `brief.md` allows the one line that installs the thing, and still warns about any other code.
+- `npm run check` warns when a film's stretched letters come from another font than its own. `npm run fonts -- stretch --why` says it is meant.
+- Anybody, Mona Sans and Roboto Flex in the font catalogue, and the range of widths of every family in it that has one.
+- The order to read the docs in, and what an agent that works alone does at a gate that needs somebody else.
 - `films/press`, a 38-second film about the kit made this way. It is the example the skills point to.
 - `npm run stills -- <film> --no-words` hides all type, to see whether the pictures say anything on their own.
 - `npm run photos -- cut --ellipse` cuts a plate or a cup by its shape, `bw --keep-colour` keeps a cut-out's alpha, and `credits` also writes the page to
@@ -41,6 +48,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- One limit for time standing still, 10%, in `npm run bar` and the docs. The numbers of both looks are in [one table](docs/level.md#in-numbers), and the smallest sizes of
+  type in [another](docs/craft-motion.md#type).
+- The Colab guide says how to read the log, bring back one file and check that it arrived whole.
 - The example briefs are tech launches: a monitor, a coding agent, a gadget.
 - `npm run photos -- cut` always uses the model for objects. `--object` still works and changes nothing.
 - The treatment and pitch files are gone. The plan is one page, `brief.md`, and `timing.ts` ([how](docs/03-treatment.md)).
@@ -58,6 +68,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Rendering a film loads the fonts of that film only, so a font missing from another film no longer stops it.
+- `ramp` says which numbers it was given when they are not real frames or run backwards.
+- `npm run smooth` names the right shot in a 60 fps master.
 - `npm run photos -- bw` and `credits` stop on a film name they do not know. They used to write into the only film there was.
 - `npm run review`, `audit`, `bar`, `pace` and `motion` look at the newest render of a film, including the 1080p one. `review` never found `demo.mp4`.
 - `npm run capture` works for a film that only has a `direction/` folder.

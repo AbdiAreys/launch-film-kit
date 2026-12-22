@@ -5,7 +5,7 @@ description: Critique a launch film like a blunt senior editor, with proof for e
 
 # Review the film
 
-The standard is [the level](../../../docs/level.md). Come to it fresh. If you built it, start a new agent with the reviewer brief in [docs/briefs.md](../../../docs/briefs.md) and give it no opinions.
+The standard is [the level](../../../docs/level.md). Come to it fresh. If you built it, start a new agent with the reviewer brief in [docs/briefs.md](../../../docs/briefs.md) and give it no opinions. If you cannot start one, [review it yourself](../make-launch-film/SKILL.md#when-you-work-alone).
 
 ## 1. Measure
 

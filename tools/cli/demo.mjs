@@ -23,7 +23,7 @@ try {
   die(e.message);
 }
 const out = path.resolve(o.out ?? path.join(ROOT, 'out', film, 'demo.mp4'));
-const serveUrl = await bundleFilm();
+const serveUrl = await bundleFilm(film);
 const composition = await pickComposition(serveUrl, film);
 // 720 / 1080: a scale like 0.6667 gives a height of 720.036, which the encoder refuses
 const secs = await renderVideo({serveUrl, composition, out, scale: o.scale ? +o.scale : 2 / 3, crf: 23, imageFormat: 'jpeg', range});

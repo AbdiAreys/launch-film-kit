@@ -7,6 +7,11 @@ import {registerFontLoad} from './fontGate';
 export type FontFile = {file: string; style: string; weight: string};
 export type FilmFont = {family: string; ascent: number; descent: number; files: readonly FontFile[]};
 
+/** The film a render command asked for (tools/cli/remotion.mjs puts its name in the bundle). Every film's code is in one bundle, so without
+ * this a font missing from another film would stop this one. The studio has no name here and loads them all. */
+declare const LAUNCH_FILM: string | undefined;
+const only = typeof LAUNCH_FILM === 'undefined' ? undefined : LAUNCH_FILM;
+
 type Facts = {base: number; drop: number; offers: (weight: number, italic: boolean) => boolean; has: string};
 const known = new Map<string, Facts>();
 const files = new Map<string, FontFile[]>();
@@ -18,7 +23,7 @@ export const fontFacts = (family: string) => known.get(family) ?? null;
 
 const load = (film: string, font: FilmFont, f: FontFile) => {
   const key = `${film}/fonts/${f.file}`;
-  if (started.has(key) || typeof FontFace === 'undefined') return;
+  if ((only && film !== only) || started.has(key) || typeof FontFace === 'undefined') return;
   started.add(key);
   const handle = delayRender(`font ${key}`);
   const face = new FontFace(font.family, `url(${staticFile(key)}) format('woff2')`, {
@@ -34,7 +39,7 @@ const load = (film: string, font: FilmFont, f: FontFile) => {
       document.fonts.add(face);
       continueRender(handle);
     },
-    () => cancelRender(new Error(`The font file public/${key} is missing or broken. Get it back with: npm run fonts -- fetch ${film}`)),
+    () => cancelRender(new Error(`The film "${film}" has a font file that is missing or broken: public/${key}.${only ? '' : ' All films load together here, so this stops the others too.'} Get it back with: npm run fonts -- fetch ${film}`)),
   );
   registerFontLoad(loaded);
 };

@@ -43,10 +43,11 @@ says that two shots share a colour or a position, nothing is moving and it is a 
 - **The change happens on a hit in the music,** and is over in 4 to 12 frames. The way in is longer than the change.
 - **Look at the middle frame of every join, large.** This is where a film shows whether it was made by hand.
 - **Then rest, alive.** After a change the new thing keeps its place long enough to be looked at: 20 frames or more, and
-  1.5 s when there is something to read. It still moves a little by itself: it floats, sways, flickers, or weather goes by.
+  [longer](level.md#fast-and-still-clear) when there is something to read. It still moves a little by itself: it floats, sways, flickers, or weather goes by.
   That is the thing moving, not the camera. Two changes in a row without a rest are one blur.
 - **Nothing pops.** A turn of more than about 20 degrees a frame strobes, and a colour that fills the frame at once is a hard
-  cut. Slow it down until each frame can be read as a step from the last. `npm run smooth -- <film>` finds the ones you missed.
+  cut. Slow it down until each frame can be read as a step from the last. A new colour runs out across the ground; a new
+  material comes up as the thing turns.
 - **Vary the way.** The same join twice in a film is a template, unless it is the film's one rule.
 
 ## The words

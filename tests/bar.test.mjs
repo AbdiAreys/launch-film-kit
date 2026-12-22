@@ -19,7 +19,7 @@ test('bar: a steady bass or level is advice and never fails a film', () => {
 });
 
 test('bar: a tech film may be nearly black and white, and a bright one is told so', () => {
-  const dark = {hook: 12, motion: 9, longest_wait: 3, still_share: 0.02, ground_changes_30s: 3, colour: 0.04, light_range: 0.4};
+  const dark = {hook: 12, motion: 9, longest_wait: 3, still_share: 0.1, ground_changes_30s: 3, colour: 0.04, light_range: 0.4};
   assert.ok(lively(dark, 'tech').every((r) => r.verdict === 'ok'));
   assert.deepEqual(lively(dark).filter((r) => r.verdict === 'short').map((r) => r.key), ['motion', 'ground_changes_30s', 'colour']);
   const [bright] = lively({...dark, colour: 0.6}, 'tech').filter((r) => r.verdict === 'short');

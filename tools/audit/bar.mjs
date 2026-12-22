@@ -1,6 +1,10 @@
 // Score a finished film against the studied launch films, picture and sound. Pure functions only.
 
-/** Ordered list of the metrics bar.py measures and bar.json ranks. `worse` is the side that is a problem. `advice` rows are said
+/** The most of a film that may stand still: the middle of the studied films, which run from 4.3% to 15.5%. docs/level.md says the same. */
+export const STILL_MAX = 0.1;
+
+/** Ordered list of the metrics bar.py measures and bar.json ranks. `worse` is the side that is a problem. `limit`
+ * is a number of our own, used in place of the studied films' p75. `advice` rows are said
  * but do not fail a film: a steady tune from the first frame to the last is a choice. */
 export const METRICS = [
   {
@@ -15,7 +19,8 @@ export const METRICS = [
     label: 'time standing still',
     unit: '%',
     worse: 'high',
-    fix: 'Shorten the rests that show nothing new. A rest after a change, or on a line to read, is right.',
+    limit: STILL_MAX,
+    fix: `At most ${STILL_MAX * 100}%. Shorten the rests that show nothing new, or let what is there move with a purpose. Never add messages, rows or cards to fill them.`,
   },
   {
     key: 'longest_still',
@@ -127,7 +132,7 @@ const finite = (v) => typeof v === 'number' && Number.isFinite(v);
  */
 export const score = (m = {}, bar = {}) => {
   const metrics = bar?.metrics ?? bar ?? {};
-  return METRICS.map(({key, label, worse, advice}) => {
+  return METRICS.map(({key, label, worse, advice, limit}) => {
     const raw = m?.[key];
     const value = finite(raw) ? raw : null;
     const b = metrics[key] ?? {};
@@ -143,7 +148,7 @@ export const score = (m = {}, bar = {}) => {
         else verdict = 'ok';
       } else if (worse === 'high') {
         if (finite(b.p90) && value > b.p90) verdict = 'far below';
-        else if (high != null && value > high) verdict = 'below';
+        else if ((limit ?? high) != null && value > (limit ?? high)) verdict = 'below';
         else verdict = 'ok';
       }
     }
@@ -158,7 +163,7 @@ export const LIVELY = [
   {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 10, fix: 'Start in the middle of something happening, large, on frame 1. No fade in, no empty ground, no slow title.'},
   {key: 'motion', label: 'movement', unit: '', min: 14, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift.'},
   {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 4, fix: 'Somewhere the picture is nearly the same a second later, for this long. Let the thing do something there, or leave sooner.'},
-  {key: 'still_share', label: 'time standing still', unit: '%', max: 0.05, fix: 'Rests are alive: the thing floats, sways, flickers. Find the still stretches with npm run smooth.'},
+  {key: 'still_share', label: 'time standing still', unit: '%', max: STILL_MAX, fix: 'Find the still stretches with npm run smooth. Make what is there move with a purpose, or shorten the hold. Never add things to fill it.'},
   {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 7, fix: 'Give each thing a place and a colour of its own, and change the place when the thing changes.'},
   {key: 'colour', label: 'strong colour', unit: '%', min: 0.3, fix: 'Strong grounds, each with one ink that belongs to it, taken from the things themselves. Grey and off-white are places too, not all of them.'},
   {key: 'light_range', label: 'dark to light over the film', unit: '', min: 0.35, fix: 'Put a dark place next to a light one. Every world at one brightness reads as one long shot.'},

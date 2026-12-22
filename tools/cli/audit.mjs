@@ -4,7 +4,7 @@
 // worst first, with a number that matches the flags on out/audit/<name>/timeline.png.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, capture, cli, die, rel, videoTarget, which} from './lib.mjs';
+import {ROOT, capture, cli, die, loadTiming, rel, videoTarget, which} from './lib.mjs';
 import {hasAudio, loudness, videoInfo} from './media.mjs';
 import {decodeAudio, decodeGray, detectCuts, GRAY_H, GRAY_W} from '../audit/video.mjs';
 import {audioRms, motionSeries, pictureEnergyFindings, soundFindings} from '../audit/energy.mjs';
@@ -26,6 +26,8 @@ A film id picks its newest render in out/<film>/. A video path audits any file.
 --json prints the audit data instead of the readable list.
 --invariant is the screen region that must hold across cuts, in fractions of the frame. A film id reads it from
 films/<film>/direction/score.md when that file has one.
+Half-formed words that are meant to be unreadable are declared in the film's timing.ts, with the reason: declared: [{from, to, why}].
+They are listed as notes, marked "declared", and may cover at most 15% of the film.
 
 Writes out/audit/<name>/audit.json and, with uv, out/audit/<name>/timeline.png.
 Exit 1 on errors; warnings alone exit 0.
@@ -119,9 +121,19 @@ const edges = [0, ...cuts.filter((t) => t > 0 && t < duration), duration];
 const shots = edges.slice(1).map((to, i) => ({from: edges[i], to}));
 let appearances = [];
 let textFindingsList = [];
+let declared = [];
+if (film && fs.existsSync(path.join(ROOT, 'films', film, 'timing.ts'))) {
+  const {TIMING, declaredProblems} = await loadTiming(film);
+  const bad = declaredProblems(TIMING);
+  // the frames of timing.ts only fit a render of the whole film
+  const whole = Math.abs(duration - TIMING.grid.seconds) < 0.25;
+  if (bad.length) textFindingsList = bad.map((p) => ({level: 'error', time: null, rule: 'declared', msg: `timing.ts: ${p}. Nothing counts as declared until this is fixed.`}));
+  else if (whole) declared = (TIMING.declared ?? []).map((d) => ({from: d.from / 30, to: d.to / 30, why: d.why}));
+  else if (TIMING.declared?.length) notes.push('This render is not the whole film, so what timing.ts declares was not used.');
+}
 if (ocrRan && ocrData?.frames?.length) {
   appearances = joinText(ocrData.frames, {duration});
-  textFindingsList = textFindings(appearances, {shots});
+  textFindingsList = [...textFindingsList, ...textFindings(appearances, {shots, declared})];
 }
 
 const rank = {error: 0, warn: 1, info: 2};

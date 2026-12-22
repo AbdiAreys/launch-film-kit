@@ -24,9 +24,12 @@ export const ease = {
   sway: (t: number) => 0.5 - Math.cos(Math.PI * t) / 2, // water, cloth, a hand: no hurry at either end
 };
 
-/** 0..1 between frames a and b with an easing curve. */
-export const ramp = (f: number, a: number, b: number, e: (t: number) => number = ease.out) =>
-  interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
+/** 0..1 between frames a and b with an easing curve. For a thing that never starts, use a frame far away (1e6), not Infinity. */
+export const ramp = (f: number, a: number, b: number, e: (t: number) => number = ease.out) => {
+  if (![f, a, b].every(Number.isFinite)) throw new Error(`ramp needs three real frame numbers; it got ramp(${f}, ${a}, ${b}). NaN or undefined is usually an event that timing.ts does not have; for "never", use 1e6 and not Infinity.`);
+  if (b <= a) throw new Error(`ramp needs its second frame after its first; it got ramp(${f}, ${a}, ${b}), which starts at ${a} and ends at ${b}.`);
+  return interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
+};
 
 /** A spring that starts at frame `from`; 0 before it. */
 export const sp = (f: number, from: number, cfg: {damping?: number; stiffness?: number; mass?: number} = {}) =>

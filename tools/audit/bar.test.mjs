@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {ROOT, which} from '../cli/lib.mjs';
-import {METRICS, score, summary} from './bar.mjs';
+import {LOOKS, METRICS, STILL_MAX, score, summary} from './bar.mjs';
 
 const bar = {
   motion: {p10: 2.39, p25: 4.93, p50: 7.89, p75: 12.2, p90: 14.63},
@@ -64,9 +64,16 @@ test('score: a low-ranked metric is below p25 and far below p10', () => {
   assert.equal(score({motion: 2.38}, bar)[0].verdict, 'far below');
 });
 
-test('score: a high-ranked metric is below p75 and far below p90', () => {
-  assert.equal(score({still_share: 0.155}, bar)[1].verdict, 'ok');
-  assert.equal(score({still_share: 0.156}, bar)[1].verdict, 'below');
+test('score: a high-ranked metric is below over p75 and far below over p90', () => {
+  const long = {longest_still: {p25: 0.7, p75: 1.5, p90: 3}};
+  assert.deepEqual([1.5, 1.6, 3.1].map((v) => score({longest_still: v}, long)[2].verdict), ['ok', 'below', 'far below']);
+});
+
+test('score: time standing still has one limit, the same in both tables', () => {
+  assert.equal(STILL_MAX, 0.1);
+  for (const look of Object.values(LOOKS)) assert.equal(row(look, 'still_share').max, STILL_MAX);
+  assert.equal(score({still_share: 0.1}, bar)[1].verdict, 'ok');
+  assert.equal(score({still_share: 0.101}, bar)[1].verdict, 'below');
   assert.equal(score({still_share: 0.322}, bar)[1].verdict, 'below');
   assert.equal(score({still_share: 0.323}, bar)[1].verdict, 'far below');
 });

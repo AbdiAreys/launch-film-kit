@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {bareCuts, filmEvents, makeGrid, timingProblems} from '../src/engine/grid.ts';
+import {bareCuts, declaredAt, declaredProblems, filmEvents, makeGrid, timingProblems} from '../src/engine/grid.ts';
 
 test('makeGrid: 100 BPM is a beat of 18 frames and a bar of 72', () => {
   const g = makeGrid(100, 21);
@@ -40,4 +40,27 @@ test('bareCuts: every shot after the first says what carries across its cut', ()
     d: {from: 144, to: 216, events: {}, join: {how: 'carry', what: 'the same mark'}},
   };
   assert.deepEqual(bareCuts(t(shots, 3)), ['b']);
+});
+
+test('declared: a stretch with a reason is found by its frames, and only whole', () => {
+  const one = {...t({a: {from: 0, to: 144, events: {}}}), declared: [{from: 30, to: 42, why: 'the word grows out of the O'}]};
+  assert.deepEqual(timingProblems(one), []);
+  assert.equal(declaredAt(one, 30), 'the word grows out of the O');
+  assert.equal(declaredAt(one, 41), 'the word grows out of the O');
+  assert.equal(declaredAt(one, 42), undefined);
+  assert.equal(declaredAt(one, 40, 44), undefined, 'a stretch that runs past the end is not covered');
+  assert.equal(declaredAt(t({}), 3), undefined);
+});
+
+test('declared: no reason, no such frames or more than 15% of the film is a problem, and then nothing counts', () => {
+  const film = (...declared) => ({...t({a: {from: 0, to: 144, events: {}}}), declared});
+  assert.match(declaredProblems(film({from: 3, to: 9, why: ' '}))[0], /no reason/);
+  assert.match(declaredProblems(film({from: 140, to: 150, why: 'x'}))[0], /not a stretch of the film/);
+  assert.match(declaredProblems(film({from: 9, to: 9, why: 'x'}))[0], /not a stretch of the film/);
+  assert.deepEqual(declaredProblems(film({from: 0, to: 21, why: 'x'})), []);
+  assert.deepEqual(declaredProblems(film({from: 0, to: 21, why: 'x'}, {from: 5, to: 15, why: 'y'})), [], 'an overlap counts once');
+  const wide = film({from: 0, to: 12, why: 'x'}, {from: 40, to: 52, why: 'y'});
+  assert.match(declaredProblems(wide)[0], /16\.7% of the film; the most is 15%/);
+  assert.equal(declaredAt(wide, 3), undefined);
+  assert.equal(timingProblems(wide).length, 1, 'npm run check fails');
 });

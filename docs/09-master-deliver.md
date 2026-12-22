@@ -99,29 +99,44 @@ The first film's master was about 99 MB. All of them land in `out/<id>/`. For a 
 
 When your own machine is busy, or has no graphics card, a Colab GPU renders the same film. An L4 machine (12 processors,
 Colab Pro) drew 1080p at about 18 frames a second, close to a desktop RTX 5070, and its frames matched the desktop's.
+Motion blur (`Shutter`) draws each fast frame 24 times, so a film with much of it renders several times slower.
 
-1. Here: `bash tools/colab/pack.sh <film> [film...]` writes `out/colab/kit.tgz`. Finish the mix first: the sound samples
-   stay behind. The pack holds your film, so upload it only to an account you trust with it.
-2. On Colab: Runtime, Change runtime type, L4 GPU. Upload the pack in the Files panel, then in a cell:
+1. **Pack, here.** `bash tools/colab/pack.sh <film> [film...]` puts the film and the kit in one file, `out/colab/kit.tgz`, without
+   `node_modules` and `out`. On Windows run it in Git Bash. Finish the mix first: the sound samples stay behind. The pack holds your
+   film, so upload it only to an account you trust with it.
+2. **Unpack, on Colab.** Runtime, Change runtime type, L4 GPU. Upload the pack in the Files panel, then in a cell. The last script installs
+   Node, what Chrome needs and the GPU driver's address, and runs `npm ci`:
 
    ```bash
    %%bash
    mkdir -p /content/kit && tar -xzf /content/kit.tgz -C /content/kit && bash /content/kit/tools/colab/setup.sh
    ```
 
-3. Render in the background, so the notebook stays free to read the log:
+3. **Render detached, with a log,** so the notebook stays free:
 
    ```bash
    %%bash
-   cd /content/kit && LAUNCH_GL=angle-egl nohup npm run master -- <film> --scale 1 --fps 60 --concurrency 9 > /content/master.log 2>&1 &
+   cd /content/kit && export LAUNCH_GL=angle-egl
+   nohup npm run master -- <film> --scale 1 --fps 60 --concurrency 9 > /content/master.log 2>&1 &
    ```
 
-- `LAUNCH_GL=angle-egl` is needed: plain `angle` finds no WebGL on Linux without a screen.
+4. **Look at the log** until it says the film is written: `!tail -n 5 /content/master.log`. After a crash, run step 3 again with `--resume`.
+5. **Bring back one file,** because Chrome asks before a site may download several in a row. Then check that it arrived whole:
+
+   ```bash
+   %%bash
+   cd /content/kit/out && tar -cf /content/film.tar --exclude=master <film> && sha256sum /content/film.tar
+   ```
+
+   Download `film.tar` from the Files panel and run `sha256sum film.tar` here (`certutil -hashfile film.tar SHA256` in a Windows prompt). The
+   two numbers must be the same.
+
+- `LAUNCH_GL=angle-egl` is needed for every command that draws: plain `angle` finds no WebGL on Linux without a screen.
 - Compare a few stills with your own machine's before the long render. A missing font shows there.
+- `bar`, `smooth` and the other measuring commands also need `uv`: `!pip install uv`.
 - A 2D canvas that makes tens of thousands of `drawImage` calls in one frame can hang there, although a desktop draws it.
   Ask for `getContext('2d', {willReadFrequently: true})`, which draws on the processor instead.
-- Download one bundle (`tar`) instead of many files: Chrome asks before a site may download several in a row.
-- The machine and its files are deleted when it disconnects. Download the films, then choose Runtime, Disconnect and
+- The machine and its files are deleted when it disconnects. Download the film, then choose Runtime, Disconnect and
   delete runtime, because it uses compute units for as long as it is on.
 
 ## Gate

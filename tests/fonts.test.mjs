@@ -27,8 +27,10 @@ test('catalogue: every family can be downloaded, partners exist, licences are fr
     assert.ok(f.axis || f.weights?.length, `${f.id}: its weights`);
     assert.ok(f.jobs.length && f.feel, `${f.id}: a job and a sentence`);
     assert.match(f.license, /OFL|Apache/, `${f.id}: ${f.license}`);
+    if (f.width) assert.ok(f.width.length === 2 && f.width[0] <= 100 && f.width[1] >= 100 && f.width[0] < f.width[1], `${f.id}: narrowest and widest, in percent`);
     for (const w of f.with ?? []) assert.ok(ids.has(w), `${f.id} goes with ${w}, which is not there`);
   }
+  for (const id of ['anybody', 'archivo', 'mona-sans', 'roboto-flex']) assert.ok(families.find((f) => f.id === id)?.width, `${id} is what stretch recommends`);
   for (const [paid, free] of Object.entries(like)) assert.ok(ids.has(free), `${paid}: ${free}`);
 });
 

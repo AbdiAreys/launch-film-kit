@@ -86,7 +86,7 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
 
 ## Type that reads on a phone
 
-- Thesis type about 8% of the short side or more (about 85 px at 1080 high). The first pass at about 5.8% was too small.
+- The smallest sizes are in [Type](craft-motion.md#type): main lines 8% of the frame height, quiet lines 4.5%, measured on a capital.
 - Keep the signal colour for marks: rails, squares, an eye, the primary button. Never for text on a pale ground.
 - Obey the brand's corner radii. Never pills unless the brand uses them.
 - **Measure text only through `useWidths`.** A browser adds a face only after it loads. Measuring

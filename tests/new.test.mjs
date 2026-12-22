@@ -18,9 +18,10 @@ const checkout = () => {
 test('new: copies the starter film, fills every token, leaves none behind', () => {
   const root = checkout();
   const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 18});
-  for (const f of ['timing.ts', 'theme.ts', 'fonts.json', 'Film.tsx', 'index.ts', 'kit.tsx', 'letters.json', 'shots/Ask.tsx', 'shots/Things.tsx', 'shots/End.tsx', 'brief.md', 'banned.txt', 'sound/score.json', 'blender/.gitkeep']) {
+  for (const f of ['timing.ts', 'theme.ts', 'fonts.json', 'Film.tsx', 'index.ts', 'kit.tsx', 'shots/Ask.tsx', 'shots/Things.tsx', 'shots/End.tsx', 'brief.md', 'banned.txt', 'sound/score.json', 'blender/.gitkeep']) {
     assert.ok(files.includes(f), `${f} is copied`);
   }
+  assert.ok(!files.includes('letters.json'), 'stretched letters are an option (docs/parts.md), not where every film starts');
   for (const f of files) {
     const text = fs.readFileSync(path.join(root, 'films', 'northwind', f), 'utf8');
     assert.doesNotMatch(text, /__[A-Z_0-9]+__/, `${f} has no unfilled token`);

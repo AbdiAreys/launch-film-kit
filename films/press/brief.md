@@ -10,7 +10,7 @@ open source. The address.
 
 **Look:** colour
 
-**Code on screen:** no
+**Code on screen:** last card
 
 ## What the film shows
 
