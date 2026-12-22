@@ -135,6 +135,8 @@ const use = async () => {
   save(film, fonts);
   tidy(film, fonts);
   const bare = Object.keys(fonts).filter((n) => !fonts[n].why);
+  const waiting = Object.keys(fonts).filter((n) => fonts[n].why?.startsWith('Placeholder'));
+  if (waiting.length) console.log(`Still the starter film's placeholder: ${waiting.join(', ')}. Choose it, or npm run fonts -- drop ${film} ${waiting[0]}.`);
   if (bare.length) console.log(`No reason written for ${bare.join(', ')}. Run use again with --why "what this font has to do with the product".`);
   lettersNote(film);
 };

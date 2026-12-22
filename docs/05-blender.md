@@ -39,7 +39,7 @@ Environment variables: `LF_OUT` (where renders go), `LF_TEX` (where textures are
    Start from the starter, which is one object lit properly:
 
    ```bash
-   cp tools/blender/starter/*.py films/<id>/blender/
+   mkdir -p films/<id>/blender && cp tools/blender/starter/*.py films/<id>/blender/
    npm run 3d -- <id> object --still 48 --quick
    ```
 

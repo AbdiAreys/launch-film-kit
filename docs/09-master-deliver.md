@@ -99,7 +99,7 @@ The first film's master was about 99 MB. All of them land in `out/<id>/`. For a 
 
 When your own machine is busy, or has no graphics card, a Colab GPU renders the same film. An L4 machine (12 processors,
 Colab Pro) drew 1080p at about 18 frames a second, close to a desktop RTX 5070, and its frames matched the desktop's.
-Motion blur (`Shutter`) draws each fast frame 24 times, so a film with much of it renders several times slower.
+Motion blur (`Shutter`) draws each fast frame 32 times, so a film with much of it renders several times slower.
 
 1. **Pack, here.** `bash tools/colab/pack.sh <film> [film...]` puts the film and the kit in one file, `out/colab/kit.tgz`, without
    `node_modules` and `out`. On Windows run it in Git Bash. Finish the mix first: the sound samples stay behind. The pack holds your

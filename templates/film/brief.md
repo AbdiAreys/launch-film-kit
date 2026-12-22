@@ -25,11 +25,12 @@ grounds, for things people eat, wear, play or give. Choose from the product.
 
 **Brand colours:** 
 **Brand typeface:** 
+**Type range:** 
 **Key picture:** 
 **Only ours:** 
 
 The colours and letters of the product's own site (`npm run capture -- look <address>`), the one image it is known by with the name covered (`docs/brand.md`), and what a
-rival could not show or say. "none yet" is an answer for the first two.
+rival could not show or say. Type range: what each weight, size and second face means in this film ([range](../../.agents/skills/set-film-type/SKILL.md#range)). "none yet" is an answer for the first two.
 
 **Code on screen:** no
 

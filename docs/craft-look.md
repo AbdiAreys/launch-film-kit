@@ -29,11 +29,12 @@ The standard for every film here is [the level](level.md). Three things to do be
 
 ## Measured
 
-82 recent launch films that did well, read six times a second. `npm run audit` compares yours with the last column.
+82 recent launch films that did well, read six times a second. `npm run audit` compares yours with these.
 
 | | The middle film | Nine of ten stay under |
 | --- | --- | --- |
 | Thickness of the largest letters, as a share of their height | 0.14, which is regular to medium (bold is near 0.2) | 0.18 |
+| From the thinnest to the thickest large letters | 0.08, regular to bold | (nine of ten are over 0.03) |
 | Time the largest words are bold | 8% | 40% |
 | Time a pale box with nothing in it is on screen | 0% | 2% |
 | Large sentences a minute that never stand still long enough to read | 1.3 | 7.4 |

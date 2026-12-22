@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Range](.agents/skills/set-film-type/SKILL.md#range): weight, size and face each get a meaning, and a film uses them. `<Runs>` sets one sentence in pieces of different weight, size or face on one
+  baseline, and `npm run audit` says `type-flat` when every large line has the same weight.
 - [What carries a film](docs/level.md#what-carries-it): motion design. Counted over 80 recent launch films, type, interface and flat graphics carry 52, and a rendered object carries 4.
   [What can act](docs/parts.md#what-can-act) lists the cast of a flat film.
 - `npm run audit` finds sentences that never stand still long enough to read, letters that are bold most of the time, and pale boxes with nothing in them. The limits come
@@ -80,6 +82,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `Shutter` no longer darkens a flat pale ground by a few steps on the frames it blurs, and fast moves show fewer separate copies.
+- A new film no longer comes with the empty `direction/` and `blender/` folders, which were read as forms to fill in. `npm run direct -- <film> --init` still makes the first.
+- `npm run fonts -- use` says which of the starter film's placeholder fonts are still there, and `npm run bar` says what its numbers for sound and stillness count.
 - Rendering a film loads the fonts of that film only, so a font missing from another film no longer stops it.
 - `ramp` says which numbers it was given when they are not real frames or run backwards.
 - `npm run smooth` names the right shot in a 60 fps master.

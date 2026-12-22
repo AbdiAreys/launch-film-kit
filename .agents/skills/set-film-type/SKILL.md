@@ -1,6 +1,6 @@
 ---
 name: set-film-type
-description: Choose and set the fonts of a launch film so the type belongs to the product. Finds, downloads, checks and locks free fonts with no setup, compares them on the film's real words, and sets sizes. Use when a film needs fonts, when its type looks generic or the same from shot to shot, or when a place, a person or a document on screen should have letters of its own. Don't use for drawing a logo or for website typography.
+description: Choose and set the fonts of a launch film so the type belongs to the product. Finds, downloads, checks and locks free fonts with no setup, compares them on the film's real words, and sets sizes and weights. Use when a film needs fonts, when its type looks generic or the same from shot to shot, or when a place, a person or a document on screen should have letters of its own. Don't use for drawing a logo or for website typography.
 ---
 
 # Set a film's type
@@ -24,7 +24,7 @@ Give each font a job and a name in `films/<film>/fonts.json`:
 - `detail`: what a machine wrote. A time, a price, a command, a receipt.
 - Any name of your own (`hanoi`, `letter`, `rival`): one font, one moment, one reason.
 
-If two fonts do the same job, drop one.
+If two fonts do the same job, drop one. If the film has a second speaker, a machine, a customer, five different agents, and all of them use the film's own voice, one is missing.
 
 ## Steps
 
@@ -53,13 +53,34 @@ If two fonts do the same job, drop one.
 7. **Set the sizes, then look at every shot again.** A new font has other widths. Run `npm run stills` on each shot and look for
    words that touch the picture, words set too close, and lines that break badly.
 
+## Range
+
+A film set in one weight and one size sounds like one person reading a list. Good films move: from the thinnest to the thickest large letters, the middle one of 81 studied films
+covers 0.08 of a letter's height, which is regular to bold, and its largest lines are three times its usual ones.
+
+**Every difference says something, and the same thing each time.** Decide it once, before the first shot, and write it in `brief.md`:
+
+| Change | What it can mean |
+| --- | --- |
+| Weight | Two states of the same thing. In a film about tests, what fails is set heavy, what passes is set light, and a word nobody can trust mixes both |
+| Size inside a line | The word the sentence is about. The rest of the line is how you get to it |
+| Face | Somebody else is speaking: a machine, a customer, a rival. Five agents that build five versions can have five faces |
+| Width, slant, colour | One moment each, when the word itself does it: stretched, leaning, live |
+
+Use one or two of these, not all. `<Runs>` in `src/engine/type.tsx` sets pieces with different styles on one baseline:
+
+```tsx
+<Runs style={say(130, {weight: 300})} runs={[{text: 'Now it'}, {text: 'waits.', weight: 700, size: 190}]} at={12} x={110} y={600} align="left" />
+```
+
+Most lines stay plain. If every line has a loud word, none is loud. A family with a real range of weights (`npm run fonts -- list` shows it) gives you this without a second font.
+
 ## Size
 
-- **Two sizes far apart, not five near each other.** One quiet size for lines, and one at least three times that for the word or number
-  the film turns on. 150 beside 590 is a decision; 190 beside 230 looks like a mistake.
+- **Sizes far apart, not near each other.** One quiet size for lines, and one at least three times that for the word or number
+  the film turns on. 150 beside 590 is a decision; 190 beside 230 looks like a mistake. A step between them is fine when it is a step: about one and a half times.
 - Let the font decide how big. A narrow heavy face can fill the frame with a number; a light wide one cannot.
-- **Emphasis comes from size, not weight.** Regular or medium for everything said. Bold makes every film look like the same poster, so it needs a reason: the brand's own
-  letters are heavy, or one single word is the picture.
+- **Heavy is an event.** Light, regular or medium for most of what is said. A film that is bold most of the time looks like every other poster; one heavy word beside light ones is heard.
 - A font with one weight has size and colour for emphasis. That is enough.
 - Fonts with different proportions need different sizes to look equal. Match the height of the figures, as `OWN` does in
   `films/hourfold/theme.ts`.
@@ -82,5 +103,6 @@ If two fonts do the same job, drop one.
 
 - [ ] `npm run check -- <film>` has nothing to say about fonts.
 - [ ] With the sound and the pictures gone, the type alone suggests what the product is.
+- [ ] You can say what each weight, size and face means, and no two lines with different jobs look alike. `npm run audit` has no `type-flat`.
 - [ ] One frame in the film is carried by type, and its size is at least three times the quiet size.
 - [ ] Every shot has been looked at in the new font, and `brief.md` says what each font is for.

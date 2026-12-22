@@ -36,6 +36,9 @@ export const tokens = ({id, name, bpm, bars}) => {
 
 export const fill = (text, t) => text.replace(/__([A-Z_0-9]+)__/g, (m, k) => (k in t ? t[k] : m));
 
+/** Folders only some films need. `npm run direct -- <film> --init` brings the first; docs/05-blender.md makes the second. Empty forms in every film were read as homework. */
+const OPTIONAL = new Set(['direction', 'blender']);
+
 /** Copies `templates/film` from the kit into `<root>/films/<id>`. Returns the files written, relative to the film folder. */
 export const newFilm = ({root, kit = ROOT, ...choice}) => {
   const t = tokens(choice);
@@ -46,6 +49,7 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
   const written = [];
   const walk = (dir) => {
     for (const e of fs.readdirSync(path.join(from, dir), {withFileTypes: true})) {
+      if (!dir && OPTIONAL.has(e.name)) continue;
       const p = path.join(dir, e.name);
       if (e.isDirectory()) {
         fs.mkdirSync(path.join(to, p), {recursive: true});

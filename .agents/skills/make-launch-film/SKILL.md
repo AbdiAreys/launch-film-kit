@@ -118,7 +118,8 @@ and list those choices at the end. Spending money and publishing still need a ye
 **The words**
 
 8. One short sentence for each thing, as a person says it ([the words](../../../docs/chains.md#the-words)). They arrive through `src/engine/type.tsx` or a helper
-   of the film's own. Nothing ever covers a line that is being read. The brand's own typeface comes first; without one, choose one no other film here has. Regular or medium, never bold by habit.
+   of the film's own. Nothing ever covers a line that is being read. The brand's own typeface comes first; without one, choose one no other film here has. Quiet by default, never bold by habit, and
+   [never one weight and one size all through](../set-film-type/SKILL.md#range): `<Runs>` sets the word that carries a line apart from the rest.
 
 **The sound**
 

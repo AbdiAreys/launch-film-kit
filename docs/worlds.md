@@ -47,7 +47,7 @@ helpers are in `tools/blender/common.py`.
 ## Flat scenes keep up with the rendered ones
 
 Rendered shots have motion blur, so a flat scene beside them looks like a slide unless it has it too. Wrap it in
-[`Shutter`](../src/engine/Shutter.tsx) and name the fast stretches. It averages 24 moments inside each frame, and stays sharp where
+[`Shutter`](../src/engine/Shutter.tsx) and name the fast stretches. It averages 32 moments inside each frame, and stays sharp where
 nothing moves.
 
 Photographs in a flat scene need twice the frame's size if the camera goes into them, and at least three layers moving at

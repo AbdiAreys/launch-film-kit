@@ -64,8 +64,8 @@ The smallest sizes for a phone. H is the height of the frame, or its short side 
 | Labels | 2.3% H or more |
 
 - **Quiet lines have 4 to 7 words.** Beat type has one.
-- **Contrast in size does the work, not size.** A line at 10% H, a cut, then the answer at five times that.
-- Regular or Medium weight. Tight tracking, -0.01 to -0.04 em, on anything large. Open tracking only on short capitals.
+- **Contrast does the work, not size.** A line at 10% H, a cut, then the answer at five times that. Or a light line with one heavy word in it. [What each can mean](../.agents/skills/set-film-type/SKILL.md#range).
+- Tight tracking, -0.01 to -0.04 em, on anything large. Open tracking only on short capitals.
 - The line stays on one centre while its words change. Recentre during a change, never after it.
 - One font can do every job. When there are more, each has its own: one speaks, one works, one is for data, and one may
   come in for a single moment that needs its own letters. The skill [set-film-type](../.agents/skills/set-film-type/SKILL.md) chooses and sets them.
@@ -82,6 +82,7 @@ gives them a font, a size and a colour.
 | `Line` (default `rise`) | A sentence built word by word, each word at its final place in the finished line | 3 films measured, more by breakdown |
 | `Line` with `how: 'blur'` | The word clears from a blur in 7 to 8 frames | 5 films |
 | `Line` with `how: 'mask'` | Up from behind its own baseline. A name out of a line goes furthest: about 8.5% H | name reveals |
+| `Runs` | One sentence in pieces of different weight, size or face, on one baseline | 8 of 28 looked at for it, mostly by colour |
 | `Beat` | One word at a time on one fixed centre, cut on the beat, size stepped by cut (word, word, WORD) | 4 films |
 | `Edit` | The sentence edits itself: kept words stay, the old ending rolls out, the new one rolls in, the line slides to stay centred during the change | 1 film, the best one |
 | `Typed`, `keystrokes` | One character per frame with a block cursor for a machine; 20 a second, uneven, with one pause, for a person | 4 films |

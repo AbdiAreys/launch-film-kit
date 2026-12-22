@@ -201,4 +201,7 @@ test('look: bold letters and pale boxes are named above what nine of ten studied
   assert.equal(lookOf(film(0.15, [{a: 0.2, l: 0.3, flat: 1}, {a: 0.2, l: 0.97, flat: 0.9}, {a: 0.02, l: 0.97, flat: 1}])).boxes, 0);
   assert.ok(LOOK_MAX.bold < 1 && LOOK_MAX.boxes < 1);
   assert.deepEqual(lookFindings([]), []);
+  const weights = (list) => samples(30, (i) => ({...box('Say it plainly', {h: 0.1}), stroke: list[i % list.length]}));
+  assert.deepEqual(rules(lookFindings(weights([0.14, 0.15, 0.16]))), ['type-flat'], 'one weight all through');
+  assert.deepEqual(lookFindings(weights([0.08, 0.14, 0.17])), [], 'light and heavy');
 });

@@ -368,22 +368,28 @@ export const textFindings = (appearances, {shots = [], declared = []} = {}) => {
 /** What nine of ten studied films stay under. */
 export const LOOK_MAX = {bold: 0.4, boxes: 0.02};
 
+/** From the thinnest to the thickest large letters of a film: nine of ten studied films reach this, the middle one 0.08. Under it every line has the same voice. */
+export const LOOK_MIN = {range: 0.03};
+
 /** Large sentences a minute that never stand still long enough to read: nine of ten of the 82 studied films stay under the first, 19 of 20 under the second. */
 export const RESTLESS = {warn: 7.5, error: 12};
 
 /** Letters this thick are bold: regular is near 0.12 of a letter's height, medium 0.15, bold 0.2. */
 export const BOLD = 0.19;
 
+const at = (lines, share) => lines.map((b) => b.stroke).sort((a, b) => a - b)[Math.floor(share * lines.length)];
+
 /**
  * How a film's largest letters and flat boxes compare with the studied films (docs/craft-look.md#measured has the numbers). For each
  * sample, the tallest line with four letters or more; for each sample, the pale rectangles with nothing in them.
- * {stroke: middle thickness, bold: share of the samples that is bold, boxes: share of the film with a pale box}.
+ * {stroke: middle thickness, range: thickness at nine tenths less that at one tenth, bold: share of the samples that is bold, boxes: share of the film with a pale box}.
  */
 export const lookOf = (frames) => {
   const lines = (frames ?? []).map((f) => (f.items ?? []).filter((b) => b.stroke && b.h > 0.04 && compactText(b.text).replace(/[^\p{L}]/gu, '').length >= 4).sort((a, b) => b.h - a.h)[0]).filter(Boolean);
   const boxed = (frames ?? []).filter((f) => (f.panels ?? []).filter((q) => q.l > 0.9 && q.flat > 0.97).reduce((s, q) => s + q.a, 0) > 0.03);
   return {
     stroke: lines.length > 5 ? round(median(lines.map((b) => b.stroke))) : null,
+    range: lines.length > 20 ? round(at(lines, 0.9) - at(lines, 0.1)) : null,
     bold: lines.length > 5 ? round(lines.filter((b) => b.stroke > BOLD).length / lines.length) : null,
     boxes: frames?.length ? round(boxed.length / frames.length) : null,
     boxedAt: boxed[0]?.time ?? null,
@@ -391,10 +397,11 @@ export const lookOf = (frames) => {
 };
 
 export const lookFindings = (frames, max = LOOK_MAX) => {
-  const {bold, boxes, boxedAt} = lookOf(frames);
+  const {bold, boxes, boxedAt, range} = lookOf(frames);
   const pc = (v) => `${Math.round(v * 100)}%`;
   const out = [];
   if (bold > max.bold) out.push({level: 'warn', time: null, rule: 'type-bold', msg: `The largest words are bold ${pc(bold)} of the time; in nine of ten studied films it is under ${pc(max.bold)}. Use regular or medium, and make the line larger where it matters.`});
+  if (range !== null && range < LOOK_MIN.range) out.push({level: 'warn', time: null, rule: 'type-flat', msg: `Every large line has letters of the same thickness (${range} between the thinnest and the thickest; nine of ten studied films reach ${LOOK_MIN.range}). Give the word that carries the line another weight, or the thing that is not the film's own voice its own letters: <Runs>, and the skill set-film-type.`});
   if (boxes > max.boxes) out.push({level: 'warn', time: boxedAt, rule: 'plain-box', msg: `A pale box with nothing in it is on screen ${pc(boxes)} of the time; in nine of ten studied films it is under ${pc(max.boxes)}. Put the real part of the product there, the thing itself drawn, or bare ground.`});
   return out;
 };

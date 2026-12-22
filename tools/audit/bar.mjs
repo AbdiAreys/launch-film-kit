@@ -21,7 +21,7 @@ export const METRICS = [
     unit: '%',
     worse: 'high',
     limit: STILL_MAX,
-    fix: `At most ${STILL_MAX * 100}%. Shorten the rests in which nobody is reading. Never add messages, rows or cards to fill them, and never set the words moving.`,
+    fix: `At most ${STILL_MAX * 100}%. Time in which a line is read counts too. Shorten the rests in which nobody is reading. Never add messages, rows or cards to fill them, and never set the words moving.`,
   },
   {
     key: 'longest_still',
@@ -84,7 +84,7 @@ export const METRICS = [
     label: 'sounds a second',
     unit: '/s',
     worse: 'low',
-    fix: 'Put more notes in the score: a pulse, plucks, hats. Do not add knocks and clicks to the picture to reach it.',
+    fix: 'Counts only the notes that stand out of the mix, so a soft or even part hardly counts. Put more notes in the score, or let some ring out: a pulse, plucks, hats. Do not add knocks and clicks to the picture to reach it.',
   },
   {
     key: 'low_db',
@@ -163,7 +163,7 @@ export const score = (m = {}, bar = {}) => {
 export const LIVELY = [
   {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 10, fix: 'Start in the middle of something happening, large, on frame 1. No fade in, no empty ground, no slow title.'},
   {key: 'motion', label: 'movement', unit: '', min: 14, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift, and never the words.'},
-  {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 4, fix: 'Somewhere the picture is nearly the same a second later, for this long. Let the thing do something there, or leave sooner.'},
+  {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 4, fix: 'Somewhere the picture is nearly the same a second later, for this long. Let the thing do something there, or leave sooner. The last card counts too: three seconds is enough to read it.'},
   {key: 'still_share', label: 'time standing still', unit: '%', max: STILL_MAX, fix: 'Find the still stretches with npm run smooth. Shorten the holds in which nobody is reading. Never add things to fill them.'},
   {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 7, fix: 'Give each thing a place and a colour of its own, and change the place when the thing changes.'},
   {key: 'colour', label: 'strong colour', unit: '%', min: 0.3, fix: 'Strong grounds, each with one ink that belongs to it, taken from the things themselves. Grey and off-white are places too, not all of them.'},

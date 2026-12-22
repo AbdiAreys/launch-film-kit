@@ -51,6 +51,10 @@ happens: a second and a half at least.
 said the type felt native to none of them. Rule: a font needs a reason that comes from the product, and the film needs one
 size that is at least three times the quiet one.
 
+**Then every line had the same weight.** After the owner tired of thick words, the guides said two sizes, regular or medium. Two films made with them used one font in
+nearly one weight from the first line to the last. The owner said of the first: "always the same size and the same types", and that it "needs more variation that makes sense". Measured in the second, large letters
+ran from 0.14 to 0.16 of their height; the middle studied film covers 0.08. Rule: give weight, size and face a meaning, then use them ([range](../.agents/skills/set-film-type/SKILL.md#range)). `npm run audit` calls a film without it `type-flat`.
+
 **A film with no subject scored 3 out of 10, and the cure was worse.** One example was flat colour, rectangles and good type, and nothing to look at. The rule written after it said every film needs a material.
 Five films then computed one: sand, sea, cloth, paper, a darkroom, all in shaders. The owner said they looked like edited videos from 2012. What the 10 out of 10 film had was not a material. It was 22 real photographs, on
 a plain ground, in one simple shape that moved. Rules: clean ground, motion design, a real photograph

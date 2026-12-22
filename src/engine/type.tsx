@@ -134,6 +134,51 @@ export const Line: React.FC<{
   );
 };
 
+/** A piece of a line with its own weight, size, face or colour. `tight` puts it against the piece before, without a space. */
+export type Run = Partial<TypeStyle> & {text: string; tight?: boolean};
+
+/** One sentence whose pieces share a baseline and differ for a reason: the word that carries it is heavier or larger, a
+ * name a machine wrote is in the machine's letters. `style` is what every piece starts from. It arrives as a whole,
+ * `stagger` frames between pieces, then stands.
+ *
+ *   <Runs style={say(130, {weight: 300})} runs={[{text: 'Now it'}, {text: 'waits.', weight: 700, size: 190}]} at={12} x={110} y={600} align="left" /> */
+export const Runs: React.FC<{
+  runs: readonly Run[];
+  style: TypeStyle;
+  at: number;
+  stagger?: number;
+  x: number;
+  y: number;
+  align?: 'center' | 'left' | 'right';
+  enter?: EnterOpts;
+  leave?: Leave;
+}> = ({runs, style, at, stagger = 1, x, y, align = 'center', enter = {how: 'mask'}, leave}) => {
+  const f = useCurrentFrame();
+  const styles = runs.map(({text: _text, tight: _tight, ...own}): TypeStyle => ({...style, ...own}));
+  const spec = (text: string, s: TypeStyle) => ({text, font: fontOf(s), spacing: spacing(s)});
+  const m = useWidths([...runs.map((r, i) => spec(r.text, styles[i])), ...styles.map((s) => spec(' ', s))]);
+  if (!m) return null;
+  // the space between two pieces is the smaller one's, so a large word does not push its neighbours away
+  const space = (i: number) => m[runs.length + i] + (styles[i].space ?? 0) * styles[i].size;
+  const gap = runs.map((r, i) => (i === 0 || r.tight ? 0 : Math.min(space(i - 1), space(i))));
+  const total = runs.reduce((a, _, i) => a + gap[i] + m[i], 0);
+  let left = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
+  return (
+    <>
+      {runs.map((r, i) => {
+        const rx = left + gap[i];
+        left = rx + m[i];
+        const a = arrival(f, at + i * stagger, enter, leave);
+        return a.shown ? (
+          <Unit key={i} x={rx} y={y} style={styles[i]} a={a} mask={enter.how === 'mask' || leave?.how === 'mask'} width={m[i]}>
+            {r.text}
+          </Unit>
+        ) : null;
+      })}
+    </>
+  );
+};
+
 /** A browser puts each letter on a whole pixel, so type inside a slow zoom or drift shivers by a pixel as it goes. Any
  * perspective at all makes it draw the outlines instead, exactly where they belong; this much moves nothing you can see.
  * Put it on text a shot draws without `Line` or `Unit` when that text moves slowly. */
