@@ -1,24 +1,24 @@
 <h1 align="center">
-  <a href="docs/media/hourfold-720p.mp4">
-    <img src="docs/media/hourfold.webp" alt="Hourfold, a launch film made with this kit. Six strips of real sky turn on a drum until everyone is awake, then fold into the mark." width="752">
+  <a href="docs/media/press-720p.mp4">
+    <img src="docs/media/press.webp" alt="The film about this kit, made with this kit. A wedge of melon becomes a can of soda, a font shouts its own words, a letter grows into a mountain, a guitar pick is the play button." width="752">
   </a>
 </h1>
 
 <p align="center">
-  <a href="docs/media/hourfold-720p.mp4"><b>Watch with sound</b></a> · 28 seconds · 720p copy of a 1080p60 film ·
-  <a href="films/hourfold">Source</a> ·
+  <a href="docs/media/press-720p.mp4"><b>Watch with sound</b></a> · 38 seconds ·
+  <a href="films/press">Source</a> ·
   <a href="CREDITS.md">Credits</a>
 </p>
 
-**Launch Film Kit** gives a coding agent everything it needs to make a launch film for your product: motion design, real photographs, your real interface, type with a reason, a score and sound effects on the frame, and tools that tell it when something looks wrong. It runs on your own computer. You get the film **and the code to change it**.
+**Launch Film Kit** gives a coding agent everything it needs to make a launch film for your product: motion design, real photographs, your real interface, type with a reason, a score and sound effects on the frame, and tools that tell it when something looks wrong. It runs on your own computer. You get the film **and everything it is made of, to change**.
 
-The film above is Hourfold, for a scheduling app that does not exist. It is the sky at each of the 24 hours, cut from 22 photographs, and nothing in it was rendered in 3D or generated.
+The film above is about this kit, and the kit made it, music included. The soda, the font, the climbing app and the guitar do not exist.
 
 <p align="center">
   <a href="#install">Install</a> ·
-  <a href="#try-the-edit">Try the edit</a> ·
-  <a href="films/hourfold">Study the cut</a> ·
-  <a href="docs/craft.md">Field guide</a>
+  <a href="#inside-the-film">Inside the film</a> ·
+  <a href="docs/level.md">The level</a> ·
+  <a href="docs/parts.md">The parts</a>
 </p>
 
 ## Install
@@ -57,26 +57,24 @@ npm run doctor
 | [uv](https://docs.astral.sh/uv/) | Sound, photo cut-outs, the film checks. It fetches Python for you | The example still renders |
 | `UNSPLASH_ACCESS_KEY` (free) | Finding photographs from the command line | Download them by hand |
 | `GEMINI_API_KEY` or `OPENAI_API_KEY` | A model that watches your references and your film | The tools write clips and questions for you to attach in a chat |
-| `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score on public-domain recordings. Hourfold was made that way |
-| [Blender](https://www.blender.org/download/) 4.2+ | Only a film where you ask for rendered 3D | Nothing |
+| `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score on public-domain recordings. Both films here were made that way |
+| [Blender](https://www.blender.org/download/) 4.2+ | Short rendered accents: a thing that turns, opens or is flown through | A flat film, which is a fine film |
 
 Keys are read from environment variables and never written down. Anything that spends money shows its price first.
 
-## Inside Hourfold
+## Inside the film
 
-![Six frames from Hourfold: Your 9:00 over a strip of skies, six cities and their times, the drum with the hour that works, 16:00 in Lagos, the clocks changing, and the mark](docs/media/hourfold.jpg)
+![Six frames from the film: I made a soda, the can, letters that dance, a climbing app called Crux, a guitar that says Loud, and the score being placed under the shots](docs/media/press.jpg)
 
-### Try the edit
-
-**Put everyone to bed an hour earlier.** In [`films/hourfold/ui/people.ts`](films/hourfold/ui/people.ts), change `SLEEP = 23` to `SLEEP = 22`. Then render one frame:
+It plays on your machine as soon as you have cloned it:
 
 ```sh
-npm run stills -- hourfold find:110
+npm run demo -- press
 ```
 
-Hanoi goes dark, and "6 of 6" becomes "5 of 6". The picture is drawn from the product's own arithmetic. Put it back and watch the whole film with `npm run demo -- hourfold`.
+[Second by second](films/press), with what each part says and where it is made. The moves in it are [shared parts](docs/parts.md) your film can use: letters that push each other, an outline that becomes a photograph, a drawing made real.
 
-**See how the cut works.** [Follow the film second by second](films/hourfold), with the decision behind each moment and where it lives in the code.
+[Hourfold](films/hourfold) is a quieter one, for a scheduling app that does not exist: the sky at each of the 24 hours, cut from 22 photographs. [Watch it](docs/media/hourfold-720p.mp4).
 
 ## Try a brief
 
@@ -90,18 +88,19 @@ A good cut follows that one invoice until the money arrives, with the screen big
 
 > Re-cut this launch film. Keep the music. People say they don't know what the product does.
 
-A good cut says it by second five, with the sound off.
+A good cut says it by second two, with the sound off.
 
 ## What the kit gives your agent
 
 | Creative decision | What it gets |
 | --- | --- |
+| How good does it have to be? | [The level](docs/level.md): what a finished film does second by second, with numbers the tools check: how fast it starts, how long you wait for something new, how much colour |
 | What is the idea? | [A chain](docs/chains.md): one thing turns into the next until it is your mark. Written as one line, proved in eight moving seconds before anything else is built |
 | What if I only have a name? | [A brand set-up](docs/brand.md) first: one key picture, two or three colours, one typeface, and the mark in real places |
 | What should it look like? | [Real things in real places](docs/worlds.md): photographs, your product, textured objects somebody can name. Every film here has its own colours, letters and world |
 | Where do the pictures come from? | [Real photographs](docs/06-photos.md), searched, compared, cut out, graded as a family and credited |
 | How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
-| How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and motion blur for flat scenes. No bare cuts, no crossfades |
+| How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and [the code for them](docs/parts.md). No bare cuts, no crossfades |
 | Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |
 | What does it sound like? | [Music from the first frame and one sound for each visible change](.agents/skills/score-launch-film/SKILL.md), placed from the same frame numbers as the picture |
 | Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
@@ -112,7 +111,7 @@ There is no AI video here, no generated faces and nobody talking to camera. Noth
 ## See it work
 
 ```sh
-npm run new -- acme --name "Acme"       # a film that already renders, with sound
+npm run new -- acme --name "Acme"       # a film that already moves, with sound, to replace piece by piece
 npm run capture -- look https://acme.com --film acme
 npm run photos -- search kettle "copper kettle white background"
 npm run fonts -- suggest calm outdoors
@@ -123,7 +122,7 @@ npm run master -- acme                  # native 4K60 and a phone copy
 
 Add `-- --help` to any of these. [AGENTS.md](AGENTS.md) lists every command. [What's new](CHANGELOG.md).
 
-**Time.** The first film made this way took about 22 hours over several days, most of it in review. You bring the taste: choosing good references and saying "that looks cheap" is what makes the film good.
+**Time.** An agent has a rough cut with sound in an hour or two. The film above took 27 of them. You bring the taste: saying "that part drags" or "that looks cheap" is what makes the film good.
 
 ## Contributing
 
@@ -131,6 +130,6 @@ Open an issue with the brief, the film and what looked wrong. Run `npm test`, `n
 
 ## License
 
-[MIT](LICENSE) for the code, the guides and Hourfold's design. The photographs keep the Unsplash licence, the fonts the Open Font License, and Cinetic its own [MIT licence](.agents/skills/make-launch-film/cinetic/LICENSE.txt). [CREDITS.md](CREDITS.md) lists everything.
+[MIT](LICENSE) for the code, the guides and the design of both films. The photographs keep the Unsplash licence, the fonts the Open Font License, and Cinetic its own [MIT licence](.agents/skills/make-launch-film/cinetic/LICENSE.txt). [CREDITS.md](CREDITS.md) lists everything.
 
 **Before you use it at work:** Remotion, which renders the film, is free for individuals, non-profits and companies of up to three people. [Larger companies need a licence](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).

@@ -1,5 +1,7 @@
 # Press
 
+[Watch with sound](../../docs/media/press-720p.mp4)
+
 The film about this kit, and the example its skills point to. 38 seconds, 150 beats a minute.
 
 **The idea:** somebody made a thing and asks for a launch film, and the film is made in front of you. Each product gets a
@@ -14,15 +16,15 @@ last thing is the mark.
 | 16 to 22.4 | A mountain, the way up it, the climbing app | It works for software, and shows the real interface |
 | 22.4 to 27.2 | The route pulls tight and is a guitar string | It writes the music too |
 | 27.2 to 29.6 | The pick lands again and again, each time made of something else | Whatever you made |
-| 29.6 to 33.6 | The mark opens like a window on the table where this film was made | You ask. It draws. It films. It scores |
-| 33.6 to 38.4 | The window closes on the mark | The name, what it does, the address |
+| 29.6 to 33.6 | Every shot again, small and playing: drawn, then filmed, then scored | It draws. It films. It scores |
+| 33.6 to 38.4 | The mark, made of one thing after another | The name, what it does, the address |
 
 One tune runs through it, played in every place by that place's own instruments.
 
 ## Build it again
 
-The photographs, the scans and the rendered frames are too big for the repository. With Blender, uv and an
-`UNSPLASH_ACCESS_KEY` (the photographs are listed in [CREDITS.md](../../CREDITS.md)):
+The rendered frames come with the repository at 30 a second and 1280 wide, so the film plays as it is: `npm run demo -- press`. To render them
+again, or at full size and 60 a second (`--hi`), you need Blender, uv, and the photographs listed in [CREDITS.md](../../CREDITS.md):
 
 ```sh
 python tools/blender/polyhaven.py out/press/assets gingham_check oak_veneer_01 rosewood_veneer1
@@ -44,7 +46,5 @@ npm run render -- press
 ```
 
 The rendered frames take a laptop RTX 5070 about two hours, and four more at 60 frames a second.
-Until they are there, the film plays with a labelled stand-in for each rendered shot. The letters, the photographs, the score and every flat
-shot work straight away: `npm run studio`.
 
 What other films can use is in [parts](../../docs/parts.md).

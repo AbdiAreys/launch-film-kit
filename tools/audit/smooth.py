@@ -34,6 +34,11 @@ def main():
     ap.add_argument("--strip", help="write the worst jumps as rows of four frames")
     a = ap.parse_args()
     pic = list(frames(a.src))
+    fps = 30.0
+    if not os.path.isdir(a.src):
+        got = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", a.src], capture_output=True, text=True).stdout.strip().strip(",")
+        num, _, den = got.partition("/")
+        fps = float(num or 30) / float(den or 1)
     n = len(pic)
     gray = [cv2.GaussianBlur(cv2.cvtColor(p, cv2.COLOR_BGR2GRAY), (3, 3), 0) for p in pic]
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
@@ -62,10 +67,12 @@ def main():
         k = i
         while k < n and moved[k] < 0.0012:
             k += 1
-        if k - i >= 8:
-            print(f"STILL  frames {a.first + i - 1} to {a.first + k - 1}  {(k - i) / 30:.1f} s with nothing moving")
+        if (k - i) / fps >= 0.27:
+            print(f"STILL  frames {a.first + i - 1} to {a.first + k - 1}  {(k - i) / fps:.1f} s with nothing moving")
         i = max(k, i + 1)
     print(f"{len(jumps)} jumps")
+    if jumps:
+        print("Look at each: a wide front, a fast turn or a letter that is plucked is movement. A new picture with nothing leading into it is a cut.")
     if a.strip and jumps:
         rows = [np.hstack([pic[min(n - 1, max(0, i + o))] for o in (-2, -1, 0, 1)]) for _, i in jumps[:8]]
         cv2.imencode(".jpg", np.vstack(rows))[1].tofile(a.strip)
