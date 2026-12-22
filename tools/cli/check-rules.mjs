@@ -10,9 +10,10 @@ export const missingComponents = (timing, filmSource) =>
     .filter((id) => !new RegExp(`(^|[\\s{,])['"]?${esc(id)}['"]?\\s*:\\s*[A-Za-z_]`, 'm').test(filmSource))
     .map((id) => f('error', `Shot "${id}" is in timing.ts but Film.tsx has no component for it, so the film shows its name on grey. Add it to the shots in Film.tsx.`));
 
-/** The 3D sequences, photos and side files the film's source asks for by name. */
+/** Source text without its comments, so a commented-out shot asks for nothing. */
 export const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/.*$/gm, '$1');
 
+/** The 3D sequences, photos and side files the film's source asks for by name. */
 export const referencedAssets = (sources) => {
   const out = {sequences: new Set(), photos: new Set(), side: new Set()};
   const all = (re, set, text) => {
@@ -49,13 +50,29 @@ export const assetFindings = (timing, assets, refs) => {
   return out;
 };
 
-/** Rendered 3D only goes in when the owner asks for it in brief.md. Any 3D sequence without that line is a warning. */
-export const render3dFindings = (seqNames, briefText) => {
-  const names = [...seqNames].map(String).sort();
-  if (!names.length) return [];
-  const asked = String(briefText ?? '').split(/\r?\n/).some((line) => /\*\*Rendered 3D:\*\*\s*yes/i.test(line));
-  if (asked) return [];
-  return [f('warn', `The film uses rendered 3D (${names.map((n) => `"${n}"`).join(', ')}) but brief.md does not say the owner asked for it. Take it out, or ask and write "**Rendered 3D:** yes".`)];
+/** Code, commands and file names on screen. Nobody a launch film is for reads code: show what the product makes. A film
+ * whose viewers write code for a living may show it, and says so in brief.md with "**Code on screen:** yes". */
+export const codeFindings = (sources, briefText = '') => {
+  if (/\*\*Code on screen:\*\*\s*yes/i.test(String(briefText))) return [];
+  const looks = [/\b(?:npm|npx|pnpm|yarn|git|uv|pip) (?:run|install|i|clone|add|x)\b/, /=>|\bfunction\s*\(|\bimport .+ from\b|\bconst \w+ =/, /<\/?[A-Z]\w+[ />]/, /\b[\w-]+\.(?:tsx?|jsx?|mjs|py|json|sh)\b/];
+  const out = [];
+  for (const [file, source] of Object.entries(sources ?? {})) {
+    const hit = jsxText(source).find((t) => looks.some((re) => re.test(t)));
+    if (hit) out.push(f('warn', `${file}: "${hit.trim().slice(0, 60)}" puts code on screen. Show what the product makes instead. If the viewers write code, put "**Code on screen:** yes" in brief.md.`));
+  }
+  return out;
+};
+
+/** What the starter film (templates/film) says and wears. A film that still shows any of it is not finished. */
+export const starterFindings = (sources) => {
+  const out = [];
+  for (const [file, source] of Object.entries(sources ?? {})) {
+    const text = String(source);
+    const left = ['a real thing goes here', 'and here it does something', "'What do', 'they get'", "'Say', 'it'", 'yourproduct.com', "'What', 'it', 'is,'"].filter((s) => text.includes(s));
+    if (left.length) out.push(f('error', `${file} still shows the starter film (${left[0]}). Put the film's own thing there.`));
+    if (text.includes("[['#FF5A1F', '#2B0A1E'], ['#FFD21F', '#1B2AD0']")) out.push(f('error', `${file} still has the starter film's colours in PAIRS. Take them from the things in the film and from the brand.`));
+  }
+  return out;
 };
 
 /** The mix against the film: length within a frame, -14 LUFS +-0.5, true peak at or under -1 dBTP. */
@@ -155,6 +172,14 @@ export const screenText = (source) => {
   return out.filter((t) => /[A-Za-z]/.test(t));
 };
 
+/** Only the text between tags and in `lines`, `text` or `children`: what is certainly drawn, not every string. */
+const jsxText = (source) => {
+  const code = stripComments(source);
+  const out = [...code.matchAll(/>([^<>{}]+)<\//g)].map((m) => m[1]);
+  for (const m of code.matchAll(/\b(?:lines|text|line|words|children)=\{?(\[[^\]]*\]|'[^']*'|"[^"]*")/g)) out.push(...[...m[1].matchAll(/'([^']*)'|"([^"]*)"/g)].map((x) => x[1] ?? x[2]));
+  return out;
+};
+
 export const bannedFindings = (files, words) => {
   const out = [];
   for (const [file, source] of Object.entries(files)) {
@@ -167,7 +192,8 @@ export const bannedFindings = (files, words) => {
   return out;
 };
 
-/** Effects from @remotion/effects that simulate a material or weather, which the house look bans. */
+/** Effects from @remotion/effects that imitate a material or weather. They read as a filter unless they are finished until
+ * they hold up beside a photograph of the real thing. */
 const BANNED_EFFECTS = [
   'paper',
   'burlap',
@@ -230,7 +256,7 @@ export const effectFindings = (sources) => {
       if (new RegExp(`(?<![\\w$])${esc(name)}\\s*\\(`).test(text)) hits.add(name);
     }
     for (const name of BANNED_EFFECTS) {
-      if (hits.has(name)) out.push({level: 'error', rule: 'banned-effect', msg: `${file}: ${name} simulates a material or weather; the house look is real photographs. Use Print from src/engine/print.tsx.`});
+      if (hits.has(name)) out.push({level: 'warn', rule: 'imitated-material', msg: `${file}: ${name} imitates a material or weather. Put a frame of it beside a photograph of the real thing; if it loses, use the photograph, or a scanned surface in Blender (docs/worlds.md).`});
     }
   }
   return out;

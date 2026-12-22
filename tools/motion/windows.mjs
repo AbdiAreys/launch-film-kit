@@ -45,15 +45,6 @@ export const parseFramesRange = (text) => {
   return {start, end};
 };
 
-/** A label that is safe in a filename on every system but still readable. */
-export const slugLabel = (label) =>
-  String(label)
-    .trim()
-    .replace(/[^a-zA-Z0-9._-]+/g, '-')
-    .replace(/^[-.]+|[-.]+$/g, '') || 'window';
-
-export const sheetFilename = (index, label) => `${String(index).padStart(2, '0')}-${slugLabel(label)}.jpg`;
-
 const finishWindow = (label, rawStart, rawEnd, totalFrames, extra = {}) => {
   if (!(totalFrames > 0)) throw new Error('The video has no frames.');
   const s = Math.round(rawStart);
@@ -131,15 +122,4 @@ export const cutWindows = (cutTimes, fps, totalFrames, before = CUT_BEFORE, afte
     });
   }
   return out.sort((a, b) => a.startFrame - b.startFrame);
-};
-
-/** Evenly spaced indices through [0, count), or every index when count is smaller than asked. */
-export const evenIndices = (count, wanted) => {
-  if (count <= wanted) return Array.from({length: count}, (_, i) => i);
-  const out = [];
-  for (let i = 0; i < wanted; i++) {
-    const idx = Math.round((i * (count - 1)) / (wanted - 1));
-    if (out.at(-1) !== idx) out.push(idx);
-  }
-  return out;
 };

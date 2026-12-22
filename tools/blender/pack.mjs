@@ -42,7 +42,7 @@ const pack = (shot) => {
   if (alpha) {
     // one file at a time: ffmpeg would otherwise write a single animated WebP
     for (const f of frames) {
-      run('-i', path.join(from, f), '-c:v', 'libwebp', '-quality', '92', '-compression_level', '6', '-pix_fmt', 'yuva420p', '-frames:v', '1', '-update', '1', path.join(to, f.replace('.png', '.webp')));
+      run('-i', path.join(from, f), '-c:v', 'libwebp', '-quality', '92', '-compression_level', '4', '-pix_fmt', 'yuva420p', '-frames:v', '1', '-update', '1', path.join(to, f.replace('.png', '.webp')));
     }
   } else {
     run(...input, '-q:v', quality, '-pix_fmt', 'yuvj420p', '-start_number', '1', path.join(to, '%04d.jpg'));

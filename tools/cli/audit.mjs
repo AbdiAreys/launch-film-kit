@@ -4,7 +4,7 @@
 // worst first, with a number that matches the flags on out/audit/<name>/timeline.png.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, capture, cli, die, filmIds, pickFilm, rel, renderFor, which} from './lib.mjs';
+import {ROOT, capture, cli, die, rel, videoTarget, which} from './lib.mjs';
 import {hasAudio, loudness, videoInfo} from './media.mjs';
 import {decodeAudio, decodeGray, detectCuts, GRAY_H, GRAY_W} from '../audit/video.mjs';
 import {audioRms, motionSeries, pictureEnergyFindings, soundFindings} from '../audit/energy.mjs';
@@ -14,16 +14,18 @@ import {joinText, textFindings} from '../audit/text.mjs';
 
 const {values: o, positionals} = cli(
   `
-npm run audit -- <film id | video file> [--no-ocr] [--json]
+npm run audit -- <film id | video file> [--no-ocr] [--json] [--invariant x,y,w,h]
 
 Measures a finished render the way a viewer on a phone meets it: text height, time on screen and contrast;
-flashes and one-to-three frame glitch shots; runs of full-screen cards that flip the ground each beat; a frozen opening, long stills and a short ending; a film whose pace never
-changes; loudness, true peak and whether cuts get an audible onset.
+flashes and one-to-three frame glitch shots; runs of full-screen cards that flip the ground each beat; a frozen
+opening, long stills and a short ending; a film whose pace never changes; loudness, true peak and whether cuts get
+an audible onset.
 
-A film id picks the newest of out/<film>/demo.mp4, a preview and a master. A video path audits any file.
+A film id picks its newest render in out/<film>/. A video path audits any file.
 --no-ocr skips the text checks. Without uv, the text checks and the timeline sheet are skipped.
 --json prints the audit data instead of the readable list.
---invariant x,y,w,h fixes the screen region that must hold across cuts (fractions of the frame); a film id reads it from films/<film>/direction/score.md when present.
+--invariant is the screen region that must hold across cuts, in fractions of the frame. A film id reads it from
+films/<film>/direction/score.md when that file has one.
 
 Writes out/audit/<name>/audit.json and, with uv, out/audit/<name>/timeline.png.
 Exit 1 on errors; warnings alone exit 0.
@@ -31,7 +33,6 @@ Exit 1 on errors; warnings alone exit 0.
   {'no-ocr': {type: 'boolean'}, json: {type: 'boolean'}, invariant: {type: 'string'}},
 );
 
-const safeName = (s) => String(s).replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'video';
 const fmtClock = (t) => {
   if (!Number.isFinite(t)) return '  -    ';
   const m = Math.floor(t / 60);
@@ -48,45 +49,24 @@ const lastLine = (r) => {
   return text ? text.slice(0, 160) : '';
 };
 
-const arg = positionals[0];
-let file;
-let name;
-let filmId = null;
-if (!arg) {
-  const {film} = pickFilm([]);
-  file = renderFor(film);
-  if (!file) die(`No render for ${film} in out/${film}/ (demo.mp4, preview or master). Run: npm run demo -- ${film}`);
-  name = film;
-  filmId = film;
-} else if (filmIds().includes(arg)) {
-  const {film} = pickFilm(positionals);
-  file = renderFor(film);
-  if (!file) die(`No render for ${film} in out/${film}/ (demo.mp4, preview or master). Run: npm run demo -- ${film}`);
-  name = film;
-  filmId = film;
-} else {
-  const candidate = path.resolve(process.cwd(), arg);
-  if (!fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) die(`No video file "${arg}" and no film with that id.`);
-  file = candidate;
-  name = safeName(path.basename(file, path.extname(file)));
-}
+const {name, film, file} = videoTarget(positionals[0]);
 
 let region = null;
 if (o.invariant !== undefined) {
   region = parseInvariant(`- invariant: ${o.invariant}`);
   if (!region) die('--invariant needs x,y,w,h as fractions in 0..1 with x+w and y+h at most 1.');
-} else if (filmId) {
-  const scoreFile = path.join(ROOT, 'films', filmId, 'direction', 'score.md');
+} else if (film) {
+  const scoreFile = path.join(ROOT, 'films', film, 'direction', 'score.md');
   if (fs.existsSync(scoreFile)) region = parseInvariant(fs.readFileSync(scoreFile, 'utf8'));
 }
 
 if (!which('ffmpeg') || !which('ffprobe')) die('ffmpeg and ffprobe are needed. Install ffmpeg, then run npm run doctor.');
 const info = videoInfo(file);
-if (!info || !info.width || !info.height) die(`ffprobe could not read ${arg} as a video.`);
+if (!info || !info.width || !info.height) die(`ffprobe could not read ${rel(file)} as a video.`);
 const fps = info.fps > 0 ? info.fps : 30;
 
 const grayFrames = decodeGray(file, GRAY_W, GRAY_H);
-if (!grayFrames || !grayFrames.length) die(`ffmpeg could not decode ${arg} into frames.`);
+if (!grayFrames || !grayFrames.length) die(`ffmpeg could not decode ${rel(file)} into frames.`);
 const frameCount = grayFrames.length;
 const duration = frameCount / fps;
 const motion = motionSeries(grayFrames);

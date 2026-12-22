@@ -20,11 +20,12 @@
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {flags, spend} from './eleven.mjs';
-import {die, loadFilm, paths, rel} from './film.mjs';
+import {die, helpFor, loadFilm, paths, rel} from './film.mjs';
 
 // ElevenLabs prices music by length. Measured on a real film in late 2026; check your own plan's price.
 const CREDITS_PER_MINUTE = Number(process.env.ELEVENLABS_MUSIC_CREDITS_PER_MINUTE ?? 900);
 
+helpFor(import.meta.url);
 const a = flags(process.argv.slice(2), {takes: Number, seed: Number, model: String, format: String, yes: Boolean, 'dry-run': Boolean});
 const film = await loadFilm(a._[0]);
 const p = paths(film.film);

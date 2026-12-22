@@ -5,7 +5,7 @@ are assets that the shots read, and so are Blender sequences when the owner aske
 
 ## What you need before starting
 
-- An approved `treatment.md` and a `timing.ts` with no timing problems (`03-treatment.md`).
+- An approved `brief.md` and a `timing.ts` with no timing problems (`01-intake.md`).
 - `npm run new -- <id>` has made `films/<id>/` from the starter film.
 - The fonts in `fonts.json` (skill [set-film-type](../.agents/skills/set-film-type/SKILL.md)), and the brand colours as hex.
 
@@ -23,6 +23,7 @@ are assets that the shots read, and so are Blender sequences when the owner aske
 | `fontGate.ts`, `measure.ts` | `useWidths`: text measuring that waits for every font |
 | `Cuts.tsx` | The edit: each shot of `timing.ts` as a `<Sequence>`, joined to the one before by its `join` (zoom, pull, whip, carry, seam, bands, front or pixels; see craft-edit.md) |
 | `Handoff.tsx` | The four joins that take the old picture apart over the new one |
+| `stretch.ts`, `shapes.ts`, `Reveal.tsx`, `Shutter.tsx` | Moves with no look of their own: letters that take any width, things that push each other, one outline becoming another, moving fronts, live miniatures, motion blur. [Parts](parts.md) shows each one |
 | `Ink.tsx` | `Ink`: a value that turns into the next out of its own ink (a time, a price, a name in another language). Real text at rest |
 
 `films/<id>/` is yours: `timing.ts` (frame numbers), `theme.ts` (colours, fonts, size), `kit.tsx` (helpers shared by
@@ -53,8 +54,8 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
    key frames from `timing.ts`, never from numbers typed into the component. Hourfold's `Clocks` does
    `const E = T.clocks.events;` and animates from `E.line`, `E.shift`, `E.move`. The sound tools read the same numbers,
    so picture and sound cannot drift apart.
-4. **Look at every shot as you go:** `npm run stills -- <id> ask:8,20,108 --sheet 3` renders those shot-relative frames
-   and a contact sheet to `out/<id>/stills/`. `every:18` gives one frame a beat. `npm run studio` plays it live.
+4. **Look at every shot as you go:** `npm run stills -- <id> title:6,15,24 --sheet 3` renders those shot-relative frames
+   and a contact sheet to `out/<id>/stills/`. At 120 BPM `every:15` gives one frame a beat; at 100 BPM it is `every:18`. `npm run studio` plays it live.
 
 ## The grid is law
 
@@ -70,28 +71,27 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
 
 ## Moves that worked
 
-These came from the first film's references. Your vocabulary decides which you use, and each must trace to yours.
+[Parts](parts.md) first. These are smaller, and came from the first film's references.
 
 - **Type cards.** Words arrive on the beat where the finished line will stand: cut in, or risen a fraction of their
   height out of nothing. They never fall into place. A signal-colour rail may draw under the key word.
-- **Full-bleed flash.** 0.6 s (one beat at 100 BPM) of a macro 3D shot with a focus rack, straight cut in and out.
 - **A mark built from parts,** then the name rising letter by letter, with a stagger of about 1.3 frames.
 - **Oversized cursor.** 2.5 to 3 times normal size, a press scale on click.
-- **Camera push that follows typed text,** 1.3 to 1.6 times, drifting with the caret.
+- **Camera push into typed text,** 1.3 to 1.6 times. It goes there and lands, and the caret types inside the frame: a camera
+  that drifts along with it is a slow creep ([lessons](lessons.md#picture)).
 - **Popover.** Scale 94% to 100% with `pop`.
 - **Punch-in** from a 3D object to the flat UI, about 230%.
 - **Match cuts on a centre-locked subject,** 6 frames each, for a material run.
-- **One wipe in the whole film,** and only if a reference has one.
+- **A front instead of a wipe:** `Reveal`, with its slope taken from something in the picture, from a different side each time.
 
 ## Type that reads on a phone
 
 - Thesis type about 8% of the short side or more (about 85 px at 1080 high). The first pass at about 5.8% was too small.
 - Keep the signal colour for marks: rails, squares, an eye, the primary button. Never for text on a pale ground.
 - Obey the brand's corner radii. Never pills unless the brand uses them.
-- **Measure text only through `useWidths`.** A browser adds a face only after it loads. A render chunk
-  that began mid-shot measured the fallback font, and the wordmark came out squeezed in the first film's 4K master. Only
-  the owner's eye caught it, and it cost a second master.
-- **Slow moves and text.** A browser draws level text on whole pixels, so a line under a slow push trembles by a pixel.
+- **Measure text only through `useWidths`.** A browser adds a face only after it loads. Measuring
+  before that cost the first film a second 4K master ([lessons](lessons.md#picture)).
+- **Moving text.** A browser draws level text on whole pixels, so a line that is scaled or slid slowly trembles by a pixel.
   `Line`, `Beat` and `Unit` already prevent it. Text a shot draws itself needs `transform: STEADY` from `type.tsx`.
 
 ## The product, for real
@@ -111,7 +111,7 @@ These came from the first film's references. Your vocabulary decides which you u
 
 ```tsx
 <Shot3D name="stack" i={Math.min(f, LAST)} />      // a labelled stand-in until public/<id>/3d/stack exists
-<Photo name="person-api" w={W} h={H} fx={0.5} fy={0.3} />
+<Photo name="kettle" w={W} h={H} fx={0.5} fy={0.3} />
 ```
 
 - `Shot3D` clamps past the last image, so a still shot can be held. In the 60 fps film it plays the `-4k60` render,
@@ -123,7 +123,7 @@ These came from the first film's references. Your vocabulary decides which you u
 ## Renders
 
 ```bash
-npm run demo -- <id> --from ask --to answer   # 720p30 with sound, fast, for a look
+npm run demo -- <id> --from title --to field  # 720p30 with sound, fast, for a look
 npm run render -- <id>                        # 1080p30, out/<id>/<id>-1080p.mp4
 ```
 
@@ -139,10 +139,3 @@ at each.
 **Stills are not the film.** Each still starts the page fresh, so a fault that builds up while a film plays (a line laid out
 with the last line's widths, for one) never shows in them. Before you call a film done, pull frames out of the rendered
 `demo.mp4` with ffmpeg at every line of text and every cut, and look at those too.
-
-## Common mistakes
-
-- Typing a frame number into a shot instead of reading it from `timing.ts`.
-- Animating a typed or flapping thing from raw `f`, so the 60 fps master steps on different frames.
-- Measuring text with anything but `useWidths`.
-- Reusing an old bundle folder for a render after changing source (`09-master-deliver.md`).

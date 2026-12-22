@@ -1,7 +1,7 @@
-# Lessons from the first film
+# Lessons
 
-The method in this kit came from one 50-second film and the things that went wrong while making it. Each item says what
-failed and the rule it became. The guides repeat these rules where they apply. This page is the reason behind them.
+The method in this kit came from one 50-second film, "the first film" in these guides, and from the films made with the kit
+after it. Each item says what failed and the rule it became. The guides hold the rules. This page is the reason behind them.
 
 ## Direction
 
@@ -41,13 +41,19 @@ to anything.
 browser puts level text on whole pixels, so under a slow zoom each letter jumps to the next pixel at its own time. Measured:
 jumps of 0.84 px, and 0.08 px once the text was drawn under a very slight perspective. `type.tsx` now does that everywhere.
 
+**A slow creep spoiled the quietest shot.** A film held one word and one chair for two seconds and grew them by 9% on the way.
+It was the only shot in it the owner disliked: never again. In the same film a cut from a row of chairs to one of them close
+up was asked to be a move. Rules: no slow push, pull or drift of the frame, ever. When the camera comes closer to the same thing, it goes there, in 12
+to 20 frames, and lands on a beat. Otherwise it stands still. And a word that answers the picture stays until the next thing
+happens: a second and a half at least.
+
 **Every film spoke in the same voice.** Five invented products, five clean sans faces in three near sizes, and the owner
 said the type felt native to none of them. Rule: a font needs a reason that comes from the product, and the film needs one
 size that is at least three times the quiet one.
 
 **A film with no subject scored 3 out of 10, and the cure was worse.** One example was flat colour, rectangles and good type, and nothing to look at. The rule written after it said every film needs a material.
 Five films then computed one: sand, sea, cloth, paper, a darkroom, all in shaders. The owner said they looked like edited videos from 2012. What the 10 out of 10 film had was not a material. It was 22 real photographs, on
-a plain ground, in one simple shape that moved. Rules: clean ground, real photographs found online, motion design, a few things lit well, and never simulate ([craft-world](craft-world.md)).
+a plain ground, in one simple shape that moved. Rules: clean ground, real photographs found online, motion design, a few things lit well, and never simulate ([worlds](worlds.md)).
 
 **The film the owner was proud of was the one that took longest to dress.** Twenty-four skies were found, graded into one day and given a font from each city before
 any shot was built. The owner asked for that from every film: gather, take care, and let the brand be felt. Rule: the photographs and the first still come first and get the most time;
@@ -63,7 +69,24 @@ claim and every animated number comes from the facts file, and domains and names
 **Type was too small on a phone.** The first pass used about 5.8% of the frame height for thesis type. Rule: about 8% or
 more, and watch a 540p copy at phone size.
 
+**Music drawn as plain lines looked like no work at all.** A shot about the score showed its notes as arcs on rings. The owner
+called it low effort. The same notes, set as real sheet music with a proper music font, beside photographs of the instruments that
+play them, became one of the best shots in the film. Rule: when a picture stands for a craft, draw it the way that craft does.
+
+**A beautiful section sold somebody else's product.** One part of the example was a rendered night landscape. It looked good, and the owner said it
+made the film look like an advertisement for a 3D plugin. A typeface that acts out its own words took its place. Rules: every section shows
+something the product gives people, and 3D is a short accent.
+
+**A spinning object covered the sentence about it.** The object and the words were each right alone. Rule: look at the frames where the thing is
+largest, with the words on.
+
+**The slow part was the part people would leave in.** Half the film was fast and colourful and half was admired and slow. Rule: something new
+every second, all the way through, and the first two seconds are the fastest.
+
 ## Sound
+
+**A better score was not wanted.** The music was rewritten together with a picture change, and the owner asked why the tune they liked had gone.
+Rule: approved music stays. Say so before changing it.
 
 **Sound sat 7 to 41 frames from the picture.** The cue sheet had been written against the plan, and the picture had
 moved since. Rules: cue on frames the picture really moves on, re-check after every picture change, and when a cue must

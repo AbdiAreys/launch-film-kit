@@ -2,7 +2,7 @@
 // Runs tempo.py of the bundled Cinetic guide on the newest render and names the shots from timing.ts.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, capture, cli, die, filmIds, loadTiming, pickFilm, readJson, rel, renderFor, which} from './lib.mjs';
+import {ROOT, capture, cli, die, loadTiming, readJson, videoTarget, which} from './lib.mjs';
 import {shotsIn} from '../audit/pace.mjs';
 
 const {values: o, positionals} = cli(
@@ -25,13 +25,7 @@ if (!Number.isFinite(tail) || tail < 0) die('--tail must be a number of seconds,
 const uv = which('uv');
 if (!uv) die('uv is not installed or not on your PATH. Install: https://docs.astral.sh/uv/');
 
-const ids = filmIds();
-const names = positionals.length ? positionals : [pickFilm([]).film];
-const targets = names.map((name) => {
-  if (ids.includes(name)) return {name, film: name, file: renderFor(name) ?? die(`No render for ${name}. Run: npm run demo -- ${name}`)};
-  const file = path.resolve(name);
-  return fs.existsSync(file) ? {name: rel(file), file} : die(`No film and no file called "${name}".`);
-});
+const targets = (positionals.length ? positionals : [undefined]).map((arg) => videoTarget(arg));
 
 const script = path.join(ROOT, '.agents', 'skills', 'make-launch-film', 'cinetic', 'scripts', 'tempo.py');
 fs.mkdirSync(path.join(ROOT, 'out'), {recursive: true});

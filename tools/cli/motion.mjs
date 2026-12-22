@@ -3,7 +3,7 @@
 // prints one line per sheet with its path. With no window a film picks the busiest moves plus every cut, up to 20.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, capture, cli, die, loadTiming, pickFilm, rel, run, which} from './lib.mjs';
+import {ROOT, capture, cli, die, loadTiming, rel, run, videoTarget, which} from './lib.mjs';
 import {duration, videoInfo} from './media.mjs';
 import {cutWindows, resolveWindow} from '../motion/windows.mjs';
 
@@ -14,7 +14,7 @@ Turns movement into still images: for each window, a 4x3 strip of 12 frames (num
 to 8 frames over their median, and a curve of the largest mover's centre x, y, height and speed. Writes one
 NN-<label>.jpg per window and motion.json under out/motion/<name>/.
 
-Target: a film id (uses the newest of out/<film>/demo.mp4, preview and master) or any video file.
+Target: a film id (its newest render in out/<film>/) or any video file.
 
 Window (with none, a film picks 8 windows with the most movement change plus every cut window, up to 20):
   --at T            half a second before and after time T (seconds, or minutes like 0:12.5)
@@ -45,55 +45,8 @@ const {values: o, positionals} = cli(usage, {
 if (!which('ffmpeg') || !which('ffprobe')) die('ffmpeg and ffprobe are needed. Install ffmpeg, then run npm run doctor.');
 if (!which('uv')) die('uv is needed to run tools/motion/motion.py. Install uv, then run this again.');
 
-const newestRender = (film) => {
-  const dir = path.join(ROOT, 'out', film);
-  const files = [
-    path.join(dir, 'demo.mp4'),
-    path.join(dir, `${film}-preview.mp4`),
-    path.join(dir, `${film}-master.mp4`),
-  ];
-  const found = files.flatMap((file) => {
-    try {
-      if (!fs.statSync(file).isFile()) return [];
-      return [{file, mtime: fs.statSync(file).mtimeMs}];
-    } catch {
-      return [];
-    }
-  });
-  found.sort((a, b) => b.mtime - a.mtime);
-  return found[0]?.file ?? null;
-};
-
-let film = null;
-let video = null;
-let name = null;
-const rawTarget = positionals[0];
-if (rawTarget !== undefined) {
-  const targetPath = path.resolve(rawTarget);
-  let isFile = false;
-  try {
-    isFile = fs.statSync(targetPath).isFile();
-  } catch {
-    isFile = false;
-  }
-  if (isFile) {
-    if (positionals.length > 1) die(`Unexpected argument "${positionals[1]}". Put the window in flags; run --help to see them.`);
-    video = targetPath;
-    name = path.basename(targetPath, path.extname(targetPath)).replace(/[^a-zA-Z0-9._-]+/g, '-') || 'video';
-  } else if (/\.(mp4|mov|mkv|webm|m4v|avi|mts)$/i.test(rawTarget) || /[\\/]/.test(rawTarget)) {
-    die(`There is no video file at ${rawTarget}.`);
-  }
-}
-if (!video) {
-  const picked = pickFilm(positionals, ROOT);
-  film = picked.film;
-  if (picked.rest.length > 1) {
-    die(`Unexpected argument "${picked.rest[1]}". Put the window in flags; run --help to see them.`);
-  }
-  name = film;
-  video = newestRender(film);
-  if (!video) die(`No video render for ${film} in out/${film}/ yet. Run: npm run demo -- ${film}`);
-}
+if (positionals.length > 1) die(`Unexpected argument "${positionals[1]}". Put the window in flags; run it with --help to see them.`);
+const {name, film, file: video} = videoTarget(positionals[0]);
 
 const info = videoInfo(video);
 if (!info || !(info.width > 0) || !(info.height > 0) || !(info.fps > 0)) die(`Could not read ${rel(video)} with ffprobe.`);

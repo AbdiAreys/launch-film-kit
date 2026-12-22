@@ -7,7 +7,7 @@ marked *Here:* are the kit's own, and they win where the two disagree.
 - Films are built in Remotion. Rebuild an effect as vectors or on a canvas, like [Handoff.tsx](../../../../src/engine/Handoff.tsx) and [Ink.tsx](../../../../src/engine/Ink.tsx). Its Python versions show how each one should move, frame by frame.
 - `<S>` in a command is `.agents/skills/make-launch-film/cinetic/scripts`. `npm run pace -- <film>` runs its tempo check.
 - Frame numbers live in the film's `timing.ts`; its seconds become frames there. The delivery is native 60 fps from `npm run master`.
-- The look is [clean](../../../../docs/craft-world.md): a plain ground, real photographs, flat graphics, nothing simulated. Its light, spill and texture tools are for one accent on contact, never for a surface.
+- The look follows [the level](../../../../docs/level.md) and [worlds](../../../../docs/worlds.md): strong grounds, real things, nothing simulated. Its light, spill and texture tools are for one accent on contact, never for a surface.
 
 Deliver a playable movie and rebuildable source outside this folder. Make its point clear on mute. Put the strongest idea into the motion itself. The score should make the edit feel inevitable.
 

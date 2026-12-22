@@ -3,8 +3,9 @@
 // the beat or an event outside its shot, because a mix built on that would be wrong everywhere.
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {loadFilm, paths, rel} from './film.mjs';
+import {helpFor, loadFilm, paths, rel} from './film.mjs';
 
+helpFor(import.meta.url);
 const film = await loadFilm(process.argv[2]);
 const out = join(paths(film.film).out, 'events.json');
 mkdirSync(paths(film.film).out, {recursive: true});

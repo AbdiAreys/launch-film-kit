@@ -5,11 +5,11 @@ the builder's own block. Builders own separate folders. Never let two agents wri
 
 ## Who owns what
 
-- **You (the orchestrator)** write `films/<id>/treatment.md`, `brief.md`, `credits.md`, `brand/`,
+- **You (the orchestrator)** write `films/<id>/brief.md`, `credits.md`, `brand/`,
   `timing.ts` and `reference-analysis.md`.
-- **3D builder** (only when the owner asked for rendered 3D) writes `films/<id>/blender/`, `out/3d/<id>/` and `public/<id>/3d/`. It reads `timing.ts` and
+- **3D builder** writes `films/<id>/blender/`, `out/3d/<id>/` and `public/<id>/3d/`. It reads `timing.ts` and
   `public/<id>/textures/`.
-- **Photos builder** writes `photos/raw/` and `public/<id>/photos/`. It reads `treatment.md`.
+- **Photos builder** writes `photos/raw/` and `public/<id>/photos/`. It reads `brief.md`.
 - **Assembly builder** writes `films/<id>/theme.ts`, `kit.tsx`, `Film.tsx`, `index.ts`, `shots/`, `ui/` and
   `public/<id>/textures/`. It reads `timing.ts` and the other builders' assets in `public/<id>/`.
 - **Sound builder** writes `films/<id>/sound/`, `out/<id>/sound/` and `public/<id>/audio/`. It reads `timing.ts`.
@@ -20,15 +20,15 @@ Only you change `timing.ts`, because three builders read it. A builder who needs
 ## Shared block (every builder)
 
 ```
-You are building one part of a product launch film. The single source of truth is films/<id>/treatment.md: read all of
-it first. Then read films/<id>/brief.md (the owner's rules, the budgets and the only claims
-allowed on screen) and films/<id>/timing.ts (every frame number). Read docs/ for your own part.
+You are building one part of a product launch film. The single source of truth is films/<id>/brief.md: read all of
+it first (the chain, the owner's rules, the budgets and the only claims allowed on screen). Then read films/<id>/timing.ts (every frame number). Read docs/ for your own part.
 
 Hard rules:
 - No AI video, no AI-generated faces or people. People come only from real photographs.
-- No crossfades or dissolves. Cuts land on the beat grid in timing.ts.
-- Every transition, type move, camera move and sound traces to the treatment's vocabulary.
-- No real brands, logos or domains unless the treatment lists them. Invented names only.
+- No crossfades, no bare cuts. Every join is a movement, on the beat grid in timing.ts.
+- Something new every second, strong colour, nothing covering the words: docs/level.md is the standard.
+- Every transition, type move, camera move and sound comes from the plan in brief.md, docs/parts.md or docs/chains.md.
+- No real brands, logos or domains unless brief.md lists them. Invented names only.
 - Never print, copy or commit an API key. Keys come from environment variables. Check the one you need is set, without
   printing it. If it is not, skip that step and report it.
 - Read the account balance before and after any paid call, and report the spend. A paid step that spent nothing did
@@ -45,8 +45,8 @@ Report back in under 300 words: what you made (paths), what is missing or uncert
 ```
 <shared block; your folders: films/<id>/blender/, out/3d/<id>/, public/<id>/3d/>
 
-Use this builder only when `brief.md` says the owner asked for rendered 3D.
-Build the shots marked Blender in treatment.md: <shot, frames, what it shows>. Read docs/05-blender.md, then
+Use this builder for the short accents the plan marks as rendered: textured things that turn, open or are flown through.
+Build the shots marked Blender in brief.md: <shot, frames, what it shows>. Read docs/05-blender.md, then
 tools/blender/common.py. Copy tools/blender/starter/ to films/<id>/blender/, set the palette in look.py to <hex list>, and replace the object.
 Read each shot's event frames with events("<shot>") from timing.ts. Do not type frame numbers.
 For each shot: a test still at its key frame first (npm run 3d -- <id> <shot> --still <N> --samples 32), look at it,
@@ -64,16 +64,17 @@ and the shots to re-render at --hi later.
 ```
 <shared block; your folders: photos/raw/, public/<id>/photos/>
 
-Find and prepare the photographs treatment.md asks for: <role, what it shows, orientation, shot>. Read
+Find and prepare the photographs brief.md asks for: <role, what it shows, orientation, shot>. Read
 docs/06-photos.md. UNSPLASH_ACCESS_KEY is set. Use npm run photos for each step.
 For each role: search once, look at the sheet, choose for light, expression, room for type and no visible brands.
 Download with get (the tracked download). Cut out people with birefnet-portrait and objects with birefnet-general. Check
-every cut-out edge on the film's grounds (<dark hex>, <light hex>) and look at it. Make black and white where the
-treatment says so.
+every cut-out edge on the film's grounds (<dark hex>, <light hex>) and look at it. Make black and white where brief.md
+says so.
 Never alter a person's face, body or clothes. Zoom into every sign, label and garment: if a photo has a brand mark you
 cannot crop out, choose another photo.
-Deliver: prepared files in public/<id>/photos/ named <role>.jpg and <role>-cutout.png, one alternate per role, and for
-each photo a credit line (photographer, link, role) for the orchestrator.
+Name each photo after its role. get saves photos/raw/<role>_<id>.jpg, cut saves photos/raw/<role>-cut.png, and bw writes the
+finished public/<id>/photos/<role>.webp, or <role>.jpg with --keep-colour. Finish with npm run photos -- credits <id>.
+Deliver: the finished files, one alternate per role, and for each photo a credit line (photographer, link, role) for the orchestrator.
 ```
 
 ## Assembly builder (Remotion)
@@ -81,7 +82,7 @@ each photo a credit line (photographer, link, role) for the orchestrator.
 ```
 <shared block; your folders: films/<id>/theme.ts, kit.tsx, Film.tsx, index.ts, shots/, ui/, public/<id>/textures/>
 
-Build the whole film in Remotion from treatment.md. Read docs/04-picture-remotion.md and films/hourfold/ as the example.
+Build the whole film in Remotion from brief.md. Read docs/level.md, docs/parts.md and docs/04-picture-remotion.md, and films/press/shots/ to learn how it is made (never its look).
 You own theme.ts (palette <hex list>, fonts already in fonts.json, loaded with filmFonts), Film.tsx (one component
 per shot id in timing.ts) and shots/. Take every key frame from T.<shot>.events. Measure text only with useWidths.
 Use the product's real UI where it exists (<paths to UI components and CSS>) with invented data, in ui/. Declare the UI
@@ -98,7 +99,7 @@ Deliver: a full 1080p30 render (npm run render -- <id>) with stand-ins where ass
 ```
 <shared block; your folders: films/<id>/sound/, out/<id>/sound/, public/<id>/audio/>
 
-Make the score and foley for the Sound section of treatment.md. Read docs/07-sound.md. films/hourfold/sound/ is a worked
+Make the score and foley for the Sound section of brief.md. Read docs/07-sound.md. films/press/sound/ is a worked
 example of every file.
 Path: if ELEVENLABS_API_KEY is set, use ElevenLabs with a budget of <n> credits. If it is not set, use the sampler
 (score.json, foley.json) and say so. Never print the key or write it down.
@@ -125,7 +126,7 @@ seen it and have no stake in it.
 
 Read: <path to the render>. Pull frames and contact sheets with ffmpeg or
 npm run stills -- <id> every:15 --sheet 8. Also read the reference films <paths> or their sheets <paths>,
-films/<id>/reference-analysis.md, and the rules section of films/<id>/treatment.md. Do not edit any file. Do not read
+films/<id>/reference-analysis.md, and the rules section of films/<id>/brief.md. Do not edit any file. Do not read
 earlier reviews.
 
 1. Say what the product does, from the first five seconds, then from the whole film.
@@ -134,7 +135,8 @@ earlier reviews.
 3. Must-fixes, most important first, each with a timestamp and a frame you pulled to prove it: anything broken, clipped,
    misspelled, off the grid, out of sync, unreadable on a phone, a real brand or domain, a claim that looks false, a
    placeholder, an ending that does not match its plan.
-4. Every cut where nothing new appears on screen.
+4. Every second in which nothing new happens, every join that is a bare cut or pops, every frame where something covers the
+   words, and every section that could advertise a different product.
 5. What reads as AI-made, generic, or copied from one reference.
 6. The three changes that would raise the score most.
 Under 600 words. Facts with timestamps. No compliments.

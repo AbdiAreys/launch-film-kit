@@ -1,7 +1,7 @@
 # Sound: score, foley, sync and mix
 
-Sound was the weakest part of the first film made this way. A listening model never scored it above 5.5 out of 10, and a
-fresh reviewer found a dozen sounds 7 to 41 frames away from the picture. What fixed it, in order: a real score cut to the
+Sound was the weakest part of the first film made this way: a dozen sounds sat 7 to 41 frames from the picture
+([lessons](lessons.md#sound)). What fixed it, in order: a real score cut to the
 film's bars, effects that belong to one family, every cue placed on a frame the picture really moves on, and a mixer that
 keeps the low end steady while every important sound stays audible.
 
@@ -52,8 +52,8 @@ of the tool that reads it.
 
 ## Before starting
 
-- `timing.ts` with named events, and a treatment Sound section that gives the arrangement bar by bar.
-- For a track the owner has the rights to: `npm run beats -- song.wav` finds its tempo and bars and proposes the window to build the film on. Do this before the treatment.
+- `timing.ts` with named events, and the plan's sound column: which instruments each place has, and where the bass is in or out.
+- For a track the owner has the rights to: `npm run beats -- song.wav` finds its tempo and bars and proposes the window to build the film on. Do this before the plan.
 - Either `ELEVENLABS_API_KEY` in the shell and a budget, or nothing. Never put the key in a file in the repo. If it is
   missing, say so and use the sampler: the film is not blocked.
 
@@ -62,7 +62,7 @@ of the tool that reads it.
 ### 1. Events
 
 `node tools/sound/events.mjs <id>` reads `films/<id>/timing.ts` and writes `out/<id>/events.json`: every event as a film
-frame (`ask.keys.0`, `ask.keys.1`, `stack.stone.2`). It stops with a list of problems if the timing has a gap, an overlap,
+frame (in Hourfold `find.lock`, `find.hop.0`, `own.turn.2`). It stops with a list of problems if the timing has a gap, an overlap,
 a cut off the beat or an event outside its shot, because a mix built on that is wrong everywhere. The shots animate from
 the same numbers, so the sound follows the picture by construction.
 
@@ -82,11 +82,12 @@ The balance is read before and after. If it did not move, nothing was made, and 
 `out/<id>/sound/takes/`, which is never committed.
 
 - Make five to seven takes, one of them with `--model music_v1` for contrast. Only one take in seven had the right
-  arrangement on the first film. Seven takes cost about 10,000 credits; check the current price.
+  arrangement on the first film. Its seven takes cost about 10,000 credits. `compose.mjs` counts 900 a minute, as last
+  measured, so a 50 s take is about 750: trust the price it prints and the balance, not this page.
 - Measure each one, because a plan is a request and not a result:
   `uv run tools/sound/analyze.py out/<id>/sound/takes/music/take-1.mp3 --bpm 100`. It gives the real tempo, the downbeats,
   the key, and for every bar its loudness, low end, drums and the bars it could swap places with.
-- Choose by arrangement first (the intro, drop, breakdown and peak the treatment asks for), then by warmth. Write the number
+- Choose by arrangement first (the intro, drop, breakdown and peak the plan asks for), then by warmth. Write the number
   as `"pick"` in `music-plan.json`.
 - A model sometimes sings. `node tools/sound/stems.mjs <id> 2` splits take 2 into stems and `node tools/sound/stt.mjs
   <vocal stem>` must find no words. Both spend credits, and only with `--yes`.
@@ -147,8 +148,8 @@ and make those first if you have credits for only a few.
 
 ### 6. Cues
 
-`cues.json` names events, never frames: `{"on": "stack.stone.*", "play": ["boulder", "tap-heavy"], "level": [-5, -6],
-"class": "hero"}`. Lists are dealt out over the matching events in order. The class says how far a cue must stand out and how
+`cues.json` names events, never frames: `{"on": "find.hop.*", "play": "hop", "level": [-10, -9, -9, -9],
+"class": "secondary"}`. Lists are dealt out over the matching events in order. The class says how far a cue must stand out and how
 far the music dips for it: `hero`, `secondary`, `texture` or `key`. Move an event in `timing.ts` and its sound moves too. An
 event that should be silent goes under `"silent"` with the reason.
 
@@ -165,7 +166,7 @@ The film plays a FLAC. An AAC encoder adds a short silence in front, and not eve
 ### 8. Look at the arc
 
 `npm run arc -- <id>` draws loudness and the low, middle and high bands over the film's events, and lists what is flat, missing, cut off or silent by accident. `--ref film.mp4` lays your
-best reference underneath. Check that the bass leaves and returns where the treatment says, and that the biggest hit has a hole in front of it.
+best reference underneath. Check that the bass leaves and returns where the plan says, and that the biggest hit has a hole in front of it.
 
 ### 9. Prove the picture moves where the events say
 
@@ -186,7 +187,5 @@ must stay, design the new picture onto its frame.
 
 ## Common mistakes
 
-- Cueing from the plan instead of the picture.
 - One loop for the whole film. Build the score in chapters.
-- Stacking two sounds on one move.
 - Judging effects on their own. Judge their level only inside the mix.

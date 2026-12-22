@@ -196,7 +196,7 @@ export const deviceFindings = (devices, material, {brand} = {}) => {
 };
 
 /** List items (`- `) of average.md, prose ignored. */
-const averageItems = (text) => {
+export const averageItems = (text) => {
   const out = [];
   for (const raw of String(text ?? '').split(/\r?\n/)) {
     const m = raw.match(/^\s*-\s+(.*)$/);

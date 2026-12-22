@@ -7,14 +7,14 @@ export const G = makeGrid(__BPM__, __BARS__);
 const {at} = G;
 
 const shots = {
-  // 1. A line is said: three words, each one lands on its own frame. `land` is counted from the start of the shot.
-  title: {from: at(1), to: at(3), events: {land: [6, 15, 24]}},
-  // 2. The middle: one thing lands each bar. A list of events can be built, so it grows with the film.
-  // Every cut after the first says what carries across it (`join`, explained in src/engine/grid.ts): here the title
-  // pushes into its middle word and the field finishes the push.
-  field: {from: at(3), to: at(G.bars - 1), events: {step: Array.from({length: G.bars - 4}, (_, i) => i * G.bar + 8)}, join: {how: 'zoom', at: [0.5, 0.52]}},
-  // 3. The name. The last shot ends exactly on the last frame of the film. The camera is already pulling back as it cuts.
-  end: {from: at(G.bars - 1), to: at(G.bars + 1), events: {land: 6, rule: 30}, join: {how: 'pull'}},
+  // 1. The hook: three lines, one a beat, the first on frame 0. Something specific is moving before anybody can scroll.
+  ask: {from: at(1), to: at(3), events: {land: [0, G.beat, 2 * G.beat]}},
+  // 2. The middle: one thing a bar. A list of events can be built, so it grows with the film. When you know your things, give each a shot
+  // of its own. Every shot after the first says how it is joined (`join`, explained in src/engine/grid.ts): `carry` names the
+  // thing that visibly crosses.
+  things: {from: at(3), to: at(G.bars - 1), events: {step: Array.from({length: G.bars - 4}, (_, i) => i * G.bar)}, join: {how: 'carry', what: 'the last line is still there, and the first thing comes in behind an edge that runs over it'}},
+  // 3. The name, then what it is, then where to get it. The last shot ends exactly on the last frame of the film.
+  end: {from: at(G.bars - 1), to: at(G.bars + 1), events: {land: 0, line: G.bar, url: G.bar + G.beat}, join: {how: 'front', from: [0.5, 0.5]}},
 } satisfies Timing['shots'];
 
 export const T = shots;

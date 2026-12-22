@@ -3,50 +3,29 @@
 // then what to fix on the rows below the bar.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, capture, cli, die, filmIds, pickFilm, readJson, rel, renderFor, which} from './lib.mjs';
-import {METRICS, score, summary} from '../audit/bar.mjs';
+import {ROOT, capture, cli, die, readJson, rel, videoTarget, which} from './lib.mjs';
+import {LIVELY, METRICS, lively, score, summary} from '../audit/bar.mjs';
 
 const {values: o, positionals} = cli(
   `
-npm run bar -- <film id | video file> [...more] [--json]
+npm run bar -- <film id | video file> [...more] [--energy lively|calm] [--json]
 
 Scores a finished film against the studied launch films, in picture and in sound:
 movement, time standing still, frame used, colour, loudness, bass, top end, stereo width and more.
 Prints one table per film: label, value, the studied films' p25 to p75, verdict, then the fixes for failing rows.
-A film meets the bar with no "far below" and at most two "below".
+A film meets the bar with no "far below" and at most two "below", and, unless it is meant to be calm, with every row of the
+second table: how fast it starts, how long you wait for something new, how much colour and how many places.
+Write "**Energy:** calm" in brief.md for a quiet film. For a video file, say --energy.
 
-A film id picks the newest of out/<film>/demo.mp4, a preview and a master. A video path measures any file.
+A film id picks its newest render in out/<film>/. A video path measures any file.
 --json prints the scores and rows as JSON instead of tables.
 
 Requires uv and ffmpeg. Exit 1 only when a film does not meet the bar, or when a tool or file is missing.
 `,
-  {json: {type: 'boolean'}},
+  {json: {type: 'boolean'}, energy: {type: 'string'}},
 );
 
-const safeName = (s) => String(s).replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'video';
-const ids = filmIds();
-
-const targets = [];
-const addFilm = (film) => {
-  const file = renderFor(film);
-  if (!file) die(`No render for ${film} in out/${film}/ (demo.mp4, preview or master). Run: npm run demo -- ${film}`);
-  targets.push({name: film, file});
-};
-
-if (!positionals.length) {
-  const {film} = pickFilm([]);
-  addFilm(film);
-} else {
-  for (const arg of positionals) {
-    if (ids.includes(arg)) {
-      addFilm(arg);
-    } else {
-      const candidate = path.resolve(process.cwd(), arg);
-      if (!fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) die(`No video file "${arg}" and no film with that id.`);
-      targets.push({name: safeName(path.basename(candidate, path.extname(candidate))), file: candidate});
-    }
-  }
-}
+const targets = (positionals.length ? positionals : [undefined]).map((arg) => videoTarget(arg));
 
 if (!which('uv')) die('uv is not installed. Install it from https://docs.astral.sh/uv/ and run npm run doctor.');
 
@@ -72,12 +51,19 @@ const reports = targets.map((t, i) => {
   const got = measured[i];
   if (!got || got.error || !got.m) die(`Could not measure ${t.name}: ${got?.error || 'no output from bar.py'}.`);
   const rows = score(got.m, bar);
+  const brief = path.join(ROOT, 'films', t.name, 'brief.md');
+  const said = fs.existsSync(brief) ? /\*\*Energy:\*\*\s*(\w+)/i.exec(fs.readFileSync(brief, 'utf8'))?.[1].toLowerCase() : undefined;
+  const energy = o.energy ?? said ?? 'lively';
+  const pace = energy === 'calm' ? [] : lively(got.m);
+  const sum = summary(rows);
   return {
     name: t.name,
     file: t.file === ROOT || t.file.startsWith(ROOT + path.sep) ? rel(t.file) : t.file,
     metrics: got.m,
     rows,
-    summary: summary(rows),
+    energy,
+    lively: pace,
+    summary: {...sum, meets: sum.meets && pace.every((p) => p.verdict === 'ok')},
   };
 });
 
@@ -116,11 +102,23 @@ const printFilm = (rep) => {
   for (const c of cells) {
     if (c.row.verdict === 'below' || c.row.verdict === 'far below') console.log(`  fix: ${c.row.label}: ${c.meta.fix}`);
   }
-  console.log(rep.summary.meets ? 'Meets the bar.' : `Below the bar on ${rep.summary.failing} of ${rep.rows.length}.`);
+  for (const c of cells) {
+    if (c.row.verdict === 'advice') console.log(`  advice: ${c.row.label}: ${c.meta.fix}`);
+  }
+  const short = rep.lively.filter((p) => p.verdict !== 'ok');
+  if (rep.lively.length) {
+    console.log('\n  a lively film');
+    for (const p of rep.lively) {
+      const unit = LIVELY.find((l) => l.key === p.key).unit;
+      console.log(`  ${p.label.padEnd(32)}  ${fmtValue(p.value, unit).padStart(vw)}  ${`${p.side} ${fmtValue(p.need, unit)}`.padEnd(20)}  ${p.verdict}`);
+    }
+    for (const p of short) console.log(`  fix: ${p.label}: ${LIVELY.find((l) => l.key === p.key).fix}`);
+  }
+  console.log(rep.summary.meets ? 'Meets the bar.' : `Below the bar on ${rep.summary.failing} of ${rep.rows.length}${rep.lively.length ? `, short of a lively film on ${short.length} of ${rep.lively.length}` : ''}.`);
 };
 
 if (o.json) {
-  const data = reports.map(({name, file, metrics, rows, summary: sum}) => ({name, file, metrics, rows, summary: sum}));
+  const data = reports.map(({name, file, metrics, rows, energy, lively: pace, summary: sum}) => ({name, file, metrics, rows, energy, lively: pace, summary: sum}));
   console.log(JSON.stringify(data.length === 1 ? data[0] : data, null, 2));
 } else {
   reports.forEach((rep, i) => {

@@ -17,8 +17,8 @@ const checkout = () => {
 
 test('new: copies the starter film, fills every token, leaves none behind', () => {
   const root = checkout();
-  const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 100, bars: 21});
-  for (const f of ['timing.ts', 'theme.ts', 'fonts.json', 'Film.tsx', 'index.ts', 'kit.tsx', 'shots/Title.tsx', 'shots/Field.tsx', 'shots/End.tsx', 'treatment.md', 'brief.md', 'banned.txt', 'sound/score.json', 'blender/.gitkeep']) {
+  const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 18});
+  for (const f of ['timing.ts', 'theme.ts', 'fonts.json', 'Film.tsx', 'index.ts', 'kit.tsx', 'letters.json', 'shots/Ask.tsx', 'shots/Things.tsx', 'shots/End.tsx', 'brief.md', 'banned.txt', 'sound/score.json', 'blender/.gitkeep']) {
     assert.ok(files.includes(f), `${f} is copied`);
   }
   for (const f of files) {
@@ -27,7 +27,6 @@ test('new: copies the starter film, fills every token, leaves none behind', () =
   }
   assert.match(fs.readFileSync(path.join(root, 'films', 'northwind', 'theme.ts'), 'utf8'), /NAME = "Northwind \\"Pro\\""/);
   assert.match(fs.readFileSync(path.join(root, 'films', 'northwind', 'index.ts'), 'utf8'), /id: 'northwind'/);
-  assert.match(fs.readFileSync(path.join(root, 'films', 'northwind', 'treatment.md'), 'utf8'), /1512 frames\s*= 50\.4 s/);
   JSON.parse(fs.readFileSync(path.join(root, 'films', 'northwind', 'sound', 'score.json'), 'utf8'));
   const {fonts} = JSON.parse(fs.readFileSync(path.join(root, 'films', 'northwind', 'fonts.json'), 'utf8'));
   for (const f of Object.values(fonts)) for (const x of f.files) assert.ok(fs.existsSync(path.join(root, 'public', 'northwind', 'fonts', x.file)), `${x.file} comes with the film`);
@@ -35,7 +34,7 @@ test('new: copies the starter film, fills every token, leaves none behind', () =
 
 test('new: the starter timing is clean for other tempos and lengths', async () => {
   const grid = await import(pathToFileURL(path.join(ROOT, 'src', 'engine', 'grid.ts')).href);
-  for (const [bpm, bars] of [[90, 5], [112.5, 12], [120, 40]]) {
+  for (const [bpm, bars] of [[90, 5], [112.5, 12], [120, 40], [150, 24]]) {
     const root = checkout();
     newFilm({root, id: 'x', bpm, bars});
     const {TIMING} = await import(pathToFileURL(path.join(root, 'films', 'x', 'timing.ts')).href + `?${bpm}-${bars}`);

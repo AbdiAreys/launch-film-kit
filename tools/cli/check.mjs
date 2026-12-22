@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, fontFindings, missingComponents, mixFindings, openingFindings, parseBanned, render3dFindings, staggerFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, fontFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
@@ -55,7 +55,8 @@ const assets = scan()[film];
 const refs = referencedAssets(Object.values(sources));
 add(assetFindings(TIMING, assets, refs));
 const briefFile = path.join(dir, 'brief.md');
-add(render3dFindings([...refs.sequences], fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : ''));
+if (!film.startsWith('zz-')) add(starterFindings(sources));
+add(codeFindings(sources, fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : ''));
 
 // the fonts
 const fonts = readFilmFonts(film)?.fonts ?? null;
@@ -103,7 +104,7 @@ add(creditFindings(assets.photos, fs.existsSync(creditsFile) ? readJson(creditsF
 const bannedFile = path.join(dir, 'banned.txt');
 if (fs.existsSync(bannedFile)) add(bannedFindings(sources, parseBanned(fs.readFileSync(bannedFile, 'utf8'))));
 
-// banned effects from @remotion/effects (simulated materials and weather)
+// effects from @remotion/effects that imitate a material or weather
 add(effectFindings(sources));
 
 // pictures

@@ -1,4 +1,5 @@
-// ffmpeg and ffprobe, asked simple questions: how long, how many frames, how loud.
+// ffmpeg and ffprobe, asked simple questions: how long, how many frames, how loud. And pictures tiled on one sheet.
+import fs from 'node:fs';
 import {capture} from './lib.mjs';
 
 export const duration = (file) => {
@@ -45,4 +46,16 @@ export const rawFrame = (file, w, h, index = 0) => {
   const pick = index ? `select=eq(n\\,${index}),` : '';
   const r = capture('ffmpeg', ['-v', 'error', '-i', file, '-vf', `${pick}scale=${w}:${h}:flags=area`, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {encoding: 'buffer'});
   return r.ok && r.out.length === w * h * 3 ? r.out : null;
+};
+
+/** Tiles pictures of one size into a contact sheet 1920 wide, `cols` across, in the order given. Returns what went wrong
+ * in words, or null. The list ffmpeg reads is written next to the sheet and removed again. */
+export const contactSheet = (files, sheet, cols) => {
+  const list = `${sheet}.txt`;
+  fs.writeFileSync(list, files.map((f) => `file '${f.replaceAll('\\', '/').replaceAll("'", "'\\''")}'\nduration 1\n`).join(''));
+  const tile = `scale=${Math.floor(1920 / cols)}:-2,tile=${cols}x${Math.ceil(files.length / cols)}:padding=4`;
+  const r = capture('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-vf', tile, '-frames:v', '1', '-q:v', '3', sheet]);
+  fs.rmSync(list, {force: true});
+  if (r.error?.code === 'ENOENT') return 'ffmpeg is not installed. Install ffmpeg, then run npm run doctor.';
+  return r.ok ? null : `ffmpeg could not tile the pictures: ${r.err.trim().split(/\r?\n/).pop()}`;
 };

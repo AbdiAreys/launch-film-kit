@@ -11,17 +11,18 @@ for Remotion, mostly unattended, plus a second master after a font problem.
 
 ## What you need before starting
 
-- The owner has accepted the picture (`08-review-loop.md`). Starting earlier means re-rendering hours of work.
+- The owner has accepted the picture (`08-review-loop.md`). Starting earlier means re-rendering hours of work: picture
+  changes on the second day forced a second master on the first film.
 - The mix is final in `public/<id>/audio/` and `npm run check -- <id>` is clean.
-- The machine is prepared (`01-intake.md`): best performance power mode, normal priority, nothing else on the GPU, free
-  disk (about 20 to 40 GB for a 50 s film, an estimate from the first one).
+- The machine is prepared: power mode, process priority, GPU and free disk, as in
+  [01-intake](01-intake.md#4-prepare-the-machine-now-not-at-2-am).
 
 ## Steps
 
 ### 1. 4K stills first
 
 ```bash
-npm run stills -- <id> every:72 --scale 2 --sheet 6      # a still every bar, at 3840x2160
+npm run stills -- <id> every:60 --scale 2 --sheet 6      # a still every bar at 120 BPM, at 3840x2160
 ```
 
 Render a 4K still at the key frame of every shot and look at each one. Only 4K shows 3D cards clipping, a soft UI
@@ -38,8 +39,8 @@ This renders every 3D shot of the film at `--hi` into `<shot>-4k60/` and packs i
 the command again after any stop or sleep. The next command scans `public/<id>/3d/` first and registers the `-4k60`
 sequences. Until a shot's 4K60 sequence is complete, the 60 fps film plays its 1080p images for that shot.
 
-Budget from the first film's laptop (RTX 5070, 8 GB): about 3 h 53 m for all the 4K60 3D. See `05-blender.md` for
-per-frame times and how to estimate yours. Run it in the background while you do something else, and do not run a game.
+[05-blender](05-blender.md#how-long-it-takes) has per-frame times and how to estimate yours. Run it in the background, with
+nothing else on the GPU.
 
 ### 3. The master
 
@@ -59,8 +60,8 @@ it:
 5. Writes the deliverables and prints a table: duration, fps, size, integrated loudness, true peak.
 
 Speed: about 1 frame a second at 3840x2160 on an 8-core laptop at full power, so 3024 frames (50.4 s at 60 fps) take
-about 50 minutes a pass. In Windows power-saving mode the same job ran at 0.2 to 0.4 frames a second. Eight browser tabs
-in parallel was enough; 14 gained nothing.
+about 50 minutes a pass. Leaving the power mode on saving cost an estimated 30 to 60 minutes. Eight browser tabs in parallel
+was enough; 14 gained nothing (`--concurrency`).
 
 ### 4. What it writes
 
@@ -86,7 +87,7 @@ The first film's master was about 99 MB. All of them land in `out/<id>/`. For a 
 
 ### 6. Deliver
 
-- **To the owner's phone:** the phone copy and the keyframe sheet, each under 30 MiB. Files over about 30 MiB did not
+- **To the owner's phone:** the phone copy and the keyframe sheet, each under 30 MB. Files over about 30 MB did not
   arrive on the first film, and one send failed outright before the retry worked.
 - **The master stays on the machine.** Give its path and size.
 - **Credits:** `films/<id>/credits.md` goes wherever the film is posted.
@@ -127,11 +128,3 @@ Colab Pro) drew 1080p at about 18 frames a second, close to a desktop RTX 5070, 
 
 `npm run master` ended with its table and no failed check. The keyframe sheet, the chunk seams, the brand moment and the
 end card have been looked at. The owner has the phone copy and the path to the master.
-
-## Common mistakes
-
-- Starting the master before the picture is accepted. Day-two picture changes on the first film forced a second master.
-- A render bundle reused after source changed.
-- Leaving the power mode on saving. It cost an estimated 30 to 60 minutes.
-- Skipping the 4K stills, then finding clipped cards after hours of Blender.
-- Sending the master to a phone.

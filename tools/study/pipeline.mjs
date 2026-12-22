@@ -6,7 +6,7 @@ import {
   agreement, audioTable, checkBpm, countWords, motionTable, normalizeClipLog, parseBpm, parseJsonReply, shotBoundaries, shotTable, textTable,
 } from './check.mjs';
 import {clipName, cutClip, extractAudio, planClips} from './clips.mjs';
-import {fmtTime, ensureDir, pool, probe, readJson, readText, writeJson, writeText} from './lib.mjs';
+import {fmtTime, ensureDir, pool, readJson, readText, writeJson, writeText} from './lib.mjs';
 import {describeMeasure, makeClipSheets, measureFilm} from './measure.mjs';
 import {PendingReply} from './gemini.mjs';
 import {checkSlate, makeSlate, slateInstruction} from './slate.mjs';

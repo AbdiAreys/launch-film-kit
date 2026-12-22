@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, missingComponents, mixFindings, openingFindings, parseBanned, render3dFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
 const timing = {grid: {total: 144}, shots: {hook: {from: 0, to: 72, events: {}}, stack: {from: 72, to: 144, events: {}}}};
@@ -28,14 +31,19 @@ test('assets: a missing sequence, photo and side file are errors; a short or hal
   assert.ok(f.some((x) => x.level === 'warn' && /4K60 master will use the 1080p/.test(x.msg)));
 });
 
-test('render3d: warns when the film uses a 3D sequence and brief.md does not record the owner asking', () => {
-  assert.deepEqual(render3dFindings([], '# no 3d'), []);
-  assert.deepEqual(render3dFindings(['stack'], '**Rendered 3D:** yes'), []);
-  assert.deepEqual(render3dFindings(['stack'], 'x\n**Rendered 3D:**  YES\ny'), []);
-  const f = render3dFindings(new Set(['b', 'a']), '**Rendered 3D:** no');
-  assert.deepEqual(levels(f), ['warn']);
-  assert.equal(f[0].msg, 'The film uses rendered 3D ("a", "b") but brief.md does not say the owner asked for it. Take it out, or ask and write "**Rendered 3D:** yes".');
-  assert.deepEqual(levels(render3dFindings(['stack'], '')), ['warn']);
+test('code on screen: warns about commands, code and file names that are drawn, unless the viewers write code', () => {
+  assert.deepEqual(codeFindings({'a.tsx': `const go = () => 1; <Said lines={['I made', 'a soda.']} /><b>Free and open source.</b>`}), []);
+  const f = codeFindings({'films/x/A.tsx': `<Line text="npm run film" />`, 'films/x/B.tsx': `<p>Film.tsx</p>`});
+  assert.deepEqual(levels(f), ['warn', 'warn']);
+  assert.match(f[0].msg, /A\.tsx: "npm run film" puts code on screen/);
+  assert.deepEqual(codeFindings({'a.tsx': `<p>npm run film</p>`}, '**Code on screen:** yes'), []);
+});
+
+test('the starter film may not be left in a finished one', () => {
+  const starter = Object.fromEntries(['theme.ts', 'shots/Ask.tsx', 'shots/Things.tsx', 'shots/End.tsx'].map((p) => [p, fs.readFileSync(path.join(ROOT, 'templates', 'film', p), 'utf8')]));
+  const found = starterFindings(starter);
+  for (const p of Object.keys(starter)) assert.ok(found.some((x) => x.level === 'error' && x.msg.startsWith(p)), `${p} is found`);
+  assert.deepEqual(starterFindings({'a.tsx': `<Line words={['Say', 'less.']} />`}), []);
 });
 
 test('mix: length within one frame, -14 LUFS +-0.5, peak at or under -1', () => {
@@ -115,29 +123,29 @@ test('findings sort errors first', () => {
   assert.deepEqual(levels(sortFindings([{level: 'warn', msg: 'a'}, {level: 'error', msg: 'b'}, {level: 'warn', msg: 'c'}])), ['error', 'warn', 'warn']);
 });
 
-test('banned effects: flags imports and calls of material and weather effects from @remotion/effects', () => {
+test('imitated materials: flags imports and calls of material and weather effects from @remotion/effects', () => {
   const importSub = `import {paper} from '@remotion/effects/paper';\nexport const A = () => <Img effects={[paper({})]} />;`;
   const f = effectFindings({'films/x/shots/A.tsx': importSub});
   assert.equal(f.length, 1);
-  assert.equal(f[0].level, 'error');
-  assert.equal(f[0].rule, 'banned-effect');
-  assert.equal(f[0].msg, 'films/x/shots/A.tsx: paper simulates a material or weather; the house look is real photographs. Use Print from src/engine/print.tsx.');
+  assert.equal(f[0].level, 'warn');
+  assert.equal(f[0].rule, 'imitated-material');
+  assert.equal(f[0].msg, 'films/x/shots/A.tsx: paper imitates a material or weather. Put a frame of it beside a photograph of the real thing; if it loses, use the photograph, or a scanned surface in Blender (docs/worlds.md).');
 
   const mainEntry = `import {filmBurn as burn, noise} from '@remotion/effects';\nburn({});\nnoise();`;
   const m = effectFindings({'films/x/shots/B.tsx': mainEntry});
-  assert.deepEqual(m.map((x) => x.rule), ['banned-effect', 'banned-effect']);
-  assert.match(m[0].msg, /B\.tsx: filmBurn simulates/);
-  assert.match(m[1].msg, /B\.tsx: noise simulates/);
+  assert.deepEqual(m.map((x) => x.rule), ['imitated-material', 'imitated-material']);
+  assert.match(m[0].msg, /B\.tsx: filmBurn imitates/);
+  assert.match(m[1].msg, /B\.tsx: noise imitates/);
 
   // a direct call is caught too, and each effect is reported once per file
   assert.equal(effectFindings({'a.tsx': `const a = rainFall({}); const b = rainFall({});`}).length, 1);
   // kebab-case subpaths resolve to the documented effect name
-  assert.match(effectFindings({'a.tsx': `import {x} from '@remotion/effects/roughen-edges';`})[0].msg, /: roughenEdges simulates/);
+  assert.match(effectFindings({'a.tsx': `import {x} from '@remotion/effects/roughen-edges';`})[0].msg, /: roughenEdges imitates/);
   // substrings are not other effects
   assert.deepEqual(effectFindings({'a.tsx': `const x = waves({});`}).map((x) => /: (wave|waves) /.exec(x.msg)?.[1]), ['waves']);
 });
 
-test('banned effects: allowed print treatments, Print, comments and other packages pass', () => {
+test('imitated materials: allowed print treatments, Print, comments and other packages pass', () => {
   const ok = `// paper and filmBurn in a comment are not imports
   import {Print} from '../../src/engine/print';
   import {halftone} from '@remotion/effects/halftone';

@@ -1,4 +1,4 @@
-// npm run photos -- search|sheet|get|cut|bw|credits ...: one entry over tools/photos/*.py, run through `uv` so there is
+// npm run photos -- search|sheet|get|cut|bw|outline|credits ...: one entry over tools/photos/*.py, run through `uv` so there is
 // no Python to set up. Raw downloads and cut-outs live in photos/raw/ (never committed); finished photos go to
 // public/<film>/photos/. The rule for people: black and white, colour and background removal only; never alter a
 // face, a body or clothes.
@@ -20,6 +20,9 @@ npm run photos -- <command> ...
   bw <name|file> [film] [--keep-colour]                                   the finished photo -> public/<film>/photos/<name>.webp
                                                                           (black and white, alpha); --keep-colour makes a
                                                                           plain colour JPEG for places and objects
+  outline <film> <photo|file> [points]                                    the outline of a cut-out as points, for a drawing or a
+                                                                          letter that turns into the thing in the picture
+                                                                          -> films/<film>/<photo>.outline.json (docs/parts.md)
   credits [film]                                                          write public/<film>/photos/credits.json from the
                                                                           photographers' details saved by get
 
@@ -81,6 +84,13 @@ if (cmd === 'search') {
   const out = path.join(ROOT, 'public', film, 'photos', `${name}.${o['keep-colour'] ? 'jpg' : 'webp'}`);
   uv(['pillow', 'numpy'], 'finish.py', [input, out, ...(o['keep-colour'] ? ['--keep-colour'] : [])]);
   console.log(`${rel(out)}. Next: npm run photos -- credits ${film}`);
+} else if (cmd === 'outline') {
+  const film = filmForAssets(args[0]);
+  if (!args[1]) die('Say which photo: photos outline <film> <photo>');
+  const own = ['webp', 'png'].map((e) => path.join(ROOT, 'public', film, 'photos', `${args[1]}.${e}`)).find((p) => fs.existsSync(p));
+  const input = own ?? findInput(args[1], 'cut');
+  const out = path.join(ROOT, 'films', film, `${baseName(input)}.outline.json`);
+  uv(['opencv-python-headless', 'numpy'], 'outline.py', [input, out, ...(args[2] ? [args[2]] : [])]);
 } else if (cmd === 'credits') {
   const film = filmForAssets(args[0]);
   const dir = path.join(ROOT, 'public', film, 'photos');

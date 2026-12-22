@@ -2,11 +2,12 @@
  "about": "Which sound plays on which picture event. A cue names an event from timing.ts, never a frame, so the sound moves when the picture does. Every field is explained at the top of tools/sound/mix.py. npm run sound reports any event that has no line here.",
  "bed": {"lufs": -16},
  "cues": [
-  {"on": "field.step.*", "play": "step", "level": [-9, -10], "pan": [-0.2, 0.2], "class": "hero", "room": -15},
-  {"on": "end.land", "play": "landing", "level": -6, "class": "hero", "room": -12}
+  {"on": "things.step.*", "play": "sweep", "level": [-13, -14], "pan": [-0.2, 0.2], "class": "hero", "room": -15},
+  {"on": "end.land", "play": "landing", "level": -8, "class": "hero", "room": -12}
  ],
  "silent": {
-  "title.land.*": "a line arriving word by word is one idea: the music carries it. Only one studied film measurably hits every word, and there each word is its own shouted cut",
-  "end.rule": "the last landing still rings: to hear the line drawn, move this event to cues and play \"rule\" on it"
+  "ask.land.*": "the lines are one idea: the music carries them",
+  "end.line": "the name is still ringing",
+  "end.url": "the name is still ringing"
  }
 }

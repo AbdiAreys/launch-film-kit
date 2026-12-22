@@ -49,6 +49,12 @@ def picture(path):
             changes += 1
             last = gs[i]
     sec = n / FPS
+    # what is new since a second ago: the share of the picture that differs. A stretch where little does is a film waiting.
+    fresh = np.array([float((np.abs(v[i + FPS] - v[i]).max(2) > 28).mean()) for i in range(max(0, n - FPS))] or [0.0])
+    gap = wait = 0
+    for x in fresh:
+        wait = wait + 1 if x < 0.08 else 0
+        gap = max(gap, wait)
     return {
         "seconds": round(sec, 1),
         "motion": round(float(move.mean()), 2),
@@ -58,6 +64,9 @@ def picture(path):
         "empty_share": round(float((np.array(fill) < 0.06).mean()), 3),
         "ground_changes_30s": round(changes * 30 / sec, 1),
         "colour": round(float(np.mean(sat)), 3),
+        "hook": round(float(move[1 : 1 + int(1.5 * FPS)].mean()), 2),
+        "longest_wait": round(gap / FPS + (1 if gap else 0), 1),
+        "light_range": round(float(np.percentile(v.mean((1, 2, 3)), 95) - np.percentile(v.mean((1, 2, 3)), 5)) / 255, 2),
     }
 
 

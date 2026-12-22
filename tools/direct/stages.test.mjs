@@ -206,9 +206,6 @@ test('pick is done when prefs.jsonl has a record', () => {
   const done = stageReport({files: {...base, 'prefs.jsonl': pickLine + '\n'}});
   assert.equal(stateOf(done, 'pick'), 'done');
   assert.equal(stateOf(done, 'score'), 'todo');
-
-  const supplied = stageReport({...base, files: base, picks: [{picked: ['D4']}]});
-  assert.equal(stateOf(supplied, 'pick'), 'done');
 });
 
 test('score is done when score.md has a valid in-frame invariant', () => {

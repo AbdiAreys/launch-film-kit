@@ -1,27 +1,28 @@
 // Score a finished film against the studied launch films, picture and sound. Pure functions only.
 
-/** Ordered list of the metrics bar.py measures and bar.json ranks. `worse` is the side that is a problem. */
+/** Ordered list of the metrics bar.py measures and bar.json ranks. `worse` is the side that is a problem. `advice` rows are said
+ * but do not fail a film: a steady tune from the first frame to the last is a choice. */
 export const METRICS = [
   {
     key: 'motion',
     label: 'movement',
     unit: '',
     worse: 'low',
-    fix: 'Keep the camera or the subject moving through every hold.',
+    fix: 'More of the subjects should act: open, turn, land, change. Never answer this with a slow push or drift.',
   },
   {
     key: 'still_share',
     label: 'time standing still',
     unit: '%',
     worse: 'high',
-    fix: 'Cut or shorten holds so the picture almost never stops.',
+    fix: 'Shorten the rests that show nothing new. A rest after a change, or on a line to read, is right.',
   },
   {
     key: 'longest_still',
     label: 'longest still',
     unit: 's',
     worse: 'high',
-    fix: 'Break up long holds so nothing sits still for more than about two seconds.',
+    fix: 'Let something small happen in the longest rest, or end it sooner. The last card may hold.',
   },
   {
     key: 'fill',
@@ -42,14 +43,14 @@ export const METRICS = [
     label: 'flat, empty colour',
     unit: '%',
     worse: 'none',
-    fix: 'Plain ground is right when something strong stands on it. Give the frame a subject: a photograph, the product, one large shape (docs/craft-world.md).',
+    fix: 'Give the thing a place to stand, or fill the frame with it: a photograph, a lit surface, the product (docs/worlds.md).',
   },
   {
     key: 'ground_changes_30s',
     label: 'changes of ground in 30 s',
     unit: '/30s',
     worse: 'none',
-    fix: 'One or two grounds is normal. Change when the story turns (docs/craft-look.md).',
+    fix: 'Change the place when the thing changes (docs/chains.md).',
   },
   {
     key: 'colour',
@@ -105,6 +106,7 @@ export const METRICS = [
     label: 'bass coming and going',
     unit: 'dB',
     worse: 'low',
+    advice: true,
     fix: 'Let the bass come and go with the edit instead of sitting level.',
   },
   {
@@ -112,6 +114,7 @@ export const METRICS = [
     label: 'level coming and going',
     unit: 'dB',
     worse: 'low',
+    advice: true,
     fix: 'Give the mix louder and quieter passages instead of one flat level.',
   },
 ];
@@ -124,7 +127,7 @@ const finite = (v) => typeof v === 'number' && Number.isFinite(v);
  */
 export const score = (m = {}, bar = {}) => {
   const metrics = bar?.metrics ?? bar ?? {};
-  return METRICS.map(({key, label, worse}) => {
+  return METRICS.map(({key, label, worse, advice}) => {
     const raw = m?.[key];
     const value = finite(raw) ? raw : null;
     const b = metrics[key] ?? {};
@@ -144,9 +147,30 @@ export const score = (m = {}, bar = {}) => {
         else verdict = 'ok';
       }
     }
+    if (advice && verdict.includes('below')) verdict = 'advice';
     return {key, label, value, low, high, verdict};
   });
 };
+
+/** What a lively film reaches, whatever it looks like. The studied films are the floor for a calm one; these are the example film's own
+ * numbers with room to spare, checked against fast films other people made. brief.md says "**Energy:** calm" to leave them out. */
+export const LIVELY = [
+  {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 10, fix: 'Start in the middle of something happening, large, on frame 1. No fade in, no empty ground, no slow title.'},
+  {key: 'motion', label: 'movement', unit: '', min: 14, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift.'},
+  {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 4, fix: 'Somewhere the picture is nearly the same a second later, for this long. Let the thing do something there, or leave sooner.'},
+  {key: 'still_share', label: 'time standing still', unit: '%', max: 0.05, fix: 'Rests are alive: the thing floats, sways, flickers. Find the still stretches with npm run smooth.'},
+  {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 7, fix: 'Give each thing a place and a colour of its own, and change the place when the thing changes.'},
+  {key: 'colour', label: 'strong colour', unit: '%', min: 0.3, fix: 'Strong grounds, each with one ink that belongs to it, taken from the things themselves. Grey and off-white are places too, not all of them.'},
+  {key: 'light_range', label: 'dark to light over the film', unit: '', min: 0.35, fix: 'Put a dark place next to a light one. Every world at one brightness reads as one long shot.'},
+];
+
+/** The rows of LIVELY for one film: {key, label, value, need, verdict: 'ok' | 'short'}. */
+export const lively = (m = {}) =>
+  LIVELY.map(({key, label, min, max}) => {
+    const value = finite(m?.[key]) ? m[key] : null;
+    const ok = value != null && (min == null || value >= min) && (max == null || value <= max);
+    return {key, label, value, need: min ?? max, side: min == null ? 'at most' : 'at least', verdict: ok ? 'ok' : 'short'};
+  });
 
 /** Count verdicts and decide whether the film meets the bar: no "far below" and at most 2 "below". */
 export const summary = (rows = []) => {

@@ -1,5 +1,8 @@
 # Craft: motion, type and interface
 
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
+> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+
 Curves, durations, sizes and twelve moves, from 39 launch films ([how we studied them](craft.md)). Frames are at 30 per second. Sizes are shares of frame height (H).
 The curves are in `src/engine/motion.ts`.
 
@@ -8,7 +11,7 @@ The curves are in `src/engine/motion.ts`.
 1. **Fast start, long soft stop, no bounce.** Type, windows and cameras never overshoot: we saw no headline bounce in 39 films. Keep overshoot to one small round object at the moment
    it is completed, at most 7%, gone in 5 frames.
 2. **The hardest hits have no easing.** A word jumps in size in one frame. What makes it land is the slow or still stretch before it.
-3. **Stillness is part of the move.** Ten of the 22 films we timed for this stand completely still for over three seconds in total. Every landing gets a rest before the next thing starts.
+3. **A landing gets a rest, and the rest is alive.** The thing keeps its place while it is looked at, and it floats, sways or flickers there. Ten of the 22 films we timed stand completely still for over three seconds in total; on a phone those are the seconds in which people leave.
 
 ## Curves
 
@@ -20,7 +23,7 @@ Tracked frame by frame on the films and fitted.
 | `ease.travel` | `.35, .3, .05, 1` over 22 to 35 frames | A camera that starts from rest in view |
 | `ease.out` | `.16, 1, .3, 1` over 9 to 11 frames | Words and letters rising |
 | `ease.in` | accelerates | Leaving, and diving into a hole |
-| `ease.linear` | constant | Slow drifts, full turns, and one pull-back that stops dead |
+| `ease.linear` | constant | Things that travel at one speed, full turns, and one pull-back that stops dead |
 
 Stepped motion is a choice, not a fault. Films hold poses for two or more frames on purpose: a whole film about motion runs at 12 drawings a second. Step the subject
 and keep the camera smooth.
@@ -38,7 +41,6 @@ From breakdowns, checked on frames for the moves that mattered most. Use them to
 | Type out | 0, or 10 to 13 accelerating | Never slower than it came |
 | Card or panel in | 6 to 18 | `arrive` |
 | Punch-in on interface | 12 to 25, to 135 to 185% | Or a plain cut to 2.5 times the size |
-| Slow camera drift | 60 to 170 | Linear |
 | Whip | 4 to 8, only one or two fully blurred | The next shot is sharp at once |
 | Dive through a hole | 10 to 28 | Fastest at the cut; the next shot is already moving |
 | Cursor travel | 10 to 26 | Slightly curved path |
@@ -107,8 +109,7 @@ Descriptions, not components: ready-made versions would give every film the same
 
 1. **Hidden-cut zoom (R).** Shot A scales 1.00 to 1.10 over 8 frames, gaining speed. Cut. Shot B starts 10% short of its final size and settles with `arrive`. The target stays on one point of the
    screen. *Ruined by* starting B at rest.
-2. **Creep, then jump (R).** Text grows slowly for 45 frames. Then one frame, five times larger, aimed at the gap between two letters, on the drop. *Ruined by* easing into the
-   jump.
+2. **Still, then jump (R).** Text stands perfectly still for 45 frames. Then one frame, five times larger, aimed at the gap between two letters, on the drop. *Ruined by* easing into the jump, or by growing the text slowly while it waits: never do that ([lessons](lessons.md)).
 3. **Word, word, WORD (R).** 14% H for 12 frames, 51% for 8, 84% and hold. One-frame steps, three hits of growing weight. *Ruined by* a fourth step.
 4. **The sentence edits itself (R).** The old ending rolls out of a mask in 10 frames and the new one rolls in, while the rest slides to stay centred. *Ruined by* recentring
    afterwards.
@@ -137,6 +138,5 @@ Descriptions, not components: ready-made versions would give every film the same
 - Pale grey on white, or white type over leaves.
 - Motion blur left on after the stop.
 - The whole closing line on screen for four frames.
-- Words that fall, bounce or knock into place. It reads as a template and none of the studied films does it.
 
 Check with `npm run motion -- <film> --shot <name>`: it lays a move out as a strip and, when one thing moves, draws its curve.

@@ -20,7 +20,7 @@ export const ease = {
   leave: Easing.bezier(0.7, 0, 0.84, 0), // type and panels leaving: faster than they came, 10 to 13 frames
   snap: Easing.bezier(0.2, 0.9, 0.1, 1), // a hard snap with a soft landing
   fall: (t: number) => t * t, // gravity
-  linear: (t: number) => t, // constant camera drifts only
+  linear: (t: number) => t, // things that travel at one speed, and full turns; never a slow drift of the camera
   sway: (t: number) => 0.5 - Math.cos(Math.PI * t) / 2, // water, cloth, a hand: no hurry at either end
 };
 
@@ -44,6 +44,12 @@ export const pop = (f: number, from: number) => sp(f, from, {damping: 13, stiffn
 /** A knock that dies away: 1 at frame `at`, ringing down to 0. For a frame or a line that takes a hit. */
 export const knock = (f: number, at: number, decay = 3.2, period = 5) =>
   f < at ? 0 : Math.exp(-(f - at) / decay) * Math.cos(((f - at) / period) * Math.PI * 2);
+
+/** What a pluck does to a thing: nothing, up to 1 in three frames around `at`, and dying away. Give each letter or card its own `at`
+ * and add it to its size or weight: they are played one after another, like strings. */
+export const pluck = (f: number, at: number, fade = 4) => (f < at - 2 ? 0 : f < at + 1 ? ease.inOut((f - at + 2) / 3) : Math.exp(-(f - at - 1) / fade));
+/** A swell that passes by: 1 at `at`, gone about two `wide` either side. With `at` growing along a row, a wave runs through it. */
+export const swell = (f: number, at: number, wide = 3) => Math.exp(-(((f - at) / wide) ** 2));
 
 /** Press curve for a click or a key at frame `at`: down fast, up soft. 0..1. */
 export const press = (f: number, at: number, hold = 2) =>

@@ -49,7 +49,7 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 
-from audio import REPO, SR, band, db, decode, encode, eq, hz, lin, midi, rms_env, rng_for
+from audio import REPO, SR, band, decode, encode, eq, hz, lin, midi, rms_env, rng_for
 
 SAMPLES = REPO / 'assets' / 'samples'
 

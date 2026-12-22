@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {CHROMIUM, FRAME_TIMEOUT, ROOT, needDeps, stamp} from './lib.mjs';
+import {CHROMIUM, FRAME_TIMEOUT, ROOT, filmIds, needDeps, stamp} from './lib.mjs';
 import {scan} from './scan.mjs';
 
 /** Bundles every film. Without `outDir` the bundle is a temporary folder of 100 MB or more, removed when the command ends. */
@@ -26,12 +26,13 @@ export const bundleFilm = async (outDir) => {
   return dir;
 };
 
-export const pickComposition = async (serveUrl, id, browser) => {
+export const pickComposition = async (serveUrl, id, browser, inputProps = {}) => {
   const {selectComposition} = await import('@remotion/renderer');
   try {
-    return await selectComposition({serveUrl, id, puppeteerInstance: browser});
+    return await selectComposition({serveUrl, id, inputProps, puppeteerInstance: browser});
   } catch (e) {
-    throw new Error(`Remotion has no composition "${id}". Films are the folders in films/ that have an index.ts. (${String(e.message).split('\n')[0]})`);
+    if (!/Could not find composition/.test(e.message)) throw e;
+    throw new Error(`Remotion has no composition "${id}". The films are: ${filmIds().join(', ')}; each also has <film>-60.`);
   }
 };
 

@@ -285,5 +285,21 @@
   "switch-2": {"from": "kenney", "path": "51-ui-sound-effects-buttons-switches-and-clicks/UI_SFX_Set/switch7.wav", "seconds": 0.16},
   "switch-3": {"from": "kenney", "path": "51-ui-sound-effects-buttons-switches-and-clicks/UI_SFX_Set/switch22.wav", "seconds": 0.16},
   "switch-4": {"from": "kenney", "path": "51-ui-sound-effects-buttons-switches-and-clicks/UI_SFX_Set/switch26.wav", "seconds": 0.16},
-  "palm-brush": {"from": "vsco", "path": "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_brush_1.wav", "seconds": 0.6, "start": 0}
+  "palm-brush": {"from": "vsco", "path": "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_brush_1.wav", "seconds": 0.6, "start": 0},
+  "guitar-E2": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/E2.flac", "seconds": 3.6, "channels": 2, "note": "E2", "fade": 0.35},
+  "guitar-G2": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/G2.flac", "seconds": 3.6, "channels": 2, "note": "G2", "fade": 0.35},
+  "guitar-A2": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/A2.flac", "seconds": 3.6, "channels": 2, "note": "A2", "fade": 0.35},
+  "guitar-C3": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/C3.flac", "seconds": 3.6, "channels": 2, "note": "C3", "fade": 0.35},
+  "guitar-D3": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/D3.flac", "seconds": 3.6, "channels": 2, "note": "D3", "fade": 0.35},
+  "guitar-E3": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/E3.flac", "seconds": 3.6, "channels": 2, "note": "E3", "fade": 0.35},
+  "guitar-G3": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/G3.flac", "seconds": 3.6, "channels": 2, "note": "G3", "fade": 0.35},
+  "guitar-A3": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/A3.flac", "seconds": 3.6, "channels": 2, "note": "A3", "fade": 0.35},
+  "guitar-B3": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/B3.flac", "seconds": 3.6, "channels": 2, "note": "B3", "fade": 0.35},
+  "guitar-D4": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/D4.flac", "seconds": 2.4, "channels": 2, "note": "D4", "fade": 0.35},
+  "guitar-E4": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/E4.flac", "seconds": 2.4, "channels": 2, "note": "E4", "fade": 0.35},
+  "guitar-Fs4": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/F#4.flac", "seconds": 2.4, "channels": 2, "note": "F#4", "fade": 0.35},
+  "guitar-G4": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/G4.flac", "seconds": 2.4, "channels": 2, "note": "G4", "fade": 0.35},
+  "guitar-A4": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/A4.flac", "seconds": 2.4, "channels": 2, "note": "A4", "fade": 0.35},
+  "guitar-B4": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/B4.flac", "seconds": 2.4, "channels": 2, "note": "B4", "fade": 0.35},
+  "guitar-D5": {"from": "freepats", "path": "SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/D5.flac", "seconds": 1.3, "channels": 2, "note": "D5", "fade": 0.35}
 }

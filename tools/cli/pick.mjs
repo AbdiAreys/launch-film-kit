@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, cli, die, rel} from './lib.mjs';
-import {parseDevices, parseLog, strikes} from '../direct/direction.mjs';
+import {parseDevices, strikes} from '../direct/direction.mjs';
 import {logLine, pickRecord, resolvePick} from '../direct/sheet.mjs';
 
 const {values: o, positionals: p} = cli(

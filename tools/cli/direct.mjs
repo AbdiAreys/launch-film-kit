@@ -10,7 +10,7 @@ import {
   parseDevices,
   parseMaterial,
 } from '../direct/direction.mjs';
-import {stageReport, stripComments} from '../direct/stages.mjs';
+import {brandOf, stageReport, stripComments} from '../direct/stages.mjs';
 import {DEFAULT_MODELS, createEngine, normalizeEngineName, onPath, pickEngine, scrub} from '../study/gemini.mjs';
 
 const {values: o, positionals: p} = cli(
@@ -89,14 +89,6 @@ const readDirectionFiles = (dir) => {
   return files;
 };
 
-const unquote = (value) => String(value ?? '').trim().replace(/^(["'])([\s\S]*)\1$/, '$2').trim();
-
-const brandOf = (files, fallback) => {
-  const read = stripComments(files['read.md'] ?? '');
-  const m = read.match(/^\s*-\s*name:\s*(.+?)\s*$/m);
-  return m ? unquote(m[1]) || fallback : fallback;
-};
-
 const report = () => {
   if (!fs.existsSync(directionDir) || !fs.statSync(directionDir).isDirectory()) {
     die(`films/${film}/direction/ is missing. Run: npm run direct -- ${film} --init`);
@@ -104,7 +96,7 @@ const report = () => {
   const files = readDirectionFiles(directionDir);
   const logFile = path.join(ROOT, 'memory', 'devices.log');
   const logText = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8') : '';
-  const brand = brandOf(files, film);
+  const brand = brandOf(files['read.md'], film);
   const stages = stageReport({files, log: logText, film, brand});
 
   for (const stage of stages) say(`${stage.state.padEnd(7)} ${stage.stage.padEnd(8)} ${stage.detail}`);

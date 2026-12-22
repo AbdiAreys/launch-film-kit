@@ -22,6 +22,7 @@ test('skills: loadable by Codex, ChatGPT and Antigravity', () => {
     const head = /^---\nname: (.+)\ndescription: (.+)\n---\n/.exec(text.replaceAll('\r\n', '\n'));
     assert.ok(head, `${s}: frontmatter is name, then a one-line description`);
     assert.equal(head[1], s, `${s}: the name is the folder's name`);
+    assert.ok(!/: /.test(head[2]) && !/ #/.test(head[2]), `${s}: a ": " or " #" in an unquoted description is not valid YAML`);
     assert.ok(head[2].length <= 1024, `${s}: the description has at most 1,024 characters`);
     assert.match(head[2], /Use when/, `${s}: the description says when to use it`);
     assert.match(head[2], /Don't use for/, `${s}: the description says when not to`);
@@ -36,6 +37,33 @@ test('docs: every link to a file leads somewhere', () => {
       assert.ok(fs.existsSync(path.join(ROOT, path.dirname(page), decodeURI(target))), `${page} links to ${target}`);
     }
   }
+});
+
+/** A heading's anchor as GitHub makes it. */
+const anchor = (heading) => heading.trim().toLowerCase().replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/ /g, '-');
+
+test('docs: every link to a heading finds it', () => {
+  for (const page of pages) {
+    for (const [, target, hash] of read(ROOT, page).matchAll(/\]\(([^)#\s:]*)#([^)\s]+)\)/g)) {
+      const file = target ? path.join(path.dirname(page), decodeURI(target)) : page;
+      if (!file.endsWith('.md')) continue;
+      const body = read(ROOT, file).replace(/^```[\s\S]*?^```/gm, '');
+      const anchors = [...body.matchAll(/^#+ (.+)$/gm)].map(([, h]) => anchor(h));
+      assert.ok(anchors.includes(hash), `${page} links to ${file}#${hash}, which has no such heading`);
+    }
+  }
+});
+
+test('docs: every script in tools/ that a page names exists', () => {
+  for (const page of pages.filter((p) => !p.includes('/cinetic/'))) {
+    for (const [name] of read(ROOT, page).matchAll(/\btools\/[\w./-]+\.(?:mjs|py|sh)\b/g)) assert.ok(fs.existsSync(path.join(ROOT, name)), `${page} names ${name}`);
+  }
+});
+
+test('docs: AGENTS.md lists every command', () => {
+  const {scripts} = JSON.parse(read(ROOT, 'package.json'));
+  const table = read(ROOT, 'AGENTS.md').split('## Commands')[1].split('\n## ')[0];
+  for (const name of Object.keys(scripts)) assert.ok(table.includes(`\`${name}\``) || table.includes(`npm ${name}`), `AGENTS.md does not list ${name}`);
 });
 
 test('docs: every npm command exists', () => {

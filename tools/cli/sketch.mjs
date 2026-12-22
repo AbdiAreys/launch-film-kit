@@ -3,11 +3,11 @@
 // the 4-across contact.jpg and contact.html a person picks from.
 import fs from 'node:fs';
 import path from 'node:path';
-import {spawnSync} from 'node:child_process';
-import {openBrowser, getCompositions, renderStill, selectComposition} from '@remotion/renderer';
-import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, die, rel} from './lib.mjs';
+import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, die, needDeps, rel} from './lib.mjs';
+import {contactSheet} from './media.mjs';
 import {bundleFilm} from './remotion.mjs';
-import {deviceFindings, materialFindings, parseDevices, parseLog, parseMaterial, strikes} from '../direct/direction.mjs';
+import {deviceFindings, materialFindings, parseDevices, parseMaterial, strikes} from '../direct/direction.mjs';
+import {brandOf} from '../direct/stages.mjs';
 import {contactHtml} from '../direct/sheet.mjs';
 
 const {values: o, positionals: p} = cli(
@@ -44,8 +44,7 @@ const materialText = readRequired('material.md');
 const devicesText = readRequired('devices.md');
 const averageText = readOptional(path.join(filmDir, 'average.md'));
 const logText = readOptional(path.join(ROOT, 'memory', 'devices.log'));
-const nameMatch = readText.match(/^\s*-\s*name:\s*(.+?)\s*$/m);
-const brand = nameMatch ? nameMatch[1].replace(/^(["'])([\s\S]*)\1$/, '$2').trim() || film : film;
+const brand = brandOf(readText, film);
 
 const material = parseMaterial(materialText);
 const devices = parseDevices(devicesText);
@@ -60,7 +59,7 @@ if (errorCount && !o.force) {
 }
 
 const struck = strikes(devices, averageText, logText, {firstThree: true, share: 0.5});
-const reasonOf = (id) => (struck instanceof Map ? struck.get(id) : struck?.[id]) ?? '';
+const reasonOf = (id) => struck.get(id) ?? '';
 
 const only = o.only ? o.only.split(',').map((s) => s.trim()).filter(Boolean) : null;
 if (only) {
@@ -74,13 +73,14 @@ const safeId = (s) => String(s).replace(/[^A-Za-z0-9-]/g, '-');
 const prefix = `${safeId(film)}-sketch-`;
 const compIdOf = (d) => `${prefix}${safeId(d.still)}`;
 
+needDeps();
+const {getCompositions, openBrowser, renderStill, selectComposition} = await import('@remotion/renderer');
 const serveUrl = await bundleFilm();
 const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
-let registeredIds = [];
 try {
-  const all = await getCompositions({serveUrl, puppeteerInstance: browser});
+  const all = await getCompositions(serveUrl, {puppeteerInstance: browser});
   const comps = new Map(all.filter((c) => c.id.startsWith(prefix)).map((c) => [c.id, c]));
-  registeredIds = [...comps.keys()].map((id) => id.slice(prefix.length));
+  const registeredIds = [...comps.keys()].map((id) => id.slice(prefix.length));
   const deviceStillIds = new Set(devices.map((d) => safeId(d.still)));
   const unregistered = devices.filter((d) => !comps.has(compIdOf(d)) && !reasonOf(d.id));
   const strays = registeredIds.filter((id) => !deviceStillIds.has(id));
@@ -144,22 +144,9 @@ const htmlFile = path.join(outDir, 'contact.html');
 fs.writeFileSync(htmlFile, html);
 
 if (sheetFiles.length) {
-  const cols = 4;
-  const rows = Math.ceil(sheetFiles.length / cols);
   const contact = path.join(outDir, 'contact.jpg');
-  const listFile = path.join(outDir, 'contact.txt');
-  fs.writeFileSync(listFile, sheetFiles.map((f) => `file '${f.replaceAll('\\', '/')}'\nduration 1\n`).join(''));
-  const r = spawnSync(
-    'ffmpeg',
-    ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-vf', `scale=${Math.floor(1920 / cols)}:-2,tile=${cols}x${rows}:padding=4`, '-frames:v', '1', '-q:v', '3', contact],
-    {stdio: 'inherit', windowsHide: true},
-  );
-  if (r.error?.code === 'ENOENT') console.log('ffmpeg is not installed, so contact.jpg was not built. Install ffmpeg, then run npm run doctor.');
-  else if (r.status !== 0) console.log('ffmpeg could not build contact.jpg.');
-  else {
-    console.log(`contact: ${rel(contact)}`);
-    fs.rmSync(listFile, {force: true});
-  }
+  const problem = contactSheet(sheetFiles, contact, 4);
+  console.log(problem ? `contact.jpg was not built: ${problem}` : `contact: ${rel(contact)}`);
 } else {
   console.log('No sketch stills exist yet, so contact.jpg was not built.');
 }

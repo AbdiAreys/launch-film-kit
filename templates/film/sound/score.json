@@ -2,21 +2,27 @@
  "about": __ABOUT_JSON__,
  "bpm": __BPM__, "bars": __BARS__, "seed": 1, "swing": 0.1, "kick": "kick",
 
- "chords": {"1-__BARS_M2__": "Dm9", "__BARS_M1__": "Bbmaj9", "__BARS__": "Dm9"},
- "voicings": {"Dm9": "D2 : F3 A3 C4 E4", "Bbmaj9": "Bb1 : F3 A3 C4 D4"},
+ "chords": __CHORDS_JSON__,
+ "voicings": {"G": "G1 : D4 G4 B4 D5", "D": "D2 : D4 F#4 A4 D5", "Em": "E1 : E4 G4 B4 E5", "C": "C2 : E4 G4 C5 E5"},
 
  "tracks": {
-  "kick": {"instrument": "kick", "gain": 1, "velocity": 0.74, "human": [1, 0.03], "sends": {"room": -30},
-   "play": {"3-__BARS_M2__": "X.....o...x....."}},
-  "piano": {"instrument": "felt-piano", "gain": -9, "velocity": 0.7, "human": [5, 0.05], "sends": {"room": -15, "plate": -18},
-   "play": {"1-2": ["@3/3 @2/3? @4/2? @3/3 @2/3? @1/2?", "@3/3 @2/3 @4/2 @3/2 @4/2 @2/2 @1/2"],
-            "3-__BARS_M2__": ["@1/3 ./1 @2/4 ./2 @3/6", "@1/3 ./1 @3/4 ./2 @2/6"]}},
-  "pad": {"instrument": "cello-pad", "gain": -19, "velocity": 0.8, "human": [0, 0], "width": 1, "duck": 4, "sends": {"plate": -14},
-   "play": {"1-__BARS__": "@/16"}}
+  "marimba": {"instrument": "marimba", "gain": 0.5, "pan": -0.12, "velocity": 0.74, "human": [5, 0.08], "widen": 0.35, "eq": ["hp 150", "high 3000 3"], "sends": {"studio": -13, "room": -19},
+   "play": {"1-__BARS_M1__": ["@4/2! @3/2 ./2 @2/2 @4/2! @3/2 @2/2 @3/2", "@3/2! @4/2 ./2 @2/2 @3/2! ./2 @4/2 @3/2"], "__BARS__": "[@2 @4]/8!~ ./8"}},
+  "pizzicato": {"instrument": "pizz-strings", "gain": -3, "pan": 0.26, "velocity": 0.74, "human": [7, 0.1], "widen": 0.5, "eq": ["hp 160", "high 3000 3"], "sends": {"studio": -12, "plate": -20},
+   "play": {"1-__BARS_M1__": ["./4 [@1 @2]/2! ./2 [@2 @3]/2 ./2 [@1 @2]/2! ./2"]}},
+  "upright": {"instrument": "upright", "gain": 1, "velocity": 0.78, "human": [5, 0.07], "drive": 4, "eq": ["hp 48", "low 95 -2.5", "bell 900 5 0.7"], "sends": {"studio": -16},
+   "play": {"3-__BARS_M1__": ["R/3! ./1 R/2 ./2 R/2! 5/2 R+/2 5/2", "R/2! ./2 R+/2 ./2 5/2! ./2 R/2 5/2"], "__BARS__": "R/12!~ ./4"}},
+  "kick": {"instrument": "kick", "gain": -5, "velocity": 0.8, "human": [2, 0.05], "eq": ["hp 50", "low 90 -3", "bell 1800 4 0.8"], "sends": {"studio": -20},
+   "play": {"3-__BARS_M2__": ["X...X.....x.X...", "X...X...X.X.X..."]}},
+  "claps": {"instrument": "clap", "gain": -8.5, "pan": 0.12, "velocity": 0.68, "human": [8, 0.2], "widen": 0.8, "sends": {"studio": -13, "room": -17},
+   "play": {"1-__BARS_M2__": ["....X.......X...", "....X.......X.xX"]}},
+  "shaker": {"instrument": "shaker", "gain": -12.5, "pan": 0.34, "velocity": 0.6, "human": [5, 0.14], "widen": 0.5, "sends": {"studio": -18},
+   "play": {"1-__BARS_M2__": "o.x.o.x.o.x.o.x."}},
+  "crash": {"instrument": "crash", "gain": -15, "pan": 0.2, "velocity": 0.68, "sends": {"room": -16},
+   "play": {"3": "X...............", "__BARS_M1__": "X..............."}}
  },
 
- "rides": [{"track": ["piano", "pad"], "what": "highpass", "points": [["1:1", 180], ["2:4", 180], ["3:1", 20]]},
-           {"track": "all", "what": "gain", "points": [["1:1", -7], ["2:4", -4], ["3:1", 0]]}],
- "stops": [{"at": "2:4.5", "until": "3:1", "tail": 0.1}, {"at": "end.land", "except": ["pad"]}],
- "master": {"lufs": -16, "glue": 2, "drive": 2}
+ "swells": [{"into": "3:1", "instrument": "drum-swell", "beats": 1, "gain": -17}, {"into": "__BARS_M1__:1", "instrument": "cymbal-swell", "beats": 2, "gain": -15}],
+ "stops": [{"at": "2:4.5", "until": "3:1", "tail": 0.06}],
+ "master": {"lufs": -15.5, "glue": 2, "eq": ["bell 240 -2.5 0.7", "bell 1200 2 0.6", "high 4000 3.5"], "drive": 2, "breathe": 2}
 }

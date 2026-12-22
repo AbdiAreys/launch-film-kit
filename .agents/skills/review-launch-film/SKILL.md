@@ -5,14 +5,15 @@ description: Critique a launch film like a blunt senior editor, with proof for e
 
 # Review the film
 
-Come to it fresh. If you built it, start a new agent with the reviewer brief in [docs/briefs.md](../../../docs/briefs.md) and give it no opinions.
+The standard is [the level](../../../docs/level.md). Come to it fresh. If you built it, start a new agent with the reviewer brief in [docs/briefs.md](../../../docs/briefs.md) and give it no opinions.
 
 ## 1. Measure
 
 ```sh
 npm run check -- <film> --picture   # the source: beats, missing things, sync
 npm run audit -- <film>             # the video: type too small or too brief, glitches, strobing, contrast, loudness
-npm run bar -- <film>               # picture and sound against the studied films; below the bar is not finished
+npm run bar -- <film>               # pace, colour and sound, in numbers; below the bar is not finished
+npm run smooth -- <film>            # every frame that jumps, every stretch that stands still
 npm run arc -- <film>               # the sound over time
 npm run motion -- <film>            # movement as stills: paths, speed, overshoot
 ```
@@ -21,7 +22,7 @@ Audit also takes any video file, so it works on a film from outside this repo.
 
 ## 2. Watch
 
-`npm run review -- <film>` has a model watch and listen against the study and the treatment. Use the engine that did NOT write the study. If you are Astra or Gemini with the film attached,
+`npm run review -- <film>` has a model watch and listen against the study and `brief.md`. Use the engine that did NOT write the study. If you are Astra or Gemini with the film attached,
 watch it yourself three times: once muted, once with your attention only on the sound, once for the cuts.
 
 ## 3. Ask these, in this order
@@ -29,15 +30,15 @@ watch it yourself three times: once muted, once with your attention only on the 
 1. **Muted, first five seconds:** what is the product and who is it for? If you cannot say, nothing else matters yet.
 2. Say the film's idea in one sentence. Is it about this product, or could a rival use it?
 3. Which single picture would you send to a friend? If there is none, the film is competent and will be forgotten.
-4. Where does it rest? Where does it get loud? If energy is even, cut or hold something.
+4. Where does it rest? Where does it get loud? Does the bass leave before the biggest change and come back on it?
 5. Where did you feel the film waiting, and where could you not read in time?
-6. Which shot would you cut first?
+6. Go second by second: what is new in each? Which section could advertise a different product? That one goes first.
 7. What looks like a template, like generated work, or like one particular reference?
 8. Where does a sound come early, late, twice, or not at all? Is there music under the first seconds, and does any line
    tick on every word?
 9. Which cuts jump? On a strip of 5 frames each side, name what carries across each cut (a position, a shape, a word,
    the speed of a move). A cut that carries nothing, or opens on empty ground, needs a join.
-10. Does any word fall, drop or bounce into place? None of the studied films does.
+10. Does any word fall, drop or bounce into place? Does anything pass over a line while it is being read? Look at the frames where the biggest thing is largest.
 11. Is it clean? Is every real thing a real photograph, or does something pretend to be a material? Cover the words: is there still a subject? Does each thing look like
     what it stands for, and can you read it before it leaves?
 12. Which sound is a hard literal knock? Would the music alone carry that landing better?

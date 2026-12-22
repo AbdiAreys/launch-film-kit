@@ -1,4 +1,7 @@
-# Craft: rendered objects, and twelve Blender set-ups
+# Craft: rendered objects, and thirteen Blender set-ups
+
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
+> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
 
 Only for a film whose owner asked for rendered 3D ([05-blender](05-blender.md) has the rules and the commands). Everything else is made of type, the product, photographs and flat motion: [craft-look](craft-look.md).
 
@@ -21,12 +24,14 @@ one place to another, or it explains how something works. Choose the job before 
 - **An object in a place needs a dark, tight contact shadow and a wide soft one.** An object on a page can float with none.
 - Characters and clay hold each pose for two or three frames while the camera moves on every frame.
 
-## Twelve set-ups
+## Thirteen set-ups
 
 Most real glass in launch films is faked with blur and gradients. Real refraction is slow to render, and clear glass mostly shows noise. Frost it.
 
 Sizes in metres. Light strength is relative to the key: set the key first, so that matte surfaces reach about 80% and highlights stay under 95%. Frames at 30 per second. The scenes and
 light directions were seen in the films. **The lens, size and strength numbers are our starting values, not measurements of those films.** Render one still, look, and change them.
+Set-ups 1, 2, 5 and 7 had a slow camera push or slide. It is recorded here because it was seen, not to be copied: in this kit the object or the light moves, or
+nothing does ([lessons](lessons.md#picture)).
 
 Each can be built with `tools/blender/common.py` (`cycles`, `area_light`, `sun_light`, `camera`, `project`, `run`) and `materials.py`. Build the light, then put **your** object in it.
 
@@ -86,6 +91,11 @@ True size, on a ground of its own colour or on white. Coated metal at roughness 
 A cutaway in matte pale blocks with believable contents. Colour of a surface comes from your data. `sun_light` with an angle of 1 degree, crossing in 120 to 150 frames. 85 mm from 35 degrees above, f/11, nearly still. Labels
 in Remotion on exported points.
 *Fails when* the drawn sun and the real shadow disagree. Drive both from one number.
+
+**13. The light that goes round the edge.** A mark on an end card that must hold still for its last seconds.
+Polished metal, lying flat, already at rest. One soft lamp, 3.4 x 1.3, 2.6 out and 1.3 up, so only the turned edge can see it. It goes once round in 36 frames, slow, fast, slow, dark at both ends. Hide it from diffuse
+rays (`visible_diffuse = False`) so the shadow does not move. Let it come home on the last event of the film.
+*Fails when* the lamp is high enough to cross the face, or small enough to be a dot.
 
 ## Before you call a 3D shot done
 

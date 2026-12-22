@@ -314,3 +314,27 @@ Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 | `switch-2.flac` | `51-ui-sound-effects-buttons-switches-and-clicks/UI_SFX_Set/switch7.wav` | CC0 1.0 |
 | `switch-3.flac` | `51-ui-sound-effects-buttons-switches-and-clicks/UI_SFX_Set/switch22.wav` | CC0 1.0 |
 | `switch-4.flac` | `51-ui-sound-effects-buttons-switches-and-clicks/UI_SFX_Set/switch26.wav` | CC0 1.0 |
+
+## FreePats: Spanish classical guitar
+
+https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/SpanishClassicalGuitar-SFZ+FLAC-20190618.7z, by roberto@zenvoid.org for the FreePats project.
+Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+| File | Source in the library | Licence |
+| --- | --- | --- |
+| `guitar-A2.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/A2.flac` | CC0 1.0 |
+| `guitar-A3.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/A3.flac` | CC0 1.0 |
+| `guitar-A4.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/A4.flac` | CC0 1.0 |
+| `guitar-B3.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/B3.flac` | CC0 1.0 |
+| `guitar-B4.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/B4.flac` | CC0 1.0 |
+| `guitar-C3.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/C3.flac` | CC0 1.0 |
+| `guitar-D3.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/D3.flac` | CC0 1.0 |
+| `guitar-D4.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/D4.flac` | CC0 1.0 |
+| `guitar-D5.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/D5.flac` | CC0 1.0 |
+| `guitar-E2.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/E2.flac` | CC0 1.0 |
+| `guitar-E3.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/E3.flac` | CC0 1.0 |
+| `guitar-E4.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/E4.flac` | CC0 1.0 |
+| `guitar-Fs4.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/F#4.flac` | CC0 1.0 |
+| `guitar-G2.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/G2.flac` | CC0 1.0 |
+| `guitar-G3.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/G3.flac` | CC0 1.0 |
+| `guitar-G4.flac` | `SpanishClassicalGuitar-SFZ+FLAC-20190618/samples/G4.flac` | CC0 1.0 |

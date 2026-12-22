@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {cutWindows, evenIndices, parseClock, parseFramesRange, resolveWindow, sheetFilename} from './windows.mjs';
+import {cutWindows, parseClock, parseFramesRange, resolveWindow} from './windows.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const timing = {
@@ -68,14 +68,6 @@ test('cutWindows gives 4 frames before to 8 after, clamped and unique', () => {
   ]);
   const end = cutWindows([89 / 30], 30, 90);
   assert.deepEqual([end[0].startFrame, end[0].endFrame], [85, 89]);
-});
-
-test('labels and even frame picks are safe and stable', () => {
-  assert.equal(sheetFilename(1, 'hook.land.2'), '01-hook.land.2.jpg');
-  assert.equal(sheetFilename(12, 'cut f 30'), '12-cut-f-30.jpg');
-  assert.deepEqual(evenIndices(12, 12), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
-  assert.deepEqual(evenIndices(30, 8), [0, 4, 8, 12, 17, 21, 25, 29]);
-  assert.deepEqual(evenIndices(3, 8), [0, 1, 2]);
 });
 
 test('real run: a box moving at constant speed gives a flat speed curve and no overshoot', (t) => {

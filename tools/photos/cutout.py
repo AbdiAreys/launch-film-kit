@@ -5,7 +5,7 @@ import sys
 import time
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 from rembg import new_session, remove
 
 model = sys.argv[1]

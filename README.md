@@ -96,17 +96,18 @@ A good cut says it by second five, with the sound off.
 
 | Creative decision | What it gets |
 | --- | --- |
-| What is the idea? | [Three pitches](.agents/skills/pitch-launch-film/SKILL.md) that differ in kind, each with one picture only your product could have. You choose |
-| What should it look like? | [One standard](docs/craft-world.md): plain ground, crisp type, real photographs, one device, lots of space. The idea, colours and letters are the agent's to invent |
+| What is the idea? | [A chain](docs/chains.md): one thing turns into the next until it is your mark. Written as one line, proved in eight moving seconds before anything else is built |
+| What if I only have a name? | [A brand set-up](docs/brand.md) first: one key picture, two or three colours, one typeface, and the mark in real places |
+| What should it look like? | [Real things in real places](docs/worlds.md): photographs, your product, textured objects somebody can name. Every film here has its own colours, letters and world |
 | Where do the pictures come from? | [Real photographs](docs/06-photos.md), searched, compared, cut out, graded as a family and credited |
 | How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
-| How does one shot become the next? | [Joins](docs/craft-edit.md) that carry a shape, a word or a speed across every cut. No crossfades |
+| How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and motion blur for flat scenes. No bare cuts, no crossfades |
 | Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |
 | What does it sound like? | [Music from the first frame and one sound for each visible change](.agents/skills/score-launch-film/SKILL.md), placed from the same frame numbers as the picture |
 | Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
-| Can it have 3D? | [If you ask](docs/05-blender.md). One object, lit like a photograph, approved as a still first |
+| Can it have 3D? | [Yes](docs/worlds.md), in Blender, on your own computer, when it makes a movement possible. Never a plain-coloured shape |
 
-There is no AI video here, no generated faces and nobody talking to camera. Water, cloth, paper and metal are never faked in code: if it is real, it is a photograph.
+There is no AI video here, no generated faces and nobody talking to camera. Nothing on screen is code either: a film shows what people will have, not how it works.
 
 ## See it work
 
@@ -116,11 +117,11 @@ npm run capture -- look https://acme.com --film acme
 npm run photos -- search kettle "copper kettle white background"
 npm run fonts -- suggest calm outdoors
 npm run studio                          # scrub it while the agent edits
-npm run bar -- acme                     # beside the studied films
+npm run stills -- acme every:4 --no-words --sheet 10   # do the pictures say it without the words?
 npm run master -- acme                  # native 4K60 and a phone copy
 ```
 
-Add `-- --help` to any command. [AGENTS.md](AGENTS.md) lists them all. [What's new](CHANGELOG.md).
+Add `-- --help` to any of these. [AGENTS.md](AGENTS.md) lists every command. [What's new](CHANGELOG.md).
 
 **Time.** The first film made this way took about 22 hours over several days, most of it in review. You bring the taste: choosing good references and saying "that looks cheap" is what makes the film good.
 

@@ -32,6 +32,8 @@ THE ARRANGEMENT (see films/hourfold/sound/score.json for a whole one)
       "velocity": 0.7,                  how hard it is played when a note does not say
       "tremolo": ["1/8", 0.3],          left-right movement: note length and depth
       "wow": 5,                         tape pitch drift, cents
+      "roll": 14,                       ms between the notes of a chord, in the order they are written: a strum. Written low
+                                        to high it is a down stroke, high to low an up stroke
       "play": {
         "3":    "F4/3 D5/3 C5/4 A4/2 C5/4",            one bar
         "4-7":  ["@/6 ./2 @/8", "@/3 @/13"],           bars 4 to 7 take these in turn
@@ -44,6 +46,7 @@ THE ARRANGEMENT (see films/hourfold/sound/score.json for a whole one)
   A bar is written one of two ways.
     Notes:  what/length, the length in 16ths (16 to a 4/4 bar; the lengths must fill the bar).
             F4  one note        [F3 A3 C4]  several        .  a rest
+            A2>Ab2  a note that slides to another, the way a bass player leans on a string
             @  the bar's chord  @1 @2 ...  its first, second ... voice     R  its bass note   R+ an octave up   5  a fifth up
             After the length:  !  loud   ?  soft   *0.4  this exact velocity   ~  let it ring past its length
     Grid:   one character for each equal part of the bar (16 characters are 16ths, 12 are triplet 8ths):
@@ -61,7 +64,7 @@ THE ARRANGEMENT (see films/hourfold/sound/score.json for a whole one)
                                         the reverb down, so the low end stays clean
 }
 
-  "anchors": {"3-4": "stack.stone.0"},  these bars are played as one block, moved so their first beat falls on the event:
+  "anchors": {"3-4": "find.lock"},  these bars are played as one block, moved so their first beat falls on the event:
                                         for a drop that belongs to a thing landing a few frames after the cut. Leave the
                                         end of the block empty, or the next bar starts on top of it
 
@@ -79,7 +82,7 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage, signal
 
-from audio import REPO, SR, band, db, decode, drive, encode, eq, hz, lin, loudness, midi, rms_env, rng_for
+from audio import REPO, SR, band, db, decode, drive, encode, eq, lin, loudness, midi, rms_env, rng_for
 
 SAMPLES = REPO / 'assets' / 'samples'
 GRID = {'X': 1.0, 'x': 0.74, 'o': 0.5, '-': 0.26}
@@ -87,6 +90,24 @@ VEL_RANGE = 26.0                                  # dB between the softest and t
 
 
 # ---------------------------------------------------------------- instruments
+class Slide(float):
+    """A note that starts at one pitch and ends at another."""
+
+    def __new__(cls, start, to):
+        n = super().__new__(cls, start)
+        n.to = float(to)
+        return n
+
+
+def bend(x, semitones, seconds):
+    """The recording's pitch moved by `semitones` while it sounds: it speaks first, the finger slides, and it stays."""
+    t = np.arange(len(x)) / SR
+    u = np.clip((t - min(0.2, seconds * 0.3)) / 0.13, 0, 1)            # a finger moves a hand's width in an eighth of a second
+    pos = np.cumsum(2 ** (semitones * u * u * (3 - 2 * u) / 12)) - 1
+    pos = pos[pos < len(x) - 1]
+    return np.stack([ndimage.map_coordinates(x[:, c], [pos], order=3, mode='nearest') for c in range(x.shape[1])], 1)
+
+
 class Samples:
     """The recordings in assets/samples, decoded once, every one levelled to the same loudness."""
 
@@ -201,6 +222,8 @@ class Player:
                 x = x * (np.sin(e * np.pi / 2) ** 2)[:, None]
             else:
                 x = self.bank.at_pitch(name, shift + cents)
+                if pitched and isinstance(note, Slide) and seconds:
+                    x = bend(x, note.to - note, seconds)
                 x = x[int(abs(self.rng.normal(0, 0.5)) * kit.get('slip', 0) / 1000 * SR):].copy()
                 if 'length' in layer:
                     x = x[:int(layer['length'] * 4 * SR)]
@@ -301,7 +324,10 @@ class Arrangement:
     def pitches(self, what, bar, step):
         out = []
         for w in what.strip('[]').split():
-            if w == '@':
+            if '>' in w:
+                a, b = w.split('>')
+                out.append(Slide(midi(a), midi(b)))
+            elif w == '@':
                 out += self.chord_at(bar, step)[1]
             elif re.fullmatch(r'@\d', w):
                 v = self.chord_at(bar, step)[1]
@@ -368,7 +394,7 @@ class Arrangement:
                 for step, length, pitches, vel, ring in self.parse(pats[i % len(pats)], bar, f'{name}, bar {bar}'):
                     at = (bar - 1) * self.bar + self.swung(step) * self.step
                     if pitches and 'octave' in t:
-                        pitches = [p + 12 * t['octave'] for p in pitches]
+                        pitches = [Slide(p + 12 * t['octave'], p.to + 12 * t['octave']) if isinstance(p, Slide) else p + 12 * t['octave'] for p in pitches]
                     add(at, None if length is None else length * self.step, pitches, vel, ring, moved=self.moved.get(bar, 0.0))
         for place, text in t.get('on', {}).items():
             for _, length, pitches, vel, ring in self.parse(text, 0, f'{name}, on {place}'):
@@ -549,7 +575,7 @@ class Renderer:
             chord = pitches or [None]
             for k, p in enumerate(chord):
                 y = who.note(p, length, vel * (1 if k in (0, len(chord) - 1) else 0.93), ring)
-                o = s + int(abs(rng.normal(0, t.get('strum', 3))) / 1000 * SR) * (k > 0)
+                o = s + int((abs(rng.normal(0, t.get('strum', 3))) * (k > 0) + k * t.get('roll', 0)) / 1000 * SR)
                 if p is not None and t.get('spread'):      # low notes to the left, high to the right, as at the keys
                     pan = np.clip((p - 64) / 24, -1, 1) * t['spread']
                     y = y * np.array([np.sqrt(1 - max(0, pan)), np.sqrt(1 + min(0, pan))])

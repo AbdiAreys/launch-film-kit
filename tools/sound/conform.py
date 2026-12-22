@@ -38,7 +38,7 @@ from pathlib import Path
 import numpy as np
 
 from analyze import analyse
-from audio import REPO, SR, db, decode, encode, eq, lin, loudness, rms_env
+from audio import REPO, SR, db, decode, encode, eq, lin, loudness
 
 EARLY, CROSS = 0.010, 0.008                       # cut this long before the downbeat, and cross over in this long
 DRIFT = 0.006                                     # neighbours stay one piece until they are this far off the film's bars

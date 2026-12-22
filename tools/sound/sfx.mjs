@@ -15,10 +15,11 @@
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {flags, spend} from './eleven.mjs';
-import {die, loadFilm, paths, rel} from './film.mjs';
+import {die, helpFor, loadFilm, paths, rel} from './film.mjs';
 
 const CREDITS_PER_SECOND = 40; // ElevenLabs' published price when a length is given (2026-12)
 
+helpFor(import.meta.url);
 const a = flags(process.argv.slice(2), {only: String, takes: Number, format: String, yes: Boolean, 'dry-run': Boolean});
 const film = await loadFilm(a._[0]);
 const p = paths(film.film);

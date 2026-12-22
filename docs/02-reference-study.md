@@ -20,7 +20,7 @@ mostly repeat each other:
 3. **Image and emotion:** photography, 3D or footage, and what the viewer feels.
 4. **Sound, or the direct rival:** the score and foley standard, or the launch film from your own category.
 
-Judge a reference by saves and likes per thousand views, not by views, which can be bought. Films from small teams are often the better teachers.
+Judge a reference by saves and likes per thousand views ([how](craft.md#where-this-comes-from-and-how-far-to-trust-it)), not by views, which can be bought. Films from small teams are often the better teachers.
 
 Use the best copy you can get. The tool warns when a file is under 1080p or 24 fps (a 12 fps rip times moves only to
 about 83 ms), but it cannot repair it. The references belong to other people: they and everything cut from them stay in
@@ -82,9 +82,7 @@ replies are in `out/<film>/study/<reference>/`.
 - **Trust the order, check the times.** In a study of 39 films, models described shots and captions well and placed some of them 0.1 to 0.4 s out.
 - **Never take tempo from a model.** The first film's notes carried guesses of 95 and 103 BPM for films measured at 84 and
   90. Models also give a different average shot length: 30-45% off on montage films.
-- **Descriptions, not opinions.** Ask for timestamps and facts. Strip any opinion about your own product before anything
-  downstream reads the analysis.
-- **Split the job.** One prompt about four films overflowed a deep-research run; clips of seconds do not.
+- **Descriptions, not opinions.** Ask for timestamps and facts.
 - **Sample fast.** Without an fps setting Gemini sees one frame a second, so a 0.4 s shot can be missed entirely. That is
   why clips are sent at up to 24 fps.
 - **The ending traces to a reference:** a hold, a cut to black or a fade, and how long.
@@ -93,6 +91,6 @@ replies are in `out/<film>/study/<reference>/`.
 ## Gate
 
 The comparison exists with a transition vocabulary whose every row has a timestamp (the tool checks and says so), every
-film's agreement score has been read, and the claims the treatment will lean on have been checked on frame sheets. The
-closing sections name what is unique to each film: the treatment must avoid those motifs. After a render, the same
+film's agreement score has been read, and the claims the plan will lean on have been checked on frame sheets. The
+closing sections name what is unique to each film: the plan must avoid those motifs. After a render, the same
 tool watches your film against this standard: see `08-review-loop.md` (`npm run review -- <film>`).

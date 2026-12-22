@@ -49,6 +49,7 @@
     "pick": "node tools/cli/pick.mjs",
     "direct": "node tools/cli/direct.mjs",
     "pace": "node tools/cli/pace.mjs",
+    "smooth": "node tools/cli/smooth.mjs",
     "master": "node tools/cli/master.mjs",
     "test": "node --test \"tests/**/*.test.mjs\" \"tools/**/*.test.mjs\"",
     "typecheck": "node tools/cli/scan.mjs && tsc --noEmit"

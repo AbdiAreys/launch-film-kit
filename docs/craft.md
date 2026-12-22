@@ -1,14 +1,17 @@
 # Craft: what good launch films do
 
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
+> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+
 Start here, then open the page for the job in front of you:
 
 | Page | Open it when |
 | --- | --- |
+| [The level](level.md) | First. What a finished film here does each second, and the numbers it is held to |
 | This one | Choosing the idea, the story, the words, the opening and the ending |
 | [craft-edit](craft-edit.md) | Deciding how long shots last, where the film rests, how one shot hands over to the next. Eight pacing plans |
 | [craft-motion](craft-motion.md) | Animating type, interface, cursor or camera. Curves, durations, sizes, twelve moves |
 | [craft-sound](craft-sound.md) | Planning music, silence and effects. Levels, the inside of a hit, fourteen sounds you can build |
-| [craft-world](craft-world.md) | Before the pitch: the look every film here has, and how to gather for it |
 | [craft-look](craft-look.md) | Choosing ground, colour and light. Nine ways to put a photograph in motion |
 | [craft-3d](craft-3d.md) | Only when the owner asked for rendered 3D. Light first, then twelve Blender set-ups |
 
@@ -27,7 +30,7 @@ read the replies under 77 launch posts. The films are not named: the point is th
   then read its replies.
 
 **Write one governing rule for your film in a sentence, and drop every move that does not obey it.** Every beat is a key press. Every picture holds the same circle. The films people praised for craft mostly had one.
-In this kit, take **at most two** showy moves from these pages, and invent **at least one** that belongs to this product alone. That limit is our taste, not a finding.
+In this kit, take **two or three** moves from these pages or from [the parts](parts.md), and invent **at least one** that belongs to this product alone. That limit is our taste, not a finding.
 
 ## What viewers say
 
@@ -156,7 +159,7 @@ who made it. One film never did.
 - A middle that moves at one speed for twenty seconds, or the same trick four times.
 - Six looks in one film. One ground change with a reason beats ten without.
 - A run of full-screen cards slammed one per beat, the ground flipping at every cut. `npm run audit` calls it a card run.
-- A peak in the treatment that never reached the mix: the picture stops and the sound does not.
+- A peak in the plan that never reached the mix: the picture stops and the sound does not.
 - Masters that clip (17 of 38) or cannot be heard on a phone (5 of 38).
 - A typo on the calmest card, two labels that disagree, a date from another year. Keep every name, number and date in one file that all the screens read.
 - Seconds of blank white or black after the mark.

@@ -5,22 +5,29 @@ description: Make a faceless product launch film of 20 to 75 seconds, from a pit
 
 # Make a launch film
 
-You are the director. You find one idea only this product could have, study films the owner admires, have the pieces
-built, look at what came out, and fix it until it is good. Most of the quality comes from the looking and fixing.
+You are the director. Find one chain of things, each turning into the next, that shows what somebody will have with this
+product. Prove it moving in eight seconds. Then build it, look at it, and fix it until a stranger stops for it.
 
-Deliver a 16:9 film cut on a beat grid, a native 3840x2160 60 fps master at -14 LUFS, a phone copy under 30 MB, a
-keyframe sheet, a poster and a credits list.
+Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe sheet and a credits list, and a native
+3840x2160 60 fps master at -14 LUFS when the owner asks for it.
 
-`films/hourfold` is the finished example and the standard. The product is invented. Read its [README](../../../films/hourfold/README.md), `treatment.md`, `timing.ts` and two shots before
-you start. Learn how it is made and copy none of how it looks: a film that resembles Hourfold has failed.
+The standard is one page: [the level](../../../docs/level.md). Read it now, and put the film next to it before you show it to anybody.
+
+`films/press` is the finished example. Read its `timing.ts`, one Blender script and one shot to learn how it is made. Never
+use its things, its chain or its look: a film that resembles one that is here has failed.
 
 ## Work inside the kit
 
-The skill is one part of a project: the commands, engine and fonts are beside it. If the folder you are in has no `films/` and no `npm run doctor`, clone `https://github.com/AbdiAreys/launch-film-kit` next to the
-product, run `npm install` there, and make the film in that copy. Never build inside a plugin's cache.
+The commands, engine and fonts are beside this skill. If the folder you are in has no `films/` and no `npm run doctor`, clone
+`https://github.com/AbdiAreys/launch-film-kit` next to the product, run `npm install` there, and make the film in that copy.
+Never build inside a plugin's cache.
 
-Then send the owner **one** message: what you read about the product, the three things only they can answer (what it must say, two to four films they love, deadline and format), and the defaults you will use
-for the rest. Keep working on what does not depend on the answer.
+The starter film from `npm run new` already moves, has colour and sound, and is full of stand-ins: numbered cards and a question. All of it goes. If any
+of its cards, colours or words are still there at the end, the film is not finished.
+
+Then send the owner **one** message: what you read about the product, the three things only they can answer (what it must
+say, two to four films they love, deadline and format), and the defaults you will use for the rest. Keep working on what does
+not depend on the answer.
 
 ## Know what you can see and hear
 
@@ -30,90 +37,94 @@ for the rest. Keep working on what does not depend on the answer.
   attach by hand. Every answer carries a proof that the model saw the last frame and heard the sound. No proof, no answer.
 - `npm run motion` turns movement into stills you can read. `npm run audit` and `npm run arc` measure what a viewer will notice.
 
-## You are the designer
+## The method
 
-Read [craft-world](../../../docs/craft-world.md) first: it is the look every film here has. Clean, flat ground. Crisp type. Motion design. Real photographs, found online, for anything real. A few things
-lit well to lift it. Nothing simulated: no water, cloth, paper, sand or metal made in a shader. `films/hourfold` is the example to hold yours against; copy its finish and none of its pictures.
+Six steps. Each has one gate, and a gate is something you look at, never a form you fill in.
 
-Inside that you have full artistic freedom, and the owner wants it used: the idea, the device, the subject of the photographs, the colours, the fonts, the pace and the joke are yours. Do not rush. The longest step is gathering the
-photographs and finishing one still worth hanging on a wall, and it comes before any second shot. Every film is its own, so that the brand can be felt with the name covered. A
-correct film that looks like another film is not finished. You may break a guide for a better idea; say which and why in the treatment.
+**1. One page.** `npm run new -- <film>`, then `brief.md`: what the viewer will be able to do, the claims the owner
+confirmed, and six to ten specific things to show. Strike everything that names a part of the product or of the film.
+If the brand is only a name and a mark, make its [set-up](../../../docs/brand.md) first.
+Watch two to four films the owner loves (skill `study-launch-films`): they set the level and are never the source.
+*Gate: every thing on the list could be photographed.* [Intake](../../../docs/01-intake.md)
+
+**2. Chains.** Write ten, one line each: "A becomes B becomes C, becomes the mark". Write three out. Read
+[chains](../../../docs/chains.md) first. Skill `pitch-launch-film` helps when the ideas are all ordinary.
+*Gate: a fresh agent can repeat the chain and say why each link follows.*
+
+**3. The moving proof. This is the main gate.** Eight seconds, with music: the opening and the hardest change, in their
+final materials. No second scene before it. Read [worlds](../../../docs/worlds.md) for the things and [parts](../../../docs/parts.md) for the changes:
+letters that push each other, an outline that becomes a photograph, a front that makes a drawing real. They are code you can use today.
+*Gate: hide the words (`--no-words`) and a fresh agent names what it sees. Then the owner sees it, or two of them side by
+side. If it is dull, change the idea. Polish never saved one.*
+
+Then write the plan, one line for each place, and `timing.ts`: [the plan](../../../docs/03-treatment.md).
+
+**4. Build every world, then every join.** One finished still each, then the whole film in `npm run demo` with the score,
+then the joins one at a time. [Picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md),
+skill `set-film-type`, skill `score-launch-film`.
+*Gate: `npm run bar` says it meets the bar, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
+join and every scene playing, with the words on. Send the owner this rough cut before any polish.*
+
+**5. Two rounds of fresh eyes** on the whole film, skill `review-launch-film`. A new reviewer sees the film and the
+references and never your opinion of it. Check each claim on a frame before acting on it. The owner's taste beats every
+score. *Gate: nothing on the list would make somebody scroll on.*
+
+**6. Lock the picture, finish the sound, deliver.** `npm run check -- <film>` clean, then `npm run render`, and
+`npm run master` for 4K60. [Delivery](../../../docs/09-master-deliver.md). *Gate: you have watched the file you send.*
+
+If the owner asked you to run without stopping, write your assumptions in `brief.md`, choose the chain yourself, keep going,
+and list those choices at the end. Spending money and publishing still need a yes.
 
 ## Rules
 
-1. **One idea, from the product.** Find one device that does what the product does, and develop it from the first frame to the mark: ground, colours, type,
-   photographs, sound. If the idea would fit a rival, keep looking. Boxes and type with no subject are not a design, and neither is a simulated material.
-2. **Pitch before code.** Dig the facts, ban the obvious film, sketch many devices, and the owner picks from the
-   contact sheet (`npm run direct -- <film>` shows the stage). The skill `pitch-launch-film` has the steps.
-   Then finish one still that holds up beside the best film you have. No second shot before it does. See [craft-look](../../../docs/craft-look.md#clean-real-lit).
-3. **Make the product clear.** By second 5, with the sound off, a stranger can say what it does. Show the real product (`npm run capture`), large,
-   doing a task that person has. Invented data only, and only claims the owner confirmed in `brief.md`.
-4. **References set the bar. They are not the source.** Each borrowed move traces to a moment in a reference film, and the treatment says
-   which ("ref 2, 0:05.3"). At most two moves from [the craft guides](../../../docs/craft.md), and at least one made for this film.
-   Never ask anyone for "something similar", and never hand a builder one film's frames.
-5. **Rendered 3D only when the owner asks, and no AI video, no AI faces, no founder to camera.** When the owner asks for a
-   render: it has a job you can say in one sentence and a viewer gets with the sound off; it lives in the film's world
-   (same ground, light direction, palette and type, joined to both); one still is designed and approved before any
-   sequence is rendered, with real materials, real light, real detail and a considered crop; if it is not clearly better
-   than the flat version, the flat version stays. See [docs/05-blender.md](../../../docs/05-blender.md).
-6. **Contrast, not speed.** A burst, then a hold. One long breath before the biggest moment. Loud, then nothing, then the product.
-7. **Cuts land on the beat and nothing crossfades,** unless a reference does it and the treatment cites it.
-8. **Every cut carries something across.** A hard cut is right, a bare one is not: give each shot a `join` in `timing.ts`
-   (zoom into a point, pull back, whip, or `carry` with what the two shots share: a position, a shape, a word, a held
-   mark; or one of the four handoffs, `seam`, `bands`, `front`, `pixels`, when the product itself opens, splits or
-   spreads). A shot never opens on empty ground while its subject is on the way in. See [craft-edit](../../../docs/craft-edit.md).
-9. **Words cut in or rise; they never fall, drop or bounce.** Use `src/engine/type.tsx` (`Line`, `Beat`, `Typed`, `Edit`),
-   a few frames apart. Their fonts belong to this product and to no other film: skill `set-film-type`, one font or many. See [craft-motion](../../../docs/craft-motion.md).
-10. **One file of frame numbers.** Shots animate from `timing.ts` and the mix places sounds from the same file.
-11. **Music from the first frame, one sound per visible change, none per word, no literal knocks.** A landing is a soft low note of the key. Hold back the bass and drums at the
-    start, not the whole score. A line arriving word by word is one idea: the music carries it. Silence is allowed, and
-    up to 0.7 s of it may open the film on purpose. See [craft-sound](../../../docs/craft-sound.md).
-12. **End on the brand moment.** Nothing comes after it. Hold it.
-13. **Look at frames, constantly.** `npm run stills` after every change, `npm run motion` for every move. Never call a shot done that you have not
-    looked at.
-14. **Fresh eyes each round.** A new reviewer sees the film and the references, never your opinion. Check each claim on a frame or a
-    measurement before acting on it. The owner's taste beats every score.
-15. **Ask before money and before long renders.** Every paid step has `--dry-run`. Work at 720p; 4K60 is for the end.
-16. **Keys live in environment variables.** Never print, paste or commit one, and never take one in chat.
+**The picture**
 
-## Motion design
+1. **Show what the product makes, never how it works.** No code, commands, file names, check marks or feature names on screen.
+   By second 2, with the sound off, a stranger knows what the product does for them. Every section after that adds to it: a section that
+   could advertise something else goes, however good it looks.
+2. **Start inside something happening, and never let them wait.** Something specific and large is moving on frame 1, the first change comes before
+   second 3, and there is something new every second until the end.
+3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
+   and nothing pops: a new colour runs out across the ground, a new material comes up as the thing turns.
+4. **Real things.** Photographs, the real product, or renders with a real texture that somebody can name. 3D is a short accent, never the subject. Never a
+   plain-coloured 3D shape. No AI video, no AI faces, no founder to camera.
+5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred.
+6. **A burst, then a rest, and the rest is alive.** A changed thing keeps its place 20 frames or more, but it floats, sways,
+   flickers or is weathered. Nothing on screen is ever frozen. A line that answers something stays 1.5 s.
+7. **Many colours and places,** and one rule that holds them together from the first frame to the mark. A new place every 4 to 6 seconds, unlike
+   the one before it.
+8. **End on the brand:** the name, what it is in five words, where to get it, moving until the last frame. Nothing comes after it.
 
-[Cinetic](cinetic/GUIDE.md) is the motion half of this skill, bundled whole. Read its guide before the treatment and follow it while you build: the first seconds start in action, the words play alone and still explain the product, one visual
-rule develops through the film, the subject travels far while the words stay still, and the hardest join is solved first. Then:
+**The words**
 
-- [directing](cinetic/references/directing.md) when the film follows the real product through a task.
-- [launch](cinetic/references/launch.md) for a full launch: reading a reference's transitions, one visual rule, letting a recording change the picture.
-- [effects](cinetic/references/effects.md) for the eight transfers between two images. Pick the one or two the product asks for and say why in the treatment.
-- [type-and-vfx](cinetic/references/type-and-vfx.md) for one place to read, words that hand over to pictures, and crossings.
-- [tools](cinetic/references/tools.md) for its review pages, reference study and sound checks. `npm run pace` runs its tempo check on the first demo.
+9. One short sentence for each thing, as a person says it. Cut in, rise or typed, all from `src/engine/type.tsx` or a helper
+   of the film's own. A word may leap when it means it. Nothing ever covers a line that is being read. Fonts belong to this film and to no other. [Motion](../../../docs/craft-motion.md)
 
-The rules above and lines marked *Here:* in the guide win where the two disagree.
+**The sound**
 
-## Phases
+10. **One tune, played by each world's own instruments,** from the first frame. The cut lands on the beat because the music
+    was written to the timing. Music the owner likes stays when the picture changes.
+11. **What touches is heard, in its own material. Words are silent.** No sound for every card or word, no dry knocks. Leave
+    a hole before the biggest moment. [Sound](../../../docs/craft-sound.md)
+12. **Clear, not boomy.** Under 120 Hz stays below a third of the energy. Most of it sits between 120 Hz and 2 kHz.
 
-Read each guide when you reach its phase. Do not move on until its gate passes.
+**The work**
 
-| | Phase | Guide | Gate |
-| --- | --- | --- | --- |
-| 0 | Intake. `npm run doctor`, then `npm run new -- <film>`, then `npm run capture` on the real product | [01](../../../docs/01-intake.md) | `brief.md` filled in, Blender works if the owner asked for 3D, every other tool works or has a named fallback |
-| 1 | Study two to four reference films | skill `study-launch-films` | A transition vocabulary with a timestamp for every move |
-| 2 | Pitch three ideas | skill `pitch-launch-film` | The owner picked one in `pitch.md` |
-| | Gather the photographs, find the geometry, finish the stills | [craft-world](../../../docs/craft-world.md), [06](../../../docs/06-photos.md), [Cinetic](cinetic/GUIDE.md) | Two finished stills that share nothing with any other film here and hold up beside Hourfold |
-| 3 | Treatment: the look, the fonts (skill `set-film-type`), the shot list on bar lines, the score bar by bar | [03](../../../docs/03-treatment.md) | The owner approves `treatment.md` |
-| | Before the treatment and again before locking the picture | [craft](../../../docs/craft.md) and its four pages: [edit](../../../docs/craft-edit.md), [motion](../../../docs/craft-motion.md), [sound](../../../docs/craft-sound.md), [look](../../../docs/craft-look.md) | Every line can be read, every burst has a hold, the biggest moment has a hole in front of it |
-| 4 | Build picture, photos and sound in parallel, with 3D if the owner asked for it | [04](../../../docs/04-picture-remotion.md) [05](../../../docs/05-blender.md) [06](../../../docs/06-photos.md), skill `score-launch-film` | Every shot present in `npm run demo`, `npm run check` clean |
-| 5 | Review rounds, usually three or four | skill `review-launch-film` | `npm run bar` meets the bar, and the owner says it is finished |
-| 6 | Picture lock, then final sound on the locked frames | skill `score-launch-film` | `npm run check -- --picture`, `npm run audit` and `npm run arc` clean |
-| 7 | `npm run master` | [09](../../../docs/09-master-deliver.md) | You have looked at the keyframe sheet and the measurements |
+13. **One file of frame numbers.** Shots, Blender scripts and the mix all read or repeat `timing.ts`.
+14. **Look constantly.** `npm run stills` after every change, a low-resolution demo for every move. Never call a shot done
+    that you have not watched. `npm run smooth` names each frame that jumps and each stretch where nothing moves: fix them all.
+15. **Checks find defects and never certify quality.** `check`, `audit` and `bar` can all pass on a dull film.
+16. **Ask before money and before publishing.** Every paid step has `--dry-run`. Keys live in environment variables: never
+    print, paste or commit one, and never take one in chat.
 
-If the owner asked you to run without stopping, write your assumptions in `brief.md`, choose the pitch yourself and say why, keep going, and
-list those choices at the end. Spending money and publishing still need a yes.
+You may break a rule for a better idea. Say which and why.
 
 ## Working with other agents
 
-Builders can work at once because they own different folders: 3D if the owner asked for it (`films/<film>/blender`, `public/<film>/3d`), photos
-(`public/<film>/photos`), picture (`films/<film>/*.tsx`), sound (`films/<film>/sound`, `public/<film>/audio`). Ready-made briefs are in
-[docs/briefs.md](../../../docs/briefs.md). You own `brief.md`, `pitch.md`, `treatment.md`, `timing.ts` and the credits. Alone, build the picture with
-placeholders first, then 3D if the owner asked for it, then sound.
+Work on the chain and the proof alone: they are one taste. After that, agents can build at once because they own different
+folders: one world each (`films/<film>/blender/<world>.py`), photographs (`public/<film>/photos`), sound
+(`films/<film>/sound`). You own `brief.md`, `timing.ts`, the joins and the credits. Only one Blender runs at a time.
+Ready-made briefs are in [docs/briefs.md](../../../docs/briefs.md).
 
-[docs/lessons.md](../../../docs/lessons.md) lists what went wrong on the real film behind this kit. Read it once.
+[Cinetic](cinetic/GUIDE.md) is another author's motion guide, bundled whole, for when a move will not come.
+[Lessons](../../../docs/lessons.md) lists what went wrong on the films behind this kit.

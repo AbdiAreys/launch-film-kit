@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// node tools/study/study.mjs <film> ref1.mp4 ref2.mp4 ref3.mp4 ref4.mp4 [--engine gemini|astra|antigravity|app] [--model id] [--fps 24] [--clip 8]
-//                            [--only name] [--dry-run] [--resume] [--fresh] [--resolution low|medium|high] [--thinking level]
+// npm run study -- <film> ref1.mp4 ref2.mp4 ref3.mp4 ref4.mp4 [options]; --help lists them.
 // Measures each reference, has a video model watch and listen to it, checks the model against the measurements, compares the films,
 // and writes films/<film>/reference-analysis.md. Raw material goes to out/<film>/study/ (never committed).
 import fs from 'node:fs';
@@ -8,10 +7,10 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {costOf, estimateStudy, fmtTokens, fmtUsd} from './cost.mjs';
 import {createEngine, DEFAULT_MODELS, normalizeEngineName, pickEngine, scrub} from './gemini.mjs';
-import {ensureDir, fmtTime, probe, slug, writeText} from './lib.mjs';
+import {ensureDir, probe, slug, writeText} from './lib.mjs';
 import {detectCuts, shotStats} from './measure.mjs';
 import {planClips} from './clips.mjs';
-import {Fatal, factsText, fillPrompt, getReply, movesText, processFilm, renderFilmSection, rowsWithoutTimestamp, sideBySide, relLink, demote} from './pipeline.mjs';
+import {Fatal, factsText, fillPrompt, getReply, movesText, processFilm, renderFilmSection, rowsWithoutTimestamp, sideBySide, demote} from './pipeline.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -35,8 +34,24 @@ const WHY_FOUR =
   'Four references is the recommended number: one for pace (cut rhythm and shot length), one for type and interface, one for image and emotion, and one for sound or the direct rival in your category. Fewer leave gaps in the comparison; more repeat each other.';
 
 function usage() {
-  console.log('usage: node tools/study/study.mjs <film> ref1.mp4 ref2.mp4 ref3.mp4 ref4.mp4 [--engine gemini|astra|antigravity|app] [--model id] [--fps 24] [--clip 8] [--only name] [--dry-run] [--resume] [--fresh] [--blind]');
-  console.log('\n' + WHY_FOUR);
+  console.log(`npm run study -- <film> ref1.mp4 ref2.mp4 ref3.mp4 ref4.mp4 [options]
+
+Measures each reference, has a video model watch and listen to it, checks the model against the measurements, compares
+the films, and writes films/<film>/reference-analysis.md. It prints what the calls will cost before making any.
+
+  --engine NAME      gemini, astra, antigravity or app (default: from the keys you have set, else app)
+  --model ID         another model for that engine
+  --fps N            frames a second the model sees, at most 24 (default 24)
+  --clip N           seconds per clip, 2 to 60 (default 8; 30 with --engine app)
+  --only NAME        one reference, by its file name without the extension
+  --resolution R     low, medium or high (default medium)
+  --thinking LEVEL   how long the model thinks (default medium)
+  --blind            leave the measured cuts out of the prompt, so the model has to find them
+  --dry-run          measure and print the estimate; call nothing
+  --resume           carry on where the last run stopped (this is also what happens without it)
+  --fresh            ask everything again
+
+${WHY_FOUR}`);
 }
 
 function printEstimate(est, engineName, model, say) {

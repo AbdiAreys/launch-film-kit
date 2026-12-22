@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Chains](docs/chains.md) and [worlds](docs/worlds.md): the kit's method is now one thing turning into the next, in real places, instead of a device on plain ground.
+- [Brand](docs/brand.md): a one-page set-up for a product that has only a name and a mark.
+- [The level](docs/level.md): what a finished film does second by second, and the numbers it is held to. `npm run bar` now measures how fast a film starts,
+  how long you wait for something new, how much colour and how many places it has. `**Energy:** calm` in `brief.md` is for a quiet film.
+- [Parts](docs/parts.md): the moves of the example film as shared code. Letters that take any width and push each other, one outline becoming another,
+  moving fronts, words as windows, a film showing its own shots.
+- `npm run fonts -- stretch` turns any words into letters that can be redrawn at every width and weight. `npm run photos -- outline` finds the outline of a cut-out photograph.
+- A new starter film: it moves on frame 1, changes place and colour every bar and has a real tune. `npm run check` fails a film that still shows its stand-ins.
+- `films/press`, a 38-second film about the kit made this way. It is the example the skills point to.
+- `npm run stills -- <film> --no-words` hides all type, to see whether the pictures say anything on their own.
+- `npm run smooth` finds every frame that jumps and every stretch where nothing moves.
+- [`Shutter`](src/engine/Shutter.tsx): real motion blur for the fast stretches of a flat scene.
+- `npm run check` warns when code, a command or a file name is on screen, unless `brief.md` says the viewers write code.
+- The sampler has a classical guitar (FreePats, public domain), and `roll` strums a chord.
 - A direction engine that finds the film's idea before anything is built. [The method](docs/direct.md): dig sourced facts, have another model write the obvious film so it is banned, write many "X is also Y" ideas, sketch one still each, and a person picks from a contact sheet. `npm run direct`, `npm run sketch` and `npm run pick`. Abstract and product films use the same steps; a dial says how much of the film shows the product working.
 - [Moves](docs/moves.md): the eight ways people found the idea in 41 studied launch films.
 - `npm run audit` measures a film's fixed region (from `score.md` or `--invariant`) across every cut. A film whose fixed thing holds may flip its ground at every cut; one whose fixed thing breaks fails.
@@ -13,16 +27,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `memory/devices.log`: every idea a film picks is struck for later films.
 - `| cut: <reason>` on a line of `devices.md` strikes an idea before anyone draws it, and the contact sheet keeps the reason.
 - `npm run photos` and `npm run fonts` work for a film that only has a `direction/` folder, so sketches use real photos and type.
+- The sampler can slide between notes, and has vibraphone, upright bass and brushed drums.
 
 ### Changed
 
-- The pitch skill now runs the direction engine instead of asking for three ideas.
-
+- The treatment and pitch files are gone. The plan is one page, `brief.md`, and `timing.ts` ([how](docs/03-treatment.md)).
+- `npm run new` starts at 120 BPM and 36 seconds, and takes 150.
+- A steady bass or level is advice in `npm run bar`, not a failure.
+- The make-launch-film skill is six steps, and its main gate is eight finished seconds in motion instead of an approved still.
+- Rendered 3D no longer waits for the owner to ask. It has to be textured, nameable and make a movement possible.
+- Effects that imitate a material are a warning, not an error: the test is a photograph of the real thing beside it.
+- The pitch skill collects things and writes chains. The direction engine stays as the route for films about a name or a mood.
+- No slow pushes, pulls or drifts of the frame. The camera goes somewhere and lands, or it stands still ([why](docs/lessons.md#picture)).
+- Every command answers `--help`, and a wrong film, shot, frame or flag gets a plain sentence instead of a stack trace. `npm run stills` asks which film when there are several.
+- [AGENTS.md](AGENTS.md) is shorter and lists every command. Rules that were told in several guides are told in one.
+- Transparent 3D sequences pack faster.
 - No more runs of full-screen number cards that flip the ground every beat. [The craft rules](docs/craft.md#showing-the-product) say one number, or numbers inside the picture that proves them, and `npm run audit` warns on a card run.
 
 ### Fixed
 
 - `npm run photos -- bw` and `credits` stop on a film name they do not know. They used to write into the only film there was.
+- `npm run review`, `audit`, `bar`, `pace` and `motion` look at the newest render of a film, including the 1080p one. `review` never found `demo.mp4`.
+- `npm run capture` works for a film that only has a `direction/` folder.
+- `edgecheck.py` and `prepare.py` run with `uv run`, as the photo guide says.
+- The guides used shot names and an old frame grid from a film that is no longer here.
 - The docs said Hourfold is 24 photographs. It is 24 hours of sky cut from 22 photographs.
 
 ## [0.2.0] - 2026-12-19
@@ -33,7 +61,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Hourfold, the finished example, with a page that follows it second by second.
 - [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md) v3, the motion design skill by Leonxlnx, bundled whole and fitted to this kit.
-- [The standard](docs/craft-world.md) every film is held to, and [nine ways to put a photograph in motion](docs/craft-look.md#nine-ways-to-put-a-photograph-in-motion).
+- [Nine ways to put a photograph in motion](docs/craft-look.md#nine-ways-to-put-a-photograph-in-motion).
 - Film type: a catalogue of open fonts, a shortlist by feeling, your real words in each, and as many fonts as the film has voices.
 - `npm run bar` and `npm run pace`, which hold a film beside the studied ones.
 - A Claude Code plugin.

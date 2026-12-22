@@ -1,7 +1,7 @@
 # Launch Film Kit
 
-Everything needed to make a product launch film on one computer: motion design in Remotion, type, the real product on screen, real photographs, a score and foley locked to the picture, tools that measure what
-a viewer will notice, and the process that makes it good. This file is the map. The standard is [Hourfold](films/hourfold/README.md): look at `docs/media/hourfold.jpg` before anything else.
+Make a product launch film on one computer: motion design in Remotion, real photographs, the real product on screen, a
+score and foley locked to the picture. This file is the map; the skills hold the method.
 
 ## Start here
 
@@ -10,86 +10,62 @@ a viewer will notice, and the process that makes it good. This file is the map. 
 | Make, finish or re-cut a launch film | [make-launch-film](.agents/skills/make-launch-film/SKILL.md), the director. It calls the others |
 | Break down a reference film | [study-launch-films](.agents/skills/study-launch-films/SKILL.md) |
 | Find the idea | [pitch-launch-film](.agents/skills/pitch-launch-film/SKILL.md) |
+| Choose or fix the type | [set-film-type](.agents/skills/set-film-type/SKILL.md) |
 | Make or fix the sound | [score-launch-film](.agents/skills/score-launch-film/SKILL.md) |
 | Say what is wrong with a film | [review-launch-film](.agents/skills/review-launch-film/SKILL.md) |
-| Design motion: an effect, a transition, words that hand over to pictures, a slow stretch | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), inside make-launch-film |
+| Design a move, a transition or a slow stretch | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), another author's work, bundled whole. Where it and this kit disagree, the kit's rules win |
 
-Cinetic is another author's work (MIT), bundled whole with a few lines added. It is how films here move. Where it and this kit's rules disagree, the rules win. Four of its effects
-are already joins in `timing.ts`, and one is `Ink` in `src/engine/`.
+## What every film here keeps to
 
-## Design it. Do not fill it in
+All of it is in the [make-launch-film rules](.agents/skills/make-launch-film/SKILL.md#rules). The six that matter most:
 
-Every film here has one look: clean, flat ground, crisp type, motion design, real photographs found online for anything real, and a few things lit well. Never simulate a material.
-
-Inside that you have full artistic freedom, and using it is the job. Each film is its own: its idea, its device, its photographs, its colours, its type, its sound, its ending. Gather the
-assets it needs. Take your time over the photographs and the first still; a rushed film looks like every other one. Cover the name, and the brand should still be felt. Start with
-[craft-world](docs/craft-world.md).
-
-## What you can perceive
-
-The kit is built for GPT-6.3 Astra (ChatGPT, Codex) and Gemini, the models that watch and hear video. Any other agent can drive it: it sees stills, hears
-nothing, and asks one of those two through `npm run watch`. Never describe motion or sound you have not perceived or measured. Even a watching model is often wrong about
-cuts, sizes, beats and levels, so measure before you act on what it says.
-
-## 3D is opt-in
-
-Rendered 3D goes in only when the owner asks for it. The default film is type, the real product on screen, photographs
-and flat motion graphics. Never add a render to fill a slot, show off a tool or stand in for an idea that a drawing, a
-photo or the product says better. When the owner does ask for one:
-1. It has a job you can say in one sentence, and a viewer gets it with the sound off.
-2. It lives in the film's world: same ground, light direction, palette and type as the shots around it, joined to both.
-3. One still is designed and approved by the owner before any sequence is rendered: real materials, real light, real
-   detail, a considered crop. Plain primitives with a flat colour are a sketch, not a shot.
-4. If it is not clearly better than the flat version, the flat version stays.
+- **Show what people will have, never how the product works.** No code, commands or feature names on screen.
+- **Reach [the level](docs/level.md).** Moving on frame 1, what it does by second 2, something new every second, strong colour, no bare
+  cuts. It has numbers, and `npm run bar` checks them.
+- **Write a chain, not a list.** One specific thing visibly turns into the next, until it is the mark: [chains](docs/chains.md).
+- **Real things in real places.** Photographs, the real product, textured renders somebody can name. Never a plain-coloured
+  3D shape, never AI video or AI faces: [worlds](docs/worlds.md).
+- **Prove it moving first.** Eight finished seconds with music, words hidden, shown to somebody who was told nothing.
+- **Never describe motion or sound you have not perceived or measured.** GPT-6.3 Astra and Gemini watch and hear video.
+  Every other model sees stills and hears nothing: ask one of those two through `npm run watch`, and measure before you act
+  on what they say.
 
 ## Files
 
 | Path | What is there |
 | --- | --- |
-| `films/<film>/` | One film: `brief.md`, `pitch.md`, `treatment.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `ui/`, `blender/`, `sound/`. `index.ts` registers it; there is no list to edit |
-| `films/hourfold/` | The finished example, and the standard. An invented product. Learn the method, never reuse its look |
+| `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
+| `films/press/` | The finished example, about this kit. Learn how it is made, never reuse its look |
+| `films/hourfold/` | An older example, for an invented product: one device on plain ground |
 | `public/<film>/` | What the film loads: `photos/`, `captures/` (the real product), `audio/`, `fonts/`; `3d/` and `textures/` only with rendered 3D |
-| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots |
+| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, and the [parts](docs/parts.md) |
 | `templates/film/` | What `npm run new` copies |
-| `tools/` | `cli/` (the npm commands), `study/`, `audit/`, `motion/`, `capture/`, `blender/`, `photos/`, `sound/` |
-| `docs/` | One guide per phase; [craft](docs/craft.md) with pages on [edit](docs/craft-edit.md), [motion](docs/craft-motion.md), [sound](docs/craft-sound.md), [look](docs/craft-look.md), [the standard](docs/craft-world.md) and, for owners who ask, [3D](docs/craft-3d.md); agent briefs; lessons |
-| `references/` | Other people's films, on this machine only. Git ignores it |
-| `out/` | Everything generated. Never committed |
+| `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
+| `memory/` | The devices earlier films used and what owners picked, so no film repeats one |
+| `docs/` | [The level](docs/level.md), [chains](docs/chains.md), [worlds](docs/worlds.md) and [parts](docs/parts.md) first, and [brand](docs/brand.md) when there is only a name. Then a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
+| `references/`, `out/` | Other people's films, and everything generated. Never committed |
 
 ## Commands
 
-Add `-- --help` to any of them.
+`npm run <command> -- --help` says what each one takes.
 
 | | |
 | --- | --- |
 | Start | `doctor` `new` `capture` |
 | Learn | `study` `watch` |
-| Build | `studio` `stills` `textures` `3d` `photos` `beats` `sound` `demo` |
-| Judge | `check` `bar` `pace` `audit` `motion` `arc` `review` |
+| Find the idea | `direct` `sketch` `pick` |
+| Build | `studio` `stills` `photos` `fonts` `beats` `sound` `demo`, and with rendered 3D `textures` `3d` |
+| Judge | `check` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
 | Finish | `render` `master` |
-
-## Rules for the film
-
-The full list is in [make-launch-film](.agents/skills/make-launch-film/SKILL.md). Some are checked by `npm run check`
-because films here broke them:
-
-- **The bar is the studied films, in picture and in sound.** Every film is measured against them with `npm run bar` and
-  looked at beside them before the owner sees it. Passing the checks is not the bar. A film below it is not finished.
-- **Clean, and nothing simulated.** Anything real is a photograph with a credit. No water, cloth, paper, sand, metal or film grain made in code.
-- **No two films alike.** Different photographs, device, voice font, way of arriving and ending. Two films that could swap frames means one of them is not designed yet.
-- **Music from the first frame.** Hold back the bass and drums, not the whole score. More than 0.7 s of silence at the
-  start fails the check.
-- **No sound on every word.** A line is one idea and the music carries it. A cue on a run of events a few frames apart is
-  flagged.
-- **Every cut carries something across:** a position, a shape, a word, the speed of a move. Each shot after the first
-  declares its `join` in `timing.ts`. And words cut in or rise; they never fall or bounce.
+| The kit itself | `assets` (what each film has in `public/`) `typecheck`, and `npm test` |
 
 ## Rules for code
 
 - `npm run check -- <film>`, `npm test` and `npm run typecheck` pass before you call anything done.
 - Frame numbers live in `timing.ts` only. Text on screen that appears in two places comes from one constant.
-- A shot is a pure function of the frame: no `Math.random`, `Date`, timers or CSS transitions. Use `rand()` from `src/engine/motion.ts`.
-- Choose fonts with the skill `set-film-type`: one or many, each with a reason in `fonts.json`. Load them with `filmFonts`, never from a web address.
-- Measure text with `useWidths`; it waits for the fonts. Never guess a width.
+- A shot is a pure function of the frame: no `Math.random`, `Date`, timers or CSS transitions. Use `rand()` from
+  `src/engine/motion.ts`.
+- Load fonts with `filmFonts`, never from a web address. Measure text with `useWidths`, which waits for them; never guess
+  a width.
 - Every photo, font, sample and 3D asset that is not yours gets a line in `CREDITS.md`.
 - No key in a file, a log or a commit. Paid steps show their cost with `--dry-run` and wait for a yes.

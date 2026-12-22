@@ -1,0 +1,128 @@
+# Parts: moves you can build on
+
+The moves in [the example film](../films/press/README.md) that kept working, as shared code with no look. Each one is a way for *your*
+thing to act. Pick the ones your chain asks for: two or three in a film, never the same one twice, and always with your own
+colours, letters and pictures. A film that uses them the way the example does is a copy.
+
+| Part | Use it when | File |
+| --- | --- | --- |
+| [Letters that take the room they are given](#letters-that-take-the-room-they-are-given) | the name or the claim can act out what it says | `stretch.ts` |
+| [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
+| [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
+| [A front that makes it real](#a-front-that-makes-it-real) | the flat version becomes the photograph or the product | `Reveal.tsx` |
+| [Letters as windows](#letters-as-windows) | one word has to carry a moving picture | `stretch.ts` |
+| [The film shows its own shots](#the-film-shows-its-own-shots) | the product makes things, and you want them all at once | `Reveal.tsx` |
+| [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
+| [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
+
+## Letters that take the room they are given
+
+Real letters from a variable font, redrawn at any width and weight, so a word fills any box and its strokes stay true. Nothing
+is scaled. The word can swell, be pulled, get tall by getting narrow, or make room for the next one.
+
+```sh
+npm run fonts -- stretch acme "Everything these letters say."
+```
+
+```tsx
+import {type StretchFont, letterPath, share} from '../../../src/engine/stretch';
+import letters from '../letters.json';
+const FONT = letters as StretchFont;
+
+// each letter's share of the line; the one that is plucked takes room and the others give it up
+const word = 'acme';
+const parts = share([...word].map((_, i) => 1 + 2 * pluck(f, E.land + 3 * i)), 60, W - 120);
+<svg width={W} height={H}>
+  {[...word].map((ch, i) => (
+    <path key={i} fill={C.ink} d={letterPath(FONT, ch, {x: parts[i].at + 8, y: 200, w: parts[i].size - 16, h: 680}, 500 + 400 * pluck(f, E.land + 3 * i))} />
+  ))}
+</svg>
+```
+
+- `of` is how tall the box is in font units: `FONT.cap` for capitals, so they fill it. Leave it out when there is lower case.
+- A box wider than twice its height turns an l or an i into a block. Make the word narrower as it gets taller.
+- It is for a word somebody should remember, not for sentences to read.
+
+## Things that push each other
+
+`share(parts, from, length)` splits a length by weight, in order. Give a new row a weight that grows from 0 and it gets in by
+pushing the others; let one go to 0 and it is squeezed out flat. The frame is full on every frame, there is no cut, and nothing
+needs a position. Rows in a frame, columns in a row, cards on a wall, bars in a chart that become the next picture.
+
+```tsx
+const rows = share([1 - gone(20), ramp(f, 16, 26, ease.inOut), ramp(f, 40, 50, ease.inOut)], 0, H);
+```
+
+Give each row its own ground and letter colour. This is how a film gets a lot of colour without a cut.
+
+## One outline becomes another
+
+`along(points, n)` gives any line the same number of points, `morph(from, to, turn)` moves one to the other, `outline(points)` draws
+it. The change can run along the shape, from its top down, because `turn` is asked for each point.
+
+```sh
+npm run photos -- outline acme kettle      # a cut-out photograph's outline -> films/acme/kettle.outline.json
+```
+
+```tsx
+const [from, to] = [along(letterPoints(FONT, 'O', box, 700), 140), kettle.all as Point[]];
+<path d={outline(morph(from, to, (u) => ramp(f, 30 + 8 * u, 42 + 8 * u, ease.inOut)))} fill={C.ink} />
+```
+
+- **Start both at the same place and go the same way round,** or the shape turns inside out. `all` starts at the highest point and runs
+  clockwise; `left` and `right` go down each side, which is easier when the shapes stand on something.
+- Choose shapes that already agree: a peaked letter and a mountain, a round one and a plate. Then only the edge changes.
+- Holes close to a point while it happens. Add one flat shade on the side away from the light just before the photograph
+  comes: a flat shape that waits for its picture looks unfinished.
+
+## A front that makes it real
+
+`<Reveal p={0..1}>` brings its children in behind a moving edge (`straight`, `chevron`, `slant`, `roll`) from any side, with bands of flat
+colour running ahead. The two pictures are lined up first, so what the edge passes over is the same thing made real: a drawing
+and the photograph, a wireframe and the product, summer and winter.
+
+```tsx
+<Drawing />
+<Reveal p={ramp(f, E.real, E.real + 20)} shape="slant" from="left" slope={0.3} bands={[C.hot, C.sun]}>
+  <Photo name="kettle" w={W} h={H} />
+</Reveal>
+```
+
+Take the slope of the edge from something in the picture, such as the side of the letter or the angle of the mark. Use two bands at most, in colours of the shot before.
+
+## Letters as windows
+
+A word is the biggest shape you have, so let the shot play inside it: put the letters' paths in a clip-path over the moving picture,
+on a flat ground.
+
+```tsx
+const word = [...'films'].map((ch, i) => letterPath(FONT, ch, {x: parts[i].at + 8, y: 60, w: parts[i].size - 16, h: 460}, 900)).join('');
+<AbsoluteFill style={{clipPath: `path(evenodd, '${word}')`}}><Shot3D name="can" i={f * 2} /></AbsoluteFill>
+```
+
+Heavy letters, one short word, and a picture with strong colour that moves inside them. If the picture is grey the word is lost.
+
+## The film shows its own shots
+
+`<Live Shot={Kettle} at={40 + f} w={592} />` is a whole shot, small, playing. When the product makes things, end on all of
+them at work: a row of cards where each is drawn, then filmed, then scored. It is the strongest proof there is, because
+the viewer has just seen each one full size. Show the parts moving, never a wall of still pictures. Pick frames with one clear thing in them.
+
+## Played like strings
+
+`pluck(f, at)` goes from 0 to 1 and dies away; `swell(f, at)` passes by. Give each letter, bar or card its own `at`, three frames
+after the last one, and add it to a size or a weight. The row is played instead of appearing. In the score, give the instrument the same
+frames (`on` in `score.json`), so the notes are what the picture plucks.
+
+A small wave that never stops (`Math.sin` with a place in the row as its phase) keeps a word alive while it is being read.
+
+## An open shutter
+
+`<Shutter when={[[36, 50]]}>` draws the fast stretches as a camera would. Put it round every flat shot in which something crosses more
+than about 3% of the frame in one frame. Without it fast flat motion stutters, and beside a rendered shot it looks like a slide.
+
+## What none of them replace
+
+- Something real to look at. These are for the changes. The things are photographs, your product, or renders with a
+  real texture ([worlds](worlds.md)).
+- A reason. "The A is the mountain" works because the next thing is a mountain.

@@ -467,7 +467,7 @@ def world_slate(sc, obs, look):
     g.bump(g.math("MAXIMUM", ledge, 0.46), 14)
     g.bump(g.mul(g.noise(3.2, 6, 0.7), g.flip(pool)), 0.9)
     g.bump(g.mul(g.noise(3.2, 6, 0.7), g.flip(pool)), 0.6, into="Coat Normal")
-    bed = assign(plane((3, 3), loc=(0, 0.6, floor)), g.mat)
+    assign(plane((3, 3), loc=(0, 0.6, floor)), g.mat)
     rng = np.random.default_rng(6)
     shells = [inflate_egg(k) for k in range(5)]
     for k in range(60):  # smaller stones around, out of focus, never in front of the mark
@@ -671,7 +671,7 @@ def world_paper(sc, obs, look):
     step = 0.0021
     rings = contours(obs, [0.010, 0.026, 0.046, 0.070, 0.098], wander=0.006, seed=5)
     box = np.array([(0.5, 0.4), (-0.5, 0.4), (-0.5, -0.4), (0.5, -0.4)])
-    floor = assign(plane((1.2, 1.0), loc=(0, 0.001, 0), rot=(math.radians(90), 0, 0)), paper("floor", shade(ground, 0.74), grain=2.2))
+    assign(plane((1.2, 1.0), loc=(0, 0.001, 0), rot=(math.radians(90), 0, 0)), paper("floor", shade(ground, 0.74), grain=2.2))
     for i, r in enumerate(rings):
         sheet(f"ground {i}", [box, r], -step * (i + 0.5), shade(ground, 0.80 + 0.055 * i), 100 + 7 * i)
     for i, o in enumerate(obs):

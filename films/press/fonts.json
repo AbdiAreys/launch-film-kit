@@ -1,0 +1,99 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "voice: a plain, friendly note. name: tall and narrow, like the peak it stands behind. detail: a climbing app's own small print.",
+      "family": "Bricolage Grotesque",
+      "kind": "grotesk",
+      "id": "bricolage-grotesque",
+      "package": "@fontsource-variable/bricolage-grotesque",
+      "version": "5.3.2",
+      "license": "OFL-1.1",
+      "ascent": 0.93,
+      "descent": 0.27,
+      "files": [
+        {
+          "file": "bricolage-grotesque-latin-opsz-normal.woff2",
+          "style": "normal",
+          "weight": "200 800",
+          "sha256": "c85c2f55d133d94342abacbf91eaff0c57422b626e2f62c34bdd45b3c19c16a5"
+        }
+      ]
+    },
+    "name": {
+      "why": "voice: a plain, friendly note. name: tall and narrow, like the peak it stands behind. detail: a climbing app's own small print.",
+      "family": "Anton",
+      "kind": "condensed",
+      "id": "anton",
+      "package": "@fontsource/anton",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.1763,
+      "descent": 0.3291,
+      "files": [
+        {
+          "file": "anton-latin-400-normal.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "d0fa07ff63dd60cbc0e2f58e29c802dca2a5ae0276c999f59c6111ab7bbaec3b"
+        }
+      ]
+    },
+    "detail": {
+      "why": "voice: a plain, friendly note. name: tall and narrow, like the peak it stands behind. detail: a climbing app's own small print.",
+      "family": "Instrument Sans",
+      "kind": "grotesk",
+      "id": "instrument-sans",
+      "package": "@fontsource-variable/instrument-sans",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.97,
+      "descent": 0.25,
+      "files": [
+        {
+          "file": "instrument-sans-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ]
+    },
+    "hand": {
+      "why": "hand: whoever is directing scribbles on the storyboard.",
+      "family": "Covered By Your Grace",
+      "kind": "handwriting",
+      "id": "covered-by-your-grace",
+      "package": "@fontsource/covered-by-your-grace",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.9717,
+      "descent": 0.375,
+      "files": [
+        {
+          "file": "covered-by-your-grace-latin-400-normal.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "d2e1a521cf22027d0bb0651f2e6fff548320c18482dd8d52bc4e785563136050"
+        }
+      ]
+    },
+    "slab": {
+      "why": "slab: a poster outside a concert.",
+      "family": "Alfa Slab One",
+      "kind": "slab",
+      "id": "alfa-slab-one",
+      "package": "@fontsource/alfa-slab-one",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.036,
+      "descent": 0.333,
+      "files": [
+        {
+          "file": "alfa-slab-one-latin-400-normal.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "48a110c7fda81f9921a6437e1a813dcea56df5a9f52f778c7b2f2151e36e4f2c"
+        }
+      ]
+    }
+  }
+}

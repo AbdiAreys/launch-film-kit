@@ -1,0 +1,333 @@
+{
+ "about": "Foley: a thing is heard when it touches something, in the material it is made of. Words make no sound.",
+ "space": "studio",
+ "bed": {
+  "lufs": -15.5
+ },
+ "bus": {
+  "glue": 1.2,
+  "drive": 1.5
+ },
+ "cues": [
+  {
+   "on": "soda.land",
+   "play": "splat",
+   "level": -8,
+   "room": -15,
+   "class": "hero",
+   "pan": 0.2
+  },
+  {
+   "on": "soda.flip",
+   "play": "turnover",
+   "level": -15,
+   "room": -15,
+   "class": "secondary",
+   "pan": 0.2
+  },
+  {
+   "on": "soda.press",
+   "play": "press",
+   "level": -7,
+   "room": -15,
+   "class": "hero",
+   "pan": 0.15
+  },
+  {
+   "on": "soda.up",
+   "play": "release",
+   "level": -15,
+   "room": -15,
+   "class": "secondary",
+   "pan": 0.15
+  },
+  {
+   "on": "soda.fan.4",
+   "play": "wedge",
+   "level": -13,
+   "room": -15,
+   "class": "secondary",
+   "pan": 0.0,
+   "why": "the six wedges close into a whole melon: one sound for all of them"
+  },
+  {
+   "on": "soda.pop",
+   "play": "lid",
+   "level": -10,
+   "room": -12,
+   "class": "hero"
+  },
+  {
+   "on": "soda.stand",
+   "play": "tin",
+   "level": -14,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "soda.tab",
+   "play": "crack",
+   "level": -7,
+   "room": -13,
+   "class": "hero"
+  },
+  {
+   "on": "soda.dive",
+   "play": "plunge",
+   "level": -12,
+   "room": -14,
+   "class": "secondary",
+   "offset_ms": 0
+  },
+  {
+   "on": "climb.zoom",
+   "play": "rush",
+   "level": -15,
+   "room": -17,
+   "class": "secondary"
+  },
+  {
+   "on": "climb.app",
+   "play": "slide",
+   "level": -15,
+   "room": -17,
+   "class": "secondary",
+   "pan": 0.2
+  },
+  {
+   "on": "climb.route.*",
+   "play": "choose",
+   "level": -14,
+   "room": -18,
+   "class": "secondary",
+   "pan": -0.45
+  },
+  {
+   "on": "climb.tight",
+   "play": "wind-up",
+   "level": -13,
+   "room": -15,
+   "class": "hero"
+  },
+  {
+   "on": "song.split",
+   "play": "part",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "song.up",
+   "play": "throw",
+   "level": -13,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "soda.whip.0",
+   "play": "spin",
+   "level": -15,
+   "room": -17,
+   "class": "secondary",
+   "pan": 0.1
+  },
+  {
+   "on": "soda.whip.1",
+   "play": "spin",
+   "level": -15,
+   "room": -17,
+   "class": "secondary",
+   "pan": 0.1
+  },
+  {
+   "on": "soda.whip.2",
+   "play": "spin",
+   "level": -15,
+   "room": -17,
+   "class": "secondary",
+   "pan": 0.1
+  },
+  {
+   "on": "soda.whip.3",
+   "play": "spin",
+   "level": -15,
+   "room": -17,
+   "class": "secondary",
+   "pan": 0.1
+  },
+  {
+   "on": "soda.hits.0",
+   "play": "fizz",
+   "level": -10,
+   "room": -14,
+   "class": "hero"
+  },
+  {
+   "on": "soda.hits.1",
+   "play": "pour",
+   "level": -10,
+   "room": -14,
+   "class": "hero"
+  },
+  {
+   "on": "soda.hits.2",
+   "play": "fizz",
+   "level": -10,
+   "room": -14,
+   "class": "hero"
+  },
+  {
+   "on": "soda.crane",
+   "play": "fizz",
+   "level": -12,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "soda.down",
+   "play": "splat",
+   "level": -12,
+   "room": -15,
+   "class": "secondary",
+   "pan": 0.2
+  },
+  {
+   "on": "marks.land.0",
+   "play": "m-shell",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "marks.land.1",
+   "play": "splat",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "marks.land.2",
+   "play": "m-canvas",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "marks.land.3",
+   "play": "m-rock",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "marks.land.4",
+   "play": "m-sea",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "marks.land.5",
+   "play": "m-feather",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "marks.land.6",
+   "play": "m-balloon",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "marks.land.7",
+   "play": "m-sand",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "kit.open",
+   "play": "m-last",
+   "level": -8,
+   "room": -15,
+   "class": "hero"
+  },
+  {
+   "on": "kit.draw",
+   "play": "scribble",
+   "level": -13,
+   "room": -15,
+   "class": "secondary",
+   "pan": -0.15
+  },
+  {
+   "on": "kit.film",
+   "play": "pour",
+   "level": -15,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "kit.close",
+   "play": "press",
+   "level": -9,
+   "room": -15,
+   "class": "hero"
+  },
+  {
+   "on": "font.name",
+   "play": "part",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "font.tall",
+   "play": "stretch",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  },
+  {
+   "on": "font.loud",
+   "play": "press",
+   "level": -7,
+   "room": -13,
+   "class": "hero"
+  },
+  {
+   "on": "font.push",
+   "play": "through",
+   "level": -13,
+   "room": -15,
+   "class": "secondary"
+  }
+ ],
+ "silent": {
+  "soda.fan.0": "the marimba plays each wedge; the melon closing is heard once",
+  "soda.fan.1": "the marimba plays each wedge; the melon closing is heard once",
+  "soda.fan.2": "the marimba plays each wedge; the melon closing is heard once",
+  "soda.fan.3": "the marimba plays each wedge; the melon closing is heard once",
+  "climb.name": "the strings lift it",
+  "climb.start": "the run up the scale is the climb",
+  "climb.top": "the crash is the summit",
+  "climb.twang": "the guitar plays it",
+  "song.rise": "the camera",
+  "song.strum.*": "the guitar plays every one",
+  "song.pick.*": "the guitar plays every one",
+  "kit.ask": "words make no sound",
+  "kit.score": "the band plays it",
+  "name.turn": "the band plays it",
+  "name.name": "a name that is said is not typed",
+  "name.line": "words make no sound",
+  "name.url": "words make no sound",
+  "font.pluck": "the strings pluck every letter",
+  "font.taller": "the low strings pull it",
+  "font.drum.*": "the drums play the letters",
+  "font.dance": "the crash is the band's",
+  "font.through": "the push is heard once, at its end",
+  "font.peak": "the strings lift it"
+ }
+}

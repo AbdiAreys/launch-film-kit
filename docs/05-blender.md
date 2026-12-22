@@ -1,21 +1,18 @@
 # 3D: Blender shots
 
-Rendered 3D goes in only when the owner asks for it. The default film is type, the real product on screen, photographs
-and flat motion graphics. When the owner does ask for one:
-1. It has a job you can say in one sentence, and a viewer gets it with the sound off.
-2. It lives in the film's world: same ground, light direction, palette and type as the shots around it, joined to both.
-3. One still is designed and approved by the owner before any sequence is rendered: real materials, real light, real
-   detail, a considered crop. Plain primitives with a flat colour are a sketch, not a shot.
-4. If it is not clearly better than the flat version, the flat version stays.
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
+> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
 
-When a film has rendered 3D, Blender gives it its physical moments: the product as an object, the "engine" metaphor, a mascot in
-materials. It costs nothing and runs headless. Each shot is one Python script on a shared harness. It renders a PNG sequence that
+What to render, how to light it and what makes it look real is in [worlds](worlds.md). This page is the harness.
+
+Blender gives a film its physical moments: the product as an object, the "engine" metaphor, a mascot in materials. It costs
+nothing and runs headless. Each shot is one Python script on a shared harness. It renders a PNG sequence that
 Remotion plays, plus a JSON side file of pixel positions that Remotion pins overlays to.
 
 ## What you need before starting
 
 - Blender 4.2 or newer (`npm run doctor` finds it; set `BLENDER` if it does not).
-- The treatment's list of Blender shots, and `timing.ts` with their events.
+- The plan's list of Blender shots, and `timing.ts` with their events.
 - The brand's hex colours. UI textures are optional on day one: a missing texture draws a placeholder and prints a
   warning, so render the shot, then render it again when `npm run textures -- <id>` has made the real one.
 
@@ -46,11 +43,13 @@ Environment variables: `LF_OUT` (where renders go), `LF_TEX` (where textures are
    npm run 3d -- <id> object --still 48 --quick
    ```
 
-2. **Start from a light.** [craft-3d](craft-3d.md) has twelve set-ups with lights, lens and what ruins each. **Build with real materials.** Roughness, a little sheen, subsurface for soft things. Light like the references: one
-   key area light, a large fill, a gobo for window light, depth of field where a reference has it. Use `mark.py` to
-   lift the brand's own SVG to 3D, so the mark is the real mark.
-3. **Animate in Python,** with the easing helpers or a frame handler. Keep motion slow and settled. Pushes stay small,
-   5 to 7%. Stop the motion early and pass `hold=` to `run()`: the still frames are rendered once and copied.
+2. **Start from a light.** [craft-3d](craft-3d.md) has thirteen set-ups with lights, lens and what ruins each. Light like the
+   references: one key area light, a large fill, a gobo for window light, depth of field where a reference has it. **Then
+   build with real materials:** roughness, a little sheen, subsurface for soft things. Use `mark.py` to lift the brand's own
+   SVG to 3D, so the mark is the real mark.
+3. **Animate in Python,** with the easing helpers or a frame handler. Move the object or the light, and
+   let it come to rest. The camera stands still or goes somewhere and lands; it never creeps ([lessons](lessons.md#picture)).
+   Stop the motion early and pass `hold=` to `run()`: the still frames are rendered once and copied.
 4. **Write side files.** Pass `side=fn` to `run()`. For every frame, return the projected pixel positions of anything
    Remotion overlays: card corners, a sphere's centre and radius, a bounding box (`project`, `bbox`). `common.py`
    writes `<shot>.json` next to the frames.
@@ -100,8 +99,8 @@ estimate a shot, multiply seconds a frame by its frame count, and by 2 for 4K60.
 - **No GPU, or a Mac.** Blender falls back to the CPU, or to Metal on a Mac. The first film has no timings for either.
   Render one 1080p frame of your heaviest shot, multiply, and decide how many 3D shots you can afford. Fewer samples
   and fewer, shorter shots are the levers. Do not fake a 3D shot with flat layers: cut it and give its time to type.
-- **Nothing else on the GPU.** A game took one shot from about 20 s to 40 to 250 s a frame. If the GPU sits at its
-  thermal limit, turn CPU boost off on mains power (`01-intake.md`).
+- **Nothing else on the GPU,** and a machine that is not holding itself back: [01-intake](01-intake.md#4-prepare-the-machine-now-not-at-2-am)
+  has the settings and what each one cost.
 - **Samples.** 64 to 96 for most shots, 128 for macro depth of field. The denoiser does the rest.
 - **Cloud GPUs.** An A100 has no ray-tracing cores and free notebook runtimes often hand out a CPU or a T4. Check what
   you got before you plan around it.
@@ -118,10 +117,3 @@ estimate a shot, multiply seconds a frame by its frame count, and by 2 for 4K60.
 
 Every Blender shot in `timing.ts` has a packed sequence in `public/<id>/3d/` with the right frame count
 (`npm run check` verifies it), a contact sheet you have looked at, and a side file wherever an overlay is pinned.
-
-## Common mistakes
-
-- Timing from the treatment's words instead of `events()`.
-- Guessing an overlay's position instead of writing a side file.
-- Starting `--hi` before the picture is locked.
-- Rendering a sequence before looking at one still.

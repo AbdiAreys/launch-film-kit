@@ -2,7 +2,7 @@ import {assets} from '../../src/engine/assets';
 import {filmFonts} from '../../src/engine/fonts';
 import fonts from './fonts.json';
 
-// __NAME__'s look. Colours and type live here and nowhere else; treatment.md says what each one is for. Replace all of it.
+// __NAME__'s look. Colours and type live here and nowhere else. Replace all of it.
 
 export const NAME = __NAME_JSON__;
 export const W = 1920;
@@ -14,6 +14,9 @@ export const C = {
   accent: '#2A52FF',
   quiet: '#8B8F94',
 };
+
+/** A ground and the ink that goes on it, one pair for each place in the film. Placeholders: take yours from your things and your brand. */
+export const PAIRS: readonly (readonly [string, string])[] = [['#FF5A1F', '#2B0A1E'], ['#FFD21F', '#1B2AD0'], ['#1F6BFF', '#FFF4E0'], ['#0FA37F', '#FFF4E0'], ['#FF8FC6', '#B80F2E'], ['#FFF4E0', '#15171A']];
 
 // These two are placeholders. Choose __NAME__'s own with the skill set-film-type: npm run fonts -- use __ID__ voice=<font>.
 // A font of any other name in fonts.json is here as F.<name>.

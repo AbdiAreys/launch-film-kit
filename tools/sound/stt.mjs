@@ -4,8 +4,9 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {basename} from 'node:path';
 import {flags, spend} from './eleven.mjs';
-import {die} from './film.mjs';
+import {die, helpFor} from './film.mjs';
 
+helpFor(import.meta.url);
 const a = flags(process.argv.slice(2), {yes: Boolean, 'dry-run': Boolean});
 const file = a._[0] ?? die('Say which audio file');
 if (!existsSync(file)) die(`No such file: ${file}`);

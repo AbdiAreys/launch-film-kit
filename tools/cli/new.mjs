@@ -1,4 +1,4 @@
-// npm run new -- <id> [--name "Product"] [--bpm 100] [--bars 21]: copies templates/film to films/<id> and fills in the
+// npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 18]: copies templates/film to films/<id> and fills in the
 // name, the tempo and the length. The copy is a bare film that renders at once; everything in it is meant to be replaced.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,17 +10,18 @@ const TEXT = /\.(ts|tsx|md|json|txt)$/;
 /** The words that fill the template's __TOKENS__. Throws an Error with a plain sentence when the choice cannot work. */
 export const tokens = ({id, name, bpm, bars}) => {
   if (!/^[a-z][a-z0-9-]{0,30}$/.test(id ?? '')) throw new Error(`"${id ?? ''}" is not a usable film name. Use lower-case letters, digits and dashes, starting with a letter (for example: northwind).`);
-  if (!Number.isFinite(bpm) || bpm < 60 || bpm > 180) throw new Error(`${bpm} BPM is not a tempo this kit can use. Pick 90, 100, 112.5 or 120: the beat must be a whole number of frames at 30 fps.`);
+  if (!Number.isFinite(bpm) || bpm < 60 || bpm > 180) throw new Error(`${bpm} BPM is not a tempo this kit can use. Pick 90, 100, 112.5, 120 or 150: the beat must be a whole number of frames at 30 fps.`);
   const beat = (30 * 60) / bpm;
-  if (!Number.isInteger(beat)) throw new Error(`${bpm} BPM gives a beat of ${beat.toFixed(2)} frames at 30 fps. Pick one with a whole beat: 90, 100, 112.5 or 120.`);
-  if (!Number.isInteger(bars) || bars < 5 || bars > 200) throw new Error(`${bars} bars will not work: the starter film needs a whole number from 5 to 200 (21 bars at 100 BPM is 50 seconds).`);
+  if (!Number.isInteger(beat)) throw new Error(`${bpm} BPM gives a beat of ${beat.toFixed(2)} frames at 30 fps. Pick one with a whole beat: 90, 100, 112.5, 120 or 150.`);
+  if (!Number.isInteger(bars) || bars < 5 || bars > 200) throw new Error(`${bars} bars will not work: the starter film needs a whole number from 5 to 200 (18 bars at 120 BPM is 36 seconds).`);
   const bar = beat * 4;
   const title = name || id[0].toUpperCase() + id.slice(1);
   return {
     ID: id,
     NAME: title,
     NAME_JSON: JSON.stringify(title),
-    ABOUT_JSON: JSON.stringify(`A starter score for ${title}: a kick and a soft piano line from bar 3, a pad under everything. Written the way films/hourfold/sound/score.json is; docs/07-sound.md explains every field. Replace it with the film's own.`),
+    ABOUT_JSON: JSON.stringify(`A starter score for ${title}: marimba, plucked strings, an upright bass, claps and a shaker, in G. Written the way films/press/sound/score.json is; docs/07-sound.md explains every field. Replace it with a tune of the film's own, and give each world its own instruments.`),
+    CHORDS_JSON: JSON.stringify(Object.fromEntries(Array.from({length: bars}, (_, i) => [i + 1, i === bars - 1 ? 'G' : ['G', 'D', 'Em', 'C'][i % 4]]))),
     BPM: String(bpm),
     BARS: String(bars),
     BARS_M1: String(bars - 1),
@@ -67,19 +68,22 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
   for (const f of Object.values(readJson(path.join(to, 'fonts.json')).fonts)) {
     for (const name of [...f.files.map((x) => x.file), `${f.id}-LICENSE.txt`]) fs.copyFileSync(path.join(starter, name), path.join(fonts, name));
   }
-  return written.sort();
+  // and every letter of a stretch font, for the words that act (docs/parts.md)
+  fs.copyFileSync(path.join(starter, 'letters.json'), path.join(to, 'letters.json'));
+  fs.copyFileSync(path.join(starter, 'anybody-LICENSE.txt'), path.join(fonts, 'anybody-LICENSE.txt'));
+  return [...written, 'letters.json'].sort();
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values: o, positionals} = cli(
     `
-npm run new -- <id> [--name "Product"] [--bpm 100] [--bars 21]
+npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 18]
 
-Makes films/<id> from the starter film: three shots (a line of type, a field, the end card), a timing on the beat grid,
-a treatment and an intake brief to fill in, a starter score, two placeholder fonts. It renders as it is. <id> is a lower-case folder name.
---bpm must give a whole number of frames per beat at 30 fps (90, 100, 112.5, 120). 21 bars at 100 BPM is 50 seconds.
+Makes films/<id> from the starter film: three shots (a hook, a row of stand-ins for your things, the end card), a timing on the beat
+grid, a brief to fill in, a starter score, placeholder fonts. It renders as it is. <id> is a lower-case folder name.
+--bpm must give a whole number of frames per beat at 30 fps (90, 100, 112.5, 120, 150). Fast films sit at 120 to 150. 18 bars at 120 BPM is 36 seconds.
 `,
-    {name: {type: 'string'}, bpm: {type: 'string', default: '100'}, bars: {type: 'string', default: '21'}},
+    {name: {type: 'string'}, bpm: {type: 'string', default: '120'}, bars: {type: 'string', default: '18'}},
   );
   if (!positionals[0]) die('Name the film: npm run new -- <id> --name "Product"');
   try {

@@ -7,7 +7,7 @@ the owner.
 ## What you need before starting
 
 - A render of the film: `npm run render -- <id>`, or `npm run demo -- <id>` for a first look.
-- `reference-analysis.md`, `treatment.md`, `brief.md`.
+- `reference-analysis.md`, `brief.md`.
 - A model that can watch for step 3 (`GEMINI_API_KEY`, `OPENAI_API_KEY`, or files you attach by hand), or an owner who will listen.
 
 ## Steps
@@ -21,7 +21,7 @@ npm run bar -- <id>                              # picture and sound against the
 npm run arc -- <id>                              # the sound over time: where it is flat, missing or cut off
 npm run motion -- <id>                           # movement as stills: paths, speed, overshoot
 npm run stills -- <id> every:15 --sheet 8        # a frame every half second, as one sheet
-npm run stills -- <id> ask:0,36,72 --scale 1     # full size around the cuts you doubt
+npm run stills -- <id> title:0,15,30 --scale 1   # full size around the cuts you doubt, by shot name
 ```
 
 Look at every frame you pull. Check for:
@@ -39,19 +39,11 @@ Then watch a 540p copy at phone size, start to end. Watch the first five seconds
 ### 2. A fresh reviewer: a new agent every round
 
 Start a new agent with the reviewer brief in `briefs.md`. Give it the film, the references or their contact sheets,
-`reference-analysis.md` and the rules section of the treatment. Never give it your opinion, an earlier review, or a
+`reference-analysis.md` and [the level](level.md). Never give it your opinion, an earlier review, or a
 score. A reviewer that has seen the film goes easy on it.
 
-Ask questions that force evidence:
-
-- What does the product do? Answer from the first five seconds, then from the whole film.
-- At every cut, what is new on screen? Name the cuts where the answer is "nothing".
-- Which shot would you cut first, and why?
-- Where can you not read a word at phone size?
-- What looks generated, templated, or copied from one reference?
-- Where does a sound feel early, late or doubled?
-- Does any number or claim contradict `brief.md`?
-- Does the ending match how the references end?
+The brief asks questions that force evidence. The skill
+[review-launch-film](../.agents/skills/review-launch-film/SKILL.md) has the longer list, in the order to ask them.
 
 Fresh reviewers on the first film caught sound 7 to 41 frames off, a cropped vertical card, missing colour tags, a clock
 reading wrong, a crest on a garment, and a fade that ended on grey.
@@ -59,7 +51,7 @@ reading wrong, a crest on a garment, and a fade that ended on grey.
 ### 3. A model that watches and listens
 
 `npm run review -- <id>` has Gemini or GPT-6.3 Astra watch and listen to the render the way the study watched the references. Use the one that did not write the study. It acts as
-a blunt editor and music supervisor, with `reference-analysis.md` as the standard and `treatment.md` as the intent, and
+a blunt editor and music supervisor, with `reference-analysis.md` as the standard and `brief.md` as the intent, and
 writes `out/<id>/review/round-N.md`. It links every time it names to a contact sheet and the nearest cut's frame sheet.
 
 - Run one at a time. Two in parallel hung for over 40 minutes, and solo runs took 2.5 to 4 minutes.
@@ -81,10 +73,10 @@ wastes a round.
 6. Write down what you accepted and what you rejected, with the reason. Do not carry the list into the next reviewer's
    brief.
 
-Then fix. Fix the treatment first if the claim is about the plan, and the code if it is about the build. Re-render. If
+Then fix. Fix the plan first if the claim is about the plan, and the code if it is about the build. Re-render. If
 picture timing moved, redo events and sound (`07-sound.md`). Run the self-check again.
 
-**Send the owner:** the phone preview (under 30 MiB), a keyframe sheet, and a short list of what changed and what is
+**Send the owner:** the phone preview (under 30 MB), a keyframe sheet, and a short list of what changed and what is
 still open. No scores unless they ask.
 
 ## When to stop
@@ -108,8 +100,7 @@ taste.
   same frames. Then the sound needs no new revision.
 - **Cut, do not append.** When the owner cuts shots, rebuild the music to the new bar count (`07-sound.md`). Expect cuts
   near the end.
-- **Logo and wordmark.** Ask for a reference before designing. Five blind rounds of wordmarks from several sources were
-  all rejected. The one that worked came from a video the owner picked.
+- **Logo and wordmark.** Ask for a reference before designing ([lessons](lessons.md#direction)).
 - **A screen the owner does not understand gets replaced** with something that shows the product's value plainly. Do not
   defend it.
 
@@ -119,10 +110,3 @@ taste.
 - Send one message if you are blocked, naming the one decision you need. Repeated "waiting" messages confuse more than
   they help.
 - Hold anything that spends beyond the approved budgets or is hard to undo.
-
-## Common mistakes
-
-- Giving the reviewer your opinion, or the last round's scores.
-- Acting on a reviewer's timestamp without looking at the frame.
-- Running two listening reviews at once.
-- Treating a score as the goal.

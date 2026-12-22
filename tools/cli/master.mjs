@@ -28,6 +28,7 @@ unless the film's sources changed since they were rendered. Without --resume it 
   --fps 60|30 the native 60 fps composition (default) or the 30 fps one
   --chunk N   frames per chunk (default 504 at 60 fps)
   --frames N  render only the first N frames (a test of the whole path)
+  --concurrency N  browser pages drawing at once (default: half the CPU threads, at most 8)
 `,
   {scale: {type: 'string', default: '2'}, fps: {type: 'string', default: '60'}, resume: {type: 'boolean'}, chunk: {type: 'string'}, frames: {type: 'string'}, concurrency: {type: 'string'}},
 );

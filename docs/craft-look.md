@@ -1,27 +1,29 @@
 # Craft: ground, colour, light and photographs
 
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
+> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+
 Ground, colour, light and photographs, from 39 launch films ([how we studied them](craft.md)), and nine ways to put a photograph in motion. Rendered objects have [their own page](craft-3d.md),
 for a film whose owner asked for them.
 
 ## Clean, real, lit
 
-The standard for every film here is in [craft-world](craft-world.md): a plain ground, crisp type, real photographs for anything real, one device that does what the product does, a few things lit well, and nothing simulated.
+The standard for every film here is [the level](level.md). Three things to do before any shot:
 
 1. **Name the device in one line:** "a row of skies is a day, and it turns until everyone is awake." The change in it is the product at work.
-2. **Real things are photographs,** found online and credited. Not a shader, not a filter, not a drawing of a texture.
-3. **Finish one still first,** at full quality, and put it beside the best frame of the best film you have. Build no second shot before it holds up.
-4. **Things look like themselves.** A notification has an icon, a sender and words, and can be read for half a second. A dash, a dot or a grey box standing for a thing is a placeholder.
+2. **Finish one still first,** at full quality, and put it beside the best frame of the best film you have. Build no second shot before it holds up.
+3. **Things look like themselves.** A notification has an icon, a sender and words, and can be read for half a second. A dash, a dot or a grey box standing for a thing is a placeholder.
 
 `npm run bar` reports flat colour as a number and does not judge it. Plain ground is right. A film with no subject on that ground is not, and only looking will tell you.
 
 ## Ground and colour
 
-- **One or two grounds, changed once or twice, each time for a reason:** problem to answer, mystery to meeting, example to scale, search to result. 22 of 39 films change at
-  most twice. Films with many grounds and no rule for them felt weaker.
+- **Many grounds, each with a reason.** Here every thing brings its own place and its own colour, and one rule holds them together. 22 of the 39 films change at
+  most twice, and the ones with many grounds and no rule for them felt weaker: it is the rule that was missing.
 - **Light and dark are equally common** (18 and 17). Light grounds are mostly a warm off-white near `#F8F7F4`, not pure white. Pure black means "no place at all". A lifted black near `#141414`
   to `#191918` suits interface.
 - **One accent and neutrals.** The strongest use gives the accent a meaning, such as found, active or wrong, and shows it only then.
-- **Low colour is normal.** Average saturation is 0.10 or less in 17 films. One saturated object on a quiet ground beats a colourful frame.
+- **Strong colour stands out.** Average saturation is 0.10 or less in 17 of the 39 films, so a colourful one is seen. Two strong colours that belong to the thing, never a rainbow.
 - An accent rarely works on both cream and black. Make two versions.
 
 ## Light
@@ -77,6 +79,6 @@ runs in Remotion with no render farm.
 6. **The fold.** The photographs shrink into the mark: the same order, the same colours. *Ruined by* a mark that has nothing to do with them.
 7. **The cut-out on plain ground.** One object, a third of the frame high or more, with a tight dark contact shadow and a wide soft one that follow its own light. It moves in one piece. *Ruined by* a halo or a grey shadow.
 8. **The held line.** The words stay on the same pixels while photographs cut behind them, every 4 to 8 frames, then one is held for a second and a half. *Ruined by* white type on a white sky: darken the plate.
-9. **The slow push.** One still photograph, 3 to 6% in over the whole shot, linear. Enough to be alive. *Ruined by* zooming every photograph in the film.
+9. **The still.** One photograph that does not move at all, on a hard cut, held as long as it takes to read. *Ruined by* a slow push or pull to keep it alive: the camera moves fast and lands, or it does not move ([lessons](lessons.md)).
 
 Join them with the moves in [craft-motion](craft-motion.md) and [Cinetic](../.agents/skills/make-launch-film/cinetic/GUIDE.md). Pick two, and invent the one that belongs to this product.

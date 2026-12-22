@@ -1,8 +1,7 @@
 // npm run capture: look at a real product page, cut one element out of it, record a scripted interaction at an exact
 // frame rate, or clean a screen recording. Only http, https and file URLs are opened, with a temporary browser profile.
-import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, cli, die, filmIds, pickFilm, rel} from './lib.mjs';
+import {ROOT, cli, die, filmForAssets, rel} from './lib.mjs';
 import {runClean} from '../capture/clean.mjs';
 import {runLook} from '../capture/look.mjs';
 import {runPiece} from '../capture/piece.mjs';
@@ -45,18 +44,6 @@ const parse = () =>
     fps: {type: 'string'},
   });
 
-const pickCaptureFilm = (named) => {
-  if (named !== undefined) {
-    if (!filmIds().includes(named)) die(`There is no film called "${named}" in films/.`);
-    return named;
-  }
-  if (fs.existsSync(path.join(ROOT, 'films'))) {
-    const ids = filmIds();
-    if (ids.length === 1) return pickFilm([]).film;
-  }
-  return pickFilm([]).film;
-};
-
 const main = async () => {
   const {values: o, positionals} = parse();
   const [cmd, ...args] = positionals;
@@ -64,7 +51,7 @@ const main = async () => {
     console.log(USAGE.trim());
     process.exit(1);
   }
-  const film = pickCaptureFilm(o.film);
+  const film = filmForAssets(o.film);
   const reminder = 'Reminder: use invented names, emails, cards and numbers on anything that appears on screen.';
   if (cmd === 'look') {
     if (!args[0]) die('Say which page to look at: npm run capture -- look <url> --film <id>');

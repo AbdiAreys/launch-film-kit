@@ -1,5 +1,8 @@
 # Moves: how people found the idea
 
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
+> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+
 The films the owner admires were each carried by one idea that only that product could have. None came from a rule
 about type or pace. Each came from a plain fact about the product, read sideways. These are the ways it was done in 41
 studied launch films, with what each one started from. They are moves, not recipes: use them to dig, never to copy a

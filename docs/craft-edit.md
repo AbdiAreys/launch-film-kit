@@ -1,5 +1,8 @@
 # Craft: the edit
 
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
+> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+
 How long shots last, where a film rests, and how one shot hands over to the next. From 39 launch films ([how we studied them](craft.md)). Frames are at 30 per
 second.
 
@@ -30,7 +33,7 @@ viewers, and `npm run audit` looks for it.
 
 ## Cuts and the beat
 
-Choose one of two modes and write it in the treatment.
+Choose one of two modes and write it in `brief.md`.
 
 - **Grid mode,** for films led by type with no voice: every cut on a beat or half beat.
 - **Act mode,** for films led by a voice, a story or a demo: cut on the sentence or the action, and lock only 3 to 6 section changes to bar lines.
@@ -53,7 +56,7 @@ Under 0.15 s a word, nothing is read. In 15 of the 39 films some text left too s
 
 ## How much moves
 
-One lead mover, and everything else still or drifting. A crowd of moving things is a single event, about once a film. Things that arrive together are
+One lead mover, and everything else still. A crowd of moving things is a single event, about once a film. Things that arrive together are
 staggered. When a line must be read, the picture around it goes quiet.
 
 ## What crosses the cut
@@ -68,7 +71,7 @@ The joins worth copying carry something over. Counted over 39 films, except wher
 | Direction of motion | 13 | A move begun in one shot ends in the next |
 | A flip of the ground | 7 of 22 counted | Black and white trade places and the mark stays |
 
-Most other joins are plain hard cuts. Two schools came out clearly: **few cuts and carried objects,** or **many cuts and fixed words.** Pick one.
+Most other joins in those films are plain hard cuts. **Films here have none:** a hard cut between two moving pictures is the first thing a viewer of a motion film notices. Two schools came out clearly: few cuts and carried objects, or many cuts and fixed words. This kit makes the first kind.
 
 ### Fourteen links
 

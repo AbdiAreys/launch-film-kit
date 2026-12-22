@@ -16,7 +16,10 @@ and foley.py need: the exact pitch in MIDI (so a recording that is out of tune p
 """
 import argparse
 import concurrent.futures as cf
+import functools
 import json
+import shutil
+import subprocess
 import tempfile
 import urllib.parse
 import urllib.request
@@ -28,12 +31,26 @@ from audio import REPO, SR, band, db, decode, encode, lin, midi, rms_env
 
 HOME = REPO / 'assets' / 'samples'
 VERSILIAN = 'by Sam Gossner, Versilian Studios and contributors'
-LIBS = {                                          # title, GitHub repository, branch or commit, who made it
+LIBS = {                                          # title, GitHub repository (or one .7z archive), branch or commit, who made it
     'vcsl': ('Versilian Community Sample Library (VCSL)', 'sgossner/VCSL', 'master', VERSILIAN),
     'vsco': ('VSCO 2: Community Edition', 'sgossner/VSCO-2-CE', 'master', VERSILIAN),
     'kenney': ('Kenney audio packs', 'zuujis-cc0/opengameart-kenney-sound-effect', '675577412f226513294863c9a4ef8271f46cd7f2',
                'a copy of the packs by [Kenney](https://kenney.nl/assets/category:Audio)'),
+    'freepats': ('FreePats: Spanish classical guitar', 'https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/'
+                 'SpanishClassicalGuitar-SFZ+FLAC-20190618.7z', None, 'by roberto@zenvoid.org for the FreePats project'),
 }
+
+
+@functools.lru_cache
+def archive(url):
+    """Every file of a .7z on the web, by its name inside the archive."""
+    win = Path('C:/Windows/System32/tar.exe')           # Windows and macOS ship the tar that opens .7z; Linux calls it bsdtar
+    tar = str(win) if win.exists() else shutil.which('bsdtar') or 'tar'
+    with urllib.request.urlopen(url, timeout=90) as r, tempfile.TemporaryDirectory() as tmp:
+        pack = Path(tmp) / 'pack.7z'
+        pack.write_bytes(r.read())
+        subprocess.run([tar, '-xf', str(pack), '-C', tmp], check=True)
+        return {p.relative_to(tmp).as_posix(): p.read_bytes() for p in Path(tmp).rglob('*') if p.is_file()}
 
 
 def measured_pitch(x, want):
@@ -55,9 +72,13 @@ def measured_pitch(x, want):
 
 
 def fetch(name, s):
-    url = f"https://raw.githubusercontent.com/{LIBS[s['from']][1]}/{LIBS[s['from']][2]}/{urllib.parse.quote(s['path'])}"
-    with urllib.request.urlopen(url, timeout=90) as r:
-        data = r.read()
+    repo = LIBS[s['from']][1]
+    if repo.startswith('http'):
+        data = archive(repo)[s['path']]
+    else:
+        url = f"https://raw.githubusercontent.com/{LIBS[s['from']][1]}/{LIBS[s['from']][2]}/{urllib.parse.quote(s['path'])}"
+        with urllib.request.urlopen(url, timeout=90) as r:
+            data = r.read()
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / f"in{Path(s['path']).suffix}"
         p.write_bytes(data)
@@ -103,7 +124,7 @@ def credits(sources):
     for lib, (title, repo, _, by) in LIBS.items():
         rows = [(n, s['path']) for n, s in sorted(sources.items()) if s['from'] == lib]
         if rows:
-            out += [f'## {title}', '', f'https://github.com/{repo}, {by}.',
+            out += [f'## {title}', '', f'{repo if repo.startswith("http") else "https://github.com/" + repo}, {by}.',
                     'Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).', '',
                     '| File | Source in the library | Licence |', '| --- | --- | --- |']
             out += [f'| `{n}.flac` | `{p}` | CC0 1.0 |' for n, p in rows] + ['']
@@ -119,6 +140,9 @@ def main():
     index = json.loads(idx_file.read_text(encoding='utf-8')) if idx_file.exists() else {}
     todo = [n for n in sources if n not in index or not (HOME / f'{n}.flac').exists()
             or (a.force is not None and n.startswith(a.force))]
+    for repo in {LIBS[sources[n]['from']][1] for n in todo}:
+        if repo.startswith('http'):
+            archive(repo)                       # once, before eight threads ask for it
     with cf.ThreadPoolExecutor(8) as ex:
         for name, info in ex.map(lambda n: fetch(n, sources[n]), todo):
             index[name] = info

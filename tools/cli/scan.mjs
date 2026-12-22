@@ -3,15 +3,14 @@
 // placeholder for anything missing, so a film always renders, even on its first day. Every npm script runs this first.
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath, pathToFileURL} from 'node:url';
+import {pathToFileURL} from 'node:url';
+import {ROOT, cli, readJson} from './lib.mjs';
 
-export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PUB = path.join(ROOT, 'public');
 const OUT = path.join(ROOT, 'src', 'engine', 'assets.generated.json');
 
 const url = (p) => path.relative(PUB, p).split(path.sep).join('/');
 const list = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir, {withFileTypes: true}) : []);
-const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^﻿/, ''));
 
 /** Width and height from the header of a PNG, JPEG or WebP. */
 export const imageSize = (file) => {
@@ -77,6 +76,12 @@ export const scan = () => {
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  cli(`
+npm run assets
+
+Lists what each film has in public/<film>/: 3D sequences with their frame counts, photos, and the mix.
+Every command that renders does this first, so run it only to see the list.
+`);
   for (const [id, f] of Object.entries(scan())) {
     const seqs = Object.entries(f.sequences).map(([k, s]) => `${k} ${s.frames}f`);
     console.log(`${id}: 3D ${seqs.join(', ') || 'none yet'} | photos ${Object.keys(f.photos).length} | mix ${f.mix ? 'yes' : 'none yet'}`);

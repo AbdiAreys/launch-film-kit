@@ -79,6 +79,7 @@ def args(**extra):
     p = argparse.ArgumentParser(prog="shot")
     p.add_argument("--fmt", default="16x9", choices=FORMATS)
     p.add_argument("--still", type=float, default=None, help="render one shot frame (halves allowed) into stills/")
+    p.add_argument("--stills", default=None, help="several shot frames at once: 14,110,200")
     p.add_argument("--frames", default=None, help="a-b: only these shot frames of the sequence")
     p.add_argument("--samples", type=int, default=None)
     p.add_argument("--variant", default=None)
@@ -226,7 +227,12 @@ def link(obj, coll=None):
 
 
 def look_at(obj, target, roll=0.0):
-    obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
+    # written out, not to_track_quat().to_euler(): that one comes back upside down for a frame when it looks exactly along -Y,
+    # which is where a camera is half way round a circle. The turn goes on from the last one, never the long way back
+    d = (Vector(target) - obj.location).normalized()
+    turn = math.atan2(-d.x, d.y) if math.hypot(d.x, d.y) > 1e-6 else 0.0
+    turn += 2 * math.pi * round((obj.rotation_euler.z - turn) / (2 * math.pi))
+    obj.rotation_euler = (math.acos(max(-1.0, min(1.0, -d.z))), 0.0, turn)
     if roll:
         obj.rotation_euler.rotate_axis("Z", roll)
 
@@ -501,14 +507,33 @@ def bake_shape(ob, shape, last):
     linear(keys)
 
 
-def linear(owner):
+def linear(owner, how="LINEAR"):
     act = owner.animation_data.action
     curves = getattr(act, "fcurves", None)
     if curves is None:  # Blender 5: an action's curves sit in layers
         curves = [c for layer in act.layers for strip in layer.strips for bag in strip.channelbags for c in bag.fcurves]
     for c in curves:
         for k in c.keyframe_points:
-            k.interpolation = "LINEAR"
+            k.interpolation = how
+
+
+def flat(sc):
+    """No light, no blur, only what each thing is painted with: a quick pass for a program to find the outlines in.
+    Set it last: a material shows its picture if it has one, and its base colour if it does not."""
+    for m in bpy.data.materials:
+        b = m.node_tree.nodes.get("Principled BSDF") if m.node_tree else None
+        if not b:
+            continue
+        m.diffuse_color = b.inputs["Base Color"].default_value
+        pic = next((n for n in m.node_tree.nodes if n.type == "TEX_IMAGE"), None)
+        if pic:
+            m.node_tree.nodes.active = pic
+    sc.render.engine = "BLENDER_WORKBENCH"
+    sc.render.use_motion_blur = False
+    sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = "Standard", "None", 0
+    sh = sc.display.shading
+    sh.light, sh.color_type, sh.show_cavity, sh.show_shadows, sh.show_object_outline = "FLAT", "TEXTURE", False, False, False
+    sc.display.render_aa = "8"
 
 
 def go(sc, t):
@@ -566,13 +591,14 @@ def render_to(sc, path):
     os.replace(part, path)
 
 
-def run(sc, shot, a, frames, side=None, setup=None, hold=None):
+def run(sc, shot, a, frames, side=None, setup=None, hold=None, same=()):
     """The end of every shot script: render one still, or the sequence. Finished frames are kept, so a stopped run
     picks up where it was. Delete the folder to start again.
 
     side(): called on every frame, returns a dict for <shot>.json: where things are, for Remotion to pin overlays to.
     setup(fmt): called once the picture size is known, for anything that frames the camera.
-    hold: nothing moves from this shot frame on, so it is rendered once and copied."""
+    hold: nothing moves from this shot frame on, so it is rendered once and copied.
+    same: [(first, last), ...], stretches in the middle where nothing moves: the first frame is copied over the rest."""
     w, h = FORMATS[a.fmt]
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.resolution_percentage = a.pct * (2 if HI else 1)
@@ -587,14 +613,16 @@ def run(sc, shot, a, frames, side=None, setup=None, hold=None):
 
     step = 0.5 if HI else 1
     sc.render.motion_blur_shutter *= step  # at 60 fps a frame is open for half as long
-    if a.still is not None:
-        go(sc, a.still)
-        path = os.path.join(OUT, "stills", f"{name}-{a.still:g}{a.tag}.png")
+    wanted = [float(x) for x in a.stills.split(",")] if a.stills else [a.still] if a.still is not None else []
+    for t in wanted:
+        go(sc, t)
+        path = os.path.join(OUT, "stills", f"{name}-{t:g}{a.tag}.png")
         t0 = time.time()
         render_to(sc, path)
         print(f"STILL {path} {time.time() - t0:.1f}s")
         if side:
             print("SIDE", json.dumps(side())[:600])
+    if wanted:
         return
 
     f0, f1 = map(int, a.frames.split("-")) if a.frames else (0, frames - 1)
@@ -616,7 +644,8 @@ def run(sc, shot, a, frames, side=None, setup=None, hold=None):
         path = os.path.join(folder, f"{i + 1:04d}.png")
         if not f0 <= t < f1 + 1 or png_ok(path, size(sc)):
             continue
-        held = os.path.join(folder, f"{int(hold / step) + 1:04d}.png") if hold is not None and t > hold else None
+        still = next((f for f, l in [*same, *([(hold, math.inf)] if hold is not None else [])] if f < t <= l), None)
+        held = os.path.join(folder, f"{int(still / step) + 1:04d}.png") if still is not None else None
         if held and png_ok(held, size(sc)):
             shutil.copyfile(held, path)
             continue

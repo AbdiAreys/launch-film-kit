@@ -46,13 +46,26 @@ const at60 = (Film: React.FC): React.FC => {
   };
   return Film60;
 };
+/** The film with its words taken out (`npm run stills -- <film> --no-words`): what is left must still say what the film
+ * is about. Everything drawn as a picture stays, so lettering that is part of a rendered object stays too. */
+const WORDLESS = '*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}text{fill:transparent!important;stroke:transparent!important}';
+const withWords = (Film: React.FC): React.FC<{wordless: boolean}> => {
+  const Worded: React.FC<{wordless: boolean}> = ({wordless}) => (
+    <>
+      {wordless && <style>{WORDLESS}</style>}
+      <Film />
+    </>
+  );
+  return Worded;
+};
+const worded = new Map(films.map((m) => [m.id, withWords(m.Film)]));
 const sixty = new Map(films.map((m) => [m.id, at60(m.Film)]));
 
 export const Root: React.FC = () => (
   <>
     {films.map((m) => (
       <Folder key={m.id} name={m.id}>
-        <Composition id={m.id} component={m.Film} durationInFrames={m.timing.grid.total} fps={FPS} width={1920} height={1080} />
+        <Composition id={m.id} component={worded.get(m.id) as React.FC<{wordless: boolean}>} defaultProps={{wordless: false}} durationInFrames={m.timing.grid.total} fps={FPS} width={1920} height={1080} />
         <Composition
           id={`${m.id}-60`}
           component={sixty.get(m.id) as React.FC}

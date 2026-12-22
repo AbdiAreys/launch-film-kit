@@ -1,5 +1,8 @@
 # Direct: from what the user gave to one picked idea
 
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster, fuller and more
+> colourful than most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+
 A model asked for a launch film writes the average launch film, and writes it well. Adding rules makes the average
 tighter, not better: the kit's own rules once produced three full-screen number cards in a row. So the idea is not
 asked for. It is dug out of the product, sketched as many pictures, and picked by a person, while the obvious film is
@@ -17,7 +20,7 @@ written down on purpose and struck.
 | 6. Pick | `prefs.jsonl` | A person picked one to three stills | `npm run pick` |
 | 7. Score | `score.md` | The fixed region, the thread, the second reading and the pace are written | `npm run audit` |
 
-Then the treatment ([03-treatment.md](03-treatment.md)) and the build, as before. After the first full cut, watch the
+Then the plan ([03-treatment.md](03-treatment.md)) and the build, as before. After the first full cut, watch the
 whole film once and make one revision before any polish: films get better after they are seen whole.
 
 ## 1. Read: abstract or direct is a dial, not a fork

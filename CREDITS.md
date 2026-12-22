@@ -37,10 +37,34 @@ The skies in Hourfold, one an hour, in `public/hourfold/photos/` (`day.jpg` is a
 
 They were cropped, and graded into one day. Hourfold does not exist; the photographers and Unsplash have nothing to do with it.
 
+## Photographs and scans in Press
+
+From Unsplash, under the [Unsplash licence](https://unsplash.com/license), not MIT:
+
+| Where | Photographer | Unsplash |
+| --- | --- | --- |
+| The mountain, and the mark that lands made of it | [smileyhi](https://unsplash.com/@smileyhi) | [nuvVDKZz-5Y](https://unsplash.com/photos/snow-capped-mountain-peak-against-a-blue-sky-nuvVDKZz-5Y) |
+| The cut face of the melon | [Patrick Fore](https://unsplash.com/@patrickian4) | [H7OrpdD6Gls](https://unsplash.com/photos/closeup-photo-of-sliced-watermelon-H7OrpdD6Gls) |
+| The mark, as water | [Fabio Fistarol](https://unsplash.com/@fabiofistarol) | [1T-1xXKxyao](https://unsplash.com/photos/green-body-of-water-during-daytime-1T-1xXKxyao) |
+| The mark, as feathers | [David Clode](https://unsplash.com/@davidclode) | [cf2tYcXkmlI](https://unsplash.com/photos/a-red-macaw-parrot-with-green-background-cf2tYcXkmlI) |
+| The mark, as a balloon | [Matt Busse](https://unsplash.com/@prbusse) | [FD9UKFiQnGU](https://unsplash.com/photos/a-colorful-hot-air-balloon-flying-through-a-blue-sky-FD9UKFiQnGU) |
+| The mark, as a wet leaf | [C R](https://unsplash.com/@callonettanas) | [nOaAV2B3xXk](https://unsplash.com/photos/water-droplets-on-green-leaf-nOaAV2B3xXk) |
+| The mark, as a marimba | [Niels Steeman](https://unsplash.com/@nielssteeman) | [By4n6xnLAIg](https://unsplash.com/photos/a-close-up-of-a-musical-instrument-on-a-wooden-surface-By4n6xnLAIg) |
+| The mark, as a tulip field | [Fred Amini](https://unsplash.com/@fred63) | [D-hOUpyPVgk](https://unsplash.com/photos/rows-of-colorful-tulips-in-a-field-D-hOUpyPVgk) |
+| The mark, as orange slices | [Kirill Tonkikh](https://unsplash.com/@photophotostock) | [25uFn92ouKI](https://unsplash.com/photos/sliced-orange-fruits-on-white-background-25uFn92ouKI) |
+| The mark, as sand | [Wolfgang Hasselmann](https://unsplash.com/@wolfgang_hasselmann) | [WQdcQltFuI8](https://unsplash.com/photos/sand-dunes-with-small-animal-tracks-WQdcQltFuI8) |
+
+They were cropped, cut out, graded and wrapped on shapes. The soda, the font called Taffy, the climbing app and the guitar do not exist; the
+photographers and Unsplash have nothing to do with them.
+
+The cloth and the woods are scans from [Poly Haven](https://polyhaven.com),
+public domain (CC0).
+
 ## Fonts
 
 | Film | Fonts |
 | --- | --- |
+| Press | Bricolage Grotesque, Anton, Instrument Sans; Chango on the can, Alfa Slab One on the guitar, and Anybody for everything the font launch says |
 | Hourfold | Jost; Radio Canada Big, Cabin, Agbalumo, Baloo 2, Phudu and Tilt Neon for the six cities |
 
 Starter fonts in `assets/fonts/starter/`: Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,

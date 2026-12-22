@@ -1,9 +1,9 @@
 // npm run fonts -- <what> ...: chooses, downloads and locks a film's fonts. Nobody has to install or host a font.
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, cli, die, filmForAssets, filmIds, readJson, rel} from './lib.mjs';
+import {ROOT, capture, cli, die, filmForAssets, filmIds, readJson, rel, which} from './lib.mjs';
 import {fromBrand, partners, rank, spread} from '../fonts/pick.mjs';
-import {catalog, filmFontsDir, filmFontsFile, getFont, ownFont, packageFile, parseChoice, readFilmFonts, sha} from '../fonts/store.mjs';
+import {catalog, filmFontsDir, filmFontsFile, findFamily, getFont, ownFont, packageFile, parseChoice, readFilmFonts, sha} from '../fonts/store.mjs';
 
 const {values: o, positionals} = cli(
   `
@@ -11,6 +11,7 @@ npm run fonts -- suggest <words...> [--job voice|worker|detail] [--brand out/<fi
 npm run fonts -- sheet <film> "voice=<font> worker=<font> detail=<font>" "voice=..." [--line "..."] [--small "..."] [--data "..."]
 npm run fonts -- use <film> <name>=<font> [<name>=<font> ...] [--why "..."]
 npm run fonts -- drop <film> <name>
+npm run fonts -- stretch <film> "<everything these letters say>" [--font anybody]
 npm run fonts -- fetch [film]
 npm run fonts -- list [film]
 
@@ -25,6 +26,8 @@ use       Downloads the fonts, puts them in public/<film>/fonts with their licen
           idea wants them (hanoi=phudu lagos=agbalumo). --why says what each has to do with the product.
           <font> is an id and, if you like, weights: overpass, overpass:400,600, literata:500,500i. Any family on
           fontsource.org works, and so does a .woff2 file you have a licence for: voice=./Brand.woff2 --family "Brand Sans"
+stretch   Letters that take any room they are given, for src/engine/stretch.ts: writes films/<film>/letters.json from a free font
+          with a width and a weight axis, and its licence. Only what is needed: give it every word the letters will say. Needs uv.
 fetch     Puts back font files that are missing, and checks every file is the one the film was made with.
 `,
   {
@@ -41,6 +44,7 @@ fetch     Puts back font files that are missing, and checks every file is the on
     out: {type: 'string'},
     why: {type: 'string'},
     family: {type: 'string'},
+    font: {type: 'string', default: 'anybody'},
   },
 );
 const [what, ...args] = positionals;
@@ -95,7 +99,7 @@ const tidy = (film, fonts) => {
   const dir = filmFontsDir(film);
   if (!fs.existsSync(dir)) return;
   const keep = new Set(Object.values(fonts).flatMap((f) => [...f.files.map((x) => x.file), ...(f.id ? [`${f.id}-LICENSE.txt`] : [])]));
-  for (const name of fs.readdirSync(dir)) if (!keep.has(name)) fs.rmSync(path.join(dir, name));
+  for (const name of fs.readdirSync(dir)) if (!keep.has(name) && !name.endsWith('-LICENSE.txt')) fs.rmSync(path.join(dir, name));
 };
 
 const use = async () => {
@@ -135,6 +139,31 @@ const drop = () => {
   console.log(`${args[1]} is gone from ${film}.`);
 };
 
+const stretch = async () => {
+  const [id, ...words] = args;
+  const film = theFilm(id);
+  const text = words.join(' ');
+  if (!text) die('Say which letters: npm run fonts -- stretch <film> "Say it LOUD."');
+  const uv = which('uv');
+  if (!uv) die('uv is needed for this. Install it from https://docs.astral.sh/uv/ and run this again.');
+  const f = await findFamily(o.font);
+  const from = {pkg: f.package, version: f.version};
+  let buf = null;
+  for (const part of ['standard', 'wdth', 'full']) buf ??= await packageFile({...from, file: `files/${o.font}-latin-${part}-normal.woff2`}).catch(() => null);
+  if (!buf) die(`${f.family} has no file with a width axis. Good ones: anybody, archivo, roboto-flex.`);
+  const work = path.join(ROOT, 'out', film, 'fonts');
+  fs.mkdirSync(work, {recursive: true});
+  const src = path.join(work, `${o.font}-stretch.woff2`);
+  fs.writeFileSync(src, buf);
+  const out = path.join(ROOT, 'films', film, 'letters.json');
+  const r = capture(uv, ['run', '--quiet', '--no-project', '--with', 'fonttools', '--with', 'brotli', 'python', '-B', path.join(ROOT, 'tools', 'fonts', 'stretch.py'), src, text, out], {cwd: ROOT});
+  if (!r.ok) die((r.err || r.out || '').trim().split(/\r?\n/).pop());
+  const dir = filmFontsDir(film);
+  fs.mkdirSync(dir, {recursive: true});
+  fs.writeFileSync(path.join(dir, `${o.font}-LICENSE.txt`), await packageFile({...from, file: 'LICENSE'}));
+  console.log(`${rel(out)}: ${f.family}, ${r.out.trim()}. How to use it: docs/parts.md. Add ${f.family} (${f.license}) to CREDITS.md.`);
+};
+
 const fetchAll = async () => {
   const films = args[0] ? [theFilm(args[0])] : filmIds().filter((f) => readFilmFonts(f));
   for (const film of films) {
@@ -166,8 +195,8 @@ const list = () => {
   for (const [name, f] of Object.entries(readFilmFonts(film)?.fonts ?? {})) console.log(`${name}: ${f.family} (${f.kind}), ${weights(f)}\n  ${f.why ?? 'no reason written'}`);
 };
 
-const run = {suggest, sheet, use, drop, fetch: fetchAll, list}[what];
-if (!run) die(`Say what to do: suggest, sheet, use, drop, fetch or list. Run it with --help to see each one.`);
+const run = {suggest, sheet, use, drop, stretch, fetch: fetchAll, list}[what];
+if (!run) die(`Say what to do: suggest, sheet, use, drop, stretch, fetch or list. Run it with --help to see each one.`);
 try {
   await run();
 } catch (e) {

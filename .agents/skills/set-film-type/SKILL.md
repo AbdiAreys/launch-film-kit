@@ -81,4 +81,4 @@ If two fonts do the same job, drop one.
 - [ ] `npm run check -- <film>` has nothing to say about fonts.
 - [ ] With the sound and the pictures gone, the type alone suggests what the product is.
 - [ ] One frame in the film is carried by type, and its size is at least three times the quiet size.
-- [ ] Every shot has been looked at in the new font, and the treatment says what each font is for.
+- [ ] Every shot has been looked at in the new font, and `brief.md` says what each font is for.

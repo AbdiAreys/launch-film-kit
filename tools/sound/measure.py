@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from audio import SR, band, db, decode, ffmpeg, loudness
+from audio import SR, db, decode, ffmpeg, loudness
 
 OCTAVES = [31, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
 

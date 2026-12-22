@@ -1,0 +1,616 @@
+{
+ "about": "What each thing in the film sounds like when it is touched: fruit, a tin can, a light switch, a zip, snow, rock, cloth, chrome.",
+ "seed": 41,
+ "sounds": {
+  "splat": {
+   "variants": 2,
+   "layers": [
+    {
+     "make": "slap",
+     "size": 0.42
+    },
+    {
+     "make": "sample",
+     "sample": "cajon-soft-1",
+     "tune": -1,
+     "gain": -3
+    },
+    {
+     "make": "paper",
+     "seconds": 0.09,
+     "flutter": 0,
+     "bright": 0.55,
+     "gain": -13,
+     "delay": 0.004
+    }
+   ]
+  },
+  "turnover": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.34,
+     "low": 260,
+     "high": 2600,
+     "peak": 0.6
+    },
+    {
+     "make": "sample",
+     "sample": "swish-1",
+     "gain": -8
+    }
+   ]
+  },
+  "press": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "G",
+     "size": 0.66
+    },
+    {
+     "make": "sample",
+     "sample": "switch-2",
+     "gain": -5,
+     "tune": -3
+    },
+    {
+     "make": "click",
+     "low": 900,
+     "high": 6000,
+     "gain": -10
+    }
+   ]
+  },
+  "release": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "switch-3",
+     "tune": 2
+    },
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.3,
+     "gain": -6
+    }
+   ]
+  },
+  "wedge": {
+   "variants": 5,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.45
+    },
+    {
+     "make": "slap",
+     "size": 0.4,
+     "gain": -9
+    },
+    {
+     "make": "paper",
+     "seconds": 0.06,
+     "flutter": 0,
+     "bright": 0.5,
+     "gain": -11
+    }
+   ]
+  },
+  "lid": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "D",
+     "ring": 0.35
+    },
+    {
+     "make": "sample",
+     "sample": "cajon-soft-2",
+     "gain": -6
+    },
+    {
+     "make": "click",
+     "low": 1500,
+     "high": 9000,
+     "gain": -7
+    }
+   ]
+  },
+  "tin": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "struck",
+     "material": "brass",
+     "note": "G",
+     "ring": 0.12
+    },
+    {
+     "make": "sample",
+     "sample": "cajon-soft-1",
+     "gain": -5,
+     "tune": 3
+    }
+   ]
+  },
+  "spin": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.42,
+     "low": 600,
+     "high": 5200,
+     "peak": 0.5
+    },
+    {
+     "make": "scrape",
+     "seconds": 0.3,
+     "size": 0.1,
+     "gain": -12
+    }
+   ]
+  },
+  "crack": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "click",
+     "low": 700,
+     "high": 12000,
+     "fall": 0.02
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "A",
+     "ring": 0.09,
+     "gain": -3
+    },
+    {
+     "make": "tone",
+     "from": 420,
+     "to": 130,
+     "glide": 0.04,
+     "rise": 0.001,
+     "fall": 0.05,
+     "gain": -5
+    },
+    {
+     "make": "wind",
+     "seconds": 0.75,
+     "low": 3800,
+     "high": 14000,
+     "peak": 0.06,
+     "gain": -9,
+     "delay": 0.02
+    },
+    {
+     "make": "paper",
+     "seconds": 0.6,
+     "flutter": 0,
+     "bright": 1.0,
+     "gain": -15,
+     "delay": 0.05
+    }
+   ]
+  },
+  "plunge": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.8,
+     "low": 110,
+     "high": 1700,
+     "peak": 0.8
+    },
+    {
+     "make": "sample",
+     "sample": "swish-1",
+     "gain": -9,
+     "delay": 0.3
+    }
+   ]
+  },
+  "through": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.7,
+     "low": 200,
+     "high": 4200,
+     "peak": 0.72
+    },
+    {
+     "make": "sample",
+     "sample": "page-*",
+     "gain": -10,
+     "delay": 0.35
+    }
+   ]
+  },
+  "rush": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.5,
+     "low": 260,
+     "high": 3800,
+     "peak": 0.7
+    }
+   ]
+  },
+  "slide": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "paper",
+     "seconds": 0.3,
+     "flutter": 0,
+     "bright": 0.7
+    },
+    {
+     "make": "wind",
+     "seconds": 0.3,
+     "low": 300,
+     "high": 2600,
+     "peak": 0.4,
+     "gain": -5
+    }
+   ]
+  },
+  "choose": {
+   "variants": 3,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "switch-*"
+    },
+    {
+     "make": "felt",
+     "note": "A",
+     "size": 0.32,
+     "gain": -4
+    }
+   ]
+  },
+  "wind-up": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "scrape",
+     "seconds": 0.52,
+     "size": 0.12
+    },
+    {
+     "make": "tone",
+     "from": 70,
+     "to": 165,
+     "glide": 0.5,
+     "rise": 0.2,
+     "fall": 0.12,
+     "wave": "triangle",
+     "gain": -3
+    }
+   ]
+  },
+  "part": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "paper",
+     "seconds": 0.28,
+     "flutter": 0,
+     "bright": 0.8
+    },
+    {
+     "make": "wind",
+     "seconds": 0.32,
+     "low": 240,
+     "high": 3000,
+     "peak": 0.3,
+     "gain": -3
+    }
+   ]
+  },
+  "throw": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.6,
+     "low": 300,
+     "high": 5200,
+     "peak": 0.85
+    },
+    {
+     "make": "paper",
+     "seconds": 0.5,
+     "flutter": 16,
+     "bright": 0.6,
+     "gain": -9
+    }
+   ]
+  },
+  "m-shell": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "click",
+     "low": 1200,
+     "high": 7000
+    },
+    {
+     "make": "felt",
+     "note": "E",
+     "size": 0.3,
+     "gain": -4
+    }
+   ]
+  },
+  "m-canvas": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "palm-1"
+    },
+    {
+     "make": "paper",
+     "seconds": 0.06,
+     "flutter": 0,
+     "bright": 0.5,
+     "gain": -9
+    }
+   ]
+  },
+  "m-rock": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "cajon-soft-2",
+     "tune": -2
+    },
+    {
+     "make": "stone",
+     "size": 0.5,
+     "hard": 0.35,
+     "weight": 0.7,
+     "grit": 0.4,
+     "gain": -6
+    }
+   ]
+  },
+  "m-sea": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.34,
+     "low": 700,
+     "high": 7000,
+     "peak": 0.16
+    },
+    {
+     "make": "sample",
+     "sample": "cajon-soft-1",
+     "gain": -7
+    }
+   ]
+  },
+  "m-feather": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "rustle-*"
+    },
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.3,
+     "gain": -9
+    }
+   ]
+  },
+  "m-balloon": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.6
+    },
+    {
+     "make": "sample",
+     "sample": "palm-2",
+     "gain": -6
+    }
+   ]
+  },
+  "m-leaf": {
+   "variants": 2,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "rustle-*",
+     "tune": 3
+    },
+    {
+     "make": "paper",
+     "seconds": 0.08,
+     "flutter": 0,
+     "bright": 0.9,
+     "gain": -6
+    }
+   ]
+  },
+  "m-wood": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "wood-*"
+    },
+    {
+     "make": "felt",
+     "note": "A",
+     "size": 0.35,
+     "gain": -6
+    }
+   ]
+  },
+  "m-sand": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "cabasa-1"
+    },
+    {
+     "make": "slap",
+     "size": 0.3,
+     "gain": -6
+    }
+   ]
+  },
+  "m-last": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "E",
+     "ring": 1.3
+    },
+    {
+     "make": "sample",
+     "sample": "cajon-low-1",
+     "gain": -5
+    },
+    {
+     "make": "slap",
+     "size": 0.42,
+     "gain": -5
+    }
+   ]
+  },
+  "fizz": {
+   "variants": 3,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.55,
+     "low": 3200,
+     "high": 13000,
+     "peak": 0.12
+    },
+    {
+     "make": "sample",
+     "sample": "cajon-soft-1",
+     "gain": -5
+    },
+    {
+     "make": "tone",
+     "from": 190,
+     "to": 520,
+     "glide": 0.09,
+     "rise": 0.002,
+     "fall": 0.07,
+     "gain": -7
+    }
+   ]
+  },
+  "pour": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.5,
+     "low": 500,
+     "high": 6000,
+     "peak": 0.3
+    },
+    {
+     "make": "sample",
+     "sample": "cajon-soft-2",
+     "gain": -5
+    },
+    {
+     "make": "tone",
+     "from": 520,
+     "to": 210,
+     "glide": 0.1,
+     "rise": 0.002,
+     "fall": 0.08,
+     "gain": -7
+    }
+   ]
+  },
+  "scribble": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "scrape",
+     "seconds": 0.16,
+     "size": 0.12,
+     "gain": -4
+    },
+    {
+     "make": "scrape",
+     "seconds": 0.12,
+     "size": 0.1,
+     "gain": -6,
+     "delay": 0.15
+    },
+    {
+     "make": "scrape",
+     "seconds": 0.2,
+     "size": 0.13,
+     "gain": -5,
+     "delay": 0.27
+    }
+   ]
+  },
+  "stretch": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "tone",
+     "from": 92,
+     "to": 236,
+     "glide": 0.22,
+     "rise": 0.008,
+     "fall": 0.12,
+     "wave": "triangle"
+    },
+    {
+     "make": "scrape",
+     "seconds": 0.26,
+     "size": 0.1,
+     "gain": -1
+    },
+    {
+     "make": "wind",
+     "seconds": 0.28,
+     "low": 300,
+     "high": 2400,
+     "peak": 0.7,
+     "gain": -10
+    }
+   ]
+  }
+ }
+}

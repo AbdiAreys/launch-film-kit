@@ -40,14 +40,13 @@ THE CUES (films/hourfold/sound/cues.json is a whole one)
      "room": -15,                    dB of the score's own room on it, so both sound recorded in one place
      "offset_ms": -330,              only when the sound must start before the thing it belongs to; say why in "why"
      "sharp": "why"}],               keeps a sound the check calls SHARP: someone heard it in the film and wants the edge
-  "dips": [{"on": "stack.stone.0", "db": 4, "hold": 0.3, "release": 0.4}],     a dip of your own
+  "dips": [{"on": "find.lock", "db": 4, "hold": 0.3, "release": 0.4}],     a dip of your own
   "silent": {"sign.url": "why"}      events that make no sound on purpose: any event in neither list is reported
 }
 """
 import argparse
 import fnmatch
 import json
-import re
 import sys
 import tempfile
 from pathlib import Path

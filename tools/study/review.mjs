@@ -1,26 +1,20 @@
 #!/usr/bin/env node
-// node tools/study/review.mjs <film> [--video path] [--round N] [--engine gemini|astra|antigravity|app] [--model id] [--fps 24] [--clip 8] [--fresh]
+// npm run review -- <film> [options]; --help lists them.
 // After a render, a video model watches and listens to the film the way the study watched the references, then acts as a blunt
-// senior editor and music supervisor with films/<film>/reference-analysis.md as the standard and films/<film>/treatment.md
+// senior editor and music supervisor with films/<film>/reference-analysis.md as the standard and films/<film>/brief.md
 // as the intent. Writes out/<film>/review/round-N.md. Every claim in it must be checked on frames before anyone acts.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {costOf, fmtUsd} from './cost.mjs';
 import {createEngine, DEFAULT_MODELS, normalizeEngineName, pickEngine, scrub} from './gemini.mjs';
-import {parseTime, ensureDir, fmtTime, readText, slug, writeText} from './lib.mjs';
+import {renderFor} from '../cli/lib.mjs';
+import {parseTime, ensureDir, fmtTime, readText, writeText} from './lib.mjs';
 import {extractAudio} from './clips.mjs';
 import {Fatal, factsText, fillPrompt, getReply, logText, relLink, watchClips} from './pipeline.mjs';
 import {parseArgs} from './study.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-
-export function defaultVideoCandidates(film) {
-  return [
-    `out/${film}/${film}-preview.mp4`, `out/${film}/preview.mp4`, `out/${film}/${film}-master.mp4`, `out/${film}/picture-4k60.mp4`,
-    `out/${film}-preview.mp4`, `final/4k60/${film}-preview.mp4`, `final/4k60/${film}-master.mp4`,
-  ].map((p) => path.join(REPO, p));
-}
 
 export function nextRound(dir) {
   const have = fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => f.match(/^round-(\d+)\.md$/)).filter(Boolean).map((m) => Number(m[1])) : [];
@@ -74,20 +68,32 @@ export function referenceSound(analysis, cap = 9000) {
 export async function main(argv, {say = console.log, env = process.env} = {}) {
   const {positional, flags} = parseArgs(argv);
   if (flags.help || positional.length < 1) {
-    console.log('usage: node tools/study/review.mjs <film> [--video path] [--round N] [--engine gemini|astra|antigravity|app] [--model id] [--fps 24] [--clip 8] [--fresh]');
+    console.log(`npm run review -- <film> [options]
+
+Has a video model watch and listen to a render the way npm run study does with a reference, and writes what it found
+to out/<film>/review/round-N.md. Needs films/<film>/reference-analysis.md, which npm run study writes.
+
+  --video PATH       the render to review (default: the newest in out/<film>/)
+  --round N          the round to write (default: the next one)
+  --engine NAME      gemini, astra, antigravity or app (default: from the keys you have set, else app)
+  --model ID         another model for that engine
+  --fps N            frames a second the model sees, at most 24 (default 24)
+  --clip N           seconds per clip (default 8; 30 with --engine app)
+  --resolution R     low, medium or high (default medium)
+  --thinking LEVEL   how long the model thinks (default medium)
+  --fresh            ask everything again`);
     return flags.help ? 0 : 1;
   }
   const filmName = positional[0];
   if (!/^[a-z0-9][a-z0-9-]*$/i.test(filmName)) throw new Error(`film name "${filmName}" must be letters, digits and dashes`);
   const analysisFile = path.join(REPO, 'films', filmName, 'reference-analysis.md');
-  const treatmentFile = path.join(REPO, 'films', filmName, 'treatment.md');
+  const treatmentFile = path.join(REPO, 'films', filmName, 'brief.md');
   const analysis = readText(analysisFile);
-  if (!analysis) throw new Error(`${path.relative(REPO, analysisFile)} not found: run tools/study/study.mjs ${filmName} <references> first`);
-  const treatment = readText(treatmentFile, '(no treatment.md for this film)');
-  const video = flags.video ? path.resolve(flags.video) : defaultVideoCandidates(filmName).find((f) => fs.existsSync(f));
-  if (!video || !fs.existsSync(video)) {
-    throw new Error(`no render found. Pass --video <file>. Looked for:\n  ${defaultVideoCandidates(filmName).map((f) => path.relative(REPO, f)).join('\n  ')}`);
-  }
+  if (!analysis) throw new Error(`${path.relative(REPO, analysisFile)} not found: run npm run study -- ${filmName} <references> first`);
+  const treatment = readText(treatmentFile, '(no brief.md for this film)');
+  const video = flags.video ? path.resolve(flags.video) : renderFor(filmName);
+  if (!video) throw new Error(`there is no render of ${filmName} in out/${filmName}/ yet. Run: npm run demo -- ${filmName}, or pass --video <file>`);
+  if (!fs.existsSync(video)) throw new Error(`no such video: ${flags.video}`);
   const reviewDir = ensureDir(path.join(REPO, 'out', filmName, 'review'));
   const round = Number(flags.round || nextRound(reviewDir));
   const outFile = path.join(reviewDir, `round-${round}.md`);
@@ -145,7 +151,7 @@ export async function main(argv, {say = console.log, env = process.env} = {}) {
     '',
     '> **Check every claim on frames before anyone acts on it.** This review was written by a model (' + `${engineName}, ${model}` + '). It names real things and it also invents. Every timestamp below has frame sheets linked in the last section; look at them first. Measured numbers (cuts, loudness, tempo) win over anything the model says.',
     '',
-    `Render: \`${path.basename(video)}\`, ${m.info.width}x${m.info.height}, ${m.info.fps.toFixed(3)} fps, ${m.info.duration.toFixed(2)} s. Standard: \`films/${filmName}/reference-analysis.md\`. Intent: \`films/${filmName}/treatment.md\`.`,
+    `Render: \`${path.basename(video)}\`, ${m.info.width}x${m.info.height}, ${m.info.fps.toFixed(3)} fps, ${m.info.duration.toFixed(2)} s. Standard: \`films/${filmName}/reference-analysis.md\`. Intent: \`films/${filmName}/brief.md\`.`,
     '',
     '## Measured',
     '',

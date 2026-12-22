@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {imageSize} from '../tools/cli/scan.mjs';
-import {blenderCandidates, cli, filmForAssets, filmIds, pickFilm} from '../tools/cli/lib.mjs';
+import {blenderCandidates, cli, filmForAssets, filmIds, pickFilm, renderFor, videoTarget} from '../tools/cli/lib.mjs';
 import {shotRange} from '../tools/cli/remotion.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lf-'));
@@ -53,6 +53,27 @@ test('pickFilm: the film name is optional when there is one film, required when 
     process.exit = exit;
     console.error = err;
   }
+});
+
+test('videoTarget: a film means its newest render, whichever command made it, and a file means itself', () => {
+  const root = tmp();
+  const out = path.join(root, 'out', 'one');
+  fs.mkdirSync(path.join(root, 'films', 'one'), {recursive: true});
+  fs.writeFileSync(path.join(root, 'films', 'one', 'index.ts'), '');
+  fs.mkdirSync(out, {recursive: true});
+  assert.equal(renderFor('one', root), null);
+  const made = (name, at) => {
+    fs.writeFileSync(path.join(out, name), '');
+    fs.utimesSync(path.join(out, name), at, at);
+  };
+  made('demo.mp4', 1000);
+  made('one-master.mp4', 500);
+  assert.equal(videoTarget('one', root).file, path.join(out, 'demo.mp4'));
+  made('one-1080p.mp4', 2000);
+  assert.equal(videoTarget('one', root).file, path.join(out, 'one-1080p.mp4'));
+  made('My film (2).mp4', 3000);
+  const file = path.join(out, 'My film (2).mp4');
+  assert.deepEqual(videoTarget(file, root), {name: 'My-film-2', film: null, file});
 });
 
 test('filmForAssets: takes a film that only has a direction folder, and never falls back to another film', () => {

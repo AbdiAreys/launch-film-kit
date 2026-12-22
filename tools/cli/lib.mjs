@@ -58,14 +58,28 @@ export const filmForAssets = (name, root = ROOT) => {
   return die(`There is no film called "${name}" in films/. There is: ${filmIds(root).join(', ') || 'none'}.`);
 };
 
-/** Newest render of a film in out/<film>/: demo.mp4, a preview or a master. */
+/** Newest render of a film in out/<film>/: what demo, render or master wrote last. */
 export const renderFor = (film, root = ROOT) => {
   const dir = path.join(root, 'out', film);
-  const names = ['demo.mp4', `${film}-preview.mp4`, 'preview.mp4', `${film}-master.mp4`, 'master.mp4'];
+  const names = ['demo.mp4', `${film}-1080p.mp4`, `${film}-preview.mp4`, 'preview.mp4', `${film}-master.mp4`, 'master.mp4'];
   const files = names.map((n) => path.join(dir, n)).filter((p) => fs.existsSync(p));
   if (!files.length) return null;
   files.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
   return files[0];
+};
+
+/** What a measuring command looks at: a film's newest render, or any video file. Returns {name, film, file}; `film` is
+ * null for a file. With no argument it is the one film in films/. */
+export const videoTarget = (arg, root = ROOT) => {
+  if (arg === undefined || filmIds(root).includes(arg)) {
+    const film = arg ?? pickFilm([], root).film;
+    const file = renderFor(film, root) ?? die(`There is no render of ${film} in out/${film}/ yet. Run: npm run demo -- ${film}`);
+    return {name: film, film, file};
+  }
+  const file = path.resolve(arg);
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return die(`"${arg}" is neither a film nor a video file. Films: ${filmIds(root).join(', ') || 'none yet'}.`);
+  const name = path.basename(file, path.extname(file)).replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'video';
+  return {name, film: null, file};
 };
 
 export const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));

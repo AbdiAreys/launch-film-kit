@@ -1,6 +1,6 @@
 # Craft: sound
 
-What to write in the sound column of the treatment. From 38 launch films with sound ([how we studied them](craft.md)), measured on the files. How to make and mix it is in
+What to write in the sound column of the plan. From 38 launch films with sound ([how we studied them](craft.md)), measured on the files. How to make and mix it is in
 [07-sound](07-sound.md). Frames are at 30 per second.
 
 ## What sound has to do

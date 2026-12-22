@@ -24,7 +24,8 @@ one conversation plus a machine check. Do it first.
 4. **References.** Four films they love, as files you can read, not links to a player. Two is the minimum: with one, you
    will copy it. Which one is the main bar?
    What exactly do they love in each?
-5. **Delivery.** 16:9 only, or 9:16 and 1:1 as well? A vertical cut is composed on its own, never cropped from 16:9, and
+5. **Delivery.** 16:9 only, or 9:16 and 1:1 as well? Ask now: dropping 9:16
+   saved the first film about three hours, and asking earlier would have saved more. A vertical cut is composed on its own, never cropped from 16:9, and
    roughly doubles the picture work. Length: 40 to 60 s works best. Deadline. Where it will be posted.
 6. **Budgets** per paid tool. Say what each step costs before you spend it.
 7. **Hard rules.** No AI video and no AI faces unless they say otherwise. Real brands allowed or not. Words they hate.
@@ -52,7 +53,7 @@ It lists what is missing and what each missing thing costs you. Fix or swap ever
 | Needed | For | Without it |
 | --- | --- | --- |
 | Node 22.18 or newer, ffmpeg and ffprobe, installed dependencies, a browser Remotion can start | everything | stop |
-| Blender 4.2 or newer (free) | optional: only a film whose owner asks for rendered 3D | nothing; the default film uses type, product, photos and flat motion graphics |
+| Blender 4.2 or newer (free) | rendered worlds and objects | photographs, cut-outs in layers and flat motion graphics |
 | `uv` | sound and photo tools | those steps cannot run |
 | `GEMINI_API_KEY` (free works) or `OPENAI_API_KEY` | study, watch, review | the `app` engine: attach clips by hand in ChatGPT, Codex or the Gemini app |
 | `ELEVENLABS_API_KEY` (paid plan for commercial use) | music, foley | the bundled CC0 sampler (`07-sound.md`) |
@@ -62,8 +63,7 @@ There is no other image, video or film service in this pipeline. Keys come from 
 only "set" or "not set", and you must do the same: never print, paste or commit any part of a key.
 
 Prove each paid service works. Make one tiny real call, and read the account balance before and after. A call that
-"succeeds" and spends nothing did not happen. Two sound revisions on the first film ran with zero spend, because the key
-was unset in one shell and a connector was down in the other, and nobody looked for hours.
+"succeeds" and spends nothing did not happen, whatever the key check says ([it happened twice](lessons.md#sound)).
 
 ### 4. Prepare the machine now, not at 2 am
 
@@ -91,8 +91,7 @@ key is no reason to guess. Build everything else and leave that step for the own
 - **No product to open:** design the two to four key screens as Remotion stills in `films/<id>/ui/` before round 1 (about an
   hour). The owner signs them off, or they go into `brief.md` as an assumption.
 - **No final logo or wordmark:** set a provisional typeset wordmark, mark it open in `brief.md`, and ask for a
-  reference. Five blind wordmark rounds on the first film were all rejected. The owner's reference video fixed it in
-  one.
+  reference before anyone draws one ([lessons](lessons.md#direction)).
 
 ### Capture on Linux
 
@@ -106,11 +105,3 @@ next boot), or add an AppArmor profile for the browser. Do not turn the sandbox 
 `brief.md` and `brand/` exist, and the claims list is filled in. `npm run doctor` shows no red line you have not decided about. Every
 paid service you plan to use has moved its balance on a test call. The owner has answered, or the defaults are written
 down.
-
-## Common mistakes
-
-- Asking about formats late. Dropping 9:16 saved about three hours on the first film, and asking earlier would have
-  saved more.
-- Starting creative work before the references are files you can read.
-- Trusting "the key is set" without a balance check.
-- Letting a game or a browser full of tabs share the GPU with a render.

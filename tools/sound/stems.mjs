@@ -6,8 +6,9 @@ import {execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {basename, extname, join, resolve} from 'node:path';
 import {flags, spend} from './eleven.mjs';
-import {die, loadFilm, paths, rel} from './film.mjs';
+import {die, helpFor, loadFilm, paths, rel} from './film.mjs';
 
+helpFor(import.meta.url);
 const a = flags(process.argv.slice(2), {variation: String, format: String, yes: Boolean, 'dry-run': Boolean});
 const film = await loadFilm(a._[0]);
 const dir = join(paths(film.film).takes, 'music');

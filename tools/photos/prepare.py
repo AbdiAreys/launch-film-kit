@@ -1,4 +1,9 @@
-"""prepare.py <raw.jpg> <out.jpg> [retouch-json]
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pillow>=10", "numpy>=1.26"]
+# ///
+"""uv run tools/photos/prepare.py <raw.jpg> <out.jpg> [retouch-json]
+
 Converts to sRGB, caps the long edge at 3840 px, saves JPEG q90 with an sRGB profile.
 retouch-json: list of {"box":[x0,y0,x1,y1], "op":"open"|"close", "size":9}
   open  = remove thin bright marks (white text on dark), close = remove thin dark marks.
@@ -10,6 +15,8 @@ import sys
 import numpy as np
 from PIL import Image, ImageCms, ImageFilter
 
+if len(sys.argv) < 3:
+    sys.exit(__doc__.strip())
 src, out = sys.argv[1], sys.argv[2]
 ops = json.loads(sys.argv[3]) if len(sys.argv) > 3 else []
 
