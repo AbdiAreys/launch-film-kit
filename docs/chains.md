@@ -6,8 +6,8 @@ however well each picture is made. So the idea is written as a chain, and the jo
 ## Write the chain first
 
 1. **List six to ten specific things** the product lets somebody have. Not features: things. "A night with no
-   alarm", "the bug that is gone", "Friday's demo, working". If a caption would name a part of the product, strike it. A thing can be a message, a line on a chart, a cursor, a key, a row
-   that turns green: it does not have to be an object somebody could photograph.
+   alarm", "the bug that is gone", "Friday's demo, working". If a caption would name a part of the product, strike it. A thing can be a message, a cursor, a key, a voice:
+   it does not have to be an object somebody could photograph. It does have to be [drawn](brand.md#what-goes-in-it), so say beside each one what it looks like.
 2. **Look at their shapes, colours, darkness and movement,** and find what two of them already share. A wedge of melon is
    a play button. Six wedges are a lid. The inside of a can is black, and so is a night.
 3. **Write ten chains, one line each:** "A becomes B becomes C, becomes the mark". Write the best three out with the

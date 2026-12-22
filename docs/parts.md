@@ -6,14 +6,15 @@ with your own colours, letters and pictures. A film that uses them the way the e
 
 ## What can act
 
-A flat film has a cast, and each of these can carry a place with no photograph and no 3D. Every one is in the films we studied. Pick two or three that your product already has.
+A flat film has a cast. The first of it is your own [brand kit](brand.md): the subject, its states, and a drawing for every noun. These are ways for that cast to act, and each is in the films we studied. Pick two or
+three that your product already has. None of them is a picture until something from the kit is in it.
 
 | | What it does | It fails when |
 | --- | --- | --- |
 | **One real part of the screen** | Leaves its window and stands alone, very large: the button, the row, the message, the toggle. Pressed, it changes the whole frame | It is a made-up card with grey bars |
 | **The cursor, or the caret** | Is the person. It arrives, points, drags, draws a line, becomes the full stop | It wanders |
-| **A line** | Draws a route, a plot, a waveform, a horizon. Bends, goes flat, underlines the name | It is there to decorate |
-| **A field of the same thing** | A hundred cells, rows or dots. One is different, and the change spreads out from it | They all twinkle |
+| **A line** | Draws a route, a waveform, a horizon that something stands on. Bends, goes flat, becomes the name | It is there to decorate, or it is all there is |
+| **A field of the same thing** | A hundred of the kit's drawn things. One is different, and the change spreads out from it | They are plain dots, bars or cells |
 | **A word that holds a picture** | A sentence with a real icon, a key or a tiny screen in place of a word | Every line has one |
 | **A shape from the mark** | Its cut, its angle, its curve becomes the mask, the wipe, the grid | It could be any circle |
 | **Layers coming apart** | A screen lifts into the planes it is made of, each named, and closes again | Three of them float in a row |

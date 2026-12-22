@@ -11,7 +11,7 @@ average film, well described. So collect real things, ban the average, write man
 1. **Collect.** Read what the owner gave you, in their words. Then list twenty facts with a source: what people really made,
    booked, sent or fixed with this product, the name taken literally, the mark turned and cropped, one true thing about the
    person watching. Facts, not feelings.
-2. **Turn them into things.** Six to ten that a child could name: a message, a light that goes green, a line on a chart, an object. "Automated incident response" is not
+2. **Turn them into things.** Six to ten that a child could name: a message, a key, a bird, a door left open. Say what each looks like in the [brand kit](../../../docs/brand.md). "Automated incident response" is not
    a thing. "The phone that did not ring at 3 am" is.
 3. **Ban the obvious.** Ask an agent that has seen none of this for the launch film it would make. Strike everything on its
    list, everything an earlier film in `films/` did, and anything a rival could use without changing a word.

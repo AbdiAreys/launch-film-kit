@@ -147,7 +147,7 @@ test('imitated materials: flags imports and calls of material and weather effect
   assert.equal(f.length, 1);
   assert.equal(f[0].level, 'warn');
   assert.equal(f[0].rule, 'imitated-material');
-  assert.equal(f[0].msg, 'films/x/shots/A.tsx: paper imitates a material or weather. Imitations look dated beside the real thing. Draw the idea flat instead, as a line, a shape or a field that moves (docs/parts.md).');
+  assert.equal(f[0].msg, 'films/x/shots/A.tsx: paper imitates a material or weather. Imitations look dated beside the real thing. Draw it the way the brand kit draws everything else (docs/brand.md).');
 
   const mainEntry = `import {filmBurn as burn, noise} from '@remotion/effects';\nburn({});\nnoise();`;
   const m = effectFindings({'films/x/shots/B.tsx': mainEntry});
@@ -180,7 +180,7 @@ test('imitated materials: allowed print treatments, Print, comments and other pa
 });
 
 test('brief: the lines that make a film this company\'s own are asked for while they are empty', () => {
-  const brief = '**Look:** tech\n\n**Brand colours:** #0B1026\n**Brand typeface:** \n**Key picture:**\n**Only ours:** the night desk\n';
+  const brief = '**Look:** tech\n\n**Brand colours:** #0B1026\n**Brand typeface:** \n**Brand kit:** kit/KIT.md\n**Key picture:**\n**Only ours:** the night desk\n';
   assert.equal(briefField(brief, 'Brand colours'), '#0B1026');
   assert.equal(briefField(brief, 'Brand typeface'), '');
   assert.equal(briefField(brief, 'Tempo'), null);

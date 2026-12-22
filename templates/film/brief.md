@@ -26,10 +26,11 @@ grounds, for things people eat, wear, play or give. Choose from the product.
 **Brand colours:** 
 **Brand typeface:** 
 **Type range:** 
+**Brand kit:** 
 **Key picture:** 
 **Only ours:** 
 
-The colours and letters of the product's own site (`npm run capture -- look <address>`), the one image it is known by with the name covered (`docs/brand.md`), and what a
+The colours and letters of the product's own site (`npm run capture -- look <address>`), the brand kit you drew before the film (the path of its `KIT.md`, and its subject and how it is drawn, in a few words: `docs/brand.md`), and what a
 rival could not show or say. Type range: what each weight, size and second face means in this film ([range](../../.agents/skills/set-film-type/SKILL.md#range)). "none yet" is an answer for the first two.
 
 **Code on screen:** no
@@ -44,7 +45,7 @@ Word for word, each with who said it. Nothing else is claimed.
 
 ## What the film shows
 
-Six to ten specific things somebody will have with this product. Things a child could name, not features: a message, a light that goes green, a line on a chart.
+Six to ten specific things somebody will have with this product. Things a child could name, not features. Beside each, how it is drawn from the kit (`docs/brand.md`, the cast), never a box, a bar or a disc.
 Motion design carries the film. Name a photograph or a render here only with the reason the film needs it (`docs/level.md`).
 
 1.

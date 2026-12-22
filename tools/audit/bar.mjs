@@ -52,6 +52,14 @@ export const METRICS = [
     fix: 'Give the thing a place to stand, or fill the frame with it: the product very large, a letter, a second ground (docs/worlds.md).',
   },
   {
+    key: 'richest',
+    label: 'colours in the richest frames',
+    unit: '',
+    worse: 'low',
+    advice: true,
+    fix: 'Nowhere in the film is there much to look at. Usually things are standing in as plain shapes: draw them, from the brand kit (docs/brand.md). A gradient or grain laid over the frame raises the number and helps nobody.',
+  },
+  {
     key: 'ground_changes_30s',
     label: 'changes of ground in 30 s',
     unit: '/30s',

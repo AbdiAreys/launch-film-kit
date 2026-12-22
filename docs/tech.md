@@ -15,12 +15,14 @@ house style: your [key picture](brand.md) decides the material, the light and th
 3. **The real screen, filmed like an object.** So close that letters are as tall as a hand, at an angle, sharp where something happens and falling into the dark at the edges
    ([`Filmed`](../src/engine/tech.tsx)). The camera flies from one real thing on it to the next and lands. One action at a time. Never the whole window, flat, in the middle.
    **No screen to show? Do not invent apps.** Made-up windows are white boxes with words in them. (One exception: a product that works on somebody's app needs an app to work on. Draw one, whole enough to use, and keep to it.) Show what the product acts on, or the person's thing that changes: the message, the waveform, the row, the number.
-4. **One gesture that is the product.** What does it do to a thing: sort it, catch it, split it, wake it, undo it? Draw that as a move, once, large, and let it come back in every place. It is
+4. **A subject, drawn.** Dark and quiet is not empty. The subject of the [brand kit](brand.md) lives here as it does anywhere: lit from one side, drawn in the kit's own hand, doing the product's work. A tech film made of
+   discs, bars and cards is a diagram.
+5. **One gesture that is the product.** What does it do to a thing: sort it, catch it, split it, wake it, undo it? Draw that as a move, once, large, and let it come back in every place. It is
    worth more than any picture of an office or a server room. [What can act](parts.md#what-can-act) has the cast.
-5. **Exact type, not thick type.** One neutral sans or one mono with a character of its own ([the skill](../.agents/skills/set-film-type/SKILL.md)), set on a grid you can feel. Use its
+6. **Exact type, not thick type.** One neutral sans or one mono with a character of its own ([the skill](../.agents/skills/set-film-type/SKILL.md)), set on a grid you can feel. Use its
    [whole range, with a meaning for each step](../.agents/skills/set-film-type/SKILL.md#range): the word that carries a line is larger or heavier than the rest of it, and what a machine wrote is in a mono. One size and one
    weight from start to end is as dull as shouting. A phone still has to read it: [the smallest sizes](craft-motion.md#type).
-6. **One material that everything is made of.** Lamps, pixels, a line, a grid of cells. Words, pictures and numbers all turn into each other through it, and that is the film's rule
+7. **One material that everything is made of,** in the hand of the kit: grains, engraved lines, lamps seen close, pixels. Words, pictures and numbers all turn into each other through it, and that is the film's rule
    ([chains](chains.md)).
 
 ## Parts

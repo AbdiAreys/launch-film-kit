@@ -82,6 +82,21 @@ def flat_share(path):
     return round(float((v.max((2, 4)) - v.min((2, 4)) <= 3).mean()), 3)
 
 
+def richest(path):
+    """How much there is to look at when there is most to look at: the colours (4 bits a channel) that cover 95% of the picture, 480 x 272, once a second, in the richest tenth of the film.
+    A drawn creature, a real screen, a sky or a photograph holds hundreds. Two flat colours with bars and discs on them hold a dozen."""
+    w, h = 480, 272
+    vf = f"fps=1,scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:-1:-1"
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", vf, "-frames:v", "90", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
+    n = len(raw) // (w * h * 3)
+    if not n:
+        return None
+    q = np.frombuffer(raw[: n * w * h * 3], np.uint8).reshape(n, -1, 3).astype(np.int32) >> 4
+    key = (q[..., 0] << 8) | (q[..., 1] << 4) | q[..., 2]
+    held = [int(np.searchsorted(np.cumsum(np.sort(np.bincount(k, minlength=4096))[::-1]), 0.95 * w * h) + 1) for k in key]
+    return round(float(np.percentile(held, 90)))
+
+
 def sound(path):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
     a = np.frombuffer(raw[: len(raw) // 8 * 8], np.float32).reshape(-1, 2)
@@ -116,7 +131,7 @@ def sound(path):
 
 def one(path):
     try:
-        return {"file": path, "m": {**picture(path), "flat_share": flat_share(path), **sound(path)}}
+        return {"file": path, "m": {**picture(path), "flat_share": flat_share(path), "richest": richest(path), **sound(path)}}
     except Exception as e:  # one bad file must not stop a batch
         return {"file": path, "error": str(e)}
 

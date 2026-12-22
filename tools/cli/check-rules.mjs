@@ -264,7 +264,7 @@ export const effectFindings = (sources) => {
       if (new RegExp(`(?<![\\w$])${esc(name)}\\s*\\(`).test(text)) hits.add(name);
     }
     for (const name of BANNED_EFFECTS) {
-      if (hits.has(name)) out.push({level: 'warn', rule: 'imitated-material', msg: `${file}: ${name} imitates a material or weather. Imitations look dated beside the real thing. Draw the idea flat instead, as a line, a shape or a field that moves (docs/parts.md).`});
+      if (hits.has(name)) out.push({level: 'warn', rule: 'imitated-material', msg: `${file}: ${name} imitates a material or weather. Imitations look dated beside the real thing. Draw it the way the brand kit draws everything else (docs/brand.md).`});
     }
   }
   return out;
@@ -275,7 +275,7 @@ export const briefField = (brief, name) => new RegExp(`^\\*\\*${name}:\\*\\*[ \\
 
 /** A film that never said what belongs to this company looks like any other. Briefs from before these lines existed are left alone. */
 export const briefFindings = (brief) => {
-  const empty = ['Brand colours', 'Brand typeface', 'Key picture', 'Only ours'].filter((name) => briefField(brief, name) === '');
+  const empty = ['Brand colours', 'Brand typeface', 'Brand kit', 'Key picture', 'Only ours'].filter((name) => briefField(brief, name) === '');
   return empty.length ? [f('warn', `brief.md does not say: ${empty.join(', ').toLowerCase()}. That is what makes the film this company's and nobody else's (docs/brand.md).`)] : [];
 };
 

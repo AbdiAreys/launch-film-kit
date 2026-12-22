@@ -60,6 +60,11 @@ Five films then computed one: sand, sea, cloth, paper, a darkroom, all in shader
 a plain ground, in one simple shape that moved. Rules: clean ground, motion design, a real photograph
 where the idea is one, and never simulate ([worlds](worlds.md)).
 
+**Then photographs went, and boxes came back.** The owner found the stock pictures generic and the renders too central, so the guides pushed both aside and named what is left: type, lines, shapes, light. Two
+films followed that to the letter. Their motion was called incredible and their sound beautiful, and the picture was "plain lines, plain boxes with text": cards with grey bars, rows of discs, a chart, a hand made of
+five strips. In their richest frames they held 21 and 26 colours, where the middle studied film holds 89. A key picture of "one large disc" had passed every gate. Rule: when a way of making pictures is taken
+away, something drawn takes its place. The [brand kit](brand.md) is drawn before the first shot, and every place has something from it.
+
 **The film the owner was proud of was the one that took longest to dress.** Twenty-four skies were found, graded into one day and given a font from each city before
 any shot was built. The owner asked for that from every film: gather, take care, and let the brand be felt. Rule: the first still comes first and gets the most time;
 a film made by recolouring another is thrown away.

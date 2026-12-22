@@ -16,8 +16,8 @@ const bar = {
 
 const row = (rows, key) => rows.find((r) => r.key === key);
 
-test('METRICS lists 16 metrics in order with labels, units, worse side and a fix', () => {
-  assert.equal(METRICS.length, 16);
+test('METRICS lists 17 metrics in order with labels, units, worse side and a fix', () => {
+  assert.equal(METRICS.length, 17);
   assert.deepEqual(
     METRICS.map((m) => m.key),
     [
@@ -27,6 +27,7 @@ test('METRICS lists 16 metrics in order with labels, units, worse side and a fix
       'fill',
       'empty_share',
       'flat_share',
+      'richest',
       'ground_changes_30s',
       'colour',
       'lufs',
@@ -136,4 +137,6 @@ test('bar.py: a flat ground is nearly all flat, and a textured one is not', {ski
   const [a, b] = r.stdout.trim().split(/\r?\n/).map((l) => JSON.parse(l).m);
   assert.ok(a.flat_share > 0.95, `flat ${a.flat_share}`);
   assert.ok(b.flat_share < 0.5, `worked ${b.flat_share}`);
+  assert.ok(a.richest <= 2, `flat ${a.richest}`);
+  assert.ok(b.richest > 100, `worked ${b.richest}`);
 });

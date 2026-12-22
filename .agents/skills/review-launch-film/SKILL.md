@@ -33,7 +33,8 @@ watch it yourself three times: once muted, once with your attention only on the 
 3. Which single picture would you send to a friend? If there is none, the film is competent and will be forgotten.
 4. Where does it rest? Where does it get loud? Does the bass leave before the biggest change and come back on it?
 5. Where did you feel the film waiting, and where could you not read in time? Which sentence never stood still?
-6. Stop it at five rests. In each: what leads, is there clear ground round it, do things line up, is any box empty? Are the five built differently?
+6. Stop it at five rests. In each: what leads, is there clear ground round it, do things line up? Are the five built differently? **Name every thing in the picture without saying box, card, bar, line, circle or
+   dot.** What you cannot name is a shape standing where a drawing belongs. More than two such places and the film needs a [brand kit](../../../docs/brand.md), not polish.
 7. Go place by place: what is new in each? Which section could advertise a different product? That one goes first.
 8. What looks like a template, like generated work, or like one particular reference?
 9. Where does a sound come early, late, twice, or not at all? Is there music under the first seconds, and does any line

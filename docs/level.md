@@ -24,18 +24,20 @@ with this product, or what it does for them? A beautiful section that could adve
 
 ## What carries it
 
-**Motion design.** We went through 80 recent launch films that did well, twelve frames of each. In 52 of them type, the interface and flat or drawn graphics carry the film.
+**Drawn things, moved by motion design.** We went through 80 recent launch films that did well, twelve frames of each. In 52 of them type, the interface and flat or drawn graphics carry the film.
 Photographs or footage carry 24, and in about half of those they show the product or what it makes. A rendered object carries 4. (Counted by eye.)
 
 | | How much | When |
 | --- | --- | --- |
-| The product's own screen and parts, letters, shapes, lines, charts, light, colour | The film | Always. [What can act](parts.md#what-can-act) |
+| The [brand kit's](brand.md) subject and cast, the product's own screen, letters, light, colour | The film | Always. [What can act](parts.md#what-can-act) |
 | A photograph | None, or one or two places | It is the product, what the product makes, or the one real thing the idea is about. A film about the hours of a day may be made of skies |
 | A render | None, or a second or two | It lets something move in a way flat cannot, it is lit and textured, and the frame is better for it than without |
 
 - **The test for both:** take it out. If the film still says the same, it was decoration, and it stays out. A stock picture of a desk, a city or a server room fails this every time.
 - **Never fetch a picture because a frame looks empty.** Make the thing larger, give it a move, or let the ground be empty on purpose.
 - **Flat is not plain.** It has depth from size, overlap, light and shadow, a camera that lands, a colour that arrives with a reason. It fails when nothing on it can be named.
+- **Less photography does not mean fewer pictures.** The flat films we studied are full of things to look at: a drawn creature, a real app with real content, a crowd of small pictures, a sky, icons with a
+  surface. Take those away and put rectangles in their place, and the same moves look like a wireframe.
 
 ## In numbers
 
@@ -75,7 +77,8 @@ Stop the film wherever it rests. That frame is a picture somebody would keep.
 - **One leader:** the largest or the brightest thing, and the eye goes there first. What supports it is clearly smaller.
 - **Clear ground round it.** The words have a side of their own, never a busy part of the picture.
 - **Things line up.** The line and the thing share an edge, a centre or a baseline, and the margins agree.
-- **No plain boxes.** An empty rectangle, a white panel or a blank card is a hole. Put the real part of the product there, the thing itself drawn, or bare ground.
+- **No plain shapes standing in for things.** An empty rectangle, a white panel, a card with grey bars, a row of plain discs, a chart of plain bars, a rule across the frame: each is a hole where a drawing
+  belongs. So is a sentence in a box. Put the real part of the product there with real content, the thing from the kit's [cast](brand.md#what-goes-in-it), or bare ground. A line stays when something stands on it, hangs from it or pulls it.
 - **No stock devices.** No stamps, stickers or labels at a tilt, no run of full-screen numbers, no three screens in a row, no glow behind everything.
 - **The next rest is built differently:** left, centred, very close, filling the frame.
 
