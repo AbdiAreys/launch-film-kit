@@ -94,7 +94,7 @@ f0 is the start of the link. Treat the frame counts as starting points.
 10. **Footage goes home.** A full-screen picture rounds its corners and shrinks to its row in the product in 12 frames, while the product arrives around it.
 11. **Through a window in a photo.** Push at a window inside a still. Its rim is the last thing to leave. The real view is behind it with one landmark in the same
     place.
-12. **The click is the cut.** Hard cut to one button, very close. The cursor slows, rests for 15 frames, presses. 6 frames later, hard cut to the whole result at 106%, settling to 100%.
+12. **The click is the cut.** Dive to one button, very close. The cursor slows, rests for 15 frames, presses. The button's own edge opens over the next 10 frames and is the frame of the whole result.
 13. **Freeze, silence, resume.** Something fails. The picture dims, all sound goes for 20 frames, one status line is read, and sound and picture return together. Once a film.
 14. **The picture becomes the mark.** Hold the last object for 50 frames, flatten it to one colour over 20 as it bends into the mark, then bring the name from behind it.
 
@@ -103,7 +103,7 @@ over the cut.
 
 ### Every cut carries something
 
-The studied films hard-cut almost everywhere, yet a viewer feels a join, not a jump, because something crosses it: a
+The studied films cut often, yet a viewer feels a join, not a jump, because something crosses it: a
 screen position (12 of 17 films), a shape that becomes something else (9), a word or line (6), a picture going into or
 out of a frame in the product (5), the direction or speed of a move (4), a colour that fills the screen (3). A cut that
 carries none of these is the one that reads as "no transition".

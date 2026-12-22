@@ -79,6 +79,6 @@ runs in Remotion with no render farm.
 6. **The fold.** The photographs shrink into the mark: the same order, the same colours. *Ruined by* a mark that has nothing to do with them.
 7. **The cut-out on plain ground.** One object, a third of the frame high or more, with a tight dark contact shadow and a wide soft one that follow its own light. It moves in one piece. *Ruined by* a halo or a grey shadow.
 8. **The held line.** The words stay on the same pixels while photographs cut behind them, every 4 to 8 frames, then one is held for a second and a half. *Ruined by* white type on a white sky: darken the plate.
-9. **The still.** One photograph that does not move at all, on a hard cut, held as long as it takes to read. *Ruined by* a slow push or pull to keep it alive: the camera moves fast and lands, or it does not move ([lessons](lessons.md)).
+9. **The still.** One photograph that does not move at all, uncovered by the thing before it, held as long as it takes to read. *Ruined by* a slow push or pull to keep it alive: the camera moves fast and lands, or it does not move ([lessons](lessons.md)).
 
 Join them with the moves in [craft-motion](craft-motion.md) and [Cinetic](../.agents/skills/make-launch-film/cinetic/GUIDE.md). Pick two, and invent the one that belongs to this product.

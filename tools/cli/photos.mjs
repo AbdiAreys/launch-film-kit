@@ -4,6 +4,7 @@
 // face, a body or clothes.
 import fs from 'node:fs';
 import path from 'node:path';
+import {creditsPage} from '../photos/credits.mjs';
 import {ROOT, cli, die, filmForAssets, readJson, rel, run, which} from './lib.mjs';
 
 const USAGE = `
@@ -14,22 +15,29 @@ npm run photos -- <command> ...
   get <slug> <index> <name>                                               download result <index> (with Unsplash's required
                                                                           download ping) to photos/raw/<name>_<id>.jpg and
                                                                           save the photographer's details beside it
-  cut <name|file> [--object]                                              remove the background (rembg, birefnet-portrait;
+  cut <name|file> [--object | --ellipse cx,cy,rx,ry[,turn]]               remove the background (rembg, birefnet-portrait;
                                                                           --object uses birefnet-general, for things that
-                                                                          are not people) -> photos/raw/<name>-cut.png
+                                                                          are not people) -> photos/raw/<name>-cut.png.
+                                                                          The first use of each model downloads about 1 GB.
+                                                                          --ellipse cuts a round thing by its shape, no
+                                                                          model: a plate, a cup from above (0.5,0.5,0.3,0.4
+                                                                          are shares of the width and the height)
   bw <name|file> [film] [--keep-colour]                                   the finished photo -> public/<film>/photos/<name>.webp
-                                                                          (black and white, alpha); --keep-colour makes a
-                                                                          plain colour JPEG for places and objects
+                                                                          (black and white, alpha); --keep-colour leaves the
+                                                                          colours alone: a cut-out stays a .webp with alpha,
+                                                                          a whole photo becomes a plain .jpg. When <name> has
+                                                                          a cut-out, that is the one used
   outline <film> <photo|file> [points]                                    the outline of a cut-out as points, for a drawing or a
                                                                           letter that turns into the thing in the picture
                                                                           -> films/<film>/<photo>.outline.json (docs/parts.md)
   credits [film]                                                          write public/<film>/photos/credits.json from the
-                                                                          photographers' details saved by get
+                                                                          photographers' details saved by get, and
+                                                                          films/<film>/credits.md, to post with the film
 
 Needs uv (https://docs.astral.sh/uv/) and, for search/sheet/get, UNSPLASH_ACCESS_KEY (50 requests an hour on a free key).
 Look at every photo at full size before using it: logos, text and crests on clothes must not be in it.
 `;
-const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}});
+const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}, ellipse: {type: 'string'}});
 const [cmd, ...args] = positionals;
 if (!cmd) {
   console.log(USAGE.trim());
@@ -54,7 +62,7 @@ const findInput = (arg, kind) => {
   if (!arg) return die(`Say which photo: photos ${cmd} <name|file>.`);
   if (fs.existsSync(arg)) return path.resolve(arg);
   const names = fs.readdirSync(RAW).filter((f) => (kind === 'cut' ? f === `${arg}-cut.png` : f.startsWith(`${arg}_`) && /\.jpe?g$/i.test(f)));
-  if (kind === 'any' && !names.length) return findInput(`${arg}`, 'cut');
+  if (kind === 'any' && (!names.length || fs.existsSync(path.join(RAW, `${arg}-cut.png`)))) return findInput(`${arg}`, 'cut');
   if (!names.length) return die(kind === 'cut' ? `There is no ${arg}-cut.png in photos/raw/. Run: npm run photos -- cut ${arg}` : `There is no download called ${arg} in photos/raw/. Run: npm run photos -- get <slug> <index> ${arg}`);
   return path.join(RAW, names.map((n) => [n, fs.statSync(path.join(RAW, n)).mtimeMs]).sort((a, b) => b[1] - a[1])[0][0]);
 };
@@ -74,14 +82,15 @@ if (cmd === 'search') {
 } else if (cmd === 'cut') {
   const input = findInput(args[0], 'raw');
   const out = path.join(RAW, `${baseName(input)}-cut.png`);
+  if (o.ellipse) uv(['pillow'], 'shape.py', [input, out, o.ellipse]);
   // rembg wants Python 3.12 or older for its numba dependency; uv fetches it if needed. The model downloads on first use.
-  uv(['rembg[cpu]', 'pillow', 'numpy'], 'cutout.py', [o.object ? 'birefnet-general' : 'birefnet-portrait', input, out], '3.12');
+  else uv(['rembg[cpu]', 'pillow', 'numpy'], 'cutout.py', [o.object ? 'birefnet-general' : 'birefnet-portrait', input, out], '3.12');
   console.log(`cut-out: ${rel(out)}. Look at its edges on your dark and light grounds before using it.`);
 } else if (cmd === 'bw') {
   const input = findInput(args[0], 'any');
   const film = filmForAssets(args[1]);
   const name = baseName(input);
-  const out = path.join(ROOT, 'public', film, 'photos', `${name}.${o['keep-colour'] ? 'jpg' : 'webp'}`);
+  const out = path.join(ROOT, 'public', film, 'photos', `${name}.${o['keep-colour'] && !/\.(png|webp)$/i.test(input) ? 'jpg' : 'webp'}`);
   uv(['pillow', 'numpy'], 'finish.py', [input, out, ...(o['keep-colour'] ? ['--keep-colour'] : [])]);
   console.log(`${rel(out)}. Next: npm run photos -- credits ${film}`);
 } else if (cmd === 'outline') {
@@ -109,8 +118,16 @@ if (cmd === 'search') {
     } else if (old[m[1]]?.photographer) photos[m[1]] = {...old[m[1]], file: f};
     else missing.push(m[1]);
   }
+  // a photo that is only inside a render has no file here: its entry says so in words, and stays
+  for (const [n, p] of Object.entries(old)) if (!photos[n] && p.photographer && !/\.(jpe?g|png|webp)$/i.test(p.file ?? '')) photos[n] = p;
   fs.mkdirSync(dir, {recursive: true});
   fs.writeFileSync(file, JSON.stringify({film, note: 'Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.', photos}, null, 2) + '\n');
   console.log(`${rel(file)}: ${Object.keys(photos).length} credited`);
+  if (fs.existsSync(path.join(ROOT, 'films', film))) {
+    const page = path.join(ROOT, 'films', film, 'credits.md');
+    const fonts = path.join(ROOT, 'films', film, 'fonts.json');
+    fs.writeFileSync(page, creditsPage({film, photos, fonts: fs.existsSync(fonts) ? readJson(fonts).fonts : {}, old: fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : ''}));
+    console.log(`${rel(page)}: the same, with the fonts, to post with the film`);
+  }
   if (missing.length) console.log(`No photographer details for: ${missing.join(', ')}. Photos that did not come from get need an entry written into that file by hand (photographer, photo_url).`);
 } else die(`Unknown command "${cmd}". Run: npm run photos -- --help`);

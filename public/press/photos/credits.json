@@ -1,17 +1,17 @@
 {
   "film": "press",
-  "note": "Unsplash asks for the photographer and a link to the photo to be credited.",
+  "note": "Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.",
   "photos": {
-    "peak": {
-      "file": "peak.jpg",
+    "peak-cut": {
+      "file": "peak-cut.webp",
       "source": "Unsplash",
       "photographer": "smileyhi",
       "photographer_url": "https://unsplash.com/@smileyhi",
       "photo_url": "https://unsplash.com/photos/snow-capped-mountain-peak-against-a-blue-sky-nuvVDKZz-5Y",
       "unsplash_id": "nuvVDKZz-5Y"
     },
-    "peak-cut": {
-      "file": "peak-cut.webp",
+    "peak": {
+      "file": "peak.jpg",
       "source": "Unsplash",
       "photographer": "smileyhi",
       "photographer_url": "https://unsplash.com/@smileyhi",

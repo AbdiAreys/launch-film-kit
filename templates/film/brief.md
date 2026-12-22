@@ -7,7 +7,7 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 2. **Claims.** Which numbers and promises may appear on screen? Nothing else is claimed.
 3. **Brand.** Logo (SVG). Is the wordmark final? Mascot. Palette as hex. The product's own fonts, and whether there is a licence for them. Banned looks.
 4. **References.** Two to four films they love, as files. Which is the main bar? What exactly do they love in each?
-5. **Delivery.** 16:9 only, or 9:16 and 1:1 too? Length (30 to 50 s works best). Deadline. Where it will be posted.
+5. **Delivery.** 16:9 only, or 9:16 and 1:1 too? Length (30 to 45 s works best). Deadline. Where it will be posted.
 6. **Budgets.** What each paid tool may cost.
 7. **Hard rules.** No AI video and no AI faces unless they say otherwise. Real brands allowed or not. Words they hate.
 8. **The machine.** Can the GPU be used fully, and when? On mains power?
@@ -21,6 +21,12 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 **Code on screen:** no
 
 It becomes "yes" only when the people the film is for write code.
+
+## Claims allowed on screen
+
+Word for word, each with who said it. Nothing else is claimed.
+
+- 
 
 ## What the film shows
 

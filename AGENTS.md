@@ -67,5 +67,5 @@ All of it is in the [make-launch-film rules](.agents/skills/make-launch-film/SKI
   `src/engine/motion.ts`.
 - Load fonts with `filmFonts`, never from a web address. Measure text with `useWidths`, which waits for them; never guess
   a width.
-- Every photo, font, sample and 3D asset that is not yours gets a line in `CREDITS.md`.
+- Every photo, font, sample and 3D asset that is not yours gets a line: a film's in `films/<film>/credits.md`, the kit's own in `CREDITS.md`.
 - No key in a file, a log or a commit. Paid steps show their cost with `--dry-run` and wait for a yes.

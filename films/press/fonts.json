@@ -94,6 +94,25 @@
           "sha256": "48a110c7fda81f9921a6437e1a813dcea56df5a9f52f778c7b2f2151e36e4f2c"
         }
       ]
+    },
+    "tech": {
+      "why": "the last card: every letter is as wide as one pixel of the screen the name is written on",
+      "family": "Martian Mono",
+      "kind": "mono",
+      "id": "martian-mono",
+      "package": "@fontsource-variable/martian-mono",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1,
+      "descent": 0.2,
+      "files": [
+        {
+          "file": "martian-mono-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "100 800",
+          "sha256": "d0be3a78a854bcea53a9dc26b6620ba322eaa515ccbd92bb4b6ec20a3c91b291"
+        }
+      ]
     }
   }
 }

@@ -17,7 +17,7 @@ last thing is the mark.
 | 22.4 to 27.2 | The route pulls tight and is a guitar string | It writes the music too |
 | 27.2 to 29.6 | The pick lands again and again, each time made of something else | Whatever you made |
 | 29.6 to 33.6 | Every shot again, small and playing: drawn, then filmed, then scored | It draws. It films. It scores |
-| 33.6 to 38.4 | The mark, made of one thing after another | The name, what it does, the address |
+| 33.6 to 38.4 | The mark is one pixel: the camera snaps back to a screen of play buttons, the light goes out, and the ones still lit are the name | The name, what it does, the line that gets it |
 
 One tune runs through it, played in every place by that place's own instruments.
 

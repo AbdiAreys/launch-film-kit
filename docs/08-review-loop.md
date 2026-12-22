@@ -7,7 +7,7 @@ the owner.
 ## What you need before starting
 
 - A render of the film: `npm run render -- <id>`, or `npm run demo -- <id>` for a first look.
-- `reference-analysis.md`, `brief.md`.
+- `brief.md`, and `reference-analysis.md` if there are reference films. Without them the standard is [the level](level.md).
 - A model that can watch for step 3 (`GEMINI_API_KEY`, `OPENAI_API_KEY`, or files you attach by hand), or an owner who will listen.
 
 ## Steps

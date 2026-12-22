@@ -18,7 +18,7 @@ Never use generated faces: the owner of the first film saw them at once, and the
 
 - The plan's photo list: role, what it shows, orientation, the shot it is for.
 - `UNSPLASH_ACCESS_KEY` set (free). Without it, download photos by hand into `photos/raw/` and start at step 3.
-- `uv` installed. The cut-out step downloads its model the first time it runs.
+- `uv` installed. The cut-out step downloads its model the first time it runs: about 1 GB for each of the two.
 
 ## The one rule about changing a photo
 
@@ -36,10 +36,11 @@ All photo work goes through one command, `npm run photos -- <step>`. `npm run ph
    visible logos, text, and faces too small to read on a phone.
 3. **Download with `get`.** It fires Unsplash's download ping, which the API terms require, and saves the
    photographer's name and link for the credits. Do not skip it by saving the image from a browser.
-4. **Finish places and objects** with `bw <name> <id> --keep-colour`. It writes a plain colour JPEG into
-   `public/<id>/photos/`. `scan` finds anything in that folder, and a shot reads it with
+4. **Finish places and objects** with `bw <name> <id> --keep-colour`. A whole photo becomes a plain colour JPEG in
+   `public/<id>/photos/`; a cut-out keeps its colours and its alpha. `scan` finds anything in that folder, and a shot reads it with
    `<Photo name="kettle" .../>`, the file name without its extension.
 5. **Cut out people** with `cut <name>` (model `birefnet-portrait`), and objects with `cut <name> --object` (`birefnet-general`).
+   A plate, a cup or a clock seen from above is cut with `cut <name> --ellipse cx,cy,rx,ry`: the models keep the food and throw the plate away.
    Both models are MIT licensed. After rembg it removes the old background's colour from the edge pixels, so no halo shows on a dark or a
    light ground.
 6. **Check every cut-out's edge.** `uv run tools/photos/edgecheck.py <cutout.png> <out.jpg> <dark hex> <light hex>` composites
@@ -47,7 +48,7 @@ All photo work goes through one command, `npm run photos -- <step>`. `npm run ph
    ground shows halos that a dark ground hides.
 7. **Make black and white** with `bw <name> <id>`: a clean WebP with alpha. Only the colour changes.
 8. **Write the credits.** `npm run photos -- credits <id>` writes `public/<id>/photos/credits.json`, and `npm run check` fails
-   on a photo that is not in it. Copy each line into `films/<id>/credits.md` for when the film is posted.
+   on a photo that is not in it. It also writes `films/<id>/credits.md`, for when the film is posted.
 
 ## Scan every photo for brand marks
 

@@ -16,7 +16,7 @@ const shots = {
   song: {from: at(15), to: at(18), events: {split: 0, rise: 3, strum: [12, 24, 72, 84, 96], pick: Array.from({length: 12}, (_, k) => 36 + 3 * k), up: 120}, join: carry('the route has pulled tight and is a string')},
   marks: {from: at(18), to: at(19) + 24, events: {land: [12, 24, 30, 36, 42, 48, 54, 60]}, join: carry('the pick is so close to the lens that it is all there is, and it falls away')},
   kit: {from: at(19) + 24, to: at(22), events: {open: 0, ask: 2, draw: 24, film: 48, score: 72, close: 99}, join: carry('the play button has landed, is pressed, and opens like a window')},
-  name: {from: at(22), to: at(25), events: {turn: 0, name: 6, line: 24, url: 42}, join: carry('the window has closed on the play button')},
+  name: {from: at(22), to: at(25), events: {turn: 0, name: 12, line: 26, free: 36, clone: 48, wave: [54, 74, 96]}, join: carry('the window has closed on the play button')},
 } satisfies Timing['shots'];
 
 export const T = shots;

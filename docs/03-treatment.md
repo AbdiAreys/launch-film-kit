@@ -1,7 +1,8 @@
 # The plan: a page and a timing
 
 Two files hold the whole plan. `films/<film>/brief.md` says what the film is for, what it shows and the chain. `timing.ts` says when. Nothing else
-is written before the eight-second proof.
+is written before the eight-second proof. (The `direction/` folder belongs to [`npm run direct`](direct.md), a longer way to look for an idea.
+Leave it empty unless you use that.)
 
 ## 1. The page
 

@@ -5,7 +5,7 @@ the builder's own block. Builders own separate folders. Never let two agents wri
 
 ## Who owns what
 
-- **You (the orchestrator)** write `films/<id>/brief.md`, `credits.md`, `brand/`,
+- **You (the orchestrator)** write `films/<id>/brief.md`, `brand/`,
   `timing.ts` and `reference-analysis.md`.
 - **3D builder** writes `films/<id>/blender/`, `out/3d/<id>/` and `public/<id>/3d/`. It reads `timing.ts` and
   `public/<id>/textures/`.

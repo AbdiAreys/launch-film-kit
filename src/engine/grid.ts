@@ -16,11 +16,11 @@ export type Grid = {
   at: (b: number, beats?: number) => number;
 };
 
-/** A film's grid. The beat must be a whole number of frames at 30 fps: 90 BPM = 20, 100 = 18, 112.5 = 16, 120 = 15. */
+/** A film's grid. The beat must be a whole number of frames at 30 fps: 90 BPM = 20, 100 = 18, 112.5 = 16, 120 = 15, 150 = 12. */
 export const makeGrid = (bpm: number, bars: number): Grid => {
   const beat = (FPS * 60) / bpm;
   if (!Number.isInteger(beat)) {
-    throw new Error(`${bpm} BPM gives a beat of ${beat.toFixed(2)} frames at ${FPS} fps. Pick one with a whole beat: 90, 100, 112.5 or 120.`);
+    throw new Error(`${bpm} BPM gives a beat of ${beat.toFixed(2)} frames at ${FPS} fps. Pick one with a whole beat: 90, 100, 112.5, 120 or 150.`);
   }
   const bar = beat * 4;
   return {bpm, bars, beat, bar, total: bar * bars, seconds: (bar * bars) / FPS, at: (b, beats = 0) => (b - 1) * bar + beats * beat};
@@ -30,9 +30,8 @@ export const makeGrid = (bpm: number, bars: number): Grid => {
  * the ear should notice. The shot's component animates from these same numbers, so sound cannot drift from picture. */
 export type ShotTiming = {from: number; to: number; events: Record<string, number | readonly number[]>; join?: Join};
 
-/** How the cut INTO a shot joins it to the one before. The studied films hard-cut almost everywhere, but 12 of 17 carry
- * something across the cut: a screen position, a shape, a word, the camera's speed. A cut that carries nothing reads as
- * a jump. Cuts.tsx plays these; `carry` says the shots do it themselves (a word held over the cut, the same mark).
+/** How the cut INTO a shot joins it to the one before. Something always crosses the cut: a screen position, a shape, a word, the
+ * camera's speed. A cut that carries nothing reads as a jump, and films here have none. Cuts.tsx plays these; `carry` says the shots do it themselves (a word held over the cut, the same mark).
  *   zoom   the hidden-cut zoom: the shot before pushes into point `at` (fractions of the frame), ease-in; this one starts
  *          `amount` short and settles there, around `to` (default `at`)
  *   pull   the same, backwards: the shot before pulls away, this one starts large and settles

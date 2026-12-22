@@ -96,6 +96,8 @@ def listing(slug):
 
 def sheet(slug, cols=6, start=0, count=60):
     photos = load(slug)[start:start + count]
+    if not photos:
+        sys.exit(f"The search {slug} has no results to show from {start} on. Search again with fewer or plainer words.")
     tw, th = 320, 240
     rows = (len(photos) + cols - 1) // cols
     img = Image.new("RGB", (cols * tw, rows * th), (40, 40, 40))

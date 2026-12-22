@@ -64,7 +64,7 @@ public domain (CC0).
 
 | Film | Fonts |
 | --- | --- |
-| Press | Bricolage Grotesque, Anton, Instrument Sans; Chango on the can, Alfa Slab One on the guitar, and Anybody for everything the font launch says |
+| Press | Bricolage Grotesque, Anton, Instrument Sans; Chango on the can, Alfa Slab One on the guitar, Anybody for everything the font launch says, and Martian Mono on the last card |
 | Hourfold | Jost; Radio Canada Big, Cabin, Agbalumo, Baloo 2, Phudu and Tilt Neon for the six cities |
 
 Starter fonts in `assets/fonts/starter/`: Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,

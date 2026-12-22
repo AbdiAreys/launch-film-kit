@@ -71,7 +71,8 @@ export async function main(argv, {say = console.log, env = process.env} = {}) {
     console.log(`npm run review -- <film> [options]
 
 Has a video model watch and listen to a render the way npm run study does with a reference, and writes what it found
-to out/<film>/review/round-N.md. Needs films/<film>/reference-analysis.md, which npm run study writes.
+to out/<film>/review/round-N.md. The standard is films/<film>/reference-analysis.md, which npm run study writes; without reference
+films it is docs/level.md.
 
   --video PATH       the render to review (default: the newest in out/<film>/)
   --round N          the round to write (default: the next one)
@@ -88,8 +89,10 @@ to out/<film>/review/round-N.md. Needs films/<film>/reference-analysis.md, which
   if (!/^[a-z0-9][a-z0-9-]*$/i.test(filmName)) throw new Error(`film name "${filmName}" must be letters, digits and dashes`);
   const analysisFile = path.join(REPO, 'films', filmName, 'reference-analysis.md');
   const treatmentFile = path.join(REPO, 'films', filmName, 'brief.md');
-  const analysis = readText(analysisFile);
-  if (!analysis) throw new Error(`${path.relative(REPO, analysisFile)} not found: run npm run study -- ${filmName} <references> first`);
+  // a film with no reference films is held to the kit's own standard
+  const own = readText(analysisFile);
+  const analysis = own || ['level', 'craft-sound'].map((d) => readText(path.join(REPO, 'docs', `${d}.md`))).join('\n\n');
+  const standard = own ? `films/${filmName}/reference-analysis.md` : 'docs/level.md';
   const treatment = readText(treatmentFile, '(no brief.md for this film)');
   const video = flags.video ? path.resolve(flags.video) : renderFor(filmName);
   if (!video) throw new Error(`there is no render of ${filmName} in out/${filmName}/ yet. Run: npm run demo -- ${filmName}, or pass --video <file>`);
@@ -151,7 +154,7 @@ to out/<film>/review/round-N.md. Needs films/<film>/reference-analysis.md, which
     '',
     '> **Check every claim on frames before anyone acts on it.** This review was written by a model (' + `${engineName}, ${model}` + '). It names real things and it also invents. Every timestamp below has frame sheets linked in the last section; look at them first. Measured numbers (cuts, loudness, tempo) win over anything the model says.',
     '',
-    `Render: \`${path.basename(video)}\`, ${m.info.width}x${m.info.height}, ${m.info.fps.toFixed(3)} fps, ${m.info.duration.toFixed(2)} s. Standard: \`films/${filmName}/reference-analysis.md\`. Intent: \`films/${filmName}/brief.md\`.`,
+    `Render: \`${path.basename(video)}\`, ${m.info.width}x${m.info.height}, ${m.info.fps.toFixed(3)} fps, ${m.info.duration.toFixed(2)} s. Standard: \`${standard}\`. Intent: \`films/${filmName}/brief.md\`.`,
     '',
     '## Measured',
     '',

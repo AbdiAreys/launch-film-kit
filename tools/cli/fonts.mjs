@@ -99,7 +99,10 @@ const tidy = (film, fonts) => {
   const dir = filmFontsDir(film);
   if (!fs.existsSync(dir)) return;
   const keep = new Set(Object.values(fonts).flatMap((f) => [...f.files.map((x) => x.file), ...(f.id ? [`${f.id}-LICENSE.txt`] : [])]));
-  for (const name of fs.readdirSync(dir)) if (!keep.has(name) && !name.endsWith('-LICENSE.txt')) fs.rmSync(path.join(dir, name));
+  // the stretch letters are drawn from a font that is not in fonts.json; letters.json says which
+  const letters = path.join(ROOT, 'films', film, 'letters.json');
+  if (fs.existsSync(letters)) keep.add(`${readJson(letters).from ?? 'anybody'}-LICENSE.txt`);
+  for (const name of fs.readdirSync(dir)) if (!keep.has(name)) fs.rmSync(path.join(dir, name));
 };
 
 const use = async () => {
@@ -158,6 +161,7 @@ const stretch = async () => {
   const out = path.join(ROOT, 'films', film, 'letters.json');
   const r = capture(uv, ['run', '--quiet', '--no-project', '--with', 'fonttools', '--with', 'brotli', 'python', '-B', path.join(ROOT, 'tools', 'fonts', 'stretch.py'), src, text, out], {cwd: ROOT});
   if (!r.ok) die((r.err || r.out || '').trim().split(/\r?\n/).pop());
+  fs.writeFileSync(out, JSON.stringify({from: o.font, ...readJson(out)}));
   const dir = filmFontsDir(film);
   fs.mkdirSync(dir, {recursive: true});
   fs.writeFileSync(path.join(dir, `${o.font}-LICENSE.txt`), await packageFile({...from, file: 'LICENSE'}));

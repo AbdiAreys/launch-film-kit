@@ -26,11 +26,12 @@ one conversation plus a machine check. Do it first.
    What exactly do they love in each?
 5. **Delivery.** 16:9 only, or 9:16 and 1:1 as well? Ask now: dropping 9:16
    saved the first film about three hours, and asking earlier would have saved more. A vertical cut is composed on its own, never cropped from 16:9, and
-   roughly doubles the picture work. Length: 40 to 60 s works best. Deadline. Where it will be posted.
+   roughly doubles the picture work. Length: 30 to 45 s works best. Deadline. Where it will be posted.
 6. **Budgets** per paid tool. Say what each step costs before you spend it.
 7. **Hard rules.** No AI video and no AI faces unless they say otherwise. Real brands allowed or not. Words they hate.
 8. **The machine.** Can you use it fully, and when? Are games or other GPU programs running? Is it on mains power?
-9. **3D.** "Do you want rendered 3D in this film? The default is no." Write the answer in `brief.md`.
+9. **3D.** A flat film is a complete film, and the default. Rendered 3D is worth it when it lets a real thing move in a way it otherwise
+   could not, for a second or two: ask, and write the answer in `brief.md`.
 
 ### 2. Write the truth files
 
@@ -38,9 +39,12 @@ Make the film's folder with `npm run new -- <id> --name "Product"`, then fill in
 
 - `brief.md`: the answers, budgets, rules and every assumption you made. Its section **Claims allowed on screen** lists
   each claim word for word with its source. Nothing outside that list is ever shown. `films/hourfold/brief.md` is an example.
+- **Code on screen** in `brief.md`: "no" for almost every film. The one exception is the last card of something people install: the single
+  line that gets it, whole, so that it works when it is copied.
 - `banned.txt` (optional): words that must never appear on screen. `npm run check` reads it.
-- `brand/`: logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.
-- `credits.md`: start it now. Every photo, font, icon set, logo and music source gets a line as it arrives.
+- `brand/`, when there is anything to put in it: logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.
+- `credits.md` writes itself: `npm run photos -- credits <id>` lists the photographs and fonts. Add scans, logos and music by hand under
+  **Everything else**. (The `CREDITS.md` at the top of the repository is for what the kit itself ships.)
 
 ### 3. Check the machine
 
@@ -82,7 +86,7 @@ Prove each paid service works. Make one tiny real call, and read the account bal
 
 ### 5. If the owner is away
 
-Take defaults, write each one into `brief.md` as an assumption, and carry on: 16:9 only, 50 s, no AI video, no real
+Take defaults, write each one into `brief.md` as an assumption, and carry on: 16:9 only, about 36 s, no AI video, no real
 brands, phone-size deliverables. Default budget: up to 15,000 ElevenLabs credits and $0 for everything else. A missing
 key is no reason to guess. Build everything else and leave that step for the owner.
 
@@ -102,6 +106,6 @@ next boot), or add an AppArmor profile for the browser. Do not turn the sandbox 
 
 ## Gate
 
-`brief.md` and `brand/` exist, and the claims list is filled in. `npm run doctor` shows no red line you have not decided about. Every
+`brief.md` exists, and its claims list is filled in. `npm run doctor` shows no red line you have not decided about. Every
 paid service you plan to use has moved its balance on a test call. The owner has answered, or the defaults are written
 down.

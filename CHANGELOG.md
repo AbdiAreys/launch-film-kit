@@ -16,6 +16,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A new starter film: it moves on frame 1, changes place and colour every bar and has a real tune. `npm run check` fails a film that still shows its stand-ins.
 - `films/press`, a 38-second film about the kit made this way. It is the example the skills point to.
 - `npm run stills -- <film> --no-words` hides all type, to see whether the pictures say anything on their own.
+- `npm run photos -- cut --ellipse` cuts a plate or a cup by its shape, `bw --keep-colour` keeps a cut-out's alpha, and `credits` also writes the page to
+  post with the film.
+- `npm run review` holds a film without reference films to [the level](docs/level.md).
 - `npm run smooth` finds every frame that jumps and every stretch where nothing moves.
 - [`Shutter`](src/engine/Shutter.tsx): real motion blur for the fast stretches of a flat scene.
 - `npm run check` warns when code, a command or a file name is on screen, unless `brief.md` says the viewers write code.

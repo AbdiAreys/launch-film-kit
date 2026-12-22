@@ -25,5 +25,7 @@ export const APP = F.detail;
 export const SLAB = F.slab;
 /** What the director scribbles on the storyboard. */
 export const HAND = F.hand;
+/** The last card: a letter as wide as a pixel. */
+export const TECH = F.tech;
 
 export const {Mix, Shot3D, Photo, side} = assets('press');

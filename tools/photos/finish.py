@@ -9,7 +9,8 @@ Makes a photo ready for the film. The default is the black-and-white treatment u
 mixed in, blacks and whites pulled slightly in so nothing is pure 0 or 255, the alpha edge tightened, cropped to what is
 visible, at most 1800 px tall, saved as WebP with alpha.
 
---keep-colour leaves the colours alone: a plain place photo, 3200 px wide, saved as JPEG.
+--keep-colour leaves the colours alone: a plain place photo, 3200 px wide, saved as JPEG; or, when the output is a .webp, a
+cut-out in colour with its alpha, cropped to what is visible, at most 1800 px tall.
 
 THE RULE: this changes tone and background only. It never reshapes, retouches or recolours a person's face, body or
 clothes. If a photo needs more than this, choose another photo.
@@ -42,6 +43,17 @@ def mono(src: Path, dst: Path) -> None:
 
 
 def colour(src: Path, dst: Path) -> None:
+    if dst.suffix.lower() == ".webp":
+        im = Image.open(src).convert("RGBA")
+        box = im.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+        if not box:
+            sys.exit(f"{src.name} is empty: nothing in it is solid.")
+        im = im.crop(box)
+        if im.height > 1800:
+            im = im.resize((round(im.width * 1800 / im.height), 1800), Image.LANCZOS)
+        im.save(dst, quality=88, method=6, alpha_quality=92)
+        print(f"{dst.name}: {im.width}x{im.height} colour, with alpha")
+        return
     im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
     w = min(3200, im.width)
     im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)

@@ -58,3 +58,14 @@ test('tokens and fill', () => {
   assert.equal(t.BAR, '60');
   assert.equal(fill('__ID__ __NOPE__', t), 'abc __NOPE__');
 });
+
+test('a credits page lists photographs and fonts, and keeps what was written by hand', async () => {
+  const {creditsPage, ELSE} = await import('../tools/photos/credits.mjs');
+  const photos = {kettle: {photographer: 'A Person', photographer_url: 'https://example.com/a', photo_url: 'https://example.com/p', source: 'Unsplash'}};
+  const first = creditsPage({film: 'demo', photos, fonts: {voice: {family: 'Some Sans', license: 'OFL-1.1'}}});
+  assert.match(first, /kettle: \[A Person\]/);
+  assert.match(first, /Some Sans, OFL-1\.1/);
+  const again = creditsPage({film: 'demo', photos: {}, fonts: {}, old: `${first}\n- The oak table: Poly Haven, CC0\n`});
+  assert.ok(again.includes(ELSE) && again.includes('The oak table'), 'the hand-written line is still there');
+  assert.ok(!again.includes('kettle'), 'a photo that has gone is gone');
+});
