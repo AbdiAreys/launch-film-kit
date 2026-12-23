@@ -24,16 +24,17 @@ with this product, or what it does for them? A beautiful section that could adve
 
 ## What carries it
 
-**Drawn things, moved by motion design.** We went through 80 recent launch films that did well, twelve frames of each. In 52 of them type, the interface and flat or drawn graphics carry the film.
+**Flat drawn things, moved by motion design.** The film is 2D: it is finished, and good, before anything in it has depth, and every computer that can run a browser can draw it. 3D is an extra. We went through 80 recent launch films that did well, twelve frames of each. In 52 of them type, the interface and flat or drawn graphics carry the film.
 Photographs or footage carry 24, and in about half of those they show the product or what it makes. A rendered object carries 4. (Counted by eye.)
 
 | | How much | When |
 | --- | --- | --- |
 | The [brand kit's](brand.md) subject and cast, the product's own screen, letters, light, colour | The film | Always. [What can act](parts.md#what-can-act) |
 | A photograph | None, or one or two places | It is the product, what the product makes, or the one real thing the idea is about. A film about the hours of a day may be made of skies |
-| A render | None, or a second or two | It lets something move in a way flat cannot, it is lit and textured, and the frame is better for it than without |
+| Depth in the drawing | None, or one or two moments of a second or two | The flat picture itself opens: a door swings out of it, the street tips back. [Plain arithmetic](parts.md#a-moment-of-depth), so it needs no graphics card |
+| A render | None, or a second or two, and only if this computer can make it | It lets something move in a way flat cannot, it is lit and textured, and the frame is better for it than without |
 
-- **The test for both:** take it out. If the film still says the same, it was decoration, and it stays out. A stock picture of a desk, a city or a server room fails this every time.
+- **The test for the last three:** take it out. If the film still says the same, it was decoration, and it stays out. A stock picture of a desk, a city or a server room fails this every time.
 - **Never fetch a picture because a frame looks empty.** Make the thing larger, give it a move, or let the ground be empty on purpose.
 - **Flat is not plain.** It has depth from size, overlap, light and shadow, a camera that lands, a colour that arrives with a reason. It fails when nothing on it can be named.
 - **Less photography does not mean fewer pictures.** The flat films we studied are full of things to look at: a drawn creature, a real app with real content, a crowd of small pictures, a sky, icons with a
@@ -84,9 +85,11 @@ Stop the film wherever it rests. That frame is a picture somebody would keep.
 
 ## Depth
 
-Depth comes first from flat things: one in front of another, a shadow that follows one light, a plane that tilts as the camera passes, layers that come apart. Rendered 3D is a short
-accent on top of that, [when it earns it](#what-carries-it). It is never the subject for more than about four seconds in a row, and never a plain-coloured shape. If a section starts to
-look like an advertisement for the 3D itself, replace it.
+The core is flat, and it looks flat: clean shapes that overlap, one in front of another. Shading, hatching and soft shadows on everything make a 2D film read as a 3D one, so leave them off unless the kit's way of drawing
+is made of them. Because the rest is flat, one second where the picture [tips back or opens](parts.md#a-moment-of-depth) is a surprise. Two of those in a film are plenty, and the film says the same without them.
+
+Rendered 3D comes after that and is never needed: many computers cannot make it. Plan no shot that only works with one. It is never the subject for more than about four seconds in a row, and never a plain-coloured
+shape. If a section starts to look like an advertisement for the 3D itself, replace it.
 
 The product's own screen is filmed like a thing: very close, one action, the control large enough to press with a thumb. A whole
 dashboard, flat and centred, is a slide.

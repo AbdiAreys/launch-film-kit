@@ -66,7 +66,7 @@ npm run doctor
 | `UNSPLASH_ACCESS_KEY` (free) | Finding a photograph, in the few films that need one | Download it by hand |
 | `GEMINI_API_KEY` or `OPENAI_API_KEY` | A model that watches your references and your film | The tools write clips and questions for you to attach in a chat |
 | `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score on public-domain recordings. Both films here were made that way |
-| [Blender](https://www.blender.org/download/) 4.2+ | A rendered accent, a second or two | Nothing. Motion design carries the film |
+| [Blender](https://www.blender.org/download/) 4.2+ | An optional rendered accent, a second or two | Nothing is lost: films are flat 2D, and a moment of depth needs no Blender and no graphics card |
 
 Keys are read from environment variables and never written down. Anything that spends money shows its price first.
 
@@ -116,7 +116,7 @@ A good cut says it by second two, with the sound off.
 | Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |
 | What does it sound like? | [Music from the first frame and one sound for each visible change](.agents/skills/score-launch-film/SKILL.md), placed from the same frame numbers as the picture |
 | Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
-| Can it have 3D? | [Yes](docs/worlds.md), in Blender, on your own computer, for a second or two, when it makes a movement possible. Never a plain-coloured shape |
+| Can it have 3D? | Now and then. The film is flat 2D and complete without it. The flat picture can [tip back or open](docs/parts.md#a-moment-of-depth) for a second or two on any computer. A [Blender render](docs/worlds.md) is optional, and never a plain-coloured shape |
 
 There is no AI video here and nobody talking to camera. There are no faces either: a stock licence does not cover the person in the picture, so the photo tools refuse them. Nothing on screen is code either: a film shows what people will have, not how it works.
 

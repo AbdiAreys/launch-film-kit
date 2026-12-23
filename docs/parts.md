@@ -26,6 +26,7 @@ three that your product already has. None of them is a picture until something f
 | Part | Use it when | File |
 | --- | --- | --- |
 | [A drawing made of grains](#a-drawing-made-of-grains) | the kit's things are drawn loose and light, and one has to become the next | `Grains.tsx` |
+| [A moment of depth](#a-moment-of-depth) | the flat picture opens or tips back, once, for a second or two | `space.ts` |
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
 | [A front that makes it real](#a-front-that-makes-it-real) | the drawing becomes the working product, or one state becomes the next | `Reveal.tsx` |
@@ -58,6 +59,28 @@ const cast = () => ({parcel: makePic(420, 420, drawParcel), horn: makePic(420, 4
 - The light comes from the right here, because grains hang off the left. `hot` and `cool` are the colours a grain has on its way: take them from the thing it comes out of.
 - Move `k` at an even speed (`ease.linear`); every grain eases by itself. 16 to 24 frames is enough.
 - Grains cost bits. Look at the busiest second of the finished file, not only at stills.
+
+## A moment of depth
+
+*A word stands on the ground line, flat, with somebody waiting at a door in one of its letters. The door swings out towards us and has an edge and a back with crossbars. Later the whole street
+tips back for two seconds: the letters have sides with windows in them, the queue stands about like cards on a table. Then it is flat again.*
+
+The film is flat, and this is the one second when it is not. `space.ts` is arithmetic that ends in SVG paths, so there is no model, no WebGL and nothing a weak computer cannot draw. With `yaw` and `pitch` at 0 it gives
+the flat drawing back exactly, so the whole scene can go through it and only two numbers move.
+
+```tsx
+const t = ramp(f, tilt, tilt + 26, ease.inOut) - ramp(f, back, back + 18, ease.inOut);   // 0 flat, 1 tipped back
+const space = makeSpace({x: middle, y: 150, k: 0.62, ox: 960, oy: lerp(790, 700, t), yaw: 0.56 * t, pitch: 0.46 * t});
+
+{sidesOf(space, letter, 250 * t).map((side, i) => <Wall key={i} side={side} space={space} />)}   {/* windows, planks, pages: never one plain colour */}
+<path d={letter.map((line) => space.face(line.map(([x, y]) => [x, y, 0]))).join('')} fill={ink} />
+<g transform={space.stand([x, 0, -430])}><Guest /></g>
+```
+
+- **Once or twice in a film,** two seconds at most, and it comes back to flat. Tilted all the time it is a 3D film.
+- **Give the sides a surface** from the kit: a side in one plain colour is the plastic letter everybody has seen.
+- **Farthest first.** `sidesOf` sorts the sides of one thing; draw the things themselves from the far end of the street to the near one.
+- **The film works without it.** Set the thickness and both angles to 0 and watch it: the story must still be whole.
 
 ## Things that push each other
 

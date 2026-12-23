@@ -108,7 +108,7 @@ and list those choices at the end. Spending money and publishing still need a ye
 2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
    and nothing pops. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
-4. **Motion design carries it, and what moves is drawn.** The kit's subject and cast, the product's own screen, letters and light that act. A plain rectangle, bar, line or disc never stands
+4. **Flat 2D motion design carries it, and what moves is drawn.** The film is complete without any 3D. One or two [moments of depth](../../../docs/parts.md#a-moment-of-depth), a second or two each, are an extra that every computer can draw. The kit's subject and cast, the product's own screen, letters and light that act. A plain rectangle, bar, line or disc never stands
    for a thing: draw the thing. Three places in a row with only words and shapes in them is a film with no pictures. A photograph or a render is an
    [accent with a reason](../../../docs/level.md#what-carries-it), and most films need neither. Never a stock picture to fill a frame, never a plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
 5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred.

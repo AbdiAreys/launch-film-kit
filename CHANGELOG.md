@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [A moment of depth](docs/parts.md#a-moment-of-depth): `src/engine/space.ts` tips a flat drawing back, swings a door out of it or gives a word sides, for a second or two. It is arithmetic and SVG, with no WebGL and no Blender, so every computer can draw it.
+- The rule is now plain: [films are flat 2D](docs/level.md#what-carries-it) and complete without 3D, which is an extra.
 - [Idea cards](docs/chains.md#the-cards): `npm run cards -- <film>` deals three to each thing a film shows, out of 183 moves read off finished launch films, plus two of 17 things none of them tried. Each says why the
   move works and how it is made, and none says how it looked. Used cards and cards an owner turned down are remembered.
 - [The join plan](docs/chains.md#the-join-plan) in `brief.md`: what stays over every cut, its job before and after, and why only this product. `npm run check` names the cuts without a line. Older briefs are left alone.
