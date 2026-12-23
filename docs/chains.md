@@ -30,6 +30,7 @@ rule under the name. Five changes, all flat, and each says something about the p
 
 A film can also be **one world with the words laid over it**: one component draws the whole picture from the frame number (one sky, one line, one subject, and where each of them is at every
 moment), and the shots in `timing.ts` hold only words. Then there is nothing to cut between, and every change has to be a thing that moves. It needs a [brand kit](brand.md) with a subject that can act.
+In `Film.tsx`: `<Cuts timing={TIMING} shots={{end: End}} world={World} />`. `World` reads the frame of the whole film, and a shot without words of its own needs no component.
 
 ## The cards
 

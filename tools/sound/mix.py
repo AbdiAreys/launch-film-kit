@@ -62,6 +62,7 @@ CLASSES = {'hero':      (4.0, 10.0, -2.5, 4.5, 5.0),
            'key':       (-6.0, 12.0, -17.0, 0.8, 0.0),
            'texture':   (-4.0, 7.0, -12.0, 0.0, 0.0)}
 LOST = 4.0                                      # this far under its target, a cue counts as inaudible
+LOUD = 16.0                                     # this far over the music, a cue that is not a hero hides it
 BANDS = [(60, 400), (400, 2500), (2500, 11000)]
 
 
@@ -269,6 +270,9 @@ def main():
         print(f"OFF FRAME   {r['event']} ({r['sound']}) is {r['error_frames']:+.2f} frames from its event")
     for r in lost:
         print(f"INAUDIBLE   {r['event']} ({r['sound']}) is {r['stands_out_db']:+.1f} dB against the music, a {r['cls']} needs {CLASSES[r['cls']][0]:+.0f}")
+    for r in report:
+        if r['cls'] != 'hero' and r['stands_out_db'] > LOUD:
+            print(f"TOO LOUD    {r['event']} ({r['sound']}) is {r['stands_out_db']:+.1f} dB over the music: it covers the band. Lower the cue's \"level\", unless the music stops there on purpose")
     for k, (rise, contact) in sorted(sharp.items()):
         print(f"SHARP       {k} is at full level in {rise:.1f} ms with its contact {contact:+.0f} dB against its body: a dry knock, and knocks make a film feel cheap. "
               'Make it a soft low note of the key (docs/craft-sound.md), or keep it with a "sharp" reason on the cue')

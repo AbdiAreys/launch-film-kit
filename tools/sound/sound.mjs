@@ -65,6 +65,7 @@ if (!track && !['elevenlabs', 'samples'].includes(score)) die(`--score ${score}:
 if (a.take != null && score !== 'elevenlabs') die('--take only goes with --score elevenlabs');
 const foley = a.foley ?? (score === 'samples' ? 'models' : 'takes');
 if (!['takes', 'models'].includes(foley)) die(`--foley ${foley}: use takes or models`);
+if (a.foley == null && foley === 'models' && existsSync(sound('sfx.json')) && /"pick"/.test(readFileSync(sound('sfx.json'), 'utf8'))) console.log('Effects: modelled. sfx.json picks takes, and they are NOT used: add --foley takes to hear them.');
 need(sound('cues.json'), 'It says which sound plays on which event; the format is at the top of tools/sound/mix.py.');
 need(sound('foley.json'), 'It lists the sounds to model; the format is at the top of tools/sound/foley.py.');
 

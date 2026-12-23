@@ -4,9 +4,12 @@
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const f = (level, msg) => ({level, msg});
 
+/** A film that is one continuous place, drawn behind all its shots: <Cuts world={World} .../>. */
+export const oneWorld = (filmSource) => /<Cuts\b[^>]*\bworld=\{/.test(filmSource);
+
 /** Shots in timing.ts that Film.tsx has no component for. Cuts would draw the shot's name on grey in the film. */
 export const missingComponents = (timing, filmSource) =>
-  Object.keys(timing.shots)
+  Object.keys(oneWorld(filmSource) ? {} : timing.shots)
     .filter((id) => !new RegExp(`(^|[\\s{,])['"]?${esc(id)}['"]?\\s*:\\s*[A-Za-z_]`, 'm').test(filmSource))
     .map((id) => f('error', `Shot "${id}" is in timing.ts but Film.tsx has no component for it, so the film shows its name on grey. Add it to the shots in Film.tsx.`));
 

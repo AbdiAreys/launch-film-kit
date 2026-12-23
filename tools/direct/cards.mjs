@@ -58,6 +58,7 @@ export const cardText = (c) =>
     c.seen && `- ${c.seen}`,
     c.why && `- Why it works: ${c.why}.`,
     typeof c.make === 'string' ? `- Make it: ${c.make}` : c.make && `- Make it: ${Object.entries(c.make).map(([k, v]) => `${LABEL[k] ?? k}: ${v}.`).join(' ')}`,
+    c.tips && `- Learned by building it: ${c.tips}.`,
     c.wrong && `- Goes wrong: ${c.wrong}.`,
   ].filter(Boolean).join('\n').replace(/([.!?])\.(?=\s|$)/g, '$1');
 

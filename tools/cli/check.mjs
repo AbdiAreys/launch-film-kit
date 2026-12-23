@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, faceFindings, effectFindings, fontFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, faceFindings, effectFindings, fontFindings, letterFindings, missingComponents, mixFindings, oneWorld, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
@@ -38,7 +38,8 @@ const add = (list) => found.push(...list);
 const {TIMING, timingProblems, filmEvents, bareCuts} = await loadTiming(film);
 const events = filmEvents(TIMING);
 add(timingProblems(TIMING).map((msg) => ({level: 'error', msg})));
-const bare = bareCuts(TIMING);
+const filmFile = path.join(dir, 'Film.tsx');
+const bare = fs.existsSync(filmFile) && oneWorld(fs.readFileSync(filmFile, 'utf8')) ? [] : bareCuts(TIMING); // one continuous place has no cuts to carry anything over
 if (bare.length) add([{level: 'warn', msg: `${bare.length} cut${bare.length === 1 ? '' : 's'} carr${bare.length === 1 ? 'ies' : 'y'} nothing across (into ${bare.join(', ')}). Give each shot a join in timing.ts: zoom, pull, whip, or carry with what the two shots share (docs/craft-edit.md).`}]);
 
 // the film's own source, every .tsx under films/<film>

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, oneWorld, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -15,6 +15,10 @@ test('every shot in timing.ts needs a component in Film.tsx', () => {
   assert.equal(m.length, 1);
   assert.match(m[0].msg, /"stack"/);
   assert.equal(missingComponents({shots: {'my-shot': {}}}, "{ 'my-shot': X }").length, 0);
+  // one continuous place behind all the shots: only the shots with words need a component
+  const world = 'const shots = {stack: Words};\n<Cuts timing={TIMING} shots={shots} world={World} />';
+  assert.ok(oneWorld(world) && !oneWorld('<Cuts timing={TIMING} shots={shots} />'));
+  assert.equal(missingComponents(timing, world).length, 0);
 });
 
 test('referencedAssets: finds names in JSX and calls, ignores comments', () => {

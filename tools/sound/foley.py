@@ -357,10 +357,9 @@ def make(name, spec, seed, variant):
 def onset(x):
     """Where a recording's hit is: the loudest 5 ms, walked back to a tenth of it."""
     e = rms_env(x[:, None], 5)
-    i = int(np.argmax(e))
-    while i > 0 and e[i] > 0.1 * e.max():
-        i -= 1
-    return i
+    top = int(np.argmax(e))
+    quiet = np.flatnonzero(e[:top + 1] <= 0.1 * e[top])
+    return int(quiet[-1]) if len(quiet) else 0
 
 
 def from_takes(name, want, takes, count):

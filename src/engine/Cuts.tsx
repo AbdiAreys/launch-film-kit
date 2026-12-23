@@ -7,16 +7,19 @@ import {whipIn, whipOut, zoomIn} from './type';
 
 /** The edit: every shot of the timing, cut to cut, with the join each shot declares in timing.ts (see `Join` in grid.ts).
  * A shot's component reads useCurrentFrame() from 0. A shot without a component yet shows its name, so a film plays end
- * to end from its first day. */
-export const Cuts: React.FC<{timing: Timing; shots: Record<string, React.FC>}> = ({timing, shots}) => {
+ * to end from its first day. A film that is one continuous place passes it as `world`: it is drawn behind every shot and reads the
+ * frame of the film, and only the shots that hold something of their own, such as words, need a component. */
+export const Cuts: React.FC<{timing: Timing; shots: Record<string, React.FC | undefined>; world?: React.FC}> = ({timing, shots, world: World}) => {
   const list = Object.entries(timing.shots).sort((a, b) => a[1].from - b[1].from);
   return (
     <>
+      {World ? <World /> : null}
       {list.map(([id, s], i) => {
-        const Shot = shots[id] ?? (() => <Missing id={id} />);
+        const Shot = shots[id];
+        if (!Shot && World) return null;
         return (
           <Sequence key={id} name={id} from={s.from} durationInFrames={s.to - s.from}>
-            <Joined id={id} shot={s} next={list[i + 1]?.[1]} Shot={Shot} prev={i ? {shot: list[i - 1][1], Shot: shots[list[i - 1][0]]} : undefined} />
+            <Joined id={id} shot={s} next={list[i + 1]?.[1]} Shot={Shot ?? (() => <Missing id={id} />)} prev={i ? {shot: list[i - 1][1], Shot: shots[list[i - 1][0]]} : undefined} />
           </Sequence>
         );
       })}

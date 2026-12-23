@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [A drawing made of grains](docs/parts.md#a-drawing-made-of-grains): draw a thing once and it can pour in, stand and leave as the next thing.
 - Eleven electronic voices for the score (`synth-pluck`, `synth-bass`, `synth-pad` and others), made from sums of partials, so there is no recording and no licence behind them.
 - `npm run doctor` says when Chrome on Linux cannot find the graphics card, and the phone copy may spend more bits on a busy second.
+- `<Cuts world={World} />` for a film that is one continuous place: shots without words of their own need no component, and `check` knows it.
+- `npm run render -- <film> --concurrency N`; `npm run sound` says when an effect covers the music and when picked takes are not used; long effect takes no longer stall it.
 - A `zoom` and a `whip` now cross the cut at one speed. The zoom used to leave at 12.8% a frame and land at 1.8%; now it is 6.9% and 6.4%, with a longer brake. A film with one of these joins renders a little differently.
 - [The brand kit](docs/brand.md) comes before the film: a subject that can act, one way of drawing, one light, a drawing for every noun, and a sheet of twelve pictures as the gate. Films made without one moved well
   and looked like rectangles and lines. `npm run bar` says when even the richest frames hold little to look at, and the review asks for every thing in a frame by name.

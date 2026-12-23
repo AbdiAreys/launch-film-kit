@@ -7,13 +7,14 @@ import {bundleFilm, pickComposition, renderVideo, shotRange} from './remotion.mj
 
 const {values: o, positionals} = cli(
   `
-npm run render -- [film] [--from shot] [--to shot] [--scale N] [--out file]
+npm run render -- [film] [--from shot] [--to shot] [--scale N] [--out file] [--concurrency N]
 
 1080p30 at good quality to out/<film>/<film>-1080p.mp4. --from and --to take shot names from timing.ts and render just
-that stretch (both included). --scale is a share of 1920x1080 (default 1). The film name can be left out when films/
+that stretch (both included). --scale is a share of 1920x1080 (default 1).
+--concurrency is how many browser pages draw at once: 2 to 4 for a drawn world with a lot of canvas. The film name can be left out when films/
 holds only one film.
 `,
-  {from: {type: 'string'}, to: {type: 'string'}, out: {type: 'string'}, scale: {type: 'string'}},
+  {from: {type: 'string'}, to: {type: 'string'}, out: {type: 'string'}, scale: {type: 'string'}, concurrency: {type: 'string'}},
 );
 const {film} = pickFilm(positionals);
 const {TIMING} = await loadTiming(film);
@@ -26,5 +27,5 @@ try {
 const out = path.resolve(o.out ?? path.join(ROOT, 'out', film, `${film}-1080p.mp4`));
 const serveUrl = await bundleFilm(film);
 const composition = await pickComposition(serveUrl, film);
-const secs = await renderVideo({serveUrl, composition, out, scale: o.scale ? +o.scale : 1, crf: 14, imageFormat: 'png', range});
+const secs = await renderVideo({serveUrl, composition, out, scale: o.scale ? +o.scale : 1, crf: 14, imageFormat: 'png', range, concurrency: o.concurrency ? +o.concurrency : null});
 console.log(`${rel(out)}  ${mb(fs.statSync(out).size)}  rendered in ${fmtSeconds(secs)}`);
