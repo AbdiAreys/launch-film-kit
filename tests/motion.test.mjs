@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {ease, keyed, ramp} from '../src/engine/motion.ts';
+import {brake, carriedReach, ease, gather, keyed, pushIn, pushOut, ramp} from '../src/engine/motion.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -46,4 +46,23 @@ test('ramp refuses frames that are not numbers or run backwards, and says which'
   assert.throws(() => ramp(5, undefined, 10), /ramp\(5, undefined, 10\)/);
   assert.throws(() => ramp(5, 10, 10), /second frame after its first.*ramp\(5, 10, 10\)/);
   assert.throws(() => ramp(5, 10, 4), /starts at 10 and ends at 4/);
+});
+
+test('a zoom and a whip cross the cut at one speed', () => {
+  const grow = (g, f) => g(f + 1) / g(f) - 1;
+  for (const [amount, out, into] of [[0.35, 10, 14], [0.2, 10, 14], [0.5, 12, 18]]) {
+    const leave = grow((f) => pushOut(f, 60, amount, out), 58);
+    const land = grow((f) => pushIn(f, amount, out, into), 0);
+    assert.ok(land <= leave && land > leave * 0.6, `amount ${amount}: leaves at ${leave.toFixed(3)} a frame, lands at ${land.toFixed(3)}`);
+  }
+  assert.ok(Math.abs(pushOut(59, 60, 0.35) - 1.35) < 1e-9 && pushOut(49, 60) === 1);
+  assert.ok(Math.abs(pushIn(14) - 1.06) < 1e-9 && Math.abs(pushIn(400) - 1.06) < 1e-9);
+  // the edges show for two frames at the default, and a dive into a letter does not start the next shot any smaller than 0.86
+  assert.ok(pushIn(0) > 0.86 && pushIn(2) >= 0.99, `${pushIn(0)} ${pushIn(2)}`);
+  assert.ok(pushIn(0, 100) >= 0.86 - 1e-9);
+  const reach = carriedReach(0.32, 6, 8);
+  const last = 0.32 * (1 - gather(5, 0, 6));
+  const first = reach * brake(1, 0, 8);
+  assert.ok(Math.abs(first / last - 0.92) < 1e-9);
+  for (let f = 0; f < 14; f++) assert.ok(grow(pushIn, f) >= grow(pushIn, f + 1) - 1e-9, 'it only ever brakes');
 });

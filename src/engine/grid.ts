@@ -32,10 +32,10 @@ export type ShotTiming = {from: number; to: number; events: Record<string, numbe
 
 /** How the cut INTO a shot joins it to the one before. Something always crosses the cut: a screen position, a shape, a word, the
  * camera's speed. A cut that carries nothing reads as a jump, and films here have none. Cuts.tsx plays these; `carry` says the shots do it themselves (a word held over the cut, the same mark).
- *   zoom   the hidden-cut zoom: the shot before pushes into point `at` (fractions of the frame), ease-in; this one starts
- *          `amount` short and settles there, around `to` (default `at`)
+ *   zoom   the hidden-cut zoom: the shot before pushes into point `at` (fractions of the frame), gathering speed; this one
+ *          goes on at that speed around `to` (default `at`) and brakes to a stop
  *   pull   the same, backwards: the shot before pulls away, this one starts large and settles
- *   whip   the shot before whips out towards `dir`, cut mid-blur, this one finishes the whip and is sharp by frame 4
+ *   whip   the shot before whips out towards `dir`, cut mid-blur, this one finishes it at the same speed, at rest by frame 8
  * And four that keep both shots on screen for the first frames after the cut (Handoff.tsx):
  *   seam   the old picture parts at `at` and slides away to both sides; the new one is already in the gap
  *   bands  it leaves in strips, each on its own start: rows sideways, or columns with axis 'y'

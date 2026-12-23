@@ -47,6 +47,7 @@
     "bar": "node tools/cli/bar.mjs",
     "sketch": "node tools/cli/sketch.mjs",
     "pick": "node tools/cli/pick.mjs",
+    "cards": "node tools/cli/cards.mjs",
     "direct": "node tools/cli/direct.mjs",
     "pace": "node tools/cli/pace.mjs",
     "smooth": "node tools/cli/smooth.mjs",

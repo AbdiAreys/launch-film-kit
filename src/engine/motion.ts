@@ -31,6 +31,31 @@ export const ramp = (f: number, a: number, b: number, e: (t: number) => number =
   return interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
 };
 
+// Two shots, one move. The shot before a cut gathers speed right up to it, and the next one starts at that speed and brakes. The two halves are
+// worked out together, because a curve chosen for each half alone gives a jolt at the cut: the old zoom left at 12.8% a frame and landed at 1.8%.
+const GATHER = 2.4;
+const BRAKE = {zoom: 6, whip: 4};
+const share = (f: number, a: number, b: number) => clamp01((f - a) / (b - a));
+/** How much of a braking move of `n` frames is done after its first frame. */
+const first = (n: number, power: number) => 1 - (1 - 1 / n) ** power;
+
+/** 0..1 between frames a and b, gathering speed to the end: the way out of a shot. */
+export const gather = (f: number, a: number, b: number) => share(f, a, b) ** GATHER;
+/** 0..1 between frames a and b, fast at once and braking for a long time: the way into the next one. */
+export const brake = (f: number, a: number, b: number, power = BRAKE.whip) => 1 - (1 - share(f, a, b)) ** power;
+
+/** How far the next shot should travel so that its first step is as long as the last step of the shot before, a little less. */
+export const carriedReach = (reach: number, out: number, into: number, power = BRAKE.whip) => (0.92 * reach * (1 - gather(out - 1, 0, out))) / first(into, power);
+
+/** The shot before a zoom, `f` counted from its start: all the way in (1 + amount) on its last frame, `len` - 1. */
+export const pushOut = (f: number, len: number, amount = 0.35, frames = 10) => (1 + amount) ** gather(f, len - 1 - frames, len - 1);
+
+/** The shot after a zoom goes on at the same speed and stops at `rest`. It starts a little smaller than the frame (0.86 at the least), for two frames or so. */
+export const pushIn = (f: number, amount = 0.35, out = 10, frames = 14, rest = 1.06) => {
+  const travel = Math.min(Math.log(rest / 0.86), Math.max(Math.log(rest), carriedReach(Math.log(1 + amount), out, frames, BRAKE.zoom)));
+  return rest * Math.exp(-travel * (1 - brake(f, 0, frames, BRAKE.zoom)));
+};
+
 /** A spring that starts at frame `from`; 0 before it. */
 export const sp = (f: number, from: number, cfg: {damping?: number; stiffness?: number; mass?: number} = {}) =>
   f < from

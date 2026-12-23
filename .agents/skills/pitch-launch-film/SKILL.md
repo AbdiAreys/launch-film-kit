@@ -15,12 +15,14 @@ average film, well described. So collect real things, ban the average, write man
    a thing. "The phone that did not ring at 3 am" is.
 3. **Ban the obvious.** Ask an agent that has seen none of this for the launch film it would make. Strike everything on its
    list, everything an earlier film in `films/` did, and anything a rival could use without changing a word.
-4. **Write ten chains,** one line each, with [chains](../../../docs/chains.md) open. If you can, let three agents write ten
+4. **Deal the cards:** put the things in `brief.md` and run `npm run cards -- <film>`. Every thing gets three moves, each with why it works and how it is made, and the deal brings two gaps nobody has tried
+   ([the cards](../../../docs/chains.md#the-cards)).
+5. **Write ten chains,** one line each, with [chains](../../../docs/chains.md) open. At least one uses a gap. If you can, let three agents write ten
    each under different limits: only the product's own parts, only letters, only one line. No photographs and no 3D in any of them: add one later if the idea turns out to be one.
-5. **Pick three and write them out.** For each: what is moving on frame 1; the middle frame of every change; the picture
+6. **Pick three and write them out,** each with its [join plan](../../../docs/chains.md#the-join-plan). For each: what is moving on frame 1; the middle frame of every change; the picture
    people would send to a friend; how the last shot answers the first; the tune's instruments in each world; and why it
    could fail, honestly.
-6. **Prove one in eight seconds,** with music, in final materials: the opening and the hardest change. Two if the owner
+7. **Prove one in eight seconds,** with music, in final materials: the opening and the hardest change. Two if the owner
    should choose. Show it to somebody who was told nothing, with the words hidden.
 
 ## Tests

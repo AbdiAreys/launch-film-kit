@@ -10,9 +10,11 @@ however well each picture is made. So the idea is written as a chain, and the jo
    it does not have to be an object somebody could photograph. It does have to be [drawn](brand.md#what-goes-in-it), so say beside each one what it looks like.
 2. **Look at their shapes, colours, darkness and movement,** and find what two of them already share. A wedge of melon is
    a play button. Six wedges are a lid. The inside of a can is black, and so is a night.
-3. **Write ten chains, one line each:** "A becomes B becomes C, becomes the mark". Write the best three out with the
+3. **Deal the cards:** `npm run cards -- <film>`. Each thing gets three moves that were seen to work on finished films, with why they work and how fast they go. Cross them with your things.
+   [How the cards work](#the-cards).
+4. **Write ten chains, one line each:** "A becomes B becomes C, becomes the mark". Write the best three out with the
    frame in the middle of each change described: that frame has to be a picture worth stopping on.
-4. **Read it to somebody who has not seen the product.** They can say each link back, and why it follows. A link they
+5. **Read it to somebody who has not seen the product.** They can say each link back, and why it follows. A link they
    forget is a cut in disguise.
 
 One rule can run under the whole chain, and films that have one hold together with any subjects at all: every change goes
@@ -25,6 +27,27 @@ guitar string; the pick that plays it is the play button again. Learn how it is 
 
 Most chains for software need no object at all: the red cell that failed is a full stop, the full stop is the cursor, the cursor draws the line that stays flat all night, and the line is the
 rule under the name. Five changes, all flat, and each says something about the product.
+
+A film can also be **one world with the words laid over it**: one component draws the whole picture from the frame number (one sky, one line, one subject, and where each of them is at every
+moment), and the shots in `timing.ts` hold only words. Then there is nothing to cut between, and every change has to be a thing that moves. It needs a [brand kit](brand.md) with a subject that can act.
+
+## The cards
+
+The idea and the making weigh the same: a new idea made badly looks cheap, and a perfect move with nothing to say is a template. So each of the 183 cards has both halves, why a move works and how it is made: speed, time,
+overlap, sound, and what ruins it. They were read off 60-odd launch films, frame by frame.
+
+- **Dealt, not chosen.** Left to choose, everybody picks the same five. The deal is random, the same every time for one film, and `--again` gives another. Take the pair that surprises you and still says something only this
+  product could say. Put back what stays forced after two tries.
+- **A card has no look on purpose.** Colours, letters and drawing come from your [brand kit](brand.md). If a card makes you think of a film you have seen, change what stays or what changes until it does not.
+- **Once.** When the film is finished, `npm run cards -- <film> --use 12,40` takes its cards out of later deals. `--no 7 --note "too loud"` keeps away what the owner turned down, and says so on every later deal.
+- **Gaps.** Two of the 17 things nobody in those films tried come with every deal. At least one of the ten chains uses one.
+
+## The join plan
+
+Before a shot is built, `brief.md` gets one line for every cut: what stays, the job it has before and the job it has after, and why only this product could do it. A line nobody can finish is a cut with nothing in it.
+The words are cheap to change now and dear to change later. `npm run check` names the cuts that have no line, and the card that makes two joins.
+
+A thing that only stays is a repeat. It has to **get a new job**: the ring of the cup is the plate of the cake is the cat's bowl.
 
 ## Ways one thing becomes another
 

@@ -2,7 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {fontFacts} from './fonts';
 import {useWidths} from './measure';
-import {ease, grid, lerp, ramp, rand} from './motion';
+import {brake, ease, gather, grid, lerp, ramp, rand} from './motion';
 
 // How words arrive, stay and leave, built from what 39 launch films do (docs/craft-motion.md, "Type moves").
 // What the films do: a word is cut in, or it rises a little out of nothing, or it clears from a blur, or it is typed.
@@ -429,9 +429,9 @@ export const zoomIn = (f: number, amount = 0.1, frames = 14) => 1 - amount * (1 
 export const landIn = (f: number, from = 1.06, frames = 9) => lerp(from, 1, ramp(f, 0, frames, ease.arrive));
 
 /** A whip: how far (in frame widths) shot A has travelled into its exit, and shot B from its entry. Cut mid-blur; the
- * next shot finishes the whip in the same direction and is sharp by its 4th frame. */
-export const whipOut = (f: number, cut: number, frames = 6) => ramp(f, cut - frames, cut, ease.in);
-export const whipIn = (f: number, frames = 4) => 1 - ramp(f, 0, frames, ease.out);
+ * next shot finishes the whip in the same direction, braking: most of the way by its 4th frame, at rest by its 8th. */
+export const whipOut = (f: number, cut: number, frames = 6) => gather(f, cut - frames, cut);
+export const whipIn = (f: number, frames = 8) => 1 - brake(f, 0, frames);
 
 /** One or two frames of the picture inverted before a cut. Once an act at most. */
 export const flashed = (f: number, cut: number, frames = 2) => f >= cut - frames && f < cut;

@@ -20,7 +20,7 @@ film next to it again before you show it to anybody. Open the rest when you get 
 | Step | Open |
 | --- | --- |
 | 1. One page and the kit | [Intake](../../../docs/01-intake.md). [The brand kit](../../../docs/brand.md), drawn before any chain. Skill `study-launch-films` for the owner's references |
-| 2. Chains | Skill `pitch-launch-film`, when the ideas are all ordinary |
+| 2. Chains | `npm run cards -- <film>`, then [the join plan](../../../docs/chains.md#the-join-plan) in `brief.md`, before any shot. Skill `pitch-launch-film`, when the ideas are all ordinary |
 | 3. The proof | [Worlds](../../../docs/worlds.md) for what a place is made of, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
 | 4. Building | [Picture](../../../docs/04-picture-remotion.md), skill `set-film-type`, skill `score-launch-film`. Only if the film has them: [photographs](../../../docs/06-photos.md), [Blender](../../../docs/05-blender.md) |
 | 5. Fresh eyes | Skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |

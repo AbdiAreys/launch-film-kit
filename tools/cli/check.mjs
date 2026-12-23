@@ -9,6 +9,7 @@ import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
+import {joinPlan, joinProblems, readLog} from '../direct/cards.mjs';
 import {WORDS_TAG} from '../../src/engine/words.ts';
 import {facesIn} from '../photos/faces.mjs';
 import {catalog, filmFontsDir, readFilmFonts, sha} from '../fonts/store.mjs';
@@ -61,6 +62,9 @@ if (!film.startsWith('zz-')) add(starterFindings(sources));
 const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
 add(codeFindings(sources, brief));
 add(briefFindings(brief));
+const cardLog = path.join(ROOT, 'memory', 'cards.log');
+const inOrder = Object.entries(TIMING.shots).sort((a, b) => a[1].from - b[1].from).map(([id]) => id);
+add(joinProblems({plan: joinPlan(brief), shots: inOrder, film, log: readLog(fs.existsSync(cardLog) ? fs.readFileSync(cardLog, 'utf8') : '')}).map((msg) => ({level: 'warn', msg})));
 
 // the fonts
 const fonts = readFilmFonts(film)?.fonts ?? null;

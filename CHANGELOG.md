@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Idea cards](docs/chains.md#the-cards): `npm run cards -- <film>` deals three to each thing a film shows, out of 183 moves read off finished launch films, plus two of 17 things none of them tried. Each says why the
+  move works and how it is made, and none says how it looked. Used cards and cards an owner turned down are remembered.
+- [The join plan](docs/chains.md#the-join-plan) in `brief.md`: what stays over every cut, its job before and after, and why only this product. `npm run check` names the cuts without a line. Older briefs are left alone.
+- [A drawing made of grains](docs/parts.md#a-drawing-made-of-grains): draw a thing once and it can pour in, stand and leave as the next thing.
+- Eleven electronic voices for the score (`synth-pluck`, `synth-bass`, `synth-pad` and others), made from sums of partials, so there is no recording and no licence behind them.
+- `npm run doctor` says when Chrome on Linux cannot find the graphics card, and the phone copy may spend more bits on a busy second.
+- A `zoom` and a `whip` now cross the cut at one speed. The zoom used to leave at 12.8% a frame and land at 1.8%; now it is 6.9% and 6.4%, with a longer brake. A film with one of these joins renders a little differently.
 - [The brand kit](docs/brand.md) comes before the film: a subject that can act, one way of drawing, one light, a drawing for every noun, and a sheet of twelve pictures as the gate. Films made without one moved well
   and looked like rectangles and lines. `npm run bar` says when even the richest frames hold little to look at, and the review asks for every thing in a frame by name.
 - [Range](.agents/skills/set-film-type/SKILL.md#range): weight, size and face each get a meaning, and a film uses them. `<Runs>` sets one sentence in pieces of different weight, size or face on one

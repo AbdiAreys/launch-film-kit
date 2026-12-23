@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Join, ShotTiming, Timing} from './grid';
 import {Handoff, handoffFrames, isHandoff} from './Handoff';
-import {ease, ramp} from './motion';
+import {carriedReach, pushIn, pushOut} from './motion';
 import {whipIn, whipOut, zoomIn} from './type';
 
 /** The edit: every shot of the timing, cut to cut, with the join each shot declares in timing.ts (see `Join` in grid.ts).
@@ -38,19 +38,20 @@ const still = (): Move => ({scale: 1, origin: '50% 50%', x: 0, y: 0, blur: 0, ve
 const whip = (j: Extract<Join, {how: 'whip'}>, side: 'in' | 'out', f: number, len: number, width: number): Move => {
   const [dx, dy] = DIR[j.dir ?? 'left'];
   const reach = 0.32; // of the frame: the rest of the travel is hidden in the blur
-  const at = (n: number) => (side === 'out' ? whipOut(n, len, j.frames ?? 6) : -whipIn(n, j.frames ?? 4)) * reach;
+  const [out, into] = [j.frames ?? 6, j.frames ?? 8];
+  const at = (n: number) => (side === 'out' ? whipOut(n, len, out) * reach : -whipIn(n, into) * carriedReach(reach, out, into));
   const p = at(f);
   const speed = Math.abs(at(f + 0.5) - at(f - 0.5)) * width;
   return {...still(), x: dx * p, y: dy * p, blur: Math.min(140, speed * 0.45), vertical: dy !== 0};
 };
 
-/** The shot after the cut. A zoom keeps pushing, slowing to a stop (100% to 106% over 14 frames, and it stays there:
- * starting smaller than the frame would show its edges). A pull starts large and settles back to 100%. */
+/** The shot after the cut. A zoom keeps pushing at the speed the shot before had, and brakes to a stop at 106% over 14 frames. It starts
+ * smaller than the frame, and its edges are filled for the two frames that shows (see `edges` below). A pull starts large and settles back to 100%. */
 const moveIn = (j: Join | undefined, f: number, width: number): Move => {
   if (!j || j.how === 'carry' || isHandoff(j)) return still();
   if (j.how === 'whip') return whip(j, 'in', f, 0, width);
   const n = j.frames ?? 14;
-  const scale = j.how === 'zoom' ? 1 + 0.06 * ramp(f, 0, n, ease.arrive) : zoomIn(f, -(j.amount ?? 0.12), n);
+  const scale = j.how === 'zoom' ? pushIn(f, j.amount ?? 0.35, j.frames ?? 10, n) : zoomIn(f, -(j.amount ?? 0.12), n);
   return {...still(), scale, origin: pct(j.to ?? j.at)};
 };
 
@@ -60,8 +61,7 @@ const moveIn = (j: Join | undefined, f: number, width: number): Move => {
 const moveOut = (j: Join | undefined, f: number, len: number, width: number): Move => {
   if (!j || j.how === 'carry' || j.how === 'pull' || isHandoff(j)) return still();
   if (j.how === 'whip') return whip(j, 'out', f, len, width);
-  const n = j.frames ?? 10;
-  return {...still(), scale: Math.pow(1 + (j.amount ?? 0.35), ramp(f, len - 1 - n, len - 1, ease.in)), origin: pct(j.at)};
+  return {...still(), scale: pushOut(f, len, j.amount ?? 0.35, j.frames ?? 10), origin: pct(j.at)};
 };
 
 const Layer: React.FC<{m: Move; id: string; children: React.ReactNode}> = ({m, id, children}) => {

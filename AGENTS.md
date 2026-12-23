@@ -39,7 +39,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, and the [parts](docs/parts.md) |
 | `templates/film/` | What `npm run new` copies |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
-| `memory/` | The devices earlier films used and what owners picked, so no film repeats one |
+| `memory/` | The ideas and cards earlier films used, and what owners picked or turned down, so no film repeats one |
 | `docs/` | The five above, a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
 | `references/`, `out/` | Other people's films, and everything generated. Never committed |
 
@@ -51,7 +51,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | --- | --- |
 | Start | `doctor` `new` `capture` |
 | Learn | `study` `watch` |
-| Find the idea | `direct` `sketch` `pick` |
+| Find the idea | `cards` `direct` `sketch` `pick` |
 | Build | `studio` `stills` `photos` `fonts` `beats` `sound` `demo`, and with rendered 3D `textures` `3d` |
 | Judge | `check` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
 | Finish | `render` `master` |

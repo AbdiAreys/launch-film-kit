@@ -113,10 +113,10 @@ So every shot after the first declares its `join` in timing.ts, and `npm run che
 
 | `join` | What it does | Use it when |
 | --- | --- | --- |
-| `{how: 'zoom', at, to, amount}` | The shot before pushes into the point `at`, speed building to the cut (amount 0.35 = 135%); the next keeps pushing around `to` and slows to a stop | The next shot is the inside of something in this one: a card, a bubble, a highlighted line |
+| `{how: 'zoom', at, to, amount}` | The shot before pushes into the point `at`, speed building to the cut (amount 0.35 = 135%); the next goes on around `to` at the same speed and brakes to a stop. Its first two frames are a little smaller than the frame, with soft edges, so keep words out of the outer 6% | The next shot is the inside of something in this one: a card, a bubble, a highlighted line |
 | `zoom` with amount 100 or more | A dive into a letter or a full stop until its ink fills the frame | The next shot sits on the same dark or the same colour (Into the black) |
 | `{how: 'pull'}` | The next shot starts at 112% and settles: the camera was already pulling back | From a detail to the whole thing |
-| `{how: 'whip', dir}` | The shot before whips out, cut mid-blur, the next finishes the whip and is sharp by frame 4 | A change of place or of topic. At most once or twice a film |
+| `{how: 'whip', dir}` | The shot before whips out, cut mid-blur, the next finishes the whip at the same speed and brakes: most of the way by frame 4, at rest by frame 8 | A change of place or of topic. At most once or twice a film |
 | `{how: 'seam', axis, at, bend}` | The old picture parts at `at` and slides to both sides; the next is already playing in the gap | Something opens: an hour, a file, a door, a list item. Start the gap on a real edge in the picture |
 | `{how: 'bands', axis, cuts, order, lag}` | The old picture leaves in strips, each on its own start, pulling the next in behind it | The picture is already rows or columns: lanes, tracks, a table, a calendar. Put the cuts on those edges |
 | `{how: 'front', from, cell, ink}` | The next picture spreads in square cells from a point, behind a thin edge of one colour | The product spreads, syncs or fills something in. Start it on the thing that caused it |

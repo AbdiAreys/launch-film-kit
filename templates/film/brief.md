@@ -52,7 +52,15 @@ Motion design carries the film. Name a photograph or a render here only with the
 
 ## The chain
 
-Ten, one line each: A becomes B becomes C, becomes the mark. Then the one you chose, with the middle frame of every
-change (`docs/chains.md`).
+First `npm run cards -- __ID__`, which deals ways of moving and telling to the things above. Then ten chains, one line each: A becomes B becomes C, becomes the mark; at least one uses a gap
+nobody tried. Then the one you chose, with the middle frame of every change (`docs/chains.md`).
 
 (fill in)
+
+## The joins
+
+Before any shot is built: one line for every shot after the first, by its name in `timing.ts`. A line you cannot finish is a cut with nothing in it: change the chain, not the wording.
+
+| Into | Stays | Its job, before and after | Why only this product | Card |
+| --- | --- | --- | --- | --- |
+| | | | | |
