@@ -25,6 +25,7 @@ three that your product already has. None of them is a picture until something f
 
 | Part | Use it when | File |
 | --- | --- | --- |
+| [A drawing made of grains](#a-drawing-made-of-grains) | the kit's things are drawn loose and light, and one has to become the next | `Grains.tsx` |
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
 | [A front that makes it real](#a-front-that-makes-it-real) | the drawing becomes the working product, or one state becomes the next | `Reveal.tsx` |
@@ -34,6 +35,29 @@ three that your product already has. None of them is a picture until something f
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
+
+## A drawing made of grains
+
+One way of drawing, and one of the quickest to fill a kit with. Draw a thing once on a small canvas, with flat shapes and gradients: ten lines for a megaphone, a parcel, a parrot. `makePic` turns it into thousands of
+grains that know their place and their colour, so it can pour out of a point of light, stand with its shadowed side hanging loose, and leave as the next thing.
+
+```tsx
+const cast = () => ({parcel: makePic(420, 420, drawParcel), horn: makePic(420, 420, drawHorn, {seed: 2})});
+
+<Grains cast={cast} at={({parcel, horn}, f) => {
+  const k = ramp(f, E.open, E.open + 22, ease.linear);
+  const gone = ramp(f, E.turn, E.turn + 16, ease.linear);
+  return [
+    [parcel, {x: 600, y: 800, k: k * (1 - gone), from: gone ? [1300, 560, 60] : [600, 420, 24]}],
+    [horn, {x: 1300, y: 800, k: ramp(f, E.turn + 4, E.turn + 24, ease.linear), from: [600, 560, 120]}],
+  ];
+}} />
+```
+
+- **It is a hand, so it is for the whole film or not at all.** One grain drawing among flat icons is a sticker. Take it only when loose grains suit the product, and give it your own light, colours and subject.
+- The light comes from the right here, because grains hang off the left. `hot` and `cool` are the colours a grain has on its way: take them from the thing it comes out of.
+- Move `k` at an even speed (`ease.linear`); every grain eases by itself. 16 to 24 frames is enough.
+- Grains cost bits. Look at the busiest second of the finished file, not only at stills.
 
 ## Things that push each other
 

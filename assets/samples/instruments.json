@@ -46,5 +46,16 @@
  "drum-swell": {"layers": [{"samples": "drum-swell"}], "range": 18, "cents": 0},
  "vibes": {"layers": [{"samples": "vibe-*"}], "dark": [1800, 11000], "range": 18, "release": 0.5, "cents": 2},
  "upright": {"layers": [{"samples": "upright-*"}, {"samples": "pizz-*", "gain": -5, "eq": ["hp 300"]}], "dark": [900, 5000], "range": 14, "release": 0.11, "cents": 3},
- "brushes": {"layers": [{"samples": "swish-*", "eq": ["hp 700"]}, {"samples": "snare-*", "gain": -13, "eq": ["hp 500", "lp 6000"]}], "range": 20, "cents": 20, "dark": [5000, 14000]}
+ "brushes": {"layers": [{"samples": "swish-*", "eq": ["hp 700"]}, {"samples": "snare-*", "gain": -13, "eq": ["hp 500", "lp 6000"]}], "range": 20, "cents": 20, "dark": [5000, 14000]},
+ "synth-pluck": {"kind": "synth", "voice": "tone", "shape": "saw", "voices": 2, "spread": 9, "across": 0.5, "cutoff": [320, 4200], "fall": 0.09, "peak": 5, "decay": 0.7, "release": 0.12, "range": 20},
+ "synth-pulse": {"kind": "synth", "voice": "tone", "shape": "square", "cutoff": [240, 1900], "fall": 0.06, "peak": 7, "decay": 0.45, "release": 0.05, "range": 18},
+ "synth-bass": {"kind": "synth", "voice": "tone", "shape": "saw", "sub": 2, "cutoff": [130, 760], "fall": 0.16, "peak": 4, "slope": 4, "attack": 0.006, "release": 0.07, "range": 14},
+ "synth-sub": {"kind": "synth", "voice": "tone", "shape": [0, -22, -32], "cutoff": [200, 260], "attack": 0.02, "release": 0.12, "range": 12},
+ "synth-pad": {"kind": "synth", "voice": "tone", "shape": "saw", "voices": 5, "spread": 22, "across": 1, "cutoff": [520, 1500], "fall": 1.4, "slope": 2, "attack": 0.5, "release": 0.7, "range": 16},
+ "synth-glass": {"kind": "synth", "voice": "tone", "shape": [0, -60, -14, -60, -22, -60, -60, -30], "voices": 2, "spread": 6, "across": 0.7, "cutoff": [2500, 9000], "fall": 0.5, "decay": 2.6, "release": 0.4, "range": 20},
+ "synth-low": {"kind": "synth", "voice": "tone", "shape": "square", "sub": -4, "cutoff": [150, 1100], "fall": 0.045, "peak": 9, "slope": 4, "decay": 0.32, "release": 0.04, "range": 18},
+ "synth-tick": {"kind": "synth", "voice": "noise", "low": 3200, "high": 7000, "decay": 0.03, "range": 20},
+ "synth-kick": {"kind": "synth", "voice": "kick", "from": 260, "to": 54, "drop": 0.018, "decay": 0.34, "eq": ["hp 32", "bell 60 3 1", "bell 280 -4 1"], "range": 16},
+ "synth-hat": {"kind": "synth", "voice": "noise", "low": 7500, "high": 15000, "decay": 0.07, "range": 20},
+ "synth-snap": {"kind": "synth", "voice": "noise", "low": 1300, "high": 9000, "decay": 0.22, "range": 18}
 }

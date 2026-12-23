@@ -41,6 +41,7 @@ THE MAKERS
   click    low, high (Hz), rise (s), fall (s until it is 10 dB down): a dry tick, a tap, the edge on top of a hit
   sample   sample (a name in assets/samples, * for any), tune (semitones)
 """
+import re
 import argparse
 import fnmatch
 import json
@@ -73,7 +74,7 @@ def tuned(f, note):
     """The octave of `note` closest to f."""
     if note is None:
         return f
-    n = hz(midi(note + '4'))
+    n = hz(midi(re.sub(r'-?\d+$', '', note) + '4'))  # "D" and "D3" mean the same here: the octave comes from f
     return n * 2 ** np.round(np.log2(f / n))
 
 

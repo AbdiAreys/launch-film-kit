@@ -23,6 +23,7 @@ quicker. Put it in `films/<film>/kit/`, with a `KIT.md` that a stranger could wo
    | a slow job | a black bar in a chart | a fuse that is still burning |
    | five versions | five rectangles in a row | five hands, each in its own ink, making the same thing differently |
    | time passing | a line with ticks | the light moving across the thing that waits |
+   | a report, a list, an answer | a white sheet with rows of text | no sheet: the words stand on the place itself, each beside the drawn thing it is about, the first one largest |
    | a button | a box with a word in it | the real control, or the word with the subject resting on it |
 
 6. **Grounds with weather.** Two or three places, not two or three flat colours: a sky at an hour, a table under a lamp, deep water. Say where the light is in each.
@@ -38,6 +39,7 @@ quicker. Put it in `films/<film>/kit/`, with a `KIT.md` that a stranger could wo
 
 - **The subject is code, not a picture:** a function from a time to a frame, `draw(pose, t)`, with a pose for each state. Canvas or WebGL for grains, light and paint; SVG paths for line and cut paper. A still
   cannot blink.
+- **One hand is ready to use:** [grains](parts.md#a-drawing-made-of-grains). Any other is as good, if one hand draws everything.
 - **The same time gives the same frame, in every tab.** Rendering runs several at once. Use a seeded random and nothing that remembers the last frame, or the film flickers.
 - **Render one frame early** on the machine that will make the film. Then one of each state, on each ground.
 - An image model may help you find the idea. What goes in the film is drawn by you, so it can act and it is the brand's own. A photograph or a render belongs here only when it is

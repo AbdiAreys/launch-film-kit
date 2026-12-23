@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {test} from 'node:test';
 import {pluck, swell} from '../src/engine/motion.ts';
+import {pointsOf, seededRandom} from '../src/engine/points.ts';
 import {along, behind, morph, outline, zoomed} from '../src/engine/shapes.ts';
 import {letterPath, letterPoints, share} from '../src/engine/stretch.ts';
 import {ROOT} from '../tools/cli/lib.mjs';
@@ -61,4 +62,19 @@ test('envelopes rise to 1 and die away; a zoom grows by the same share each fram
 
 test('the parts page names files that are there', () => {
   for (const [, name] of fs.readFileSync(path.join(ROOT, 'docs', 'parts.md'), 'utf8').matchAll(/`(\w+\.tsx?)` \|$/gm)) assert.ok(fs.existsSync(path.join(ROOT, 'src', 'engine', name)), name);
+});
+
+test('a drawing becomes the same points every time, in its own colours, standing on its foot', () => {
+  const [w, h] = [40, 20];
+  const rgba = new Uint8ClampedArray(w * h * 4);
+  for (let y = 10; y < 20; y++) for (let x = 10; x < 30; x++) rgba.set([200, 40, 10, 255], (y * w + x) * 4);
+  const make = () => pointsOf(rgba, w, h, 500, seededRandom(7), 0);
+  const p = make();
+  assert.deepEqual(p.pos, make().pos);
+  const xs = [...p.pos].filter((_, i) => i % 2 === 0);
+  const ys = [...p.pos].filter((_, i) => i % 2 === 1);
+  assert.ok(Math.min(...xs) >= -10 && Math.max(...xs) <= 10);
+  assert.ok(Math.min(...ys) >= -10 && Math.max(...ys) <= 0);
+  assert.ok(p.col[0] >= 180 && p.col[0] <= 220 && p.col[3] === 255);
+  assert.throws(() => pointsOf(new Uint8ClampedArray(w * h * 4), w, h, 5, seededRandom(1)), /empty/);
 });

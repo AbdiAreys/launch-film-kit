@@ -65,6 +65,12 @@ const smi = which('nvidia-smi');
 const gpu = smi && capture(smi, ['--query-gpu=name', '--format=csv,noheader']).out.trim().split('\n')[0];
 const mac = process.platform === 'darwin' && os.arch() === 'arm64' ? 'Apple silicon' : null;
 row(gpu || mac ? 'ok' : 'warn', 'GPU', gpu || mac || 'none found', 'Blender renders on the CPU without one, which is many times slower.');
+// a card is not enough on Linux: Chrome finds it only through this file, and without it every shader draws on the processor
+if (gpu && process.platform === 'linux') {
+  const dirs = ['/usr/share/glvnd/egl_vendor.d', '/etc/glvnd/egl_vendor.d'];
+  const wired = dirs.some((d) => fs.existsSync(d) && fs.readdirSync(d).some((n) => /nvidia/i.test(n)));
+  row(wired ? 'ok' : 'warn', 'GPU in Chrome', wired ? 'connected' : 'not connected', 'Chrome cannot find the card, so shaders draw on the processor, many times slower. On Google Colab run: bash tools/colab/setup.sh');
+}
 
 // ---- services
 const set = (n) => Boolean(process.env[n]);

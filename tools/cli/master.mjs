@@ -152,14 +152,15 @@ enc(files.master, '', ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-max
 console.log(`${stamp()}  encoding the 1080p copy`);
 enc(files.hd, 'scale=1920:1080:flags=lanczos,', ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '32M', '-bufsize', '64M', '-profile:v', 'high'], aac(256));
 
-// phone copy: two passes to a bitrate worked out from the length, retried smaller if it still lands over 29 MB
+// phone copy: two passes to a bitrate worked out from the length, with room to spend four times that on one busy second (grains and
+// fine lines go blocky without it), retried smaller if it still lands over 29 MB
 console.log(`${stamp()}  encoding the phone copy`);
 const [pw, ph] = secs > 120 ? [1280, 720] : [1920, 1080];
 let kbps = phoneKbps(secs, 27e6);
 const log = path.join(work, 'phone-pass');
 for (let tries = 0; tries < 3; tries++) {
   const v = `scale=${pw}:${ph}:flags=lanczos,${setparams}`;
-  const vopts = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', `${kbps}k`, '-maxrate', `${Math.round(kbps * 1.6)}k`, '-bufsize', `${kbps * 2}k`, '-pix_fmt', 'yuv420p', '-g', gop];
+  const vopts = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', `${kbps}k`, '-maxrate', `${kbps * 4}k`, '-bufsize', `${kbps * 5}k`, '-pix_fmt', 'yuv420p', '-g', gop];
   if (run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', picture, '-vf', v, ...vopts, '-pass', '1', '-passlogfile', log, '-an', '-f', 'null', os.devNull]) !== 0) die('The first pass of the phone copy failed.');
   const args = ['-hide_banner', '-loglevel', 'error', '-y', '-i', picture, ...audioIn, '-vf', v, ...vopts, '-pass', '2', '-passlogfile', log, ...tags, ...(mix ? aac(128) : ['-an']), '-shortest', '-movflags', '+faststart', files.phone];
   if (run('ffmpeg', args) !== 0) die('The second pass of the phone copy failed.');

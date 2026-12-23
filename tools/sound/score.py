@@ -83,6 +83,7 @@ import numpy as np
 from scipy import ndimage, signal
 
 from audio import REPO, SR, band, db, decode, drive, encode, eq, lin, loudness, midi, rms_env, rng_for
+import synth
 
 SAMPLES = REPO / 'assets' / 'samples'
 GRID = {'X': 1.0, 'x': 0.74, 'o': 0.5, '-': 0.26}
@@ -124,7 +125,7 @@ class Samples:
         return got
 
     def preload(self, kits):
-        pats = {layer['samples'] for k in kits for layer in [*self.kits[k]['layers'], *([self.kits[k]['off']] if 'off' in self.kits[k] else [])]}
+        pats = {layer['samples'] for k in kits for layer in [*self.kits[k].get('layers', []), *([self.kits[k]['off']] if 'off' in self.kits[k] else [])]}
         need = sorted({n for p in pats for n in self.names(p)} - set(self.audio))
         with cf.ThreadPoolExecutor(8) as ex:
             for n, x in zip(need, ex.map(lambda n: decode(SAMPLES / f'{n}.flac', 2), need)):
@@ -195,6 +196,9 @@ class Player:
     def note(self, note, seconds, vel, ring):
         """One note as (samples, 2). `seconds` is how long it is held; None plays a hit to its natural end."""
         kit, out = self.kit, None
+        if kit.get('kind') == 'synth':
+            y = synth.play(kit, note, seconds, vel, ring, self.rng)
+            return eq(y, kit.get('eq')) * lin(-(1 - np.clip(vel, 0, 1.15)) * kit.get('range', VEL_RANGE))
         lo, hi = kit.get('velocity_layers', [0, 1])
         for i, layer in enumerate(kit['layers']):
             lo_v, hi_v = layer.get('zone', (-9, 9))     # recorded at this dynamic: the only layer heard there
