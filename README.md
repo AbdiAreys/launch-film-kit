@@ -22,12 +22,13 @@ The film above is about this kit, and the kit made it, music included. The soda,
   <a href="docs/parts.md">The parts</a>
 </p>
 
-## Two looks
+## Three looks
 
 | | For | What it is |
 | --- | --- | --- |
 | **[Tech](docs/tech.md)**, where a new film starts | Software, AI, developer tools, hardware | Near-black or near-white, one signal colour that means something, your real screen filmed close, and motion design that says what the product does |
 | **Colour**, the film above | Things people eat, wear, play or give | A strong ground for every thing in the film |
+| **[Collage](docs/collage.md)** | Products that find, read, see or make something | Dark and strange: paintings, eyes, moons and engravings flash past in one shape, half picture and half characters, with quiet type and hype music |
 
 ## Install
 
@@ -63,7 +64,7 @@ npm run doctor
 | | For | Without it |
 | --- | --- | --- |
 | [uv](https://docs.astral.sh/uv/) | Sound, photo cut-outs, the film checks. It fetches Python for you | The example still renders |
-| `UNSPLASH_ACCESS_KEY` (free) | Finding a photograph, in the few films that need one | Download it by hand |
+| `UNSPLASH_ACCESS_KEY` (free) | Photographs from Unsplash | Museum art, NASA, Wikimedia Commons and Openverse need no key |
 | `GEMINI_API_KEY` or `OPENAI_API_KEY` | A model that watches your references and your film | The tools write clips and questions for you to attach in a chat |
 | `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score on public-domain recordings. Both films here were made that way |
 | [Blender](https://www.blender.org/download/) 4.2+ | An optional rendered accent, a second or two | Nothing is lost: films are flat 2D, and a moment of depth needs no Blender and no graphics card |
@@ -111,16 +112,17 @@ A good cut says it by second two, with the sound off.
 | Where does it start? | [A whole film that already moves like the one above](docs/parts.md#acts), with no 3D, in three shapes: for software with a screen, for an API or a model, for things people hold |
 | What does it show? | [Your product](docs/brand.md): its one real control, its screens with real content, what people make with it, its mark, its letters and colours. No invented characters |
 | What is it made of? | [Motion design](docs/level.md#what-carries-it): your product's own parts, letters, lines, light and colour, and [a cast of what can act](docs/parts.md#what-can-act) |
-| Can it have photographs? | [When the idea is one](docs/06-photos.md): searched, compared, cut out, graded as a family and credited. Most films need none |
+| Can it have photographs? | [When the idea is one](docs/06-photos.md): searched, compared, cut out, graded as a family and credited. Paintings, prints and space pictures too. Anything the licence allows, and the product leads |
 | How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
 | How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and [the code for them](docs/parts.md). No bare cuts, no crossfades |
 | Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |
+| Can somebody speak? | [A voice-over](docs/07-sound.md#a-voice-over), if you want one: your agent offers it once. ElevenLabs, any other tool you have, your own recording, or a free voice on your computer |
 | What does it sound like? | [Music from the first frame and one sound for each visible change](.agents/skills/score-launch-film/SKILL.md), placed from the same frame numbers as the picture |
 | Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
 | Can it have 3D? | If your computer can make it: `npm run doctor` says so. Every film is complete without it. The flat picture can [tip back or open](docs/parts.md#a-moment-of-depth) for a second or two on any computer. A [Blender render](docs/worlds.md) is optional, and never a plain-coloured shape |
 | What if my computer is small? | `npm run render -- <film> --light` makes the same film at 720p |
 
-There is no AI video here and nobody talking to camera. There are no faces either: a stock licence does not cover the person in the picture, so the photo tools refuse them. Nothing on screen is code either: a film shows what people will have, not how it works.
+There is no AI video here, nobody talking to camera and no generated people. A stock licence does not cover the person in the picture, so the tools point out every face and ask why it is fine. Nothing on screen is code either: a film shows what people will have, not how it works.
 
 ## See it work
 

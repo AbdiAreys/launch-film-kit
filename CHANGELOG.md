@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Collage](docs/collage.md), a third look beside tech and colour: dark and surreal, pictures that flash past in one shape, half picture and half characters, quiet type. `src/engine/collage.tsx` has the parts, and `npm run bar` holds it to numbers of its own.
+- [A voice-over](docs/07-sound.md#a-voice-over), offered once and never added without a yes: `npm run voice` speaks with ElevenLabs, with files from any other tool or a microphone, or free on this computer. It checks what was said, times every word, and the mix makes room for it.
+- [Hype music](docs/craft-sound.md#hype): how to write it at 120 or 150 beats a minute without a key.
+- `npm run photos -- art`, `space`, `commons` and `web` find museum art, NASA pictures and free photographs, without a key.
 - `npm run render -- <film> --light`: the same film at 720p with a quarter of the blur samples, for a small computer.
 - `npm run doctor` says whether this computer should be offered rendered 3D, and `npm run 3d` refuses where it would take a night (`--anyway` insists).
 - [A moment of depth](docs/parts.md#a-moment-of-depth): `src/engine/space.ts` tips a flat drawing back, swings a door out of it or gives a word sides, for a second or two. It is arithmetic and SVG, with no WebGL and no Blender, so every computer can draw it.
@@ -36,7 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The example film's music runs into the can lid without a gap, and the sound guide no longer tells you to stop the band before a drop.
 - Tech parts: `Night`, `Filmed`, `Lamps`, `Cells` and `plot` (`src/engine/tech.tsx`).
 - No faces from online photos. `npm run photos` turns down a search for people, leaves people out of the results and stops at a photo that shows a face, and
-  `npm run check` fails a film with one. A stock licence covers the picture, not the person in it ([photos](docs/06-photos.md#no-faces)).
+  `npm run check` fails a film with one. A stock licence covers the picture, not the person in it ([photos](docs/06-photos.md#people)).
 - [Chains](docs/chains.md) and [worlds](docs/worlds.md): the kit's method is now one thing turning into the next, in real places, instead of a device on plain ground.
 - [The level](docs/level.md): what a finished film does second by second, and the numbers it is held to. `npm run bar` now measures how fast a film starts,
   how long you wait for something new, how much colour and how many places it has. `**Energy:** calm` in `brief.md` is for a quiet film.
@@ -71,6 +75,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Pictures from the internet are welcome when [their licence allows it](docs/06-photos.md#what-may-be-used), and a person in a photo is a question with an answer, no longer an error. Generated people and AI video stay out.
 - The press film is the standard for pace, motion, joins and sound. Agents match how it moves and never copy its look.
 - The product leads the picture: rendered 3D and drawn characters are extras no film needs.
 - Photographs and rendered 3D are now accents that have to pass a test, not the starting point. The order of choice in [worlds](docs/worlds.md), the skills, the brief and the messages of the checks all say so.

@@ -49,10 +49,19 @@ test('code on screen: warns about commands, code and file names that are drawn, 
 });
 
 test('the starter film may not be left in a finished one', () => {
-  const starter = Object.fromEntries(['theme.ts', 'shots/Ask.tsx', 'shots/Things.tsx', 'shots/End.tsx'].map((p) => [p, fs.readFileSync(path.join(ROOT, 'templates', 'film', p), 'utf8')]));
-  const found = starterFindings(starter);
-  for (const p of Object.keys(starter)) assert.ok(found.some((x) => x.level === 'error' && x.msg.startsWith(p)), `${p} is found`);
-  assert.deepEqual(starterFindings({'a.tsx': `<Line words={['Say', 'less.']} />`}), []);
+  for (const shape of ['screen', 'words', 'things']) {
+    const read = (p) => fs.readFileSync(path.join(ROOT, 'templates', 'film', 'shapes', shape, p), 'utf8');
+    const found = starterFindings({'films/x/product.tsx': read('product.tsx'), 'films/x/placeholder.tsx': read('placeholder.tsx'), 'films/x/Film.tsx': read('Film.tsx')});
+    assert.deepEqual(levels(found), ['error', 'error'], `${shape}: the content and its stand-in, not the order of the film`);
+    assert.match(found[0].msg, /product\.tsx still has \d+ placeholders \(LINE, ADDRESS, the colours, /);
+    assert.match(found[1].msg, /placeholder\.tsx is made-up content/);
+    // taking the marks off is not replacing the content
+    const bald = starterFindings({'product.tsx': read('product.tsx').replace(/\/\/ PLACEHOLDER/g, '//')});
+    assert.deepEqual(levels(bald), ['error']);
+    assert.match(bald[0].msg, /still says what the starter film says/);
+  }
+  assert.match(starterFindings({'a.tsx': `export const LINE = 'Ours.'; // PLACEHOLDER`})[0].msg, /still has 1 placeholder \(LINE\)/);
+  assert.deepEqual(starterFindings({'a.tsx': `<Line words={['Say', 'less.']} />`, 'b.tsx': '<input placeholder="Search" />'}), []);
 });
 
 test('letters: warns when they are drawn from a font the film does not have', () => {

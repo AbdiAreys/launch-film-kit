@@ -1,15 +1,12 @@
-// No faces from online photos: the words that ask for one, and the photos that show one (tools/photos/faces.py).
+// Which photos show a person's face (tools/photos/faces.py), and what that person may be used for.
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {ROOT, readJson, which} from '../cli/lib.mjs';
 import {sha} from '../fonts/store.mjs';
 
-const WORDS = /\b(faces?|portraits?|selfies?|headshots?|wom[ae]n|m[ae]n|girls?|boys?|guys?|lad(?:y|ies)|child(?:ren)?|kids?|bab(?:y|ies)|toddlers?|teen(?:ager)?s?|persons?|people|humans?|crowds?|famil(?:y|ies)|couples?|friends|founders?|employees?|colleagues?|coworkers?|models?|nurses?|doctors?|students?|teachers?|chefs?|baristas?)\b/i;
-/** The word in a search that asks for a person, or null. */
-export const personWord = (query) => query.match(WORDS)?.[0] ?? null;
-
-export const NO_FACES = 'The kit does not use faces from online photos: the licence covers the picture, not the person. Search for the thing, the place, the screen or the desk.';
+/** What a person in an online photo may and may not be used for. One wording, for the tools and the check. */
+export const PEOPLE = 'A stranger in a licensed photo can be in the film as part of a moment. Never as your customer, never beside words they did not say, never in a bad light, and nobody whose name people know without their yes (docs/06-photos.md#people).';
 
 /** Which of these photos show a face: {checked, hits: [{file, count}]}. Answers are kept in `cache` by the photo's contents. */
 export const facesIn = (files, cache) => {

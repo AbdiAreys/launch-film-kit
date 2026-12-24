@@ -23,7 +23,7 @@ For a film, five files before the first frame, about 44 KB in all. Everything el
    [what to open at each step](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when).
 2. [The level](docs/level.md): what a finished film does, second by second and in numbers.
 3. [Chains](docs/chains.md): the idea, and how one thing becomes the next.
-4. The look: [tech](docs/tech.md) for software, AI and hardware, or [worlds](docs/worlds.md) for the colour look.
+4. The look: [tech](docs/tech.md) for software, AI and hardware, [collage](docs/collage.md) for a dark, strange film made of pictures, or [worlds](docs/worlds.md) for the colour look.
 5. [Parts](docs/parts.md): the moves that are ready as code.
 
 Each rule has one home and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
@@ -32,7 +32,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 
 | Path | What is there |
 | --- | --- |
-| `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
+| `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `product.tsx` (everything that belongs to the product), `Film.tsx`, `shots/` for what the acts do not cover, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
 | `films/press/` | The standard: pace, motion, joins and sound. Match how it moves, never reuse its look. Its soda and guitar are rendered 3D, an extra no film needs |
 | `films/hourfold/` | An older example, for an invented product: one device on plain ground |
 | `public/<film>/` | What the film loads: `photos/`, `captures/` (the real product), `audio/`, `fonts/`; `3d/` and `textures/` only with rendered 3D |
@@ -52,7 +52,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | Start | `doctor` `new` `capture` |
 | Learn | `study` `watch` |
 | Find the idea | `cards` `direct` `sketch` `pick` |
-| Build | `studio` `stills` `photos` `fonts` `beats` `sound` `demo`, and with rendered 3D `textures` `3d` |
+| Build | `studio` `stills` `photos` `fonts` `beats` `voice` `sound` `demo`, and with rendered 3D `textures` `3d` |
 | Judge | `check` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
 | Finish | `render` `master` |
 | The kit itself | `assets` (what each film has in `public/`) `typecheck`, and `npm test` |

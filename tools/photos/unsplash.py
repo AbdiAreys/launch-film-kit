@@ -5,14 +5,15 @@ Usage:
   python unsplash.py sheet <slug> [cols]
   python unsplash.py get <slug> <index> <outname>
 The access key is read from UNSPLASH_ACCESS_KEY (on Windows also the user Environment registry key); it is never printed.
-No faces: results described as people are left out of a search, a result that shows a face is a blank on the sheet, and get refuses it.
+People: a result that shows a face is marked on the sheet, and get writes "people" beside the photo so that check can ask about it.
+Results that open.mjs found elsewhere ("open": true) are read the same way; their licence goes with them.
 Downloads go to LF_RAW_DIR (default ./photos/raw). Unsplash allows 50 requests an hour on a demo key.
 """
 import io
 import json
 import os
-import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -67,13 +68,6 @@ def fetch(url):
         return r.read()
 
 
-PEOPLE = re.compile(r"\b(faces?|portraits?|selfies?|headshots?|wom[ae]n|m[ae]n|girls?|boys?|guys?|lad(y|ies)|child(ren)?|kids?|bab(y|ies)|person|people|crowds?)\b", re.I)
-
-
-def words(p):
-    return f"{p.get('alt_description') or ''} {p.get('description') or ''}"
-
-
 def search(slug, orientation, query, pages=1):
     results = []
     for page in range(1, pages + 1):
@@ -83,8 +77,7 @@ def search(slug, orientation, query, pages=1):
         url = "https://api.unsplash.com/search/photos?" + urllib.parse.urlencode(params)
         data = api(url)
         print("total:", data.get("total"))
-        results += [p for p in data["results"] if not PEOPLE.search(words(p))]
-        print("left out, people in them:", sum(1 for p in data["results"] if PEOPLE.search(words(p))))
+        results += data["results"]
     path = os.path.join(RAW, f"search_{slug}.json")
     old = []
     if os.path.exists(path):
@@ -121,19 +114,17 @@ def sheet(slug, cols=6, start=0, count=60):
         os.makedirs(os.path.dirname(thumb_path), exist_ok=True)
         if not os.path.exists(thumb_path):
             try:
-                open(thumb_path, "wb").write(fetch(p["urls"]["small"]))
+                small = fetch(p["urls"]["small"])       # first, so that a failure leaves no empty file
+                open(thumb_path, "wb").write(small)
             except Exception as e:
                 print("thumb fail", p["id"], e)
                 continue
         x, y = (n % cols) * tw, (n // cols) * th
-        if faces(thumb_path):
-            d.text((x + 12, y + th // 2 - 14), f"{i}: a face, not used", fill=(150, 150, 150), font=font)
-            continue
         t = Image.open(thumb_path).convert("RGB")
         t.thumbnail((tw - 6, th - 6))
         img.paste(t, (x + (tw - t.width) // 2, y + (th - t.height) // 2))
-        label = str(i) + ("P" if (p.get("premium") or p.get("plus")) else "")
-        d.rectangle([x, y, x + 52, y + 32], fill=(0, 0, 0))
+        label = str(i) + ("P" if (p.get("premium") or p.get("plus")) else "") + (" face" if not p.get("art") and faces(thumb_path) else "")
+        d.rectangle([x, y, x + 8 + int(d.textlength(label, font=font)), y + 32], fill=(0, 0, 0))
         d.text((x + 4, y + 2), label, fill=(255, 230, 0), font=font)
     out = os.path.join(RAW, f"sheet_{slug}_{start}.jpg")
     img.save(out, quality=85)
@@ -144,25 +135,38 @@ def get(slug, index, outname):
     p = load(slug)[int(index)]
     if p.get("premium") or p.get("plus"):
         sys.exit("refusing premium/plus photo")
-    if faces(fetch(p["urls"]["regular"])):
-        sys.exit(f"Photo {index} shows a face, and the kit does not use faces from online photos. Choose another.")
-    # Unsplash rule: trigger the download endpoint once per photo used.
-    marker = os.path.join(RAW, f"dl_tracked_{p['id']}.txt")
-    if not os.path.exists(marker):
-        api(p["links"]["download_location"])
-        open(marker, "w").write("tracked\n")
-    raw_url = p["urls"]["raw"]
-    sep = "&" if "?" in raw_url else "?"
-    url = raw_url + sep + "w=3840&q=90&fm=jpg"
-    data = fetch(url)
+    if p.get("open"):
+        url = p["urls"]["raw"]
+    else:
+        # Unsplash rule: trigger the download endpoint once per photo used.
+        marker = os.path.join(RAW, f"dl_tracked_{p['id']}.txt")
+        if not os.path.exists(marker):
+            api(p["links"]["download_location"])
+            open(marker, "w").write("tracked\n")
+        raw_url = p["urls"]["raw"]
+        url = raw_url + ("&" if "?" in raw_url else "?") + "w=3840&q=90&fm=jpg"
+    try:
+        data = fetch(url)
+    except urllib.error.HTTPError:
+        # some places list an original they do not serve
+        if "spare" not in p["urls"]:
+            raise
+        data = fetch(p["urls"]["spare"])
     out = os.path.join(RAW, f"{outname}_{p['id']}.jpg")
-    open(out, "wb").write(data)
     im = Image.open(io.BytesIO(data))
+    if max(im.size) > 3840 or im.format != "JPEG":
+        im = im.convert("RGB")
+        im.thumbnail((3840, 3840), Image.LANCZOS)
+        im.save(out, quality=92)
+    else:
+        open(out, "wb").write(data)
     meta = {
         "id": p["id"], "width": im.width, "height": im.height,
         "photographer": p["user"]["name"],
         "photographer_url": p["user"]["links"]["html"],
         "photo_url": p["links"]["html"],
+        "source": p.get("source") or "Unsplash", "license": p.get("license") or "Unsplash licence",
+        "art": bool(p.get("art")), "people": 0 if p.get("art") else faces(open(out, "rb").read()),
         "alt": p.get("alt_description"), "desc": p.get("description"),
         "file": out,
     }

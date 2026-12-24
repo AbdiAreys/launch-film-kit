@@ -1,6 +1,6 @@
 # The level: what a finished film here does
 
-There are two looks, and `brief.md` names one: [tech](tech.md), near-black or near-white with one signal colour, or `colour`, many strong grounds. This page holds for both. Where it
+There are three looks, and `brief.md` names one: [tech](tech.md), near-black or near-white with one signal colour; [collage](collage.md), dark and strange, made of pictures that flash past; or `colour`, many strong grounds. This page holds for all three. Where it
 asks for strong colour, a tech film reads: strong light, strong contrast, and the signal colour when it means something.
 
 Every film made with this kit is held to this page. The standard is [the press film](../films/press/README.md): its pace, its motion, its joins. This page says what it does, second by second and in numbers,
@@ -30,7 +30,7 @@ Photographs or footage carry 24, and in about half of those they show the produc
 | | How much | When |
 | --- | --- | --- |
 | The [product's own](brand.md) control, screens, results and mark, with letters and colour | The film | Always. [What can act](parts.md#what-can-act) |
-| A photograph | As many as the idea needs, often none | It is the product, what the product makes, or the real thing the idea is about: food, a place, a shoe, a sky. Cut out and moving, never a full-screen picture that sits there |
+| A photograph, a painting, a print | As many as the idea needs. Often none in a tech film, most of the frame in a [collage](collage.md) | It is the product, what the product makes, or it carries the idea. [Anything its licence allows](06-photos.md#what-may-be-used). Cut out, turned into something or moving, never a full-screen picture that sits there |
 | A drawn character or scene | None | Only when the brand already has that character |
 | Depth in the drawing | None, or one or two moments of a second or two | The flat picture itself opens: a door swings out of it, the street tips back. [Plain arithmetic](parts.md#a-moment-of-depth), so it needs no graphics card |
 | A render | None, or a few seconds, and only if this computer can make it | It lets something move in a way flat cannot, it is lit and textured, and the frame is better for it than without |
@@ -46,17 +46,17 @@ Photographs or footage carry 24, and in about half of those they show the produc
 
 `npm run bar -- <film>` holds a film to the column of its look. A film that is quiet on purpose says `**Energy:** calm` in its `brief.md`.
 
-| | Colour look | Tech look | The example (colour) | Twelve tech launches, the middle one |
-| --- | --- | --- | --- | --- |
-| Movement in the first 1.5 s | 10 or more | 4 or more | 22 | 2.1 |
-| Movement, whole film | 14 or more | 5 or more | 27 | 8.7 |
-| Longest wait for something new | 4 s or less | 4 s or less | 3.1 s | 7 s |
-| Time standing still | 15.5% or less | 15.5% or less | 0.5% | 13% |
-| Changes of ground in 30 s | 7 or more | 2 or more | 11 | 2.3 |
-| Strong colour, average over the film | 30% or more | 25% or less | 61% | 3% |
-| Dark to light over the film | 0.35 or more | 0.25 or more | 0.53 | 0.52 |
+| | Colour look | Tech look | [Collage look](collage.md) | The example (colour) | Twelve tech launches, the middle one |
+| --- | --- | --- | --- | --- | --- |
+| Movement in the first 1.5 s | 10 or more | 4 or more | 4 or more | 22 | 2.1 |
+| Movement, whole film | 14 or more | 5 or more | 7 or more | 27 | 8.7 |
+| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 3.1 s | 7 s |
+| Time standing still | 15.5% or less | 15.5% or less | 15.5% or less | 0.5% | 13% |
+| Changes of ground in 30 s | 7 or more | 2 or more | 2 or more | 11 | 2.3 |
+| Strong colour, average over the film | 30% or more | 25% or less | 35% or less | 61% | 3% |
+| Dark to light over the film | 0.35 or more | 0.25 or more | 0.2 or more | 0.53 | 0.52 |
 
-These floors find a dead film. Above them, more movement is not better. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
+The collage column is our own starting point, from the few films of that kind we made. These floors find a dead film. Above them, more movement is not better. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 
 **Never add something to reach a number.** An extra message, row or card to fill a still moment is noise. Shorten the hold, and never
 set the words moving to fill it. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
@@ -97,7 +97,7 @@ dashboard, flat and centred, is a slide.
 
 ## Sound
 
-- One tune from frame 1 to the last, played on real instruments. Each place has its own.
+- One tune from frame 1 to the last, played on real instruments or, when the film flashes, as [hype](craft-sound.md#hype). Each place has its own.
 - Plan the bass and the drums place by place: where they are, and where they leave. Take them out before the biggest change and
   bring them back on it. A film at one level from start to finish has no peak.
 - The end has a last note, and no silence after it.

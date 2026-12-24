@@ -1,9 +1,9 @@
 # Photos: when a film has them
 
-**Most films need none.** [Motion design carries a film](level.md#what-carries-it). A photograph comes in when it is the product, what the product makes, or the one real thing the idea is about, and it goes when the film says
-the same without it. Generic stock is worse than bare ground: a desk, a skyline, hands on a keyboard, a server room.
+**Use anything you are allowed to use, and let the product lead.** A picture is right when it is the product, what the product makes, or when it carries the idea. How many depends on [the look](level.md#in-numbers): a tech film may
+need none, a [collage](collage.md) is made of them. The test is the same for all: take it out, and the film should say less. Generic stock fails it: a desk, a skyline, hands on a keyboard, a server room.
 
-When something real is on screen, it is a real photograph, found online and credited, never imitated in code and never generated. Unsplash and local background removal cost nothing.
+When something real is on screen, it is a real photograph, painting or print, found and credited, and never imitated in code. Searching and local background removal cost nothing.
 
 [Hourfold](../films/hourfold/README.md) is the case for a film made of them: it schedules across time zones, so the film is the sky at each of the 24 hours, cut from 22 photographs, graded until they made one day. The skies *are* the idea. Take them out and there is no film.
 
@@ -15,24 +15,46 @@ When something real is on screen, it is a real photograph, found online and cred
 4. **Give them a simple shape.** A strip, a circle, a band, a row: a shape that says what the product does and can slide, turn, open and fold. [Nine ways](craft-look.md#nine-ways-to-put-a-photograph-in-motion).
 5. **Finish one still** with the real words on it before you build a shot.
 
-## No faces
+## Where to look
 
-Not from a photo site, and not generated. The licence of a stock photo covers the picture. It says nothing about the person in it, who never agreed to be
-in an advertisement or to say the words you put beside them. So the tools refuse:
+| Command | What it finds | Key |
+| --- | --- | --- |
+| `npm run photos -- search` | Unsplash photographs | free key |
+| `npm run photos -- art` | Paintings, prints and sculpture that the Metropolitan Museum gives away | none |
+| `npm run photos -- space` | The moon, planets, rockets and the earth from above, from NASA | none |
+| `npm run photos -- commons` | Wikimedia Commons, only what needs no more than a credit | none |
+| `npm run photos -- web` | Free pictures from many sites, through Openverse. About 10 searches a day | none |
 
-- `search` turns down words that ask for a person, and leaves out results described as people.
-- `sheet` shows a blank where a photo has a face in it. `get` and `bw` stop.
-- `check` fails a film with a face in `public/<id>/photos/`.
+They all add to the same sheet, so you can compare them side by side, and `get` saves who made each picture and its licence.
 
-The search runs on your computer and looks for faces, not people: a hand on a keyboard passes, a stranger's face does not. It misses some, such as a head turned away or tiny
-in the distance. Choose photos with nobody to recognise in them.
+## What may be used
 
-You do not need them. A person is there when their things are: the message they sent, a cursor with their name on it, the laptop still open at 2 am, the cup beside it.
+| | |
+| --- | --- |
+| **Yes** | What the owner made or paid for. Public domain and CC0, such as [the Met's open access pictures](https://www.metmuseum.org/hubs/open-access). [Unsplash](https://unsplash.com/license) and [Pexels](https://www.pexels.com/license/). Licences that ask only for a credit, with the credit. Stock or NASA footage under the same terms, played with `<OffthreadVideo>` |
+| **Yes, with care** | [NASA pictures](https://www.nasa.gov/nasa-brand-center/images-and-media/): not with its logo, not as if NASA backed the product, and not with an astronaut or anybody else who can be recognised |
+| **Ask the owner first** | Anything whose licence you cannot find, says "no commercial use" or "share alike", and any picture made by a model |
+| **No** | Film stills, news footage, another company's advertisement, a picture from a search page with no licence, AI video |
+
+"I found it online" is not a licence. If you cannot write down who made it and why it may be used, choose another.
+
+## People
+
+A licence covers the picture. It does not say that the person in it agreed to advertise something. So:
+
+- **People in museum art are free to use:** paintings, prints, statues.
+- **A stranger in a licensed photo** can be in the film as part of a moment: a crowd, a hand, somebody running. Never as your customer, never beside words they did not say, never in a bad light.
+- **Anybody whose name people know,** and anybody the viewer could recognise as a particular person: only when they said yes, in writing.
+- **Never generate a person,** and never change a real one's face or body.
+
+The tools look for faces on your computer and say so on the sheet. `npm run check` asks about each one until its credit says why it is fine (`"people": "..."`). It misses some, such as a head turned away.
+
+Most films tell it better without: a person is there when their things are. The message they sent, a cursor with their name on it, the laptop still open at 2 am.
 
 ## What you need before starting
 
 - The plan's photo list: role, what it shows, orientation, the shot it is for.
-- `UNSPLASH_ACCESS_KEY` set (free). Without it, download photos by hand into `photos/raw/` and start at step 3.
+- `UNSPLASH_ACCESS_KEY` set (free), for Unsplash only. The other sources need no key.
 - `uv` installed. The cut-out step downloads its model the first time it runs: about 1 GB.
 
 ## The one rule about changing a photo
@@ -95,4 +117,5 @@ has looked at a photo's corners and found a brand. `npm run check` reports no cr
 ## Common mistakes
 
 - Looking for a person to stand for the customer. Show what the customer has now.
+- Fetching pictures because a frame looks empty. Make the thing in it larger.
 - Searching again and again on a demo key until it is rate limited.

@@ -25,10 +25,10 @@ def ffmpeg(args, **kw):
     return r.stdout
 
 
-def decode(path, channels=2):
+def decode(path, channels=2, through=None):
     if not Path(path).is_file():
         raise SystemExit(f'no such audio file: {path}')
-    raw = ffmpeg(['-i', path, '-f', 'f32le', '-ac', channels, '-ar', SR, '-'])
+    raw = ffmpeg(['-i', path, *(['-af', through] if through else []), '-f', 'f32le', '-ac', channels, '-ar', SR, '-'])
     x = np.frombuffer(raw, np.float32).astype(np.float64)
     return x if channels == 1 else x.reshape(-1, channels)
 

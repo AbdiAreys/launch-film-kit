@@ -51,7 +51,7 @@ Text inside a moving screen counts as a sentence too, so a film full of interfac
 
 ## Texture and photographs
 
-- **Texture comes with the photograph.** Never add it to a ground, to type or to interface. A little noise in a smooth gradient stops banding after an upload; nobody should see it.
+- **Texture comes with the photograph.** Never add it to a ground, to type or to interface. (A [collage](collage.md) puts one grain over all its pictures: that is what makes them a family.) A little noise in a smooth gradient stops banding after an upload; nobody should see it.
 - **Photographs keep their own grade inside a frame on plain ground.** This is the cheapest way to mix sources. Or give them one treatment: black and white, or two inks.
 - White type on a photograph needs the plate darkened by 30 to 45%, or a dark plate.
 
@@ -76,7 +76,7 @@ and every other simulated material stay banned: `npm run check` fails a film tha
 | One light that every shadow obeys | A glow behind a floating card |
 | Highlights held under white | White highlights on every edge |
 | One part of the real product, very large | A stock picture behind a sentence |
-| Photographs, if there are any, in one family: same light, angle and distance | A collage of them |
+| Pictures in one family: the same light and distance, or one treatment over all of them | Pictures from everywhere, each with its own colour |
 | One idea through every shot | A new metaphor every few seconds |
 | Particular names, dates and numbers in the interface | A dashboard too small to read |
 | Empty space around the subject | A purple to orange gradient, a neon grid floor, an android's head |

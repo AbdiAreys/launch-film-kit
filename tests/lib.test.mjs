@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {imageSize} from '../tools/cli/scan.mjs';
 import {blenderCandidates, cli, filmForAssets, filmIds, pickFilm, renderFor, videoTarget} from '../tools/cli/lib.mjs';
-import {filmOf, onlyFonts, shotRange} from '../tools/cli/remotion.mjs';
+import {evenScale, filmOf, onlyFonts, shotRange} from '../tools/cli/remotion.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lf-'));
 
@@ -136,4 +136,14 @@ test('a render brings the fonts of its own film: the bundle is told which one', 
   assert.deepEqual(onlyFonts({DefinePlugin}, 'acme')({plugins: ['kept']}).plugins, ['kept', new DefinePlugin({LAUNCH_FILM: '"acme"'})]);
   const config = {plugins: []};
   assert.equal(onlyFonts({DefinePlugin}, undefined)(config), config, 'with no film named, every font loads');
+});
+
+test('render: every scale gives a size the encoder takes', () => {
+  for (const scale of [0.6667, 0.667, 2 / 3, 0.5, 0.4, 0.33, 1, 2, 0.001]) {
+    for (const side of [1920, 1080]) {
+      const px = side * evenScale(scale);
+      assert.ok(Math.abs(px - Math.round(px)) < 1e-6 && Math.round(px) % 2 === 0 && px > 0, `${scale} of ${side} is ${px}`);
+    }
+  }
+  assert.equal(Math.round(1080 * evenScale(0.6667)), 720);
 });

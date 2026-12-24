@@ -56,6 +56,7 @@ three that your product already has. None of them is a picture until something r
 | [The film shows its own shots](#the-film-shows-its-own-shots) | the product makes things, and you want them all at once | `Reveal.tsx` |
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
+| [Pictures made into something else](collage.md#parts), a run of them, thin marks, spoken words | the film is a collage, or one second of it is | `collage.tsx`, `passes.ts` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
 
 ## A drawing made of grains

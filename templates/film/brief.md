@@ -9,7 +9,7 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 4. **References.** Two to four films they love, as files. Which is the main bar? What exactly do they love in each?
 5. **Delivery.** 16:9 only, or 9:16 and 1:1 too? Length (30 to 45 s works best). Deadline. Where it will be posted.
 6. **Budgets.** What each paid tool may cost.
-7. **Hard rules.** No AI video. No faces, generated or from a photo site. Real brands allowed or not. Words they hate.
+7. **Hard rules.** No AI video, no generated people. Pictures from the internet: is there anything they do not want? Real brands allowed or not. Words they hate.
 8. **The machine.** Can the GPU be used fully, and when? On mains power?
 
 ## Answers
@@ -20,8 +20,15 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 
 **Look:** tech
 
-"tech": near-black or near-white, one signal colour, the real screen filmed close (`docs/tech.md`). For software, AI, developer tools and hardware. "colour": many strong
-grounds, for things people eat, wear, play or give. Choose from the product.
+<!-- "tech", "colour" or "collage". "tech": near-black or near-white, one signal colour, the real screen filmed close (docs/tech.md), for software, AI, developer
+tools and hardware. "colour": many strong grounds, for things people eat, wear, play or give (docs/worlds.md). "collage": pictures flashing on one
+centre and turned into something else, quiet type (docs/collage.md). Choose from the product. -->
+
+**Voice-over:** not asked yet
+
+**Music:**
+
+<!-- "acoustic", "electronic" or "hype". -->
 
 **Brand colours:** 
 **Brand typeface:** 

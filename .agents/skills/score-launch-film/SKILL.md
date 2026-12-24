@@ -10,6 +10,7 @@ attached, so measure, and get a model or a person to listen.
 
 1. **Read [craft-sound](../../../docs/craft-sound.md), then decide the arc on paper, place by place, in `brief.md`.** When does the bass arrive, when does it leave, and where is the hole in front
    of the biggest hit? Holding the bass back is the commonest device in good launch films. Take out the low end to thin music. Do not muffle it.
+   A film that flashes wants [hype](../../../docs/craft-sound.md#hype). A film with [a voice](../../../docs/07-sound.md#a-voice-over) wants a thinner score while somebody speaks.
 2. **Choose the source of the music.** A track the owner has the rights to: `npm run beats -- song.wav` finds its bars and proposes a window, and the film is built on that grid.
    ElevenLabs with a key and a budget: takes from `music-plan.json`. No key: `score.json` on the bundled CC0 recordings.
 3. **One family of effects**, made of the film's own materials. If the world is paper, a click is paper. Dry and close.

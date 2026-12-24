@@ -38,6 +38,18 @@ Rules under all of them:
 - **The loudest moment is the main reveal.** In the 21 films where we placed it, it fell on the logo twice.
 - **Choose how cuts meet the beat** ([craft-edit](craft-edit.md)): every cut, or only three to six section changes.
 
+## Hype
+
+For a film that flashes: a [collage](collage.md), a fast tech film, anything the owner calls hype. `**Music:** hype` in `brief.md`. The fast launch films we measured sit between 117 and 144 beats a minute and are mastered
+louder than most, at -13 to -9 LUFS. The kit still delivers at -14, because players turn louder films down.
+
+- **120, with a kick on every beat,** or **150 that feels like 75:** kick on 1, clap on 3, fast hats. Both give whole frames for each beat.
+- **Bars 1 and 2: something held back.** A pad, a tick, one low note, and the first picture already moving. The drums arrive with the first run.
+- **Take the bass and the kick out once,** for 2 to 4 seconds, just before the biggest moment. It is the quiet that makes the return feel large. No riser is needed for it.
+- **The run and the hats are the same rhythm.** Pictures change on sixteenth notes, so the hats do too.
+- **Loud is not boomy.** The sub plays short notes and leaves room for the kick. Under 120 Hz stays below a third of the energy, as in every other film here.
+- Voices from `synth-kick`, `synth-sub`, `synth-bass`, `clap`, `synth-hat` and `synth-pad` make it without a key. A song that somebody released cannot be used without a licence, however well it fits.
+
 ## Gaps
 
 | Length | What it says |

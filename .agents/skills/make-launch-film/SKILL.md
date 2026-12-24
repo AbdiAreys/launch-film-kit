@@ -15,7 +15,7 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 ## What to read, and when
 
 Watch or lay out the standard first: `npm run demo -- press`, or `docs/media/press.jpg` and `npm run motion -- press` when you see only stills. Then six files: this one, [the brand kit](../../../docs/brand.md), [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
-([tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level is the standard: put the
+([tech](../../../docs/tech.md), [collage](../../../docs/collage.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level is the standard: put the
 film next to it again before you show it to anybody. Open the rest when you get there:
 
 | Step | Open |
@@ -23,7 +23,7 @@ film next to it again before you show it to anybody. Open the rest when you get 
 | 1. One page and the kit | [Intake](../../../docs/01-intake.md). [The brand kit](../../../docs/brand.md), gathered from the product before any chain. Skill `study-launch-films` for the owner's references |
 | 2. Chains | `npm run cards -- <film>`, then [the join plan](../../../docs/chains.md#the-join-plan) in `brief.md`, before any shot. Skill `pitch-launch-film`, when the ideas are all ordinary |
 | 3. The proof | [Acts](../../../docs/parts.md#acts), the shots that are ready. [Worlds](../../../docs/worlds.md) for what a place is made of, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
-| 4. Building | [Picture](../../../docs/04-picture-remotion.md), skill `set-film-type`, skill `score-launch-film`. Only if the film has them: [photographs](../../../docs/06-photos.md), [Blender](../../../docs/05-blender.md) |
+| 4. Building | [Picture](../../../docs/04-picture-remotion.md), skill `set-film-type`, skill `score-launch-film`. Only if the film has them: [pictures](../../../docs/06-photos.md), [a voice](../../../docs/07-sound.md#a-voice-over), [Blender](../../../docs/05-blender.md) |
 | 5. Fresh eyes | Skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
 | A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
@@ -43,7 +43,7 @@ to look at, `things` for what people eat, wear, hold or go to. Everything that i
 Then change the acts themselves: their order, which ones are there, and at least one that is new and belongs to this product alone. If a stranger could tell that two films began from the same starter, the second is not finished.
 
 Then send the owner **one** message: what you read about the product, the three things only they can answer (what it must
-say, two to four films they love, deadline and format), and the defaults you will use for the rest. Keep working on what does
+say, two to four films they love, deadline and format), whether they want [somebody to speak over it](../../../docs/07-sound.md#a-voice-over) and with which of the tools you have, and the defaults you will use for the rest. Keep working on what does
 not depend on the answer.
 
 ## Know what you can see and hear
@@ -108,15 +108,15 @@ and list those choices at the end. Spending money and publishing still need a ye
 1. **Show what the product makes, never how it works.** No code, commands, file names, check marks or feature names on screen.
    Every section sells this product and no other.
 2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
-3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
+3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No crossfades, and no bare cuts except inside [a run](../../../docs/collage.md#the-run),
    and nothing pops. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
 4. **The product is in the picture, and motion design carries it.** Its control, its screens, what it makes, its mark, and letters that act. No invented characters, no illustrated scenes. A plain rectangle, bar, line or disc never stands
-   for a thing: show the thing. A photograph is right when the thing is real and has a surface, and wrong as a filler ([what carries it](../../../docs/level.md#what-carries-it)). **Rendered 3D is never needed:** the film is complete without it,
-   and it goes in only when `npm run doctor` says this computer can make it and the owner wants it. Never a plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
+   for a thing: show the thing. Any picture [its licence allows](../../../docs/06-photos.md#what-may-be-used) is welcome when it is the thing or carries the idea, and wrong as a filler ([what carries it](../../../docs/level.md#what-carries-it)). **Rendered 3D is never needed:** the film is complete without it,
+   and it goes in only when `npm run doctor` says this computer can make it and the owner wants it. Never a plain-coloured 3D shape. No AI video, no founder to camera, no generated people, and [no stranger shown as a customer](../../../docs/06-photos.md#people).
 5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred.
 6. **Things move, sentences stand.** One thing moves, for a reason, and lands: the product did something, or this carries us to what is next. Then the line beside it
    stands whole and still while it is read. At rest the frame is a [composed picture](../../../docs/level.md#the-frame-at-rest).
-7. **The look belongs to this company.** `brief.md` names [tech](../../../docs/tech.md) or colour, never bright by habit, and the key picture. Its material, its light and its
+7. **The look belongs to this company.** `brief.md` names [tech](../../../docs/tech.md), [collage](../../../docs/collage.md) or colour, never bright by habit, and the key picture. Its material, its light and its
    shape are in every place, up to the mark.
 
 **The words**

@@ -1,0 +1,54 @@
+{
+ "about": "Which sound plays on which picture event. A cue names an event from timing.ts, never a frame, so the sound moves when the picture does. Every field is explained at the top of tools/sound/mix.py. A thing is heard when it touches something; words make no sound.",
+ "space": "studio",
+ "bed": {"lufs": -15.5},
+ "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "press.down", "play": "key-down", "level": -7, "class": "hero", "room": -15, "pan": -0.2},
+  {"on": "press.go", "play": "uncover", "level": -12, "class": "hero", "room": -15},
+  {
+   "on": "press.stop.*",
+   "play": "stop",
+   "level": -13,
+   "class": "secondary",
+   "room": -15,
+   "pan": [-0.1, 0.3]
+  },
+  {"on": "dive.into", "play": "rush", "level": -15, "class": "secondary", "room": -17},
+  {
+   "on": "dive.pass.*",
+   "play": "stop",
+   "level": -15,
+   "class": "secondary",
+   "room": -15,
+   "pan": [-0.15, 0.15]
+  },
+  {"on": "dive.back", "play": "pull-back", "level": -12, "class": "hero", "room": -15},
+  {"on": "dive.better", "play": "reorder", "level": -15, "class": "secondary", "room": -15, "pan": -0.4},
+  {"on": "taut.tight", "play": "wind-up", "level": -13, "class": "hero", "room": -15},
+  {"on": "taut.pluck", "play": "string", "level": -9, "class": "hero", "room": -13},
+  {"on": "taut.hang", "play": "clip", "level": -12, "class": "secondary", "room": -15, "pan": -0.25},
+  {"on": "taut.knock.*", "play": "string", "level": -19, "class": "secondary", "room": -15},
+  {
+   "on": "swap.next.*",
+   "play": "sheet",
+   "level": -13,
+   "class": "secondary",
+   "room": -15,
+   "pan": [-0.35, -0.2]
+  },
+  {"on": "pile.line.0", "play": "shove", "level": -17, "class": "secondary", "room": -15},
+  {"on": "wall.open", "play": "shuffle", "level": -14, "class": "secondary", "room": -15},
+  {"on": "wall.close", "play": "rush", "level": -14, "class": "secondary", "room": -17},
+  {"on": "close.turn", "play": "fold", "level": -10, "class": "hero", "room": -15},
+  {"on": "close.name", "play": "slide", "level": -16, "class": "secondary", "room": -15},
+  {"on": "close.again", "play": "stop", "level": -17, "class": "secondary", "room": -15}
+ ],
+ "silent": {
+  "pile.line.1": "the toms carry the lines after the first",
+  "pile.line.2": "the toms carry the lines after the first",
+  "wall.swell.*": "the music carries the wall",
+  "close.line": "the name is still ringing",
+  "close.address": "the name is still ringing"
+ }
+}

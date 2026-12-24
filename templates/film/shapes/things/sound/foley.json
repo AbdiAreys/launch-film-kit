@@ -1,0 +1,83 @@
+{
+ "about": "What each thing in the film sounds like when it is touched: fired clay on a cloth, a loaded brush, a line. Rename and replace them when the things change; anything that plays more than once needs at least 3 variants.",
+ "seed": 11,
+ "sounds": {
+  "plate": {
+   "variants": 6,
+   "layers": [
+    {"make": "struck", "material": "clay", "note": "D", "ring": 0.22},
+    {"make": "sample", "sample": "cajon-soft-*", "gain": -4},
+    {"make": "slap", "size": 0.36, "gain": -8}
+   ]
+  },
+  "shove": {
+   "variants": 1,
+   "layers": [
+    {"make": "wind", "seconds": 0.3, "low": 240, "high": 2600, "peak": 0.6},
+    {"make": "struck", "material": "clay", "note": "G", "ring": 0.16, "gain": -6, "delay": 0.1}
+   ]
+  },
+  "lift": {"variants": 3, "make": "wind", "seconds": 0.36, "low": 300, "high": 3000, "peak": 0.6},
+  "glaze": {
+   "variants": 1,
+   "layers": [
+    {"make": "wind", "seconds": 0.4, "low": 300, "high": 4200, "peak": 0.4},
+    {"make": "struck", "material": "clay", "note": "G", "ring": 0.4, "gain": -3, "delay": 0.2}
+   ]
+  },
+  "brush": {
+   "variants": 1,
+   "layers": [
+    {"make": "roller", "seconds": 1.5, "tack": 0.35},
+    {"make": "wind", "seconds": 0.5, "low": 260, "high": 3200, "peak": 0.7, "gain": -4}
+   ]
+  },
+  "pull-back": {"variants": 1, "make": "wind", "seconds": 0.55, "low": 160, "high": 3000, "peak": 0.35},
+  "table": {
+   "variants": 3,
+   "layers": [
+    {"make": "struck", "material": "clay", "note": "G", "ring": 0.2},
+    {"make": "struck", "material": "clay", "note": "B", "ring": 0.2, "delay": 0.09, "gain": -2},
+    {"make": "struck", "material": "clay", "note": "D", "ring": 0.24, "delay": 0.2, "gain": -1},
+    {"make": "sample", "sample": "cajon-soft-*", "gain": -5, "delay": 0.2}
+   ]
+  },
+  "wind-up": {
+   "variants": 1,
+   "layers": [
+    {"make": "scrape", "seconds": 0.5, "size": 0.12},
+    {"make": "tone", "from": 98, "to": 196, "glide": 0.45, "rise": 0.18, "fall": 0.12, "wave": "triangle", "gain": -3}
+   ]
+  },
+  "string": {
+   "variants": 3,
+   "layers": [
+    {"make": "sample", "sample": "pluck-loud-G4*"},
+    {"make": "click", "low": 900, "high": 7000, "gain": -10}
+   ]
+  },
+  "cloth": {
+   "variants": 1,
+   "layers": [
+    {"make": "sample", "sample": "palm-1"},
+    {"make": "sample", "sample": "rustle-*", "gain": -3}
+   ]
+  },
+  "set-down": {
+   "variants": 1,
+   "layers": [
+    {"make": "struck", "material": "clay", "note": "G", "ring": 0.5, "delay": 0.3},
+    {"make": "wind", "seconds": 0.3, "low": 240, "high": 2000, "peak": 0.8, "gain": -15},
+    {"make": "sample", "sample": "cajon-low-1", "gain": -4, "delay": 0.3}
+   ]
+  },
+  "slide": {
+   "variants": 1,
+   "layers": [
+    {"make": "paper", "seconds": 0.3, "flutter": 0, "bright": 0.6},
+    {"make": "wind", "seconds": 0.3, "low": 300, "high": 2600, "peak": 0.4, "gain": -5}
+   ]
+  },
+  "ring": {"variants": 1, "make": "felt", "note": "D", "size": 1}
+ }
+}

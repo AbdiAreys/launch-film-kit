@@ -1,0 +1,70 @@
+// Pictures anyone may use, from places that need no key: a museum's paintings and sculpture, space photographs, and the free
+// pictures of the web. Each result is written in the shape unsplash.py reads, so `sheet` and `get` work on it as they are.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const UA = {'User-Agent': 'launch-film-kit/1.0'};
+/** Licences a film can use with a line of credit and nothing else. ShareAlike, NonCommercial and NoDerivatives are left out. */
+export const usable = (code = '') => /^(cc0|pdm|public domain|pd|by|cc[ -]?by)([ -]?\d(\.\d)?)?$/i.test(code.trim());
+
+const ask = async (url) => {
+  const r = await fetch(url, {headers: UA});
+  if (!r.ok) throw new Error(`${new URL(url).host} answered ${r.status}`);
+  return r.json();
+};
+const text = (html = '') => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+/** Some addresses come with spaces in them. */
+const web = (url) => encodeURI(decodeURI(url));
+const q = (o) => new URLSearchParams(o).toString();
+const shape = ({id, title, who, page, small, full, spare, width = 0, height = 0, source, license, art = false}) => ({
+  id: `${source}-${id}`.replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 60), open: true, art, source, license, width, height, alt_description: title, description: null,
+  user: {name: who || source, links: {html: page}}, links: {html: page}, urls: {small: web(small), regular: web(small), raw: web(full), ...(spare && spare !== full ? {spare: web(spare)} : {})},
+});
+
+/** One reader for each place: (query, limit) => results. `pick` parts are pure, so they can be tested without the network. */
+export const pick = {
+  art: (d) => (d.isPublicDomain && d.primaryImage ? shape({id: d.objectID, title: [d.title, d.objectDate].filter(Boolean).join(', '), who: d.artistDisplayName || d.culture || 'Unknown maker', page: d.objectURL, small: d.primaryImageSmall || d.primaryImage, full: d.primaryImage, source: 'The Met', license: 'CC0', art: true}) : null),
+  space: (i) => {
+    const d = i.data?.[0] ?? {};
+    const at = (w) => i.links?.find((l) => l.href.includes(`~${w}.`))?.href;
+    const small = at('medium') ?? at('small') ?? at('thumb');
+    const full = at('orig') ?? at('large') ?? small;
+    // somebody else's picture on NASA's pages keeps its own rights
+    if (!small || /copyright|©|\(c\)|getty/i.test(`${d.description ?? ''} ${d.copyright ?? ''}`)) return null;
+    return shape({id: d.nasa_id, title: d.title, who: d.photographer || d.secondary_creator || `NASA/${d.center}`, page: `https://images.nasa.gov/details/${encodeURIComponent(d.nasa_id)}`, small, full, spare: at('large') ?? small, source: 'NASA', license: 'public domain'});
+  },
+  commons: (p) => {
+    const i = p.imageinfo?.[0];
+    const m = i?.extmetadata ?? {};
+    if (!i || !/\.(jpe?g|png)$/i.test(i.url) || !usable(m.LicenseShortName?.value)) return null;
+    return shape({id: p.pageid, title: p.title.replace(/^File:|\.\w+$/g, ''), who: text(m.Artist?.value).slice(0, 80), page: i.descriptionurl, small: i.thumburl ?? i.url, full: i.url, width: i.width, height: i.height, source: 'Wikimedia Commons', license: m.LicenseShortName.value});
+  },
+  web: (r) => (usable(r.license) && r.url ? shape({id: r.id, title: r.title, who: r.creator, page: r.foreign_landing_url, small: r.thumbnail ?? r.url, full: r.url, width: r.width, height: r.height, source: r.source ?? r.provider, license: `${r.license === 'cc0' || r.license === 'pdm' ? r.license.toUpperCase() : `CC ${r.license.toUpperCase()}`} ${r.license_version ?? ''}`.trim()}) : null),
+};
+
+const read = {
+  art: async (query, n) => {
+    const {objectIDs} = await ask(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?${q({q: query, hasImages: 'true', limit: n * 2})}`);
+    // a work that was taken down since the search is not a reason to stop
+    const works = await Promise.all((objectIDs ?? []).slice(0, n * 2).map((id) => ask(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).catch(() => ({}))));
+    return works.map(pick.art);
+  },
+  space: async (query, n) => (await ask(`https://images-api.nasa.gov/search?${q({q: query, media_type: 'image', page_size: n})}`)).collection.items.map(pick.space),
+  commons: async (query, n) => {
+    const d = await ask(`https://commons.wikimedia.org/w/api.php?${q({action: 'query', generator: 'search', gsrsearch: `filetype:bitmap ${query}`, gsrnamespace: 6, gsrlimit: Math.min(50, n * 2), prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: 640, format: 'json'})}`);
+    if (d.error) throw new Error(`Wikimedia Commons: ${d.error.info}`);
+    return Object.values(d.query?.pages ?? {}).sort((a, b) => a.index - b.index).map(pick.commons);
+  },
+  web: async (query, n) => (await ask(`https://api.openverse.org/v1/images/?${q({q: query, license: 'cc0,pdm,by', size: 'large', page_size: Math.min(20, n)})}`)).results.map(pick.web),
+};
+export const PLACES = Object.keys(read);
+
+/** Search one place and add what is new to photos/raw/search_<slug>.json. Returns the whole list. */
+export const searchOpen = async ({raw, slug, place, query, limit = 24}) => {
+  const found = (await read[place](query, limit)).filter(Boolean).slice(0, limit);
+  const file = path.join(raw, `search_${slug}.json`);
+  const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  const all = [...old, ...found.filter((p) => !old.some((x) => x.id === p.id))];
+  fs.writeFileSync(file, JSON.stringify(all, null, 1));
+  return all;
+};

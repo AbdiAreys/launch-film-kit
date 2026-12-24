@@ -68,7 +68,7 @@ public domain (CC0).
 | Hourfold | Jost; Radio Canada Big, Cabin, Agbalumo, Baloo 2, Phudu and Tilt Neon for the six cities |
 
 Starter fonts in `assets/fonts/starter/`: Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,
-Gabarito and IBM Plex Mono.
+Gabarito and IBM Plex Mono. `letters.json` beside them is the outline of Anybody at three widths and three weights, made by `npm run fonts -- stretch`.
 
 All are free under the SIL Open Font License 1.1. The files come from [Fontsource](https://fontsource.org), unchanged, and each
 one's licence with its makers' names is beside it as `<font>-LICENSE.txt`. The personality scores in `assets/fonts/catalog.json` are

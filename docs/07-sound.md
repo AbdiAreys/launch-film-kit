@@ -165,6 +165,35 @@ audio again, and how far it stands out.
 
 The film plays a FLAC. An AAC encoder adds a short silence in front, and not every player takes it off.
 
+### A voice-over
+
+Optional. **Offer it once, in the first message to the owner, and never add one without a yes.** Say what is there on this computer and what each costs, like this:
+
+> Do you want somebody to speak over the film? I can do a news reader, a calm narrator, a film-trailer voice, or you. ElevenLabs is set up here: about 40 words cost about 250 characters of your credit. There is also a free
+> voice that runs on this computer and sounds plainer. Without one, the words on screen carry it.
+
+If the owner asked you to run without stopping, there is no voice. Say in the last message that one can be added.
+
+| What makes it | When | How |
+| --- | --- | --- |
+| **ElevenLabs** | `ELEVENLABS_API_KEY` is set | `npm run voice -- voices news` lists voices that fit a word. Then `npm run voice -- <film>` prints the price, and `--with elevenlabs --yes` spends it |
+| **Any other voice tool you have** | A connector or a service in your own tool list: another voice service, a media catalogue | Make each line there, save it as `films/<film>/sound/voice/<line>.wav`, then `--with files` |
+| **The owner** | They like the idea | They read the lines into a phone, one file for each. `--with files` |
+| **This computer** | Always, with `uv` | `--with local`: an open model (Kokoro, Apache 2.0). Free, no key. Good for a draft, and good enough for a short film |
+
+**Write it for the ear.** One person speaking calmly, in sentences of 2 to 9 words. In 132 launch films that we measured, 73 have a speaker. The middle one says 2.1 words for each second of film, and starts within half a second.
+Leave more room than that when things flash: about 1.2 words a second. The picture shows the thing, and the voice says why it matters. They never say the same thing at the same time, except the one line that is written large.
+The last words are the words on the last card.
+
+1. Put each line on a picture event of its own (`say: 12`) and write `sound/voice.json`. `npm run voice -- <film>` says how long each line takes before anything is made.
+2. Make it. The tool listens to every take, compares it with the script and writes the frame of every word to `sound/voice-words.json`. `<Said>` in `src/engine/collage.tsx` puts words on screen on those frames.
+   A name that is read wrong gets a `"say"` spelling. The screen keeps the right one.
+3. `npm run sound -- <film>`. The music goes down while somebody speaks and comes back between lines, and the effects step back with it. `UNCLEAR` means that the score is too full there: take instruments out, rather than turning it down.
+   In `cues.json`, the voice is the sound of its own event, so list that event under `silent` with that reason.
+
+Never copy the voice of a real person who has not said yes, and never let a made voice claim to be a journalist, a customer or a station that exists. Write in `voice.json` where the voice comes from and why the film may use it.
+Commercial use of ElevenLabs needs a paid plan.
+
 ### 8. Look at the arc
 
 `npm run arc -- <id>` draws loudness and the low, middle and high bands over the film's events, and lists what is flat, missing, cut off or silent by accident. `--ref film.mp4` lays your

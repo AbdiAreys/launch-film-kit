@@ -25,5 +25,12 @@ test('bar: a tech film may be nearly black and white, and a bright one is told s
   const [bright] = lively({...dark, colour: 0.6}, 'tech').filter((r) => r.verdict === 'short');
   assert.equal(bright.key, 'colour');
   assert.equal(bright.side, 'at most');
-  assert.ok(LOOKS.tech.every((row) => row.fix && row.label));
+  for (const rows of Object.values(LOOKS)) assert.ok(rows.every((row) => row.fix && row.label && (row.min != null || row.max != null)));
+});
+
+test('bar: a dark collage is held to its own numbers, not to the bright ones', () => {
+  const m = {hook: 5, motion: 9, longest_wait: 3, still_share: 0.1, ground_changes_30s: 3, colour: 0.2, light_range: 0.3};
+  assert.ok(lively(m, 'collage').every((r) => r.verdict === 'ok'));
+  assert.ok(lively(m, 'colour').some((r) => r.verdict === 'short'));
+  assert.equal(lively({...m, colour: 0.6}, 'collage').find((r) => r.key === 'colour').verdict, 'short');
 });

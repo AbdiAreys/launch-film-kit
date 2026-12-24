@@ -17,6 +17,8 @@ What it does
   1. Levels the bed, with an optional gain per bar.
   2. Puts each sound's hit on its event's frame. A cue never names a frame: move the picture and the sound follows.
   3. Splits the bed at 300 Hz. The kick and the bass never move; everything above dips for a moment under each cue.
+     With a voice-over (films/<film>/sound/voice.json, spoken by voice.mjs) the music goes down while somebody speaks and comes
+     back between the lines, the effects step back a little, and the voice goes round the music's compressor.
   4. Audibility: every cue against the dipped music in its own 50 ms, in whichever band it is strongest. A cue under
      its class's target is raised, within a limit, and a hero still masked after that gets a deeper dip.
   5. Master: gain to the loudness target, 4x oversampled limiter, a short closing fade, exact length.
@@ -52,6 +54,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
+from scipy import signal
 
 from audio import REPO, SR, band, db, decode, drive, edge, encode, ffmpeg, is_sharp, lin, loudness, rms_env, rng_for
 from score import convolve, glue, impulse, round_peaks
@@ -61,6 +64,8 @@ CLASSES = {'hero':      (4.0, 10.0, -2.5, 4.5, 5.0),
            'secondary': (1.0, 9.0, -5.0, 2.5, 3.0),
            'key':       (-6.0, 12.0, -17.0, 0.8, 0.0),
            'texture':   (-4.0, 7.0, -12.0, 0.0, 0.0)}
+#        loudness  music above and below `split` Hz  effects at least  deepest  words stand out by
+VOICE = dict(lufs=-15.0, split=200, above=8.0, below=3.0, foley=3.0, most=15.0, clear=8.0)
 LOST = 4.0                                      # this far under its target, a cue counts as inaudible
 LOUD = 16.0                                     # this far over the music, a cue that is not a hero hides it
 BANDS = [(60, 400), (400, 2500), (2500, 11000)]
@@ -141,6 +146,46 @@ class Masking:
         return max(b for b, o in zip(best, own) if o > max(own) - 14)
 
 
+def spoken_lines(name, film, n):
+    """The voice-over on one track at one level, where somebody speaks (True for each sample), and what is missing."""
+    path, takes = REPO / 'films' / name / 'sound' / 'voice.json', REPO / 'out' / name / 'sound' / 'takes' / 'voice'
+    if not path.exists():
+        return None, None, [], []
+    track, talking, lines, missing = np.zeros(n), np.zeros(n, bool), [], []
+    for line in json.loads(path.read_text(encoding='utf-8'))['lines']:
+        said = takes / f"{line['id']}.json"
+        words = json.loads(said.read_text(encoding='utf-8')) if said.exists() else {}
+        if line['on'] not in film['events']:
+            raise SystemExit(f"voice.json: {line['id']!r} is on {line['on']!r}, which is not a picture event")
+        if words.get('text') != line['text'] or not words.get('words'):
+            missing.append(line['id'])
+            continue
+        x = decode(takes / f"{line['id']}.wav", 1, 'highpass=f=75,acompressor=threshold=-22dB:ratio=3:attack=6:release=140')
+        a = int(round(film['events'][line['on']] / film['fps'] * SR))
+        x = x[:max(0, n - a)]
+        track[a:a + len(x)] += x
+        for w in words['words']:
+            talking[a + int(w['start'] * SR):a + int(w['end'] * SR)] = True
+        lines.append(dict(id=line['id'], event=line['on'], start=a, end=min(n, a + int(words['words'][-1]['end'] * SR)), text=line['text']))
+    lines.sort(key=lambda x: x['start'])
+    return track, talking, lines, missing
+
+
+def speaking(lines, n, lead=0.12, back=0.45):
+    """0 to 1, how far down what plays under a voice is: 1 from just before a line until just after it. A gap shorter than a breath stays at 1.
+    The gain for a depth in dB is lin(-depth * speaking(...))."""
+    g = np.zeros(n)
+    for i, line in enumerate(lines):
+        end = line['end']
+        if i + 1 < len(lines) and lines[i + 1]['start'] - end < 0.6 * SR:
+            end = lines[i + 1]['start']
+        a, b = max(0, line['start'] - int(lead * SR)), min(n, end + int(back * SR))
+        g[a:b] = 1
+    width = int(0.24 * SR) | 1
+    win = np.hanning(width + 2)[1:-1]
+    return np.clip(signal.fftconvolve(np.pad(g, width, 'edge'), win / win.sum(), 'same')[width:-width], 0, 1)
+
+
 def found_at(p):
     """Where a listener would put the hit, in seconds: the first time the sound is a quarter as strong as it gets.
     It looks at the audio only, so a wrong hit point in the index shows up here."""
@@ -203,7 +248,8 @@ def main():
         p['bands'] = {}
         if p['start'] < 0:
             p['x'], p['start'] = p['x'][-p['start']:], 0
-    heard = {p['event'] for p in placed}
+    voice, talking, lines, unspoken = spoken_lines(a.film, film, n)
+    heard = {p['event'] for p in placed} | {v['event'] for v in lines}
     silent = {e for k in sheet.get('silent', {}) for e in matching(k, film['events'])}
     forgotten = [e for e in film['events'] if e not in heard | silent]
 
@@ -221,6 +267,20 @@ def main():
         if short > 0 and deeper:
             extra.append((p['at'], CLASSES[p['cls']][3] + min(short + 1, deeper), 0.06, 0.18))
     music = low + rest * dip_curve(dips + extra, n)[:, None]
+    unclear = []
+    if lines:
+        voice *= lin(VOICE['lufs'] - loudness(np.stack([voice, voice], 1))[0])
+        clear, depth = lambda x: float(db(np.sqrt(np.mean(band(x, 300, 4000)[talking] ** 2)), 1e-4)), VOICE['above']
+        lows = band(music, hi=VOICE['split'], order=4)
+        highs, down, words = music - lows, speaking(lines, n)[:, None], clear(voice)
+        under = lambda d: lows * lin(-VOICE['below'] * down) + highs * lin(-d * down)
+        while depth < VOICE['most'] and words - clear(under(depth).mean(1)) < VOICE['clear']:
+            depth += 1
+        music = under(depth)
+        over = words - clear(music.mean(1))
+        print(f'voice       {len(lines)} lines, {over:+.1f} dB over the music, which goes down {depth:.0f} dB under it')
+        unclear = [f'the voice is only {over:+.1f} dB over the music. Thin the score where somebody speaks'] if over < VOICE['clear'] - 2 else []
+        unclear += [f"{x['id']!r} is still talking when {y['id']!r} starts" for x, y in zip(lines, lines[1:]) if x['end'] > y['start']]
     hear = Masking(music.mean(1))
 
     foley, send = np.zeros((n, 2)), np.zeros((n, 2))
@@ -236,6 +296,9 @@ def main():
     side = band((foley[:, 0] - foley[:, 1]) / 2, lo=180, order=3)      # the weight of a hit stays in the middle
     foley = np.stack([foley.mean(1) + side, foley.mean(1) - side], 1)
 
+    if lines:
+        foley *= lin(-max(VOICE['foley'], depth - 5) * down)        # they stay in the same place in the band
+
     work = out / 'sound'
     encode(work / 'foley-bus.wav', foley)
     encode(work / 'music-ducked.wav', music)
@@ -244,6 +307,8 @@ def main():
     target = m.get('lufs', -14)
     bus = sheet.get('bus', {})
     together = round_peaks(drive(glue(music + foley, bus.get('glue', 0), 60 / film['bpm']), bus.get('drive', 0)), bus.get('clip', 0))
+    if lines:
+        together = together + voice[:, None]
     masters = dict(mix=master(together, out / 'mix.wav', target=target, **kw),
                    music_only=master(bed, work / 'music-only.wav', target=target, **kw),
                    social=master(together, work / 'mix-social.wav', target=target + 3, **kw))
@@ -251,9 +316,10 @@ def main():
     report, off, lost = [], [], []
     for p in placed:
         s, at = hear(p), found_at(p)
+        spoken = lines and talking[p['start']:p['start'] + SR // 5].any()       # a voice hides an effect, and is what it must not cover
         err = (at - p['at']) * film['fps']
         row = dict(event=p['event'], frame=p['frame'], hit_frame=round(at * film['fps'] - p['offset'] / 1000 * film['fps'], 2), sound=p['file'], source=p['source'], cls=p['cls'], level_db=round(p['level'] + p['gain'], 1),
-                   raised_db=round(p['gain'], 1), stands_out_db=round(s, 1), error_frames=round(err, 2), offset_ms=p['offset'])
+                   raised_db=round(p['gain'], 1), stands_out_db=round(s, 1), error_frames=round(err, 2), offset_ms=p['offset'], under_voice=bool(spoken))
         report.append(row)
         off += [row] if abs(err) > 0.5 else []
         lost += [row] if s < CLASSES[p['cls']][0] - LOST else []
@@ -271,14 +337,18 @@ def main():
     for r in lost:
         print(f"INAUDIBLE   {r['event']} ({r['sound']}) is {r['stands_out_db']:+.1f} dB against the music, a {r['cls']} needs {CLASSES[r['cls']][0]:+.0f}")
     for r in report:
-        if r['cls'] != 'hero' and r['stands_out_db'] > LOUD:
+        if r['cls'] != 'hero' and r['stands_out_db'] - (depth - 1 if r['under_voice'] else 0) > LOUD:
             print(f"TOO LOUD    {r['event']} ({r['sound']}) is {r['stands_out_db']:+.1f} dB over the music: it covers the band. Lower the cue's \"level\", unless the music stops there on purpose")
     for k, (rise, contact) in sorted(sharp.items()):
         print(f"SHARP       {k} is at full level in {rise:.1f} ms with its contact {contact:+.0f} dB against its body: a dry knock, and knocks make a film feel cheap. "
               'Make it a soft low note of the key (docs/craft-sound.md), or keep it with a "sharp" reason on the cue')
+    for u in unclear:
+        print(f'UNCLEAR     {u}')
+    for u in unspoken:
+        print(f'NOT SPOKEN  the line {u!r} has no recording of its present words: npm run voice -- {a.film}')
     for e in forgotten:
         print(f'NO SOUND    {e}: give it a cue, or say why not under "silent"')
-    sys.exit(3 if off or lost or forgotten else 0)
+    sys.exit(3 if off or lost or forgotten or unclear or unspoken else 0)
 
 
 if __name__ == '__main__':

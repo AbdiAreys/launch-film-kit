@@ -1,7 +1,7 @@
 """faces.py <photo> ...: how many human faces each photo shows, as JSON on one line: {"path": 2, ...}
 
-The kit does not use strangers' faces: a stock photo's licence says nothing about the person in it, and a film that casts them
-puts words in their mouth. `photos -- sheet`, `get` and `bw` and `npm run check` all ask this file.
+A licence covers the picture and says little about the person in it, so a photo with a face in it needs a second look before it
+goes in a film (docs/06-photos.md#people). `photos -- sheet` and `get` and `npm run check` all ask this file.
 
 The detector is YuNet, 230 KB, run by OpenCV on this computer (tools/photos/yunet, MIT licence).
 """

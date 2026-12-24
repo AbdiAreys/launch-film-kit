@@ -10,7 +10,7 @@ the builder's own block. Builders own separate folders. Never let two agents wri
 - **3D builder** writes `films/<id>/blender/`, `out/3d/<id>/` and `public/<id>/3d/`. It reads `timing.ts` and
   `public/<id>/textures/`.
 - **Photos builder** writes `photos/raw/` and `public/<id>/photos/`. It reads `brief.md`.
-- **Assembly builder** writes `films/<id>/theme.ts`, `kit.tsx`, `Film.tsx`, `index.ts`, `shots/`, `ui/` and
+- **Assembly builder** writes `films/<id>/product.tsx`, `Film.tsx`, `index.ts`, `shots/`, `ui/` and
   `public/<id>/textures/`. It reads `timing.ts` and the other builders' assets in `public/<id>/`.
 - **Sound builder** writes `films/<id>/sound/`, `out/<id>/sound/` and `public/<id>/audio/`. It reads `timing.ts`.
 
@@ -24,9 +24,9 @@ You are building one part of a product launch film. The single source of truth i
 it first (the chain, the owner's rules, the budgets and the only claims allowed on screen). Then read films/<id>/timing.ts (every frame number). Read docs/ for your own part.
 
 Hard rules:
-- No AI video, and no faces: not generated, and not strangers from a photo site (docs/06-photos.md).
+- No AI video and no generated people. Any picture whose licence allows it may be used, with its credit. A stranger in a photo is never the customer (docs/06-photos.md).
 - No crossfades, no bare cuts. Every join is a movement, on the beat grid in timing.ts.
-- The look is the one brief.md names: docs/tech.md for tech, strong grounds for colour.
+- The look is the one brief.md names: docs/tech.md for tech, docs/collage.md for collage, strong grounds for colour.
 - Things move, sentences stand. One thing leads each frame, nothing covers the words, no plain boxes, no invented characters: the product is in the picture. docs/level.md is the standard.
 - Every transition, type move, camera move and sound comes from the plan in brief.md, docs/parts.md or docs/chains.md.
 - No real brands, logos or domains unless brief.md lists them. Invented names only.
@@ -64,32 +64,32 @@ and the shots to re-render at --hi later.
 
 ## Photos builder
 
-Only when the plan names a photograph that passes [the test](level.md#what-carries-it). Most films have no such builder.
+Only when the plan names pictures that pass [the test](level.md#what-carries-it). A [collage](collage.md) always has this builder.
 
 ```
 <shared block; your folders: photos/raw/, public/<id>/photos/>
 
 Find and prepare the photographs brief.md asks for: <role, what it shows, orientation, shot>. Read
-docs/06-photos.md. UNSPLASH_ACCESS_KEY is set. Use npm run photos for each step.
+docs/06-photos.md. Use npm run photos for each step: search (needs UNSPLASH_ACCESS_KEY), art, space, commons, web.
 For each role: search once, look at the sheet, choose for light, expression, room for type and no visible brands.
 Download with get (the tracked download). Cut things out with cut. Check
 every cut-out edge on the film's grounds (<dark hex>, <light hex>) and look at it. Make black and white where brief.md
 says so.
-No faces: the tools refuse them. Zoom into every sign and label: if a photo has a brand mark you
+If a person can be recognised, follow docs/06-photos.md#people. Zoom into every sign and label: if a photo has a brand mark you
 cannot crop out, choose another photo.
 Name each photo after its role. get saves photos/raw/<role>_<id>.jpg, cut saves photos/raw/<role>-cut.png, and bw writes the
 finished public/<id>/photos/<role>.webp, or <role>.jpg with --keep-colour. Finish with npm run photos -- credits <id>.
-Deliver: the finished files, one alternate per role, and for each photo a credit line (photographer, link, role) for the orchestrator.
+Deliver: the finished files, one alternate per role, and for each photo a credit line (who made it, link, licence, role) for the orchestrator.
 ```
 
 ## Assembly builder (Remotion)
 
 ```
-<shared block; your folders: films/<id>/theme.ts, kit.tsx, Film.tsx, index.ts, shots/, ui/, public/<id>/textures/>
+<shared block; your folders: films/<id>/product.tsx, Film.tsx, index.ts, shots/, ui/, public/<id>/textures/>
 
 Build the whole film in Remotion from brief.md. Read docs/level.md, docs/parts.md and docs/04-picture-remotion.md, and films/press/shots/Font.tsx and Climb.tsx: match how they move, never their look.
 The film starts as the acts of src/engine/acts/ and product.tsx. Fill product.tsx first, then change the acts for this product.
-You own theme.ts (palette <hex list>, fonts already in fonts.json, loaded with filmFonts), Film.tsx (one component
+You own product.tsx (palette <hex list>, fonts already in fonts.json, loaded with filmFonts), Film.tsx (one component
 per shot id in timing.ts) and shots/. Take every key frame from T.<shot>.events. Measure text only with useWidths.
 Use the product's real UI where it exists (<paths to UI components and CSS>) with invented data, in ui/. Declare the UI
 as stills in index.ts and run npm run textures -- <id> early: the 3D builder needs them. Say when they are there.

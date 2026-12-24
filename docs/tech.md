@@ -1,7 +1,7 @@
 # Tech: a film that looks like the product was built by people who know what they are doing
 
-For developer tools, AI, infrastructure, apps for work and hardware. `**Look:** tech` in `brief.md` chooses it, and it is what `npm run new` starts with. The other look is
-`colour`: many strong grounds, for things people eat, wear, play or give. Choose from the product and its viewers, never from habit.
+For developer tools, AI, infrastructure, apps for work and hardware. `**Look:** tech` in `brief.md` chooses it, and it is what `npm run new` starts with. The other looks are
+[collage](collage.md), dark and strange and made of pictures, and `colour`: many strong grounds, for things people eat, wear, play or give. Choose from the product and its viewers, never from habit.
 
 We measured twelve launches of this kind. In the middle one, strong colour fills **3%** of the picture. Bright grounds are the quickest way to make a serious product look
 like a snack. Everything else in [the level](level.md) still holds: moving on frame 1, clear by second 2, no bare cuts. This page is a place to start, never a

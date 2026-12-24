@@ -186,7 +186,16 @@ export const TECH = {
   colour: {min: null, max: 0.25, fix: 'Too much colour for a tech film. Near-black or near-white grounds, and one signal colour that is on only when it means something (docs/tech.md).'},
   light_range: {min: 0.25},
 };
-export const LOOKS = {colour: LIVELY, tech: LIVELY.map((row) => ({...row, ...TECH[row.key]}))};
+/** `**Look:** collage` (docs/collage.md): dark, with pictures that flash. A starting point from the first films of that kind, not from a large set. */
+export const COLLAGE = {
+  hook: {min: 4},
+  motion: {min: 7, fix: 'Give the film one run of pictures that gets faster and stops (docs/collage.md#the-run), and let the thing in the middle turn or open between runs.'},
+  ground_changes_30s: {min: 2, fix: 'The night has a morning: let the ground change when the product has done its work.'},
+  colour: {min: null, max: 0.35, fix: 'Too many colours at once. Give all the pictures one treatment: two tones, one grain, one brightness.'},
+  light_range: {min: 0.2},
+};
+const wearing = (own) => LIVELY.map((row) => ({...row, ...own[row.key]}));
+export const LOOKS = {colour: LIVELY, tech: wearing(TECH), collage: wearing(COLLAGE)};
 
 /** The rows of a look for one film: {key, label, value, need, verdict: 'ok' | 'short'}. */
 export const lively = (m = {}, look = 'colour') =>

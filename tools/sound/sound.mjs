@@ -20,6 +20,8 @@ Makes the film's sound and puts the finished mix in public/<film>/audio/mix.flac
 --foley   takes: the effect takes that sfx.json picks, and models for the rest. models: every sound from foley.json.
           Left out: takes with elevenlabs or a track, models with samples.
 
+A film with a voice-over has films/<film>/sound/voice.json, spoken by npm run voice; the music makes room for it.
+
 This command never spends credits. To make takes (each prints its price first and needs --yes):
   node tools/sound/compose.mjs <film> --takes 3
   node tools/sound/sfx.mjs <film>`;
@@ -106,4 +108,4 @@ const made = Object.values(JSON.parse(readFileSync(join(folder, 'index.json'), '
 const taken = made.filter((f) => f[0].from === 'take').length;
 console.log(`${rel(out)}: ${(statSync(out).size / 1e6).toFixed(1)} MB. Music: ${track ? rel(track) : score === 'samples' ? 'score.json on assets/samples' : 'an ElevenLabs take'}. Effects: ${made.length - taken} modelled, ${taken} from takes.`);
 if (track || score === 'elevenlabs' || taken) console.log('This mix holds audio that is not CC0. Check its licence before you put the file in a public repo.');
-if (status) die(`\nThe mix is made, but the lines above marked OFF FRAME, INAUDIBLE or NO SOUND need fixing in ${rel(sound('cues.json'))}.`);
+if (status) die(`\nThe mix is made, but the lines above marked OFF FRAME, INAUDIBLE, NO SOUND, UNCLEAR or NOT SPOKEN need fixing in ${rel(p.sound)}.`);

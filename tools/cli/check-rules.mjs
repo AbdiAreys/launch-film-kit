@@ -1,5 +1,6 @@
 // The rules behind `npm run check` that need no rendering. Each one takes plain data and returns findings
 // ({level: 'error' | 'warn', msg}), so each can be tested on a small fixture. check.mjs gathers the data and prints.
+import {PEOPLE} from '../photos/faces.mjs';
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const f = (level, msg) => ({level, msg});
@@ -68,14 +69,34 @@ export const codeFindings = (sources, briefText = '') => {
   return out;
 };
 
-/** What the starter film (templates/film) says and wears. A film that still shows any of it is not finished. */
+/** What the starter film says (templates/film/shapes). Found without its mark, it is still the starter's. */
+const STARTER_SAYS = ['yourproduct.com', 'The short way round.', "'Five stops.'", "'Every town has'", "'Any town'", 'Say it, and it is woven.', "'Say a word'", "'One line in.'", 'Painted while it turns.', "'No two'", "'One brush.'"];
+
+/** The made-up content of the starter film. Every piece carries the mark "// PLACEHOLDER" until the product's own is there, and
+ * placeholder.tsx holds what stands in for it. A film with any of it left is about nobody's product: it is not finished. */
 export const starterFindings = (sources) => {
   const out = [];
   for (const [file, source] of Object.entries(sources ?? {})) {
     const text = String(source);
-    const left = ['a real thing goes here', 'and here it does something', "'What do', 'they get'", "'Say', 'it'", 'yourproduct.com', "'What', 'it', 'is,'"].filter((s) => text.includes(s));
-    if (left.length) out.push(f('error', `${file} still shows the starter film (${left[0]}). Put the film's own thing there.`));
-    if (text.includes("[['#0D0E10', '#ECEDEE'], ['#ECEDEE', '#0D0E10'], ['#FF5A1F', '#0D0E10']")) out.push(f('error', `${file} still has the starter film's colours in PAIRS. Take them from the things in the film and from the brand.`));
+    if (/\/\/ PLACEHOLDER FILE\b/.test(text)) {
+      out.push(f('error', `${file} is made-up content that only stands in for the product. Put the product's own screens and things in product.tsx, then delete this file.`));
+      continue;
+    }
+    const names = [];
+    let count = 0;
+    let above = '';
+    for (const l of text.split('\n')) {
+      above = l.match(/^(?:export )?(?:const|function) (\w+)/)?.[1] ?? above;
+      if (!/\/\/ PLACEHOLDER\b/.test(l)) continue;
+      count++;
+      const name = /^\s*\/\//.test(l) && !/^\s/.test(l) ? l.match(/PLACEHOLDER:\s*([^.:]+)/)?.[1] : above;
+      if (name && !names.includes(name)) names.push(name);
+    }
+    if (count) out.push(f('error', `${file} still has ${count} placeholder${count === 1 ? '' : 's'} (${names.slice(0, 6).join(', ')}${names.length > 6 ? ', ...' : ''}). Put the product's own there and delete each PLACEHOLDER mark.`));
+    else {
+      const left = STARTER_SAYS.find((s) => text.includes(s));
+      if (left) out.push(f('error', `${file} still says what the starter film says (${left}). Write the film's own words.`));
+    }
   }
   return out;
 };
@@ -154,10 +175,13 @@ export const cueFindings = (placed, events) => {
   return out;
 };
 
-/** Photos that show a face. `seen` is what facesIn() answered. */
-export const faceFindings = ({checked, hits}) => [
-  ...(checked ? [] : [f('warn', 'Nobody looked for faces in the photos: that needs uv (https://docs.astral.sh/uv/). The kit does not use faces from online photos.')]),
-  ...hits.map((h) => f('error', `${h.file} shows ${h.count === 1 ? 'a face' : `${h.count} faces`}. The kit does not use faces from online photos: choose one without (docs/06-photos.md).`)),
+/** Photos that show a person. `seen` is what facesIn() answered. A painted or carved one, or one whose credit says why it is
+ * fine ("people": "..."), is not asked about. */
+export const faceFindings = ({checked, hits}, credits = {}) => [
+  ...(checked ? [] : [f('warn', 'Nobody looked for people in the photos: that needs uv (https://docs.astral.sh/uv/).')]),
+  ...hits
+    .filter((h) => !Object.values(credits).some((c) => (c.art || c.people) && c.file && h.file.endsWith(`/${c.file}`)))
+    .map((h) => f('warn', `${h.file} shows ${h.count === 1 ? 'a person' : `${h.count} people`}. ${PEOPLE} When it is fine, write why in its credit: "people": "...".`)),
 ];
 
 /** Every photo in public/<film>/photos/ needs a photographer and a link. */

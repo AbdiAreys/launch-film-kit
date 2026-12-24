@@ -1,0 +1,44 @@
+{
+ "about": "Which sound plays on which picture event. A cue names an event from timing.ts, never a frame, so the sound moves when the picture does. Every field is explained at the top of tools/sound/mix.py. A thing is heard when it touches something; words make no sound.",
+ "space": "studio",
+ "bed": {"lufs": -15.5},
+ "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "pile.take", "play": "lift", "level": -14, "class": "secondary", "room": -15},
+  {"on": "opens.grow", "play": "loosen", "level": -21, "class": "secondary", "room": -15},
+  {"on": "opens.real", "play": "unroll", "level": -10, "class": "hero", "room": -15},
+  {
+   "on": "swap.next.*",
+   "play": "cloth",
+   "level": -14.5,
+   "class": "secondary",
+   "room": -15,
+   "pan": [0.2, 0.35]
+  },
+  {"on": "press.down", "play": "key-down", "level": -7, "class": "hero", "room": -15, "pan": 0.2},
+  {"on": "press.go", "play": "unroll-wide", "level": -9, "class": "hero", "room": -15},
+  {
+   "on": "press.more.*",
+   "play": "unroll",
+   "level": -15,
+   "class": "secondary",
+   "room": -15,
+   "pan": [-0.3, 0.3]
+  },
+  {"on": "taut.tight", "play": "wind-up", "level": -13, "class": "hero", "room": -15},
+  {"on": "taut.pluck", "play": "string", "level": -9, "class": "hero", "room": -13},
+  {"on": "taut.hang", "play": "cloth", "level": -12, "class": "secondary", "room": -15, "pan": 0.25},
+  {"on": "taut.knock.*", "play": "string", "level": -19, "class": "secondary", "room": -15},
+  {"on": "wall.open", "play": "loosen", "level": -14, "class": "secondary", "room": -15},
+  {"on": "wall.close", "play": "unroll", "level": -14, "class": "secondary", "room": -15},
+  {"on": "close.turn", "play": "fold", "level": -10, "class": "hero", "room": -15},
+  {"on": "close.name", "play": "slide", "level": -16, "class": "secondary", "room": -15},
+  {"on": "close.again", "play": "lift", "level": -18, "class": "secondary", "room": -15}
+ ],
+ "silent": {
+  "pile.line.*": "the plucked strings play each line as it pushes in",
+  "wall.swell.*": "the music carries the wall",
+  "close.line": "the name is still ringing",
+  "close.address": "the name is still ringing"
+ }
+}

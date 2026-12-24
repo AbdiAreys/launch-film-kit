@@ -1,0 +1,81 @@
+{
+ "about": "What each thing in the film sounds like when it is touched: cloth, thread, a soft heavy key. Rename and replace them when the things change; anything that plays more than once needs at least 3 variants.",
+ "seed": 11,
+ "sounds": {
+  "lift": {
+   "variants": 3,
+   "layers": [
+    {"make": "sample", "sample": "rustle-*"},
+    {"make": "felt", "note": "B", "size": 0.3, "gain": -6}
+   ]
+  },
+  "loosen": {
+   "variants": 3,
+   "layers": [
+    {"make": "wind", "seconds": 0.4, "low": 260, "high": 2800, "peak": 0.5},
+    {"make": "sample", "sample": "rustle-*", "gain": -5}
+   ]
+  },
+  "unroll": {
+   "variants": 3,
+   "layers": [
+    {"make": "paper", "seconds": 0.34, "flutter": 18, "bright": 0.4},
+    {"make": "wind", "seconds": 0.4, "low": 200, "high": 2400, "peak": 0.5, "gain": -3},
+    {"make": "sample", "sample": "cajon-soft-1", "gain": -4, "delay": 0.24}
+   ]
+  },
+  "unroll-wide": {
+   "variants": 1,
+   "layers": [
+    {"make": "paper", "seconds": 0.6, "flutter": 22, "bright": 0.4},
+    {"make": "wind", "seconds": 0.7, "low": 140, "high": 3200, "peak": 0.5, "gain": -2},
+    {"make": "sample", "sample": "cajon-low-1", "gain": -3}
+   ]
+  },
+  "cloth": {
+   "variants": 6,
+   "layers": [
+    {"make": "sample", "sample": "palm-*"},
+    {"make": "sample", "sample": "rustle-*", "gain": -4},
+    {"make": "felt", "note": "E", "size": 0.45, "gain": -5}
+   ]
+  },
+  "key-down": {
+   "variants": 1,
+   "layers": [
+    {"make": "felt", "note": "E", "size": 0.7},
+    {"make": "sample", "sample": "switch-2", "gain": -5, "tune": -3},
+    {"make": "click", "low": 900, "high": 6000, "gain": -10}
+   ]
+  },
+  "wind-up": {
+   "variants": 1,
+   "layers": [
+    {"make": "scrape", "seconds": 0.4, "size": 0.12},
+    {"make": "tone", "from": 82, "to": 165, "glide": 0.36, "rise": 0.14, "fall": 0.12, "wave": "triangle", "gain": -3}
+   ]
+  },
+  "string": {
+   "variants": 3,
+   "layers": [
+    {"make": "sample", "sample": "pluck-loud-E4*"},
+    {"make": "click", "low": 900, "high": 7000, "gain": -10}
+   ]
+  },
+  "fold": {
+   "variants": 1,
+   "layers": [
+    {"make": "paper", "seconds": 0.26, "flutter": 0, "bright": 0.4},
+    {"make": "felt", "note": "G", "size": 0.75, "delay": 0.26},
+    {"make": "sample", "sample": "cajon-soft-2", "gain": -5, "delay": 0.26}
+   ]
+  },
+  "slide": {
+   "variants": 1,
+   "layers": [
+    {"make": "paper", "seconds": 0.3, "flutter": 0, "bright": 0.5},
+    {"make": "wind", "seconds": 0.3, "low": 300, "high": 2600, "peak": 0.4, "gain": -5}
+   ]
+  }
+ }
+}

@@ -63,6 +63,9 @@ export const shotRange = (timing, from, to, rate = 1) => {
 };
 
 /** Renders a frame range of a composition to an H.264 file, printing a line about every second of picture. */
+/** The nearest scale that gives a whole, even width and height at 16:9: 0.6667 would ask the encoder for 720.036 lines, and it refuses. */
+export const evenScale = (scale) => Math.max(1, Math.round(scale * 60)) / 60;
+
 export const renderVideo = async ({serveUrl, composition, out, scale = 1, crf = 18, imageFormat = 'jpeg', range = null, muted = false, concurrency = null, browser, label = ''}) => {
   const {renderMedia} = await import('@remotion/renderer');
   fs.mkdirSync(path.dirname(out), {recursive: true});
@@ -78,7 +81,7 @@ export const renderVideo = async ({serveUrl, composition, out, scale = 1, crf = 
     colorSpace: 'bt709',
     imageFormat,
     ...(imageFormat === 'jpeg' ? {jpegQuality: 92} : {}),
-    scale,
+    scale: evenScale(scale),
     muted,
     overwrite: true,
     concurrency,

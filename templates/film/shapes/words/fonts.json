@@ -1,0 +1,23 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Placeholder. The starter film has to be set in something: choose fonts that belong to this product.",
+      "family": "Newsreader",
+      "kind": "serif",
+      "id": "newsreader",
+      "package": "@fontsource-variable/newsreader",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.735,
+      "descent": 0.265,
+      "files": [
+        {
+          "file": "newsreader-latin-opsz-normal.woff2",
+          "style": "normal",
+          "weight": "200 800",
+          "sha256": "6e4f2958c3a7c4a80acde4e5a679abe7e01bc1e30b92be3c7a8b696ef401d101"
+        }
+      ]
+    }
+  }
+}

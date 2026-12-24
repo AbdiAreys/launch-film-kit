@@ -46,10 +46,15 @@ jobs:
         run: npm run doctor
       - name: A still of the starter film
         run: |
-          npm run new -- ci-starter --name "CI Starter" --bars 9
-          npm run stills -- ci-starter 60 --scale 0.5 --out out/ci/stills
-      - name: Check the starter film
-        run: npm run check -- ci-starter
+          npm run new -- zz-ci-starter --name "CI Starter" --shape screen
+          npm run stills -- zz-ci-starter 60 --scale 0.5 --out out/ci/stills
+      # the starter is full of made-up content, and check has to say so; hourfold is a film that passes
+      - name: Check a starter film and a finished one
+        shell: bash
+        run: |
+          if npm run check -- zz-ci-starter > check.txt; then cat check.txt; echo "check let the made-up content through"; exit 1; fi
+          grep -qi placeholder check.txt || { cat check.txt; exit 1; }
+          npm run check -- hourfold
       # GitHub's Macs have a virtual graphics card that Blender waits on forever, so say CPU out loud
       - name: One small Blender frame on the CPU
         shell: bash
@@ -57,9 +62,9 @@ jobs:
         env:
           LF_DEVICE: CPU
         run: |
-          mkdir -p films/ci-starter/blender
-          cp tools/blender/starter/*.py films/ci-starter/blender/
-          npm run 3d -- ci-starter object --still 48 --quick
+          mkdir -p films/zz-ci-starter/blender
+          cp tools/blender/starter/*.py films/zz-ci-starter/blender/
+          npm run 3d -- zz-ci-starter object --still 48 --quick
       - uses: actions/upload-artifact@v4
         with:
           name: still-${{ matrix.os }}

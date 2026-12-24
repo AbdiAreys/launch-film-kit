@@ -48,7 +48,7 @@ If two fonts do the same job, drop one. If the film has a second speaker, a mach
    clock, the first letter of the name. A model that cannot see pictures asks the owner to choose.
 5. **Lock it with the reason.** One command per font, because each has its own reason:
    `npm run fonts -- use acme voice=young-serif --why "Cut like letters in a trail marker."`
-6. **Load it** in `theme.ts`: `const F = filmFonts('acme', fonts)`, then `F.voice`, `F.worker`, `F.hanoi`. The baseline comes out of
+6. **Load it** in `product.tsx`: `const F = filmFonts('acme', fonts)`, then `F.voice`, `F.worker`, `F.hanoi`. The baseline comes out of
    the font file, so never tune one by hand.
 7. **Set the sizes, then look at every shot again.** A new font has other widths. Run `npm run stills` on each shot and look for
    words that touch the picture, words set too close, and lines that break badly.

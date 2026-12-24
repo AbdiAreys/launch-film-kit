@@ -110,13 +110,14 @@ if (fs.existsSync(musicFile)) add(openingFindings({levels: momentary(musicFile, 
 
 // credits
 const creditsFile = path.join(ROOT, 'public', film, 'photos', 'credits.json');
-add(creditFindings(assets.photos, fs.existsSync(creditsFile) ? readJson(creditsFile).photos : {}));
+const credits = fs.existsSync(creditsFile) ? readJson(creditsFile).photos : {};
+add(creditFindings(assets.photos, credits));
 
-// faces
+// people in the photos
 const photoDir = path.join(ROOT, 'public', film, 'photos');
 const photoFiles = fs.existsSync(photoDir) ? fs.readdirSync(photoDir).filter((n) => /\.(jpe?g|png|webp)$/i.test(n)) : [];
 const seen = facesIn(photoFiles.map((n) => path.join(photoDir, n)), path.join(ROOT, 'out', film, 'faces.json'));
-add(faceFindings({...seen, hits: seen.hits.map((h) => ({...h, file: rel(h.file)}))}));
+add(faceFindings({...seen, hits: seen.hits.map((h) => ({...h, file: rel(h.file)}))}, credits));
 
 // banned words
 const bannedFile = path.join(dir, 'banned.txt');

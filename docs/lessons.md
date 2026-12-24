@@ -114,6 +114,9 @@ placeholder must look like one. Regular or medium letters, and a picture where t
 **Then every film was made of stock pictures.** Hourfold's skies were right for Hourfold, so this kit told every film to start from a photograph, and to render what it could not find. Films for
 software came back with server rooms and desks. The owner: photographs and renders "too central". In 52 of 80 good launch films neither carries the film. Rule: motion design carries it, and a picture has to [pass a test](level.md#what-carries-it).
 
+**Then pictures from the internet were kept out, and the films got plainer.** The rule against stock had grown into a rule against pictures, and against every face. The owner: "anything that can be used should be used, at a
+balance". Rule: the licence decides what may be used, the test decides what stays, and the product leads ([photos](06-photos.md)).
+
 ## Sound
 
 **A better score was not wanted.** The music was rewritten together with a picture change, and the owner asked why the tune they liked had gone.

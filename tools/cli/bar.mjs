@@ -8,7 +8,7 @@ import {LOOKS, METRICS, lively, score, summary} from '../audit/bar.mjs';
 
 const {values: o, positionals} = cli(
   `
-npm run bar -- <film id | video file> [...more] [--energy lively|calm] [--look tech|colour] [--json]
+npm run bar -- <film id | video file> [...more] [--energy lively|calm] [--look tech|colour|collage] [--json]
 
 Scores a finished film against the studied launch films, in picture and in sound:
 movement, time standing still, frame used, colour, loudness, bass, top end, stereo width and more.
@@ -16,7 +16,7 @@ Prints one table per film: label, value, the studied films' p25 to p75, verdict,
 A film meets the bar with no "far below" and at most two "below", and, unless it is meant to be calm, with every row of the
 second table: how fast it starts, how long you wait for something new, how much colour and how many places.
 Write "**Energy:** calm" in brief.md for a quiet film. For a video file, say --energy.
-"**Look:** tech" (docs/tech.md) and "**Look:** colour" are held to different numbers. For a video file, say --look; without it, colour.
+"**Look:** tech" (docs/tech.md), "**Look:** colour" and "**Look:** collage" (docs/collage.md) are held to different numbers. For a video file, say --look; without it, colour.
 
 A film id picks its newest render in out/<film>/. A video path measures any file.
 --json prints the scores and rows as JSON instead of tables.
@@ -57,7 +57,7 @@ const reports = targets.map((t, i) => {
   const said = (field) => new RegExp(`\\*\\*${field}:\\*\\*\\s*(\\w+)`, 'i').exec(text)?.[1].toLowerCase();
   const energy = o.energy ?? said('Energy') ?? 'lively';
   const look = o.look ?? said('Look') ?? 'colour';
-  if (!LOOKS[look]) die(`"${look}" is not a look. Write tech or colour.`);
+  if (!LOOKS[look]) die(`"${look}" is not a look. Write ${Object.keys(LOOKS).join(', ')}.`);
   const pace = energy === 'calm' ? [] : lively(got.m, look);
   const sum = summary(rows);
   return {

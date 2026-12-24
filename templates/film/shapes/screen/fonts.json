@@ -1,0 +1,42 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Placeholder. The starter film has to be set in something: choose fonts that belong to this product.",
+      "family": "Sofia Sans Extra Condensed",
+      "kind": "condensed",
+      "id": "sofia-sans-extra-condensed",
+      "package": "@fontsource-variable/sofia-sans-extra-condensed",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.9,
+      "descent": 0.3,
+      "files": [
+        {
+          "file": "sofia-sans-extra-condensed-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "1 1000",
+          "sha256": "4c0443d7e9bc0849364b498e8a0acbbafbfd21e69c504b145540df43c3828596"
+        }
+      ]
+    },
+    "ui": {
+      "why": "Placeholder. The starter film has to be set in something: choose fonts that belong to this product.",
+      "family": "Schibsted Grotesk",
+      "kind": "grotesk",
+      "id": "schibsted-grotesk",
+      "package": "@fontsource-variable/schibsted-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.9766,
+      "descent": 0.2578,
+      "files": [
+        {
+          "file": "schibsted-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 900",
+          "sha256": "4c8b93f431d462c696e12b9d6a033feb3394d36e66e781357c496b95d8a75e05"
+        }
+      ]
+    }
+  }
+}

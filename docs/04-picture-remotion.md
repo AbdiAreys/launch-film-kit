@@ -26,8 +26,8 @@ are assets that the shots read, and so are Blender sequences when the owner aske
 | `stretch.ts`, `shapes.ts`, `Reveal.tsx`, `Shutter.tsx` | Moves with no look of their own: letters that take any width, things that push each other, one outline becoming another, moving fronts, live miniatures, motion blur. [Parts](parts.md) shows each one |
 | `Ink.tsx` | `Ink`: a value that turns into the next out of its own ink (a time, a price, a name in another language). Real text at rest |
 
-`films/<id>/` is yours: `timing.ts` (frame numbers), `theme.ts` (colours, fonts, size), `kit.tsx` (helpers shared by
-your shots), `Film.tsx` (maps shot ids to components), `index.ts` (registers the film), `shots/`, `ui/` (product UI and
+`films/<id>/` is yours: `timing.ts` (frame numbers), `product.tsx` (colours, fonts, words, the control, the things, the mark),
+`Film.tsx` (maps shot ids to components), `index.ts` (registers the film), `shots/` for places the [acts](parts.md#acts) do not cover, `ui/` (product UI and
 the stills Blender prints on paper). `src/Root.tsx` finds every `films/*/index.ts` by itself and makes the
 compositions `<id>` (30 fps) and `<id>-60` (60 fps), plus one still per entry in `stills`.
 
@@ -40,7 +40,7 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
 
 ## Steps
 
-1. **Write theme.ts.** Colours, fonts, `W` and `H`. The fonts are files in `public/<id>/fonts`,
+1. **Fill product.tsx.** Colours, fonts, words, and every line marked PLACEHOLDER. (The two example films are older and keep colours and fonts in `theme.ts`.) The fonts are files in `public/<id>/fonts`,
    put there by `npm run fonts -- use`; each has its name in `fonts.json`:
 
    ```ts
@@ -48,7 +48,7 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
    export const {Shot3D, side, photo, Photo, Mix} = assets('hourfold');
    ```
 
-2. **Fill `Film.tsx`.** A `Record<ShotId, React.FC>` of components, rendered by `<Cuts timing={TIMING} shots={shots}
+2. **Change `Film.tsx`.** It comes with the acts in an order; keep the ones this idea needs. A `Record<ShotId, React.FC>` of components, rendered by `<Cuts timing={TIMING} shots={shots}
    />`. A shot with no component yet shows its id, so the film plays end to end on day one.
 3. **Build one component per shot.** Each reads `useCurrentFrame()` counted from the shot's own start, and takes its
    key frames from `timing.ts`, never from numbers typed into the component. Hourfold's `Clocks` does

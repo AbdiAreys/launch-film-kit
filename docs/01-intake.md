@@ -28,8 +28,9 @@ one conversation plus a machine check. Do it first.
    saved the first film about three hours, and asking earlier would have saved more. A vertical cut is composed on its own, never cropped from 16:9, and
    roughly doubles the picture work. Length: 30 to 45 s works best. Deadline. Where it will be posted.
 6. **Budgets** per paid tool. Say what each step costs before you spend it.
-   **The look:** tech or colour? Software, AI, developer tools and hardware start from [tech](tech.md): dark or white, one signal colour. Do not make a serious product bright by habit.
-7. **Hard rules.** No AI video. No faces, generated or from a photo site. Real brands allowed or not. Words they hate.
+   **The look:** tech, colour or collage? Software, AI, developer tools and hardware start from [tech](tech.md): dark or white, one signal colour. [Collage](collage.md) is dark, strange and made of pictures. Do not make a serious product bright by habit.
+   **The sound:** acoustic, electronic or hype? And **a voice-over**: offer it once, here, with what this computer has to make one ([how to ask](07-sound.md#a-voice-over)). The default is none.
+7. **Hard rules.** No AI video, no generated people. Pictures from the internet may be used when [their licence allows it](06-photos.md#what-may-be-used): is there anything they do not want? Real brands allowed or not. Words they hate.
 8. **The machine.** Can you use it fully, and when? Are games or other GPU programs running? Is it on mains power?
 9. **3D.** Ask only when `npm run doctor` says rendered 3D is possible here. A flat film is a complete film, and the default. A render is worth it when it lets a real thing move in a way it otherwise
    could not, for a few seconds: write the answer in `brief.md`. On any other computer, do not bring it up.
@@ -62,7 +63,7 @@ It lists what is missing and what each missing thing costs you. Fix or swap ever
 | `uv` | sound and photo tools | those steps cannot run |
 | `GEMINI_API_KEY` (free works) or `OPENAI_API_KEY` | study, watch, review | the `app` engine: attach clips by hand in ChatGPT, Codex or the Gemini app |
 | `ELEVENLABS_API_KEY` (paid plan for commercial use) | music, foley | the bundled CC0 sampler (`07-sound.md`) |
-| `UNSPLASH_ACCESS_KEY` (free) | photo search, in the few films that need one | download photos by hand |
+| `UNSPLASH_ACCESS_KEY` (free) | photographs from Unsplash | museum art, NASA, Wikimedia Commons and Openverse, which need no key |
 
 There is no other image, video or film service in this pipeline. Keys come from environment variables. `doctor` prints
 only "set" or "not set", and you must do the same: never print, paste or commit any part of a key.

@@ -1,8 +1,0 @@
-{
- "about": "A starter set of sounds, modelled by tools/sound/foley.py (its docstring lists every maker and knob). Name the things your film is made of and replace these. Anything that plays more than once needs at least 3 variants.",
- "seed": 3,
- "sounds": {
-  "sweep":   {"variants": 4, "make": "wind", "seconds": 0.42, "low": 500, "high": 5200, "peak": 0.62},
-  "landing": {"variants": 1, "make": "felt", "note": "G", "size": 0.8}
- }
-}

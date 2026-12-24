@@ -1,0 +1,243 @@
+{
+ "about": "One tune, a band for each place. The words are plucked strings, a letter to a pluck, over brushes. The letter that opens is a vibraphone. The things it makes each get a turn of the marimba. The key brings the whole string section. Its thread is one guitar string. Then everybody, and the soft piano alone under the name.",
+ "bpm": __BPM__,
+ "bars": __BARS__,
+ "seed": 34,
+ "swing": 0.12,
+ "kick": "kick",
+ "chords": __CHORDS_JSON__,
+ "voicings": {
+  "G": "G1 : D4 G4 B4 D5",
+  "C": "C2 : E4 G4 C5 E5",
+  "D": "D2 : D4 F#4 A4 D5",
+  "Em": "E1 : E4 G4 B4 E5",
+  "Em9": "E2 : D4 F#4 G4 B4",
+  "Cmaj": "C2 : E4 G4 B4 D5",
+  "Am": "A1 : E4 A4 C5 E5",
+  "A": "A1 : E4 A4 C#5 E5"
+ },
+ "tracks": {
+  "pizzicato": {
+   "instrument": "pizz-strings",
+   "gain": -3,
+   "pan": 0.26,
+   "velocity": 0.74,
+   "human": [7, 0.1],
+   "widen": 0.5,
+   "eq": ["hp 160", "high 3000 3"],
+   "sends": {"studio": -12, "plate": -20},
+   "play": {
+    "__R_PILE__": ["@1/2! ./1 @2/1 @3/2! ./2 @4/2! @3/2 ./2 @2/2", "@4/2! ./1 @3/1 @2/2! ./2 @3/2! @2/2 @1/2 @2/2"],
+    "__R_PRESS__": ["@1/1! @2/1 @3/1 @4/1 @1/1! @2/1 @3/1 @4/1 @2/1! @3/1 @4/1 @3/1 @2/2! @4/2!"],
+    "__R_WALL__": [
+     "./2 [@1 @2]/2! ./2 [@2 @3]/2 ./2 [@1 @2]/2! ./2 [@2 @4]/2!"
+    ]
+   }
+  },
+  "brushes": {
+   "instrument": "brushes",
+   "gain": -13,
+   "pan": -0.24,
+   "velocity": 0.6,
+   "human": [6, 0.16],
+   "widen": 0.5,
+   "sends": {"studio": -15},
+   "play": {
+    "__R_PILE__": ["x.xox.x.x.xox.xo"],
+    "__R_SWAP__": ["x.xox.x.x.xox.xo"]
+   }
+  },
+  "upright": {
+   "instrument": "upright",
+   "gain": 2.5,
+   "velocity": 0.78,
+   "human": [5, 0.07],
+   "drive": 4,
+   "eq": ["hp 48", "low 95 -2.5", "bell 900 5 0.7"],
+   "sends": {"studio": -16},
+   "play": {
+    "__R_PILE__": ["R/3! ./1 5/2 ./2 R+/3! ./1 5/2 R/2"],
+    "__R_SWAP__": ["R/3! ./1 R/2 5/2 R+/2! ./2 5/2 R/2"],
+    "__R_PRESS__": ["R/2! R/2 R/2 R/2 R/2! R/2 5/2 R+/2"],
+    "__R_WALL__": ["R/2! R/2 R+/2 R/2 R/2! R/2 R+/2 5/2"],
+    "__CLOSE__": "R/8! 5/8!~"
+   }
+  },
+  "kick": {
+   "instrument": "kick",
+   "gain": -5,
+   "velocity": 0.8,
+   "human": [2, 0.05],
+   "eq": ["hp 50", "low 90 -3", "bell 1800 4 0.8"],
+   "sends": {"studio": -20},
+   "play": {
+    "__R_PILE__": ["X.....x.X.......", "X.....x.X..x...."],
+    "__R_SWAP__": ["X...X...X...X..."],
+    "__R_PRESS__": ["X...X...X...X..."],
+    "__R_WALL__": ["X...X...X...X.x."],
+    "__CLOSE__": "X...X...X......."
+   }
+  },
+  "vibes": {
+   "instrument": "vibes",
+   "gain": -6,
+   "pan": 0.22,
+   "velocity": 0.6,
+   "human": [4, 0.07],
+   "widen": 0.6,
+   "sends": {"studio": -14, "plate": -12},
+   "play": {
+    "__R_OPENS__": [
+     "@1/2! @2/2 @3/2 @4/2 [@2 @4]/8!~"
+    ],
+    "__R_SWAP__": [
+     "./8 [@2 @4]/8*0.5~"
+    ]
+   }
+  },
+  "marimba": {
+   "instrument": "marimba",
+   "gain": 0.5,
+   "pan": -0.12,
+   "velocity": 0.74,
+   "human": [5, 0.08],
+   "widen": 0.35,
+   "eq": ["hp 150", "high 3000 3"],
+   "sends": {"studio": -13, "room": -19},
+   "play": {
+    "__R_SWAP__": ["@1/2! @3/2 @4/2 @2/2 @3/2! @4/2 ./2 @3/2", "@4/2! @3/2 ./2 @2/2 @1/2! @2/2 @3/2 @4/2"],
+    "__R_WALL__": ["@1/1! @3/1 @2/1 @4/1 @1/1! @3/1 @2/1 @4/1 @1/1! @3/1 @2/1 @4/1 @3/1! @4/1 @3/1! @4/1"]
+   }
+  },
+  "cellos": {
+   "instrument": "cellos",
+   "gain": -6,
+   "pan": 0.14,
+   "velocity": 0.66,
+   "human": [8, 0.06],
+   "widen": 0.6,
+   "eq": ["hp 120", "bell 900 3 0.7"],
+   "sends": {"studio": -11, "plate": -16},
+   "play": {
+    "__R_PRESS__": [
+     "[R+ 5]/8! [R+ 5]/8!"
+    ],
+    "__R_WALL__": ["R+/8! 5/8!"]
+   }
+  },
+  "claps": {
+   "instrument": "clap",
+   "gain": -8.5,
+   "pan": 0.12,
+   "velocity": 0.68,
+   "human": [8, 0.2],
+   "widen": 0.8,
+   "sends": {"studio": -13, "room": -17},
+   "play": {
+    "__R_SWAP__": ["....X.......X...", "....X.......X.xX"],
+    "__R_PRESS__": ["....X.......X..x"],
+    "__R_WALL__": ["....X.......X.XX"]
+   }
+  },
+  "shaker": {
+   "instrument": "shaker",
+   "gain": -12.5,
+   "pan": 0.34,
+   "velocity": 0.6,
+   "human": [5, 0.14],
+   "widen": 0.5,
+   "sends": {"studio": -18},
+   "play": {
+    "__R_SWAP__": ["o.x.o.x.o.x.o.x."],
+    "__R_PRESS__": ["xoxoXoxoxoxoXoxo"],
+    "__R_WALL__": ["xoxoXoxoxoxoXoxo"]
+   }
+  },
+  "toms": {
+   "instrument": "tom",
+   "gain": -9,
+   "pan": -0.2,
+   "velocity": 0.7,
+   "human": [5, 0.1],
+   "widen": 0.6,
+   "eq": ["hp 70"],
+   "sends": {"studio": -12, "room": -18},
+   "play": {
+    "__R_PRESS__": ["X...x...X...x.xx"],
+    "__CLOSE__": "X.xxX.xxX......."
+   }
+  },
+  "guitar": {
+   "instrument": "guitar",
+   "gain": -3,
+   "roll": 13,
+   "pan": 0.05,
+   "velocity": 0.74,
+   "human": [2, 0.06],
+   "widen": 0.3,
+   "eq": ["hp 85", "bell 200 -5 0.7", "bell 420 -2 1", "high 2600 6"],
+   "sends": {"studio": -12, "room": -18},
+   "play": {
+    "__R_TAUT__": ["./16"]
+   },
+   "on": {
+    "taut.pluck": "[E3 B3 E4 G4]/28!~",
+    "taut.hang": "[B3 E4]/14~"
+   }
+  },
+  "piano": {
+   "instrument": "open-piano",
+   "gain": -5,
+   "pan": -0.16,
+   "velocity": 0.72,
+   "human": [6, 0.08],
+   "widen": 0.4,
+   "eq": ["hp 100", "high 2500 3"],
+   "sends": {"studio": -13, "plate": -18},
+   "play": {
+    "__R_WALL__": [
+     "[@1 @3]/6! [@2 @4]/6! [@1 @3]/4!"
+    ]
+   }
+  },
+  "soft": {
+   "instrument": "soft-piano",
+   "gain": -4,
+   "pan": -0.08,
+   "velocity": 0.6,
+   "human": [10, 0.08],
+   "widen": 0.4,
+   "eq": ["hp 90"],
+   "sends": {"studio": -14, "plate": -11},
+   "play": {"__L_CLOSE__": "./16"},
+   "on": {
+    "close.name": "[G2 D3 G3 B3 D4 G4]/48!~",
+    "close.address": "[D4 B4]/20*0.5~",
+    "close.again": "[G4 D5]/24*0.46~"
+   }
+  },
+  "crash": {
+   "instrument": "crash",
+   "gain": -15,
+   "pan": 0.2,
+   "velocity": 0.68,
+   "sends": {"room": -16},
+   "play": {"__SWAP__": "X...............", "__WALL__": "X..............."}
+  }
+ },
+ "swells": [
+  {"into": "__SWAP__:1", "instrument": "cymbal-swell", "beats": 2, "gain": -16},
+  {"into": "press.go", "instrument": "drum-swell", "beats": 1, "gain": -16},
+  {"into": "__WALL__:1", "instrument": "drum-swell", "beats": 2, "gain": -16}
+ ],
+ "stops": [
+  {"at": "__HOLE_AT__", "until": "__HOLE__", "tail": 0.08}
+ ],
+ "master": {
+  "lufs": -15.5,
+  "glue": 2,
+  "eq": ["bell 240 -2.5 0.7", "bell 1200 2 0.6", "high 4000 3.5"],
+  "drive": 2,
+  "breathe": 2
+ }
+}
