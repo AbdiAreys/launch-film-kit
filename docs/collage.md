@@ -35,10 +35,33 @@ One of these leads the film and the others help it. Every impossible thing still
 Paintings alone look like a museum. What makes this look modern is that a **machine is looking at them**, and you can see it work:
 
 - **A reading line** crosses a picture and leaves characters behind it, or turns characters into a picture. It starts and stops at places that mean something. In code it is a `where` that moves.
-- **What stands still is being read.** While a picture, a screen or a name rests, a thin band of characters passes over it once, or the four corner marks step from one line to the next. This is how a quiet
-  stretch stays alive without a drift or a zoom.
+- **What stands still stays alive inside.** Hands go round, a lid shuts, a list runs, rows are read one by one. The words and the frame do not move. A quiet stretch never needs a drift or a zoom.
 - **The dark stays.** When the real screen arrives it is the brightest thing in the film, so the ground around it stays near-black, and morning is a colour in the characters.
 - The machine says little and only what is true: a time, a source, how much it has read. Never made-up code, coordinates or numbers that count for show.
+
+## Moves that real films use
+
+**Do not make up a move.** Take one from this table, from [chains](chains.md) or from a film you studied, and write in the brief which one it is. What is yours is the picture, the product and the order. The
+table is what we saw frame by frame in dark films, at 30 frames a second.
+
+| Move | How it goes |
+| --- | --- |
+| **One line, many screens** | A sentence stands or is typed in one place. The whole screen around it is cut every 2 to 5 frames |
+| **Same circle, other thing** | Round things of one size are cut behind still words every 9 to 12 frames. Each is alive: hands go round, a lid shuts, a shadow crosses |
+| **Pages pile up** | Every 2 to 5 frames a page lands as coarse squares and is sharp about 3 to 6 frames later, with a thin box and a dashed line from the one before. They cover the sentence. The camera falls into the last one |
+| **Broken into squares** | The picture loses its detail in 4 to 6 frames, and the next one is found in the same squares in 6 to 10 |
+| **An eye full of pages** | The iris is a wall of pages in columns that run against each other. The eye itself is still. The camera goes in through it, or comes out of it |
+| **From above to the horizon** | One tilt of about a second and a half: slow, fast, soft. The ground turns out to be a landscape |
+| **A page and its own blur** | A page stands turned in space, its large blurred copy is the ground, and both are cut together every 4 frames beside still words |
+| **Out of the white** | The picture burns to white in 2 frames. The next comes out of the white torn into rows, and stands on the fourth |
+| **One line that stays, a list that runs** | The row being read is always at the same height. The list moves through it |
+| **A small part is the door** | The camera pulls back, and the picture that filled the frame is one row in the product |
+| **One mark, every world** | The mark stands in the centre at one size. The worlds are cut behind it, faster and faster, and stop. Then the name |
+
+**How a picture is swapped.** It is cut in its place, at the same size, or it goes through squares, or through white and torn rows. It never bounces, knocks or scales up a little as it lands: no film we studied
+does that, and it is the first thing that makes a film look like a template.
+
+**What moves.** Either something inside the picture, or the camera, or the ground. A finished flat piece that slides from one place to another is not a move.
 
 ## What it is made of
 
@@ -84,6 +107,7 @@ This look usually wants [hype music](craft-sound.md#hype), and it is the one tha
 
 - A beautiful minute, and nobody can say what the product does. Show somebody the film with the sound off and ask.
 - Every effect at once. Choose two treatments and keep them.
+- A knock or a small bounce on every new picture, or finished pieces that slide about. See [the moves](#moves-that-real-films-use).
 - Pictures chosen because they looked clever. Each needs an answer to "why this one?".
 - The same moon, statue and eye as everybody else. Take the one your product would look at.
 - Famous faces, film stills or news footage nobody gave you. [What may be used](06-photos.md#what-may-be-used).

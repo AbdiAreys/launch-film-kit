@@ -75,6 +75,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The dark look has [a table of moves](docs/collage.md#moves-that-real-films-use) seen frame by frame in real films, and films take their moves from it, from the chains or from a film they studied. A picture that is swapped never bounces.
 - Pictures from the internet are welcome when [their licence allows it](docs/06-photos.md#what-may-be-used), and a person in a photo is a question with an answer, no longer an error. Generated people and AI video stay out.
 - The press film is the standard for pace, motion, joins and sound. Agents match how it moves and never copy its look.
 - The product leads the picture: rendered 3D and drawn characters are extras no film needs.

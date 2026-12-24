@@ -41,7 +41,7 @@ watch it yourself three times: once muted, once with your attention only on the 
    tick on every word?
 10. Which cuts jump? On a strip of 5 frames each side, name what carries across each cut (a position, a shape, a word,
    the speed of a move). A cut that carries nothing, or opens on empty ground, needs a join.
-11. Does any word fall, drop or bounce into place? Does anything pass over a line while it is being read? Look at the frames where the biggest thing is largest.
+11. Does any word fall, drop or bounce into place? Does a picture knock or scale up when it is swapped, or does a finished flat piece only slide about? Does anything pass over a line while it is being read? Look at the frames where the biggest thing is largest.
 12. Is it clean? Take out each photograph and each render in your mind: which would nobody miss? Those go. Does something pretend to be a material? Cover the words: is there still a subject? Does each thing look like
     what it stands for, and can you read it before it leaves?
 13. Which sound is a hard literal knock? Would the music alone carry that landing better?
