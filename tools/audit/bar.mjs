@@ -57,7 +57,7 @@ export const METRICS = [
     unit: '',
     worse: 'low',
     advice: true,
-    fix: 'Nowhere in the film is there much to look at. Usually things are standing in as plain shapes: draw them, from the brand kit (docs/brand.md). A gradient or grain laid over the frame raises the number and helps nobody.',
+    fix: 'Nowhere in the film is there much to look at. Usually plain shapes are standing where the product belongs: its real control, its screen with real content, what people make with it (docs/brand.md). A gradient or grain laid over the frame raises the number and helps nobody.',
   },
   {
     key: 'ground_changes_30s',

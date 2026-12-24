@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `npm run render -- <film> --light`: the same film at 720p with a quarter of the blur samples, for a small computer.
+- `npm run doctor` says whether this computer should be offered rendered 3D, and `npm run 3d` refuses where it would take a night (`--anyway` insists).
 - [A moment of depth](docs/parts.md#a-moment-of-depth): `src/engine/space.ts` tips a flat drawing back, swings a door out of it or gives a word sides, for a second or two. It is arithmetic and SVG, with no WebGL and no Blender, so every computer can draw it.
 - The rule is now plain: [films are flat 2D](docs/level.md#what-carries-it) and complete without 3D, which is an extra.
 - [Idea cards](docs/chains.md#the-cards): `npm run cards -- <film>` deals three to each thing a film shows, out of 183 moves read off finished launch films, plus two of 17 things none of them tried. Each says why the
@@ -17,8 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `<Cuts world={World} />` for a film that is one continuous place: shots without words of their own need no component, and `check` knows it.
 - `npm run render -- <film> --concurrency N`; `npm run sound` says when an effect covers the music and when picked takes are not used; long effect takes no longer stall it.
 - A `zoom` and a `whip` now cross the cut at one speed. The zoom used to leave at 12.8% a frame and land at 1.8%; now it is 6.9% and 6.4%, with a longer brake. A film with one of these joins renders a little differently.
-- [The brand kit](docs/brand.md) comes before the film: a subject that can act, one way of drawing, one light, a drawing for every noun, and a sheet of twelve pictures as the gate. Films made without one moved well
-  and looked like rectangles and lines. `npm run bar` says when even the richest frames hold little to look at, and the review asks for every thing in a frame by name.
+- [The brand kit](docs/brand.md) comes before the film, gathered from the product: its one real control, its screens, what people make with it, its mark. It asks for no invented character or scene. Films made without one
+  moved well and looked like rectangles and lines. `npm run bar` says when even the richest frames hold little to look at, and the review asks for every thing in a frame by name.
 - [Range](.agents/skills/set-film-type/SKILL.md#range): weight, size and face each get a meaning, and a film uses them. `<Runs>` sets one sentence in pieces of different weight, size or face on one
   baseline, and `npm run audit` says `type-flat` when every large line has the same weight.
 - [What carries a film](docs/level.md#what-carries-it): motion design. Counted over 80 recent launch films, type, interface and flat graphics carry 52, and a rendered object carries 4.
@@ -69,6 +71,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The press film is the standard for pace, motion, joins and sound. Agents match how it moves and never copy its look.
+- The product leads the picture: rendered 3D and drawn characters are extras no film needs.
 - Photographs and rendered 3D are now accents that have to pass a test, not the starting point. The order of choice in [worlds](docs/worlds.md), the skills, the brief and the messages of the checks all say so.
 - Things move, sentences stand. The rules that kept everything moving at all times are gone. A line arrives once, settles and is read.
 - A film starts from one finished picture that only this company could have, before the chain. The brand's own typeface comes first.

@@ -33,11 +33,11 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | Path | What is there |
 | --- | --- |
 | `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
-| `films/press/` | The finished example, about this kit. It leans on photographs and 3D more than yours should. Learn how it is made, never reuse its look |
+| `films/press/` | The standard: pace, motion, joins and sound. Match how it moves, never reuse its look. Its soda and guitar are rendered 3D, an extra no film needs |
 | `films/hourfold/` | An older example, for an invented product: one device on plain ground |
 | `public/<film>/` | What the film loads: `photos/`, `captures/` (the real product), `audio/`, `fonts/`; `3d/` and `textures/` only with rendered 3D |
-| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, and the [parts](docs/parts.md) |
-| `templates/film/` | What `npm run new` copies |
+| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, the [acts](docs/parts.md#acts) and the [parts](docs/parts.md) |
+| `templates/film/` | What `npm run new` copies: a whole film at the level, in three shapes, with everything to replace in `product.tsx` |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
 | `memory/` | The ideas and cards earlier films used, and what owners picked or turned down, so no film repeats one |
 | `docs/` | The five above, a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |

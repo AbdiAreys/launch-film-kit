@@ -9,6 +9,9 @@ The master is not an upscale and not a frame blend. Every frame is rendered at 3
 Text stays razor sharp. On the first film this took about 4 hours of GPU time for Blender and about 1 hour of CPU time
 for Remotion, mostly unattended, plus a second master after a font problem.
 
+**On a small computer** (under 8 threads or 12 GB of memory), deliver `npm run render -- <id> --light`: 720p, 30 fps, with sound, drawn two frames at a time with a quarter of the blur samples. It is the same film, and it is
+enough for a phone or a feed. A 4K master of it can be made later, on [Google Colab](#on-google-colab) or another machine.
+
 ## What you need before starting
 
 - The owner has accepted the picture (`08-review-loop.md`). Starting earlier means re-rendering hours of work: picture

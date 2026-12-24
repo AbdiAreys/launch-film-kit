@@ -108,7 +108,8 @@ A good cut says it by second two, with the sound off.
 | --- | --- |
 | How good does it have to be? | [The level](docs/level.md): what a finished film does second by second, with numbers the tools check: how fast it starts, how long you wait for something new, how much colour |
 | What is the idea? | [A chain](docs/chains.md): one thing turns into the next until it is your mark. Written as one line, proved in eight moving seconds before anything else is built |
-| What if I only have a name? | [A brand kit](docs/brand.md) first: a subject you can recognise with the name covered, its material and light, a drawing for everything the film talks about, colours and letters |
+| Where does it start? | [A whole film that already moves like the one above](docs/parts.md#acts), with no 3D, in three shapes: for software with a screen, for an API or a model, for things people hold |
+| What does it show? | [Your product](docs/brand.md): its one real control, its screens with real content, what people make with it, its mark, its letters and colours. No invented characters |
 | What is it made of? | [Motion design](docs/level.md#what-carries-it): your product's own parts, letters, lines, light and colour, and [a cast of what can act](docs/parts.md#what-can-act) |
 | Can it have photographs? | [When the idea is one](docs/06-photos.md): searched, compared, cut out, graded as a family and credited. Most films need none |
 | How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
@@ -116,14 +117,15 @@ A good cut says it by second two, with the sound off.
 | Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |
 | What does it sound like? | [Music from the first frame and one sound for each visible change](.agents/skills/score-launch-film/SKILL.md), placed from the same frame numbers as the picture |
 | Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
-| Can it have 3D? | Now and then. The film is flat 2D and complete without it. The flat picture can [tip back or open](docs/parts.md#a-moment-of-depth) for a second or two on any computer. A [Blender render](docs/worlds.md) is optional, and never a plain-coloured shape |
+| Can it have 3D? | If your computer can make it: `npm run doctor` says so. Every film is complete without it. The flat picture can [tip back or open](docs/parts.md#a-moment-of-depth) for a second or two on any computer. A [Blender render](docs/worlds.md) is optional, and never a plain-coloured shape |
+| What if my computer is small? | `npm run render -- <film> --light` makes the same film at 720p |
 
 There is no AI video here and nobody talking to camera. There are no faces either: a stock licence does not cover the person in the picture, so the photo tools refuse them. Nothing on screen is code either: a film shows what people will have, not how it works.
 
 ## See it work
 
 ```sh
-npm run new -- acme --name "Acme"       # a film that already moves, with sound, to replace piece by piece
+npm run new -- acme --name "Acme" --shape screen   # a film at the level, with sound, to fill with your product
 npm run capture -- look https://acme.com --film acme
 npm run photos -- search rack "server rack blue light"
 npm run fonts -- suggest calm outdoors

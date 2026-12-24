@@ -1,15 +1,15 @@
 // npm run doctor: looks at this machine and says what each missing thing would cost you. Exit 1 only when something
 // every film needs is missing; the rest only limits one step.
 import fs from 'node:fs';
-import os from 'node:os';
-import {ROOT, blenderOk, capture, cli, depsInstalled, findBlender, which} from './lib.mjs';
+import {ROOT, blenderOk, capture, cli, depsInstalled, which} from './lib.mjs';
+import {canRender3d, isSmall, readMachine} from './machine.mjs';
 import {pickEngine} from '../study/gemini.mjs';
 
 cli(`
 npm run doctor
 
 Checks Node, ffmpeg, the installed packages, Remotion's browser and free disk (all needed), then the tools some
-steps need (uv, Blender for rendered 3D, a GPU) and which services have a key (shown only as "set" or "not set"; no
+steps need (uv, a GPU), whether this computer should be asked for rendered 3D at all, and which services have a key (shown only as "set" or "not set"; no
 value is ever printed).
 Exits 1 only when a needed thing is missing.
 `);
@@ -45,9 +45,12 @@ if (depsInstalled()) {
   }
 } else row('missing', "Remotion's browser", 'not tried', 'Install the packages first.');
 
-const blender = findBlender();
-const getBlender = 'Only for films with rendered 3D, which go in when the owner asks. Install 4.2 or newer (free) from https://www.blender.org/download/ or set BLENDER to its path.';
-row(blender && blenderOk(blender.version) ? 'ok' : 'warn', 'Blender', blender ? `${blender.version.text}${blenderOk(blender.version) ? '' : ', too old'}` : 'not found', getBlender);
+const machine = readMachine();
+const {blender, gpu} = machine;
+row(isSmall(machine) ? 'warn' : 'ok', 'Size', `${machine.cores} threads, ${machine.ram} GB of memory`, 'A full-size render will be slow. Render with: npm run render -- <film> --light (720p). The film is the same.');
+const could = canRender3d(machine);
+row(blender && blenderOk(blender.version) ? 'ok' : 'extra', 'Blender', blender ? `${blender.version.text}${blenderOk(blender.version) ? '' : ', too old'}` : 'not found', 'Not needed.');
+row(could.ok ? 'ok' : 'extra', 'Rendered 3D', could.ok ? `possible: ${could.why}` : 'no', `Do not offer it here: ${could.why}. Make the film flat, with photographs where a thing is real. Nothing is lost.`);
 
 try {
   const s = fs.statfsSync(ROOT);
@@ -61,10 +64,8 @@ try {
 const uv = which('uv');
 row(uv ? 'ok' : 'warn', 'uv', uv ? capture(uv, ['--version']).out.trim().split(' ')[1] : 'not found', 'Without uv: no score (npm run sound), no photo tools. Install: https://docs.astral.sh/uv/');
 
-const smi = which('nvidia-smi');
-const gpu = smi && capture(smi, ['--query-gpu=name', '--format=csv,noheader']).out.trim().split('\n')[0];
-const mac = process.platform === 'darwin' && os.arch() === 'arm64' ? 'Apple silicon' : null;
-row(gpu || mac ? 'ok' : 'warn', 'GPU', gpu || mac || 'none found', 'Blender renders on the CPU without one, which is many times slower.');
+const card = gpu || (machine.mac && 'Apple silicon');
+row(card ? 'ok' : 'extra', 'GPU', card || 'none found', 'Flat films do not need one. If shaders draw black, set LAUNCH_GL=swiftshader.');
 // a card is not enough on Linux: Chrome finds it only through this file, and without it every shader draws on the processor
 if (gpu && process.platform === 'linux') {
   const dirs = ['/usr/share/glvnd/egl_vendor.d', '/etc/glvnd/egl_vendor.d'];
@@ -82,11 +83,11 @@ row(set('ELEVENLABS_API_KEY') ? 'ok' : 'warn', 'ELEVENLABS_API_KEY', set('ELEVEN
 row(set('UNSPLASH_ACCESS_KEY') ? 'ok' : 'warn', 'UNSPLASH_ACCESS_KEY', set('UNSPLASH_ACCESS_KEY') ? 'set' : 'not set', 'Without it: no photo search; download photos by hand and name them in public/<film>/photos/.');
 
 // ---- print
-const mark = {ok: 'ok     ', warn: 'limited', missing: 'MISSING'};
+const mark = {ok: 'ok     ', warn: 'limited', extra: 'extra  ', missing: 'MISSING'};
 const width = Math.max(...rows.map((r) => r.what.length));
 for (const r of rows) {
   const tail = r.level === 'ok' ? '' : `  ${r.cost}`;
   console.log(`${mark[r.level]}  ${r.what.padEnd(width)}  ${r.detail}${tail}`);
 }
-console.log(broken ? `\n${broken} needed thing${broken > 1 ? 's are' : ' is'} missing.` : '\nEverything a film needs is here. "limited" lines only affect the step they name.');
+console.log(broken ? `\n${broken} needed thing${broken > 1 ? 's are' : ' is'} missing.` : '\nEverything a film needs is here. "limited" lines only affect the step they name, and no film needs an "extra".');
 process.exit(broken ? 1 : 0);

@@ -5,31 +5,32 @@ description: Make a faceless product launch film of 20 to 75 seconds, from a pit
 
 # Make a launch film
 
-You are the director. Start from what only this company has, and draw it: a [brand kit](../../../docs/brand.md) with a subject, a hand it is drawn in, light and letters comes before any shot. Motion design is what
-makes it a film. Find one chain of drawn things, each turning into the next, that shows what somebody will have with it. Prove it moving in eight seconds. Then build it, look at it, and fix it until a stranger stops for it.
+You are the director. The product is what people look at, and motion design is what makes it a film. The standard is `films/press`: how fast it goes, how every thing in it becomes the next, how type acts once and then stands, how the
+music is locked to it. That took 27 cuts to find. You start from what they found: `npm run new` gives you a film that already moves that way, with no rendered 3D. Put this product in it, find the chain only this product
+could have, look at it, and fix it until a stranger stops for it.
 
 Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe sheet and a credits list, and a native
 3840x2160 60 fps master at -14 LUFS when the owner asks for it.
 
 ## What to read, and when
 
-Before the first frame, six files: this one, [the brand kit](../../../docs/brand.md), [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
+Watch or lay out the standard first: `npm run demo -- press`, or `docs/media/press.jpg` and `npm run motion -- press` when you see only stills. Then six files: this one, [the brand kit](../../../docs/brand.md), [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
 ([tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level is the standard: put the
 film next to it again before you show it to anybody. Open the rest when you get there:
 
 | Step | Open |
 | --- | --- |
-| 1. One page and the kit | [Intake](../../../docs/01-intake.md). [The brand kit](../../../docs/brand.md), drawn before any chain. Skill `study-launch-films` for the owner's references |
+| 1. One page and the kit | [Intake](../../../docs/01-intake.md). [The brand kit](../../../docs/brand.md), gathered from the product before any chain. Skill `study-launch-films` for the owner's references |
 | 2. Chains | `npm run cards -- <film>`, then [the join plan](../../../docs/chains.md#the-join-plan) in `brief.md`, before any shot. Skill `pitch-launch-film`, when the ideas are all ordinary |
-| 3. The proof | [Worlds](../../../docs/worlds.md) for what a place is made of, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
+| 3. The proof | [Acts](../../../docs/parts.md#acts), the shots that are ready. [Worlds](../../../docs/worlds.md) for what a place is made of, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
 | 4. Building | [Picture](../../../docs/04-picture-remotion.md), skill `set-film-type`, skill `score-launch-film`. Only if the film has them: [photographs](../../../docs/06-photos.md), [Blender](../../../docs/05-blender.md) |
 | 5. Fresh eyes | Skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
 | A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
-`films/press` is the finished example. Read its `timing.ts` and one shot to learn how it is made. It leans on photographs and 3D more than your film should. Never
-use its things, its chain or its look: a film that resembles one that is here has failed.
+In `films/press`, read `timing.ts`, `shots/Font.tsx` and `shots/Climb.tsx`: they are made of letters, a photograph and an app, with nothing rendered, and they are the level for motion. The soda and the guitar around them are
+rendered 3D, which is an extra. Match how it moves. Never use its things, its chain or its look: a film that resembles one that is here has failed.
 
 ## Work inside the kit
 
@@ -37,8 +38,9 @@ The commands, engine and fonts are beside this skill. If the folder you are in h
 `https://github.com/AbdiAreys/launch-film-kit` next to the product, run `npm install` there, and make the film in that copy.
 Never build inside a plugin's cache.
 
-The starter film from `npm run new` already moves and has a tune. It is plain on purpose, one card and simple type, so it suggests no idea. All of it goes. If its
-card, colours or words are still there at the end, the film is not finished.
+The starter film from `npm run new` is a whole film at the level: joins, type, sound and an end. Choose its shape from the product: `--shape screen` for software people look at, `words` for a model, an API or a service with nothing
+to look at, `things` for what people eat, wear, hold or go to. Everything that is not motion is in `product.tsx`, and all of it goes: the name, the words, the control, the screens, the things, the colours, the fonts.
+Then change the acts themselves: their order, which ones are there, and at least one that is new and belongs to this product alone. If a stranger could tell that two films began from the same starter, the second is not finished.
 
 Then send the owner **one** message: what you read about the product, the three things only they can answer (what it must
 say, two to four films they love, deadline and format), and the defaults you will use for the rest. Keep working on what does
@@ -60,11 +62,11 @@ Six steps. Each has one gate, and a gate is something you look at, never a form 
 
 **1. One page, then the brand kit.** `npm run new -- <film>`, then `brief.md`: what the viewer will be able to do, the claims the owner
 confirmed, and six to ten specific things to show. One of them is the product itself, doing what people would switch for. Strike feature names.
-Then what is this company's and nobody else's: `npm run capture -- look <address>` reads its colours and typeface off its site, and you draw
-its [brand kit](../../../docs/brand.md) in `films/<film>/kit/`: a subject with six states, one way of drawing, one light, and a drawing for every noun on the list. Finish it before any chain. A film made
-without one is rectangles and lines, however well they move.
+Then what is this company's and nobody else's: `npm run capture -- look <address>` reads its colours and typeface off its site, and you gather
+its [brand kit](../../../docs/brand.md) in `films/<film>/kit/`: the control people touch, two or three real screens as components, the things people make or get, the mark taken apart, grounds that come from the product. Never
+invent a character or a scene.
 Watch two to four films the owner loves: they set the level and are never the source.
-*Gate: the kit's sheet of twelve pictures. A stranger names what is in each without saying box, line, circle or card, and with the name covered all twelve belong to this company.*
+*Gate: the kit on one sheet, name covered. Put a rival's name on it: something must look wrong. Every picture on it comes from the product.*
 
 **2. Chains.** Write ten, one line each: "A becomes B becomes C, becomes the mark". Write three out.
 *Gate: a fresh agent can repeat the chain and say why each link follows.*
@@ -108,9 +110,9 @@ and list those choices at the end. Spending money and publishing still need a ye
 2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
    and nothing pops. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
-4. **Flat 2D motion design carries it, and what moves is drawn.** The film is complete without any 3D. One or two [moments of depth](../../../docs/parts.md#a-moment-of-depth), a second or two each, are an extra that every computer can draw. The kit's subject and cast, the product's own screen, letters and light that act. A plain rectangle, bar, line or disc never stands
-   for a thing: draw the thing. Three places in a row with only words and shapes in them is a film with no pictures. A photograph or a render is an
-   [accent with a reason](../../../docs/level.md#what-carries-it), and most films need neither. Never a stock picture to fill a frame, never a plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
+4. **The product is in the picture, and motion design carries it.** Its control, its screens, what it makes, its mark, and letters that act. No invented characters, no illustrated scenes. A plain rectangle, bar, line or disc never stands
+   for a thing: show the thing. A photograph is right when the thing is real and has a surface, and wrong as a filler ([what carries it](../../../docs/level.md#what-carries-it)). **Rendered 3D is never needed:** the film is complete without it,
+   and it goes in only when `npm run doctor` says this computer can make it and the owner wants it. Never a plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
 5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred.
 6. **Things move, sentences stand.** One thing moves, for a reason, and lands: the product did something, or this carries us to what is next. Then the line beside it
    stands whole and still while it is read. At rest the frame is a [composed picture](../../../docs/level.md#the-frame-at-rest).

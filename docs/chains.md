@@ -7,7 +7,7 @@ however well each picture is made. So the idea is written as a chain, and the jo
 
 1. **List six to ten specific things** the product lets somebody have. Not features: things. "A night with no
    alarm", "the bug that is gone", "Friday's demo, working". If a caption would name a part of the product, strike it. A thing can be a message, a cursor, a key, a voice:
-   it does not have to be an object somebody could photograph. It does have to be [drawn](brand.md#what-goes-in-it), so say beside each one what it looks like.
+   it does not have to be an object somebody could photograph. It does have to be [something to look at](brand.md#what-goes-in-it) that comes from the product, so say beside each one what it looks like.
 2. **Look at their shapes, colours, darkness and movement,** and find what two of them already share. A wedge of melon is
    a play button. Six wedges are a lid. The inside of a can is black, and so is a night.
 3. **Deal the cards:** `npm run cards -- <film>`. Each thing gets three moves that were seen to work on finished films, with why they work and how fast they go. Cross them with your things.
@@ -29,7 +29,7 @@ Most chains for software need no object at all: the red cell that failed is a fu
 rule under the name. Five changes, all flat, and each says something about the product.
 
 A film can also be **one world with the words laid over it**: one component draws the whole picture from the frame number (one sky, one line, one subject, and where each of them is at every
-moment), and the shots in `timing.ts` hold only words. Then there is nothing to cut between, and every change has to be a thing that moves. It needs a [brand kit](brand.md) with a subject that can act.
+moment), and the shots in `timing.ts` hold only words. Then there is nothing to cut between, and every change has to be a thing that moves. It needs a [thing from the product](brand.md) that can act for the whole film.
 In `Film.tsx`: `<Cuts timing={TIMING} shots={{end: End}} world={World} />`. `World` reads the frame of the whole film, and a shot without words of its own needs no component.
 
 ## The cards
@@ -39,7 +39,7 @@ overlap, sound, and what ruins it. They were read off 60-odd launch films, frame
 
 - **Dealt, not chosen.** Left to choose, everybody picks the same five. The deal is random, the same every time for one film, and `--again` gives another. Take the pair that surprises you and still says something only this
   product could say. Put back what stays forced after two tries.
-- **A card has no look on purpose.** Colours, letters and drawing come from your [brand kit](brand.md). If a card makes you think of a film you have seen, change what stays or what changes until it does not.
+- **A card has no look on purpose.** Colours, letters and pictures come from your [brand kit](brand.md). A card that needs a character or an illustrated scene goes back, unless the brand has one. If a card makes you think of a film you have seen, change what stays or what changes until it does not.
 - **Once.** When the film is finished, `npm run cards -- <film> --use 12,40` takes its cards out of later deals. `--no 7 --note "too loud"` keeps away what the owner turned down, and says so on every later deal.
 - **Gaps.** Two of the 17 things nobody in those films tried come with every deal. At least one of the ten chains uses one.
 

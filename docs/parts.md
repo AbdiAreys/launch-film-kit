@@ -1,20 +1,41 @@
 # Parts: moves you can build on
 
+## Acts
+
+Whole shots that already move at [the level](level.md), in `src/engine/acts/`. You give one its content and its frames; it has no colour, no font and no subject of its own. Each starts from what the act before
+leaves behind, so their joins are done. `npm run new -- <film> --shape screen`, `words` or `things` puts them together three ways.
+
+| Act | What happens | Give it |
+| --- | --- | --- |
+| **Press** | The product's one real control, most of the frame, is already going down on frame 1. The change runs out of it | The control, in its states |
+| **Pile** | Lines push each other so that the frame is always full. Each acts once, then stands | Three to five short lines, each with its ground, ink and one behaviour |
+| **Opens** | A letter or a shape grows, its outline becomes the outline of the next thing, and a front makes that real | A letter, an outline, and what is behind it |
+| **Dive** | The camera goes into a real screen, lands where something happens, and pulls back as the rest arrives | A screen as a component, and the place where it happens |
+| **Swap** | One place, one size: on each beat the thing in it is another | Four to eight things people bring or make |
+| **Taut** | A line that belongs to the screen pulls tight, everything else leaves, and it is plucked | The line, and what hangs on it next |
+| **Wall** | The film's own shots, small and playing | The shots |
+| **Close** | The last thing becomes the mark, the name opens beside it, and a trace of the film stays | The mark, the name, the line, the address |
+
+- **Change the order, drop some, add one.** A film with all eight in this order is the starter, not a film. At least one place is new, made for this product: that is the one people remember.
+- **An act is a floor, not a limit.** Open its file and change it when your thing wants to move another way.
+
+## The parts
+
 The moves in [the example film](../films/press/README.md) that kept working, as shared code with no look. Each one is a way for *your*
 thing to act. Use one only when your product already behaves that way: two or three in a film at most, never the same one twice, and always
 with your own colours, letters and pictures. A film that uses them the way the example does is a copy.
 
 ## What can act
 
-A flat film has a cast. The first of it is your own [brand kit](brand.md): the subject, its states, and a drawing for every noun. These are ways for that cast to act, and each is in the films we studied. Pick two or
-three that your product already has. None of them is a picture until something from the kit is in it.
+What moves in a film comes from the product, out of the [brand kit](brand.md). These are ways for it to act, and each is in the films we studied. Pick two or
+three that your product already has. None of them is a picture until something real from the product is in it.
 
 | | What it does | It fails when |
 | --- | --- | --- |
 | **One real part of the screen** | Leaves its window and stands alone, very large: the button, the row, the message, the toggle. Pressed, it changes the whole frame | It is a made-up card with grey bars |
 | **The cursor, or the caret** | Is the person. It arrives, points, drags, draws a line, becomes the full stop | It wanders |
 | **A line** | Draws a route, a waveform, a horizon that something stands on. Bends, goes flat, becomes the name | It is there to decorate, or it is all there is |
-| **A field of the same thing** | A hundred of the kit's drawn things. One is different, and the change spreads out from it | They are plain dots, bars or cells |
+| **A field of the same thing** | A hundred of the product's own things: keys, rows, tickets, thumbnails. One is different, and the change spreads out from it | They are plain dots, bars or cells |
 | **A word that holds a picture** | A sentence with a real icon, a key or a tiny screen in place of a word | Every line has one |
 | **A shape from the mark** | Its cut, its angle, its curve becomes the mask, the wipe, the grid | It could be any circle |
 | **Layers coming apart** | A screen lifts into the planes it is made of, each named, and closes again | Three of them float in a row |
@@ -25,7 +46,7 @@ three that your product already has. None of them is a picture until something f
 
 | Part | Use it when | File |
 | --- | --- | --- |
-| [A drawing made of grains](#a-drawing-made-of-grains) | the kit's things are drawn loose and light, and one has to become the next | `Grains.tsx` |
+| [A drawing made of grains](#a-drawing-made-of-grains) | the brand itself is drawn loose and light, and one thing has to become the next | `Grains.tsx` |
 | [A moment of depth](#a-moment-of-depth) | the flat picture opens or tips back, once, for a second or two | `space.ts` |
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |

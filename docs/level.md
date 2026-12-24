@@ -3,14 +3,14 @@
 There are two looks, and `brief.md` names one: [tech](tech.md), near-black or near-white with one signal colour, or `colour`, many strong grounds. This page holds for both. Where it
 asks for strong colour, a tech film reads: strong light, strong contrast, and the signal colour when it means something.
 
-Every film made with this kit is held to this page. It says what [the example](../films/press/README.md) does, second by second and in numbers,
+Every film made with this kit is held to this page. The standard is [the press film](../films/press/README.md): its pace, its motion, its joins. This page says what it does, second by second and in numbers,
 and nothing about how yours should look. Read it before the first shot, and again when the film is whole.
 
 ## Second by second
 
 | When | What has happened by then |
 | --- | --- |
-| Frame 1 | Something large is already moving, in strong colour or strong light. No fade in, no logo, no empty ground |
+| Frame 1 | Something large from the product is already moving, in strong colour or strong light. No fade in, no logo, no empty ground |
 | Second 2 | The viewer knows what the product does, because somebody is using it, or already has what it gives. Works muted |
 | Second 3 | The first thing has turned into something else |
 | After that | Burst, rest, burst. In a burst the thing acts, the ground changes, the next thing arrives. In a rest one line is read |
@@ -24,21 +24,23 @@ with this product, or what it does for them? A beautiful section that could adve
 
 ## What carries it
 
-**Flat drawn things, moved by motion design.** The film is 2D: it is finished, and good, before anything in it has depth, and every computer that can run a browser can draw it. 3D is an extra. We went through 80 recent launch films that did well, twelve frames of each. In 52 of them type, the interface and flat or drawn graphics carry the film.
+**The product, moved by motion design.** The film is finished, and good, before anything in it is rendered in 3D, and every computer that can run a browser can draw it. We went through 80 recent launch films that did well, twelve frames of each. In 52 of them type, the interface and flat graphics carry the film.
 Photographs or footage carry 24, and in about half of those they show the product or what it makes. A rendered object carries 4. (Counted by eye.)
 
 | | How much | When |
 | --- | --- | --- |
-| The [brand kit's](brand.md) subject and cast, the product's own screen, letters, light, colour | The film | Always. [What can act](parts.md#what-can-act) |
-| A photograph | None, or one or two places | It is the product, what the product makes, or the one real thing the idea is about. A film about the hours of a day may be made of skies |
+| The [product's own](brand.md) control, screens, results and mark, with letters and colour | The film | Always. [What can act](parts.md#what-can-act) |
+| A photograph | As many as the idea needs, often none | It is the product, what the product makes, or the real thing the idea is about: food, a place, a shoe, a sky. Cut out and moving, never a full-screen picture that sits there |
+| A drawn character or scene | None | Only when the brand already has that character |
 | Depth in the drawing | None, or one or two moments of a second or two | The flat picture itself opens: a door swings out of it, the street tips back. [Plain arithmetic](parts.md#a-moment-of-depth), so it needs no graphics card |
-| A render | None, or a second or two, and only if this computer can make it | It lets something move in a way flat cannot, it is lit and textured, and the frame is better for it than without |
+| A render | None, or a few seconds, and only if this computer can make it | It lets something move in a way flat cannot, it is lit and textured, and the frame is better for it than without |
 
 - **The test for the last three:** take it out. If the film still says the same, it was decoration, and it stays out. A stock picture of a desk, a city or a server room fails this every time.
 - **Never fetch a picture because a frame looks empty.** Make the thing larger, give it a move, or let the ground be empty on purpose.
 - **Flat is not plain.** It has depth from size, overlap, light and shadow, a camera that lands, a colour that arrives with a reason. It fails when nothing on it can be named.
-- **Less photography does not mean fewer pictures.** The flat films we studied are full of things to look at: a drawn creature, a real app with real content, a crowd of small pictures, a sky, icons with a
-  surface. Take those away and put rectangles in their place, and the same moves look like a wireframe.
+- **Flat films are full of things to look at:** a real app with real content, one control as large as the frame, a crowd of small pictures, words that act, a photograph that a letter turned into. Take those away and put
+  rectangles in their place, and the same moves look like a wireframe.
+- **Would the film work with a rival's name on it?** Then the picture came from the category, not from the product.
 
 ## In numbers
 
@@ -78,17 +80,16 @@ Stop the film wherever it rests. That frame is a picture somebody would keep.
 - **One leader:** the largest or the brightest thing, and the eye goes there first. What supports it is clearly smaller.
 - **Clear ground round it.** The words have a side of their own, never a busy part of the picture.
 - **Things line up.** The line and the thing share an edge, a centre or a baseline, and the margins agree.
-- **No plain shapes standing in for things.** An empty rectangle, a white panel, a card with grey bars, a row of plain discs, a chart of plain bars, a rule across the frame: each is a hole where a drawing
-  belongs. So is a sentence in a box. Put the real part of the product there with real content, the thing from the kit's [cast](brand.md#what-goes-in-it), or bare ground. A line stays when something stands on it, hangs from it or pulls it.
+- **No plain shapes standing in for things.** An empty rectangle, a white panel, a card with grey bars, a row of plain discs, a chart of plain bars, a rule across the frame: each is a hole where a picture
+  belongs. So is a sentence in a box. Put the real part of the product there with real content, one of [the things](brand.md#what-goes-in-it), or bare ground. A line stays when something stands on it, hangs from it or pulls it.
 - **No stock devices.** No stamps, stickers or labels at a tilt, no run of full-screen numbers, no three screens in a row, no glow behind everything.
 - **The next rest is built differently:** left, centred, very close, filling the frame.
 
 ## Depth
 
-The core is flat, and it looks flat: clean shapes that overlap, one in front of another. Shading, hatching and soft shadows on everything make a 2D film read as a 3D one, so leave them off unless the kit's way of drawing
-is made of them. Because the rest is flat, one second where the picture [tips back or opens](parts.md#a-moment-of-depth) is a surprise. Two of those in a film are plenty, and the film says the same without them.
+The core is flat, and it looks flat: clean shapes that overlap, one in front of another. Shading, hatching and soft shadows on everything make a 2D film read as a 3D one, so leave them off. Because the rest is flat, one second where the picture [tips back or opens](parts.md#a-moment-of-depth) is a surprise. Two of those in a film are plenty, and the film says the same without them.
 
-Rendered 3D comes after that and is never needed: many computers cannot make it. Plan no shot that only works with one. It is never the subject for more than about four seconds in a row, and never a plain-coloured
+Rendered 3D comes after that and is never needed: many computers cannot make it, and `npm run doctor` says whether this one can. Plan no shot that only works with one: build the flat version first, and let a render replace it. It is never the subject for more than about four seconds in a row, and never a plain-coloured
 shape. If a section starts to look like an advertisement for the 3D itself, replace it.
 
 The product's own screen is filmed like a thing: very close, one action, the control large enough to press with a thumb. A whole

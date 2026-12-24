@@ -3,11 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, blenderOk, cli, die, findBlender, pickFilm, rel, run} from './lib.mjs';
+import {canRender3d, readMachine} from './machine.mjs';
 import {scan} from './scan.mjs';
 
 const {values: o, positionals} = cli(
   `
-npm run 3d -- [film] [shot...] [--still N] [--frames a-b] [--samples N] [--hi] [--quick] [--dry-run]
+npm run 3d -- [film] [shot...] [--still N] [--frames a-b] [--samples N] [--hi] [--quick] [--anyway] [--dry-run]
 
 Runs films/<film>/blender/<shot>.py in Blender (headless) for every shot named, or for every shot script in that folder
 when none is named, then packs the frames into public/<film>/3d/ with tools/blender/pack.mjs.
@@ -17,11 +18,12 @@ when none is named, then packs the frames into public/<film>/3d/ with tools/blen
   --samples N   samples per pixel (fewer is faster and noisier)
   --hi        the 4K60 render: twice the size, a frame at every half, into <shot>-4k60 (slow; do it last)
   --quick     a look, not a render: half size, few samples
+  --anyway    render on a computer that npm run doctor calls too small for it
   --dry-run   print the commands and stop
 
 Blender 4.2 or newer is found on PATH, in the BLENDER variable, or in the usual install places.
 `,
-  {still: {type: 'string'}, frames: {type: 'string'}, samples: {type: 'string'}, hi: {type: 'boolean'}, quick: {type: 'boolean'}, 'dry-run': {type: 'boolean'}},
+  {still: {type: 'string'}, frames: {type: 'string'}, samples: {type: 'string'}, hi: {type: 'boolean'}, quick: {type: 'boolean'}, anyway: {type: 'boolean'}, 'dry-run': {type: 'boolean'}},
 );
 const {film, rest} = pickFilm(positionals);
 const dir = path.join(ROOT, 'films', film, 'blender');
@@ -34,6 +36,9 @@ for (const s of shots) if (!all.includes(s)) die(`There is no shot script films/
 const blender = findBlender();
 if (!blender && !o['dry-run']) die('Blender is not installed (or not on your PATH). Install 4.2 or newer from https://www.blender.org/download/, or set BLENDER to its path.');
 if (blender && !blenderOk(blender.version)) die(`Blender ${blender.version.text} is too old: the shots need 4.2 or newer.`);
+
+const could = canRender3d(readMachine());
+if (!could.ok && !o['dry-run'] && !o.anyway) die(`Rendered 3D is an extra, and this computer is too small for it: ${could.why}. Make the shot flat (docs/parts.md); the film loses nothing. --anyway renders it here, slowly.`);
 
 if (o.still !== undefined && shots.length !== 1) die('--still needs one shot: npm run 3d -- <film> <shot> --still <frame>.');
 const samples = o.samples ?? (o.quick ? '24' : undefined);

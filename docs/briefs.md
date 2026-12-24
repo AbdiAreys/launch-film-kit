@@ -27,7 +27,7 @@ Hard rules:
 - No AI video, and no faces: not generated, and not strangers from a photo site (docs/06-photos.md).
 - No crossfades, no bare cuts. Every join is a movement, on the beat grid in timing.ts.
 - The look is the one brief.md names: docs/tech.md for tech, strong grounds for colour.
-- Things move, sentences stand. One thing leads each frame, nothing covers the words, no plain boxes: docs/level.md is the standard.
+- Things move, sentences stand. One thing leads each frame, nothing covers the words, no plain boxes, no invented characters: the product is in the picture. docs/level.md is the standard.
 - Every transition, type move, camera move and sound comes from the plan in brief.md, docs/parts.md or docs/chains.md.
 - No real brands, logos or domains unless brief.md lists them. Invented names only.
 - Never print, copy or commit an API key. Keys come from environment variables. Check the one you need is set, without
@@ -43,7 +43,7 @@ Report back in under 300 words: what you made (paths), what is missing or uncert
 
 ## 3D builder
 
-Only when the plan has a render that passes [the test](level.md#what-carries-it). Most films have no such builder.
+Only when `npm run doctor` says rendered 3D is possible, the owner wants it, and it passes [the test](level.md#what-carries-it). Most films have no such builder.
 
 ```
 <shared block; your folders: films/<id>/blender/, out/3d/<id>/, public/<id>/3d/>
@@ -87,7 +87,8 @@ Deliver: the finished files, one alternate per role, and for each photo a credit
 ```
 <shared block; your folders: films/<id>/theme.ts, kit.tsx, Film.tsx, index.ts, shots/, ui/, public/<id>/textures/>
 
-Build the whole film in Remotion from brief.md. Read docs/level.md, docs/parts.md and docs/04-picture-remotion.md, and films/press/shots/ to learn how it is made (never its look).
+Build the whole film in Remotion from brief.md. Read docs/level.md, docs/parts.md and docs/04-picture-remotion.md, and films/press/shots/Font.tsx and Climb.tsx: match how they move, never their look.
+The film starts as the acts of src/engine/acts/ and product.tsx. Fill product.tsx first, then change the acts for this product.
 You own theme.ts (palette <hex list>, fonts already in fonts.json, loaded with filmFonts), Film.tsx (one component
 per shot id in timing.ts) and shots/. Take every key frame from T.<shot>.events. Measure text only with useWidths.
 Use the product's real UI where it exists (<paths to UI components and CSS>) with invented data, in ui/. Declare the UI
@@ -142,7 +143,7 @@ earlier reviews.
    placeholder, an ending that does not match its plan.
 4. Every stretch where the film waits, every sentence that does not stand still long enough to read, every plain box, every join that is a bare cut or pops, every frame where something covers the
    words, and every section that could advertise a different product.
-5. What reads as AI-made, generic, or copied from one reference.
+5. What reads as AI-made, generic, or copied from one reference, and what looks like the kit's starter film or films/press.
 6. The three changes that would raise the score most.
 Under 600 words. Facts with timestamps. No compliments.
 ```

@@ -31,8 +31,8 @@ one conversation plus a machine check. Do it first.
    **The look:** tech or colour? Software, AI, developer tools and hardware start from [tech](tech.md): dark or white, one signal colour. Do not make a serious product bright by habit.
 7. **Hard rules.** No AI video. No faces, generated or from a photo site. Real brands allowed or not. Words they hate.
 8. **The machine.** Can you use it fully, and when? Are games or other GPU programs running? Is it on mains power?
-9. **3D.** A flat film is a complete film, and the default. Rendered 3D is worth it when it lets a real thing move in a way it otherwise
-   could not, for a second or two: ask, and write the answer in `brief.md`.
+9. **3D.** Ask only when `npm run doctor` says rendered 3D is possible here. A flat film is a complete film, and the default. A render is worth it when it lets a real thing move in a way it otherwise
+   could not, for a few seconds: write the answer in `brief.md`. On any other computer, do not bring it up.
 
 ### 2. Write the truth files
 

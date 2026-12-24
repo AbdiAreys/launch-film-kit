@@ -63,7 +63,12 @@ where the idea is one, and never simulate ([worlds](worlds.md)).
 **Then photographs went, and boxes came back.** The owner found the stock pictures generic and the renders too central, so the guides pushed both aside and named what is left: type, lines, shapes, light. Two
 films followed that to the letter. Their motion was called incredible and their sound beautiful, and the picture was "plain lines, plain boxes with text": cards with grey bars, rows of discs, a chart, a hand made of
 five strips. In their richest frames they held 21 and 26 colours, where the middle studied film holds 89. A key picture of "one large disc" had passed every gate. Rule: when a way of making pictures is taken
-away, something drawn takes its place. The [brand kit](brand.md) is drawn before the first shot, and every place has something from it.
+away, something takes its place.
+
+**What took their place was a cartoon.** The next guide asked for a drawn subject, "a creature, a tool, a plant", with a drawing for every noun, before any shot. Three test films for real companies then came back as illustrated
+scenes: a robot, a street, a page of paper. The owner disliked all three: "launch vids, with product central, while telling a story". In 69 studied films an illustrated scene was the main thing in five, and the product in 38. Meanwhile the film the owner
+called great was the first one, whose rules had been written over. Rules: the picture comes from [the product itself](brand.md), its control, its screens, what it makes. A drawn character is there only if the brand has one. And
+when a film is right, new rules may add to what made it, never replace it.
 
 **The film the owner was proud of was the one that took longest to dress.** Twenty-four skies were found, graded into one day and given a font from each city before
 any shot was built. The owner asked for that from every film: gather, take care, and let the brand be felt. Rule: the first still comes first and gets the most time;

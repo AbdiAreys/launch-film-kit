@@ -7,7 +7,7 @@ Every link in the chain stands somewhere. For software, AI and hardware start fr
 1. **Flat, and full.** One strong ground, one thing on it that acts, one light. Shapes with an edge somebody drew on purpose, a pattern that means something, letters as large as the frame.
    Most places in most films are this. The [cast](parts.md#what-can-act) is the same as in a tech film; the grounds are stronger.
 2. **The real product,** captured large (`npm run capture`), or built as a component so its parts can move on their own.
-3. **A drawing,** in one hand all the way through: one line weight, two or three inks. Draw a thing the way its own craft draws it: music as real notation, a route as a real map.
+3. **A drawing** of a thing the product is about, never a scene and never a character: one line weight, two or three inks. Draw a thing the way its own craft draws it: music as real notation, a route as a real map.
 4. **A photograph,** when it passes [the test](level.md#what-carries-it): the product, what the product makes, or the one real thing the idea is about. Cut out
    (`tools/photos/cutout.py`), it becomes two or three planes, and lettering can stand between them.
 5. **A render,** last, for a second or two: a real picture wrapped on a shape that turns, or a scanned surface ([Poly Haven](https://polyhaven.com), free, `python tools/blender/polyhaven.py <folder> <id>`).

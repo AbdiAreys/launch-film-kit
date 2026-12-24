@@ -5,7 +5,8 @@
 
 What to render, how to light it and what makes it look real is in [worlds](worlds.md). This page is the harness.
 
-Most films need no 3D: [motion design carries them](level.md#what-carries-it). Blender is for a second or two in which a real thing turns, opens or is flown through. It costs
+Rendered 3D is an extra. `npm run doctor` says whether this computer should be asked for it, and `npm run 3d` refuses on one that is too small. Build the flat version of the shot first: the film ships with that if the render never
+comes. Most films need no 3D: [motion design carries them](level.md#what-carries-it). Blender is for a second or two in which a real thing turns, opens or is flown through. It costs
 nothing and runs headless. Each shot is one Python script on a shared harness. It renders a PNG sequence that
 Remotion plays, plus a JSON side file of pixel positions that Remotion pins overlays to.
 

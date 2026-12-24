@@ -5,7 +5,7 @@ For developer tools, AI, infrastructure, apps for work and hardware. `**Look:** 
 
 We measured twelve launches of this kind. In the middle one, strong colour fills **3%** of the picture. Bright grounds are the quickest way to make a serious product look
 like a snack. Everything else in [the level](level.md) still holds: moving on frame 1, clear by second 2, no bare cuts. This page is a place to start, never a
-house style: your [key picture](brand.md) decides the material, the light and the shape.
+house style: your [product](brand.md) decides the ground, the light and the shape.
 
 ## What it is made of
 
@@ -15,8 +15,8 @@ house style: your [key picture](brand.md) decides the material, the light and th
 3. **The real screen, filmed like an object.** So close that letters are as tall as a hand, at an angle, sharp where something happens and falling into the dark at the edges
    ([`Filmed`](../src/engine/tech.tsx)). The camera flies from one real thing on it to the next and lands. One action at a time. Never the whole window, flat, in the middle.
    **No screen to show? Do not invent apps.** Made-up windows are white boxes with words in them. (One exception: a product that works on somebody's app needs an app to work on. Draw one, whole enough to use, and keep to it.) Show what the product acts on, or the person's thing that changes: the message, the waveform, the row, the number.
-4. **A subject, drawn.** Dark and quiet is not empty. The subject of the [brand kit](brand.md) lives here as it does anywhere: lit from one side, drawn in the kit's own hand, doing the product's work. A tech film made of
-   discs, bars and cards is a diagram.
+4. **One real part, very large.** Dark and quiet is not empty. The control from the [brand kit](brand.md), a key, a field, a switch, fills most of the frame and does its work there. A tech film made of
+   discs, bars and cards is a diagram, and one with an invented creature in it is a cartoon.
 5. **One gesture that is the product.** What does it do to a thing: sort it, catch it, split it, wake it, undo it? Draw that as a move, once, large, and let it come back in every place. It is
    worth more than any picture of an office or a server room. [What can act](parts.md#what-can-act) has the cast.
 6. **Exact type, not thick type.** One neutral sans or one mono with a character of its own ([the skill](../.agents/skills/set-film-type/SKILL.md)), set on a grid you can feel. Use its
