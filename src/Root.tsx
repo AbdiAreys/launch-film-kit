@@ -32,7 +32,6 @@ const sketchSets = foundSketches.keys().map((k) => {
 
 // Every films/<name>/explore/boards/index.ts becomes one composition per board of the brand exploration: <name>-board-A-key.
 const foundBoards = require.context('../films', true, /^\.\/[^/]+\/explore\/boards\/index\.ts$/);
-const boardSets = foundBoards.keys().map((k) => ({film: k.split('/')[1], boards: foundBoards(k).default as Board[]}));
 
 /** The film at 60 fps, natively (no frame blending, no interpolation): frame k shows the 30 fps time k / 2, so every cut
  * lands on an even frame. Freeze hands the half-frame time to the whole film (springs and ramps take it as it is,
@@ -82,6 +81,7 @@ const withWords = (Film: React.FC): React.FC<FilmProps> => {
   return Worded;
 };
 const worded = new Map(films.map((m) => [m.id, withWords(m.Film)]));
+const boardSets = foundBoards.keys().map((k) => ({film: k.split('/')[1], boards: (foundBoards(k).default as Board[]).map((b) => ({...b, component: withWords(b.component)}))}));
 const sixty = new Map(films.map((m) => [m.id, at60(m.Film)]));
 
 export const Root: React.FC = () => (
@@ -119,7 +119,7 @@ export const Root: React.FC = () => (
     {boardSets.map((set) => (
       <Folder key={`board-${set.film}`} name={`${set.film}-explore`}>
         {set.boards.map((b) => (
-          <Composition key={b.id} id={safeId(`${set.film}-board-${b.id}`)} component={b.component} durationInFrames={b.frames ?? 1} fps={FPS} width={1920} height={1080} />
+          <Composition key={b.id} id={safeId(`${set.film}-board-${b.id}`)} component={b.component} defaultProps={{wordless: false}} durationInFrames={b.frames ?? 1} fps={FPS} width={1920} height={1080} />
         ))}
       </Folder>
     ))}

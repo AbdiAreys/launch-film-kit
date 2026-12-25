@@ -14,7 +14,7 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 
 ## What to read, and when
 
-Watch or lay out the standard first: `npm run demo -- press`, or `docs/media/press.jpg` and `npm run motion -- press` when you see only stills. **Before the questions and the directions:** [the start](../../../docs/start.md), [the directions](../../../docs/directions.md), [taste](../../../docs/taste.md), [the product in use](../../../docs/placement.md), [native](../../../docs/native.md) and [the brand kit](../../../docs/brand.md).
+Watch or lay out the standard first: `npm run demo -- press`, or `docs/media/press.jpg` and `npm run motion -- press` when you see only stills. **Before the questions and the directions:** [the start](../../../docs/start.md), [the directions](../../../docs/directions.md), [taste](../../../docs/taste.md), [the product in use](../../../docs/placement.md), [native](../../../docs/native.md), [balance](../../../docs/balance.md) and [the brand kit](../../../docs/brand.md).
 **After the pick:** [the level](../../../docs/level.md), [chains](../../../docs/chains.md), and the page of your look
 ([tech](../../../docs/tech.md), [collage](../../../docs/collage.md), or [worlds](../../../docs/worlds.md) for the colour look). [Parts](../../../docs/parts.md) when you build. The press film and [the examples](../../../docs/examples.md) are the standard: put your
 frames next to theirs (`npm run examples -- --beside <film>`) before you show anything to anybody. Open the rest when you get there:
@@ -42,9 +42,10 @@ Never build inside a plugin's cache.
 **First, the questions.** `npm run ask -- <film> --name "Product"` prints them. Send them in one message with your own guess beside each, and wait. Then [the exploration](../../../docs/start.md#3-explore): three directions, three boards each, and the person picks from pictures.
 Only when they told you to run without them do you pick alone, and you say so.
 
-The starter film from `npm run new` is a whole film at the level: joins, type, sound and an end. Choose its shape from the product: `--shape screen` for software people look at, `words` for a model, an API or a service with nothing
-to look at, `things` for what people eat, wear, hold or go to. Everything that is not motion is in `product.tsx`, and all of it goes: the name, the words, the control, the screens, the things, the colours, the fonts.
-Then change the acts themselves: their order, which ones are there, and at least one that is new and belongs to this product alone. If a stranger could tell that two films began from the same starter, the second is not finished.
+`npm run new` starts the film as [the boards they approved](../../../docs/start.md#5-the-slate): their code, playing in time, with a score. Take that apart into one place with one camera, and take every colour, letter and line from its `LOOK`. To see how a whole film moves, make a scratch one:
+`npm run new -- zz-look --shape screen` (software people look at), `words` (a model, an API, a service with nothing to look at) or `things` (what people eat, wear, hold). Take an act from it when it fits. If a stranger could tell that two films began from the same starter, the second is not finished.
+
+**It gets good in rounds.** `npm run round -- <film> --words "what they said"` keeps the version they saw and every point they made. After the next render, `npm run round -- <film>` shows what was approved, the last version and this one together ([what they said, and what they meant](../../../docs/08-review-loop.md#what-they-said-and-what-they-meant)).
 
 While you wait, gather the kit and look for footage. Do not build a shot.
 
@@ -124,13 +125,13 @@ and send the boards and your choices with the film. Spending money and publishin
    and it goes in only when `npm run doctor` says this computer can make it and the owner wants it. Never a plain-coloured 3D shape. No AI video, no founder to camera, no generated people, and [no stranger shown as a customer](../../../docs/06-photos.md#people).
 5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred. **Build on moves that work:** [the ways](../../../docs/chains.md#ways-one-thing-becomes-another), [how software moves](../../../docs/software.md), [the dark film's moves](../../../docs/collage.md#moves-that-real-films-use), a film you studied. What is new is what they are done to. No picture bounces when it is swapped.
 6. **Things move, sentences stand.** One thing moves, for a reason, and lands: the product did something, or this carries us to what is next. Then the line beside it
-   stands whole and still while it is read. At rest the frame is a [composed picture](../../../docs/level.md#the-frame-at-rest).
+   stands whole and still while it is read. At rest the frame is a [composed picture](../../../docs/level.md#the-frame-at-rest): the thing off the middle and [something that answers it](../../../docs/balance.md).
 7. **The look belongs to this company.** `brief.md` names [tech](../../../docs/tech.md), [collage](../../../docs/collage.md) or colour, never bright by habit, and the key picture. Its material, its light and its
    shape are in every place, up to the mark.
 
 **The words**
 
-8. **Native: nothing is pasted on.** [Words, screens, the mark and footage](../../../docs/native.md) stand in the place, under its camera and its light. No screen stuck on a picture, no mascot cut out and laid on top, no one filter over everything. Words are small, in a normal face at a medium weight.
+8. **Native: nothing is pasted on.** [Words, screens, the mark and footage](../../../docs/native.md) stand in the place, under its camera and its light. The product's [screen gives way to the film](../../../docs/software.md#the-screen-gives-way-to-the-film): its words and its job stay, its material, size and layout are the scene's. No screen stuck on a picture, no mascot cut out and laid on top, no one filter over everything. Words are small, in a normal face at a medium weight.
 9. One short sentence for each thing, as a person says it ([the words](../../../docs/chains.md#the-words)). They arrive through `src/engine/type.tsx` or a helper
    of the film's own. Nothing ever covers a line that is being read. The brand's own typeface comes first; without one, a normal sans that fits the product. Quiet by default, never bold by habit. A film made of words uses
    [a range](../set-film-type/SKILL.md#range).

@@ -10,6 +10,7 @@ top. One orange filter on everything, to hide that none of it matched. This page
 - **Every word stands on, in or behind something in the shot:** the horizon, the edge of a table, a row of the product, the rim of a moon, the side of a building.
 - **It shares the shot.** The same camera, the same perspective, the same light and grain, the same blur when the camera moves. In code: the words are inside the world that the camera moves, and inside its shutter, never on a layer above it.
 - **It comes from there too.** It rises out of the edge it stands on, is uncovered by the thing that passes, lights up as the lamp does. It does not fade in over the picture.
+- **Beside the thing, not over the middle:** [where words sit](balance.md).
 - **Small.** 50 to 90 px at 1080 lines for most of what is said. A word that belongs is read at that size, and it leaves the picture whole. Large letters are an [event](../.agents/skills/set-film-type/SKILL.md#size).
 - **A normal face at a medium weight,** unless the brand has its own: [the skill](../.agents/skills/set-film-type/SKILL.md).
 
@@ -22,6 +23,7 @@ The screen is the hardest thing to make belong, and the first thing people see i
 - **Never stick a screen on footage.** Not on a found television, not on a photographed laptop, not floating in front of a landscape. The angle, the light and the grain never match, and everybody sees it.
 - **Build it from what is already there.** The line that was the horizon becomes the line between two rows. The moon becomes the dot of the first item. The words that stood in the landscape are the headline when the camera arrives. Then nothing has to be put on.
 - **Or go into it.** The camera falls into the thing and the screen is the new place, filling the frame, with its own ground.
+- **Let it give way.** What it says is fixed, what it is made of is the film's: [the parts, laid out again](software.md#the-screen-gives-way-to-the-film) in the material and the light of the place.
 - **Design it as if it ships tomorrow.** Real content, the brand's own spacing and letters, one clear thing to look at, nothing grey standing in. In a dark film it is the dark version of the product, even if you have to design that one. A plain card with a title and three
   lines is the default of every template: if you would not put it in the product, do not put it in the film.
 - **Few parts, each alive:** something is read, chosen, changed or closed while we look.

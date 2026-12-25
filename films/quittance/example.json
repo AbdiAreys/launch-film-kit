@@ -8,9 +8,9 @@
   "learn": [
     "One material can be the whole film: the same 84 threads are the payments, the rules of the table and the seal, and `layAt` in Film.tsx only says where they are (frames 0 to 300).",
     "One coloured thread is followed from the first frame to the last, and it has a new job each time: a record to read, a line to stand on, the outline of a key, the missing payment, the tail of the letter Q (Film.tsx: `taut`, `looped`, `lost`, `tail`).",
-    "A button need not lie on the picture: `looped` takes the thread once round the words, and when the key is pressed that outline becomes the edge of the next ground (frames 88 to 123).",
+    "A button need not lie on the picture: `looped` takes the thread once round the words, and when the key is pressed that outline becomes the edge of the next ground (frames 85 to 123).",
     "The table is not a screen that arrives. The threads lie down as its rules, thick where many payments belong to one invoice, and the words are written on them (frames 109 to 141).",
-    "Room for a sentence comes from `split` in src/engine/lines.ts: the crowd goes to both sides of the frame, so there is no box round the words (frames 33 to 85)."
+    "Room for a sentence comes from `split` in src/engine/lines.ts: the crowd goes to both sides of the frame, so there is no box round the words. They stay at the left, and what they lead to is drawn out of the same thread at the right, where the table will be (frames 33 to 123)."
   ],
   "own": [
     "84 threads that become a ledger.",

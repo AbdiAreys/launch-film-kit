@@ -43,3 +43,24 @@ test('people: the photos this kit ships show none', {skip: !which('uv') && 'need
   assert.ok(photos.length > 20);
   assert.deepEqual(facesIn(photos), {checked: true, hits: []});
 });
+
+test('icons: only sets that ask for no more than a credit, no company marks, and the outline is read out', async () => {
+  const {parts, results} = await import('../tools/icons.mjs');
+  const set = (name, spdx, category = 'UI 24px') => ({name, category, author: {name: 'A Person', url: 'https://example.com'}, license: {spdx}});
+  const found = results({icons: ['a:bell', 'b:bell', 'c:bell'], collections: {a: set('Good', 'MIT'), b: set('Shared', 'CC-BY-SA-4.0'), c: set('Brand Logos', 'CC0-1.0', 'Logos')}});
+  assert.deepEqual(found.map((r) => r.icon), ['a:bell']);
+  assert.deepEqual(parts('<svg viewBox="0 0 24 24"><g stroke-width="1.5"><path fill="none" d="M0 0h4"/><path id="x" d="M1 1h2"/></g></svg>'), {box: [0, 0, 24, 24], paths: ['M0 0h4', 'M1 1h2'], stroke: 1.5});
+  assert.equal(pick.material(['felt', {name: 'Felt', authors: {'A Person': 'All'}, max_resolution: [8192, 8192]}]).license, 'CC0');
+});
+
+test('two more museums: only what they mark as free, with the maker and the large picture', () => {
+  const media = (access) => ({id: 'x1', title: 'Whale', content: {descriptiveNonRepeating: {data_source: 'A museum', record_link: 'https://e/1', online_media: {media: [{type: 'Images', usage: {access}, content: 'https://i/1', resources: [{label: 'High-resolution JPEG', url: 'https://i/1.jpg', width: 5000, height: 4000}]}]}}}});
+  assert.equal(pick.smithsonian(media('Usage conditions apply')), null);
+  assert.deepEqual([pick.smithsonian(media('CC0')).urls.raw, pick.smithsonian(media('CC0')).width], ['https://i/1.jpg', 5000]);
+  const work = {id: 'https://id/2001', identified_by: [{type: 'Identifier', content: 'RP-1'}, {type: 'Name', content: 'The sea'}], produced_by: {part: [{carried_out_by: [{notation: [{'@language': 'en', '@value': 'A. Painter'}]}]}]}};
+  const file = {access_point: [{id: 'https://iiif/a/full/max/0/default.jpg'}]};
+  const seen = (right) => ({subject_to: [{classified_as: [{id: right}]}]});
+  const free = pick.rijks({work, file, seen: seen('https://creativecommons.org/publicdomain/mark/1.0/')});
+  assert.deepEqual([free.user.name, free.alt_description, free.urls.small], ['A. Painter', 'The sea', 'https://iiif/a/full/640,/0/default.jpg']);
+  assert.equal(pick.rijks({work, file, seen: seen('https://rightsstatements.org/InC')}), null);
+});

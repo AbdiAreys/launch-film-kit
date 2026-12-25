@@ -101,7 +101,7 @@ export const rough = (f: number) => {
 /** The eye: over the bar, looking straight down. `x` and `y` are measured from the bar, `h` is metres above the street. Things near it are large and quick, the street is small and slow, and this is all the depth there is. */
 export type Eye = {x: number; y: number; h: number};
 const EYES: readonly [number, number, Eye][] = [
-  [at('quick', 'kneel'), at('choose', 'read') + 14, {x: 0.078, y: -0.022, h: 1.318}],
+  [at('quick', 'kneel'), at('choose', 'read') + 14, {x: 0.078, y: -0.022, h: 1.246}],
   [at('quiet', 'rise'), at('quiet', 'risen'), {x: -0.075, y: -0.26, h: 1.86}],
   [at('home', 'slabs'), at('home', 'stop') + 4, {x: -0.069, y: -0.1, h: 1.5}],
 ];

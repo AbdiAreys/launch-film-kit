@@ -17,6 +17,7 @@ The line above is the film nine agents out of ten would make for this product, w
 - **Ground:** 
 - **Type:** 
 - **Colour:** 
+- **Balance:** 
 - **Made of:** 
 - **Moves by:** 
 - **Sound:** 
@@ -33,6 +34,7 @@ The line above is the film nine agents out of ten would make for this product, w
 - **Ground:** 
 - **Type:** 
 - **Colour:** 
+- **Balance:** 
 - **Made of:** 
 - **Moves by:** 
 - **Sound:** 
@@ -49,6 +51,7 @@ The line above is the film nine agents out of ten would make for this product, w
 - **Ground:** 
 - **Type:** 
 - **Colour:** 
+- **Balance:** 
 - **Made of:** 
 - **Moves by:** 
 - **Sound:** 

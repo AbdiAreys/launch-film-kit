@@ -1,0 +1,93 @@
+{
+ "about": "Paper and one pencil. Nothing in this film clicks: a change is a sheet that folds, slides or turns.",
+ "bed": {
+  "lufs": -15
+ },
+ "cues": [
+  {
+   "on": "cut.strike",
+   "play": "pencil",
+   "level": -20,
+   "pan": -0.1,
+   "class": "secondary",
+   "room": -16
+  },
+  {
+   "on": "cut.sorry",
+   "play": "scribble",
+   "level": -24,
+   "pan": 0.2,
+   "class": "secondary",
+   "room": -17
+  },
+  {
+   "on": "one.fold",
+   "play": "fan",
+   "level": -20,
+   "pan": 0.1,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": "one.shut",
+   "play": "shut",
+   "level": -6,
+   "pan": -0.1,
+   "class": "hero",
+   "room": -12
+  },
+  {
+   "on": "all.spread",
+   "play": "fans",
+   "level": -20,
+   "class": "secondary",
+   "room": -13
+  },
+  {
+   "on": "score.lift",
+   "play": "lift",
+   "level": -17,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": "score.land",
+   "play": "set",
+   "level": -7,
+   "class": "hero",
+   "room": -11
+  },
+  {
+   "on": "stage.deal",
+   "play": "leave",
+   "level": -40,
+   "class": "secondary",
+   "room": -11
+  },
+  {
+   "on": "turn.page",
+   "play": "pages",
+   "level": -6,
+   "class": "hero",
+   "room": -9
+  }
+ ],
+ "silent": {
+  "cut.line": "a line arriving is one idea: the music carries it",
+  "cut.land": "the pencil's own sound ends here",
+  "cut.leave": "as cut.line",
+  "cut.pull": "the camera makes no sound",
+  "one.gap": "the paper that shuts a frame earlier is heard",
+  "one.line": "as cut.line",
+  "one.leave": "as cut.line",
+  "one.close": "the next sound is the pencil going on, a beat later",
+  "all.done": "the last of the folds is quiet, as a job that is over",
+  "score.ride": "the camera makes no sound",
+  "score.bars": "the same moment as score.land",
+  "stage.landed": "29 landings on 24 frames would be rain: the leaving is heard and the arriving is the silence",
+  "stage.line": "as cut.line",
+  "turn.over": "the tail of the pages",
+  "turn.dive": "the camera makes no sound",
+  "name.sing.*": "the notes are the score's own: each is played on the frame it is inked"
+ }
+}

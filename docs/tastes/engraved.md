@@ -26,10 +26,24 @@ It is for things that are counted, moved or matched. It is not dark tech: no scr
 | --- | --- |
 | **Picture** | 40 to 120 lines and four states at most: loose, laid in rows, engraved into a picture, wound into a seal. The join from one state to the next is the shot |
 | **Screen** | The rules of the table *are* the lines, so the interface is made of the same stuff as the film. Rows are thick or thin by what they carry. Few columns, real amounts, one row still empty |
-| **Type** | One normal sans, regular to medium, small. Capitals only as small print. A line of words gets its place because the threads part for it; the name stands on the signal thread |
+| **Type** | One normal sans, regular to medium, small. Capitals only as small print. A line of words gets its place because the threads part for it. It stands on the signal thread and to one side; the name does too |
 | **Colour** | Two grounds that disagree, one deep and one pale, each a colour and not a grey. One pair of inks for each ground. One signal colour, for one thread and the number that counts it |
 | **Motion** | Points travel along a line at slightly different times, so a change runs through the crowd like a pull on a string. Slow in, slow out, no bounce. The second ground arrives because somebody pressed a key, and the key becomes the sheet |
 | **Sound** | Strings, because they are strings: plucked, many, a little apart. One low one that nobody answers. They stop when the key goes down and come back as one chord. Effects are paper, felt and a key |
+
+## Where things stand
+
+Threads that part in the middle ask for words in the middle, and then every frame is the same frame. Measured on fourteen launch films, that is what the
+weaker ones do: their claims come up on the spot of the last one three times in four, in the best ones less than two in five.
+
+- **Words left, answer right, on one thread.** The sentence starts 0.1 from the left edge and stays. What it leads to, a key, a total, a hand, is on the same
+  thread at the right. The eye runs along the thread, so nothing has to appear.
+- **The next picture stands where the last one ended.** The sheet runs out from the key, so put the key where the table will be.
+- **The crowd is a weight.** Eighty threads coming together are heavy. Lay the table on the other side of them, with the rules running out to the edge of the page.
+- **Three pictures, three places.** Sentence left, table right, seal left with the name on its tail. If the middle of all three is the middle of the frame, move one.
+- **Letters in the table are 0.03 of the height or more**, about 46 px. If seven rows do not fit, show five.
+- **The screen is made here, not pasted.** Its ground is the film's ground, its rules are the threads, its corner is the corner of the key, its letters are the
+  film's letters. Order, names, sums and what the button says stay as they are in the product.
 
 ## Where it suits, and where it does not
 
@@ -96,7 +110,13 @@ From frame-by-frame notes on launch films.
 | One line with several jobs | A film for a voice product: the same line was a sound, an edge and a route |
 | The ground changes because something happened | A film for a tool that watches for errors: the light reversed at the turn |
 | What is put down stays | A film for an office tool with a character in it |
+| Words to one side, and the answer on the far one | The best of them: the empty part has a side for 0.39 of the time, against 0.13 in the weakest |
 | Keep a colour to one meaning | The gap: hardly any of the films kept their own colour rule to the end |
 | The ground comes from the subject | Another gap: more than a third of the seconds stood on a ground that any product could have used |
 
 The small print, the parting threads and the ink that changes across the sheet are from printed money and certificates, not from a film.
+
+## The scene to start from
+
+`npm run explore -- <film> --start A=engraved` copies [a finished one](../../templates/boards/engraved.tsx): the rooms of an inn, the last one given away, and the same threads as a night sea. **Keep** the one signal thread, the bars made of threads, a column of
+the deep ground standing in the pale one, and that this column opens because the last row is full. **Change** what a row is, the case, both grounds with their inks, and the moon: put the thing your customers look forward to there, and give it the light.

@@ -15,7 +15,7 @@ An example for the kit. The product is invented, and so are its name, its addres
 ## What the film shows
 
 One payment, very close: Pell St Printers, 2,140.00, no reference. The camera goes back and it is an orange thread between 83 others. A sentence stands on
-it. The thread goes round the words "Match them", and somebody presses. The key fills with pale ink, the ink runs out over everything, and behind its
+it at the left. At the right, the same thread goes round the words "Match them", and somebody presses. The key fills with pale ink, the ink runs out over everything, and behind its
 edge the threads lie down as the rules of a ledger. One row has no thread. The hand takes the orange one there. Then every thread closes into a ring, and
 the orange one goes round them all and carries the name.
 

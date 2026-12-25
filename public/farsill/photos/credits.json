@@ -1,0 +1,62 @@
+{
+  "film": "farsill",
+  "note": "Every picture is cropped and graded. films/farsill/credits.md says how.",
+  "photos": {
+    "wall": {
+      "file": "wall.webp",
+      "source": "The Metropolitan Museum of Art",
+      "photographer": "Vilhelm Hammershøi",
+      "photo_url": "https://www.metmuseum.org/art/collection/search/441933",
+      "license": "CC0"
+    },
+    "window": {
+      "file": "window.webp",
+      "source": "The Metropolitan Museum of Art",
+      "photographer": "Vilhelm Hammershøi",
+      "photo_url": "https://www.metmuseum.org/art/collection/search/441933",
+      "license": "CC0"
+    },
+    "mirror": {
+      "file": "mirror.webp",
+      "source": "The Metropolitan Museum of Art",
+      "photographer": "Vilhelm Hammershøi",
+      "photo_url": "https://www.metmuseum.org/art/collection/search/441933",
+      "license": "CC0"
+    },
+    "moon": {
+      "file": "moon.webp",
+      "source": "NASA",
+      "photographer": "NASA/JSC, Apollo 17",
+      "photo_url": "https://images.nasa.gov/details/jsc2004e52775",
+      "license": "public domain"
+    },
+    "ridge": {
+      "file": "ridge.webp",
+      "source": "NASA",
+      "photographer": "NASA/JSC, Apollo 17",
+      "photo_url": "https://images.nasa.gov/details/jsc2004e52775",
+      "license": "public domain"
+    },
+    "earth": {
+      "file": "earth.webp",
+      "source": "NASA",
+      "photographer": "NASA/GSFC/Arizona State University",
+      "photo_url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000496",
+      "license": "public domain"
+    },
+    "far-storm": {
+      "file": "far-storm.webp",
+      "source": "Internet Archive",
+      "photographer": "NASA Johnson Space Center",
+      "photo_url": "https://archive.org/details/HurricaneFlorence180912",
+      "license": "public domain"
+    },
+    "shadow": {
+      "file": "shadow.webp",
+      "source": "made for this film",
+      "photographer": "Launch Film Kit, from the measurements of the painted window",
+      "photo_url": "https://www.metmuseum.org/art/collection/search/441933",
+      "license": "as the kit"
+    }
+  }
+}

@@ -29,6 +29,44 @@ A screen that zooms and pans is a recording. This page is for the film whose pro
 - **The colour is a verdict.** One hue says one thing (late, paid, wrong) and appears nowhere else.
 - **Real content, all of it.** Names, dates, amounts that add up, one typing mistake. We stop the film and read it, and it is right.
 
+## The screen gives way to the film
+
+The real interface was drawn for somebody with a mouse and an hour. The film has two seconds. So **the product keeps what is true, and the film decides what it is made of and how it is laid out.**
+
+| Never changed | The film's to change |
+| --- | --- |
+| What the product does, and in how many steps | Which three parts of forty are here at all |
+| Its words, names and numbers, and the order they are read in | Their size, and the room round them |
+| The mark, and the shape of the control people know it by | The surface: paper, cloth, cut card, the lit plane, the ground itself |
+| Which colour means what | The shade, so that it sits in this light. A dark film gets the dark version |
+| What a press leads to | How it gets there: the row can travel across the whole place |
+
+- **Start from the parts, not from the window.** The frame, the sidebar, the toolbar and the three dots go. What is left is a list of parts, each with one job.
+- **Each part is laid out again for the room it gets,** never enlarged. Its letters are the film's size, its line has the film's weight, its corner is the film's corner. A scaled screenshot has blurred letters and hairlines a finger thick.
+- **It is made of what is there.** On a page in low sun a row is a sheet that casts a shadow. In a field of threads it is a gap in the weave. On land it is a terrace. If you can lift the part off the picture and the picture is whole without it, it was pasted on.
+- **The change from one to the other is a move worth having.** The screen as it is, one press, and its parts walk out to where the film needs them, the touched one first. `<Pieces>` in `src/engine/Pieces.tsx` does it:
+
+```tsx
+const PARTS: Piece[] = [{id: 'row', home: {x: 1210, y: 400, w: 520, h: 64}, Draw: Row}, {id: 'send', home: {x: 1600, y: 700, w: 130, h: 48}, Draw: Send}];
+<Pieces pieces={PARTS} at={E.press} first="send" app={APP} look={LOOK} to={{row: {x: 240, y: 420, w: 1180, h: 190}}} Skin={Sheet} />
+```
+
+  Where the scene is drawn on a canvas or in one SVG, `arrange` in `src/engine/look.ts` gives the same places as plain numbers, and the scene draws the parts itself.
+
+**Five ways the good ones do it** (what stays true is the table above):
+
+| | What the film changes |
+| --- | --- |
+| **One part, taken out** | The one row, card or button at work, laid out 0.45 to 0.9 of the frame wide, its neighbours cut by the frame. The whole program is on screen once at most |
+| **One ground** | The page of the product is the ground of the film. No panel, no outline: its rows lie straight on the place, and only the edge towards the light is drawn |
+| **The colour leaves the panel** | Everything goes to ink and its second tone, one colour stays for what acts. On the press it moves from the switch to what the switch changed |
+| **The control is a thing of the film** | The thread is the button, the horizon is the slider, the ring of light is the dial. What comes out of it is the next picture |
+| **The product says the line** | The claim is typed in its field, is its empty message, is the question at the top. In words a person would type |
+
+A whole window 0.6 to 0.95 wide, floating in the middle with a margin all round, takes a third of the time in the weakest films and almost none in the best.
+
+- **Somebody who uses it every day still knows it.** Show the frame to them, or hold it beside the real screen: the same words in the same order, the same control, the same result. If it promises something the product does not do, it is wrong, however good it looks.
+
 ## Feeling, with nobody there
 
 People are seen by what they leave: 23:47 in the corner of the screen, the third version of the same sentence, eleven tabs, a cursor that starts a word and takes it back, a reminder put off twice. Then the product does its job and **the trace changes**: the tabs close, the clock is allowed to be 18:02, the light goes out. Show that second

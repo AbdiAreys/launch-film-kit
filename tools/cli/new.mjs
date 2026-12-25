@@ -1,18 +1,28 @@
-// npm run new -- <id> --shape screen|words|things [--name "Product"] [--bpm 120] [--bars 16]: makes films/<id> from templates/film.
-// The copy is a whole film that already moves the way a finished one does, made of the acts in src/engine/acts. Everything the
+// npm run new -- <id> [--shape screen|words|things] [--name "Product"] [--bpm 120] [--bars 16]: makes films/<id> from templates/film.
+// Without a shape the film starts as the boards somebody approved (films/<id>/slate). With one, the copy is a whole film that already moves the way a finished one does, made of the acts in src/engine/acts. Everything the
 // product has to bring is in one file, product.tsx, and npm run check fails while any of the made-up content is left in it.
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ROOT, cli, die, readJson, rel} from './lib.mjs';
-import {needStart} from '../start/start.mjs';
+import {needStart, startOf} from '../start/start.mjs';
+import {slateOf} from '../start/boards.mjs';
 
 const TEXT = /\.(ts|tsx|md|json|txt)$/;
 
-/** The three arrangements. `least` is the order of the shots and the fewest bars each can work in; bars beyond those go to `grow`,
+/** The four arrangements. `least` is the order of the shots and the fewest bars each can work in; bars beyond those go to `grow`,
  * one after the other, round and round. `chords` are the score's, bar by bar in each shot; `hole` is the event the score falls
  * silent before, as a shot and a beat in it (a function of the bars the shot has): it must be where the picture changes most. */
 export const SHAPES = {
+  slate: {
+    for: 'the boards that were approved, playing in time',
+    bpm: 120,
+    bars: 13,
+    least: {move: 2, use: 5, key: 2, close: 3},
+    grow: ['key', 'use', 'move', 'use', 'use', 'key', 'close', 'use', 'move', 'use'],
+    chords: {move: ['Em9', 'Cmaj', 'Em9'], use: ['C', 'G', 'Am', 'D'], key: ['Em9'], close: ['G']},
+    hole: ['use', (n) => n * 4 - 6],
+  },
   screen: {
     for: 'software with a screen',
     bpm: 120,
@@ -58,7 +68,7 @@ export const layout = (shape, bars) => {
 };
 
 /** The words that fill the template's __TOKENS__. Throws an Error with a plain sentence when the choice cannot work. */
-export const tokens = ({id, name, shape, bpm, bars}) => {
+export const tokens = ({id, name, shape, bpm, bars, move = 90}) => {
   if (!/^[a-z][a-z0-9-]{0,30}$/.test(id ?? '')) throw new Error(`"${id ?? ''}" is not a usable film name. Use lower-case letters, digits and dashes, starting with a letter (for example: northwind).`);
   const list = Object.entries(SHAPES).map(([k, s]) => `${k} (${s.for})`).join(', ');
   if (!shape) throw new Error(`Say what the product is with --shape: ${list}.`);
@@ -96,6 +106,7 @@ export const tokens = ({id, name, shape, bpm, bars}) => {
     BARS: String(bars),
     SECONDS: secondsOf(bpm, bars).toFixed(1),
     END: String(bars + 1),
+    MOVE_FRAMES: String(move),
     HOLE: place(hole),
     HOLE_AT: place(hole - 1),
     ...places,
@@ -114,7 +125,10 @@ const APART = new Set(['direction', 'blender', 'shapes', 'explore', 'kit']);
 /** Copies `templates/film` and one of its shapes from the kit into `<root>/films/<id>`. What the start of the film left there, the answered brief and
  * the fonts of the exploration, is kept. Returns the files written, relative to the film folder. */
 export const newFilm = ({root, kit = ROOT, ...choice}) => {
-  const t = tokens(choice);
+  const start = choice.shape === 'slate' ? startOf(choice.id, root) : null;
+  if (start && !start.pick) throw new Error(`Nobody has picked a direction for "${choice.id}", so there is no slate to start from. Next: npm run explore -- ${choice.id}`);
+  const slate = start && slateOf(choice.id, start.pick.picked, root);
+  const t = tokens({...choice, ...(start?.pick.move ? {move: start.pick.move} : {})});
   const from = path.join(kit, 'templates', 'film');
   const to = path.join(root, 'films', t.ID);
   if (!fs.existsSync(from)) throw new Error('templates/film is missing from this checkout.');
@@ -140,6 +154,12 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
   fs.mkdirSync(to, {recursive: true});
   copy(from, '', APART);
   copy(path.join(from, 'shapes', choice.shape), '');
+  // the approved boards, as the film's own code
+  for (const [name, text] of Object.entries(slate ?? {})) {
+    fs.mkdirSync(path.join(to, 'slate'), {recursive: true});
+    fs.writeFileSync(path.join(to, 'slate', name), text);
+    written.push(`slate/${name}`);
+  }
   // the placeholder fonts come with the kit, so a new film renders with no network
   const starter = path.join(kit, 'assets', 'fonts', 'starter');
   const fonts = path.join(root, 'public', t.ID, 'fonts');
@@ -149,6 +169,7 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
   }
   // the fonts of the exploration stay, and one called `voice`, `worker` or `detail` takes the placeholder's place
   if (Object.keys(chosen).length) fs.writeFileSync(fontsFile, `${JSON.stringify({fonts: {...readJson(fontsFile).fonts, ...chosen}}, null, 2)}\n`);
+  if (slate) return written.sort();
   // and so do the letters that stretch
   fs.copyFileSync(path.join(starter, 'letters.json'), path.join(to, 'letters.json'));
   fs.copyFileSync(path.join(starter, 'anybody-LICENSE.txt'), path.join(fonts, 'anybody-LICENSE.txt'));
@@ -159,12 +180,13 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values: o, positionals} = cli(
     `
-npm run new -- <id> --shape screen|words|things [--name "Product"] [--bpm 120] [--bars 14]
+npm run new -- <id> [--shape slate|screen|words|things] [--name "Product"] [--bpm 120] [--bars 14]
 
-Makes films/<id>: a whole film of 24 to 36 seconds that already moves like a finished one, with a score and foley, about a made-up product.
-Put the real product in: everything to replace is in films/<id>/product.tsx, marked PLACEHOLDER, and npm run check fails while a mark is left.
+Makes films/<id> from the direction somebody approved. The code of its boards is copied to films/<id>/slate, and the film plays them in time with
+a score and foley: the move, the product at work, the one picture, the name. Every shot takes its colours, letters and lines from the slate's LOOK.
+What is still to be made is marked PLACEHOLDER, and npm run check fails while a mark is left.
 
---shape   what the product is, and so how the film opens, what order it goes in and what it stands on:
+--shape   Left out, it is the slate. The others are whole films about a made-up product, to learn how one moves or to take acts from:
 ${Object.entries(SHAPES).map(([k, s]) => `            ${k.padEnd(8)}${s.for}: ${Object.keys(s.least).join(', ')}`).join('\n')}
 It works only after the start: npm run ask, then npm run explore, then a direction somebody picked (docs/start.md).
 
@@ -173,11 +195,11 @@ It works only after the start: npm run ask, then npm run explore, then a directi
 `,
     {name: {type: 'string'}, shape: {type: 'string'}, bpm: {type: 'string'}, bars: {type: 'string'}},
   );
-  if (!positionals[0]) die('Name the film: npm run new -- <id> --shape screen --name "Product"');
+  if (!positionals[0]) die('Name the film: npm run new -- <id> --name "Product"');
   needStart(positionals[0], {fresh: true});
   try {
-    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, shape: o.shape, bpm: o.bpm && Number(o.bpm), bars: o.bars && Number(o.bars)});
-    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: finish ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}, then replace what is marked PLACEHOLDER in ${rel(path.join(ROOT, 'films', positionals[0], 'product.tsx'))}. npm run studio shows the film as it is.`);
+    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, shape: o.shape ?? 'slate', bpm: o.bpm && Number(o.bpm), bars: o.bars && Number(o.bars)});
+    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: finish ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}, then work through what is marked PLACEHOLDER. npm run demo -- ${positionals[0]} shows the film as it is.`);
   } catch (e) {
     die(e.message);
   }

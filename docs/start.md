@@ -10,7 +10,7 @@ A film goes wrong in its first ten minutes, when an agent decides alone what it 
 | 3. Explore | `films/<film>/explore/EXPLORE.md` and its boards, then `npm run explore -- <film>` | Three directions, three boards each, and you have looked at all nine |
 | 4. Pick | Show `out/<film>/explore/page.html`, then `npm run explore -- <film> --pick B --words "what they said"` | They chose |
 
-Then `npm run new -- <film> --shape ...` makes the film around the brief that is already there.
+Then `npm run new -- <film>` starts the film **as the boards they approved**: [the slate](#5-the-slate).
 
 ## 1. Ask
 
@@ -45,11 +45,15 @@ In `EXPLORE.md` each says, in a line:
 | Ground | What everything stands on, and where in the product it comes from |
 | Type | The face, its weight, its size, and what the words stand on in the picture |
 | Colour | Each one with its job, and the one that is held back |
+| Balance | In the key picture: [what is heavy and where, what answers it, where it is empty and what for](balance.md#before-you-draw-a-board-say-four-things) |
 | Made of | Interface, letters, footage, paintings, light: and [where they come from](assets.md) |
 | Moves by | The one way things become other things. Name the film you studied, or the [move](chains.md#ways-one-thing-becomes-another) it is |
 | Sound | The instruments, the voice, the loudest moment |
 | Only ours | Why a rival could not run it |
 | Risk | How it fails. If nothing could go wrong, it is the average film |
+
+**Then write its look as values.** Each board file exports `LOOK` (`src/engine/look.ts`): the grounds, what the product's parts are made of here, two inks, the colour that is held back, the line and its weight, the corner, further inks by their job, the letters
+and their size. The three boards take everything from it. If the direction is picked, the whole film does.
 
 **Then draw it.** Words cannot be picked from. Every direction gets three boards in `explore/boards/`, in final type and final materials, never a sketch with labels on it:
 
@@ -78,9 +82,18 @@ board beside a strong one is a way of choosing for somebody.
 ## 4. Pick
 
 Send the page, and one line for each direction: what it is, and what could go wrong. Say which you would take and why. They may take the ground of one and the move of another: `--mix "the ground of A"`. If they like none, that
-is an answer: ask what was wrong, and explore again. Three more boards cost an hour. A film in the wrong direction costs a day.
+is an answer: `npm run round -- <film> --words "what they said"` keeps these boards and their words, then change them or draw others, and show the old and the new together. Go round until they say yes to a picture. Three more boards cost an hour. A film in the
+wrong direction costs a day.
 
-The board they picked is the standard for the look from then on. Hold every shot against it, and when the film drifts away from it, the film is wrong.
+## 5. The slate
+
+What they approved is not a picture to imitate. It is the first code of the film.
+
+- `npm run new -- <film>` copies the picked boards to `films/<film>/slate/` and plays them in time, with a score: the move, the product at work, the one picture, the name. Watch it. It is plain, and it already looks like what they said yes to.
+- **Take it apart, never start beside it.** Find what the three have in common: one ground, one light, one material. That becomes the place, with one camera, and the boards become moments in it. What the film still needs is marked `PLACEHOLDER`: the joins, one whole use of the product, the mark.
+- **`LOOK` is the only source** of colours, letters, lines and corners. A shot that needs a value it does not have asks one question first: would this be on the approved board? If so, add it to `LOOK`. If not, leave it out.
+- **The film may go further than the boards, and not somewhere else.** After every render `npm run round -- <film>` puts what was approved, the last version and this one on one picture. When a row could belong to another film, that row is wrong.
+- If the film shows that the approved look cannot carry it, say so with a picture of both, and ask. Never change it quietly.
 
 ## When they told you to run without them
 
@@ -94,3 +107,4 @@ saying that nobody but an agent chose, and you send the page with the film, so t
 - Three boards that are the same film in three colours.
 - Boards with grey boxes in them, and the promise that the film will look better.
 - Starting shots "to save time" while the answer is on its way.
+- Rebuilding the approved board from memory in new files, a little worse each time. Start from its code.

@@ -25,6 +25,23 @@ export const shape = ({id, title, who, page, small, full, spare, width = 0, heig
 export const pick = {
   art: (d) => (d.isPublicDomain && d.primaryImage ? shape({id: d.objectID, title: [d.title, d.objectDate].filter(Boolean).join(', '), who: d.artistDisplayName || d.culture || 'Unknown maker', page: d.objectURL, small: d.primaryImageSmall || d.primaryImage, full: d.primaryImage, source: 'The Met', license: 'CC0', art: true}) : null),
   cleveland: (d) => (d.share_license_status === 'CC0' && d.images?.web ? shape({id: d.id, title: [d.title, d.creation_date].filter(Boolean).join(', '), who: d.creators?.[0]?.description || [].concat(d.culture ?? [])[0] || 'Unknown maker', page: d.url, small: d.images.web.url, full: (d.images.print ?? d.images.web).url, spare: d.images.web.url, width: +(d.images.print ?? d.images.web).width, height: +(d.images.print ?? d.images.web).height, source: 'Cleveland Museum of Art', license: 'CC0', art: true}) : null),
+  smithsonian: (r) => {
+    const n = r.content?.descriptiveNonRepeating ?? {};
+    const m = n.online_media?.media?.find((x) => x.type === 'Images' && x.usage?.access === 'CC0');
+    if (!m) return null;
+    const jpeg = m.resources?.find((x) => x.label === 'High-resolution JPEG');
+    return shape({id: r.id, title: r.title, who: n.data_source, page: n.record_link ?? n.guid ?? m.guid, small: `${m.content}/640`, full: jpeg?.url ?? m.content, spare: m.content, width: jpeg?.width ?? m.width, height: jpeg?.height ?? m.height, source: 'Smithsonian', license: 'CC0', art: true});
+  },
+  // what the museum says of one work, and of the picture of it: two answers
+  rijks: ({work, seen, file}) => {
+    const url = file?.access_point?.[0]?.id;
+    const free = seen?.subject_to?.some((x) => x.classified_as?.some((c) => /publicdomain/.test(c.id)));
+    if (!url || !free) return null;
+    const name = work.identified_by?.filter((x) => x.type === 'Name') ?? [];
+    const maker = (p) => p?.carried_out_by?.[0]?.notation?.find((x) => x['@language'] === 'en')?.['@value'] ?? p?.part?.map(maker).find(Boolean);
+    const at = (w) => url.replace('/full/max/', `/full/${w}/`);
+    return shape({id: work.id.split('/').pop(), title: name[0]?.content ?? '', who: maker(work.produced_by) ?? 'Unknown maker', page: work.id, small: at('640,'), full: url, spare: at('1600,'), source: 'Rijksmuseum', license: 'public domain', art: true});
+  },
   wellcome: (i) => {
     const at = i.locations?.find((l) => l.locationType?.id === 'iiif-image');
     if (!at || !usable(at.license?.id?.replace(/^cc-/, 'cc ').replace('cc 0', 'cc0'))) return null;
@@ -46,6 +63,8 @@ export const pick = {
     if (!i || !/\.(jpe?g|png)$/i.test(i.url) || !usable(m.LicenseShortName?.value)) return null;
     return shape({id: p.pageid, title: p.title.replace(/^File:|\.\w+$/g, ''), who: text(m.Artist?.value).slice(0, 80), page: i.descriptionurl, small: i.thumburl ?? i.url, full: i.url, width: i.width, height: i.height, source: 'Wikimedia Commons', license: m.LicenseShortName.value});
   },
+  // a surface seen straight from above, evenly lit: something a flat film can stand on
+  material: ([id, a]) => shape({id, title: `${a.name}: ${[...(a.categories ?? []), ...(a.tags ?? [])].join(', ')}`, who: Object.keys(a.authors ?? {}).join(', '), page: `https://polyhaven.com/a/${id}`, small: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/${id}/${id}_diff_1k.jpg`, full: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/${id}/${id}_diff_4k.jpg`, spare: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/${id}/${id}_diff_2k.jpg`, width: a.max_resolution?.[0], height: a.max_resolution?.[1], source: 'Poly Haven', license: 'CC0'}),
   web: (r) => (usable(r.license) && r.url ? shape({id: r.id, title: r.title, who: r.creator, page: r.foreign_landing_url, small: r.thumbnail ?? r.url, full: r.url, width: r.width, height: r.height, source: r.source ?? r.provider, license: `${r.license === 'cc0' || r.license === 'pdm' ? r.license.toUpperCase() : `CC ${r.license.toUpperCase()}`} ${r.license_version ?? ''}`.trim()}) : null),
 };
 
@@ -57,12 +76,36 @@ const read = {
     return works.map(pick.art);
   },
   cleveland: async (query, n) => (await ask(`https://openaccess-api.clevelandart.org/api/artworks/?${q({q: query, has_image: 1, limit: n})}&cc0`)).data.map(pick.cleveland),
+  // the shared key answers some 30 searches an hour; a free one of your own answers a thousand
+  smithsonian: async (query, n) => (await ask(`https://api.si.edu/openaccess/api/v1.0/search?${q({q: `${query} AND online_media_type:Images AND media_usage:CC0`, rows: n, api_key: process.env.SMITHSONIAN_API_KEY || 'DEMO_KEY'})}`)).response.rows.map(pick.smithsonian),
+  rijks: async (query, n) => {
+    const ld = {Accept: 'application/ld+json'};
+    const works = [];
+    // it searches one field at a time: the title, then what the work is about
+    for (const field of ['title', 'description']) {
+      if (works.length < n) works.push(...((await ask(`https://data.rijksmuseum.nl/search/collection?${q({[field]: query, imageAvailable: 'true'})}`, ld)).orderedItems ?? []).map((x) => x.id));
+    }
+    return Promise.all([...new Set(works)].slice(0, n).map(async (id) => {
+      try {
+        const work = await ask(id, ld);
+        const seen = await ask(work.shows[0].id, ld);
+        return pick.rijks({work, seen, file: await ask(seen.digitally_shown_by[0].id, ld)});
+      } catch {
+        return null;
+      }
+    }));
+  },
   wellcome: async (query, n) => (await ask(`https://api.wellcomecollection.org/catalogue/v2/images?${q({query, 'locations.license': 'pdm,cc-0,cc-by', pageSize: Math.min(100, n)})}`)).results.map(pick.wellcome),
   space: async (query, n) => (await ask(`https://images-api.nasa.gov/search?${q({q: query, media_type: 'image', page_size: n})}`)).collection.items.map(pick.space),
   commons: async (query, n) => {
     const d = await ask(`https://commons.wikimedia.org/w/api.php?${q({action: 'query', generator: 'search', gsrsearch: `filetype:bitmap ${query}`, gsrnamespace: 6, gsrlimit: Math.min(50, n * 2), prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: 640, format: 'json'})}`);
     if (d.error) throw new Error(`Wikimedia Commons: ${d.error.info}`);
     return Object.values(d.query?.pages ?? {}).sort((a, b) => a.index - b.index).map(pick.commons);
+  },
+  material: async (query, n) => {
+    const words = query.toLowerCase().split(/\s+/);
+    const score = ([id, a]) => words.filter((w) => `${id} ${a.name} ${a.categories} ${a.tags}`.toLowerCase().includes(w)).length;
+    return Object.entries(await ask('https://api.polyhaven.com/assets?t=textures')).map((e) => [score(e), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0] || b[1][1].download_count - a[1][1].download_count).slice(0, n).map(([, e]) => pick.material(e));
   },
   web: async (query, n) => (await ask(`https://api.openverse.org/v1/images/?${q({q: query, license: 'cc0,pdm,by', size: 'large', page_size: Math.min(20, n)})}`)).results.map(pick.web),
 };

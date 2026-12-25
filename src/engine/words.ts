@@ -1,7 +1,7 @@
 // Every line of type on the frame, and what is wrong with where it sits. `npm run check -- <film> --picture` turns this on; it
 // runs in the browser, after the frame is drawn, and answers through the console.
 
-export type Word = {text: string; box: [number, number, number, number]; faults: string[]};
+export type Word = {text: string; box: [number, number, number, number]; /** How tall a capital is on the frame, in px. */ cap: number; faults: string[]};
 export const WORDS_TAG = 'launch-film-kit:words ';
 
 const W = 1920;
@@ -74,6 +74,7 @@ export const readWords = (root: ParentNode = document): Word[] => {
     if (r.width < 4 || r.height < 14) continue;
     // a line's box is taller than its letters; drawn letters fill theirs
     const air = drawn ? 0 : 0.22;
+    const line = own.length && !(el instanceof SVGElement) ? (range.getClientRects()[0]?.height ?? r.height) : r.height;
     const [x0, x1, y0, y1] = [r.left, r.right, r.top + r.height * air, r.bottom - r.height * air];
     if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
     const faults: string[] = [];
@@ -106,7 +107,7 @@ export const readWords = (root: ParentNode = document): Word[] => {
       }
     }
     if (points.length && hidden / points.length >= 0.4) faults.push('is covered by something in front of it');
-    out.push({text: label.trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], faults});
+    out.push({text: label.trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], cap: Math.round(line * (1 - 2 * air)), faults});
   }
   return out;
 };

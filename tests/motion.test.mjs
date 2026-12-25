@@ -66,3 +66,10 @@ test('a zoom and a whip cross the cut at one speed', () => {
   assert.ok(Math.abs(first / last - 0.92) < 1e-9);
   for (let f = 0; f < 14; f++) assert.ok(grow(pushIn, f) >= grow(pushIn, f + 1) - 1e-9, 'it only ever brakes');
 });
+
+test('no part hands ramp a frame that is not a number when an option is left out', () => {
+  const dir = new URL('../src/engine/', import.meta.url);
+  for (const file of fs.readdirSync(dir, {recursive: true}).filter((x) => /\.tsx$/.test(x))) {
+    assert.doesNotMatch(fs.readFileSync(new URL(String(file).replaceAll('\\', '/'), dir), 'utf8'), /\b(at|leave|from|to|until) = -?Infinity/, `${file}: for "never" the default is 1e6`);
+  }
+});
