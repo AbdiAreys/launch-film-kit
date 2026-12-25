@@ -54,14 +54,13 @@ const World: React.FC = () => {
         <g transform={placed(v, HERE, 1)}>
           <g clipPath={inside ? undefined : `url(#${id}-body)`}>
             <Wiring f={f} lit={lit} list={list} />
-            <Rise f={f} at={C.say} x={-2060} y={2150} size={216} fill="#F1EEE4">{SAYS.chip}</Rise>
           </g>
         </g>
       )}
       {f >= H.turn && (
         <g transform={placed(v, HERE, 1)}>
           <g clipPath={f < H.real ? `url(#${id}-front)` : undefined}>
-            <Hall f={f} view={v} list={list} id={`${id}-tile`} words={<Rise f={f} at={H.say} x={780} y={2008} size={120} fill={INK.paint}>{SAYS.hall}</Rise>} onCase={f >= E.name ? <OnCase f={f} /> : null} />
+            <Hall f={f} view={v} list={list} id={`${id}-tile`} onCase={f >= E.name ? <OnCase f={f} /> : null} />
           </g>
         </g>
       )}

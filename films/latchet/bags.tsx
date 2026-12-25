@@ -74,14 +74,18 @@ export const Luggage: React.FC<{id: number; code: string}> = ({id, code}) => {
   const [color, dark, light] = SHELLS[Math.floor(r(2) * SHELLS.length)];
   const label = <g transform={`translate(${-20 * r(5)} ${-70 + 140 * r(4)}) rotate(${-5 + 10 * r(6)} 440 0)`}><Label code={code} flight="LT 207" /></g>;
   if (kind === 3) {
-    const body = 'M-440 0C-440 -190 -300 -210 -210 -180C-120 -150 -70 -160 0 -150C70 -140 90 -80 170 -74H400Q452 -74 452 -40V40Q452 74 400 74H170C90 80 70 140 0 150C-70 160 -120 150 -210 180C-300 210 -440 190 -440 0Z';
+    // a guitar case: two bouts nearly the same, square shoulders, a wide neck and a wider head. Always leather, because a pale one is a skittle
+    const half = 'C-440 -170 -390 -222 -290 -222C-210 -222 -190 -172 -120 -172C-60 -172 -50 -200 20 -200C80 -200 92 -170 96 -92H318L336 -122H430Q452 -122 452 -100V0';
+    const back = 'V100Q452 122 430 122H336L318 92H96C92 170 80 200 20 200C-50 200 -60 172 -120 172C-190 172 -210 222 -290 222C-390 222 -440 170 -440 0Z';
+    const [skin, rim] = [['#A8682F', '#5A3216'], ['#7A2A22', '#451410'], ['#C79A5B', '#7D5626']][Math.floor(r(2) * 3)];
+    const body = `M-440 0${half}${back}`;
     return (
       <g>
         <path d={body} transform={fall(40)} fill={C.shade} />
-        <path d={body} fill={dark} />
-        <path d={body} transform="translate(-3 -6) scale(.975)" fill={color} />
-        <path d="M-380 0C-380 -140 -280 -160 -205 -132C-120 -104 -60 -110 0 -102" fill="none" stroke={light} strokeWidth={9} strokeLinecap="round" />
-        {[-330, -60, 260].map((x) => <rect key={x} x={x} y={x > 0 ? 56 : 128} width={56} height={34} rx={6} fill={C.steel} />)}
+        <path d={body} fill={rim} />
+        <path d={body} transform="translate(-3 -6) scale(.975)" fill={skin} />
+        <path d={body} transform="translate(-6 -4) scale(.86)" fill="none" stroke="#EBC591" strokeWidth={8} strokeDasharray="22 14" />
+        {[[-318, 172], [-6, 148], [200, 42], [366, 72]].map(([x, y]) => <rect key={x} x={x} y={y} width={56} height={34} rx={6} fill="#F0D9A0" />)}
         <g transform="translate(-30 0) scale(.9)">{label}</g>
       </g>
     );

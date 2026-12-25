@@ -114,7 +114,7 @@ export const gantries = (f: number) => [LABEL.x + PASS * (B.tear - f), TAG.x + T
 export const inHall = (v: View): View => ({x: (v.x - DIE.x) / DIE.k, y: (v.y - DIE.y) / DIE.k, z: v.z * DIE.k});
 const BELT: View = {x: 163, y: 0, z: 0.92};
 const TAGGED: View = {x: 295, y: -12, z: 5.6};
-const CHIP: View = {x: 667, y: 1500, z: 0.3};
+const CHIP: View = {x: 2200, y: 1600, z: 0.34};
 const FLOOR: View = {x: 2350, y: 1800, z: 0.55};
 /** Where the case is in the frame when the camera keeps up with it, and how large: beside the carousel, and at the end with its smooth panel on the left
  * and the tag on the right. */

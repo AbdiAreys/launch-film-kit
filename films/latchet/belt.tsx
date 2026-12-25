@@ -21,6 +21,8 @@ const Uncovered: React.FC<{edge: number; x: number; y: number; size: number; fil
   );
 };
 
+const RIBS = Array.from({length: 34}, (_, i) => `M${-1590 + i * 118} -386V386`).join('');
+
 const Gantry: React.FC<{x: number}> = ({x}) => (
   <g transform={`translate(${x} 0)`}>
     <rect x={-75} y={-1400} width={150} height={2800} transform={fall(130)} fill={C.shade} />
@@ -60,8 +62,10 @@ export const Belt: React.FC<{f: number}> = ({f}) => {
         <g key={x}>{[-430, 430].map((y) => <g key={y}><rect x={x} y={y - 30} width={6} height={60} fill={C.steelDark} /><circle cx={x + 70} cy={y} r={11} fill={C.steelDark} /><circle cx={x + 68} cy={y - 2} r={8} fill="#EDF1EF" /></g>)}</g>
       ))}
       <rect x={-1600} y={-400} width={4000} height={800} fill={C.belt} />
-      <path d={Array.from({length: 34}, (_, i) => `M${-1590 + i * 118} -386V386`).join('')} stroke={C.rib} strokeWidth={16} />
-      <Uncovered edge={first} x={590} y={24} size={70} fill={C.paint}>{SAYS.belt}</Uncovered>
+      <path d={RIBS} stroke={C.rib} strokeWidth={16} />
+      {/* printed on the rubber: the ribs go on through the letters */}
+      {SAYS.belt.map((words, i) => <Uncovered key={words} edge={first} x={560} y={-22 + 122 * i} size={112} fill={C.paint}>{words}</Uncovered>)}
+      <path d={RIBS} stroke={C.belt} strokeWidth={7} opacity={0.55} />
 
       <Case>
         <Tag awake={ramp(f, T.read, T.read + 15, ease.inOut)} />

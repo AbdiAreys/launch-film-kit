@@ -5,11 +5,11 @@ import React from 'react';
 import {ease, ramp} from '../../src/engine/motion';
 import type {View} from '../../src/engine/place';
 import {Case, Label, Luggage} from './bags';
-import {C, fall} from './look';
+import {C, fall, VOICE} from './look';
 import {type Bag, CASE, FORK, gone, HALL, MEMORY, pathOf, type Route, ROUTES, SPEED, WALL, wheels} from './plan';
 import {Tag} from './tag';
 import {T} from './timing';
-import {CODE, FLIGHT} from './words';
+import {CODE, FLIGHT, SAYS} from './words';
 
 const ALL = Object.keys(ROUTES) as Route[];
 const PATHS = ALL.map((r) => pathOf(r));
@@ -49,6 +49,18 @@ const Combs: React.FC<{color: string; wide: number}> = ({color, wide}) => (
   <>{COMBS.map(([x, y, w, h]) => <path key={`${x}${y}`} d={Array.from({length: Math.floor(w / 40)}, (_, i) => `M${x + i * 40} ${y}V${y + h}`).join('')} stroke={color} strokeWidth={wide} />)}</>
 );
 
+/** Words that are part of the ground: metal on the chip, paint on the floor. They do not arrive, the place they are on does. */
+const Printed: React.FC<{x: number; y: number; size: number; fill: string; children: string}> = ({x, y, size, fill, children}) => (
+  <text x={x} y={y} fontFamily={VOICE} fontWeight={500} fontSize={size} letterSpacing={-0.01 * size} fill={fill}>{children}</text>
+);
+
+const Outside: React.FC<{from: number; to: number; ends: number[]}> = ({from, to, ends}) => (
+  <>
+    <rect x={from} y={-800} width={to - from} height={6000} fill="#101214" />
+    {[[C.gold, 84], ['#F0C98C', 10]].map(([stroke, wide]) => <path key={stroke} d={ends.map((y) => `M${from} ${y}H${to}`).join('')} stroke={`${stroke}`} strokeWidth={wide} />)}
+  </>
+);
+
 export const Wiring: React.FC<{f: number; lit: (letter: number) => number; list: Bag[]}> = ({f, lit, list}) => (
   <>
     <rect x={0} y={0} width={HALL} height={HALL} fill={C.floor} />
@@ -56,11 +68,12 @@ export const Wiring: React.FC<{f: number; lit: (letter: number) => number; list:
     <Tracks stroke="#083631" wide={150} />
     <Tracks stroke={C.gold} wide={84} />
     <Tracks stroke="#F0C98C" wide={10} />
-    {/* on the left they come in from the copper, over the black body */}
-    <rect x={-3100} y={-800} width={3100} height={6000} fill="#101214" />
-    {[500, 1250, 2200, 2750, 3900].map((y) => <g key={y}><path d={`M-3100 ${y}H4`} stroke={C.gold} strokeWidth={84} /><path d={`M-3100 ${y}H4`} stroke="#F0C98C" strokeWidth={10} /></g>)}
+    {/* on both sides they go on to the copper, over the black body */}
+    <Outside from={-3100} to={4} ends={[500, 1250, 2200, 2750, 3900]} />
+    <Outside from={HALL - 4} to={5200} ends={[500, 800, 1500, 2200, 2700, 3300, 3900]} />
     <path d={`M${WALL.x + 40} 0V${HALL}`} stroke={C.gold} strokeWidth={22} />
     <Cells lit={lit} />
+    <Printed x={150} y={2545} size={196} fill={C.gold}>{SAYS.chip}</Printed>
     {list.map((b) => <rect key={b.id} x={-46} y={-26} width={92} height={52} fill={b.hero ? C.case : '#FFF3D6'} transform={`translate(${b.x} ${b.y}) rotate(${b.turn}) scale(${b.hero ? 1.7 : 1})`} opacity={ramp(f, T.dive, T.dive + 10, ease.linear)} />)}
   </>
 );
@@ -125,7 +138,7 @@ const Curtain: React.FC<{list: Bag[]}> = ({list}) => (
   </>
 );
 
-export const Hall: React.FC<{f: number; view: View; list: Bag[]; id: string; words?: React.ReactNode; onCase?: React.ReactNode}> = ({f, view, list, id, words, onCase}) => {
+export const Hall: React.FC<{f: number; view: View; list: Bag[]; id: string; onCase?: React.ReactNode}> = ({f, view, list, id, onCase}) => {
   const [from, to] = [view.x - 960 / view.z, view.x + 960 / view.z];
   const [top, foot] = [view.y - 540 / view.z, view.y + 540 / view.z];
   const seen = list.filter((b) => b.hero || (b.x > from - 200 && b.x < to + 200 && b.y > top - 200 && b.y < foot + 200));
@@ -140,6 +153,7 @@ export const Hall: React.FC<{f: number; view: View; list: Bag[]; id: string; wor
           <Tracks stroke={C.floor} wide={348} />
           <Combs color={C.grate} wide={18} />
           <path d={PAINTED} fill={C.paint} />
+          <Printed x={690} y={1800} size={158} fill={C.paint}>{SAYS.hall}</Printed>
           <g transform={fall(56)}><Tracks stroke={C.shade} wide={276} /></g>
           <Tracks stroke={C.steelDark} wide={276} />
           <g transform="translate(-3 -5)"><Tracks stroke={C.steel} wide={264} /></g>
@@ -152,7 +166,6 @@ export const Hall: React.FC<{f: number; view: View; list: Bag[]; id: string; wor
         </>
       )}
       <Carousel f={f} from={from} to={to} />
-      {words}
       {seen.map((b) => (
         <g key={b.id} transform={`translate(${b.x} ${b.y}) rotate(${b.turn}) scale(${CASE})`}>
           {b.hero ? <Case><Tag awake={0} /><Label code={CODE} flight={FLIGHT} torn="stub" />{onCase}</Case> : <Luggage id={b.id} code={b.code} />}

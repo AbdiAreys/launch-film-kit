@@ -36,6 +36,8 @@ holds the hall. The camera only ever goes in, and it comes out where it began.
 
 - Yellow is the case and nothing else. Bright copper is the chip being awake and nothing else.
 - One lamp, up on the left. Every shadow is hard and falls the same way, longer for what stands higher.
-- Every word is somewhere: painted on the belt, printed on the case, standing on a wire or on the edge of a belt.
+- Every word is part of a thing and in its material: printed on the rubber with the ribs through it, printed on the case, etched in the metal of the wires,
+  painted on the floor in the same paint as LIS. Nothing is written beside a thing.
+- A line is read before the thing it says is seen: labels come off, and then this one does; it takes the turn, and then it turns.
 - Two sizes a viewer knows, a suitcase and a paper label, are beside the tag whenever the tag is shown whole.
 - Three notes are the word. They are heard when it is on paper, in the chip, at the fork and at the name.

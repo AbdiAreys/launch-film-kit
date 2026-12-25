@@ -12,11 +12,11 @@ const shots = {
   /** down to the tag that was under the label. The next gantry wakes it, and by `seen` it is off the chip */
   tag: {from: 4 * b, to: 8 * b, events: {land: 18, read: 23, seen: 25, dive: 48}},
   /** down to the chip in the tag, and the one word in its memory */
-  chip: {from: 8 * b, to: 12 * b, events: {land: 12, say: 4, word: 15, down: 52}},
+  chip: {from: 8 * b, to: 12 * b, events: {land: 12, word: 13, down: 38}},
   /** its wiring is the baggage hall. The case comes to the fork, and the fork turns it */
-  hall: {from: 12 * b, to: 20 * b, events: {turn: 0, real: 32, fork: 60, say: 66, follow: 108}},
+  hall: {from: 12 * b, to: 20 * b, events: {turn: 0, real: 26, fork: 60, follow: 108}},
   /** through the curtain, onto the carousel, and close to the case again */
-  home: {from: 20 * b, to: 32 * b, events: {curtain: 22, close: 28, land: 64, name: 70, line: 85, address: 100}},
+  home: {from: 20 * b, to: 32 * b, events: {curtain: 22, close: 28, land: 64, name: 60, line: 75, address: 90}},
 } satisfies Timing['shots'];
 
 /** The joins, beside the shots they lead into. */

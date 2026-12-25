@@ -3,7 +3,7 @@ export const NAME = 'Latchet';
 export const CODE = 'LIS';
 export const FLIGHT = 'LT 482';
 export const SAYS = {
-  belt: 'The label is gone.',
+  belt: ['Labels', 'come off.'],
   tag: 'The bag still knows.',
   chip: 'It carries one word.',
   hall: 'So it takes the turn.',
