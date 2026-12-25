@@ -50,6 +50,7 @@ three that your product already has. None of them is a picture until something r
 | [A moment of depth](#a-moment-of-depth) | the flat picture opens or tips back, once, for a second or two | `space.ts` |
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
+| [A line that bends, carries words and can be gone into](tastes/one-line.md#the-code) | one thick line leads from place to place: a route, a thread, a wave, a word | `Ribbon.tsx`, `stroke.ts` |
 | [A front that makes it real](#a-front-that-makes-it-real) | the drawing becomes the working product, or one state becomes the next | `Reveal.tsx` |
 | [Letters that take the room they are given](#letters-that-take-the-room-they-are-given) | one word, once in the film, acts out what it says | `stretch.ts` |
 | [Letters as windows](#letters-as-windows) | one word has to carry a moving picture | `stretch.ts` |
@@ -133,6 +134,7 @@ const [from, to] = [along(letterPoints(FONT, 'O', box, 700), 140), headset.all a
 - **Start both at the same place and go the same way round,** or the shape turns inside out. `all` starts at the highest point and runs
   clockwise; `left` and `right` go down each side, which is easier when the shapes stand on something.
 - Choose shapes that already agree: a peaked letter and a mountain, a round one and a lens. Then only the edge changes.
+- This is for the outline of a filled shape. A thick line that bends keeps its length with [`bend`](tastes/one-line.md#a-line-that-bends-and-does-not-shrink).
 - Holes close to a point while it happens. Add one flat shade on the side away from the light just before the photograph
   comes: a flat shape that waits for its picture looks unfinished.
 

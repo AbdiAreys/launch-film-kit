@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [One line](docs/tastes/one-line.md), a taste of its own: flat strong colours and one thick line that carries the words, becomes the product's screen and is the next place when the camera goes into it. `src/engine/stroke.ts` and `Ribbon.tsx` bend a line without
+  shrinking it, let loops grow out of it so that it writes a word, and hide the next scene inside it.
+- [A test for every ground](docs/craft-look.md#ground-and-colour): what in the product it comes from, and what changes it.
 - [Collage](docs/collage.md), a third look beside tech and colour: dark and surreal, pictures that flash past in one shape, half picture and half characters, quiet type. `src/engine/collage.tsx` has the parts, and `npm run bar` holds it to numbers of its own.
 - [A voice-over](docs/07-sound.md#a-voice-over), offered once and never added without a yes: `npm run voice` speaks with ElevenLabs, with files from any other tool or a microphone, or free on this computer. It checks what was said, times every word, and the mix makes room for it.
 - [Hype music](docs/craft-sound.md#hype): how to write it at 120 or 150 beats a minute without a key.
