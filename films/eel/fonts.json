@@ -1,0 +1,23 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "A plain newspaper sans at one medium weight. The line is the loud thing, so its passengers are quiet.",
+      "family": "Schibsted Grotesk",
+      "kind": "grotesk",
+      "id": "schibsted-grotesk",
+      "package": "@fontsource-variable/schibsted-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.9766,
+      "descent": 0.2578,
+      "files": [
+        {
+          "file": "schibsted-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 900",
+          "sha256": "4c8b93f431d462c696e12b9d6a033feb3394d36e66e781357c496b95d8a75e05"
+        }
+      ]
+    }
+  }
+}
