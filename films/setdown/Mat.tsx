@@ -93,9 +93,9 @@ export const Face: React.FC<{f: number; t: Theme}> = ({f, t}) => {
           {ring > 0 && <circle cx={WATCH[0]} cy={WATCH[1]} r={288} fill="none" stroke={t.ink} strokeWidth={2 * LINE} pathLength={1} strokeDasharray={ring < 1 ? `${ring} 2` : undefined} transform={`rotate(-90 ${WATCH[0]} ${WATCH[1]})`} />}
           {PARTS.map((p) => <Number key={p.n} p={p} f={f} t={t} />)}
 
-          <Print f={f} t={t} text={JOB.who} style={say(60)} x={LEFT} y={-590} when={PRINT.job} />
-          <Print f={f} t={t} text={JOB.what} style={say(60, {weight: 400})} x={LEFT + 390} y={-590} when={PRINT.job} />
-          <Print f={f} t={t} text={JOB.when} style={say(60)} x={910} y={-590} when={PRINT.job} right />
+          <Print f={f} t={t} text={JOB.who} style={say(72)} x={LEFT} y={-590} when={PRINT.job} />
+          <Print f={f} t={t} text={JOB.what} style={say(72, {weight: 400})} x={LEFT + 468} y={-590} when={PRINT.job} />
+          <Print f={f} t={t} text={JOB.when} style={say(72)} x={910} y={-590} when={PRINT.job} right />
 
           <Print f={f} t={t} text={SAY.stopped[0]} style={say(44)} x={-384} y={-14} when={PRINT.stopped} />
           <Print f={f} t={t} text={SAY.stopped[1]} style={say(44)} x={-384} y={38} when={[PRINT.stopped[0] + 8, PRINT.stopped[1]]} />

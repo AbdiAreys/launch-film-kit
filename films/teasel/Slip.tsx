@@ -52,17 +52,17 @@ export const Slip: React.FC<{f: number}> = ({f}) => {
   // the button has done its job, so it draws in to its right edge and offers the way back
   const wide = lerp(BUTTON.w, BUTTON.after, swap);
   const label = (text: string) => (
-    <text x={BUTTON.w / 2 - wide / 2} textAnchor="middle" y={15} style={{fontFamily: say(44).family, fontSize: 44, fontWeight: 500, letterSpacing: '-0.015em', fill: C.out}}>
+    <text x={BUTTON.w / 2 - wide / 2} textAnchor="middle" y={17} style={{fontFamily: say(50).family, fontSize: 50, fontWeight: 500, letterSpacing: '-0.015em', fill: C.out}}>
       {text}
     </text>
   );
   const [top, foot] = [ROW[0] + 20, ROW[1] - FIG * 0.72 - 18];
   return (
     <svg width={SIZE.w} height={SIZE.h} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', fontVariantNumeric: 'tabular-nums'}}>
-      <Text x={70} y={84} size={46}>{SLIP.who}</Text>
-      <Text x={1330} y={84} size={34} right>{SLIP.when}</Text>
-      <Text x={70} y={ROW[0]} size={46}>{SLIP.bank[0]}</Text>
-      <Text x={70} y={ROW[1]} size={46}>{SLIP.books[0]}</Text>
+      <Text x={70} y={84} size={54}>{SLIP.who}</Text>
+      <Text x={1330} y={84} size={44} right>{SLIP.when}</Text>
+      <Text x={70} y={ROW[0]} size={54}>{SLIP.bank[0]}</Text>
+      <Text x={70} y={ROW[1]} size={54}>{SLIP.books[0]}</Text>
       {digits.map(({i}) => {
         // the thread hangs from the figure in the books and runs up to its twin at the bank
         const [x, dy] = now(i);
@@ -85,8 +85,8 @@ export const Slip: React.FC<{f: number}> = ({f}) => {
         id="says"
         p={swap}
         box={{x: 60, y: BUTTON.y, w: 900, h: BUTTON.h}}
-        was={<Text x={70} y={BUTTON.y + 56} size={46}>{SLIP.wrong}</Text>}
-        is={<Text x={70} y={BUTTON.y + 56} size={46}>{SLIP.right}</Text>}
+        was={<Text x={70} y={BUTTON.y + 60} size={54}>{SLIP.wrong}</Text>}
+        is={<Text x={70} y={BUTTON.y + 60} size={54}>{SLIP.right}</Text>}
       />
       <g transform={`translate(${BUTTON.x + BUTTON.w / 2} ${BUTTON.y + BUTTON.h / 2}) scale(${1 - 0.05 * down})`}>
         <rect x={BUTTON.w / 2 - wide} y={-BUTTON.h / 2} width={wide} height={BUTTON.h} rx={8} fill={C.under} />
