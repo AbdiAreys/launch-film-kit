@@ -7,7 +7,7 @@ import data from './assets.generated.json';
 
 export type Seq = {dir: string; first: number; frames: number; pad: number; ext: string; width: number | null; height: number | null};
 export type PhotoFile = {file: string; width: number | null; height: number | null};
-type FilmAssets = {sequences: Record<string, Seq>; side: Record<string, unknown>; photos: Record<string, PhotoFile>; mix: string | null};
+type FilmAssets = {sequences: Record<string, Seq>; side: Record<string, unknown>; clips?: Record<string, Seq>; photos: Record<string, PhotoFile>; mix: string | null};
 
 const ALL = (data as unknown as {films: Record<string, FilmAssets>}).films;
 
@@ -40,6 +40,14 @@ export const Missing: React.FC<{label: string; dark?: boolean; style?: React.CSS
   </div>
 );
 
+/** Picture `i` of a stretch of `n`, played forwards and then backwards for as long as it is needed. */
+export const thereAndBack = (i: number, n: number) => {
+  if (n < 2) return 0;
+  const round = 2 * (n - 1);
+  const k = ((i % round) + round) % round;
+  return k < n ? k : round - k;
+};
+
 /** Cover-fit placement of a W x H image in a w x h box, with the point (fx, fy) kept as central as the edges allow. */
 export const cover = (W: number, H: number, w: number, h: number, fx = 0.5, fy = 0.5, zoom = 1) => {
   const scale = Math.max(w / W, h / H) * zoom;
@@ -64,6 +72,20 @@ export const assets = (film: string) => {
 
   /** A Blender side file: whatever the shot script wrote about each frame (corners, centres), in 1920 x 1080 pixels. */
   const side = <T,>(name: string): T | null => (A.side[name] as T | undefined) ?? null;
+
+  /** Footage from public/<film>/clips/<name> (`npm run footage`), filling a w x h box. One picture of the film for every frame, so nothing
+   * doubles or judders: `i` is the frame inside the shot. When the stretch is shorter than the shot it goes there and back, never round.
+   * `fx`, `fy` is the point to keep in view. Grade each clip for itself with `style.filter`; docs/assets.md says why. */
+  const Clip: React.FC<{name: string; i: number; w: number; h: number; fx?: number; fy?: number; zoom?: number; style?: React.CSSProperties}> = ({name, i, w, h, fx, fy, zoom, style}) => {
+    const c = A.clips?.[name];
+    return (
+      <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, overflow: 'hidden', ...style}}>
+        {c?.width && c.height ? <Img src={seqSrc(c, thereAndBack(Math.floor(i + 1e-6), c.frames))} style={{position: 'absolute', maxWidth: 'none', ...cover(c.width, c.height, w, h, fx, fy, zoom)}} /> : <Missing label={`clip: ${name}`} />}
+      </div>
+    );
+  };
+  /** How many pictures a clip has, for shots that must end before it turns round. */
+  const clipFrames = (name: string) => A.clips?.[name]?.frames ?? 0;
 
   const photo = (name: string): PhotoFile | null => A.photos[name] ?? null;
 
@@ -91,5 +113,5 @@ export const assets = (film: string) => {
 
   const Mix: React.FC = () => (A.mix ? <Audio src={staticFile(A.mix)} /> : null);
 
-  return {Shot3D, side, photo, Photo, Mix};
+  return {Shot3D, side, Clip, clipFrames, photo, Photo, Mix};
 };

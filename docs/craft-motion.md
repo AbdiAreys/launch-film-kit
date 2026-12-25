@@ -55,11 +55,11 @@ The smallest sizes for a phone. H is the height of the frame, or its short side 
 
 | Role | Height of a capital |
 | --- | --- |
-| Main line: what the film says | 8% H or more. 86 px at 1080 lines, a font size near 123 |
-| Quiet line beside it | 4.5% H or more, usually up to 6.5%. 49 px, a font size near 70 |
+| Main line: what the film says | 3.5% H or more when it [stands in the picture](native.md#words): a font size of 50 to 90. In a film made of words, 8% H: a size near 123 |
+| Quiet line beside it | 2.5% H or more. A film made of words uses 4.5 to 6.5% |
 | One word on a beat | 16 to 66% H |
-| End wordmark | 8% H or more. The films use 6 to 9% |
-| Address | 4.5% H or more |
+| End wordmark | 6 to 9% H |
+| Address | 2.5% H or more |
 | Interface text that must be read | 2.5% H or more |
 | Labels | 2.3% H or more |
 

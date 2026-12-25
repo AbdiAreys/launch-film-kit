@@ -25,7 +25,9 @@ it first (the chain, the owner's rules, the budgets and the only claims allowed 
 
 Hard rules:
 - No AI video and no generated people. Any picture whose licence allows it may be used, with its credit. A stranger in a photo is never the customer (docs/06-photos.md).
-- No crossfades, no bare cuts. Every join is a movement, on the beat grid in timing.ts.
+- No crossfades, no bare cuts, no jumps. The film is one continuous place unless brief.md says otherwise, and every join is a movement, on the beat grid in timing.ts.
+- Native (docs/native.md): words, screens, the mark and footage stand in the place, under its camera and light. Nothing is laid on top, no filter over everything, words small and medium.
+- Hold every shot against the board that was picked, out/<id>/explore/. Do not redesign it.
 - The look is the one brief.md names: docs/tech.md for tech, docs/collage.md for collage, strong grounds for colour.
 - Things move, sentences stand. One thing leads each frame, nothing covers the words, no plain boxes, no invented characters: the product is in the picture. docs/level.md is the standard.
 - Every transition, type move, camera move and sound comes from the plan in brief.md, docs/parts.md or docs/chains.md.
@@ -143,8 +145,9 @@ earlier reviews.
    placeholder, an ending that does not match its plan.
 4. Every stretch where the film waits, every sentence that does not stand still long enough to read, every plain box, every join that is a bare cut or pops, every frame where something covers the
    words, and every section that could advertise a different product.
-5. What reads as AI-made, generic, or copied from one reference, and what looks like the kit's starter film or films/press.
-6. The three changes that would raise the score most.
+5. Everything that lies on top of the picture: a word, a screen, a cut-out, a filter over all of it. Every frame where something jumps.
+6. What reads as AI-made, generic, or copied from one reference, and what looks like the kit's starter film or films/press.
+7. The three changes that would raise the score most.
 Under 600 words. Facts with timestamps. No compliments.
 ```
 

@@ -21,17 +21,19 @@ When something real is on screen, it is a real photograph, painting or print, fo
 | --- | --- | --- |
 | `npm run photos -- search` | Unsplash photographs | free key |
 | `npm run photos -- art` | Paintings, prints and sculpture that the Metropolitan Museum gives away | none |
+| `npm run photos -- cleveland` | The same from the Cleveland Museum of Art, with many Japanese prints | none |
+| `npm run photos -- wellcome` | Eyes, bodies, plants, machines: old science plates and new photographs, from the Wellcome Collection | none |
 | `npm run photos -- space` | The moon, planets, rockets and the earth from above, from NASA | none |
 | `npm run photos -- commons` | Wikimedia Commons, only what needs no more than a credit | none |
 | `npm run photos -- web` | Free pictures from many sites, through Openverse. About 10 searches a day | none |
 
-They all add to the same sheet, so you can compare them side by side, and `get` saves who made each picture and its licence.
+They all add to the same sheet, so you can compare them side by side, and `get` saves who made each picture and its licence. Moving pictures come through `npm run footage`, and [the asset page](assets.md) lists every other place: footage, sounds, music, fonts, icons.
 
 ## What may be used
 
 | | |
 | --- | --- |
-| **Yes** | What the owner made or paid for. Public domain and CC0, such as [the Met's open access pictures](https://www.metmuseum.org/hubs/open-access). [Unsplash](https://unsplash.com/license) and [Pexels](https://www.pexels.com/license/). Licences that ask only for a credit, with the credit. Stock or NASA footage under the same terms, played with `<OffthreadVideo>` |
+| **Yes** | What the owner made or paid for. Public domain and CC0, such as [the Met's open access pictures](https://www.metmuseum.org/hubs/open-access). [Unsplash](https://unsplash.com/license) and [Pexels](https://www.pexels.com/license/). Licences that ask only for a credit, with the credit. Footage under the same terms, played with [`<Clip>`](assets.md#footage) |
 | **Yes, with care** | [NASA pictures](https://www.nasa.gov/nasa-brand-center/images-and-media/): not with its logo, not as if NASA backed the product, and not with an astronaut or anybody else who can be recognised |
 | **Ask the owner first** | Anything whose licence you cannot find, says "no commercial use" or "share alike", and any picture made by a model |
 | **No** | Film stills, news footage, another company's advertisement, a picture from a search page with no licence, AI video |
@@ -104,7 +106,7 @@ A cut-out removes background marks along with the background, which is one reaso
 - **Black and white cut-outs on a ground,** with a brand-colour graphic shape or fill behind or in the garments. A
   striped fill read as a glitch on the first film. A flat or softly graded fill worked.
 - **Sky or place plates** under UI, graded to the act's time of day.
-- **Places, skies, machines and objects** keep their colour. Cut them to one shape, and grade them as a set.
+- **Places, skies, machines and objects** keep their colour. Cut them to one shape, and clean each one until they stand well together. [No filter over all of them](native.md#colour).
 - **Photos on a rendered card,** when the owner asked for 3D: give Blender the prepared JPEGs as image textures.
 - Never put one photo behind every shot. Never let a photo fight the UI for attention.
 - The thing must read at phone size. Crop with `fx` and `fy` in `<Photo>`, and look at a 540p copy.

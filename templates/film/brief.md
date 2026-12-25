@@ -1,18 +1,29 @@
-# __NAME__: intake
+# __NAME__: the brief
 
-Answer these before any creative work (docs/01-intake.md explains why), in one short line each. Write down every assumption you make.
+`npm run ask -- __ID__` prints the questions. Nothing is designed until the person has answered and has picked a direction ([the start](../../docs/start.md)).
 
-1. **The product.** What does it do, in one sentence? Who is it for? What changes in someone's day once they have it? Is
-   there UI code or a demo account?
-2. **Claims.** Which numbers and promises may appear on screen? Nothing else is claimed.
-3. **Brand.** Logo (SVG). Is the wordmark final? Mascot. Palette as hex. The product's own fonts, and whether there is a licence for them. Banned looks.
-4. **References.** Two to four films they love, as files. Which is the main bar? What exactly do they love in each?
-5. **Delivery.** 16:9 only, or 9:16 and 1:1 too? Length (30 to 45 s works best). Deadline. Where it will be posted.
-6. **Budgets.** What each paid tool may cost.
-7. **Hard rules.** No AI video, no generated people. Pictures from the internet: is there anything they do not want? Real brands allowed or not. Words they hate.
-8. **The machine.** Can the GPU be used fully, and when? On mains power?
+## The answers
 
-## Answers
+In their words, one line each. Never fill one in for them. What you looked up yourself goes in the brand kit, not here.
+
+**Direction:** 
+**Must say:** 
+**Films they love:** 
+**Never:** 
+**Brand assets:** 
+**Audience:** 
+**Format:** 
+**Voice-over:** not asked yet
+**Music:** 
+
+**Answered by:** 
+**In their words:** 
+
+<!-- Direction: surreal, practical, motion or tech, the main one first and at most two (docs/directions.md).
+Answered by: "owner" and the date. Or "assumed", only when they told you to run without them.
+In their words: quote how they said the film should feel. When assumed, quote where they told you to go on alone. -->
+
+## Settled from the answers
 
 **Energy:** lively
 
@@ -20,15 +31,7 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 
 **Look:** tech
 
-<!-- "tech", "colour" or "collage". "tech": near-black or near-white, one signal colour, the real screen filmed close (docs/tech.md), for software, AI, developer
-tools and hardware. "colour": many strong grounds, for things people eat, wear, play or give (docs/worlds.md). "collage": pictures flashing on one
-centre and turned into something else, quiet type (docs/collage.md). Choose from the product. -->
-
-**Voice-over:** not asked yet
-
-**Music:**
-
-<!-- "acoustic", "electronic" or "hype". -->
+`npm run explore -- __ID__ --pick` writes this from the direction they picked: "tech" (`docs/tech.md`), "collage" (`docs/collage.md`) or "colour" (`docs/worlds.md`).
 
 **Brand colours:** 
 **Brand typeface:** 
@@ -37,12 +40,15 @@ centre and turned into something else, quiet type (docs/collage.md). Choose from
 **Key picture:** 
 **Only ours:** 
 
-The colours and letters of the product's own site (`npm run capture -- look <address>`), the brand kit you drew before the film (the path of its `KIT.md`, and its subject and how it is drawn, in a few words: `docs/brand.md`), and what a
+The colours and letters of the product's own site (`npm run capture -- look <address>`), the path of its `KIT.md`, the board they picked, and what a
 rival could not show or say. Type range: what each weight, size and second face means in this film ([range](../../.agents/skills/set-film-type/SKILL.md#range)). "none yet" is an answer for the first two.
 
 **Code on screen:** no
 
 It becomes "yes" only when the people the film is for write code.
+
+**Budgets.** What each paid tool may cost, and who said so.
+**The machine.** Can it be used fully, and when? On mains power?
 
 ## Claims allowed on screen
 

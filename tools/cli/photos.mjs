@@ -13,6 +13,8 @@ npm run photos -- <command> ...
 
   search <slug> <query...> [--orientation landscape|portrait|squarish]   search Unsplash, keep the results as <slug>
   art <slug> <query...>        paintings, prints and sculpture a museum gives away (The Met, CC0). No key
+  cleveland <slug> <query...>  the same from the Cleveland Museum of Art: many Japanese prints, CC0. No key
+  wellcome <slug> <query...>   eyes, brains, bodies, plants, old science plates (Wellcome Collection). No key
   space <slug> <query...>      the moon, planets, rockets, earth from above (NASA). No key
   commons <slug> <query...>    Wikimedia Commons, only what needs no more than a credit. No key
   web <slug> <query...>        free pictures from many sites (Openverse), the same licences. No key, about 10 searches a day
@@ -140,13 +142,15 @@ if (cmd === 'search') {
   for (const [n, p] of Object.entries(old)) if (photos[n] && p.people) photos[n].people = p.people;
   // a photo that is only inside a render has no file here: its entry says so in words, and stays
   for (const [n, p] of Object.entries(old)) if (!photos[n] && p.photographer && !/\.(jpe?g|png|webp)$/i.test(p.file ?? '')) photos[n] = p;
+  const clipsFile = path.join(ROOT, 'public', film, 'clips', 'credits.json');
+  const soundsFile = path.join(ROOT, 'films', film, 'sound', 'found', 'credits.json');
   fs.mkdirSync(dir, {recursive: true});
   fs.writeFileSync(file, JSON.stringify({film, note: 'Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.', photos}, null, 2) + '\n');
   console.log(`${rel(file)}: ${Object.keys(photos).length} credited`);
   if (fs.existsSync(path.join(ROOT, 'films', film))) {
     const page = path.join(ROOT, 'films', film, 'credits.md');
     const fonts = path.join(ROOT, 'films', film, 'fonts.json');
-    fs.writeFileSync(page, creditsPage({film, photos, fonts: fs.existsSync(fonts) ? readJson(fonts).fonts : {}, old: fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : ''}));
+    fs.writeFileSync(page, creditsPage({film, photos, clips: fs.existsSync(clipsFile) ? readJson(clipsFile).clips : {}, sounds: fs.existsSync(soundsFile) ? readJson(soundsFile).sounds : {}, fonts: fs.existsSync(fonts) ? readJson(fonts).fonts : {}, old: fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : ''}));
     console.log(`${rel(page)}: the same, with the fonts, to post with the film`);
   }
   if (missing.length) console.log(`No photographer details for: ${missing.join(', ')}. Photos that did not come from get need an entry written into that file by hand (photographer, photo_url).`);

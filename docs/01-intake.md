@@ -16,6 +16,8 @@ one conversation plus a machine check. Do it first.
 
 ### 1. Ask the owner, in one message
 
+`npm run ask -- <id> --name "Product"` makes the page for the answers and prints the questions. [The start](start.md) has the four steps that come before any film: ask, gather, explore, pick. This list is what hides behind each question.
+
 1. **The product.** What does it do, in one sentence? Who is it for? What changes in someone's day once they have it?
    Is there UI code or a demo account?
 2. **Claims.** Which numbers and promises may appear on screen? Nothing else is claimed.
@@ -28,6 +30,7 @@ one conversation plus a machine check. Do it first.
    saved the first film about three hours, and asking earlier would have saved more. A vertical cut is composed on its own, never cropped from 16:9, and
    roughly doubles the picture work. Length: 30 to 45 s works best. Deadline. Where it will be posted.
 6. **Budgets** per paid tool. Say what each step costs before you spend it.
+   **The direction:** [surreal, practical, motion or tech](directions.md)? They say which, and the look follows from what they pick.
    **The look:** tech, colour or collage? Software, AI, developer tools and hardware start from [tech](tech.md): dark or white, one signal colour. [Collage](collage.md) is dark, strange and made of pictures. Do not make a serious product bright by habit.
    **The sound:** acoustic, electronic or hype? And **a voice-over**: offer it once, here, with what this computer has to make one ([how to ask](07-sound.md#a-voice-over)). The default is none.
 7. **Hard rules.** No AI video, no generated people. Pictures from the internet may be used when [their licence allows it](06-photos.md#what-may-be-used): is there anything they do not want? Real brands allowed or not. Words they hate.
@@ -37,7 +40,7 @@ one conversation plus a machine check. Do it first.
 
 ### 2. Write the truth files
 
-Make the film's folder with `npm run new -- <id> --name "Product"`, then fill in `films/<id>/`:
+`npm run ask` made `films/<id>/`. Fill it in (`npm run new` comes after the pick):
 
 - `brief.md`: the answers, budgets, rules and every assumption you made. Its section **Claims allowed on screen** lists
   each claim word for word with its source. Nothing outside that list is ever shown. `films/hourfold/brief.md` is an example.
@@ -64,6 +67,7 @@ It lists what is missing and what each missing thing costs you. Fix or swap ever
 | `GEMINI_API_KEY` (free works) or `OPENAI_API_KEY` | study, watch, review | the `app` engine: attach clips by hand in ChatGPT, Codex or the Gemini app |
 | `ELEVENLABS_API_KEY` (paid plan for commercial use) | music, foley | the bundled CC0 sampler (`07-sound.md`) |
 | `UNSPLASH_ACCESS_KEY` (free) | photographs from Unsplash | museum art, NASA, Wikimedia Commons and Openverse, which need no key |
+| `PEXELS_API_KEY`, `PIXABAY_API_KEY` (free) | more footage | the Internet Archive and NASA, which need no key ([all of them](assets.md)) |
 
 There is no other image, video or film service in this pipeline. Keys come from environment variables. `doctor` prints
 only "set" or "not set", and you must do the same: never print, paste or commit any part of a key.
@@ -88,7 +92,7 @@ Prove each paid service works. Make one tiny real call, and read the account bal
 
 ### 5. If the owner is away
 
-Take defaults, write each one into `brief.md` as an assumption, and carry on: 16:9 only, about 36 s, no AI video, no real
+When they told you to go on without them, quote that in `brief.md`, [still draw three directions](start.md#when-they-told-you-to-run-without-them), and send them with the film. Otherwise wait for the answers. For the rest take defaults, write each one into `brief.md` as an assumption, and carry on: 16:9 only, about 36 s, no AI video, no real
 brands, phone-size deliverables. Default budget: up to 15,000 ElevenLabs credits and $0 for everything else. A missing
 key is no reason to guess. Build everything else and leave that step for the owner.
 

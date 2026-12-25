@@ -1,6 +1,6 @@
 # The level: what a finished film here does
 
-There are three looks, and `brief.md` names one: [tech](tech.md), near-black or near-white with one signal colour; [collage](collage.md), dark and strange, made of pictures that flash past; or `colour`, many strong grounds. This page holds for all three. Where it
+The person picked a [direction](directions.md) from pictures before this ([the start](start.md)). There are three looks, and `brief.md` names one: [tech](tech.md), near-black or near-white with one signal colour; [collage](collage.md), dark and strange, made of pictures that flash past; or `colour`, many strong grounds. This page holds for all three. Where it
 asks for strong colour, a tech film reads: strong light, strong contrast, and the signal colour when it means something.
 
 Every film made with this kit is held to this page. The standard is [the press film](../films/press/README.md): its pace, its motion, its joins. This page says what it does, second by second and in numbers,
@@ -68,7 +68,7 @@ set the words moving to fill it. Numbers find a dull film. They do not find a ba
 - **One thing leads at a time.** Everything else holds still, so the move is seen.
 - **Nothing covers the words,** at any frame: not the thing they are about, not an edge going past while they are being read.
 - **Vary the move.** Push, turn over, open, pour, grow, swap ([ways](chains.md#ways-one-thing-becomes-another)).
-- **Every boundary moves.** `npm run smooth` lists the frames where the picture jumps and the stretches where nothing moves. Fix them all. A wide front
+- **Every boundary moves,** and by default the film is [one continuous place](native.md#one-place). `npm run smooth` lists the frames where the picture jumps and the stretches where nothing moves. Fix them all. A wide front
   or a fast turn is on the list too: look at those, slow down the ones that strobe, and [declare](08-review-loop.md#a-jump-that-is-meant) the ones that are meant.
 - **Neighbours differ.** Dark beside light, one huge word beside a full screen, close beside far. Two places in a row at the same
   brightness, made of the same stuff, read as one long shot.
@@ -78,7 +78,7 @@ set the words moving to fill it. Numbers find a dull film. They do not find a ba
 Stop the film wherever it rests. That frame is a picture somebody would keep.
 
 - **One leader:** the largest or the brightest thing, and the eye goes there first. What supports it is clearly smaller.
-- **Clear ground round it.** The words have a side of their own, never a busy part of the picture.
+- **Clear ground round it.** The words have a side of their own, never a busy part of the picture, and they [stand on something there](native.md#words).
 - **Things line up.** The line and the thing share an edge, a centre or a baseline, and the margins agree.
 - **No plain shapes standing in for things.** An empty rectangle, a white panel, a card with grey bars, a row of plain discs, a chart of plain bars, a rule across the frame: each is a hole where a picture
   belongs. So is a sentence in a box. Put the real part of the product there with real content, one of [the things](brand.md#what-goes-in-it), or bare ground. A line stays when something stands on it, hangs from it or pulls it.
@@ -107,5 +107,5 @@ dashboard, flat and centred, is a slide.
 
 ## Show it early
 
-The owner sees a rough cut with sound as soon as every shot moves, at half size, before anything is polished. Then one change at a time,
+The owner sees a rough cut with sound as soon as every shot moves, at half size, before anything is polished. You see it first, [every single frame](08-review-loop.md#every-single-frame) of it: early means unpolished, never unlooked-at. Then one change at a time,
 by the time on the clock. When a section is not working, replace it. Do not repair it for a third time.

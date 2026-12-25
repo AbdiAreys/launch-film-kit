@@ -2,6 +2,7 @@
 // mix, to out/<film>/demo.mp4. Name a shot range to look at just the part you are working on.
 import path from 'node:path';
 import {ROOT, cli, die, fmtSeconds, loadTiming, mb, pickFilm, rel} from './lib.mjs';
+import {needStart} from '../start/start.mjs';
 import {bundleFilm, pickComposition, renderVideo, shotRange} from './remotion.mjs';
 import fs from 'node:fs';
 
@@ -15,6 +16,7 @@ just that stretch (both included). --scale is a share of 1920x1080 (default 2/3,
   {from: {type: 'string'}, to: {type: 'string'}, out: {type: 'string'}, scale: {type: 'string'}},
 );
 const {film} = pickFilm(positionals);
+needStart(film);
 const {TIMING} = await loadTiming(film);
 let range;
 try {

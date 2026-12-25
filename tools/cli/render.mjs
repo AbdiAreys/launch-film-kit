@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, cli, die, fmtSeconds, loadTiming, mb, pickFilm, rel} from './lib.mjs';
+import {needStart} from '../start/start.mjs';
 import {bundleFilm, pickComposition, renderVideo, shotRange} from './remotion.mjs';
 
 const {values: o, positionals} = cli(
@@ -19,6 +20,7 @@ holds only one film.
   {from: {type: 'string'}, to: {type: 'string'}, out: {type: 'string'}, scale: {type: 'string'}, concurrency: {type: 'string'}, light: {type: 'boolean'}},
 );
 const {film} = pickFilm(positionals);
+needStart(film);
 const {TIMING} = await loadTiming(film);
 let range;
 try {
