@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - [Taste](docs/taste.md): how to choose well with no reference film. Write down the average and leave it, take one taste for each direction and go all the way, choose between two and never score one. References are now optional everywhere.
-- `npm run explore -- <film> --read` reads the code of the boards and refuses the ones nobody designed: boxes with text, a font that was never loaded, a sheet tilted two degrees, spaced capitals, pills, glows, a word that blinks into another, a taste that is named and not used. Each direction now has its own file.
+- `npm run explore -- <film> --read` reads the code of the boards and refuses the ones nobody designed: boxes with text, a font that was never loaded, a sheet tilted two degrees, spaced capitals, pills, glows, a word that blinks into another, a taste that is named and not used. Each direction now has its own file. `npm run check` names the same signs in a finished film.
 - [In use](docs/placement.md): the product does its real job in its real place, and the place is different afterwards. Every direction answers where, when, what calls for it and what changed, and has a board of it.
 - [Software in motion](docs/software.md): how data acts, how a flat frame gets depth, and how a film moves somebody with nobody in it.
 - [Examples](docs/examples.md): a shelf of films for products that do not exist, each with what to take from it and what is its own. `npm run examples` lists them, and `--beside <film>` puts your frames next to theirs.

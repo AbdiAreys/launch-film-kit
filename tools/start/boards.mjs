@@ -27,6 +27,22 @@ const MADE = /<(?:svg|path|canvas|Img|Photo|Clip|Capture|OffthreadVideo)\b|(?:h|
 const QUIET = ['sketch', 'motion', 'fonts', 'measure', 'grid', 'film', 'fontGate'];
 const engineParts = (code) => [...code.matchAll(/src\/engine\/([\w/]+)/g)].map((m) => m[1].split('/').at(-1)).filter((n) => !QUIET.includes(n));
 
+/** The small signs that nobody designed a picture, in the code of a board or a shot. */
+export const signs = (code) => {
+  const out = [];
+  const say = (what) => out.push(what);
+  const tilt = [...code.matchAll(/rotate\((-?\d+(?:\.\d+)?)deg\)/g)].find((m) => Math.abs(+m[1]) > 0 && Math.abs(+m[1]) <= 12);
+  if (tilt) say(`"${tilt[0]}" tilts something a little to make it lively. Straight, or turned because something turned it`);
+  if (/textTransform:\s*['"]uppercase['"]/.test(code) && /letterSpacing:\s*['"]?0*\.?[1-9]/.test(code)) say('small spaced capitals as a label. Say it in the sentence, or leave it out');
+  if (/borderRadius:\s*(?:['"]?(?:999+|50vh|100vh|\d{3,}px)|\d{3,}\b)/.test(code)) say('a pill. Give the control the shape it has in the product');
+  if (/boxShadow:\s*['"`]0 0 \d{2,}|(?:textShadow|drop-shadow)[^;\n]*\b0 0 \d{2,}/.test(code)) say('a glow. Light comes from something in the picture and falls on something');
+  const swap = /\{?\b(?:f|frame)\s*[<>]=?\s*[\w.]+\s*\?\s*(['"`])[^'"`\n]+\1\s*:\s*(['"`])[^'"`\n]*\2/.exec(code);
+  if (swap && !/^\{?\w+\s*[<>]=?\s*[\w.]+\s*\?\s*(['"`])(?:#|var|none|visible|hidden|auto|block|url)/.test(swap[0])) say(`"${swap[0].slice(0, 48)}" makes one word blink into another. Show what changes it, and let it move (docs/chains.md)`);
+  return out;
+};
+/** The same for a finished film: `sources` maps path to source text. */
+export const signFindings = (sources) => Object.entries(sources ?? {}).filter(([f]) => /\.tsx$/.test(f) && !/[\\/]explore[\\/]/.test(f)).flatMap(([f, s]) => signs(clean(String(s ?? ''))).map((w) => ({level: 'warn', rule: 'nobody-designed-it', msg: `${f}: ${w}. If it is meant, end the line with "// on purpose: the reason".`})));
+
 /** `files` is {'A.tsx': source}. `directions` is what EXPLORE.md says. Gives a list of sentences, each saying what is wrong and what to do. */
 export const boardProblems = (files, directions, list = tastes()) => {
   const out = [];
@@ -47,13 +63,7 @@ export const boardProblems = (files, directions, list = tastes()) => {
   for (const [file, code] of named) {
     const say = (what) => out.push(`${file}: ${what}`);
     if (/fontFamily|<text\b/.test(code) && !/filmFonts\(|theme['"]|look['"]|fonts['"]/.test(code)) say('names a font and never loads it, so the picture is in Arial. Take it with npm run fonts -- use, then filmFonts from src/engine/fonts');
-    const tilt = [...code.matchAll(/rotate\((-?\d+(?:\.\d+)?)deg\)/g)].find((m) => Math.abs(+m[1]) > 0 && Math.abs(+m[1]) <= 12);
-    if (tilt) say(`"${tilt[0]}" tilts something a little to make it lively. Straight, or turned because something turned it`);
-    if (/textTransform:\s*['"]uppercase['"]/.test(code) && /letterSpacing:\s*['"]?0*\.?[1-9]/.test(code)) say('small spaced capitals as a label. Say it in the sentence, or leave it out');
-    if (/borderRadius:\s*(?:['"]?(?:999+|50vh|100vh|\d{3,}px)|\d{3,}\b)/.test(code)) say('a pill. Give the control the shape it has in the product');
-    if (/boxShadow:\s*['"`]0 0 \d{2,}|(?:textShadow|drop-shadow)[^;\n]*\b0 0 \d{2,}/.test(code)) say('a glow. Light comes from something in the picture and falls on something');
-    const swap = /\{?\b(?:f|frame)\s*[<>]=?\s*[\w.]+\s*\?\s*(['"`])[^'"`\n]+\1\s*:\s*(['"`])[^'"`\n]*\2/.exec(code);
-    if (swap && !/^\{?\w+\s*[<>]=?\s*[\w.]+\s*\?\s*(['"`])(?:#|var|none|visible|hidden|auto|block|url)/.test(swap[0])) say(`"${swap[0].slice(0, 48)}" makes one word blink into another. Show what changes it, and let it move (docs/chains.md)`);
+    signs(code).forEach(say);
   }
   if (!/ease|spring\(|cubic|Easing|bezier|stretch|\b\w+\s*\*\s*\w+\s*\*\s*\(3/i.test(all)) out.push('nothing in the moving boards eases: every move starts and stops like a machine. Curves are in src/engine/motion.ts');
   return out;
