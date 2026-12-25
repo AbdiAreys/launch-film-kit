@@ -129,7 +129,7 @@ DAY.forEach((notes, b) => {
   clack(f + beat / 4, 0.25, 0.3);
   clack(f + (3 * beat) / 4, 0.28, -0.3);
 });
-// one train leaves, and the next runs through the name: up in every loop, and a note where the loop closes
+// the line backs out, turns, and runs through the name: up in every loop, and a note where the loop closes
 air(E('morning', 'leave') + 2, 18, 0.8, (u) => 0.02 + 0.2 * u * u, (u) => u * u, {pan: 0.4});
 E('morning', 'loops').forEach((f, i) => {
   const n = [76, 79, 84][i];

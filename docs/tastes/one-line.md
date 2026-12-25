@@ -31,6 +31,16 @@ This is a poster that moves: three or four flat colours that fight a little, ver
 | **Motion** | Everything travels along the line or bends with it. It bends in 12 to 22 frames, then rests long enough to read. No bounce |
 | **Sound** | The line is the instrument. Things in it tick as they pass, its height is a pitch when it bends, a loop is a slide up to a note. Kick and bass under that, so that it still hits |
 
+## Where things stand
+
+Measured on the thirteen films, best against weakest. The general rules are in [balance](../balance.md).
+
+- **The line keeps its row and the words travel along it.** In the best films the next line of text starts at the same height 85% of the time, in the weakest 62%. When the row does change, the line has bent there.
+- **Cut it or clear it.** The line runs out of the frame on both sides, or its end is far inside. Things that almost touch the edge are five times as common in weak films.
+- **Short words, large.** About nine letters a line and capitals of 60 px or more, so the line has to be thick enough for them, or the camera near enough.
+- **In the product, one row is lit.** What is read has capitals of 32 px or more. The other rows are there and pale, and the light goes from row to row with whatever travels on the line.
+- **Symmetry is allowed.** These are flat pictures with few things in them, and the best were symmetric as often as the weak. What answers the line is a change of colour, not a second object.
+
 ## Where it disagrees
 
 - **With [tech](../tech.md):** strong colour in 3% of the picture is the middle of twelve films, not a law. This one fills the frame with it. It does not look like a snack, because there are few things in it, all with an edge, and because the screen is true and can be read.
@@ -75,12 +85,14 @@ A loop cannot come from `bend`, because everything after it would have to spin r
 
 ```tsx
 const {pts, at} = strung(letters.map((d) => ({pts: centreline(d), size: 2.5})), {from: -3000, x: 0, to: 5200, y: 540});
-const head = lerp(1800, stop + 1100, brake(f, E.write, E.written, 2));   // how far the end of the line has run
+// how far the end of the line has run: back to where the first letter begins, then through all of them
+const head = f < E.write ? lerp(5100, 2960, ramp(f, E.leave, E.write, ease.inOut)) : lerp(2960, stop + 1100, ramp(f, E.write, E.written, ease.inOut));
 <Ribbon pts={pts} weight={120} ink={C.night} ground={C.dawn} to={head} over={at.map(([a, b]) => [lerp(a, b, 0.66), lerp(a, b, 0.97)]).filter(([a]) => head > a)}
-  riders={[{text: 'The night train, in one line.', at: head - 1100, ...}]} />
+  riders={[{text: 'The night, in one line.', at: head - 1100, ...}]} />
 ```
 
 - **Run through the loops, do not grow them.** `strung` can also make a loop from nothing (`size` from 0), but until it is wider than the line it is a lump. In the first cut of [Eel](../../films/eel/README.md) that was eight ugly frames of a name.
+- **The line has one end.** The line that brought the last sentence backs out until its end stands where the name begins, and the same end writes. In the first render of Eel the old line left while a new one came in behind it, and for ten frames the name was in two pieces.
 - Each letter starts and ends on the line, going right. Letters made of loops (e, l, o, b, f, h) are easy. One with a sharp turn (i, u, t) needs a rounder drawing.
 - `over` is where the line passes over itself, with a gap of the ground's colour. This is what makes it a word and not a knot. The gap goes right across the line below: one that stops halfway leaves a notch.
 - The last sentence rides just behind the end of the line, through every letter, and stops where it is read.
@@ -110,3 +122,5 @@ side is the slope of the night's timetable, on the product's own screen, with th
 the pink, and it is morning. The night's green is the line now, and it writes the name.
 
 Learn how it is joined. Do not make another sleeper.
+
+**A scene to start from:** [`templates/boards/one-line.tsx`](../../templates/boards/one-line.tsx). Keep the one line, its thickness, the control cut from the same line and the words that ride on it; change the sentence "in this product the line is ___", the case, the colours, the letters and what the edge between the two grounds means.

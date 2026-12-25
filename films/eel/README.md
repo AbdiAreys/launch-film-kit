@@ -12,7 +12,7 @@ An invented night train. Twelve seconds, one line, no cut, no photograph: only S
 | 00:01 | The windows shut from the ends to the middle. One stays awake | [Picture.tsx](Picture.tsx), `windows` |
 | 00:03 | The sleeper is unrolled into the timetable, and each station's strip runs out from the point the line lands on | [Picture.tsx](Picture.tsx), `nightLine` and `Timetable` |
 | 00:06.5 | The train runs on into the pink, and its carriages are the next line | [Picture.tsx](Picture.tsx), `train` |
-| 00:08 | One train leaves, and the next one writes the name | [Picture.tsx](Picture.tsx), `Morning` |
+| 00:08 | The line backs out to where the name begins, turns, and writes it. It has one end, so the name is never in two pieces | [Picture.tsx](Picture.tsx), `Morning` |
 
 ## Change it
 
