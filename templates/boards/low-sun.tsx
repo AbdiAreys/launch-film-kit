@@ -51,18 +51,18 @@ const INK = {
 };
 
 /** Everything below takes its colour, line, corner and letters from here, the screen of the product too: that is why it belongs to the place. */
-export const LOOK: Look = {grounds: [INK.ground, INK.shade], surface: INK.paper, ink: INK.ink, soft: INK.soft, accent: INK.press, line: INK.ink, rule: 3, corner: 10, voice: F.voice, weight: 500, size: 44};
+export const LOOK = {grounds: [INK.ground, INK.shade], surface: INK.paper, ink: INK.ink, soft: INK.soft, accent: INK.press, line: INK.ink, rule: 3, corner: 10, voice: F.voice, weight: 500, size: 44, inks: {back: INK.back, early: INK.early, rim: INK.rim}} satisfies Look;
 
 const words = (size: number, color = LOOK.ink): React.CSSProperties => ({fontFamily: LOOK.voice, fontWeight: LOOK.weight, fontSize: size, lineHeight: 1.1, letterSpacing: '-0.02em', color, whiteSpace: 'nowrap'});
 const font = (size: number) => `${LOOK.weight} ${size}px ${LOOK.voice}`;
 
 /** The light that everything here shares. A larger `size` is a softer evening, and it eats small letters. */
-const LIGHT = {ground: LOOK.grounds[0], shade: LOOK.grounds[1], rim: INK.rim, size: 0.0047};
+const LIGHT = {ground: LOOK.grounds[0], shade: LOOK.grounds[1], rim: LOOK.inks.rim, size: 0.0047};
 
-const Press: React.FC = () => <div style={{...words(LOOK.size, INK.paper), height: '100%', display: 'grid', placeItems: 'center'}}>{SAY.press}</div>;
+const Press: React.FC = () => <div style={{...words(LOOK.size, LOOK.surface), height: '100%', display: 'grid', placeItems: 'center'}}>{SAY.press}</div>;
 const press = (x: number, y: number, tall: number, flat = 0): Thing => {
   const box = [x, y, 400, 104] as const;
-  return {id: 'press', shape: slab(...box, LOOK.corner), box, tall, flat, top: LOOK.accent, side: blend(LOOK.accent, INK.shade, 0.55), face: <Press />};
+  return {id: 'press', shape: slab(...box, LOOK.corner), box, tall, flat, top: LOOK.accent, side: blend(LOOK.accent, LOOK.grounds[1], 0.55), face: <Press />};
 };
 
 // ---- The key picture and the move are one place: cards on a shelf, seen from above. ----
@@ -98,7 +98,7 @@ const Card: React.FC<{item: Item; done?: number; right?: boolean}> = ({item, don
 /** A neighbour lies flat, in the sun. The frame cuts it: there are more of them than we can see. */
 const lying = (item: Item, x: number, right = false): Thing => {
   const box = [x, FOOT - H, W, H] as const;
-  return {id: item.name, shape: slab(...box, LOOK.corner), box, tall: THICK, top: LOOK.surface, side: INK.back, face: <Card item={item} right={right} />};
+  return {id: item.name, shape: slab(...box, LOOK.corner), box, tall: THICK, top: LOOK.surface, side: LOOK.inks.back, face: <Card item={item} right={right} />};
 };
 
 /** What the shelf looks like at one moment. Every number is 0 before and 1 after: `down` the card, `pressed`, `said` the state on the card,
@@ -130,7 +130,7 @@ const Shelf: React.FC<{down?: number; pressed?: number; said?: number; gone?: nu
     >
       {/* the shelf: the only line on the page, and everything stands on it */}
       <div style={{position: 'absolute', left: -200, top: FOOT - LOOK.rule, width: 2400, height: LOOK.rule, background: LOOK.line}} />
-      <div style={{position: 'absolute', left: LEFT, top: FOOT - H, width: W, height: H, transformOrigin: '50% 100%', transform: `translateY(${-edge}px) scaleY(${tall / H})`, borderRadius: LOOK.corner, background: blend(INK.back, LOOK.surface, lit), boxShadow: `inset 0 5px ${LOOK.surface}, 0 ${edge}px ${INK.back}`}}>
+      <div style={{position: 'absolute', left: LEFT, top: FOOT - H, width: W, height: H, transformOrigin: '50% 100%', transform: `translateY(${-edge}px) scaleY(${tall / H})`, borderRadius: LOOK.corner, background: blend(LOOK.inks.back, LOOK.surface, lit), boxShadow: `inset 0 5px ${LOOK.surface}, 0 ${edge}px ${LOOK.inks.back}`}}>
         <Card item={CASE[0]} done={said} />
       </div>
     </Sunlit>
@@ -173,7 +173,7 @@ const DESK: View = {x: 960, y: 540, zoom: 1, lift: 0.22};
 /** Most is missing on top, as the product sorts it. So the shadow falls down the list and across to the open item. */
 const ORDER = [0, 2, 3, 1, 4];
 /** Earlier in the day than the key picture: the shade is lighter, because people have to read what lies in it. */
-const DAY = {...LIGHT, shade: INK.early};
+const DAY = {...LIGHT, shade: LOOK.inks.early};
 
 const Row: React.FC<{item: Item}> = ({item}) => (
   <div style={{height: '100%', padding: '0 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
@@ -193,7 +193,7 @@ const Sheet: React.FC = () => (
         </div>
       ))}
     </div>
-    <div style={{...words(LOOK.size * 0.72), marginTop: 40}}>{DETAIL.note}</div>
+    <div style={{...words(LOOK.size * 0.75), marginTop: 40}}>{DETAIL.note}</div>
   </div>
 );
 
@@ -202,11 +202,11 @@ export const Use: React.FC = () => {
   const rows = ORDER.map((n, i): Thing => {
     const item = CASE[n];
     const box = [ROW.x, ROW.y + i * ROW.step, ROW.w, ROW.h] as const;
-    return {id: item.name, shape: slab(...box, LOOK.corner), box, tall: 6 + PER_KG * Math.max(0, item.need - item.have), top: LOOK.surface, side: INK.back, face: <Row item={item} />};
+    return {id: item.name, shape: slab(...box, LOOK.corner), box, tall: 6 + PER_KG * Math.max(0, item.need - item.have), top: LOOK.surface, side: LOOK.inks.back, face: <Row item={item} />};
   });
   return (
     <AbsoluteFill>
-      <Sunlit {...DAY} sun={SIDE} view={DESK} things={[...rows, {id: 'sheet', shape: slab(...sheet, LOOK.corner), box: sheet, tall: 8, top: LOOK.surface, side: INK.back, face: <Sheet />}, press(SHEET.x + SHEET.w - 400, 882, 34)]}>
+      <Sunlit {...DAY} sun={SIDE} view={DESK} things={[...rows, {id: 'sheet', shape: slab(...sheet, LOOK.corner), box: sheet, tall: 8, top: LOOK.surface, side: LOOK.inks.back, face: <Sheet />}, press(SHEET.x + SHEET.w - 400, 882, 34)]}>
         <div style={{...words(LOOK.size * 1.5), position: 'absolute', left: ROW.x, top: 110}}>{DETAIL.list}</div>
       </Sunlit>
     </AbsoluteFill>
