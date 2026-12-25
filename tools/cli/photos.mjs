@@ -17,6 +17,7 @@ npm run photos -- <command> ...
   wellcome <slug> <query...>   eyes, brains, bodies, plants, old science plates (Wellcome Collection). No key
   space <slug> <query...>      the moon, planets, rockets, earth from above (NASA). No key
   commons <slug> <query...>    Wikimedia Commons, only what needs no more than a credit. No key
+  material <slug> <query...>   paper, cloth, wood, plaster, metal, seen from above and evenly lit (Poly Haven, CC0). No key
   web <slug> <query...>        free pictures from many sites (Openverse), the same licences. No key, about 10 searches a day
                                                                           each adds to <slug>, so one sheet can compare them all
   sheet <slug> [columns] [start]                                          a contact sheet of the results, to look at

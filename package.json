@@ -47,6 +47,7 @@
     "photos": "node tools/cli/photos.mjs",
     "footage": "node tools/cli/footage.mjs",
     "sounds": "node tools/cli/sounds.mjs",
+    "icons": "node tools/cli/icons.mjs",
     "fonts": "node tools/cli/fonts.mjs",
     "capture": "node tools/cli/capture.mjs",
     "check": "node tools/cli/check.mjs",

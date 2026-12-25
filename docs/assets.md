@@ -17,7 +17,8 @@ it. What a picture or a clip is **for** is [another page](06-photos.md), and how
 | Space | `photos -- space` | NASA | none |
 | Sounds and music | `npm run sounds -- search` | Openverse, mostly [Freesound](https://freesound.org). `--music` for music | none, about 10 searches a day with `photos -- web` |
 | Fonts | `npm run fonts -- suggest`, `sheet`, `use` | Every family on [Fontsource](https://fontsource.org), which has all of [Google Fonts](https://fonts.google.com) | none |
-| Textures | `npm run textures` | [Poly Haven](https://polyhaven.com/textures), for rendered 3D | none |
+| Surfaces | `photos -- material` | [Poly Haven](https://polyhaven.com/textures): paper, cloth, wood, plaster, seen from above and evenly lit, CC0. Something a flat film can stand on. `npm run textures` brings the same for rendered 3D | none |
+| Icons | `npm run icons -- search` | About 200 open sets through [Iconify](https://icon-sets.iconify.design), as outlines a film can draw, bend or open | none |
 | The product itself | `npm run capture` | Its own site: colours, fonts, logo, screens | none |
 
 `npm run doctor` says which keys are set. A key goes in an environment variable, never in a file.
@@ -53,7 +54,7 @@ They have no way in for a program, or refuse one. Open them yourself, or ask the
 | [Art Institute of Chicago](https://www.artic.edu/collection), [Rijksmuseum](https://www.rijksmuseum.nl/en/rijksstudio), [Smithsonian Open Access](https://www.si.edu/openaccess), [Europeana](https://www.europeana.eu), [Library of Congress](https://www.loc.gov/free-to-use/) | Paintings, prints, posters, maps, old photographs | Item by item. Take the ones marked CC0 or public domain |
 | [Fontshare](https://www.fontshare.com) | Well-made faces that are not on every site | [Free in a film, not to pass on](https://www.fontshare.com/licenses/itf-ffl): never commit the files to a public repository, and never cut them down or convert them. `fonts -- use <film> voice=./Face.woff2` |
 | [ambientCG](https://ambientcg.com) | Paper, metal, cloth, concrete | CC0 |
-| [Iconify](https://icon-sets.iconify.design), [Simple Icons](https://simpleicons.org) | Icons and company marks | Per set. A mark still belongs to its company: show it only when it is true that the product works with it |
+| [Simple Icons](https://simpleicons.org) | Company marks | A mark still belongs to its company: show it only when it is true that the product works with it |
 | [Sonniss GDC bundles](https://sonniss.com/gameaudiogdc) | Thousands of recorded effects | Free in a film, no credit. Not to pass on as sound files |
 | [Incompetech](https://incompetech.com) | Music | Free with the credit it asks for |
 | [ElevenLabs](https://elevenlabs.io), or any voice, music or picture service in your own tool list | [Voices](07-sound.md#a-voice-over), music, effects | Paid plans for commercial use. Say the price and wait for a yes. [No AI video and no made people](06-photos.md#what-may-be-used) |
