@@ -49,7 +49,7 @@ sheet at full size, one at a time, go through it frame by frame, and write in it
 1. **Does it flow?** Follow one thing from frame to frame. Does it jump, stop dead, turn back, or arrive before it left? Does the last frame of this sheet lead into the first of the next?
 2. **Does anything lie on top?** A word, a screen or a cut-out that does not share the light, the grain and the angle of its place ([native](native.md)).
 3. **Is every in-between a picture?** The middle of a move is seen as well: an eye half closed, a page half turned, a letter half risen. If it is ugly at rest, it is ugly at speed.
-4. **Would you keep this frame?** Colour, light, what leads, what is empty.
+4. **Would you keep this frame?** Colour, light, what leads, what answers it, where it is empty ([balance](balance.md)).
 5. **Is anything generic?** A card, a glow, a slide, a move you have seen in every template.
 
 Fix, render, run it again: only the rows whose frames changed are empty. `check` says which are left, and `master` stops until none is.

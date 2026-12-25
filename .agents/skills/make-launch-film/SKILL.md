@@ -14,7 +14,7 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 
 ## What to read, and when
 
-Watch or lay out the standard first: `npm run demo -- press`, or `docs/media/press.jpg` and `npm run motion -- press` when you see only stills. **Before the questions and the directions:** [the start](../../../docs/start.md), [the directions](../../../docs/directions.md), [taste](../../../docs/taste.md), [the product in use](../../../docs/placement.md), [native](../../../docs/native.md) and [the brand kit](../../../docs/brand.md).
+Watch or lay out the standard first: `npm run demo -- press`, or `docs/media/press.jpg` and `npm run motion -- press` when you see only stills. **Before the questions and the directions:** [the start](../../../docs/start.md), [the directions](../../../docs/directions.md), [taste](../../../docs/taste.md), [the product in use](../../../docs/placement.md), [native](../../../docs/native.md), [balance](../../../docs/balance.md) and [the brand kit](../../../docs/brand.md).
 **After the pick:** [the level](../../../docs/level.md), [chains](../../../docs/chains.md), and the page of your look
 ([tech](../../../docs/tech.md), [collage](../../../docs/collage.md), or [worlds](../../../docs/worlds.md) for the colour look). [Parts](../../../docs/parts.md) when you build. The press film and [the examples](../../../docs/examples.md) are the standard: put your
 frames next to theirs (`npm run examples -- --beside <film>`) before you show anything to anybody. Open the rest when you get there:
@@ -125,7 +125,7 @@ and send the boards and your choices with the film. Spending money and publishin
    and it goes in only when `npm run doctor` says this computer can make it and the owner wants it. Never a plain-coloured 3D shape. No AI video, no founder to camera, no generated people, and [no stranger shown as a customer](../../../docs/06-photos.md#people).
 5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred. **Build on moves that work:** [the ways](../../../docs/chains.md#ways-one-thing-becomes-another), [how software moves](../../../docs/software.md), [the dark film's moves](../../../docs/collage.md#moves-that-real-films-use), a film you studied. What is new is what they are done to. No picture bounces when it is swapped.
 6. **Things move, sentences stand.** One thing moves, for a reason, and lands: the product did something, or this carries us to what is next. Then the line beside it
-   stands whole and still while it is read. At rest the frame is a [composed picture](../../../docs/level.md#the-frame-at-rest).
+   stands whole and still while it is read. At rest the frame is a [composed picture](../../../docs/level.md#the-frame-at-rest): the thing off the middle and [something that answers it](../../../docs/balance.md).
 7. **The look belongs to this company.** `brief.md` names [tech](../../../docs/tech.md), [collage](../../../docs/collage.md) or colour, never bright by habit, and the key picture. Its material, its light and its
    shape are in every place, up to the mark.
 

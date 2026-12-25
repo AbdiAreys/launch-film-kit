@@ -51,6 +51,18 @@ const PARTS: Piece[] = [{id: 'row', home: {x: 1210, y: 400, w: 520, h: 64}, Draw
 <Pieces pieces={PARTS} at={E.press} first="send" app={APP} look={LOOK} to={{row: {x: 240, y: 420, w: 1180, h: 190}}} Skin={Sheet} />
 ```
 
+**Five ways the good ones do it** (what stays true is the table above):
+
+| | What the film changes |
+| --- | --- |
+| **One part, taken out** | The one row, card or button at work, laid out 0.45 to 0.9 of the frame wide, its neighbours cut by the frame. The whole program is on screen once at most |
+| **One ground** | The page of the product is the ground of the film. No panel, no outline: its rows lie straight on the place, and only the edge towards the light is drawn |
+| **The colour leaves the panel** | Everything goes to ink and its second tone, one colour stays for what acts. On the press it moves from the switch to what the switch changed |
+| **The control is a thing of the film** | The thread is the button, the horizon is the slider, the ring of light is the dial. What comes out of it is the next picture |
+| **The product says the line** | The claim is typed in its field, is its empty message, is the question at the top. In words a person would type |
+
+A whole window 0.6 to 0.95 wide, floating in the middle with a margin all round, takes a third of the time in the weakest films and almost none in the best.
+
 - **Somebody who uses it every day still knows it.** Show the frame to them, or hold it beside the real screen: the same words in the same order, the same control, the same result. If it promises something the product does not do, it is wrong, however good it looks.
 
 ## Feeling, with nobody there

@@ -1,6 +1,6 @@
 import React from 'react';
 import {rand} from '../../src/engine/motion';
-import {ADDRESS, BUTTONS, CORK, NAME, WHAT, labelCreased} from './place';
+import {ADDRESS, BUTTONS, CORK, NAME, WHAT, labelCreased, rollAt} from './place';
 import {liesAt} from './cloth';
 
 // What is sewn on the shirt, and the cork the iron lives on. All of it in millimetres on the same table.
@@ -27,7 +27,7 @@ export const ShirtDefs: React.FC = () => (
   </defs>
 );
 
-export const Buttons: React.FC<{f: number}> = ({f}) => <>{BUTTONS.map((y) => <Button key={y} {...liesAt(0, y, f)} />)}</>;
+export const Buttons: React.FC<{f: number}> = ({f}) => <>{BUTTONS.filter((y) => y > rollAt(f).y + rollAt(f).r).map((y) => <Button key={y} {...liesAt(0, y, f)} />)}</>;
 
 const OPENING = 'M-62 -34C-42 -64 42 -64 62 -34C64 -10 36 22 0 34C-36 22 -64 -10 -62 -34Z';
 const WING = 'M0 32C-34 22 -62 -6 -62 -36C-70 -36 -80 -30 -88 -20C-88 14 -78 58 -56 102C-34 82 -12 58 0 32Z';
@@ -54,9 +54,14 @@ export const Collar: React.FC<{children: React.ReactNode}> = ({children}) => (
   </g>
 );
 
-/** The label. Its far corner is folded over until the nose has been there. */
+/** The label. It is folded over, name and all, until the nose has been there. */
 export const Label: React.FC<{f: number; font: string}> = ({f, font}) => {
   const q = labelCreased(f);
+  // the crease runs from the top edge to the right edge; the corner lies mirrored on the other side of it
+  const lip = {x: 40 - 66 * q, y: -33 + 35 * q};
+  const [a, b] = [66 * q, 35 * q];
+  const flap = (2 * a * b) / Math.max(1e-6, a * a + b * b);
+  const tip = {x: 40 - flap * b, y: -33 + flap * a};
   return (
     <g transform={`rotate(${-5 * q}) skewX(${9 * q})`}>
       <rect x={-13} y={3} width={57} height={10} rx={0.6} fill="#F7F6F2" />
@@ -68,9 +73,9 @@ export const Label: React.FC<{f: number; font: string}> = ({f, font}) => {
       <text x={0} y={-3.6} textAnchor="middle" fontFamily={font} fontSize={6.8} fontWeight={500} fill="#FAF9F5">{WHAT}</text>
       {q > 0.01 ? (
         <g opacity={q}>
-          <path d={`M40 -33L${40 - 34 * q} -33L40 ${-33 + 26 * q}Z`} fill="#C6C9DE" />
-          <path d={`M${40 - 34 * q} -33L40 ${-33 + 26 * q}L${40 - 25 * q} ${-33 + 23 * q}Z`} fill="#4458E2" />
-          <path d="M-22 -33L-10 3M6 -33L14 3" stroke="#101C86" strokeOpacity={0.5} strokeWidth={1.4} />
+          <path d={`M41 -34H${lip.x}L41 ${lip.y}Z`} fill="#C6C9DE" />
+          <path d={`M${lip.x} -33L40 ${lip.y}L${tip.x} ${tip.y}Z`} fill="#4458E2" stroke="#1A2AA6" strokeWidth={0.5} />
+          <path d="M-33 -33L-27 3" stroke="#101C86" strokeOpacity={0.5} strokeWidth={1.4} />
         </g>
       ) : null}
     </g>

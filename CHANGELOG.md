@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Balance](docs/balance.md): where the thing stands, where the words sit, what stays empty and where the eye is, from 2,500 arrangements in 68 launch films. Every direction now says what is heavy and what answers it, `npm run explore` reads the place of the words off the boards, and `npm run check -- <film> --picture` names words that are too small, stuck to the side, always in the middle or a long way from the last.
 - [Leggio](films/leggio/brief.md), an example film for software: an invented tool that keeps the parts of an orchestra the same. Its interface is the sheet music itself, so eight cut bars fold out of every part, the parts sort into a score, and the score leaves for 29 music stands. All drawn in code, notes included.
 - [The slate](docs/start.md#5-the-slate): what the person approves is the first code of the film. Every board file exports its `LOOK`, `npm run new` copies the picked boards to `films/<film>/slate` and plays them in time with a score, and the shots take every colour, letter and line from there. The three other shapes stay, to learn from.
 - `npm run icons` finds a shape in about 200 open icon sets and writes its outline and its credit into the film, and `npm run photos -- material` finds paper, cloth and wood to stand things on. Neither needs a key.

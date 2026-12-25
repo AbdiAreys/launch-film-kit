@@ -77,6 +77,7 @@ set the words moving to fill it. Numbers find a dull film. They do not find a ba
 
 Stop the film wherever it rests. That frame is a picture somebody would keep.
 
+- **Balanced:** [what is heavy, what answers it, where it is empty](balance.md). The words are beside the thing, not over the middle.
 - **One leader:** the largest or the brightest thing, and the eye goes there first. What supports it is clearly smaller.
 - **Clear ground round it.** The words have a side of their own, never a busy part of the picture, and they [stand on something there](native.md#words).
 - **Things line up.** The line and the thing share an edge, a centre or a baseline, and the margins agree.
