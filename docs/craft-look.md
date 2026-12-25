@@ -14,12 +14,14 @@ The standard for every film here is [the level](level.md). Three things to do be
 2. **Finish one still first,** at full quality, and put it beside the best frame of the best film you have. Build no second shot before it holds up.
 3. **Things look like themselves.** A notification has an icon, a sender and words, and can be read for half a second. A dash, a dot or a grey box standing for a thing is a placeholder.
 
-`npm run bar` reports flat colour as a number and does not judge it. Plain ground is right. A film with no subject on that ground is not, and only looking will tell you.
+`npm run bar` reports flat colour as a number and does not judge it. Plain ground is right for a rest, or when the thing on it leaves something behind. A film that lives on it looks like the others ([a test for a ground](#ground-and-colour)).
 
 ## Ground and colour
 
 - **A test before you draw a ground.** Name the thing in the product it comes from, and the moment in the film that changes it. In 357 grounds of 13 launch films, the ones that answered the action were the hardest to copy, and the ones
   that only drifted were as generic as the ones that stood still. If you cannot name both, use one flat colour and spend the work on what stands in front.
+- **Three questions for every ground,** in this order. Where in the product does it come from? What in it changes when something happens in front? Would a rival have to redraw it? Two times no: draw another one. In 14 films (328
+  grounds, scored by eye) the ones few rivals could use answer the action 43% of the time and stand still 6%. The ones anybody could use answer 4% and stand still 90%. [Nap](tastes/nap.md) is a whole taste built on this, with code.
 - **Many grounds, each with a reason.** Here every thing brings its own place and its own colour, and one rule holds them together. 22 of the 39 films change at
   most twice, and the ones with many grounds and no rule for them felt weaker: it is the rule that was missing.
 - **Light and dark are equally common** (18 and 17). Light grounds are mostly a warm off-white near `#F8F7F4`, not pure white. Pure black means "no place at all". A lifted black near `#141414`
