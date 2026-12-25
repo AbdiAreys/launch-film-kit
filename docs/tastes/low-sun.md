@@ -62,6 +62,7 @@ Two states and the way between them. `blend` and `lateness` in `sun.ts` do it fr
   2. **Shade on a lit page.** Solid letters come down out of the sky: a haze first, then a sharp word.
   3. **Printed on the page or on a thing,** like any other label. Small, and only what the product would say.
 - A line made of light needs 1.2 seconds standing still. It is slower to read than ink.
+- Words that leave go straight from the colour of shade to the colour of the page. Half a shade is as warm as the edge of one, so words that thin out turn red on the way: take `warmth` to 0 while they do, as `warmthAt` in `films/noonward/week.ts` does.
 - Never more than two lines, and never small. Under about 90 px on a 1080p frame, the soft edge eats the letter. For words that fall through a wall, set `size` to 0.0047, the sun as it is in the sky, and give them a third of the frame: with
   a larger sun they are hard work on a phone.
 - **Keep a word when the rest goes.** The next line, or the name, can grow from one that is already lying there. It costs nothing and there is no empty page between them.

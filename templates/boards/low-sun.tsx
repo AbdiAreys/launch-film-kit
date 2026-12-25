@@ -36,7 +36,7 @@ const DETAIL = {
   list: 'For the weekend', // PLACEHOLDER: the name of the list, as it is in the product
   title: 'Sunday needs 30 kg', // PLACEHOLDER: what the open item is about
   rows: [['Seeded rye', '24 loaves', '12 kg'], ['Dark rye', '18 loaves', '13.5 kg'], ['Rye rolls', '90', '4.5 kg']], // PLACEHOLDER: real rows that add up to the title
-  note: 'Two 15 kg sacks from Hale Mill, here on Friday', // PLACEHOLDER: what the press will do, before anybody presses
+  note: 'Two 15 kg sacks, here on Friday', // PLACEHOLDER: what the press will do, before anybody presses
 };
 const INK = {
   ground: '#FBD08A', // PLACEHOLDER: your warm colour, as the sun makes it. For a cold brand turn it round: cold page, warm shade
@@ -51,7 +51,7 @@ const INK = {
 };
 
 /** Everything below takes its colour, line, corner and letters from here, the screen of the product too: that is why it belongs to the place. */
-export const LOOK = {grounds: [INK.ground, INK.shade], surface: INK.paper, ink: INK.ink, soft: INK.soft, accent: INK.press, line: INK.ink, rule: 3, corner: 10, voice: F.voice, weight: 500, size: 44, inks: {back: INK.back, early: INK.early, rim: INK.rim}} satisfies Look;
+export const LOOK = {grounds: [INK.ground, INK.shade], surface: INK.paper, ink: INK.ink, soft: INK.soft, accent: INK.press, line: INK.ink, rule: 3, corner: 10, voice: F.voice, weight: 500, size: 46, inks: {back: INK.back, early: INK.early, rim: INK.rim}} satisfies Look;
 
 const words = (size: number, color = LOOK.ink): React.CSSProperties => ({fontFamily: LOOK.voice, fontWeight: LOOK.weight, fontSize: size, lineHeight: 1.1, letterSpacing: '-0.02em', color, whiteSpace: 'nowrap'});
 const font = (size: number) => `${LOOK.weight} ${size}px ${LOOK.voice}`;
@@ -142,7 +142,7 @@ export const Key: React.FC = () => <Shelf />;
 
 /** Every frame number of the move. Each thing begins because the one before it has arrived, and the last 24 frames are rest.
  * The first sentence has more than a second before the press: words made of light are slower to read than ink. */
-const AT = {press: 36, pressed: 41, said: 52, tip: 46, flat: 71, gone: 79, come: 64, sharp: 96};
+const AT = {press: 36, pressed: 41, said: 52, tip: 46, flat: 71, gone: 79, come: 61, sharp: 78};
 export const frames = 120;
 
 export const Move: React.FC = () => {
@@ -178,7 +178,7 @@ const DAY = {...LIGHT, shade: LOOK.inks.early};
 const Row: React.FC<{item: Item}> = ({item}) => (
   <div style={{height: '100%', padding: '0 36px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
     <span style={words(LOOK.size)}>{item.name}</span>
-    <span style={words(LOOK.size * 0.8, item.have < item.need ? LOOK.ink : LOOK.soft)}>{item.have < item.need ? `${amount(item.need - item.have)} short` : 'enough'}</span>
+    <span style={words(LOOK.size, item.have < item.need ? LOOK.ink : LOOK.soft)}>{item.have < item.need ? `${amount(item.need - item.have)} short` : 'enough'}</span>
   </div>
 );
 const Sheet: React.FC = () => (
@@ -186,14 +186,14 @@ const Sheet: React.FC = () => (
     <div style={words(LOOK.size * 1.5)}>{DETAIL.title}</div>
     <div style={{marginTop: 34, borderTop: `${LOOK.rule}px solid ${LOOK.line}`}}>
       {DETAIL.rows.map(([what, many, much]) => (
-        <div key={what} style={{display: 'grid', gridTemplateColumns: '1fr 200px 150px', alignItems: 'center', height: 112, borderBottom: `${LOOK.rule / 2}px solid ${LOOK.line}`}}>
-          <span style={words(LOOK.size * 0.9)}>{what}</span>
-          <span style={words(LOOK.size * 0.75, LOOK.soft)}>{many}</span>
-          <span style={{...words(LOOK.size * 0.9), textAlign: 'right'}}>{much}</span>
+        <div key={what} style={{display: 'grid', gridTemplateColumns: '1fr 220px 190px', alignItems: 'center', height: 112, borderBottom: `${LOOK.rule / 2}px solid ${LOOK.line}`}}>
+          <span style={words(LOOK.size)}>{what}</span>
+          <span style={words(LOOK.size, LOOK.soft)}>{many}</span>
+          <span style={{...words(LOOK.size), textAlign: 'right'}}>{much}</span>
         </div>
       ))}
     </div>
-    <div style={{...words(LOOK.size * 0.75), marginTop: 40}}>{DETAIL.note}</div>
+    <div style={{...words(LOOK.size), marginTop: 40}}>{DETAIL.note}</div>
   </div>
 );
 
