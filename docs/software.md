@@ -51,6 +51,8 @@ const PARTS: Piece[] = [{id: 'row', home: {x: 1210, y: 400, w: 520, h: 64}, Draw
 <Pieces pieces={PARTS} at={E.press} first="send" app={APP} look={LOOK} to={{row: {x: 240, y: 420, w: 1180, h: 190}}} Skin={Sheet} />
 ```
 
+  Where the scene is drawn on a canvas or in one SVG, `arrange` in `src/engine/look.ts` gives the same places as plain numbers, and the scene draws the parts itself.
+
 **Five ways the good ones do it** (what stays true is the table above):
 
 | | What the film changes |
