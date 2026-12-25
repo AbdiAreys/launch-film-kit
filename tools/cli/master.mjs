@@ -9,6 +9,8 @@ import {CHROMIUM, FRAME_TIMEOUT, ROOT, capture, cli, die, fmtSeconds, loadTiming
 import {duration, hasAudio, loudness, rawFrame, videoInfo} from './media.mjs';
 import {estimateSeconds, fingerprint, phoneKbps, planChunks, resumePlan} from './master-plan.mjs';
 import {meanAbsDiff} from './qc-metrics.mjs';
+import {logProblems, readLog} from '../frames/log.mjs';
+import {exempt, needStart} from '../start/start.mjs';
 import {bundleFilm, pickComposition, renderVideo} from './remotion.mjs';
 import {scan} from './scan.mjs';
 
@@ -33,6 +35,13 @@ unless the film's sources changed since they were rendered. Without --resume it 
   {scale: {type: 'string', default: '2'}, fps: {type: 'string', default: '60'}, resume: {type: 'boolean'}, chunk: {type: 'string'}, frames: {type: 'string'}, concurrency: {type: 'string'}},
 );
 const {film} = pickFilm(positionals);
+needStart(film);
+if (!exempt(film) && !o.frames) {
+  const page = path.join(ROOT, 'films', film, 'frames.md');
+  const {TIMING} = await loadTiming(film);
+  const left = logProblems({log: fs.existsSync(page) ? readLog(fs.readFileSync(page, 'utf8')) : null, print: fingerprint(ROOT, film), total: TIMING.grid.total});
+  if (left.length) die(`Not yet. Look at every frame before the master (docs/08-review-loop.md):\n${left.map((p) => `  - ${p}`).join('\n')}\nNext: npm run demo -- ${film}, then npm run frames -- ${film}`);
+}
 const scale = Number(o.scale);
 const fps = Number(o.fps);
 if (!(scale > 0)) die('--scale must be a number above 0 (2 gives 4K).');

@@ -181,6 +181,9 @@ If the owner asked you to run without stopping, there is no voice. Say in the la
 | **The owner** | They like the idea | They read the lines into a phone, one file for each. `--with files` |
 | **This computer** | Always, with `uv` | `--with local`: an open model (Kokoro, Apache 2.0). Free, no key. Good for a draft, and good enough for a short film |
 
+**Which voice.** Take the kind the person named. When they leave it to you: a news anchor for a dark or [surreal](directions.md#surreal) film, close to the microphone, level, never acting; a person from the trade for a practical one; for a film where the motion leads, none. Listen to three before you choose, and
+to the whole line, not to its first word.
+
 **Write it for the ear.** One person speaking calmly, in sentences of 2 to 9 words. In 132 launch films that we measured, 73 have a speaker. The middle one says 2.1 words for each second of film, and starts within half a second.
 Leave more room than that when things flash: about 1.2 words a second. The picture shows the thing, and the voice says why it matters. They never say the same thing at the same time, except the one line that is written large.
 The last words are the words on the last card.
@@ -193,6 +196,11 @@ The last words are the words on the last card.
 
 Never copy the voice of a real person who has not said yes, and never let a made voice claim to be a journalist, a customer or a station that exists. Write in `voice.json` where the voice comes from and why the film may use it.
 Commercial use of ElevenLabs needs a paid plan.
+
+### Recorded sounds and music
+
+`npm run sounds -- search door door closing` finds recordings that ask for no more than a credit, and `get` puts one in `films/<id>/sound/found/` and where the mixer looks. `--music` finds music, for `--score track:<file>`. [Other places](assets.md#places-without-a-command) have thousands more. A real recording under a
+modelled sound is often what makes a place feel real: a room, a street, rain.
 
 ### 8. Look at the arc
 

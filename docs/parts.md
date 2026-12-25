@@ -58,6 +58,8 @@ three that your product already has. None of them is a picture until something r
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [Pictures made into something else](collage.md#parts), a run of them, thin marks, spoken words | the film is a collage, or one second of it is | `collage.tsx`, `passes.ts` |
+| [One place, one camera, and words that stand in it](native.md#one-place) | the film is one continuous world, which is the default | `place.ts`, `Planted.tsx` |
+| [A stretch of footage](assets.md#footage) | something real moves in the film | `assets.tsx` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
 
 ## A drawing made of grains

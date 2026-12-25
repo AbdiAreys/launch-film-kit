@@ -57,13 +57,21 @@ const scanFilm = (id) => {
     const [pad, ext] = [frames[0].split('.')[0].length, frames[0].split('.')[1]];
     sequences[e.name] = {dir: url(p), first, frames: run, pad, ext, ...imageSize(path.join(p, frames[0]))};
   }
+  // footage: each stretch is a folder of pictures, with clip.json beside them
+  const clips = {};
+  for (const e of list(path.join(dir, 'clips'))) {
+    const files = e.isDirectory() ? fs.readdirSync(path.join(dir, 'clips', e.name)).filter((f) => /^\d+\.(jpe?g|webp|png)$/i.test(f)).sort() : [];
+    if (!files.length) continue;
+    const p = path.join(dir, 'clips', e.name);
+    clips[e.name] = {dir: url(p), first: parseInt(files[0], 10), frames: files.length, pad: files[0].split('.')[0].length, ext: files[0].split('.')[1], ...imageSize(path.join(p, files[0]))};
+  }
   const photos = {};
   for (const e of list(path.join(dir, 'photos'))) {
     const m = e.name.match(/^(.+)\.(jpe?g|png|webp)$/i);
     if (m) photos[m[1]] = {file: url(path.join(dir, 'photos', e.name)), ...imageSize(path.join(dir, 'photos', e.name))};
   }
   const mix = ['mix.flac', 'mix.m4a', 'mix.wav'].map((f) => path.join(dir, 'audio', f)).find((p) => fs.existsSync(p) && fs.statSync(p).size > 1000);
-  return {sequences, side, photos, mix: mix ? url(mix) : null};
+  return {sequences, side, clips, photos, mix: mix ? url(mix) : null};
 };
 
 export const scan = () => {
@@ -79,11 +87,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   cli(`
 npm run assets
 
-Lists what each film has in public/<film>/: 3D sequences with their frame counts, photos, and the mix.
+Lists what each film has in public/<film>/: 3D sequences and footage with their frame counts, photos, and the mix.
 Every command that renders does this first, so run it only to see the list.
 `);
   for (const [id, f] of Object.entries(scan())) {
     const seqs = Object.entries(f.sequences).map(([k, s]) => `${k} ${s.frames}f`);
-    console.log(`${id}: 3D ${seqs.join(', ') || 'none yet'} | photos ${Object.keys(f.photos).length} | mix ${f.mix ? 'yes' : 'none yet'}`);
+    console.log(`${id}: 3D ${seqs.join(', ') || 'none yet'} | clips ${Object.entries(f.clips).map(([k, c]) => `${k} ${c.frames}f`).join(', ') || 'none'} | photos ${Object.keys(f.photos).length} | mix ${f.mix ? 'yes' : 'none yet'}`);
   }
 }

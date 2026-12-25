@@ -20,6 +20,8 @@ enough for a phone or a feed. A 4K master of it can be made later, on [Google Co
 - The machine is prepared: power mode, process priority, GPU and free disk, as in
   [01-intake](01-intake.md#4-prepare-the-machine-now-not-at-2-am).
 
+`npm run master` stops while a frame of the film [has not been looked at](08-review-loop.md#every-single-frame).
+
 ## Steps
 
 ### 1. 4K stills first

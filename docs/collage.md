@@ -4,7 +4,7 @@ The third look. `**Look:** collage` in `brief.md` chooses it. Pictures that have
 of one is a painting and the other half is letters or squares. The words are small, light and still. The music hits. It suits a product that finds, reads, sees, remembers, makes or watches something,
 and a company that wants to be felt before it is understood. It is wrong for a product people choose because it is plain and safe.
 
-Everything in [the level](level.md) still holds: moving on frame 1, the product clear by the middle, no bare cuts outside a run, one place where it all stands still.
+Everything in [the level](level.md) still holds: moving on frame 1, the product clear by the middle, no bare cuts outside a run, one place where it all stands still. So does [native](native.md): in this look more than in any other, what is pasted on shows.
 The numbers behind this page come from about 140 launch films that we measured, and are given where they are used.
 
 ## The product comes first here too
@@ -66,19 +66,19 @@ does that, and it is the first thing that makes a film look like a template.
 ## What it is made of
 
 1. **A ground that is a picture turned down:** a night sea, a drawing in dots, a field of characters in one ink. Never plain black with a glow. The white version works as well: paper, black engravings, one colour.
-2. **Pictures from many places, made into one family** by one treatment: a two-colour tone, the same grain, the same brightness. Museums give away paintings, prints and sculpture, and space agencies give away the
-   moon ([where to look](06-photos.md#where-to-look)). Cut things out: a hand, an eye, a statue, a shell.
+2. **Pictures and footage from many places, made into one family by choosing,** by one light and one brightness, and never by a filter: each keeps [its own clean colour](native.md#colour). Old films, museums and space agencies give theirs away
+   ([where to look](assets.md)). Things that move beat things that stand: an eye that blinks, a sea, a press. Cut them out: a hand, an eye, a statue, a shell.
 3. **One shape in one place** that all of them pass through.
 4. **Thin marks that measure something true:** four small squares at the corners of the thing being looked at, a fine line, a label with a real time or source. One signal colour. If a label says nothing, take it off.
-5. **Quiet type over loud pictures.** A light serif or a fine sans, two to four words at a time, always in the same places. Never heavy, never moving while the pictures move.
+5. **Quiet type in loud pictures.** A normal sans at a medium weight, small, two to four words at a time, [standing on something in the shot](native.md#words). Never heavy, never moving while the pictures move.
 
 ## The run
 
 - A run is 5 to 9 pictures, 3 to 6 frames each, that gets faster and then stops on one picture for a second or two. The stop is what people remember. The fastest films we measured have 12 to 19 cuts in two seconds, and then they rest.
-- One or two runs in 30 seconds. A film that flashes all the way through is as flat as one that never does.
+- **A run is a choice, not the look.** Leave it out unless the person asked for a film that flashes: by default a dark film is [one continuous place](native.md#one-place). At most one run in 30 seconds, with something carried in and something carried out, in the picture and in the sound.
 - **Keep every picture at one brightness.** `<Burst>` does it. It looks better, and flashing between dark and bright can cause a seizure: more than three flashes in a second is an error in `npm run review`, and it is never switched off.
 - Cut on the sixteenth notes. The subject stays on the same centre, so the eye never has to look for it.
-- This is the one place where a bare cut is right. Into the run and out of it, something carries.
+- Inside a run is the one place where a bare cut is right.
 
 ## Parts
 
@@ -101,12 +101,13 @@ Characters used as a texture are not code on screen. Nobody is meant to read the
 
 ## The sound
 
-This look usually wants [hype music](craft-sound.md#hype), and it is the one that gains most from [a voice](07-sound.md#a-voice-over). In our set, films with a speaker say about two words for each second of film.
+This look usually wants [hype music](craft-sound.md#hype), and it is the one that gains most from [a voice](07-sound.md#a-voice-over): a news anchor, close and level, who says strange things as if they were the headlines. In our set, films with a speaker say about two words for each second of film.
 
 ## Mistakes
 
 - A beautiful minute, and nobody can say what the product does. Show somebody the film with the sound off and ask.
-- Every effect at once. Choose two treatments and keep them.
+- Every effect at once, or one effect on everything. A treatment goes on one thing, because the product is doing something to it.
+- The product's screen stuck on an old machine or floating over a landscape. [Build it from what is there](native.md#the-products-screen).
 - A knock or a small bounce on every new picture, or finished pieces that slide about. See [the moves](#moves-that-real-films-use).
 - Pictures chosen because they looked clever. Each needs an answer to "why this one?".
 - The same moon, statue and eye as everybody else. Take the one your product would look at.
