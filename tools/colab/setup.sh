@@ -10,7 +10,12 @@ if [ "$(node --version 2>/dev/null)" != "$NODE" ]; then
   tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1
 fi
 apt-get -qq update
-apt-get -qq install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2-dev libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+LIBS="libnss3 libdbus-1-3 libgbm-dev libasound2-dev libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2"
+# From Ubuntu 24.04 on, three of them have a new name
+for lib in libatk1.0-0 libatk-bridge2.0-0 libcups2; do
+  if [ -n "$(apt-cache policy "${lib}t64" 2>/dev/null | grep Candidate | grep -v none)" ]; then LIBS="$LIBS ${lib}t64"; else LIBS="$LIBS $lib"; fi
+done
+apt-get -qq install -y $LIBS
 mkdir -p /usr/share/glvnd/egl_vendor.d
 echo '{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}' > /usr/share/glvnd/egl_vendor.d/10_nvidia.json
 npm ci --no-audit --no-fund

@@ -46,7 +46,7 @@ export const Tiles: React.FC<{f: number; items: readonly Tile[]; stages: readonl
           <div key={i} style={at(s.x, s.y, {width: s.w, height: s.h, borderRadius: k.corner, overflow: 'hidden', background: k.panel, opacity: s.o * (pick && !mine ? 1 - 0.6 * chosen : 1), transform: `scale(${s.z * (mine && pick ? 1 - 0.03 * (part(f, pick.at - 2, pick.at) - land(f, pick.at, pick.at + 6)) : 1)})`})}>
             <div style={at(0, 0, {width: aw, height: ah, overflow: 'hidden'})}><t.Art w={aw} h={ah} /></div>
             <Txt x={22} y={ah + 38} s={27} room={s.w - 190}>{t.title}</Txt>
-            <Txt x={22} y={ah + 65} s={18} c={k.soft} room={s.w - 190}>{t.line}</Txt>
+            <Txt x={22} y={ah + 68} s={24} c={k.soft} room={s.w - 190}>{t.line}</Txt>
             {t.note && <Txt x={s.w - 22} y={ah + 52} s={25} a="r" c={k.accent}>{t.note}</Txt>}
             {t.icon && <Icon n={t.icon} s={24} c={k.accent} x={s.w - 28 - 24 - (t.note?.length ?? 0) * 14} y={ah + 31} />}
             <div style={{position: 'absolute', inset: 0, borderRadius: k.corner, boxShadow: `inset 0 0 0 ${mine ? 1.4 + 1.8 * chosen : 1.4}px ${mine && chosen > 0 ? tint(k.accent, cl(chosen)) : k.line}`}} />

@@ -86,6 +86,8 @@ add(joinProblems({plan: joinPlan(brief), shots: inOrder, film, log: readLog(fs.e
 const fonts = readFilmFonts(film)?.fonts ?? null;
 const fontDir = filmFontsDir(film);
 const fontFiles = Object.fromEntries((fs.existsSync(fontDir) ? fs.readdirSync(fontDir) : []).filter((n) => n.endsWith('.woff2')).map((n) => [n, fs.readFileSync(path.join(fontDir, n))]));
+const boardDir = path.join(dir, 'explore', 'boards');
+const boardCode = fs.existsSync(boardDir) ? fs.readdirSync(boardDir).filter((n) => /\.tsx?$/.test(n)).map((n) => fs.readFileSync(path.join(boardDir, n), 'utf8')).join('\n') : '';
 const letters = Object.values(fontFiles).map((buf) => readFont(buf).chars);
 add(
   fontFindings({
@@ -97,6 +99,7 @@ add(
     common: catalog().families.filter((x) => x.common).map((x) => x.family),
     covered: (ch) => letters.some((chars) => covers(chars, ch)),
     brand: briefField(brief, 'Brand typeface') ?? '',
+    boards: boardCode,
   }),
 );
 const lettersFile = path.join(dir, 'letters.json');

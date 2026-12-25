@@ -311,8 +311,8 @@ export const briefFindings = (brief) => {
 
 /** The film's fonts. `fonts` is fonts.json's list or null, `files` {name: sha256 or null} for what is in public/<film>/fonts,
  * `voices` the voice of every other film, `common` the families every second film uses, `covered(ch)` whether any of the
- * film's fonts has a letter, `brand` the typeface brief.md says is the product's own. */
-export const fontFindings = ({film, fonts, files, sources, voices = {}, common = [], covered = () => true, brand = ''}) => {
+ * film's fonts has a letter, `boards` the code of the drawn directions, which may still use a font the film dropped, `brand` the typeface brief.md says is the product's own. */
+export const fontFindings = ({film, fonts, files, sources, voices = {}, common = [], covered = () => true, brand = '', boards = ''}) => {
   const out = [];
   for (const [file, source] of Object.entries(sources)) {
     if (/from ['"]@remotion\/google-fonts/.test(source)) out.push(f('error', `${file} loads a font from the network. Put it in the film instead: npm run fonts -- use ${film} voice=<font>, then filmFonts in theme.ts.`));
@@ -330,7 +330,7 @@ export const fontFindings = ({film, fonts, files, sources, voices = {}, common =
     else if (!font.why && common.includes(font.family)) out.push(f('error', `${font.family} is on every second product. If it is right for this one, say why: npm run fonts -- use ${film} ${name}=${font.id ?? '<font>'} --why "...".`));
     else if (!font.why) out.push(f('warn', `No reason is written for ${font.family} (${name}). Say what it has to do with the product: npm run fonts -- use ${film} ${name}=${font.id ?? '<font>'} --why "...".`));
     if (font.kind === 'own') out.push(f('warn', `${font.family} (${name}) is a font you have a licence for. Most licences do not let you pass the file on: keep it out of a public repository.`));
-    if (!new RegExp(`\\.${esc(name)}\\b`).test(code)) out.push(f('warn', `${font.family} (${name}) is in fonts.json and nothing uses it. Use it, or: npm run fonts -- drop ${film} ${name}.`));
+    if (!new RegExp(`\\.${esc(name)}\\b`).test(code + boards)) out.push(f('warn', `${font.family} (${name}) is in fonts.json and nothing uses it. Use it, or: npm run fonts -- drop ${film} ${name}.`));
   }
   const same = Object.keys(voices).filter((id) => id !== film && fonts.voice && voices[id] === fonts.voice.family);
   const theirs = fonts.voice && brand.toLowerCase().includes(fonts.voice.family.toLowerCase());
