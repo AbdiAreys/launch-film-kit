@@ -7,7 +7,8 @@ import {type Book, drawLeaves, drawLetters, makeBook, pagesNow} from './page.ts'
 import {paint} from './paint.ts';
 import {CUP, LAMP, PENCIL, PHONE, SPECS} from './place.ts';
 import {type Pen, sheet} from './solid.ts';
-import {bendAt, eyeAt, lidAt, lit, moments, shakes} from './state.ts';
+import {bendAt, eyeAt, lidAt, lit, moments, shakes, slowTable, steamAt} from './state.ts';
+import {drawSteam} from './steam.ts';
 import {drawScreen, makeThings} from './things.ts';
 import {BUZZES, LEAF, SHUT, T} from './timing.ts';
 
@@ -35,11 +36,11 @@ const put = (g: Pen, x: number, y: number, turn: number, size: number, draw: () 
   g.restore();
 };
 
-const draw = ({things, book}: Cast, {now: g, image}: Sheets, f: number) => {
+const draw = ({things, book}: Cast, {now: g, image}: Sheets, f: number, repaint: boolean) => {
   const {width: pw, height: ph} = g.canvas;
   const [eye, bend] = [eyeAt(f), bendAt(f)];
   const [bent, light] = [bender(bend), lit(f)];
-  paint(image.data, pw, ph, eye, bend, light);
+  if (repaint) paint(image.data, pw, ph, eye, bend, light);
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.putImageData(image, 0, 0);
   const k = (eye.z * pw) / W;
@@ -92,6 +93,7 @@ const draw = ({things, book}: Cast, {now: g, image}: Sheets, f: number) => {
   put(g, lid.x + off, lid.y + off * 1.15, lid.turn, lid.size, () => things.lid.shadow(g, lid.high));
   g.globalAlpha = 1;
   put(g, lid.x, lid.y, lid.turn, lid.size, () => things.lid.draw(g));
+  if (steamAt(f) > 0) drawSteam(g, f, steamAt(f));
   lampshade(g);
 };
 
@@ -132,7 +134,7 @@ export const Table: React.FC = () => {
     const g = shown.current.getContext('2d')!;
     const n = moments(f);
     for (let i = 0; i < n; i++) {
-      draw(cast, sheets.current, f + (0.5 * i) / n);
+      draw(cast, sheets.current, f + (0.5 * i) / n, i === 0 || !slowTable(f));
       g.globalAlpha = 1 / (i + 1); // the average of all of them so far
       g.drawImage(sheets.current.now.canvas, 0, 0);
     }

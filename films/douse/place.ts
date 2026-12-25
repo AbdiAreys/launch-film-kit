@@ -21,6 +21,7 @@ export const SEE = {
   table: {x: 960, y: 540, z: 1},
   /** the table pulls at the camera too */
   sunk: {x: 905, y: 545, z: 1.2},
-  page: {x: 985, y: 490, z: 1.72},
+  /** the lid, the page and the tea */
+  page: {x: 985, y: 452, z: 1.6},
   name: {x: 1236, y: 548, z: 1.44},
 } satisfies Record<string, View>;

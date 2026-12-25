@@ -6,8 +6,8 @@ const {at, beat: b} = G;
 const carry = (what: string) => ({how: 'carry' as const, what});
 
 const shots = {
-  // close on a line in a book. The phone beside it buzzes, and the line bends
-  read: {from: at(1), to: at(2), events: {buzz: [4, 2 * b], back: 2 * b + 8}},
+  // close on a line in a book, long enough to read it. The phone beside it buzzes, and the line bends
+  read: {from: at(1), to: at(2), events: {buzz: [12, 2 * b], back: 2 * b + 8}},
   // the whole table: every buzz pulls it further down, the letters leave the page, and in the end the lid is pulled in as well
   pull: {from: at(2), to: at(5), events: {buzz: [b, 4 * b, 6 * b, 8 * b, 9 * b + 8], leave: 2 * b + 8, tip: 10 * b}, join: carry('the table, and the line that is bent')},
   // it is shut. The table is flat, the letters are back, and now they say something

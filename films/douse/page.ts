@@ -118,7 +118,7 @@ export const drawLetters = (g: Pen, book: Book, f: number, bent: Bent, air: bool
       return;
     }
     // round and in: slow to come off the page, and then it has no choice
-    const go = fall ? t ** 2.1 : 1 - ease.out(1 - t);
+    const go = fall ? t ** 2.1 : t ** 4; // back in its place early, so that a word is a word again and not a crowd
     const from = bent.to(home);
     const [dx, dy] = [from.x - PHONE.x, from.y - PHONE.y];
     const swing = (fall ? 0.75 : -0.5) * go * (0.6 + 0.8 * rand(i + 300));

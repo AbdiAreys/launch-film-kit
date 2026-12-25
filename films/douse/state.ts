@@ -62,5 +62,9 @@ export const moments = (f: number) => {
   if (f >= read.from + read.events.back && f < pull.from + 24) return 4;
   if (f >= pull.from + pull.events.leave && f < SHUT + 42) return 6;
   if (f >= turn.from - 4 && f < turn.from + turn.events.name + 4) return 8;
-  return BUZZES.some((b) => f >= b && f < b + 12) ? 4 : 1;
+  return BUZZES.some((b) => f >= b && f < b + 6) ? 8 : BUZZES.some((b) => f >= b && f < b + 12) ? 4 : 1;
 };
+/** While only letters are fast, the table under them is painted once for a frame and not for every moment. It is the slow part. */
+export const slowTable = (f: number) => f >= pull.from + pull.events.leave && f < SHUT - 16 && !BUZZES.some((b) => f >= b && f < b + 12);
+/** how much of the steam over the tea one sees: it was there all the time, and nobody looked */
+export const steamAt = (f: number) => ramp(f, SHUT + 14, SHUT + 60, ease.sway);

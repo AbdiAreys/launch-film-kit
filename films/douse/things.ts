@@ -36,10 +36,11 @@ const lid = () => {
   }, (g) => {
     // the name is pressed into the enamel
     g.textAlign = 'center';
-    g.font = `520 27px ${F.voice}`;
-    for (const [off, ink] of [[1.1, 'rgba(255,176,150,.55)'], [0, 'rgba(120,16,6,.85)']] as const) {
+    g.font = `560 41px ${F.voice}`;
+    // the far wall catches the lamp, the near one is dark, and the bottom lies in shadow
+    for (const [off, ink] of [[1.7, 'rgba(255,196,172,.9)'], [-0.9, 'rgba(70,4,0,.8)'], [0, '#7A0F06']] as const) {
       g.fillStyle = ink;
-      g.fillText(NAME, off, 158 + off);
+      g.fillText(NAME, off, 152 + off);
     }
   });
 };
