@@ -10,6 +10,7 @@ import {signFindings} from '../start/boards.mjs';
 import {openPoints, roundsOf} from '../start/rounds.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
+import {balanceFindings} from './balance.mjs';
 import {scan} from './scan.mjs';
 import {joinPlan, joinProblems, readLog} from '../direct/cards.mjs';
 import {WORDS_TAG} from '../../src/engine/words.ts';
@@ -127,7 +128,7 @@ const creditsFile = path.join(ROOT, 'public', film, 'photos', 'credits.json');
 const credits = fs.existsSync(creditsFile) ? readJson(creditsFile).photos : {};
 add(creditFindings(assets.photos, credits));
 const clipCredits = path.join(ROOT, 'public', film, 'clips', 'credits.json');
-const clipLines = fs.existsSync(clipCredits) ? readJson(clipCredits).clips : {};
+const clipLines = (fs.existsSync(clipCredits) && readJson(clipCredits).clips) || {};
 add(Object.keys(assets.clips ?? {}).filter((n) => !clipLines[n]?.license).map((n) => ({level: 'warn', msg: `The clip "${n}" has no maker or licence in public/${film}/clips/credits.json. Take it with npm run footage -- get, or write the line by hand (docs/assets.md).`})));
 
 // people in the photos
@@ -194,7 +195,9 @@ if (o.picture) {
     }),
   );
   if (reads.size < every.length) add([{level: 'warn', msg: `${every.length - reads.size} frames did not answer where their words are.`}]);
-  add(wordFindings(every.filter((n) => reads.has(n)).map((n) => ({f: n, words: reads.get(n)}))));
+  const read = every.filter((n) => reads.has(n)).map((n) => ({f: n, words: reads.get(n)}));
+  add(wordFindings(read));
+  add(balanceFindings(read));
   await browser.close({silent: true});
   fs.rmSync(tmp, {recursive: true, force: true});
   if ([...bytes.values()].some((b) => !b)) add([{level: 'error', msg: 'ffmpeg could not read some rendered frames, so the picture checks did not run.'}]);

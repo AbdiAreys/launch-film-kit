@@ -45,13 +45,14 @@ In `EXPLORE.md` each says, in a line:
 | Ground | What everything stands on, and where in the product it comes from |
 | Type | The face, its weight, its size, and what the words stand on in the picture |
 | Colour | Each one with its job, and the one that is held back |
+| Balance | In the key picture: [what is heavy and where, what answers it, where it is empty and what for](balance.md#before-you-draw-a-board-say-four-things) |
 | Made of | Interface, letters, footage, paintings, light: and [where they come from](assets.md) |
 | Moves by | The one way things become other things. Name the film you studied, or the [move](chains.md#ways-one-thing-becomes-another) it is |
 | Sound | The instruments, the voice, the loudest moment |
 | Only ours | Why a rival could not run it |
 | Risk | How it fails. If nothing could go wrong, it is the average film |
 
-**Then write its look as values.** Each board file exports `LOOK` (`src/engine/look.ts`): the grounds, what the product's parts are made of here, two inks, the colour that is held back, the line and its weight, the corner, the letters
+**Then write its look as values.** Each board file exports `LOOK` (`src/engine/look.ts`): the grounds, what the product's parts are made of here, two inks, the colour that is held back, the line and its weight, the corner, further inks by their job, the letters
 and their size. The three boards take everything from it. If the direction is picked, the whole film does.
 
 **Then draw it.** Words cannot be picked from. Every direction gets three boards in `explore/boards/`, in final type and final materials, never a sketch with labels on it:

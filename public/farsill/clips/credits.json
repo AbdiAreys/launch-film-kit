@@ -1,0 +1,50 @@
+{
+  "film": "farsill",
+  "clips": {
+    "sea": {
+      "who": "Pedro Sousa",
+      "title": "Glowing Ocean Under A Purple Sky",
+      "page": "https://archive.org/details/Glowing_Ocean_Under_A_Purple_Sky",
+      "source": "Internet Archive",
+      "license": "CC0",
+      "from": 4,
+      "pictures": 12
+    },
+    "pane-sea": {
+      "who": "Pedro Sousa",
+      "title": "Glowing Ocean Under A Purple Sky",
+      "page": "https://archive.org/details/Glowing_Ocean_Under_A_Purple_Sky",
+      "source": "Internet Archive",
+      "license": "CC0",
+      "from": 9,
+      "pictures": 14
+    },
+    "storm": {
+      "who": "NASA Johnson Space Center",
+      "title": "Space Station Cameras Capture Stark View of Hurricane Florence, 2018",
+      "page": "https://archive.org/details/HurricaneFlorence180912",
+      "source": "Internet Archive",
+      "license": "public domain",
+      "from": 102,
+      "pictures": 24
+    },
+    "pane-aurora": {
+      "who": "NASA",
+      "title": "Time-Lapse Astronaut Photography of Earth (February 3, 2012)",
+      "page": "https://archive.org/details/Time-lapseAstronautPhotographyOfEarthfebruary32012",
+      "source": "Internet Archive",
+      "license": "public domain",
+      "from": 11,
+      "pictures": 14
+    },
+    "pane-city": {
+      "who": "NASA",
+      "title": "Time-Lapse Astronaut Photography of Earth (February 3, 2012)",
+      "page": "https://archive.org/details/Time-lapseAstronautPhotographyOfEarthfebruary32012",
+      "source": "Internet Archive",
+      "license": "public domain",
+      "from": 5.5,
+      "pictures": 14
+    }
+  }
+}
