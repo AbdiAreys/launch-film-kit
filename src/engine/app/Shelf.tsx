@@ -192,7 +192,7 @@ export const Shelf: React.FC<{
   }
 
   return (
-    <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: 1 - away, transform: `translateY(${-80 * away}px)`}}>
+    <div style={{position: 'absolute', inset: 0, opacity: 1 - away, transform: `translateY(${-80 * away}px)`}}>
       {cards}
     </div>
   );

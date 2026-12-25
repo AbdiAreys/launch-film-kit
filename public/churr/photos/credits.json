@@ -1,0 +1,141 @@
+{
+  "film": "churr",
+  "photos": {
+    "owl-face": {
+      "file": "owl-face.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/409792858",
+      "license": "CC0",
+      "title": "Barred owl"
+    },
+    "owl": {
+      "file": "owl.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/67118062",
+      "license": "CC0",
+      "title": "Barred owl"
+    },
+    "cardinal": {
+      "file": "cardinal.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/256022747",
+      "license": "CC0",
+      "title": "Northern cardinal"
+    },
+    "wren": {
+      "file": "wren.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/253648152",
+      "license": "CC0",
+      "title": "Carolina wren"
+    },
+    "thrush": {
+      "file": "thrush.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/162512075",
+      "license": "CC0",
+      "title": "Wood thrush"
+    },
+    "robin": {
+      "file": "robin.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/21390116",
+      "license": "CC0",
+      "title": "American robin"
+    },
+    "screech": {
+      "file": "screech.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/146899309",
+      "license": "CC0",
+      "title": "Eastern screech owl"
+    },
+    "whip": {
+      "file": "whip.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/278649908",
+      "license": "CC0",
+      "title": "Eastern whip-poor-will"
+    },
+    "oriole": {
+      "file": "oriole.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/88173051",
+      "license": "CC0",
+      "title": "Baltimore oriole"
+    },
+    "towhee": {
+      "file": "towhee.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/12934894",
+      "license": "CC0",
+      "title": "Eastern towhee"
+    },
+    "veery": {
+      "file": "veery.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/26843266",
+      "license": "CC0",
+      "title": "Veery"
+    },
+    "nighthawk": {
+      "file": "nighthawk.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/126590095",
+      "license": "CC0",
+      "title": "Common nighthawk"
+    },
+    "jay": {
+      "file": "jay.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/156136915",
+      "license": "CC0",
+      "title": "Blue jay"
+    },
+    "tanager": {
+      "file": "tanager.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/294215840",
+      "license": "CC0",
+      "title": "Scarlet tanager"
+    },
+    "phoebe": {
+      "file": "phoebe.jpg",
+      "source": "iNaturalist",
+      "photographer": "no rights reserved",
+      "photo_url": "https://www.inaturalist.org/observations/77975969",
+      "license": "CC0",
+      "title": "Eastern phoebe"
+    },
+    "wood": {
+      "file": "wood.jpg",
+      "source": "Poly Haven",
+      "photographer": "Poly Haven",
+      "photo_url": "https://polyhaven.com/a/misty_pines",
+      "license": "CC0",
+      "title": "Misty Pines, a flat view out of the panorama"
+    },
+    "song": {
+      "file": "song.png",
+      "source": "own",
+      "photographer": "this film",
+      "photo_url": "films/churr/sound/calls.py",
+      "license": "own",
+      "title": "The picture of the film's own bird track, drawn by films/churr/sound/calls.py"
+    }
+  }
+}

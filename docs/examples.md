@@ -11,6 +11,7 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 
 | | For | Direction | Taste | Kind |
 | --- | --- | --- | --- | --- |
+| [Churr](#churr) | Recorders that listen to a wood all night and an app that says who sang. | tech | none | app |
 | [Douse](#douse) | A weighted lid for your phone, so that the evening is yours. Invented. | surreal | one impossible rule, kept by everything in the frame | thing |
 | [Eel](#eel) | a night train and the page that shows you your night, invented | motion | one-line | service |
 | [Farsill](#farsill) | A service that plays live sound from far-away places, to fall asleep to. | surreal, tech | collage | service |
@@ -24,6 +25,22 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 | [Quittance](#quittance) | an accounting app that matches every payment that comes in to the invoice it pays (invented) | motion | engraved | app |
 | [Setdown](#setdown) | A mat for a repairer's bench that draws round every part set down on it, invented | practical | nap | thing |
 | [Teasel](#teasel) | A service that goes through a firm's payments overnight and finds the one that is wrong. | motion | nap | service |
+
+## Churr
+
+![Six moments of Churr](media/examples/churr.jpg)
+
+Recorders that listen to a wood all night and an app that says who sang. **tech**, no named taste, 32 seconds. [Watch it](media/examples/churr.mp4). [Source](../films/churr).
+
+**Take from it**
+
+- The product's own subject is the material: every shape on screen is drawn from the sound that you hear at that moment, so picture and sound cannot drift apart
+- One picture turns into the next through something they share: trees stretch into columns and come out as sound, the cells of a call turn out to be the owl, a card opens into its page, the map on the page becomes the ground
+- Real screens, in full: a running clock, a list that fills, a page that scrolls, a player whose play head is where your ear is. Nothing on them is filler
+- One photograph of a wood is every hour of the film. A colour ramp makes it night, dusk, midnight and morning
+- Words stand in the gaps between the trunks, and the trees that are nearer cover them
+
+**Its own, never yours:** the sound picture as ink; the owl out of its own call; the whip-poor-will as the beat; the three rising strokes.
 
 ## Douse
 

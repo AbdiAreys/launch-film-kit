@@ -1,0 +1,165 @@
+{
+ "about": "Which sound plays on which picture event. The birds are a track of their own: every picture of sound in the film was drawn from it.",
+ "space": "studio",
+ "bed": {
+  "lufs": -16.5
+ },
+ "bus": {
+  "glue": 1.2,
+  "drive": 1.5
+ },
+ "recording": {
+  "file": "public/churr/audio/birds.wav",
+  "lufs": -18,
+  "duck": 4,
+  "room": -13
+ },
+ "cues": [
+  {
+   "on": "wood.find",
+   "play": "tick",
+   "level": -20,
+   "class": "secondary",
+   "pan": 0.4,
+   "room": -14
+  },
+  {
+   "on": "wood.read",
+   "play": "leaves",
+   "level": -23,
+   "class": "texture",
+   "pan": -0.3,
+   "room": -14
+  },
+  {
+   "on": "hear.name.*",
+   "play": "tick",
+   "level": -22,
+   "class": "secondary",
+   "pan": 0.35,
+   "room": -14
+  },
+  {
+   "on": "hear.press",
+   "play": "tap",
+   "level": -10,
+   "class": "hero",
+   "pan": 0.2,
+   "room": -14
+  },
+  {
+   "on": "face.name",
+   "play": "tick",
+   "level": -26,
+   "class": "secondary",
+   "pan": 0.3,
+   "room": -14
+  },
+  {
+   "on": "face.eye",
+   "play": "dive",
+   "level": -31,
+   "class": "secondary",
+   "pan": 0,
+   "room": -14
+  },
+  {
+   "on": "who.turn.*",
+   "play": "wheel",
+   "level": -21,
+   "class": "secondary",
+   "pan": 0,
+   "room": -14
+  },
+  {
+   "on": "who.press",
+   "play": "tap",
+   "level": -12,
+   "class": "hero",
+   "pan": 0,
+   "room": -14
+  },
+  {
+   "on": "bird.play",
+   "play": "card",
+   "level": -19,
+   "class": "secondary",
+   "pan": 0,
+   "room": -14
+  },
+  {
+   "on": [
+    "bird.next",
+    "bird.map"
+   ],
+   "play": "page",
+   "level": -23,
+   "class": "secondary",
+   "pan": 0,
+   "room": -14
+  },
+  {
+   "on": "bird.open",
+   "play": "page",
+   "level": -20,
+   "class": "secondary",
+   "pan": 0,
+   "room": -14
+  },
+  {
+   "on": "map.ring.*",
+   "play": "drop",
+   "level": -18,
+   "class": "secondary",
+   "pan": [
+    0.4,
+    0.2,
+    -0.2,
+    -0.5
+   ],
+   "room": -14
+  },
+  {
+   "on": "map.dawn",
+   "play": "leaves",
+   "level": -20,
+   "class": "texture",
+   "pan": 0.3,
+   "room": -14
+  },
+  {
+   "on": "dawn.phone",
+   "play": "set-down",
+   "level": -13,
+   "class": "hero",
+   "pan": 0.35,
+   "room": -14
+  },
+  {
+   "on": "dawn.rows.*",
+   "play": "row",
+   "level": -22,
+   "class": "secondary",
+   "pan": 0.35,
+   "room": -14,
+   "why": "each row is a bird that has a name now, and the notes are quiet and in the key"
+  },
+  {
+   "on": "dawn.up",
+   "play": "air",
+   "level": -22,
+   "class": "texture",
+   "pan": 0,
+   "room": -14
+  }
+ ],
+ "silent": {
+  "wood.line": "words make no sound",
+  "hear.point": "a pointer makes no sound",
+  "bird.again": "the thrush sings here",
+  "end.name": "the chord of bar 15 is its sound",
+  "end.call": "the bird is its sound",
+  "end.mark": "the last chord lands on it",
+  "end.line": "words make no sound"
+ }
+}

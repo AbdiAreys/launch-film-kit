@@ -89,6 +89,11 @@ the [MIT licence](https://github.com/gokayfem/shader-skills/blob/main/LICENSE): 
 the cell repetition and rotation coordinates in `skills/shader-art-coding/glsl/domain.glsl` (`domRepeatId` and its
 `rot2`/period grid) for the ordered dither and line screen. No `sdf2d.glsl` code is used.
 
+## Interface icons
+
+The strokes in `src/engine/app/icons.ts` are from [Lucide](https://github.com/lucide-icons/lucide) under the [ISC licence](https://github.com/lucide-icons/lucide/blob/main/LICENSE), some of them from Feather by Cole Bemis under the MIT
+licence. The path data is unchanged.
+
 ## Face detector
 
 `tools/photos/yunet/` is [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) by Shiqi Yu, 230 KB, unchanged, under the

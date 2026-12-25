@@ -42,6 +42,8 @@ THE CUES (films/hourfold/sound/cues.json is a whole one)
      "room": -15,                    dB of the score's own room on it, so both sound recorded in one place
      "offset_ms": -330,              only when the sound must start before the thing it belongs to; say why in "why"
      "sharp": "why"}],               keeps a sound the check calls SHARP: someone heard it in the film and wants the edge
+  "recording": {"file": "public/churr/audio/birds.wav",     a track as long as the film that the picture was made from: birds, a room, a street
+                "lufs": -19, "duck": 4, "room": -14},       how loud, how far the music above 300 Hz goes down while it sounds, and dB of the room on it
   "dips": [{"on": "find.lock", "db": 4, "hold": 0.3, "release": 0.4}],     a dip of your own
   "silent": {"sign.url": "why"}      events that make no sound on purpose: any event in neither list is reported
 }
@@ -144,6 +146,19 @@ class Masking:
             own.append(float(db(e[i])))
             best.append(own[-1] - float(db(np.sqrt(np.mean(seg ** 2)) if len(seg) else 0, 1e-4)))
         return max(b for b, o in zip(best, own) if o > max(own) - 14)
+
+
+def recording(spec, n, bed):
+    """A track that belongs to the picture from end to end, and the gain of the music under it."""
+    x = decode(REPO / spec['file'], 1).reshape(-1)[:n]
+    x = np.concatenate([x, np.zeros(n - len(x))])
+    x *= lin(spec.get('lufs', -20) - loudness(np.stack([x, x], 1))[0])
+    e = db(rms_env(x[:, None], 60), 1e-4)
+    top = float(np.percentile(e, 90))
+    there = np.clip((e - (top - 24)) / 14, 0, 1)
+    w = int(0.12 * SR) | 1
+    there = np.convolve(np.pad(there, w, 'edge'), np.hanning(w) / np.hanning(w).sum(), 'same')[w:-w]
+    return x, lin(-spec.get('duck', 0) * there)
 
 
 def spoken_lines(name, film, n):
@@ -255,6 +270,10 @@ def main():
 
     low = band(bed, hi=300, order=4)
     rest = bed - low
+    place_track = None
+    if sheet.get('recording'):
+        place_track, under_it = recording(sheet['recording'], n, bed)
+        rest = rest * under_it[:, None]
     dips = [(p['at'], CLASSES[p['cls']][3], 0.05, 0.16) for p in placed]
     for d in sheet.get('dips', []):
         dips += [(film['events'][e] / film['fps'], d['db'], d.get('hold', 0.1), d.get('release', 0.2)) for e in matching(d['on'], film['events'])]
@@ -291,6 +310,9 @@ def main():
         foley[p['start']:p['start'] + m] += x
         if p['room'] is not None:
             send[p['start']:p['start'] + m] += x * lin(p['room'])
+    if place_track is not None:
+        foley += place_track[:, None]
+        send += place_track[:, None] * lin(sheet['recording'].get('room', -14))
     space = sheet.get('space', 'room')
     foley += convolve(send, impulse(space, rng_for(sheet.get('seed', 1), space)))
     side = band((foley[:, 0] - foley[:, 1]) / 2, lo=180, order=3)      # the weight of a hit stays in the middle

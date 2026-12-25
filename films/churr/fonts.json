@@ -1,0 +1,73 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "A plain face with open shapes, the voice of an app that is read in the dark.",
+      "family": "Hanken Grotesk",
+      "kind": "grotesk",
+      "id": "hanken-grotesk",
+      "package": "@fontsource-variable/hanken-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1,
+      "descent": 0.303,
+      "files": [
+        {
+          "file": "hanken-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "100 900",
+          "sha256": "e9201eddf1d41d0b62253295d869ce3cf65768f7102b797f02c7f8c876b4a9d5"
+        }
+      ]
+    },
+    "detail": {
+      "why": "Figures from an instrument: times, pitches and counts that change without moving.",
+      "family": "DM Mono",
+      "kind": "mono",
+      "id": "dm-mono",
+      "package": "@fontsource/dm-mono",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.992,
+      "descent": 0.31,
+      "files": [
+        {
+          "file": "dm-mono-latin-400-normal.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "e1896b13b2b1bb112fac2f9571bd6c40e118746e77a4511edbf43fbb41bf3e1e"
+        },
+        {
+          "file": "dm-mono-latin-500-normal.woff2",
+          "style": "normal",
+          "weight": "500",
+          "sha256": "9964608a849396bd00c4bfd7034afe03486469dcf20b4f6b8cbdfdd310369951"
+        }
+      ]
+    },
+    "latin": {
+      "why": "Every field guide sets the Latin name in italics.",
+      "family": "Newsreader",
+      "kind": "serif",
+      "id": "newsreader",
+      "package": "@fontsource-variable/newsreader",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.735,
+      "descent": 0.265,
+      "files": [
+        {
+          "file": "newsreader-latin-opsz-normal.woff2",
+          "style": "normal",
+          "weight": "200 800",
+          "sha256": "6e4f2958c3a7c4a80acde4e5a679abe7e01bc1e30b92be3c7a8b696ef401d101"
+        },
+        {
+          "file": "newsreader-latin-opsz-italic.woff2",
+          "style": "italic",
+          "weight": "200 800",
+          "sha256": "5dfcd10d24af8c82927ba57f7983dd997f7b200594c09c35a1b1ed9fc4597506"
+        }
+      ]
+    }
+  }
+}

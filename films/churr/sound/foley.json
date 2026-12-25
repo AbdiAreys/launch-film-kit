@@ -1,0 +1,200 @@
+{
+ "about": "Churr's foley: small, close and soft, under the birds and never over them. A box closing on a call is one felt note of the key, a name in the list the same note higher. The screens are paper and card.",
+ "seed": 29,
+ "sounds": {
+  "tick": {
+   "variants": 5,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "A",
+     "size": 0.25
+    },
+    {
+     "make": "tone",
+     "from": 466,
+     "to": 440,
+     "glide": 0.02,
+     "rise": 0.006,
+     "fall": 0.09,
+     "gain": -3
+    }
+   ]
+  },
+  "tap": {
+   "variants": 2,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.5
+    },
+    {
+     "make": "click",
+     "low": 700,
+     "high": 4200,
+     "rise": 0.0006,
+     "fall": 0.01,
+     "gain": -6
+    }
+   ]
+  },
+  "leaves": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 1.1,
+     "low": 500,
+     "high": 7000,
+     "peak": 0.55
+    },
+    {
+     "make": "paper",
+     "seconds": 0.8,
+     "flutter": 16,
+     "bright": 0.6,
+     "gain": -6
+    }
+   ]
+  },
+  "dive": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.8,
+     "low": 120,
+     "high": 2400,
+     "peak": 0.8
+    }
+   ]
+  },
+  "wheel": {
+   "variants": 2,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.55,
+     "low": 300,
+     "high": 5000,
+     "peak": 0.45
+    },
+    {
+     "make": "stone",
+     "size": 0.3,
+     "hard": 0.5,
+     "weight": 0.5,
+     "grit": 0.1,
+     "bounces": 0,
+     "gain": -7,
+     "delay": 0.42
+    }
+   ]
+  },
+  "card": {
+   "variants": 2,
+   "layers": [
+    {
+     "make": "slap",
+     "size": 0.45
+    },
+    {
+     "make": "paper",
+     "seconds": 0.35,
+     "bright": 0.4,
+     "gain": -5
+    }
+   ]
+  },
+  "page": {
+   "variants": 2,
+   "layers": [
+    {
+     "make": "paper",
+     "seconds": 0.42,
+     "bright": 0.45
+    },
+    {
+     "make": "wind",
+     "seconds": 0.4,
+     "low": 300,
+     "high": 4200,
+     "peak": 0.4,
+     "gain": -4
+    }
+   ]
+  },
+  "drop": {
+   "variants": 4,
+   "layers": [
+    {
+     "make": "tone",
+     "from": 520,
+     "to": 300,
+     "glide": 0.03,
+     "rise": 0.002,
+     "fall": 0.16
+    },
+    {
+     "make": "struck",
+     "material": "clay",
+     "note": "D",
+     "ring": 0.18,
+     "gain": -5
+    }
+   ]
+  },
+  "set-down": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "tone",
+     "from": 120,
+     "to": 73,
+     "glide": 0.05,
+     "rise": 0.006,
+     "fall": 0.18
+    },
+    {
+     "make": "paper",
+     "seconds": 0.5,
+     "flutter": 10,
+     "bright": 0.4,
+     "gain": -5
+    }
+   ]
+  },
+  "row": {
+   "variants": 6,
+   "layers": [
+    {
+     "make": "tone",
+     "from": 600,
+     "to": 587,
+     "glide": 0.02,
+     "rise": 0.006,
+     "fall": 0.1
+    },
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.2,
+     "gain": -4
+    }
+   ]
+  },
+  "air": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 1.4,
+     "low": 200,
+     "high": 3600,
+     "peak": 0.5
+    }
+   ]
+  }
+ }
+}
