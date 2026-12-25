@@ -18,6 +18,8 @@ The standard for every film here is [the level](level.md). Three things to do be
 
 ## Ground and colour
 
+- **Give the ground a job.** It shows a value, keeps what was done, answers a click, or is a thing with a name. In fourteen launch films looked at frame by frame, more than a third of the time was on a ground any
+  company could use, plain black first. A light with no cause on a dark ground is one of those. [Relief](tastes/relief.md) is this rule taken all the way.
 - **Many grounds, each with a reason.** Here every thing brings its own place and its own colour, and one rule holds them together. 22 of the 39 films change at
   most twice, and the ones with many grounds and no rule for them felt weaker: it is the rule that was missing.
 - **Light and dark are equally common** (18 and 17). Light grounds are mostly a warm off-white near `#F8F7F4`, not pure white. Pure black means "no place at all". A lifted black near `#141414`

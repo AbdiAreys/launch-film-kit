@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Relief](docs/tastes/relief.md), a taste: the ground is land whose height is what the product measures. `src/engine/land.ts` and `src/engine/Relief.tsx` draw it in flat inks with real shadows, find the low way through it, turn a word into a valley, and print words and an interface on its layers.
 - [Collage](docs/collage.md), a third look beside tech and colour: dark and surreal, pictures that flash past in one shape, half picture and half characters, quiet type. `src/engine/collage.tsx` has the parts, and `npm run bar` holds it to numbers of its own.
 - [A voice-over](docs/07-sound.md#a-voice-over), offered once and never added without a yes: `npm run voice` speaks with ElevenLabs, with files from any other tool or a microphone, or free on this computer. It checks what was said, times every word, and the mix makes room for it.
 - [Hype music](docs/craft-sound.md#hype): how to write it at 120 or 150 beats a minute without a key.

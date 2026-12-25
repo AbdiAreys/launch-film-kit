@@ -23,7 +23,7 @@ For a film, five files before the first frame, about 44 KB in all. Everything el
    [what to open at each step](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when).
 2. [The level](docs/level.md): what a finished film does, second by second and in numbers.
 3. [Chains](docs/chains.md): the idea, and how one thing becomes the next.
-4. The look: [tech](docs/tech.md) for software, AI and hardware, [collage](docs/collage.md) for a dark, strange film made of pictures, or [worlds](docs/worlds.md) for the colour look.
+4. The look: [tech](docs/tech.md) for software, AI and hardware, [collage](docs/collage.md) for a dark, strange film made of pictures, or [worlds](docs/worlds.md) for the colour look. [Relief](docs/tastes/relief.md) is a taste of its own, for a product that measures something.
 5. [Parts](docs/parts.md): the moves that are ready as code.
 
 Each rule has one home and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
@@ -40,6 +40,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | `templates/film/` | What `npm run new` copies: a whole film at the level, in three shapes, with everything to replace in `product.tsx` |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
 | `memory/` | The ideas and cards earlier films used, and what owners picked or turned down, so no film repeats one |
+| `docs/tastes/` | Tastes: one page each, with a point of view, the products it suits and code of its own |
 | `docs/` | The five above, a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
 | `references/`, `out/` | Other people's films, and everything generated. Never committed |
 
