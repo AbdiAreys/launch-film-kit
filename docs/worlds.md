@@ -14,7 +14,7 @@ Every link in the chain stands somewhere. For software, AI and hardware start fr
 
 A flat place fails when it is only a coloured rectangle with a line of type. It needs something on it that a person can name, doing something.
 
-**Never simulate a material in code:** sand, water, cloth, smoke. **Never a plain-coloured 3D shape:** a glossy triangle, a clay hand, a plastic letter, a gradient blob. If there is no
+**Never simulate a material in code:** sand, water, cloth, smoke. (A field of marks that each stand for something real is not a material: [nap](tastes/nap.md).) **Never a plain-coloured 3D shape:** a glossy triangle, a clay hand, a plastic letter, a gradient blob. If there is no
 texture, no reason for it to be round and no name for it, draw it flat. If the camera and the thing both stand still, it did not need 3D.
 
 ## If there is a render: what makes it look real

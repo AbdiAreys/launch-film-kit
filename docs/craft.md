@@ -30,7 +30,7 @@ read the replies under 77 launch posts. The films are not named: the point is th
   then read its replies.
 
 **Write one governing rule for your film in a sentence, and drop every move that does not obey it.** Every beat is a key press. Every picture holds the same circle. The films people praised for craft mostly had one.
-In this kit, take **two or three** moves from these pages or from [the parts](parts.md), and invent **at least one** that belongs to this product alone. That limit is our taste, not a finding.
+In this kit, take **two or three** moves from these pages or from [the parts](parts.md), and make **one** that belongs to this product alone: its own action, built from a move that is known to work. That limit is our taste, not a finding.
 
 ## What viewers say
 
@@ -113,7 +113,7 @@ Something is moving, or a line can be read, within the first second. A deliberat
 a slow fade or a frozen poster frame.
 
 **When to say the name:** 17 films say it in the first 11%, 14 hold it past 60%, and few sit between. Both work. In the two cases we saw a late name fail,
-the viewer also did not know what the thing did. So this kit has a safety rule about the product, not the name: **by second 5, with the sound off, a stranger can say what it is for.** It is our
+the viewer also did not know what the thing did. So this kit has a safety rule about the product, not the name: **with the sound off, a stranger can say what it is for**, and [the level](level.md#second-by-second) says by when. It is our
 rule, not a finding: some of the best films break it. Break it only on purpose, with one clear subject from the first second and a plain statement of what the product does before the end. And say
 who made it. One film never did.
 

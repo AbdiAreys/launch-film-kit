@@ -28,8 +28,10 @@ Then `npm run new -- <film> --shape ...` makes the film around the brief that is
 
 ## 3. Explore
 
+**No references? That is normal.** [Taste](taste.md) is how to choose without them: look at the examples, write down the average film and leave it, then take one taste for each direction and go all the way.
+
 **Three directions, as far apart as you can get them.** Two are inside what the person asked for. The third is the one they would not have thought of, and you must be able to say why it could be right. Three
-colours of one idea are one direction, and the tool says so when two of them share an idea, a ground, a kind of type or a way of moving.
+colours of one idea are one direction, and the tool says so when two of them share a taste, an idea, a ground or a way of moving.
 
 In `EXPLORE.md` each says, in a line:
 
@@ -37,13 +39,14 @@ In `EXPLORE.md` each says, in a line:
 | --- | --- |
 | Leans | surreal, practical, motion or tech, one or two |
 | Look | [tech](tech.md), [collage](collage.md) or colour ([worlds](worlds.md)) |
+| Taste | One of [the tastes](taste.md#3-take-one-taste-and-go-all-the-way), a different one for each, or your own on a page beside this one |
 | Idea | The film in one sentence, with this product in it |
+| In use | [Where and when, what calls for it, what it does, what is different after](placement.md#before-the-first-drawing) |
 | Ground | What everything stands on, and where in the product it comes from |
 | Type | The face, its weight, its size, and what the words stand on in the picture |
 | Colour | Each one with its job, and the one that is held back |
 | Made of | Interface, letters, footage, paintings, light: and [where they come from](assets.md) |
 | Moves by | The one way things become other things. Name the film you studied, or the [move](chains.md#ways-one-thing-becomes-another) it is |
-| Product | What the screen looks like in this world, and when it comes |
 | Sound | The instruments, the voice, the loudest moment |
 | Only ours | Why a rival could not run it |
 | Risk | How it fails. If nothing could go wrong, it is the average film |
@@ -51,12 +54,12 @@ In `EXPLORE.md` each says, in a line:
 **Then draw it.** Words cannot be picked from. Every direction gets three boards in `explore/boards/`, in final type and final materials, never a sketch with labels on it:
 
 - `A-key`: the picture people would send to a friend, with the words standing in it.
-- `A-screen`: the product's own screen in this world, properly designed, with real content.
+- `A-use`: the product doing its job in this world. If it has a screen, that is properly designed, with real content.
 - `A-move`: two to four seconds that move, with the hardest change in the direction. A direction whose move does not work is not one.
 
 ```tsx
 import type {Board} from '../../../../src/engine/sketch';
-export default [{id: 'A-key', component: AKey}, {id: 'A-screen', component: AScreen}, {id: 'A-move', component: AMove, frames: 90}] satisfies Board[];
+export default [{id: 'A-key', component: AKey}, {id: 'A-use', component: AUse}, {id: 'A-move', component: AMove, frames: 90}] satisfies Board[];
 ```
 
 Pictures, footage and fonts for the boards come from the same commands as for a film (`npm run photos`, `footage`, `fonts -- use`), and what is picked is already there when the film starts. Finish all three with the same care. A weak

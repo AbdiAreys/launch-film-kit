@@ -14,12 +14,13 @@ The standard for every film here is [the level](level.md). Three things to do be
 2. **Finish one still first,** at full quality, and put it beside the best frame of the best film you have. Build no second shot before it holds up.
 3. **Things look like themselves.** A notification has an icon, a sender and words, and can be read for half a second. A dash, a dot or a grey box standing for a thing is a placeholder.
 
-`npm run bar` reports flat colour as a number and does not judge it. Plain ground is right. A film with no subject on that ground is not, and only looking will tell you.
+`npm run bar` reports flat colour as a number and does not judge it. Plain ground is right for a rest, or when the thing on it leaves something behind. A film that lives on it looks like the others ([a test for a ground](#ground-and-colour)).
 
 ## Ground and colour
 
-- **A test before you draw a ground.** Name the thing in the product it comes from, and the moment in the film that changes it. In 357 grounds of 13 launch films, the ones that answered the action were the hardest to copy, and the ones
-  that only drifted were as generic as the ones that stood still. If you cannot name both, use one flat colour and spend the work on what stands in front.
+- **Give the ground a job, and test it with three questions.** Where in the product does it come from? What in it changes when something happens in front? Would a rival have to redraw it? Two times no: use one flat
+  colour and spend the work on what stands in front, or draw another. In the launch films we studied frame by frame, the grounds hardest to copy were the ones that answered the action, and more than a third of the time stood on one
+  that any company could use, plain black first. A light with no cause on a dark ground is one of those. [Nap](tastes/nap.md) and [relief](tastes/relief.md) are this rule taken all the way.
 - **Many grounds, each with a reason.** Here every thing brings its own place and its own colour, and one rule holds them together. 22 of the 39 films change at
   most twice, and the ones with many grounds and no rule for them felt weaker: it is the rule that was missing.
 - **Light and dark are equally common** (18 and 17). Light grounds are mostly a warm off-white near `#F8F7F4`, not pure white. Pure black means "no place at all". A lifted black near `#141414`
@@ -54,7 +55,7 @@ Text inside a moving screen counts as a sentence too, so a film full of interfac
 ## Texture and photographs
 
 - **Texture comes with the photograph.** Never add it to a ground, to type or to interface. (A [collage](collage.md) puts one grain over all its pictures: that is what makes them a family.) A little noise in a smooth gradient stops banding after an upload; nobody should see it.
-- **Photographs keep their own grade inside a frame on plain ground.** This is the cheapest way to mix sources. Or give them one treatment: black and white, or two inks.
+- **Photographs keep their own grade inside a frame on plain ground.** This is the cheapest way to mix sources. Match their light and their black, one at a time, never with one filter over all.
 - White type on a photograph needs the plate darkened by 30 to 45%, or a dark plate.
 
 ## Printed photographs
@@ -68,7 +69,7 @@ files do it, and every pass renders the same pixels each time:
   (a line screen that thickens in the dark) and `ordered` (an ordered dither in two inks). Use `riso` for a smooth
   two-ink photograph.
 
-Pick one treatment and two or three inks for the whole film, from the brand, and keep them. Paper, grain, leaks, rain
+Keep it to the pictures that need it: a whole film under one treatment is [a filter over everything](native.md#colour). Pick one treatment and two or three inks from the brand. Paper, grain, leaks, rain
 and every other simulated material stay banned: `npm run check` fails a film that imports one from `@remotion/effects`.
 
 ## Expensive or template

@@ -144,7 +144,7 @@ Stop the voice when the product starts to act, and let the interface answer.
 
 ## Endings
 
-A chord as the name appears, 2 to 5 s of fade, then 0.3 s or more of true silence. Or an exact loop. Write down which. Do not cut a sound off on the last frame.
+A chord as the name appears, and it rings out over the end card until the last frame ([sound in the level](level.md#sound)). Or an exact loop. Write down which. Do not cut a sound off on the last frame.
 
 ## Checks
 
