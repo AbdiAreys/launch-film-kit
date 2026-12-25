@@ -19,7 +19,7 @@ export const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, ' '
 
 /** The 3D sequences, photos and side files the film's source asks for by name. */
 export const referencedAssets = (sources) => {
-  const out = {sequences: new Set(), photos: new Set(), side: new Set()};
+  const out = {sequences: new Set(), photos: new Set(), side: new Set(), clips: new Set()};
   const all = (re, set, text) => {
     for (const m of text.matchAll(re)) set.add(m[1]);
   };
@@ -27,6 +27,8 @@ export const referencedAssets = (sources) => {
     const text = stripComments(raw);
     all(/<Shot3D\b[^>]*?\bname=(?:\{\s*)?['"`]([^'"`${}]+)['"`]/g, out.sequences, text);
     all(/<Photo\b[^>]*?\bname=(?:\{\s*)?['"`]([^'"`${}]+)['"`]/g, out.photos, text);
+    all(/<Clip\b[^>]*?\bname=(?:\{\s*)?['"`]([^'"`${}]+)['"`]/g, out.clips, text);
+    all(/\bclipFrames\(\s*['"`]([^'"`${}]+)['"`]\s*\)/g, out.clips, text);
     all(/\bphoto\(\s*['"`]([^'"`${}]+)['"`]\s*\)/g, out.photos, text);
     all(/\bside(?:<[^()]*>)?\(\s*['"`]([^'"`${}]+)['"`]\s*\)/g, out.side, text);
   }
@@ -50,6 +52,7 @@ export const assetFindings = (timing, assets, refs) => {
     if (hi && hi.frames < seq.frames * 2) out.push(f('warn', `3D "${name}-4k60" has ${hi.frames} of ${seq.frames * 2} frames: the 4K60 master will use the 1080p frames for it until it is finished.`));
   }
   for (const name of [...refs.photos].sort()) if (!assets.photos[name]) out.push(f('error', `Photo "${name}" is used but public/<film>/photos/ has no ${name}.jpg, .png or .webp.`));
+  for (const name of [...(refs.clips ?? [])].sort()) if (!assets.clips?.[name]) out.push(f('error', `Clip "${name}" is used but public/<film>/clips/${name}/ has no pictures. Take one with: npm run footage -- get`));
   for (const name of [...refs.side].sort()) if (!(name in assets.side)) out.push(f('error', `Side file "${name}.json" is read but public/<film>/3d/ does not have it (the Blender shot writes it).`));
   return out;
 };
