@@ -11,7 +11,7 @@ const gap = (s: TypeStyle) => s.size * (0.24 + (s.space ?? 0));
 /** A line that stands on an edge at (x, y): a horizon, a shelf, a rule in the product. Each word rises out of the edge on its own frame
  * (`at`: one frame, or one for every word, such as the frames of a voice) and sinks back from `leave`. `floor(x)` moves the edge under a
  * word: a wave, a slope. */
-export const Planted: React.FC<{f: number; text: string; style: TypeStyle; x: number; y: number; at: number | number[]; leave?: number; floor?: (x: number) => number; align?: 'left' | 'center'}> = ({f, text, style, x, y, at, leave = Infinity, floor, align = 'left'}) => {
+export const Planted: React.FC<{f: number; text: string; style: TypeStyle; x: number; y: number; at: number | number[]; leave?: number; floor?: (x: number) => number; align?: 'left' | 'center'}> = ({f, text, style, x, y, at, leave = 1e6, floor, align = 'left'}) => {
   const words = text.split(' ');
   const track = (style.tracking ?? -0.02) * style.size;
   const widths = useWidths(words.map((w) => ({text: w, font: fontOf(style), spacing: track})));
