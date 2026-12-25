@@ -23,7 +23,7 @@ For a film, five files before the first frame, about 44 KB in all. Everything el
    [what to open at each step](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when).
 2. [The level](docs/level.md): what a finished film does, second by second and in numbers.
 3. [Chains](docs/chains.md): the idea, and how one thing becomes the next.
-4. The look: [tech](docs/tech.md) for software, AI and hardware, [collage](docs/collage.md) for a dark, strange film made of pictures, or [worlds](docs/worlds.md) for the colour look.
+4. The look: [tech](docs/tech.md) for software, AI and hardware, [collage](docs/collage.md) for a dark, strange film made of pictures, or [worlds](docs/worlds.md) for the colour look. [Low sun](docs/tastes/low-sun.md) is a taste of its own: one sun, and shadows that tell the story.
 5. [Parts](docs/parts.md): the moves that are ready as code.
 
 Each rule has one home and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.

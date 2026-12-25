@@ -48,6 +48,7 @@ three that your product already has. None of them is a picture until something r
 | --- | --- | --- |
 | [A drawing made of grains](#a-drawing-made-of-grains) | the brand itself is drawn loose and light, and one thing has to become the next | `Grains.tsx` |
 | [A moment of depth](#a-moment-of-depth) | the flat picture opens or tips back, once, for a second or two | `space.ts` |
+| [One sun over the page](#one-sun-over-the-page) | a shadow can say what the thing itself does not: how long, how much, what comes next | `Sunlit.tsx`, `sun.ts` |
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
 | [A front that makes it real](#a-front-that-makes-it-real) | the drawing becomes the working product, or one state becomes the next | `Reveal.tsx` |
@@ -103,6 +104,20 @@ const space = makeSpace({x: middle, y: 150, k: 0.62, ox: 960, oy: lerp(790, 700,
 - **Give the sides a surface** from the kit: a side in one plain colour is the plastic letter everybody has seen.
 - **Farthest first.** `sidesOf` sorts the sides of one thing; draw the things themselves from the far end of the street to the near one.
 - **The film works without it.** Set the thickness and both angles to 0 and watch it: the story must still be whole.
+
+## One sun over the page
+
+Things stand up out of a flat page and one sun lights them all. The page is seen from straight above, so an interface printed on it stays as readable as it was. Shadows have the right length, climb onto the next thing, start sharp and go
+soft with distance, and turn when the sun does. A wall outside the picture can have a sentence cut out of it, so that the words on the page are light.
+
+```tsx
+<Sunlit sun={sunFrom(24, 5)} view={{x: 960, y: 540, zoom: 1, lift: 0.35}} ground="#FF9E85" shade="#5C40D6" rim="#FF6A3D"
+  things={[{id: 'sync', shape: slab(700, 400, 360, 44, 6), box: [700, 400, 360, 44], tall: 60, top: '#FFFBF2', side: '#8C6CC4', face: <Face />}]}>
+  <Page />
+</Sunlit>
+```
+
+It is arithmetic and one canvas, with no WebGL. [Low sun](tastes/low-sun.md) is the look built on it, with every option.
 
 ## Things that push each other
 

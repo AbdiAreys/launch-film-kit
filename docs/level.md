@@ -89,6 +89,8 @@ Stop the film wherever it rests. That frame is a picture somebody would keep.
 
 The core is flat, and it looks flat: clean shapes that overlap, one in front of another. Shading, hatching and soft shadows on everything make a 2D film read as a 3D one, so leave them off. Because the rest is flat, one second where the picture [tips back or opens](parts.md#a-moment-of-depth) is a surprise. Two of those in a film are plenty, and the film says the same without them.
 
+There is one exception. A single hard shadow from a single sun is not shading: it has a direction, a length and a cause, and it can tell the viewer something. If it does, the whole film may stand on it, as in [low sun](tastes/low-sun.md). If it tells nothing, leave it off like the rest.
+
 Rendered 3D comes after that and is never needed: many computers cannot make it, and `npm run doctor` says whether this one can. Plan no shot that only works with one: build the flat version first, and let a render replace it. It is never the subject for more than about four seconds in a row, and never a plain-coloured
 shape. If a section starts to look like an advertisement for the 3D itself, replace it.
 

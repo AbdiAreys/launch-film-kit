@@ -12,6 +12,7 @@ const skills = fs.readdirSync(SKILLS);
 const pages = [
   'README.md', 'AGENTS.md', 'CREDITS.md', 'CHANGELOG.md', 'films/hourfold/README.md',
   ...fs.readdirSync(path.join(ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`),
+  ...fs.readdirSync(path.join(ROOT, 'docs', 'tastes')).filter((f) => f.endsWith('.md')).map((f) => `docs/tastes/${f}`),
   ...skills.map((s) => `.agents/skills/${s}/SKILL.md`),
   ...['GUIDE.md', 'references/directing.md', 'references/effects.md', 'references/launch.md', 'references/tools.md', 'references/type-and-vfx.md'].map((f) => `.agents/skills/make-launch-film/cinetic/${f}`),
 ];
