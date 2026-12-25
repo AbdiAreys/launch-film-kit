@@ -1,6 +1,6 @@
 // The journey: one set of facts, and everything on screen is worked out from it. The times and places in the picture are the timetable's.
 export const NAME = 'eel';
-export const SAID = {evening: 'Fall asleep in Paris.', morning: 'Wake up in Vienna.', end: 'The night train, in one line.'};
+export const SAID = {evening: 'Fall asleep in Paris.', morning: 'Wake up in Vienna.', end: 'The night, in one line.'};
 export const DAY = 'Eel 294, Friday 12 June';
 export const BERTH = 'Coach 3, berth 14';
 

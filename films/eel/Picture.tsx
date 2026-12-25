@@ -41,7 +41,7 @@ const FAR: Eye = {x: 960, y: 540, zoom: 0.42};
 const onScreen = (x: number, y: number): Point => [FAR.x + (x - 960) / FAR.zoom, FAR.y + (y - 540) / FAR.zoom];
 const HALF = 2900;
 
-const xOf = (hours: number) => 470 + (hours - STOPS[0].out) * 102;
+const xOf = (hours: number) => 530 + (hours - STOPS[0].out) * 97.2;
 const yOf = (km: number) => 300 + km * 0.533;
 const route = rounded(
   [onScreen(-150, yOf(0)), ...STOPS.flatMap((s) => (s.in === s.out ? [onScreen(xOf(s.in), yOf(s.km))] : [onScreen(xOf(s.in), yOf(s.km)), onScreen(xOf(s.out), yOf(s.km))])), onScreen(2080, yOf(STOPS[STOPS.length - 1].km))],
@@ -87,6 +87,13 @@ const nightLine = (f: number): Point[] => {
 
 const hoursAt = (f: number) => lerp(STOPS[0].out, STOPS[STOPS.length - 1].in, ramp(f, E.run[0], E.run[1], ease.sway));
 
+/** What is read in the product: capitals of 34. One stop is lit, the next one, from the moment the train leaves the one before it. The others are pale. */
+const READ = 48;
+const nextStop = (i: number, now: number) => {
+  const [from, to] = [i ? STOPS[i - 1].out : -Infinity, i < STOPS.length - 1 ? STOPS[i].out : Infinity];
+  return clamp01((now - from) * 1.6 + (i === 1 ? 0 : 0.5)) * clamp01((to - now) * 1.6 + (i ? 0.5 : 1));
+};
+
 /** The product: the whole screen is its page. Each station's strip runs out from where the line has landed on it, and what is written there is on the strip. */
 const Timetable: React.FC<{f: number; font: string; id: string}> = ({f, font, id}) => {
   const now = hoursAt(f);
@@ -95,8 +102,8 @@ const Timetable: React.FC<{f: number; font: string; id: string}> = ({f, font, id
   return (
     <g transform={waitingIn(FAR)}>
       <g transform={`translate(0 ${lerp(-260, 0, head)})`}>
-        <text x={90} y={116} fill={C.pale} style={type(44)}>{DAY}</text>
-        <text x={90} y={176} fill={C.pale} style={type(44)}>{BERTH}</text>
+        <text x={90} y={116} fill={C.pale} style={type(READ)}>{DAY}</text>
+        <text x={90} y={176} fill={C.pale} style={type(READ)}>{BERTH}</text>
         <text x={1830} y={176} textAnchor="end" fill={C.pale} style={{...type(132), letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums'}}>{clockOf(now)}</text>
       </g>
       {STOPS.map((s, i) => {
@@ -104,7 +111,7 @@ const Timetable: React.FC<{f: number; font: string; id: string}> = ({f, font, id
         if (p <= 0) return null;
         const mid = xOf((s.in + s.out) / 2);
         const [x0, x1, y] = [lerp(mid, 0, p), lerp(mid, 1920, p), yOf(s.km)];
-        const been = i === 0 ? 1 : clamp01((now - s.in) * 5 + 0.5);
+        const lit = lerp(0.5, 1, nextStop(i, now));
         const wake = i === STOPS.length - 1;
         return (
           <g key={s.name}>
@@ -114,12 +121,12 @@ const Timetable: React.FC<{f: number; font: string; id: string}> = ({f, font, id
             <g clipPath={`url(#${id}${i})`}>
               <rect x={0} y={y - 36} width={1920} height={72} fill={C.band} />
               {i > 0 && (
-                <g opacity={lerp(0.62, 1, been)}>
-                  <text x={90} y={y + 14} fill={C.pale} style={type(40)}>{s.name}</text>
-                  <text x={330} y={y + 14} fill={C.pale} style={type(40)}>{s.clock}</text>
+                <g opacity={lit}>
+                  <text x={90} y={y + 17} fill={C.pale} style={type(READ)}>{s.name}</text>
+                  <text x={372} y={y + 17} fill={C.pale} style={type(READ)}>{s.clock}</text>
                 </g>
               )}
-              <text x={wake ? 480 : 1830} y={y + 14} textAnchor={wake ? 'start' : 'end'} opacity={wake ? 1 : lerp(0.62, 1, been)} fill={wake ? C.dawn : C.pale} style={type(40)}>{s.note}</text>
+              <text x={wake ? 548 : 1830} y={y + 17} textAnchor={wake ? 'start' : 'end'} opacity={wake ? 1 : lit} fill={wake ? C.dawn : C.pale} style={type(READ)}>{s.note}</text>
             </g>
           </g>
         );
@@ -175,7 +182,7 @@ const Night: React.FC<{f: number; font: string; id: string}> = ({f, font, id}) =
         ]}
         riders={[
           ...(said ? [{text: SAID.evening, at: words, size: SAY, ink: C.night, font, tracking: -0.02}] : []),
-          ...(f >= E.land[0] ? [{text: `${STOPS[0].name}  ${STOPS[0].clock}`, at: lengthAtX(pts, onScreen(lerp(-160, 200, paris), 0)[0]), size: 40 / FAR.zoom, ink: C.night, font, tracking: -0.015}] : []),
+          ...(f >= E.land[0] ? [{text: `${STOPS[0].name}  ${STOPS[0].clock}`, at: lengthAtX(pts, onScreen(lerp(-180, 222, paris), 0)[0]), size: READ / FAR.zoom, ink: C.night, font, tracking: -0.015}] : []),
         ]}
       />
     </>
@@ -194,37 +201,39 @@ const ROAD = 540;
 const NAMED: Eye = {x: 1290, y: -14, zoom: 0.56};
 
 const WAY = strung([...NAME].map((ch) => ({pts: LETTERS[ch], size: SIZE})), {from: -3000, x: 0, to: 5200, y: ROAD});
+/** how far behind the end of the line its words ride */
+const BEHIND = 1100;
 /** where the last words stop, and how far the line that carries them has run by then */
 const LAST = lengthAtX(WAY.pts, 2345);
-const HEAD: [number, number] = [1800, LAST + 1100];
-const headAt = (f: number) => lerp(HEAD[0], HEAD[1], brake(f, E.write[0], E.write[1], 2));
+/** The line has one end. It comes in from the right, runs back until it stands where the first letter begins, turns, and writes. */
+const HEAD: [number, number, number] = [5100, 2960, LAST + BEHIND];
+const headAt = (f: number) => (f < E.write[0] ? lerp(HEAD[0], HEAD[1], ramp(f, E.leave2, E.write[0], ease.inOut)) : lerp(HEAD[1], HEAD[2], ramp(f, E.write[0], E.write[1], ease.inOut)));
 /** the part of each letter that passes over its own first stroke */
 const OVER: Record<string, [number, number]> = {e: [0.66, 0.97], l: [0.74, 0.92]};
 const LAPS = WAY.at.map(([a, b], i): [number, number] => [lerp(a, b, OVER[NAME[i]][0]), lerp(a, b, OVER[NAME[i]][1])]);
 
 const STRAIGHT: Point[] = [[-3000, ROAD], [9200, ROAD]];
 
-/** Two trains on one road. The first brings its sentence, stands, and leaves with it. The second comes in behind it, runs through the name and stops with the last words. */
+/** One train on one road. It brings its sentence, backs out with it to where the name begins, and comes again with the last words through the name.
+ * The words change while they are outside the picture. */
 const Morning: React.FC<{f: number; font: string}> = ({f, font}) => {
-  const left = 1650 * (1 - brake(f, E.dive[1] - 1, E.rest2, 2));
-  const away = 5600 * ramp(f, E.leave2, E.leave2 + 21, ease.in);
   const head = headAt(f);
+  const writes = f >= E.write[0];
+  if (!writes) {
+    const left = 1650 * (1 - brake(f, E.dive[1] - 1, E.rest2, 2));
+    return <Ribbon pts={STRAIGHT} weight={LINE} ink={C.night} to={f < E.leave2 ? undefined : head} riders={[{text: SAID.morning, at: 3960 - left + head - HEAD[0], size: SAY, ink: C.dawn, font, tracking: -0.02}]} />;
+  }
   return (
-    <>
-      {f >= E.write[0] && (
-        <Ribbon
-          pts={WAY.pts}
-          weight={LINE}
-          ink={C.night}
-          ground={C.dawn}
-          to={head}
-          over={LAPS.filter(([a]) => head > a + 1).map(([a, b]): [number, number, number] => [a, Math.min(b, head), 19])}
-          runs={f > E.tour[0] ? carriages(lerp(WAY.at[0][0] + 700, WAY.at[2][1] + 120, ramp(f, E.tour[0], E.tour[1], ease.sway)), () => C.line, (i) => ramp(f, E.tour[0] + i, E.tour[0] + 6 + i), 1.4) : []}
-          riders={[{text: SAID.end, at: head - HEAD[1] + LAST, size: SAY, ink: C.dawn, font, tracking: -0.01}]}
-        />
-      )}
-      {away < 5600 && <Ribbon pts={STRAIGHT} weight={LINE} ink={C.night} from={f < E.leave2 ? 0 : 2900 + away} riders={[{text: SAID.morning, at: 3960 - left + away, size: SAY, ink: C.dawn, font, tracking: -0.02}]} />}
-    </>
+    <Ribbon
+      pts={WAY.pts}
+      weight={LINE}
+      ink={C.night}
+      ground={C.dawn}
+      to={head}
+      over={LAPS.filter(([a]) => head > a + 1).map(([a, b]): [number, number, number] => [a, Math.min(b, head), 19])}
+      runs={f > E.tour[0] ? carriages(lerp(WAY.at[0][0] + 700, WAY.at[2][1] + 120, ramp(f, E.tour[0], E.tour[1], ease.sway)), () => C.line, (i) => ramp(f, E.tour[0] + i, E.tour[0] + 6 + i), 1.4) : []}
+      riders={[{text: SAID.end, at: head - BEHIND, size: 104, ink: C.dawn, font, tracking: -0.015}]}
+    />
   );
 };
 
@@ -234,7 +243,7 @@ export const Picture: React.FC<{f: number; font: string}> = ({f, font}) => {
   const inside = f >= E.dive[1];
   const back = ramp(f, E.pull, E.pull + 24, ease.inOut);
   const eye = f < E.lie[0] ? eyeBetween(CLOSE, NEAR, ramp(f, E.back[0], E.back[1], ease.inOut)) : f < E.dive[0] ? eyeBetween(NEAR, FAR, back) : eyeBetween(FAR, INSIDE, ramp(f, E.dive[0], E.dive[1], ease.sway));
-  const name = ramp(f, E.leave2, E.write[0] + 22, ease.inOut);
+  const name = ramp(f, E.leave2, E.write[0], ease.inOut); // there before the line turns, so that its end never leaves the picture
   return (
     <svg viewBox="0 0 1920 1080" width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, background: inside ? C.dawn : C.night}}>
       {inside ? (

@@ -10,8 +10,8 @@ const shots = {
   sleep: {from: 45, to: 90, events: {bend: 0, lie: 20, last: 22, leave: 30}, join: {how: 'carry', what: 'the line itself: the train lies down and is a sleeper'}},
   // 3. The camera stands back and the sleeper is the night's timetable, on the product's own screen. The train runs down it from station to station.
   night: {from: 90, to: 195, events: {pull: 0, land: [13, 16, 19, 22, 25], depart: 30, arrive: 98}, join: {how: 'carry', what: 'the line: the hill of the sleeper is the slope from Paris to Vienna'}},
-  // 4. The end of the line is the morning. The train runs out into it and its carriages become the new line, green on pink. That line leaves with its sentence, and the next one comes in and writes the name.
-  morning: {from: 195, to: 360, events: {inside: 24, rest: 41, leave: 45, write: 51, loops: [60, 68, 79], written: 103, tour: 90, stand: 135}, join: {how: 'carry', what: 'the pink end of the line, which becomes the whole frame, and the train in it, which becomes the line'}},
+  // 4. The end of the line is the morning. The train runs out into it and its carriages become the new line, green on pink. That line backs out with its sentence until its end is where the name begins, and comes again and writes it.
+  morning: {from: 195, to: 360, events: {inside: 24, rest: 41, leave: 45, write: 55, loops: [72, 78, 84], written: 103, tour: 90, stand: 135}, join: {how: 'carry', what: 'the pink end of the line, which becomes the whole frame, and the train in it, which becomes the line'}},
 } satisfies Timing['shots'];
 
 export const T = shots;

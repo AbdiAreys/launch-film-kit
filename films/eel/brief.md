@@ -16,7 +16,7 @@
 
 One thick line, from the first frame to the last. So close that we do not see what it is, it is a train with its windows lit. The camera stands back, the train brakes, and the windows shut one after the other. The line lies down and is
 somebody asleep, with one window still awake. The sleeper is the slope from Paris to Vienna on the product's own timetable, and the train runs down it through the night. Its pink end is the morning. We follow the train into it, and there
-its carriages are the next line. That one leaves with its words, and the one behind it runs through the name.
+its carriages are the next line. That one backs out with its words to where the name begins, and comes again and writes it.
 
 ## In use
 

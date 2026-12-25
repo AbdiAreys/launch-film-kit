@@ -74,12 +74,14 @@ A loop cannot come from `bend`, because everything after it would have to spin r
 
 ```tsx
 const {pts, at} = strung(letters.map((d) => ({pts: centreline(d), size: 2.5})), {from: -3000, x: 0, to: 5200, y: 540});
-const head = lerp(1800, stop + 1100, brake(f, E.write, E.written, 2));   // how far the end of the line has run
+// how far the end of the line has run: back to where the first letter begins, then through all of them
+const head = f < E.write ? lerp(5100, 2960, ramp(f, E.leave, E.write, ease.inOut)) : lerp(2960, stop + 1100, ramp(f, E.write, E.written, ease.inOut));
 <Ribbon pts={pts} weight={120} ink={C.night} ground={C.dawn} to={head} over={at.map(([a, b]) => [lerp(a, b, 0.66), lerp(a, b, 0.97)]).filter(([a]) => head > a)}
-  riders={[{text: 'The night train, in one line.', at: head - 1100, ...}]} />
+  riders={[{text: 'The night, in one line.', at: head - 1100, ...}]} />
 ```
 
 - **Run through the loops, do not grow them.** `strung` can also make a loop from nothing (`size` from 0), but until it is wider than the line it is a lump. In the first cut of [Eel](../../films/eel/README.md) that was eight ugly frames of a name.
+- **The line has one end.** The line that brought the last sentence backs out until its end stands where the name begins, and the same end writes. In the first render of Eel the old line left while a new one came in behind it, and for ten frames the name was in two pieces.
 - Each letter starts and ends on the line, going right. Letters made of loops (e, l, o, b, f, h) are easy. One with a sharp turn (i, u, t) needs a rounder drawing.
 - `over` is where the line passes over itself, with a gap of the ground's colour. This is what makes it a word and not a knot. The gap goes right across the line below: one that stops halfway leaves a notch.
 - The last sentence rides just behind the end of the line, through every letter, and stops where it is read.
