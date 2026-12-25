@@ -39,7 +39,7 @@ export const Tag: React.FC<{awake: number}> = ({awake}) => {
       <rect x={BODY.x} y={BODY.y} width={BODY.w} height={BODY.h} rx={0.3} transform="translate(.6 .9)" fill="rgba(60,40,20,0.4)" />
       <rect x={BODY.x} y={BODY.y} width={BODY.w} height={BODY.h} rx={0.3} fill="#101214" />
       <text x={MID - 89} y={38} fontFamily={VOICE} fontWeight={500} fontSize={9.6} fill="#E8EAE6">{NAME}</text>
-      <text x={MID + 90} y={37.4} textAnchor="end" fontFamily={MACHINE} fontWeight={400} fontSize={6.4} fill="#9AA3A0">no battery</text>
+      <text x={MID + 90} y={37.4} textAnchor="end" fontFamily={MACHINE} fontWeight={400} fontSize={7.6} fill="#9AA3A0">no battery</text>
     </g>
   );
 };
