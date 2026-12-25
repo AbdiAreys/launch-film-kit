@@ -13,7 +13,7 @@ const {values: o, positionals: [film]} = cli(
 npm run explore -- <film> [--only A,B] [--pick B --words "what they said"] [--mix "the ground of A"] [--alone]
 
 Three or more directions a film could take, as pictures, before the film is designed. Each is written in films/<film>/explore/EXPLORE.md and
-has three boards in explore/boards/: A-key, A-screen and A-move (docs/start.md).
+has three boards in explore/boards/: A-key, A-use and A-move (docs/start.md).
 
 With nothing else it says what is missing, or draws every board to out/<film>/explore/ with sheet.jpg and page.html, to show to the person.
   --only     draw the boards of these directions again

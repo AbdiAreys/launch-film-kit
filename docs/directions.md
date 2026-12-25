@@ -23,15 +23,15 @@ One impossible thing, shown as if it were plain. A thumb turns the moon as if it
 - **Do** use real footage and real paintings: strange needs something true to push against ([where to find them](assets.md)). Each keeps its own clean colour.
 - **Do** make the rule say what the product does. When somebody asks why it is there, there is an answer.
 - **Do not** explain. No arrows, no labels, no sentence that tells the viewer what the picture means.
-- **Do not** become practical halfway, with a desk, a laptop and a person using the app. The product's screen comes up inside the dream, made of what is already in it.
+- **Do not** leave the dream to explain, with a desk, a laptop and a person using the app. The product does its ordinary job **inside** it ([in use](placement.md#in-every-direction)), and its screen is made of what is already there.
 - **Do not** pile up odd pictures. Ten strange things are noise.
 
 ## Practical
 
 Somebody has a problem at a certain hour, and then they do not.
 
-- **Do** name the person, the hour and the thing they need. Show one whole task from start to end, with real content.
-- **Do** put the screen first and large, and let one touch have a consequence they can see.
+- **Do** know the person, the hour and the thing they need, and show one whole task from start to end, with real content. We see what they have in front of them, not them.
+- **Do** put the product where it is used, first and large, and let one touch have a consequence we can see ([in use](placement.md)).
 - **Do** say it in the words that person would use.
 - **Do not** tour the features. One job, done.
 - **Do not** let it stand still because it is sensible. It is held to the same [pace](level.md#second-by-second) as every other film: the touch, the change and the result still turn into one another.
@@ -44,7 +44,7 @@ The movement is what people came for, and the product is what is moving.
 - **Do** choose one way that things change into other things, and find six different uses for it.
 - **Do** keep one thing on screen for the whole film: it is a letter, then a door, then a button, then the mark.
 - **Do** carry the speed over every boundary. At no frame does it stop because a shot ended.
-- **Do** take every move from films you studied, and put them together in a way nobody has ([the ways](chains.md#ways-one-thing-becomes-another)).
+- **Do** build on [the ways](chains.md#ways-one-thing-becomes-another), which were seen to work on finished films, and put them together in a way nobody has.
 - **Do not** slide finished flat pieces about, bounce things as they land, or fill a gap with a drift.
 - **Do not** let it be about motion. Stop anywhere: something of the product must be on screen.
 
@@ -54,7 +54,7 @@ It looks as if the people who built the product made the film.
 
 - **Do** go so close to the real screen that one control fills the frame. Every number and string on it is true.
 - **Do** spend one signal colour, and only when it means something.
-- **Do** show the machine at work: what it read, what it chose, what it left out.
+- **Do** show the work by its results: the page it read, the one it chose, the pile it left out. Real things, never a diagram of how.
 - **Do not** use the signs of tech: grids, beams, particles, code rain, purple into blue. They belong to everybody.
 - **Do not** put code on screen, unless [the people it is for write it](01-intake.md#2-write-the-truth-files).
 - **Do not** forget the person. Exact is not cold: somebody wanted this.
@@ -76,5 +76,5 @@ Any other pair works if you can write its row.
 
 ## What never changes
 
-Whatever they pick, [the rules](../.agents/skills/make-launch-film/SKILL.md#rules) hold: the product leads, nothing is pasted on, words belong to the picture, every boundary moves, sound from the first frame, and every
+Whatever they pick, [the rules](../.agents/skills/make-launch-film/SKILL.md#rules) hold: the product leads and is seen [in use](placement.md), nothing is pasted on, words belong to the picture, every boundary moves, sound from the first frame, and every
 frame is looked at before anybody sees it.
