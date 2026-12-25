@@ -26,6 +26,7 @@
     "doctor": "node tools/cli/doctor.mjs",
     "ask": "node tools/cli/ask.mjs",
     "explore": "node tools/cli/explore.mjs",
+    "examples": "node tools/cli/examples.mjs",
     "new": "node tools/cli/new.mjs",
     "studio": "node tools/cli/studio.mjs",
     "demo": "node tools/cli/demo.mjs",

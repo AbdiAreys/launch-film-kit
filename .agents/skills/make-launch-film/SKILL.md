@@ -14,15 +14,16 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 
 ## What to read, and when
 
-Watch or lay out the standard first: `npm run demo -- press`, or `docs/media/press.jpg` and `npm run motion -- press` when you see only stills. Then eight files: this one, [the start](../../../docs/start.md), [the directions](../../../docs/directions.md), [the brand kit](../../../docs/brand.md), [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
-([tech](../../../docs/tech.md), [collage](../../../docs/collage.md), or [worlds](../../../docs/worlds.md) for the colour look) and [native](../../../docs/native.md): nothing is pasted on. [Parts](../../../docs/parts.md) when you build. The level is the standard: put the
-film next to it again before you show it to anybody. Open the rest when you get there:
+Watch or lay out the standard first: `npm run demo -- press`, or `docs/media/press.jpg` and `npm run motion -- press` when you see only stills. **Before the questions and the directions:** [the start](../../../docs/start.md), [the directions](../../../docs/directions.md), [taste](../../../docs/taste.md), [the product in use](../../../docs/placement.md), [native](../../../docs/native.md) and [the brand kit](../../../docs/brand.md).
+**After the pick:** [the level](../../../docs/level.md), [chains](../../../docs/chains.md), and the page of your look
+([tech](../../../docs/tech.md), [collage](../../../docs/collage.md), or [worlds](../../../docs/worlds.md) for the colour look). [Parts](../../../docs/parts.md) when you build. The press film and [the examples](../../../docs/examples.md) are the standard: put your
+frames next to theirs (`npm run examples -- --beside <film>`) before you show anything to anybody. Open the rest when you get there:
 
 | Step | Open |
 | --- | --- |
 | 1. Ask, gather, explore, pick | [The start](../../../docs/start.md): `npm run ask`, then `npm run explore`. [Directions](../../../docs/directions.md): surreal, practical, motion or tech. [Where to get pictures, footage, sounds and fonts](../../../docs/assets.md). [Intake](../../../docs/01-intake.md). [The brand kit](../../../docs/brand.md), gathered from the product before any chain. Skill `study-launch-films` for the owner's references |
 | 2. Chains | `npm run cards -- <film>`, then [the join plan](../../../docs/chains.md#the-join-plan) in `brief.md`, before any shot. Skill `pitch-launch-film`, when the ideas are all ordinary |
-| 3. The proof | [Acts](../../../docs/parts.md#acts), the shots that are ready. [Worlds](../../../docs/worlds.md) for what a place is made of, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
+| 3. The proof | [Software in motion](../../../docs/software.md) when that is the product. [Acts](../../../docs/parts.md#acts), the shots that are ready. [Worlds](../../../docs/worlds.md) for what a place is made of, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
 | 4. Building | [Picture](../../../docs/04-picture-remotion.md), skill `set-film-type`, skill `score-launch-film`. Only if the film has them: [pictures](../../../docs/06-photos.md), [a voice](../../../docs/07-sound.md#a-voice-over), [Blender](../../../docs/05-blender.md) |
 | 5. Fresh eyes | Skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
@@ -50,12 +51,19 @@ While you wait, gather the kit and look for footage. Do not build a shot.
 ## Know what you can see and hear
 
 - **Never describe motion or sound you have not perceived or measured.**
-- **GPT-6.3 Astra and Gemini** can watch a video and hear it. Codex and ChatGPT take an attached MP4 when the model is Astra.
+- **GPT-6.3 Astra and Gemini** can watch a video and hear it. Codex and ChatGPT take an attached MP4 when the model is Astra. If that is you: watch your own render with the sound on after every round,
+  then the example beside it, and write what you saw with times before you change anything. Look between the frames too: does what stands on something slide?
+- **You know many ways to draw.** The parts here are a start and never the limit: write your own SVG, canvas or shader when the picture asks for it. Say how a thing should move, then find the code, then look.
 - **Every other model sees stills and hears nothing**, and so does Antigravity when it opens a video file. Say which you are.
 - Any model can use a watching model through `npm run watch -- film.mp4 "question"`. It needs a key, or `--pack` makes files for the owner to
   attach by hand. Every answer carries a proof that the model saw the last frame and heard the sound. No proof, no answer. Measure what it says
   before you act on it.
 - `npm run motion` turns movement into stills you can read. `npm run audit` and `npm run arc` measure what a viewer will notice.
+
+## Done means
+
+You have looked at every frame of the last render, and: a stranger says what the product is for with the sound off; the product is [in use](../../../docs/placement.md) for at least half of the film; nothing is [pasted on](../../../docs/native.md); nothing jumps in the picture or the sound; beside
+two examples you would keep yours, or you can say why not. The commands find what is broken. None of them can tell you that it is good.
 
 ## The method
 
@@ -66,7 +74,7 @@ confirmed, and six to ten specific things to show. One of them is the product it
 Then what is this company's and nobody else's: `npm run capture -- look <address>` reads its colours and typeface off its site, and you gather
 its [brand kit](../../../docs/brand.md) in `films/<film>/kit/`: the control people touch, two or three real screens as components, the things people make or get, the mark taken apart, grounds that come from the product. Never
 invent a character or a scene.
-Watch two to four films the owner loves: they set the level and are never the source. Then draw three directions from all of it, and let them pick.
+Films the owner loves set the level and are never the source. Most owners bring none: then [taste](../../../docs/taste.md) and [the examples](../../../docs/examples.md) do that work. Draw three directions, each with its own taste, and let them pick.
 *Gate: the kit on one sheet, name covered. Put a rival's name on it: something must look wrong. Every picture on it comes from the product. Then a direction somebody picked: `npm run new` works.*
 
 **2. Chains.** Write ten, one line each: "A becomes B becomes C, becomes the mark". Write three out.
@@ -106,7 +114,7 @@ and send the boards and your choices with the film. Spending money and publishin
 
 **The picture**
 
-1. **Show what the product makes, never how it works.** No code, commands, file names, check marks or feature names on screen.
+1. **Show the product [in use](../../../docs/placement.md): its real job, in its real place, and what is different after.** Never how it works. No commands, file names, check marks or feature names on screen, and code only when `brief.md` allows it.
    Every section sells this product and no other.
 2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed, and the film flows over it.** By default it is [one continuous place](../../../docs/native.md#one-place) with one camera, in the picture and in the sound. One thing visibly becomes, opens, hides or carries the next. No crossfades, no jumps, nothing pops. Quick cuts only inside [one run](../../../docs/collage.md#the-run),
@@ -114,7 +122,7 @@ and send the boards and your choices with the film. Spending money and publishin
 4. **The product is in the picture, and motion design carries it.** Its control, its screens, what it makes, its mark, and letters that act. No invented characters, no illustrated scenes. A plain rectangle, bar, line or disc never stands
    for a thing: show the thing. Any picture [its licence allows](../../../docs/06-photos.md#what-may-be-used) is welcome when it is the thing or carries the idea, and wrong as a filler ([what carries it](../../../docs/level.md#what-carries-it)). **Rendered 3D is never needed:** the film is complete without it,
    and it goes in only when `npm run doctor` says this computer can make it and the owner wants it. Never a plain-coloured 3D shape. No AI video, no founder to camera, no generated people, and [no stranger shown as a customer](../../../docs/06-photos.md#people).
-5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred. **No made-up moves:** each one comes from [the ways](../../../docs/chains.md#ways-one-thing-becomes-another), [the dark film's moves](../../../docs/collage.md#moves-that-real-films-use) or a film you studied, and no picture bounces when it is swapped.
+5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred. **Build on moves that work:** [the ways](../../../docs/chains.md#ways-one-thing-becomes-another), [how software moves](../../../docs/software.md), [the dark film's moves](../../../docs/collage.md#moves-that-real-films-use), a film you studied. What is new is what they are done to. No picture bounces when it is swapped.
 6. **Things move, sentences stand.** One thing moves, for a reason, and lands: the product did something, or this carries us to what is next. Then the line beside it
    stands whole and still while it is read. At rest the frame is a [composed picture](../../../docs/level.md#the-frame-at-rest).
 7. **The look belongs to this company.** `brief.md` names [tech](../../../docs/tech.md), [collage](../../../docs/collage.md) or colour, never bright by habit, and the key picture. Its material, its light and its
@@ -124,7 +132,7 @@ and send the boards and your choices with the film. Spending money and publishin
 
 8. **Native: nothing is pasted on.** [Words, screens, the mark and footage](../../../docs/native.md) stand in the place, under its camera and its light. No screen stuck on a picture, no mascot cut out and laid on top, no one filter over everything. Words are small, in a normal face at a medium weight.
 9. One short sentence for each thing, as a person says it ([the words](../../../docs/chains.md#the-words)). They arrive through `src/engine/type.tsx` or a helper
-   of the film's own. Nothing ever covers a line that is being read. The brand's own typeface comes first; without one, choose one no other film here has. Quiet by default, never bold by habit. A film made of words uses
+   of the film's own. Nothing ever covers a line that is being read. The brand's own typeface comes first; without one, a normal sans that fits the product. Quiet by default, never bold by habit. A film made of words uses
    [a range](../set-film-type/SKILL.md#range).
 
 **The sound**
