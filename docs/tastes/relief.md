@@ -91,9 +91,11 @@ const town = (x, y) => Math.max(0.3 * rough(x / 200, y / 200), 0.8 * ridge(x, y,
 - **From one land to another:** `lerp(landA, landB, t)`. Dive until the frame is one colour in both, then mix: that is the change nobody sees coming.
 - **`lift` is the depth.** 7 for hills. 4 where the layers are narrow, as in letters, or a deep cut is all shadow.
 - **An interface needs words that are read, so its shelf is flat and still** before the first one matters.
+- **A shelf rises from its middle.** Level ground that is lifted all at once changes colour in one frame. Lift the middle first and the edge last, and it opens over eight. Level the ground round it before that, or a road that runs into the shelf bulges its edge.
+- **Letters are cut from a mask of one cell for each pixel, evened out,** and with `rule` at 0. A coarse mask shows as steps when the camera is close, and the fine contour lines crowd at small sizes.
 - **It is worked out on the processor.** A frame at 1920 took 0.3 to 0.6 seconds on a desktop, and needs no graphics card. A master at twice the size has four times the pixels. Do not put it inside [`Shutter`](../parts.md#an-open-shutter): that draws it 32 times.
 - **Words in a print are drawn on a canvas, so `check --picture` and `--no-words` cannot see them.** Look at them yourself, or set a long line as normal text over a shelf that is standing.
 
 ## Not proven yet
 
-One sample of ten seconds, looked at as single frames and never yet as a film with people watching. Whether it holds for 30 seconds, and whether a product with no measurements can carry it, nobody has tried.
+One film, [Lowroad](../examples.md#lowroad), twelve seconds long. Nobody outside the kit has watched it. Whether it holds for 30 seconds, and whether a product with no measurements can carry it, nobody has tried.

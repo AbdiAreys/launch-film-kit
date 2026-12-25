@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `films/lowroad`, an example: the taste [relief](docs/tastes/relief.md) as a whole film, for an invented app that finds the quiet way through a town. A line is pulled down in the app and the walk slides off the hills.
 - `films/douse`, an example: a surreal film for an invented lid that goes over a phone. A checked table sinks round the phone, the letters leave the book, and the lid is pulled shut. All of it is arithmetic on a canvas, with no picture that is not ours.
 - [Taste](docs/taste.md): how to choose well with no reference film. Write down the average and leave it, take one taste for each direction and go all the way, choose between two and never score one. References are now optional everywhere.
 - [In use](docs/placement.md): the product does its real job in its real place, and the place is different afterwards. Every direction answers where, when, what calls for it and what changed, and has a board of it.
