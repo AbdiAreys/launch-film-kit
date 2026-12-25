@@ -13,6 +13,9 @@ export const GRIP = R - 22;
 
 export type State = {/** heights along the walk */ heights: readonly number[]; /** the line somebody pulls */ cap: number; minutes: number; /** 0 to 1: held */ held: number; done: boolean};
 
+/** What is read in the app: capitals of 32 px in this letter. Smaller is texture. */
+const READ = 48;
+
 export const drawApp = (g: Pen, {heights, cap, minutes, held, done}: State) => {
   const say = (text: string, x: number, y: number, size: number, weight = 450, colour: string = C.ink, align: CanvasTextAlign = 'left') => {
     g.font = `${weight} ${size}px ${F.voice}`;
@@ -20,17 +23,17 @@ export const drawApp = (g: Pen, {heights, cap, minutes, held, done}: State) => {
     g.textAlign = align;
     g.fillText(text, x, y);
   };
-  say('Marsh Lane 14', L, 178, 33, 600);
-  say('to Quay Library', L, 220, 33, 450, C.soft);
-  say('8:40', R, 178, 33, 450, C.soft, 'right');
+  say('Marsh Lane 14', L, 176, READ, 600);
+  say('to Quay Library', L, 230, READ, 450, C.soft);
+  say('8:40', R, 176, READ, 450, C.soft, 'right');
 
   const peak = Math.max(...heights);
   g.letterSpacing = '-7px';
-  say(String(decibels(peak)), L - 8, 402, 184, 420);
+  say(String(decibels(peak)), L - 8, 412, 184, 420);
   const wide = g.measureText(String(decibels(peak))).width;
   g.letterSpacing = '0px';
-  say('dB', L + wide + 14, 402, 44, 450);
-  say('at its loudest', L, 454, 33, 450, C.soft);
+  say('dB', L + wide + 14, 412, 46, 450);
+  say('at its loudest', L, 472, READ, 450, C.soft);
 
   // the section
   const x = (i: number) => lerp(L, R, i / (heights.length - 1));
@@ -59,8 +62,8 @@ export const drawApp = (g: Pen, {heights, cap, minutes, held, done}: State) => {
   g.fillRect(GRIP - 11, y - 5, 22, 2.5);
   g.fillRect(GRIP - 11, y + 3, 22, 2.5);
 
-  say(`${minutes} min`, L, 896, 52, 520);
-  say(done ? `${minutes - 11} minutes longer` : 'Pull the line down.', L, 943, 33, 450, C.soft);
+  say(`${minutes} min`, L, 888, 56, 520);
+  say(done ? `${minutes - 11} minutes longer` : 'Pull the line down.', L, 946, READ, 450, C.soft);
 };
 
 /** A pointer with its tip at 0, 0. */
