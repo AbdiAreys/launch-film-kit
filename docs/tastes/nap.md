@@ -28,10 +28,21 @@ It is one viewer's taste after fourteen launch films, read frame by frame. It is
 | | |
 | --- | --- |
 | **Picture** | Flat. One cloth, one mark that becomes one sheet. The sheet shows a single thing the product knows and draws the reason, not a message about it: two rows of figures, a thread from each to its twin, and the threads cross where two are swapped |
-| **Type** | One plain sans at 500. In the cloth, 300 px and larger, three to eleven letters a line: the size is needed because a letter is only some marks wide, and it stays quiet because it has the ground's own colour. On the sheet, print, 34 to 46 px, with figures at 150. Small lines in the cloth go up to 600 and not under 120 px |
+| **Type** | One plain sans at 500. In the cloth, 300 px and larger, three to eleven letters a line: the size is needed because a letter is only some marks wide, and it stays quiet because it has the ground's own colour. On the sheet, print, 46 to 54 px, with figures at 150. Small lines in the cloth go up to 600 and not under 120 px |
 | **Colour** | One deep hue in three steps, for the marks. One opposite colour, for the thing that is out, and it is gone when that is put right. A bone white for the pointer. No filter: the marks *are* the colour |
 | **Motion** | One hand. It combs across in 28 to 44 frames with a ragged edge, and the pointer drags a wake. A mark turns the long way, through its brightest, so every change is a bright line that travels. Then rest: only the light moves, five degrees and back |
 | **Sound** | Cloth is heard when it is touched: a brush, a sheet, one key. Plucked strings, felt piano, a shaker that is the comb. The band leaves while the sheet is read and returns with the last ring. Something is already brushing on frame 1 |
+
+## Where things stand
+
+[Balance](../balance.md) has the rules and their numbers. On cloth they come to this:
+
+- **The words are the neighbour of the thing they speak of.** One capital away, a line above or below it or beside it, never through it.
+- **The next thing begins where the eye is.** The comb ends where the mark stands, the mark opens where it stood, the ring starts at its foot and runs back over the words. If the way is long, the comb or the ring leads.
+- **Heavy and soft against small and sharp.** The words are large and have the ground's colour, the mark is a hundredth of their area and has the only other one. They stand at opposite corners of one empty stretch, and the mark's shadow crosses it.
+- **On the sheet, letters are for reading:** capitals of 38 px for what matters, never under 32. The sheet is about .70 of the frame wide, so the cloth is still a place.
+- **Light goes where the eye should go first, and never behind a word:** there the letters would be as bright as their ground.
+- **An empty stretch is used within a second.** If nothing comes into it, the frame is the wrong one.
 
 ## Which products
 
@@ -96,3 +107,5 @@ The moves are those of the films. The cloth that reads as light and carries the 
   payment can. A fibre cannot.
 - **Big words.** The kit has learned to keep them small, and it is right when they are the brightest thing on an empty ground. Here the largest word is made of the ground and weighs as much as it does.
 - **Plain ground.** The kit called it right. In what we measured it is where films become each other's, so [that page](../craft-look.md#ground-and-colour) now has a test for a ground.
+
+**The scene to start from** is [templates/boards/nap.tsx](../../templates/boards/nap.tsx). Keep the count that is true, the one mark that stands up and what its fall does to the words; change the hue, the product, the drawing on the sheet, where the mark stands and what turns the marks, until nobody would think of parcels.

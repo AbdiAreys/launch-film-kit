@@ -42,3 +42,4 @@ Before: 63,360 payments lying every way, at night. After: all of them lie one wa
 | 192 to 214 | "Swap them" stayed on the button, and the line beside it jumped | Both roll over with the figures, and the button draws in to "Undo" |
 | 197 to 214 | "Both say 1,204.00." could be read for half a second | More than a second |
 | 235 to 299 | The same green to the end | The light crosses the cloth from 270. No mark moves, and what was dark is bright: it is morning |
+| 143 to 225 | The small print of the slip had capitals of .022 and .030 of the frame's height, too small for words that are meant to be read | .030 and .035 |
