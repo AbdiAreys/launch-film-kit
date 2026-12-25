@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [One line](docs/tastes/one-line.md), a taste of its own: flat strong colours and one thick line that carries the words, becomes the product's screen and is the next place when the camera goes into it. `src/engine/stroke.ts` and `Ribbon.tsx` bend a line without
   shrinking it, let loops grow out of it so that it writes a word, and hide the next scene inside it.
 - [A test for every ground](docs/craft-look.md#ground-and-colour): what in the product it comes from, and what changes it.
+- [Engraved](docs/tastes/engraved.md), a look in which one set of lines draws the whole film: a crowd, the rules of a table, a picture, a seal. `src/engine/lines.ts` and `src/engine/Threads.tsx` do it, with writing inside a line that shows when the camera is close.
 - [The start](docs/start.md): no film before somebody was asked. `npm run ask` puts nine questions in one message, `npm run explore` draws three directions with three boards each on one page, and the person picks. `npm run new`, `demo`, `render`, `master` and `check` stop until that is done. Films from before this are left alone.
 - [Four directions](docs/directions.md): surreal, practical, motion or tech, and what each changes. The person picks, never the agent.
 - [Every single frame](docs/08-review-loop.md#every-single-frame): `npm run frames` lays out all of them, thirty on a sheet, with a page to write down what you saw. After a change only the seconds that changed come back. `master` stops while one has not been looked at.
