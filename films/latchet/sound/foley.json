@@ -1,0 +1,11 @@
+{
+ "about": "A baggage hall heard from very near: paper, rubber, steel. The chip itself makes no sound.",
+ "seed": 6,
+ "sounds": {
+  "tear": {"variants": 1, "layers": [{"make": "paper", "seconds": 0.45, "flutter": 26, "bright": 0.9}, {"make": "sample", "sample": "rustle-*", "gain": -5}]},
+  "gantry": {"variants": 1, "layers": [{"make": "wind", "seconds": 0.5, "low": 120, "high": 1800, "peak": 0.5}, {"make": "sample", "sample": "switch-1", "gain": -4, "delay": 0.25}]},
+  "fall": {"variants": 1, "layers": [{"make": "wind", "seconds": 0.9, "low": 90, "high": 2400, "peak": 0.75}]},
+  "fork": {"variants": 1, "layers": [{"make": "sample", "sample": "switch-2", "tune": -5}, {"make": "slap", "size": 0.7, "gain": -5}]},
+  "curtain": {"variants": 1, "layers": [{"make": "roller", "seconds": 0.45, "tack": 0.6}, {"make": "sample", "sample": "rustle-1", "gain": -4, "delay": 0.05}]}
+ }
+}
