@@ -38,7 +38,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | `templates/film/` | What `npm run new` copies: a whole film at the level, in three shapes, with everything to replace in `product.tsx` |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
 | `memory/` | The ideas and cards earlier films used, and what owners picked or turned down, so no film repeats one |
-| `docs/` | The pages above, [assets](docs/assets.md) (where to get footage, pictures, sounds and fonts), a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
+| `docs/` | The pages of each step, [tastes](docs/taste.md#3-take-one-taste-and-go-all-the-way) (a point of view each, with code), [assets](docs/assets.md) (where to get footage, pictures, sounds and fonts), a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
 | `references/`, `out/` | Other people's films, and everything generated. Never committed |
 
 ## Commands

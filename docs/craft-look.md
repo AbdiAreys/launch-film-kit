@@ -18,12 +18,9 @@ The standard for every film here is [the level](level.md). Three things to do be
 
 ## Ground and colour
 
-- **A test before you draw a ground.** Name the thing in the product it comes from, and the moment in the film that changes it. In 357 grounds of 13 launch films, the ones that answered the action were the hardest to copy, and the ones
-  that only drifted were as generic as the ones that stood still. If you cannot name both, use one flat colour and spend the work on what stands in front.
-- **Three questions for every ground,** in this order. Where in the product does it come from? What in it changes when something happens in front? Would a rival have to redraw it? Two times no: draw another one. In 14 films (328
-  grounds, scored by eye) the ones few rivals could use answer the action 43% of the time and stand still 6%. The ones anybody could use answer 4% and stand still 90%. [Nap](tastes/nap.md) is a whole taste built on this, with code.
-- **Give the ground a job.** It shows a value, keeps what was done, answers a click, or is a thing with a name. In fourteen launch films looked at frame by frame, more than a third of the time was on a ground any
-  company could use, plain black first. A light with no cause on a dark ground is one of those. [Relief](tastes/relief.md) is this rule taken all the way.
+- **Give the ground a job, and test it with three questions.** Where in the product does it come from? What in it changes when something happens in front? Would a rival have to redraw it? Two times no: use one flat
+  colour and spend the work on what stands in front, or draw another. In the launch films we studied frame by frame, the grounds hardest to copy were the ones that answered the action, and more than a third of the time stood on one
+  that any company could use, plain black first. A light with no cause on a dark ground is one of those. [Nap](tastes/nap.md) and [relief](tastes/relief.md) are this rule taken all the way.
 - **Many grounds, each with a reason.** Here every thing brings its own place and its own colour, and one rule holds them together. 22 of the 39 films change at
   most twice, and the ones with many grounds and no rule for them felt weaker: it is the rule that was missing.
 - **Light and dark are equally common** (18 and 17). Light grounds are mostly a warm off-white near `#F8F7F4`, not pure white. Pure black means "no place at all". A lifted black near `#141414`

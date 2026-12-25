@@ -17,9 +17,17 @@ that way, it has a mechanism and no world.
 
 ## 3. Take one taste and go all the way
 
-A taste is what somebody loves and, more useful, **what they refuse**. These are ready. Each was written by a different viewer after studying real launch films, each disagrees with the others, and each has code for what it needs.
+A taste is what somebody loves and, more useful, **what they refuse**. These are ready. Each was written by a different viewer after studying real launch films, disagrees with the others, and has code for what it needs.
 
-<!-- tastes -->
+| Taste | In one line | Fits | Leans |
+| --- | --- | --- | --- |
+| [Low sun](tastes/low-sun.md) | One hard sun over a flat page, and the shadow says what the thing does not | Time, money, risk, before and after | practical, surreal |
+| [One line](tastes/one-line.md) | One thick line on strong flat colour: it carries the words, is the screen, and is the next place | A route, a wait, a voice, anything that goes from here to there | motion, practical |
+| [Engraved](tastes/engraved.md) | One set of lines, like a banknote. Each is a real record and its width a real number | Many of one thing with an order in them: payments, contracts, logistics, data | tech, motion |
+| [Nap](tastes/nap.md) | A ground of thousands of the product's own marks, combed and written on like velvet | Going through a great many of something: mail, stock, footage, names | practical, tech |
+| [Relief](tastes/relief.md) | The ground is land, and its height is what the product measures | Anything that measures and then chooses: routes, noise, energy, prices | tech, surreal |
+| [Collage](collage.md) | A dark, strange film cut from footage and old pictures | Big ideas, media, music, night | surreal |
+
 
 Give each of the three directions a different one. Or write your own the same way: what it loves, what it refuses (at least five things you would normally do), its ground, its type, its colours with their jobs, the one way it moves, its sound, and which products it is wrong for. Do not mix two: the middle of two tastes is
 the average again. A taste may break a rule of this kit when its page says which, and why.
