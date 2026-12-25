@@ -1,0 +1,23 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Round and quick to read at arm's length while walking. The same face is painted on the street, printed on the mat and used on the phone.",
+      "family": "Gabarito",
+      "kind": "rounded",
+      "id": "gabarito",
+      "package": "@fontsource-variable/gabarito",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.94,
+      "descent": 0.26,
+      "files": [
+        {
+          "file": "gabarito-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 900",
+          "sha256": "780dd129f53815f23c37d4b786c98139c3cfa3086c391ec0bb9aa40d26e7a8fe"
+        }
+      ]
+    }
+  }
+}
