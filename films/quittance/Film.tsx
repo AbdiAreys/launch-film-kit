@@ -25,9 +25,11 @@ const say = (size: number, more: Partial<TypeStyle> = {}): TypeStyle => ({family
 
 const [W, H] = [1920, 1080];
 const FIELD: Room = {x: -140, y: -70, w: 2200, h: 1220};
-/** Where the orange thread is pulled straight. The sentence stands on it, and the key is drawn up out of it. */
+/** Where the orange thread is pulled straight. The sentence stands on it at the left and stays; at the right, where the table will be, the key is drawn
+ * up out of it. */
 const LINE_Y = 592;
-const KEY: Room = {x: 770, y: LINE_Y - 112, w: 380, h: 112};
+const KEY: Room = {x: 1330, y: LINE_Y - 112, w: 380, h: 112};
+const SAID = 176;
 const PAGE: Room = {x: -140, y: 40, w: 1950, h: 1000};
 const LEFT = 660;
 const RIGHT = 1810;
@@ -164,7 +166,7 @@ const Drawn: React.FC<{ink: readonly string[]}> = ({ink}) => {
   return <Threads n={COUNT} lay={fast ? blurred(f) : [momentAt(f)]} ink={ink} own={{[LOST]: C.lost}} points={f < S.key ? 200 : 640} print={{of: record, family: F.voice, weight: 500, run: -f * 0.35}} />;
 };
 
-const Words: React.FC = () => <Line words={`${TOTAL} payments came in.`.split(' ')} at={N.words} stagger={3} style={say(88, {color: '#FFE3E8'})} x={W / 2} y={LINE_Y - 27} enter={{how: 'mask'}} leave={{at: S.leave, how: 'mask', frames: 8}} />;
+const Words: React.FC = () => <Line words={`${TOTAL} payments came in.`.split(' ')} at={N.words} stagger={3} style={say(88, {color: '#FFE3E8'})} x={SAID} y={LINE_Y - 27} align="left" enter={{how: 'mask'}} />;
 
 const Ledger: React.FC = () => {
   const f = useCurrentFrame();
@@ -181,9 +183,9 @@ const Ledger: React.FC = () => {
         const out = {at: M.clear, how: 'mask' as const, frames: 9};
         const text = (style: Partial<TypeStyle>) => (
           <>
-            <Line words={[r.no]} at={at} style={say(40, {weight: 400, ...style})} x={LEFT} y={y} align="left" enter={{how: 'mask'}} leave={out} />
-            <Line words={r.who.split(' ')} at={at + 1} stagger={0} style={say(40, style)} x={LEFT + 190} y={y} align="left" enter={{how: 'mask'}} leave={out} />
-            <Line words={[r.amount]} at={at + 2} style={say(40, style)} x={RIGHT} y={y} align="right" enter={{how: 'mask'}} leave={out} />
+            <Line words={[r.no]} at={at} style={say(46, {weight: 400, ...style})} x={LEFT} y={y} align="left" enter={{how: 'mask'}} leave={out} />
+            <Line words={r.who.split(' ')} at={at + 1} stagger={0} style={say(46, style)} x={LEFT + 190} y={y} align="left" enter={{how: 'mask'}} leave={out} />
+            <Line words={[r.amount]} at={at + 2} style={say(46, style)} x={RIGHT} y={y} align="right" enter={{how: 'mask'}} leave={out} />
           </>
         );
         if (!lostRow) return <React.Fragment key={r.no}>{text({})}</React.Fragment>;
@@ -201,7 +203,7 @@ const Ledger: React.FC = () => {
 };
 
 /** What the key says. It is written twice, once on each ground, and the edge of the ink goes through the letters. */
-const Key: React.FC<{color: string}> = ({color}) => <Line words={['Match', 'them']} at={S.key + 5} stagger={2} style={say(50, {color})} x={W / 2} y={KEY.y + 73} enter={{how: 'mask'}} leave={{at: M.run + 1, how: 'mask', frames: 7}} />;
+const Key: React.FC<{color: string}> = ({color}) => <Line words={['Match', 'them']} at={S.key + 5} stagger={2} style={say(50, {color})} x={KEY.x + KEY.w / 2} y={KEY.y + 73} enter={{how: 'mask'}} leave={{at: M.run + 1, how: 'mask', frames: 7}} />;
 
 const Named: React.FC = () => (
   <>
@@ -250,7 +252,7 @@ const Hand: React.FC = () => {
   const over = ramp(f, M.laid - 6, M.grab, ease.travel);
   const go = ramp(f, M.join + 6, M.join + 24, ease.leave);
   const [ex, ey] = endAt(f);
-  let [x, y] = [lerp(1990, W / 2 + 120, come), lerp(860, KEY.y + 84, come) + 60 * Math.sin(Math.PI * come)];
+  let [x, y] = [lerp(1990, KEY.x + KEY.w / 2 + 120, come), lerp(860, KEY.y + 84, come) + 60 * Math.sin(Math.PI * come)];
   if (f >= M.laid - 6) [x, y] = [lerp(x, ex, over), lerp(y, ey, over)];
   x += 300 * go;
   y += 760 * go;
