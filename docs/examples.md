@@ -11,23 +11,23 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 
 | | For | Direction | Taste | Kind |
 | --- | --- | --- | --- | --- |
-| [Greylag](#greylag) | A small iron for the one good shirt in a suitcase. | practical | none | thing |
+| [Eel](#eel) | a night train and the page that shows you your night, invented | motion | one-line | service |
 | [Hourfold](#hourfold) | An app that finds a meeting time across time zones. | motion | none | app |
-| [Noonward](#noonward) | A calendar that moves the week's meetings before noon. | motion | low-sun | app |
+| [Nodalong](#nodalong) | an app that finds the smoothest way to walk home with a pram, invented | practical | the real street, one sun | app |
 
-## Greylag
+## Eel
 
-A small iron for the one good shirt in a suitcase. **practical**, no named taste, 16 seconds. [Source](../films/greylag).
+a night train and the page that shows you your night, invented **motion**, taste [one-line](tastes/one-line.md), 12 seconds. [Source](../films/eel).
 
 **Take from it**
 
-- The words are made of the product's problem and get well with it: a stripe of the shirt turns into writing, and it can only be read easily where the iron has been (cloth.ts and ROWS in place.ts, frames 36 to 176)
-- Before and after share one frame, and the product is the line between them. The change happens under the sole, so nobody sees a switch (creasedAt in place.ts, frames 60 to 182)
-- The place is measured in millimetres. A shirt button is 11 across and the iron 150 long, so the size is right in every shot without tuning, and the camera is one view with a turn in it (viewAt in place.ts, frames 204 to 244)
-- A drawn object belongs because it obeys the scene: one light from the top left for cloth, enamel and cork, a shadow that goes further away when the iron is lifted, steam from under its edge (Iron.tsx, frames 348 to 405)
-- The name is found, not shown: the product does its job once more, on the label in the collar, and moves away from it (Label in Shirt.tsx, frames 369 to 405). The turns of the iron fall on the beats of the tune (whole.turn in timing.ts)
+- Open inside the action and stand back: the first frame is four lit windows, so close that nobody sees it is a line, and the sentence comes in with the braking train (Picture.tsx, windows and CLOSE, frames 0 to 34).
+- A rest has one thing in it that is not yet finished: the windows shut like eyes from the ends to the middle, and one stays awake until the line lies still (timing.ts, shut and last, frames 29 to 72).
+- The product's own chart is one of the things the line becomes, with true facts on it, and a use of it runs from start to end (Picture.tsx, Timetable, and trip.ts, frames 90 to 193).
+- Go into a thing by following something that already moves in it: the carriages run ahead, close up and are the line of the next place, so there is nothing new to bring in (Picture.tsx, train, frames 192 to 219).
+- Write a name by running along it. A loop that grows from nothing is a lump until it is wider than the line. A line whose end runs through the letters is right on every frame, and it brings the last words with it (Picture.tsx, Morning, frames 246 to 298).
 
-**Its own, never yours:** stripes that turn into writing, and a name on a label in a collar; the striped shirt with a white collar on a pink towel; the grey iron with an orange nose, and the goose in its name.
+**Its own, never yours:** The train as one vermilion line, and the line as a sleeper under a blanket; Green, vermilion and pink that change places; The name eel written with one line on a road; Fall asleep here, wake up there.
 
 ## Hourfold
 
@@ -43,16 +43,16 @@ An app that finds a meeting time across time zones. **motion**, no named taste, 
 
 **Its own, never yours:** the drum of skies; the bands of hours; the outline that opens into the next hour; the lettering of six cities.
 
-## Noonward
+## Nodalong
 
-A calendar that moves the week's meetings before noon. **motion**, taste [low-sun](tastes/low-sun.md), 10 seconds. [Source](../films/noonward).
+an app that finds the smoothest way to walk home with a pram, invented **practical**, taste the real street, one sun, 14 seconds. [Source](../films/nodalong).
 
 **Take from it**
 
-- A picture can be a measurement: the meeting is half an hour long, and its shadow ends on 4:40 because the height was solved for that line (LATE and BACK_AT in week.ts, frames 0 to 60)
-- One cause moves everything. The key is pressed, the sun climbs, and fourteen shadows, the colour of the page and the echo of the guitar all answer it (sunAt in week.ts and the ride in score.json, frames 141 to 187)
-- The first line is light, not ink: it falls through a wall we never see and folds away when the sun moves. It is one third of the frame high, because light is slower to read than ink (wallAt in week.ts, frames 68 to 165)
-- The name is already in the sentence before it. "Nothing after" leaves, "noon" stays where it is, and "ward" lands beside it, so there is no empty second between the product and its name (platesAt in week.ts, frames 187 to 259)
-- The pointer stops beside the words on the key and stays low over the page. When it hung high, its shadow looked like a second pointer (pointerAt in week.ts, frames 110 to 166)
+- Photographed materials belong together when one sun lights them all: bake.mjs takes the colour and the relief of each and relights it once, so nothing needs a filter (every frame).
+- Depth without 3D: each layer has a height in metres and one division gives its size, so a phone rushes up while the street hardly grows (walk.ts, seenAt, frames 58 to 108).
+- One cause, three effects: the list of knocks shakes the bar, draws the line on the phone and is the drum part of the score (walk.ts, KNOCKS, frames 0 to 183).
+- The product acts and the place obeys: the switch is pulled, the way on the map bends, the pram turns, the ground changes, in that order and without a cut (Phone.tsx and walk.ts, frames 130 to 200).
+- The place is laid out from the timing: kerb, painted words and doormat are put where the pram is on a given frame, so nothing slides in and the end card is somewhere we arrive (Street.tsx, frames 183, 247 and 345).
 
-**Its own, never yours:** the week whose shadows show what meetings cost; noon as the hour without a shadow; the yellow half hour that becomes the mark; a name that grows out of the word noon.
+**Its own, never yours:** The pram seen from above, with the yellow blanket, the coffee and the phone on a leather bar; Words painted on the road, first white on cobbles, then yellow on asphalt; A name printed on a doormat; Quick against Quiet.

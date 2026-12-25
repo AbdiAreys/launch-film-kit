@@ -70,17 +70,19 @@ const pts = bend(FLAT, ROUTE, (u) => ramp(f, E.bend + 6 * u, E.bend + 22 + 6 * u
 
 ### Loops, and a word written with one line
 
-A loop cannot come from `bend`, because everything after it would have to spin round. `strung` lets loops grow out of a straight line, as when a rope is pulled up.
+A loop cannot come from `bend`, because everything after it would have to spin round. `strung` puts the letters on a road, and the line runs through them.
 
 ```tsx
-const word = letters.map((d, i) => ({pts: centreline(d), size: 2.5 * ramp(f, E.loops[i], E.loops[i] + 18, ease.inOut)}));
-const {pts, at, used} = strung(word, {from: -3000, x: 0, to: 9200, y: 540});
-<Ribbon pts={pts} weight={120} ink={C.night} ground={C.dawn} over={at.map(([a, b]) => [lerp(a, b, 0.66), lerp(a, b, 0.86)])} />
+const {pts, at} = strung(letters.map((d) => ({pts: centreline(d), size: 2.5})), {from: -3000, x: 0, to: 5200, y: 540});
+const head = lerp(1800, stop + 1100, brake(f, E.write, E.written, 2));   // how far the end of the line has run
+<Ribbon pts={pts} weight={120} ink={C.night} ground={C.dawn} to={head} over={at.map(([a, b]) => [lerp(a, b, 0.66), lerp(a, b, 0.97)]).filter(([a]) => head > a)}
+  riders={[{text: 'The night train, in one line.', at: head - 1100, ...}]} />
 ```
 
+- **Run through the loops, do not grow them.** `strung` can also make a loop from nothing (`size` from 0), but until it is wider than the line it is a lump. In the first cut of [Eel](../../films/eel/README.md) that was eight ugly frames of a name.
 - Each letter starts and ends on the line, going right. Letters made of loops (e, l, o, b, f, h) are easy. One with a sharp turn (i, u, t) needs a rounder drawing.
-- `over` is where the line passes over itself, with a gap of the ground's colour. This is what makes it a word and not a knot.
-- The loops take up line. Move what rides behind them by `used`, and they pull the last sentence in.
+- `over` is where the line passes over itself, with a gap of the ground's colour. This is what makes it a word and not a knot. The gap goes right across the line below: one that stops halfway leaves a notch.
+- The last sentence rides just behind the end of the line, through every letter, and stops where it is read.
 
 ### Going into the line
 
@@ -97,7 +99,7 @@ const eye = eyeBetween(FAR, INSIDE, ramp(f, E.dive, E.dive + 24, ease.sway));
 
 - When the camera arrives, `Morning` is exactly the frame. From then on draw only `Morning`, on a ground in the line's colour.
 - Go in where the line is straight. `straightFor(weight)` says for how long.
-- **Something in the next place is already moving on the way in.** A flat colour that fills the frame is a cut.
+- **Something in the next place is already moving on the way in.** A flat colour that fills the frame is a cut. Best is something that was there before: in Eel the carriages run ahead of the camera, close up and are the next line.
 - Put the whole picture in a [`Shutter`](../parts.md#an-open-shutter) for the bends and the dive, and keep `useCurrentFrame` inside it.
 
 ## An example of the chain

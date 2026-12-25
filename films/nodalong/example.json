@@ -1,0 +1,21 @@
+{
+  "title": "Nodalong",
+  "for": "an app that finds the smoothest way to walk home with a pram, invented",
+  "direction": "practical",
+  "taste": "the real street, one sun",
+  "kind": "app",
+  "seconds": 14,
+  "learn": [
+    "Photographed materials belong together when one sun lights them all: bake.mjs takes the colour and the relief of each and relights it once, so nothing needs a filter (every frame).",
+    "Depth without 3D: each layer has a height in metres and one division gives its size, so a phone rushes up while the street hardly grows (walk.ts, seenAt, frames 58 to 108).",
+    "One cause, three effects: the list of knocks shakes the bar, draws the line on the phone and is the drum part of the score (walk.ts, KNOCKS, frames 0 to 183).",
+    "The product acts and the place obeys: the switch is pulled, the way on the map bends, the pram turns, the ground changes, in that order and without a cut (Phone.tsx and walk.ts, frames 130 to 200).",
+    "The place is laid out from the timing: kerb, painted words and doormat are put where the pram is on a given frame, so nothing slides in and the end card is somewhere we arrive (Street.tsx, frames 183, 247 and 345)."
+  ],
+  "own": [
+    "The pram seen from above, with the yellow blanket, the coffee and the phone on a leather bar",
+    "Words painted on the road, first white on cobbles, then yellow on asphalt",
+    "A name printed on a doormat",
+    "Quick against Quiet"
+  ]
+}
