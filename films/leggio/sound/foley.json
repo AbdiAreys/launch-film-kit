@@ -1,0 +1,244 @@
+{
+ "seed": 47,
+ "sounds": {
+  "pencil": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "roller",
+     "seconds": 0.62,
+     "tack": 0.15,
+     "eq": [
+      "hp 900",
+      "lp 5200"
+     ]
+    },
+    {
+     "make": "paper",
+     "seconds": 0.6,
+     "flutter": 0,
+     "bright": 0.35,
+     "gain": -9
+    }
+   ]
+  },
+  "scribble": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "roller",
+     "seconds": 0.16,
+     "tack": 0.2,
+     "eq": [
+      "hp 1100",
+      "lp 5600"
+     ]
+    },
+    {
+     "make": "roller",
+     "seconds": 0.12,
+     "tack": 0.2,
+     "delay": 0.19,
+     "gain": -2,
+     "eq": [
+      "hp 1300",
+      "lp 5800"
+     ]
+    },
+    {
+     "make": "roller",
+     "seconds": 0.2,
+     "tack": 0.2,
+     "delay": 0.36,
+     "gain": -1,
+     "eq": [
+      "hp 1000",
+      "lp 5400"
+     ]
+    }
+   ]
+  },
+  "fan": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "riffle",
+     "tune": -3,
+     "length": 0.62,
+     "eq": [
+      "hp 220",
+      "lp 7500"
+     ]
+    },
+    {
+     "make": "paper",
+     "seconds": 0.6,
+     "flutter": 13,
+     "bright": 0.3,
+     "gain": -7
+    }
+   ]
+  },
+  "shut": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "slap",
+     "size": 0.45,
+     "eq": [
+      "lp 3200"
+     ]
+    },
+    {
+     "make": "tone",
+     "from": 110,
+     "to": 98,
+     "glide": 0.05,
+     "rise": 0.01,
+     "fall": 0.16,
+     "gain": -2
+    },
+    {
+     "make": "sample",
+     "sample": "sheet-2",
+     "length": 0.2,
+     "gain": -12
+    }
+   ]
+  },
+  "fans": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "riffle",
+     "tune": -5,
+     "length": 0.9,
+     "eq": [
+      "hp 260",
+      "lp 6000"
+     ]
+    },
+    {
+     "make": "sample",
+     "sample": "riffle",
+     "tune": 1,
+     "length": 0.8,
+     "delay": 0.22,
+     "gain": -5,
+     "eq": [
+      "hp 400",
+      "lp 6500"
+     ]
+    }
+   ]
+  },
+  "lift": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "tone",
+     "from": 131,
+     "to": 147,
+     "glide": 0.06,
+     "rise": 0.014,
+     "fall": 0.11
+    },
+    {
+     "make": "paper",
+     "seconds": 0.22,
+     "flutter": 0,
+     "bright": 0.3,
+     "gain": -15,
+     "eq": [
+      "lp 5000"
+     ]
+    }
+   ]
+  },
+  "set": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "slap",
+     "size": 0.6,
+     "eq": [
+      "lp 2600"
+     ]
+    },
+    {
+     "make": "tone",
+     "from": 104,
+     "to": 98,
+     "glide": 0.04,
+     "rise": 0.012,
+     "fall": 0.2,
+     "gain": -1
+    }
+   ]
+  },
+  "leave": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.9,
+     "low": 260,
+     "high": 5200,
+     "peak": 0.45,
+     "gain": -4
+    },
+    {
+     "make": "sample",
+     "sample": "rustle-1",
+     "length": 0.8,
+     "gain": -3,
+     "eq": [
+      "hp 260",
+      "lp 6500"
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "page-1",
+     "eq": [
+      "hp 180",
+      "lp 8000"
+     ]
+    },
+    {
+     "make": "sample",
+     "sample": "page-2",
+     "delay": 0.03,
+     "gain": -3,
+     "tune": -2,
+     "eq": [
+      "hp 180"
+     ]
+    },
+    {
+     "make": "sample",
+     "sample": "page-1",
+     "delay": 0.07,
+     "gain": -6,
+     "tune": 3
+    },
+    {
+     "make": "tone",
+     "from": 110,
+     "to": 98,
+     "glide": 0.05,
+     "rise": 0.012,
+     "fall": 0.18,
+     "gain": -5
+    }
+   ]
+  }
+ }
+}

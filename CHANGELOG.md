@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Leggio](films/leggio/brief.md), an example film for software: an invented tool that keeps the parts of an orchestra the same. Its interface is the sheet music itself, so eight cut bars fold out of every part, the parts sort into a score, and the score leaves for 29 music stands. All drawn in code, notes included.
+- [The slate](docs/start.md#5-the-slate): what the person approves is the first code of the film. Every board file exports its `LOOK`, `npm run new` copies the picked boards to `films/<film>/slate` and plays them in time with a score, and the shots take every colour, letter and line from there. The three other shapes stay, to learn from.
+- `npm run icons` finds a shape in about 200 open icon sets and writes its outline and its credit into the film, and `npm run photos -- material` finds paper, cloth and wood to stand things on. Neither needs a key.
+- `npm run round`: keeps the version they saw and what they said about it, point by point, and puts what was approved, the last version and the new one on one picture. [What they said, and what they meant](docs/08-review-loop.md#what-they-said-and-what-they-meant).
+- [The screen gives way to the film](docs/software.md#the-screen-gives-way-to-the-film): what of a real interface stays true and what the film may change, with `<Pieces>`, which takes a screen apart and lays its parts out again in the scene's material.
 - [Teasel](films/teasel/brief.md), an example film in the taste [nap](docs/tastes/nap.md), with what was wrong in its first render and what was done about it. `nest` lays a sheet into the pile, and `Nap` takes a light that crosses the cloth.
 - [Setdown](films/setdown/brief.md), an example film: a practical one, for an invented bench mat that draws round every part of a watch and turns dark round the screw that was forgotten. One place, one camera, everything drawn in code, and `example.json` says what to take from it.
 - `films/lowroad`, an example: the taste [relief](docs/tastes/relief.md) as a whole film, for an invented app that finds the quiet way through a town. A line is pulled down in the app and the walk slides off the hills.

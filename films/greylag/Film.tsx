@@ -31,7 +31,12 @@ const spin = (): Writing =>
   });
 let thread: Writing | null = null;
 
+/** While the camera stands still the cloth only changes under the sole, so all the moments of one open shutter can share one painting. */
+const still = (f: number) => [0, 1].every((d) => cssOf(viewAt(Math.floor(f) + d)) === cssOf(viewAt(f))) && f > T.land.from + T.land.events.flat;
+let painted: {key: string; img: ImageData} | null = null;
+
 const Cloth: React.FC<{f: number}> = ({f}) => {
+  const at = still(f) ? Math.floor(f) : f;
   const ref = React.useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = React.useState(thread !== null);
   React.useLayoutEffect(() => {
@@ -49,10 +54,14 @@ const Cloth: React.FC<{f: number}> = ({f}) => {
     const px = window.devicePixelRatio || 1;
     const [w, h] = [Math.round(1920 * px), Math.round(1080 * px)];
     if (g.canvas.width !== w) [g.canvas.width, g.canvas.height] = [w, h];
-    const img = g.createImageData(w, h);
-    paintCloth(img.data, w, h, viewAt(f), f, thread, px);
-    g.putImageData(img, 0, 0);
-  }, [f, ready]);
+    const key = `${at} ${w}`;
+    if (painted?.key !== key) {
+      const img = g.createImageData(w, h);
+      paintCloth(img.data, w, h, viewAt(at), at, thread, px);
+      painted = {key, img};
+    }
+    g.putImageData(painted.img, 0, 0);
+  }, [at, ready]);
   return <canvas ref={ref} data-word={f < T.whole.from ? LINES.join(' ') : undefined} style={{position: 'absolute', width: 1920, height: 1080}} />;
 };
 
@@ -77,8 +86,8 @@ const Table: React.FC = () => {
 };
 
 /** The camera's shutter is open only where something is fast. */
-const FAST = [[T.first.from - 8, T.whole.from + T.whole.events.done + 2], [T.collar.from, T.collar.from + T.collar.events.rest]] as const;
-const World: React.FC = () => <Shutter samples={8} when={FAST}><Table /></Shutter>;
+const FAST = [[T.land.from, T.second.from + T.second.events.end], [T.second.from + T.second.events.pull - 6, T.collar.from + T.collar.events.rest]] as const;
+const World: React.FC = () => <Shutter samples={16} open={0.4} when={FAST}><Table /></Shutter>;
 
 export const Film: React.FC = () => (
   <AbsoluteFill>

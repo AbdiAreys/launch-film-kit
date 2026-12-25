@@ -76,12 +76,12 @@ if (o.pick) {
   if (o.alone && !assumed) die('The person answered the questions, so they are here. Show them the page and let them pick.');
   if (!o.alone && assumed && !o.words) die('brief.md says they told you to run without them. Pick with --alone, or with their words if they came back.');
   if (!o.words) die('Say why with --words: what the person said, or with --alone your own reason.');
-  const pick = {at: new Date().toISOString(), picked: id, name: chosen.name, by: o.alone ? 'agent' : 'owner', words: o.words, ...(o.mix ? {mix: o.mix} : {}), rejected: directions.filter((d) => d !== chosen).map((d) => ({id: d.id, name: d.name, idea: d.says.Idea}))};
+  const pick = {at: new Date().toISOString(), picked: id, name: chosen.name, by: o.alone ? 'agent' : 'owner', words: o.words, move: readJson(path.join(dir, 'shown.json')).frames?.[id] ?? 90, ...(o.mix ? {mix: o.mix} : {}), rejected: directions.filter((d) => d !== chosen).map((d) => ({id: d.id, name: d.name, idea: d.says.Idea}))};
   fs.writeFileSync(path.join(dir, 'pick.json'), `${JSON.stringify(pick, null, 2)}\n`);
   // the brief says what the rest of the kit reads
   const look = /^\w+/.exec(chosen.says.Look)[0];
   fs.writeFileSync(briefFile, brief.replace(/^\*\*Look:\*\*.*$/m, () => `**Look:** ${look}`));
-  console.log(`${film}: ${id}, ${chosen.name}, picked by the ${pick.by}.${o.mix ? ` With ${o.mix}.` : ''}\nbrief.md now says Look: ${look}.\nNext: npm run new -- ${film} --shape screen|words|things, or the chains if the film is already there. Every shot is held against out/${film}/explore/${id}-key.jpg.`);
+  console.log(`${film}: ${id}, ${chosen.name}, picked by the ${pick.by}.${o.mix ? ` With ${o.mix}.` : ''}\nbrief.md now says Look: ${look}.\nNext: npm run new -- ${film}. The film starts as these boards, and every shot is held against them (npm run round -- ${film}).`);
   if (o.alone) console.log(`Send out/${film}/explore/ with the film, and say that you chose.`);
   process.exit(0);
 }
@@ -102,6 +102,7 @@ const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
 fs.mkdirSync(out, {recursive: true});
 const shownFile = path.join(dir, 'shown.json');
 const boards = fs.existsSync(shownFile) ? readJson(shownFile).boards : {};
+const lengths = (fs.existsSync(shownFile) ? readJson(shownFile).frames : null) ?? {};
 const lost = [];
 try {
   const comps = new Map((await getCompositions(serveUrl, {puppeteerInstance: browser, chromiumOptions: CHROMIUM})).map((c) => [c.id, c]));
@@ -122,13 +123,14 @@ try {
       await renderStill({serveUrl, composition, frame: Math.floor(composition.durationInFrames * 0.6), output: path.join(out, `${d.id}-${b}.jpg`), imageFormat: 'jpeg', jpegQuality: 92, overwrite: true, puppeteerInstance: browser, chromiumOptions: CHROMIUM, timeoutInMilliseconds: FRAME_TIMEOUT});
       if (moves) await renderVideo({serveUrl, composition, out: path.join(out, `${d.id}-${b}.mp4`), scale: 2 / 3, crf: 20, browser, label: `${d.id}-${b} `});
       boards[d.id].push(b);
+      if (b === 'move') lengths[d.id] = composition.durationInFrames;
       console.log(`  ${d.id}-${b}`);
     }
   }
 } finally {
   await browser.close({silent: true});
 }
-fs.writeFileSync(shownFile, `${JSON.stringify({at: new Date().toISOString(), boards}, null, 2)}\n`);
+fs.writeFileSync(shownFile, `${JSON.stringify({at: new Date().toISOString(), boards, frames: lengths}, null, 2)}\n`);
 
 const files = directions.flatMap((d) => BOARDS.map((b) => path.join(out, `${d.id}-${b}.jpg`))).filter((f) => fs.existsSync(f));
 if (files.length) {

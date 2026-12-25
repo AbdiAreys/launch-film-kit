@@ -6,7 +6,7 @@ import {ROOT} from '../tools/cli/lib.mjs';
 import {brokenCode, boardIndex, boardProblems, signs, starterOf, starters, tasteOf, tastes} from '../tools/start/boards.mjs';
 
 const dir = (id, Taste = 'Tin: my own') => ({id, name: id, says: {Taste}});
-const good = `import {Ribbon} from '../../../../src/engine/Ribbon';\nimport {F} from '../../theme';\nimport {easeOut} from '../../../../src/engine/motion';\nexport const Key = () => <Ribbon />;`;
+const good = `import {Ribbon} from '../../../../src/engine/Ribbon';\nimport {F} from '../../theme';\nimport {easeOut} from '../../../../src/engine/motion';\nexport const LOOK: Look = {};\nexport const Key = () => <Ribbon />;`;
 
 test('every ready taste is found by its name and has code that exists', () => {
   const list = tastes();
@@ -48,7 +48,7 @@ test('a starter scene is a whole board file, belongs to a taste, and has to be m
   for (const slug of starters()) {
     const text = fs.readFileSync(starterOf(slug), 'utf8');
     assert.ok(fs.existsSync(path.join(ROOT, 'docs/tastes', `${slug}.md`)) || slug === 'collage', slug);
-    for (const x of ['Key', 'Use', 'Move', 'frames']) assert.match(text, new RegExp(`export (?:const|function) ${x}\\b`), `${slug}: ${x}`);
+    for (const x of ['Key', 'Use', 'Move', 'frames', 'LOOK']) assert.match(text, new RegExp(`export (?:const|function) ${x}\\b`), `${slug}: ${x}`);
     assert.match(text, /filmFonts\('__ID__'/, slug);
     assert.ok((text.match(/\/\/ PLACEHOLDER\b/g) ?? []).length, slug);
     assert.deepEqual(signs(text), [], slug);

@@ -43,3 +43,12 @@ test('people: the photos this kit ships show none', {skip: !which('uv') && 'need
   assert.ok(photos.length > 20);
   assert.deepEqual(facesIn(photos), {checked: true, hits: []});
 });
+
+test('icons: only sets that ask for no more than a credit, no company marks, and the outline is read out', async () => {
+  const {parts, results} = await import('../tools/icons.mjs');
+  const set = (name, spdx, category = 'UI 24px') => ({name, category, author: {name: 'A Person', url: 'https://example.com'}, license: {spdx}});
+  const found = results({icons: ['a:bell', 'b:bell', 'c:bell'], collections: {a: set('Good', 'MIT'), b: set('Shared', 'CC-BY-SA-4.0'), c: set('Brand Logos', 'CC0-1.0', 'Logos')}});
+  assert.deepEqual(found.map((r) => r.icon), ['a:bell']);
+  assert.deepEqual(parts('<svg viewBox="0 0 24 24"><g stroke-width="1.5"><path fill="none" d="M0 0h4"/><path id="x" d="M1 1h2"/></g></svg>'), {box: [0, 0, 24, 24], paths: ['M0 0h4', 'M1 1h2'], stroke: 1.5});
+  assert.equal(pick.material(['felt', {name: 'Felt', authors: {'A Person': 'All'}, max_resolution: [8192, 8192]}]).license, 'CC0');
+});

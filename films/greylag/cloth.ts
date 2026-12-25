@@ -1,7 +1,7 @@
 // A striped shirt on a towel, worked out one pixel at a time. The creases are a landscape a few millimetres high: it bends the stripes, it bends the writing in them, and it
 // is lit from one side. Multiply it by how creased the cloth still is and it goes flat. Arithmetic on an array: no WebGL, no model.
 import {rand} from '../../src/engine/motion.ts';
-import {LETTER, PITCH, ROWS, STRIPE, type View, creasedAt, seamX, shoulderY} from './place.ts';
+import {LETTER, PITCH, ROWS, STRIPE, type View, creasedAt, rollAt, seamX, shoulderY} from './place.ts';
 import {T} from './timing.ts';
 
 type RGB = readonly [number, number, number];
@@ -18,17 +18,47 @@ const noise = (x: number, y: number) => {
   const [a, b, c, d] = [lattice(i, j), lattice(i + 1, j), lattice(i, j + 1), lattice(i + 1, j + 1)];
   return a + (b - a) * s + (c - a) * t + (a - b - c + d) * s * t;
 };
-/** Sharp along a line and soft away from it, as a crease is. */
-const ridge = (x: number, y: number) => {
-  const r = 1 - Math.abs(2 * noise(x, y) - 1);
-  return r * r * r;
-};
 
 // the landscape, two points for each millimetre
 const X0 = -330;
 const Y0 = -70;
 const W = 1320;
 const H = 1240;
+
+/** Lays a net of creases on `high`. A crease is a long straight ridge between two peaks, with a slope down each side that runs out into the cloth, and where two of
+ * them meet the higher one wins. That gives what crumpled cotton has: few long lines, sharp points where they meet, flat planes between. Noise gives bumps instead. */
+const crumple = (high: Float32Array, bend: Float32Array, seed: number, cell: number, tall: number, wide: number, share: number, sign: number) => {
+  const net = new Float32Array(W * H);
+  const [across, down] = [Math.ceil(W / 2 / cell) + 2, Math.ceil(H / 2 / cell) + 2];
+  const r = (i: number, j: number, n: number) => rand(seed + i * 71 + j * 1013 + n * 7);
+  const peak = (i: number, j: number) => ({x: X0 + (i - 0.5 + 0.8 * (r(i, j, 1) - 0.5)) * cell, y: Y0 + (j - 0.5 + 0.8 * (r(i, j, 2) - 0.5)) * cell, up: 0.45 + 0.55 * r(i, j, 3)});
+  const lay = (p: ReturnType<typeof peak>, q: ReturnType<typeof peak>) => {
+    const [dx, dy] = [q.x - p.x, q.y - p.y];
+    const long = Math.hypot(dx, dy);
+    const [i0, i1] = [Math.min(p.x, q.x) - wide, Math.max(p.x, q.x) + wide].map((v) => Math.min(W - 1, Math.max(0, Math.round((v - X0) * 2))));
+    const [j0, j1] = [Math.min(p.y, q.y) - wide, Math.max(p.y, q.y) + wide].map((v) => Math.min(H - 1, Math.max(0, Math.round((v - Y0) * 2))));
+    for (let j = j0; j <= j1; j++)
+      for (let i = i0; i <= i1; i++) {
+        const k = j * W + i;
+        const [x, y] = [X0 + i / 2 - p.x + bend[k], Y0 + j / 2 - p.y - bend[k]];
+        const s = Math.min(1, Math.max(0, (x * dx + y * dy) / (long * long)));
+        const off = Math.hypot(x - s * dx, y - s * dy);
+        const up = (p.up + (q.up - p.up) * s) * (1 - 1.1 * s * (1 - s));
+        const side = 1 - off / (wide * (0.4 + 0.6 * up));
+        if (side <= 0) continue;
+        const h = tall * up * side ** 1.7;
+        if (h > net[k]) net[k] = h;
+      }
+  };
+  for (let j = 0; j < down; j++)
+    for (let i = 0; i < across; i++) {
+      if (r(i, j, 4) < share) lay(peak(i, j), peak(i + 1, j));
+      if (r(i, j, 5) < share) lay(peak(i, j), peak(i, j + 1));
+      if (r(i, j, 6) < share * 0.6) lay(peak(i, j), peak(i + (r(i, j, 7) < 0.5 ? 1 : -1), j + 1));
+    }
+  for (let k = 0; k < net.length; k++) high[k] += sign * net[k];
+};
+
 type Creases = {slopeX: Float32Array; slopeY: Float32Array; pushX: Float32Array; pushY: Float32Array};
 let made: Creases | null = null;
 const creases = (): Creases => {
@@ -36,47 +66,40 @@ const creases = (): Creases => {
   const n = W * H;
   const high = new Float32Array(n);
   const c: Creases = {slopeX: new Float32Array(n), slopeY: new Float32Array(n), pushX: new Float32Array(n), pushY: new Float32Array(n)};
+  // no crease in cotton is as straight as one in paper
+  const bend = Float32Array.from({length: n}, (_, k) => 9 * (noise((k % W) / 96, Math.floor(k / W) / 110 + 30) - 0.5));
+  crumple(high, bend, 11, 104, 12, 46, 0.62, 1);
+  crumple(high, bend, 523, 128, 9, 42, 0.5, -1);
   for (let j = 0; j < H; j++)
     for (let i = 0; i < W; i++) {
       const [x, y] = [X0 + i / 2, Y0 + j / 2];
-      const [wx, wy] = [x + 26 * noise(x / 60 + 9, y / 60), y + 26 * noise(x / 60, y / 60 + 40)];
-      // where it was folded for the case: two long folds and two across
-      const fold = (d: number) => Math.exp(-Math.abs(d) / 3.2);
       const k = j * W + i;
-      high[k] = 5.2 * ridge(wx / 88 + 3, wy / 120) + 3 * ridge(wx / 38 + 20, wy / 50 + 7) + 1.1 * ridge(wx / 17, wy / 19 + 50)
-        + 2.2 * (fold(x - 96 - 3 * noise(y / 30, 5)) + fold(x + 104 + 3 * noise(y / 30, 8))) + 2.2 * (fold(y - 214 - 3 * noise(x / 30, 2)) + fold(y - 396 - 3 * noise(x / 30, 4)));
-      c.pushX[k] = 26 * (noise(x / 70 + 60, y / 64 + 11) - 0.5);
-      c.pushY[k] = 22 * (noise(x / 80 + 5, y / 80 + 90) - 0.5);
+      // where it was folded for the case: two long folds and one across, all of them beside the writing
+      const fold = (d: number) => 1.6 * Math.max(0, 1 - Math.abs(d) / 9);
+      high[k] += fold(x - 90 - 3 * noise(y / 60, 5)) + fold(x + 104 + 3 * noise(y / 60, 8)) + fold(y - 214 - 3 * noise(x / 60, 2));
+      // The stripes move with the height and never with the slope: a slope jumps at a ridge, and a jump tears a letter in two. The height only bends it.
+      c.pushX[k] = 22 * (noise(x / 90 + 60, y / 84 + 11) - 0.5) + 0.7 * high[k];
+      c.pushY[k] = 18 * (noise(x / 100 + 5, y / 100 + 90) - 0.5) + 0.4 * high[k];
     }
   for (let j = 1; j < H - 1; j++)
     for (let i = 1; i < W - 1; i++) {
       const k = j * W + i;
       c.slopeX[k] = high[k + 1] - high[k - 1];
       c.slopeY[k] = high[k + W] - high[k - W];
-      c.pushX[k] += 2.6 * c.slopeX[k];
-      c.pushY[k] += 2.6 * c.slopeY[k];
     }
   return (made = c);
 };
 
-/** The ripple that runs through the shirt when it lands: slopes in x and y. */
-const rippleAt = (x: number, y: number, f: number): [number, number] => {
-  const t = f - T.land.from + 5;
-  const left = Math.max(0, 1 - t / (T.land.events.settled + 5));
-  if (!left) return [0, 0];
-  const [dx, dy] = [x - 150, y - 420];
-  const r = Math.hypot(dx, dy) + 1;
-  const s = 1.5 * left * left * Math.sin(r / 17 - t * 0.42);
-  return [(s * dx) / r, (s * dy) / r];
-};
+/** The shiver that runs along behind the roll: how much of a wave there is `back` millimetres behind it. */
+const waveAt = (back: number) => (back <= 0 ? 0 : Math.sin(back / 12) * Math.exp(-back / 62) * Math.min(1, back / 10));
 
 /** Where a point of the shirt really lies while it is still creased: for the buttons, which are drawn on their own. */
 export const liesAt = (x: number, y: number, f: number) => {
   const c = creases();
   const k = Math.round((y - Y0) * 2) * W + Math.round((x - X0) * 2);
   const a = creasedAt(x, y, f);
-  const [rx, ry] = rippleAt(x, y, f);
-  return {x: x - a * c.pushX[k] - 4 * rx, y: y - a * c.pushY[k] - 4 * ry};
+  const roll = rollAt(f);
+  return {x: x - a * c.pushX[k] - 5 * roll.shiver * waveAt(y - roll.y - roll.r) * Math.cos(x / 46), y: y - a * c.pushY[k]};
 };
 
 /** A thin line at distance 0, `wide` mm to each side, `z` pixels for each mm: how much of the pixel it covers. */
@@ -86,6 +109,34 @@ const thin = (dist: number, wide: number, z: number) => Math.min(1, Math.max(0, 
 export type Writing = {data: Float32Array; w: number; h: number; scale: number; long: number}[];
 export const STRIP = {scale: 8, tall: 24, x: 0.24 * LETTER};
 
+/** The waffle of the towel. */
+const towelAt = (x: number, y: number) => {
+  const [wx, wy] = [Math.cos(x * 0.785), Math.cos(y * 0.785)];
+  return 1 + 0.05 * (wx + wy) - 0.06 * wx * wy;
+};
+
+/** One pixel of the roll, `q` from -1 at the back to 1 at the front, or of the towel `ahead` millimetres in front of it. What shows on a roll is the back of the cloth. */
+const rolled = (out: Uint8ClampedArray, o: number, x: number, y: number, q: number, ahead: number, z: number) => {
+  let s = 1;
+  let ink = 0;
+  let base: RGB = INK.towel;
+  if (q < 1) {
+    const up = Math.sqrt(1 - q * q);
+    base = INK.cloth;
+    s = Math.min(1.02, 0.42 + 0.34 * q + 0.62 * up) - 0.1 * Math.max(0, Math.sin(x / 9 + 7 * noise(x / 40, q * 1.4) + q * 2)) ** 6;
+    const d = Math.abs(x - Math.round(x / PITCH) * PITCH + 2.4 * (noise(x / 50, q + 4) - 0.5));
+    ink = 0.42 * Math.min(1, Math.max(0, (STRIPE / 2 - d) * z + 0.5));
+  } else {
+    s = towelAt(x, y) * (1 - 0.34 * Math.exp(-ahead / 7));
+  }
+  const shade = Math.min(1, (1 - s) * 1.7);
+  for (let i = 0; i < 3; i++) {
+    const c = base[i] + (INK.stripe[i] - base[i]) * ink;
+    out[o + i] = q < 1 ? c * (1 - (1 - DIM[i]) * shade) : c * s;
+  }
+  out[o + 3] = 255;
+};
+
 const GRID = 4;
 const HALF = STRIP.tall / 2;
 /** Paints the frame into `out` (RGBA). `px` is canvas pixels for each frame pixel. The inner loop runs two million times a frame, so it makes no arrays. */
@@ -94,7 +145,9 @@ export const paintCloth = (out: Uint8ClampedArray, w: number, h: number, v: View
   const z = v.z * px;
   const cos = Math.cos(v.r) / z;
   const sin = Math.sin(v.r) / z;
-  const wave = f < T.land.from + T.land.events.settled;
+  // the roll it was packed in, on its way to the collar: flat cloth behind it, the towel in front
+  const rolling = f < T.land.from + T.land.events.flat;
+  const roll = rollAt(f);
   // how creased it is changes slowly from place to place, so it is worked out every few millimetres and read between
   const gw = Math.ceil(W / 2 / GRID) + 2;
   const gh = Math.ceil(H / 2 / GRID) + 2;
@@ -116,15 +169,24 @@ export const paintCloth = (out: Uint8ClampedArray, w: number, h: number, v: View
       const x = v.x + cos * ox - sin * oy;
       const y = v.y + sin * ox + cos * oy;
       const o = (sy * w + sx) * 4;
+      let s0 = 1;
+      let back = 0;
+      let thick = 0;
+      if (rolling) {
+        back = y - roll.y - 9 * noise(x / 70, 3);
+        thick = roll.r * (0.88 + 0.24 * noise(x / 34, 7));
+        if (back < thick) {
+          rolled(out, o, x, y, -back / thick, -back - thick, z);
+          continue;
+        }
+      }
       const edge = (y - shoulderY(Math.abs(x))) * 0.95; // mm inside the shirt
       const on = Math.min(1, Math.max(0, edge * z + 0.5));
       let r = 0;
       let g = 0;
       let b = 0;
       if (on < 1) {
-        const wx = Math.cos(x * 0.785);
-        const wy = Math.cos(y * 0.785);
-        const s = (1 + 0.05 * (wx + wy) - 0.06 * wx * wy) * (1 - 0.16 * Math.exp(edge / 5));
+        const s = towelAt(x, y) * (1 - 0.16 * Math.exp(edge / 5));
         r = INK.towel[0] * Math.min(1.03, s);
         g = INK.towel[1] * s;
         b = INK.towel[2] * s;
@@ -157,12 +219,11 @@ export const paintCloth = (out: Uint8ClampedArray, w: number, h: number, v: View
           u += PX[k] * k0 + PX[k + 1] * k1 + PX[k + W] * k2 + PX[k + W + 1] * k3;
           t += PY[k] * k0 + PY[k + 1] * k1 + PY[k + W] * k2 + PY[k + W + 1] * k3;
         }
-        if (wave) {
-          const [rx, ry] = rippleAt(x, y, f);
-          slopeX += rx * 0.4;
-          slopeY += ry * 0.4;
-          u += rx * 4;
-          t += ry * 4;
+        if (rolling) {
+          const q = roll.shiver * waveAt(back - thick);
+          slopeY += q * 0.34;
+          u += q * 5 * Math.cos(x / 46);
+          s0 -= 0.42 * roll.shiver * Math.exp(-(back - thick) / 15);
         }
         const au = Math.abs(u);
         const seam = au < 200 ? -60 : au - seamX(t);
@@ -199,7 +260,7 @@ export const paintCloth = (out: Uint8ClampedArray, w: number, h: number, v: View
         if (seam > -2) line = Math.max(line, 0.36 * thin(seam, 0.4, z));
         if (edge < 30) line = Math.max(line, 0.28 * thin(edge - 27, 0.35, z)) + 0.16 * Math.exp(-edge / 1.6);
         const lit = -(slopeX * 0.74 + slopeY * 0.67);
-        let s = 1 - line - (seam > 0 ? 0.03 : 0) + (lit > 0 ? 0.05 * Math.min(1, lit * 2) : Math.max(-0.66, lit * 0.9));
+        let s = s0 - line - (seam > 0 ? 0.03 : 0) + (lit > 0 ? 0.05 * Math.min(1, lit * 2) : Math.max(-0.66, lit * 0.9));
         if (weave) s += weave * Math.cos(u * 6.6) * Math.cos(t * 6.6);
         const shade = Math.min(1, (1 - s) * 1.7);
         const up = Math.max(0, s - 1);

@@ -51,8 +51,14 @@ const COUNT = PARTS.length;
 
 export const seat = (p: Part): Spot => [WATCH[0] + p.home[0], WATCH[1] + p.home[1]];
 /** When it touches the mat, and when it is home again. */
-export const downAt = (p: Part) => E.down + E.everyDown * (p.n - 1);
-export const homeAt = (p: Part) => (p === LAST ? E.runs : E.home + E.everyHome * (COUNT - p.n));
+export const slow = (p: Part) => p.n <= E.slow;
+export const downAt = (p: Part) => (slow(p) ? E.down + E.everySlow * (p.n - 1) : E.down + E.everySlow * (E.slow - 1) + E.everyHome + E.everyDown * (p.n - E.slow - 1));
+/** The first few to go home are shown the way. */
+export const shown = (p: Part) => COUNT - p.n < E.ways;
+export const homeAt = (p: Part) => {
+  const k = COUNT - p.n;
+  return p === LAST ? E.runs : E.home + E.everyWay * Math.min(k, E.ways - 1) + E.everyHome * Math.max(0, k - E.ways + 1);
+};
 /** How many parts are out of the watch. */
 export const outAt = (f: number) => PARTS.filter((p) => f >= downAt(p) && f < homeAt(p)).length;
 
@@ -61,10 +67,20 @@ export type Pose = {x: number; y: number; /** 0 on something, 1 as high as it is
 /** Up, over and down again. Nothing slides: a part leaves what it lay on before it goes anywhere. */
 const over = (p: number, a: Spot, b: Spot, lift = 26): Pose => ({x: lerp(a[0], b[0], p), y: lerp(a[1], b[1], p) - lift * Math.sin(Math.PI * p), high: Math.sin(Math.PI * p) ** 0.8, turn: 0});
 
+/** The way home as the mat draws it: up between two rows of parts, along, and into the watch, so that it runs over nothing that lies there. */
+export const wayAt = (p: Part, t: number): Spot => {
+  const [a, d] = [p.lay, seat(p)];
+  const [b, c]: Spot[] = [[a[0] - 255, 60], [-150, 260]];
+  const [i, j, k, l] = [(1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3];
+  return [i * a[0] + j * b[0] + k * c[0] + l * d[0], i * a[1] + j * b[1] + k * c[1] + l * d[1]];
+};
+/** How far along its way a part is. */
+export const along = (p: Part, f: number) => ramp(f, homeAt(p) - LONG.home, homeAt(p), ease.sway);
+
 export const poseOf = (p: Part, f: number): Pose => {
   const [home, down] = [seat(p), downAt(p)];
   if (f < down) {
-    const t = ramp(f, down - LONG.out, down, ease.sway);
+    const t = ramp(f, down - (p === LAST ? LONG.first : LONG.out), down, ease.sway);
     return {...over(t, home, p.lay), turn: p.spin * t};
   }
   if (p === LAST) {
@@ -74,11 +90,13 @@ export const poseOf = (p: Part, f: number): Pose => {
     const inward = ramp(f, E.turn, E.turn + LONG.turn, ease.linear);
     return {x: lerp(p.lay[0], home[0], t), y: lerp(p.lay[1], home[1], t), high: 0.6 * up * (1 - inward), turn: p.spin + 900 * inward};
   }
-  const t = ramp(f, homeAt(p) - LONG.home, homeAt(p), ease.sway);
-  return {...over(t, p.lay, home), turn: p.spin + p.spin * t};
+  const t = along(p, f);
+  const turn = p.spin + p.spin * t;
+  if (shown(p)) return {x: wayAt(p, t)[0], y: wayAt(p, t)[1], high: Math.sin(Math.PI * t) ** 0.8, turn};
+  return {...over(t, p.lay, home), turn};
 };
 
-/** The watch's own time, in ticks. It limps, stops, and runs again on the frame the last screw lands. */
+/** The watch's own time, in ticks. It ticks four times, stops, and runs again on the frame the last screw lands. */
 const step = (f: number) => {
   const whole = Math.floor(f / TICK);
   return whole + clamp01((f - whole * TICK) / 1.6);
@@ -98,10 +116,11 @@ export const trainTurn = (f: number, which: Train) => {
   const centre = (-third * 10) / 80;
   return {escape, fourth, third, centre, barrel: (-centre * 12) / 80}[which];
 };
-/** The balance swings once in two ticks, and passes the middle on each. */
+/** The balance swings once in two ticks, and passes the middle on each. At the start it swings twice and is caught in the middle of the third. */
 export const swing = (f: number) => {
-  const far = f < E.runs ? 78 * (1 - ramp(f, 0, E.stops, ease.linear)) : 78 * ramp(f, E.runs, E.runs + 18, ease.out);
-  return far * Math.sin((Math.PI * (f < E.runs ? f : f - E.runs)) / TICK);
+  if (f >= E.runs) return 78 * ramp(f, E.runs, E.runs + 18, ease.out) * Math.sin((Math.PI * (f - E.runs)) / TICK);
+  if (f < E.stops) return lerp(84, 52, f / E.stops) * Math.sin((Math.PI * f) / TICK);
+  return 9 * Math.sin((Math.PI * (f - E.stops)) / 3) * (1 - ramp(f, E.stops, E.stops + 9, ease.out));
 };
 /** The fork knocks from side to side, once a tick. */
 export const knocked = (f: number) => {
@@ -113,15 +132,17 @@ export const knocked = (f: number) => {
 // ---- the camera
 const STOPPED: View = {x: -540, y: -10, z: 1.85};
 const WHOLE: View = {x: 45, y: 0, z: 0.62};
-const MID: View = {x: -40, y: 20, z: 0.98};
+/** The first three parts and the lines round them. */
+const FIRST: View = {x: -62, y: -388, z: 2.85};
+const MID: View = {x: 12, y: 20, z: 0.98};
 const TRAIN: View = {x: -650, y: -10, z: 1.95};
 const FOUND: View = {x: LAST.lay[0] + 36, y: LAST.lay[1], z: 4.8};
-/** The hole on the left and the balance on the right: the cause and what it does, in one picture. */
+/** The hole on the left and the balance on the right: the cause and what it does, in one picture. The film opens here and comes back. */
 const SEAT: View = {x: seat(LAST)[0] + 46, y: seat(LAST)[1] - 22, z: 4};
 const go = (c: readonly [number, number], v: View, e = ease.travel) => [c[0], c[1], v, e] as const;
 
 export const cameraAt = (f: number): View => {
-  if (f < CAMERA.carry[0]) return visits(f, STOPPED, [go(CAMERA.back, WHOLE), go(CAMERA.mid, MID), go(CAMERA.train, TRAIN), go(CAMERA.whole, WHOLE), go(CAMERA.dive, FOUND, ease.inOut)]);
+  if (f < CAMERA.carry[0]) return visits(f, SEAT, [go(CAMERA.stopped, STOPPED), go(CAMERA.first, FIRST, ease.inOut), go(CAMERA.back, WHOLE), go(CAMERA.mid, MID), go(CAMERA.train, TRAIN), go(CAMERA.whole, WHOLE), go(CAMERA.dive, FOUND, ease.inOut)]);
   if (f < CAMERA.end[0]) {
     // it goes with the screw, and draws back a little on the way so that the eye can follow
     const t = ramp(f, CAMERA.carry[0], CAMERA.carry[1], ease.inOut);

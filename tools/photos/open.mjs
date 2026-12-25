@@ -46,6 +46,8 @@ export const pick = {
     if (!i || !/\.(jpe?g|png)$/i.test(i.url) || !usable(m.LicenseShortName?.value)) return null;
     return shape({id: p.pageid, title: p.title.replace(/^File:|\.\w+$/g, ''), who: text(m.Artist?.value).slice(0, 80), page: i.descriptionurl, small: i.thumburl ?? i.url, full: i.url, width: i.width, height: i.height, source: 'Wikimedia Commons', license: m.LicenseShortName.value});
   },
+  // a surface seen straight from above, evenly lit: something a flat film can stand on
+  material: ([id, a]) => shape({id, title: `${a.name}: ${[...(a.categories ?? []), ...(a.tags ?? [])].join(', ')}`, who: Object.keys(a.authors ?? {}).join(', '), page: `https://polyhaven.com/a/${id}`, small: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/${id}/${id}_diff_1k.jpg`, full: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/${id}/${id}_diff_4k.jpg`, spare: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/${id}/${id}_diff_2k.jpg`, width: a.max_resolution?.[0], height: a.max_resolution?.[1], source: 'Poly Haven', license: 'CC0'}),
   web: (r) => (usable(r.license) && r.url ? shape({id: r.id, title: r.title, who: r.creator, page: r.foreign_landing_url, small: r.thumbnail ?? r.url, full: r.url, width: r.width, height: r.height, source: r.source ?? r.provider, license: `${r.license === 'cc0' || r.license === 'pdm' ? r.license.toUpperCase() : `CC ${r.license.toUpperCase()}`} ${r.license_version ?? ''}`.trim()}) : null),
 };
 
@@ -63,6 +65,11 @@ const read = {
     const d = await ask(`https://commons.wikimedia.org/w/api.php?${q({action: 'query', generator: 'search', gsrsearch: `filetype:bitmap ${query}`, gsrnamespace: 6, gsrlimit: Math.min(50, n * 2), prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: 640, format: 'json'})}`);
     if (d.error) throw new Error(`Wikimedia Commons: ${d.error.info}`);
     return Object.values(d.query?.pages ?? {}).sort((a, b) => a.index - b.index).map(pick.commons);
+  },
+  material: async (query, n) => {
+    const words = query.toLowerCase().split(/\s+/);
+    const score = ([id, a]) => words.filter((w) => `${id} ${a.name} ${a.categories} ${a.tags}`.toLowerCase().includes(w)).length;
+    return Object.entries(await ask('https://api.polyhaven.com/assets?t=textures')).map((e) => [score(e), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0] || b[1][1].download_count - a[1][1].download_count).slice(0, n).map(([, e]) => pick.material(e));
   },
   web: async (query, n) => (await ask(`https://api.openverse.org/v1/images/?${q({q: query, license: 'cc0,pdm,by', size: 'large', page_size: Math.min(20, n)})}`)).results.map(pick.web),
 };

@@ -16,6 +16,7 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 | [Greylag](#greylag) | A small iron for the one good shirt in a suitcase. | practical | none | thing |
 | [Hourfold](#hourfold) | An app that finds a meeting time across time zones. | motion | none | app |
 | [Latchet](#latchet) | a chip in a luggage tag that still knows where the bag is going when the paper label is gone (invented) | tech | nested | thing |
+| [Leggio](#leggio) | A tool that keeps every part of an orchestra the same, for the person who looks after them, invented | tech, practical | parts and stage | tool |
 | [Lowroad](#lowroad) | A walking app that finds the way with the least noise. Invented. | motion | relief | app |
 | [Nodalong](#nodalong) | an app that finds the smoothest way to walk home with a pram, invented | practical | the real street, one sun | app |
 | [Noonward](#noonward) | A calendar that moves the week's meetings before noon. | motion | low-sun | app |
@@ -53,15 +54,16 @@ a night train and the page that shows you your night, invented **motion**, taste
 
 ## Greylag
 
-A small iron for the one good shirt in a suitcase. **practical**, no named taste, 16 seconds. [Source](../films/greylag).
+A small iron for the one good shirt in a suitcase. **practical**, no named taste, 14 seconds. [Source](../films/greylag).
 
 **Take from it**
 
-- The words are made of the product's problem and get well with it: a stripe of the shirt turns into writing, and it can only be read easily where the iron has been (cloth.ts and ROWS in place.ts, frames 36 to 176)
-- Before and after share one frame, and the product is the line between them. The change happens under the sole, so nobody sees a switch (creasedAt in place.ts, frames 60 to 182)
+- The words are made of the product's problem and get well with it: a stripe of the shirt turns into writing, and it can only be read easily where the iron has been (cloth.ts and ROWS in place.ts, frames 0 to 176)
+- Before and after share one frame, and the product is the line between them. The change happens under the sole, so nobody sees a switch (creasedAt in place.ts, frames 45 to 182)
 - The place is measured in millimetres. A shirt button is 11 across and the iron 150 long, so the size is right in every shot without tuning, and the camera is one view with a turn in it (viewAt in place.ts, frames 204 to 244)
-- A drawn object belongs because it obeys the scene: one light from the top left for cloth, enamel and cork, a shadow that goes further away when the iron is lifted, steam from under its edge (Iron.tsx, frames 348 to 405)
-- The name is found, not shown: the product does its job once more, on the label in the collar, and moves away from it (Label in Shirt.tsx, frames 369 to 405). The turns of the iron fall on the beats of the tune (whole.turn in timing.ts)
+- A drawn object belongs because it obeys the scene: one light from the top left for cloth, enamel and cork, a shadow that goes further away when the iron is lifted, steam from under its edge (Iron.tsx, frames 317 to 375)
+- The name is found, not shown: the product does its job once more, on the label in the collar, and moves away from it (Label in Shirt.tsx, frames 339 to 375). The turns of the iron fall on the beats of the tune (whole.turn in timing.ts)
+- Crumpled cotton is a net of long ridges that meet in points, not noise, and the stripes move with its height and never with its slope: that bends a letter and cannot tear it (crumple in cloth.ts, frames 5 to 60)
 
 **Its own, never yours:** stripes that turn into writing, and a name on a label in a collar; the striped shirt with a white collar on a pink towel; the grey iron with an orange nose, and the goose in its name.
 
@@ -92,6 +94,20 @@ a chip in a luggage tag that still knows where the bag is going when the paper l
 - To go along with a moving thing, move its place in the frame evenly and work the camera out from that: `follow` in plan.ts (frames 288 to 364).
 
 **Its own, never yours:** The fall from case to tag to chip to hall, and coming out at the same case.; Belts and bags seen straight from above, with the yellow case among them.; Wiring that becomes a baggage hall.; The three notes for a three-letter place..
+
+## Leggio
+
+A tool that keeps every part of an orchestra the same, for the person who looks after them, invented **tech, practical**, taste parts and stage, 20 seconds. [Source](../films/leggio).
+
+**Take from it**
+
+- Build the interface out of the thing it is about, with no window round it, and it can act: one strip of paper is written on, folded, sorted and carried to a music stand as the same drawing (ui/Row.tsx and stage/Sheets.tsx, frames 0 to 357)
+- Show an edit as what it does to the material: eight bars are not deleted, they fold up until the bars on both sides meet (the panels in ui/Row.tsx, frames 98 to 120)
+- Follow one row. It is changed first, picked up first, goes furthest and lands last, and the camera rides with it (rowAt and camera in plan.ts, frames 244 to 290)
+- Give one colour one meaning and let the film end without it: red is the cut, and after the last part has it the only red left is the pencil, put down (theme.ts, frames 0 to 240, then 360 to 440)
+- Change the ground once, for the calm picture two thirds in: white paper leaves and a maple stage is under it, with 45 empty chairs instead of people (stage/Floor.tsx, frames 318 to 420)
+
+**Its own, never yours:** the parts of an orchestra as an interface, and the stage they fly to; eight bars that fold up like a fan; 29 pages that turn at once; the name that runs on into a stave, with a note head for the dot of its i.
 
 ## Lowroad
 
@@ -156,10 +172,11 @@ A mat for a repairer's bench that draws round every part set down on it, invente
 **Take from it**
 
 - Let the product be the ground: the mat is the stage, the screen and the place where the film speaks, so no word is laid on top (Mat.tsx, every frame)
-- Look straight down when you draw a real object in code: from above, a flat drawing with one light, true parts and true shadows is not a cartoon (Parts.tsx, frames 0 to 48)
-- Give a thing weight by leaving the ground: it rises, its shadow goes wide and soft, it comes down on its place, and nothing slides (poseOf in movement.ts, frames 56 to 126 and 208 to 330)
+- Look straight down when you draw a real object in code: from above, a flat drawing with one light, true parts and true shadows is not a cartoon (Parts.tsx, frames 0 to 76)
+- Give a thing weight by leaving the ground: it rises, its shadow goes wide and soft, it comes down on its place, and nothing slides (poseOf in movement.ts, frames 74 to 171 and 196 to 336)
 - Save the biggest change of the picture for the moment the product is needed: the whole mat turns dark in a ring from the one part that was forgotten (Film.tsx, frames 354 to 376)
-- Take the tempo from the product: this watch ticks five times a second, so the film is at 150, and the tune stops one note short until the last screw is in (timing.ts and sound/score.json, frames 228 to 432)
+- Take the tempo from the product: this watch ticks five times a second, so the film is at 150, and the tune stops one note short until the last screw is in (timing.ts and sound/score.json, frames 216 to 432)
+- Let the words be made the way the product makes its own marks: this mat draws outlines, so it draws each letter and then fills it (Print in Mat.tsx, frames 31 to 60)
 
 **Its own, never yours:** the bench mat that draws round things; the pocket watch, its nineteen parts and how they are laid out; the sentence with one screw left, and the mat that turns dark round it; the name Setdown, the pale paper on a dark blue bench.
 

@@ -1,0 +1,47 @@
+{
+ "about": "Which sound plays on which picture event. A cue names an event from timing.ts, never a frame, so the sound moves when the picture does. Every field is explained at the top of tools/sound/mix.py. A thing is heard when it touches something; words make no sound.",
+ "space": "studio",
+ "bed": {
+  "lufs": -15.5
+ },
+ "bus": {
+  "glue": 1.2,
+  "drive": 1.5
+ },
+ "cues": [
+  {
+   "on": "move.change",
+   "play": "change",
+   "level": -12,
+   "class": "hero",
+   "room": -15
+  },
+  {
+   "on": "use.act",
+   "play": "act",
+   "level": -8,
+   "class": "hero",
+   "room": -15,
+   "pan": -0.1
+  },
+  {
+   "on": "use.done",
+   "play": "done",
+   "level": -11,
+   "class": "hero",
+   "room": -15
+  },
+  {
+   "on": "close.name",
+   "play": "name",
+   "level": -16,
+   "class": "secondary",
+   "room": -15
+  }
+ ],
+ "silent": {
+  "key.seen": "the guitar is the sound of the picture",
+  "close.line": "the name is still ringing",
+  "close.address": "the name is still ringing"
+ }
+}

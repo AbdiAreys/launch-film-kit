@@ -1,0 +1,350 @@
+{
+ "about": "Leggio's score, 120 BPM in G major, for a small orchestra that is mostly plucked. It plays what is on the paper: film bar 1 is bar 47 of the first violins, bar 2 is bar 48, the first of the eight that go, and it breaks off there. Bar 3 is bar 56: the tune jumps the cut where the paper closes, and the bass comes in on it. Bars 4 and 5 fill up while the change goes round and the rows sort; bar 6 empties as the sheets leave; bar 7 is piano alone over an empty stage. All the pages turn on bar 8 with the whole band, and bars 9 and 10 are the last two on the last page, inked as they are heard.",
+ "bpm": 120,
+ "bars": 10,
+ "seed": 47,
+ "swing": 0.04,
+ "kick": "kick",
+ "chords": {
+  "1": "D7",
+  "2": "Em",
+  "3": "G",
+  "4": "C",
+  "5": "Am D7",
+  "6": "Em",
+  "7": "C",
+  "8": "C",
+  "9": "D7",
+  "10": "G"
+ },
+ "voicings": {
+  "D7": "D2 : F#3 A3 C4 D4",
+  "Em": "E2 : G3 B3 E4",
+  "G": "G1 : D3 B3 D4 G4",
+  "C": "C2 : E3 G3 C4 E4",
+  "Am": "A1 : E3 A3 C4"
+ },
+ "tracks": {
+  "kick": {
+   "instrument": "soft-kick",
+   "gain": -1,
+   "drive": 3,
+   "velocity": 0.74,
+   "human": [
+    1,
+    0.03
+   ],
+   "sends": {
+    "room": -22
+   },
+   "play": {
+    "3": "X.......x.......",
+    "4": "X...x...X...x...",
+    "5": "X...x...X...x...",
+    "8": "X...x...X...x...",
+    "9": "X...x...X...x.x.",
+    "10": "X..............."
+   }
+  },
+  "drum": {
+   "instrument": "frame-drum",
+   "gain": -6,
+   "velocity": 0.62,
+   "human": [
+    4,
+    0.08
+   ],
+   "sends": {
+    "room": -14
+   },
+   "play": {
+    "4": "..o.x..o..o.x...",
+    "5": [
+     "..o.x..o..o.x.oo"
+    ],
+    "6": "x...............",
+    "8-9": [
+     "..o.x..o..o.x...",
+     "..o.x..o..o.x.xx"
+    ]
+   }
+  },
+  "brush": {
+   "instrument": "brushes",
+   "gain": -13,
+   "pan": -0.3,
+   "velocity": 0.55,
+   "human": [
+    4,
+    0.1
+   ],
+   "width": 0.5,
+   "eq": [
+    "hp 400"
+   ],
+   "sends": {
+    "room": -18
+   },
+   "play": {
+    "3": "....o.......o...",
+    "4-5": "o.-.x.-.o.-.x.-.",
+    "8-9": "o.-.x.-.o.-.x.-o"
+   }
+  },
+  "bass": {
+   "instrument": "round-bass",
+   "gain": -2,
+   "velocity": 0.74,
+   "human": [
+    2,
+    0.04
+   ],
+   "drive": 6,
+   "duck": 3,
+   "eq": [
+    "hp 32",
+    "low 70 1.5",
+    "bell 700 1.5 0.8"
+   ],
+   "play": {
+    "3": "R/4! ./2 R/2 5/4 R/2? ./2",
+    "4": "R/2! ./2 R/2 ./2 5/2! ./2 R/2 R+/2",
+    "5": "R/2! ./2 R/2 5/2 R/2! ./2 R/2 R+/2",
+    "6": "R/6! ./10",
+    "8": "R/2! ./2 R/2 ./2 5/2! ./2 R/2 R+/2",
+    "9": "R/2! ./2 R/2 5/2 R/2! ./2 R+/2 5/2",
+    "10": "R/14!~ ./2"
+   }
+  },
+  "pizz": {
+   "instrument": "pizz-strings",
+   "gain": -4,
+   "pan": -0.22,
+   "velocity": 0.62,
+   "human": [
+    4,
+    0.06
+   ],
+   "roll": 7,
+   "width": 0.7,
+   "widen": 0.5,
+   "eq": [
+    "hp 170"
+   ],
+   "sends": {
+    "room": -12
+   },
+   "play": {
+    "1": "./8 @/2? ./2 @/2? ./2",
+    "3": "@/2! ./2 @/2 ./2 @/2 ./2 @/2 ./2",
+    "4-5": [
+     "@/2! ./2 @/2 @/2? ./2 @/2 @/2 ./2",
+     "@/2! ./2 @/2 @/2? ./2 @/2 @/2 @/2?"
+    ],
+    "6": "@/2! ./14",
+    "8-9": [
+     "@/2! ./2 @/2 @/2? ./2 @/2 @/2 ./2",
+     "@/2! ./2 @/2 @/2? ./2 @/2 @/2 @/2"
+    ],
+    "10": "@/2! ./14"
+   }
+  },
+  "run": {
+   "instrument": "marimba",
+   "gain": -9,
+   "pan": 0.35,
+   "velocity": 0.52,
+   "human": [
+    3,
+    0.07
+   ],
+   "width": 0.6,
+   "widen": 0.5,
+   "eq": [
+    "hp 220"
+   ],
+   "sends": {
+    "room": -14
+   },
+   "play": {
+    "4": "C4/1 E4/1? G4/1 E4/1? C5/1 G4/1? E4/1 G4/1? C4/1 E4/1? G4/1 E4/1? C5/1 G4/1? E4/1 G4/1?",
+    "5": "A3/1 C4/1? E4/1 C4/1? A4/1 E4/1? C4/1 E4/1? D4/1 F#4/1? A4/1 F#4/1? C5/1 A4/1? F#4/1 D4/1?",
+    "8": "C4/1 E4/1? G4/1 E4/1? C5/1 G4/1? E4/1 G4/1? C4/1 E4/1? G4/1 E4/1? C5/1 G4/1? E4/1 G4/1?",
+    "9": "D4/1 F#4/1? A4/1 F#4/1? C5/1 A4/1? F#4/1 A4/1? D4/1 F#4/1? A4/1 F#4/1? C5/1 A4/1? F#4/1 D4/1?"
+   }
+  },
+  "tune": {
+   "instrument": "felt-piano",
+   "gain": -1,
+   "pan": 0.05,
+   "velocity": 0.72,
+   "human": [
+    5,
+    0.06
+   ],
+   "width": 0.8,
+   "eq": [
+    "hp 110",
+    "high 6000 2"
+   ],
+   "sends": {
+    "room": -14,
+    "plate": -18
+   },
+   "play": {
+    "1": "A4/4 B4/2 C5/2 D5/4 F#5/4",
+    "3": "D5/4 B4/2 C5/2 D5/4 G5/4",
+    "4": "E5/4 D5/2 E5/2 C5/8",
+    "5": "C5/4 E5/2 D5/2 D5/2 C5/2 B4/2 A4/2",
+    "2": "G5/4 F#5/2 E5/2 B4/8~",
+    "6": "B4/8~ G4/8?~",
+    "7": "E5/4 C5/2 D5/2 E5/4 G5/4?~",
+    "8": "E5/4 G5/4 C5/8",
+    "9": "D5/4 E5/2 F#5/2 A5/4 F#5/4",
+    "10": "G5/14!~ ./2"
+   }
+  },
+  "tune-plucked": {
+   "instrument": "plucked",
+   "gain": -6,
+   "pan": 0.2,
+   "velocity": 0.64,
+   "human": [
+    4,
+    0.06
+   ],
+   "width": 0.6,
+   "eq": [
+    "hp 260",
+    "high 5000 2"
+   ],
+   "sends": {
+    "room": -13,
+    "plate": -20
+   },
+   "play": {
+    "4": "E5/4 D5/2 E5/2 C5/8",
+    "5": "C5/4 E5/2 D5/2 D5/2 C5/2 B4/2 A4/2",
+    "8": "E5/4 G5/4 C5/8",
+    "9": "D5/4 E5/2 F#5/2 A5/4 F#5/4",
+    "10": "G5/8! ./8"
+   }
+  },
+  "left": {
+   "instrument": "felt-piano",
+   "gain": -8,
+   "pan": -0.08,
+   "velocity": 0.55,
+   "human": [
+    6,
+    0.05
+   ],
+   "roll": 12,
+   "width": 0.8,
+   "eq": [
+    "hp 70",
+    "bell 350 -2 0.8"
+   ],
+   "sends": {
+    "room": -14,
+    "plate": -16
+   },
+   "play": {
+    "1": "@/16~",
+    "2": "@/16~",
+    "6": "@/16~",
+    "7": "[C3 G3 E4]/8~ [C3 G3 E4]/8?~"
+   }
+  },
+  "last": {
+   "instrument": "open-piano",
+   "gain": -3,
+   "velocity": 0.86,
+   "human": [
+    0,
+    0
+   ],
+   "sends": {
+    "room": -12
+   },
+   "play": {
+    "8": "[C2 C3 G3]/8! ./8",
+    "10": "[G1 G2 D3 B3]/14!~ ./2"
+   }
+  }
+ },
+ "swells": [
+  {
+   "into": "3:1",
+   "instrument": "cymbal-swell",
+   "beats": 1,
+   "gain": -24,
+   "gap": 0.03,
+   "eq": [
+    "hp 500"
+   ]
+  },
+  {
+   "into": "8:1",
+   "instrument": "cymbal-swell",
+   "beats": 2,
+   "gain": -20,
+   "gap": 0.04,
+   "eq": [
+    "hp 400"
+   ]
+  }
+ ],
+ "rides": [
+  {
+   "track": "all",
+   "what": "gain",
+   "points": [
+    [
+     "1:1",
+     -1.5
+    ],
+    [
+     "2:4.9",
+     -1.5
+    ],
+    [
+     "3:1",
+     0
+    ],
+    [
+     "5:4.9",
+     1
+    ],
+    [
+     "6:1",
+     0
+    ],
+    [
+     "7:1",
+     -2.5
+    ],
+    [
+     "7:4.9",
+     -2
+    ],
+    [
+     "8:1",
+     1.5
+    ],
+    [
+     "10:1",
+     1
+    ]
+   ]
+  }
+ ],
+ "master": {
+  "lufs": -16,
+  "glue": 2,
+  "drive": 2,
+  "eq": [
+   "high 7000 1"
+  ]
+ }
+}
