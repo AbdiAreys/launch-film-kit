@@ -28,14 +28,14 @@ const Page: React.FC<{f: number}> = ({f}) => {
   return (
     <>
       <div style={{opacity: there}}>
-        {P.DAYS.map((d, i) => (
-          <div key={d} style={text(28, 600, {left: P.GUTTER + i * P.DAY + 16, top: 408})}>
+        {P.DAYS.slice(0, 4).map((d, i) => (
+          <div key={d} style={text(P.READ, 600, {left: P.GUTTER + i * P.DAY + 16, top: 392})}>
             {d} <span style={{fontWeight: 400}}>{P.DATES[i]}</span>
           </div>
         ))}
         {Array.from({length: 10}, (_, i) => 9 + i).map((h) => (
           <React.Fragment key={h}>
-            <div style={text(22, h === 12 ? 700 : 500, {right: `calc(100% - ${P.GUTTER - 18}px)`, top: P.yOf(h) - 11, opacity: h === 12 ? 1 : 0.72})}>{hourName(h)}</div>
+            {h % 2 || h > 16 ? null : <div style={text(P.READ, h === 12 ? 700 : 500, {right: `calc(100% - ${P.GUTTER - 14}px)`, top: P.yOf(h) - P.READ / 2, opacity: h === 12 ? 1 : 0.72})}>{hourName(h)}</div>}
             {h === 12 ? null : <div style={{position: 'absolute', left: P.GUTTER, top: P.yOf(h) - 0.75, width: 5 * P.DAY, height: 1.5, background: C.ink, opacity: 0.2}} />}
           </React.Fragment>
         ))}
@@ -43,15 +43,15 @@ const Page: React.FC<{f: number}> = ({f}) => {
       </div>
       <div style={{position: 'absolute', left: P.GUTTER - (1 - there) * 1500, top: P.yOf(12) - 1.5, width: 5 * P.DAY + (1 - there) * 3000, height: 3, background: C.ink, opacity: 0.8}} />
       <div style={{position: 'absolute', left: hero, top: P.yOf(P.BACK_AT) - 1, width: P.DAY * back, height: 2, background: C.ink}} />
-      <div style={text(24, 600, {left: hero + 16, top: P.yOf(P.BACK_AT) + 9, opacity: back})}>{P.BACK}</div>
+      <div style={text(29, 600, {left: hero + 16, top: P.yOf(P.BACK_AT) + 10, opacity: back})}>{P.BACK}</div>
     </>
   );
 };
 
 const Face: React.FC<{m: P.Standing; near: number}> = ({m, near}) => (
   <div style={{position: 'absolute', inset: 0, opacity: m.words}}>
-    <div style={text(25, 600, {left: 15, top: 9})}>{m.title}</div>
-    <div style={text(17, 500, {right: 15, top: 13, opacity: 0.75 * (m.hero ? 1 : near)})}>{m.long === 1 ? '1 hour' : '30 min'}</div>
+    <div style={text(P.READ, 500, {left: 15, top: 0, opacity: m.hero ? 1 : near})}>{m.title}</div>
+    {m.hero ? <div style={text(26, 500, {right: 16, top: 13, opacity: 0.75 * near})}>30 min</div> : null}
   </div>
 );
 
@@ -62,7 +62,7 @@ const things = (f: number): Thing[] => [
   })),
   ...(P.keyFlat(f) < 1 ? [{
     id: 'key', shape: slab(...P.KEY_BOX, 18), box: P.KEY_BOX, tall: P.keyTall(f), flat: P.keyFlat(f), top: C.sun, side: C.sunSide,
-    face: <div style={text(38, 600, {left: 20, top: 0, height: '100%', display: 'flex', alignItems: 'center'})}>{P.KEY}</div>,
+    face: <div style={text(P.READ, 500, {left: 26, top: 0, height: '100%', display: 'flex', alignItems: 'center'})}>{P.KEY}</div>,
   }] : []),
 ];
 
@@ -80,7 +80,7 @@ const World: React.FC = () => {
   const [line, address] = [when('close', 'line'), when('close', 'address')];
   return (
     <AbsoluteFill>
-      <Sunlit sun={sun} view={view} ground={P.groundAt(f)} shade={P.shadeAt(f)} rim={C.rim} things={things(f)} walls={P.wallAt(f, F.voice)} plates={plates} size={SUN}>
+      <Sunlit sun={sun} view={view} ground={P.groundAt(f)} shade={P.shadeAt(f)} rim={C.rim} warmth={P.warmthAt(f)} things={things(f)} walls={P.wallAt(f, F.voice)} plates={plates} size={SUN}>
         <Page f={f} />
       </Sunlit>
       {hand.here ? (
@@ -91,8 +91,8 @@ const World: React.FC = () => {
           />
         </svg>
       ) : null}
-      {f >= line ? <Line words={P.LINE.split(' ')} at={line} stagger={2} style={{family: F.voice, size: 45, weight: 500, tracking: -0.01, color: C.ink}} x={756} y={650} align="left" enter={{how: 'rise'}} /> : null}
-      {f >= address ? <div style={text(34, 500, {left: 756, top: 688, opacity: 0.8 * ramp(f, address, address + 10, ease.linear)})}>{P.ADDRESS}</div> : null}
+      {f >= line ? <Line words={P.LINE.split(' ')} at={line} stagger={2} style={{family: F.voice, size: 46, weight: 500, tracking: -0.01, color: C.ink}} x={756} y={650} align="left" enter={{how: 'rise'}} /> : null}
+      {f >= address ? <div style={text(46, 500, {left: 756, top: 684, opacity: 0.8 * ramp(f, address, address + 10, ease.linear)})}>{P.ADDRESS}</div> : null}
     </AbsoluteFill>
   );
 };
