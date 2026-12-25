@@ -1,0 +1,27 @@
+{
+ "about": "Which sound plays on which picture event. The sea is the product playing, so it is there from the first frame.",
+ "bed": {"lufs": -15},
+ "master": {"lufs": -14, "ceiling": -1.6, "fade": 0.4},
+ "cues": [
+  {"on": "sea.back", "play": "sea", "level": -9, "class": "texture", "room": -18},
+  {"on": "sea.say", "play": "sea", "level": -26, "pan": 0.2, "class": "texture", "room": -16, "why": "the next wave: the first one has run out by now"},
+  {"on": "sea.dive", "play": "draw", "level": -33, "class": "texture", "room": -14, "offset_ms": 300, "why": "wind has its peak in the middle of the travel, not at its start"},
+  {"on": "window.wake.*", "play": "wake", "level": [-23, -26, -20, -23], "pan": [-0.3, 0.2, -0.1, 0.3], "class": "secondary", "room": -12, "why": "each is a place coming on the air, and the four are one chord of soft pops"},
+  {"on": "window.press", "play": "press", "level": -7, "pan": 0.1, "class": "hero", "room": -13},
+  {"on": "window.back", "play": "draw", "level": -13, "class": "texture", "room": -13, "offset_ms": 350, "why": "as sea.dive"},
+  {"on": "storm.bolt.*", "play": "thunder", "level": [-7, -6], "pan": [-0.25, 0.3], "class": "secondary", "room": -9},
+  {"on": "moon.press", "play": "press", "level": -7, "pan": 0.25, "class": "hero", "room": -13},
+  {"on": "moon.back", "play": "open", "level": -8, "class": "hero", "room": -9},
+  {"on": "far.name", "play": "stand", "level": -7, "pan": -0.2, "class": "hero", "room": -9}
+ ],
+ "silent": {
+  "sea.hush": "a line leaving",
+  "storm.say": "a line arriving is one idea, and the drums are on the bar",
+  "storm.hush": "a line leaving",
+  "storm.dive": "the music thins out there, which is the sound of it",
+  "moon.say": "it says nothing at all, so nothing plays",
+  "moon.hush": "a line leaving",
+  "far.back": "the band comes back on this frame",
+  "far.line": "the name has just landed, and the last chord follows"
+ }
+}

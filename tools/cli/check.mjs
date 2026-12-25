@@ -128,7 +128,7 @@ const creditsFile = path.join(ROOT, 'public', film, 'photos', 'credits.json');
 const credits = fs.existsSync(creditsFile) ? readJson(creditsFile).photos : {};
 add(creditFindings(assets.photos, credits));
 const clipCredits = path.join(ROOT, 'public', film, 'clips', 'credits.json');
-const clipLines = fs.existsSync(clipCredits) ? readJson(clipCredits).clips : {};
+const clipLines = (fs.existsSync(clipCredits) && readJson(clipCredits).clips) || {};
 add(Object.keys(assets.clips ?? {}).filter((n) => !clipLines[n]?.license).map((n) => ({level: 'warn', msg: `The clip "${n}" has no maker or licence in public/${film}/clips/credits.json. Take it with npm run footage -- get, or write the line by hand (docs/assets.md).`})));
 
 // people in the photos
