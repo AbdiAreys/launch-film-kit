@@ -11,8 +11,8 @@ const shots = {
   choose: {from: 90, to: 195, events: {read: 4, thumb: 40, pull: 45, over: 57, turn: 63, smooth: 88, turned: 104}, join: {how: 'carry', what: 'the walk: the same street goes on under a camera that is coming down'}},
   // 3. Asphalt, grass, the shade of trees. Nothing knocks. The second line is painted here.
   quiet: {from: 195, to: 300, events: {rise: 0, risen: 42, words: 52}, join: {how: 'carry', what: 'the turn: the smooth path has already swung in from the left'}},
-  // 4. The slabs in front of the door, and the mat. The pram stops beside it. The name is woven into the mat.
-  home: {from: 300, to: 420, events: {slabs: 0, brake: 15, stop: 45, home: 60}, join: {how: 'carry', what: 'the walk: it slows down and stops'}},
+  // 4. The slabs in front of the door, and the mat. The pram stops beside it, and the eye goes on down to the phone until its answer can be read, on `near`. Then only the wind, the coffee and a sleeper move.
+  home: {from: 300, to: 420, events: {slabs: 0, brake: 15, stop: 45, home: 60, near: 66}, join: {how: 'carry', what: 'the walk: it slows down and stops'}},
 } satisfies Timing['shots'];
 
 export const T = shots;
