@@ -26,7 +26,22 @@ the brand, and show a rough cut on the beat grid before polishing anything near 
 **A wordmark was redesigned blind.** Five rounds of glyph swaps from several sources were all rejected. A reference
 video from the owner fixed it at once. Rule: for a logo or wordmark, ask for a reference before designing.
 
+**Nobody was asked how it should feel.** A dark film for a news product went through five versions. The first was too practical, the next too static, then too flat, then a pile of cuts. Each was a guess at a feeling that one question and three pictures would have settled on the first day. Rules: [ask, gather, explore,
+pick](start.md), and the tools hold you to it.
+
 ## Picture
+
+**It was shown before it was looked at.** Version four went out after a look at a sheet with one picture for every half second. The owner saw at once what the sheet had missed: jumps at every section, an eye that closed badly, a panel stuck on a machine. Rule: [every single frame](08-review-loop.md#every-single-frame), written down,
+before anybody else sees it.
+
+**Everything was pasted on.** Words over photographs, a product window on an old machine, a mascot cut out and laid on top, and one orange and blue filter over all of it to make it match. Every one was noticed. The version that worked had one line in it: it was the horizon, the words stood on it, the brand's own live character landed on
+it and bent it, and at the end it was the line between the rows of the product. Rule: [native](native.md).
+
+**Moves were made up.** Pictures knocked as they were swapped and finished pieces slid about. No film we had studied does either. Rule: [moves that real films use](collage.md#moves-that-real-films-use).
+
+**Letters with too much character.** A light serif, then a face drawn for the film, both turned down. A normal sans at medium weight, small, was right at once. Rule: [the skill](../.agents/skills/set-film-type/SKILL.md).
+
+**Old footage doubled and cut in the middle of a shot.** A clip at 24 pictures a second in a film at 30 showed two at once in the blur, and archive films change shot every few seconds. Rule: [one picture for every frame, and stop before the cut](assets.md#footage).
 
 **Text was squeezed in the 4K master.** A web font adds itself to the page only after it loads, so a render chunk that
 began mid-shot measured the fallback font. Only a person's eye caught it, and it cost a second full master. Rules: gate

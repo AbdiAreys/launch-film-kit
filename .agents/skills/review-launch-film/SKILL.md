@@ -10,6 +10,7 @@ The standard is [the level](../../../docs/level.md). Come to it fresh. If you bu
 ## 1. Measure
 
 ```sh
+npm run frames -- <film>            # every frame on sheets: open them all
 npm run check -- <film> --picture   # the source: beats, missing things, sync, words cut off or covered
 npm run audit -- <film>             # the video: type too small, too brief, too thick or never still, plain boxes, glitches, strobing, contrast, loudness
 npm run bar -- <film>               # pace, colour and sound, in numbers; below the bar is not finished
@@ -44,8 +45,9 @@ watch it yourself three times: once muted, once with your attention only on the 
 11. Does any word fall, drop or bounce into place? Does a picture knock or scale up when it is swapped, or does a finished flat piece only slide about? Does anything pass over a line while it is being read? Look at the frames where the biggest thing is largest.
 12. Is it clean? Take out each photograph and each render in your mind: which would nobody miss? Those go. Does something pretend to be a material? Cover the words: is there still a subject? Does each thing look like
     what it stands for, and can you read it before it leaves?
-13. Which sound is a hard literal knock? Would the music alone carry that landing better?
-14. Does any number, name, date or claim contradict `brief.md`, or change between two shots?
+13. What lies on top of the picture and not in it? Try each word, each screen, the mark and each cut-out against [the test](../../../docs/native.md). Is there one filter over everything?
+14. Which sound is a hard literal knock? Would the music alone carry that landing better?
+15. Does any number, name, date or claim contradict `brief.md`, or change between two shots?
 
 ## 4. Prove, then fix
 

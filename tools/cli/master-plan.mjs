@@ -27,7 +27,7 @@ export const resumePlan = (chunks, markers, exists, fingerprint) =>
 
 /** What the picture is made from: every source file of the film and engine (by content) and every asset in public/<film>
  * (by name and size, so a re-rendered Blender frame counts without reading gigabytes). Audio is not in it: the picture
- * is rendered muted. */
+ * is rendered muted. Nor are the pages of notes, or the boards and sketches from before the film. */
 export const fingerprint = (root, film) => {
   const h = crypto.createHash('sha1');
   const walk = (dir, content, skip) => {
@@ -42,7 +42,7 @@ export const fingerprint = (root, film) => {
   };
   // assets.generated.json is rewritten by every scan (a mix arriving changes it); the files it lists are hashed below
   walk(path.join(root, 'src'), true, (n) => n === 'assets.generated.json');
-  walk(path.join(root, 'films', film), true, (n) => n === 'blender' || n === 'sound');
+  walk(path.join(root, 'films', film), true, (n) => ['blender', 'sound', 'explore', 'direction'].includes(n) || n.endsWith('.md'));
   walk(path.join(root, 'public', film), false, (n) => n === 'audio');
   return h.digest('hex').slice(0, 16);
 };

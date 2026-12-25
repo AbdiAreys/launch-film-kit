@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [The start](docs/start.md): no film before somebody was asked. `npm run ask` puts nine questions in one message, `npm run explore` draws three directions with three boards each on one page, and the person picks. `npm run new`, `demo`, `render`, `master` and `check` stop until that is done. Films from before this are left alone.
+- [Four directions](docs/directions.md): surreal, practical, motion or tech, and what each changes. The person picks, never the agent.
+- [Every single frame](docs/08-review-loop.md#every-single-frame): `npm run frames` lays out all of them, thirty on a sheet, with a page to write down what you saw. After a change only the seconds that changed come back. `master` stops while one has not been looked at.
+- [Native](docs/native.md): nothing is pasted on. Words stand on something in the shot, the product's screen is built from what is already there, the brand's character is whole and lit by the scene, footage keeps its own colours, and the film is one place with one camera. `src/engine/place.ts` and `Planted.tsx` are the code.
+- [Where to get things](docs/assets.md): every free source of footage, pictures, sounds, music, fonts and icons, with what each licence asks for. `npm run footage` searches the Internet Archive, NASA, Wikimedia Commons, Pexels and Pixabay, shows what is inside a film and takes out one stretch. `npm run sounds` finds recordings and music.
+  `npm run photos -- cleveland` and `wellcome` are two more museums. `<Clip>` plays footage one picture a frame.
 - [Collage](docs/collage.md), a third look beside tech and colour: dark and surreal, pictures that flash past in one shape, half picture and half characters, quiet type. `src/engine/collage.tsx` has the parts, and `npm run bar` holds it to numbers of its own.
 - [A voice-over](docs/07-sound.md#a-voice-over), offered once and never added without a yes: `npm run voice` speaks with ElevenLabs, with files from any other tool or a microphone, or free on this computer. It checks what was said, times every word, and the mix makes room for it.
 - [Hype music](docs/craft-sound.md#hype): how to write it at 120 or 150 beats a minute without a key.
@@ -75,6 +81,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Type is small, in a normal face at a medium weight, unless the brand has its own. `npm run audit` no longer warns when a film keeps to one weight.
+- The collage look is one continuous place by default. A run of quick cuts is a choice, one at most, and no filter goes over everything.
 - The dark look has [a table of moves](docs/collage.md#moves-that-real-films-use) seen frame by frame in real films, and films take their moves from it, from the chains or from a film they studied. A picture that is swapped never bounces.
 - Pictures from the internet are welcome when [their licence allows it](docs/06-photos.md#what-may-be-used), and a person in a photo is a question with an answer, no longer an error. Generated people and AI video stay out.
 - The press film is the standard for pace, motion, joins and sound. Agents match how it moves and never copy its look.

@@ -1,0 +1,85 @@
+# The start: ask, gather, explore, pick
+
+A film goes wrong in its first ten minutes, when an agent decides alone what it should feel like. So nothing is designed until a person has answered and has picked a direction **from pictures**. The tools hold you to it:
+`npm run new` refuses to make the film, and `demo`, `render`, `master` and `check` stop, until all four steps are there.
+
+| | Do | Done when |
+| --- | --- | --- |
+| 1. Ask | `npm run ask -- <film> --name "Product"` | Every line under "The answers" in `brief.md` is in their words |
+| 2. Gather | [The brand kit](brand.md), in `films/<film>/kit/` | Nothing in `KIT.md` is empty |
+| 3. Explore | `films/<film>/explore/EXPLORE.md` and its boards, then `npm run explore -- <film>` | Three directions, three boards each, and you have looked at all nine |
+| 4. Pick | Show `out/<film>/explore/page.html`, then `npm run explore -- <film> --pick B --words "what they said"` | They chose |
+
+Then `npm run new -- <film> --shape ...` makes the film around the brief that is already there.
+
+## 1. Ask
+
+- **Look first.** Read their site, their repository and what they gave you. Never ask what you can find out.
+- **One message.** Send the questions the command prints, each with your own best guess beside it, so that a busy person can answer "yes, yes, no, louder". If your tools can show choices to click, use them for the direction, the
+  voice and the format.
+- **Direction comes first.** Surreal, practical, motion or tech: [what each one changes](directions.md). Never assume it from the product. A serious company may want a dream, and a strange one may want to be understood.
+- **Their words, not yours.** "Make it feel like 3 am" is worth more than "dark, moody". Quote it in the brief.
+- **Then wait.** While you wait you can gather the kit. You cannot start a shot.
+- When an answer is missing or two of them disagree, ask once more about that one thing.
+
+## 2. Gather
+
+[The brand kit](brand.md) says how. It is also the part of the exploration that looks outwards: put three rivals side by side and write what they all do. That is the look you may not have.
+
+## 3. Explore
+
+**Three directions, as far apart as you can get them.** Two are inside what the person asked for. The third is the one they would not have thought of, and you must be able to say why it could be right. Three
+colours of one idea are one direction, and the tool says so when two of them share an idea, a ground, a kind of type or a way of moving.
+
+In `EXPLORE.md` each says, in a line:
+
+| Line | What goes there |
+| --- | --- |
+| Leans | surreal, practical, motion or tech, one or two |
+| Look | [tech](tech.md), [collage](collage.md) or colour ([worlds](worlds.md)) |
+| Idea | The film in one sentence, with this product in it |
+| Ground | What everything stands on, and where in the product it comes from |
+| Type | The face, its weight, its size, and what the words stand on in the picture |
+| Colour | Each one with its job, and the one that is held back |
+| Made of | Interface, letters, footage, paintings, light: and [where they come from](assets.md) |
+| Moves by | The one way things become other things. Name the film you studied, or the [move](chains.md#ways-one-thing-becomes-another) it is |
+| Product | What the screen looks like in this world, and when it comes |
+| Sound | The instruments, the voice, the loudest moment |
+| Only ours | Why a rival could not run it |
+| Risk | How it fails. If nothing could go wrong, it is the average film |
+
+**Then draw it.** Words cannot be picked from. Every direction gets three boards in `explore/boards/`, in final type and final materials, never a sketch with labels on it:
+
+- `A-key`: the picture people would send to a friend, with the words standing in it.
+- `A-screen`: the product's own screen in this world, properly designed, with real content.
+- `A-move`: two to four seconds that move, with the hardest change in the direction. A direction whose move does not work is not one.
+
+```tsx
+import type {Board} from '../../../../src/engine/sketch';
+export default [{id: 'A-key', component: AKey}, {id: 'A-screen', component: AScreen}, {id: 'A-move', component: AMove, frames: 90}] satisfies Board[];
+```
+
+Pictures, footage and fonts for the boards come from the same commands as for a film (`npm run photos`, `footage`, `fonts -- use`), and what is picked is already there when the film starts. Finish all three with the same care. A weak
+board beside a strong one is a way of choosing for somebody.
+
+**Look at all nine before they do.** Would you be glad if they picked the worst one? If not, it is not ready.
+
+## 4. Pick
+
+Send the page, and one line for each direction: what it is, and what could go wrong. Say which you would take and why. They may take the ground of one and the move of another: `--mix "the ground of A"`. If they like none, that
+is an answer: ask what was wrong, and explore again. Three more boards cost an hour. A film in the wrong direction costs a day.
+
+The board they picked is the standard for the look from then on. Hold every shot against it, and when the film drifts away from it, the film is wrong.
+
+## When they told you to run without them
+
+Only when they said so. Write `**Answered by:** assumed`, quote the words where they said it, fill in each answer as your guess, and still draw all three directions. Then `--pick B --alone --words "why"`. The check keeps
+saying that nobody but an agent chose, and you send the page with the film, so that they can still change their mind.
+
+## Common mistakes
+
+- Asking twelve small questions one at a time. One message.
+- Filling the answers in yourself because they seem obvious.
+- Three boards that are the same film in three colours.
+- Boards with grey boxes in them, and the promise that the film will look better.
+- Starting shots "to save time" while the answer is on its way.

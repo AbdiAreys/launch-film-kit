@@ -401,7 +401,7 @@ export const lookFindings = (frames, max = LOOK_MAX) => {
   const pc = (v) => `${Math.round(v * 100)}%`;
   const out = [];
   if (bold > max.bold) out.push({level: 'warn', time: null, rule: 'type-bold', msg: `The largest words are bold ${pc(bold)} of the time; in nine of ten studied films it is under ${pc(max.bold)}. Use regular or medium, and make the line larger where it matters.`});
-  if (range !== null && range < LOOK_MIN.range) out.push({level: 'warn', time: null, rule: 'type-flat', msg: `Every large line has letters of the same thickness (${range} between the thinnest and the thickest; nine of ten studied films reach ${LOOK_MIN.range}). Give the word that carries the line another weight, or the thing that is not the film's own voice its own letters: <Runs>, and the skill set-film-type.`});
+  if (range !== null && range < LOOK_MIN.range) out.push({level: 'info', time: null, rule: 'type-flat', msg: `Fine when the pictures carry the film. If words do: every large line has letters of the same thickness (${range} between the thinnest and the thickest; nine of ten studied films reach ${LOOK_MIN.range}). Give the word that carries the line another weight, or the thing that is not the film's own voice its own letters: <Runs>, and the skill set-film-type.`});
   if (boxes > max.boxes) out.push({level: 'warn', time: boxedAt, rule: 'plain-box', msg: `A pale box with nothing in it is on screen ${pc(boxes)} of the time; in nine of ten studied films it is under ${pc(max.boxes)}. Put the real part of the product there, the thing itself drawn, or bare ground.`});
   return out;
 };
