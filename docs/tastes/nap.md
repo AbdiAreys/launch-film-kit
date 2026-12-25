@@ -107,3 +107,5 @@ The moves are those of the films. The cloth that reads as light and carries the 
   payment can. A fibre cannot.
 - **Big words.** The kit has learned to keep them small, and it is right when they are the brightest thing on an empty ground. Here the largest word is made of the ground and weighs as much as it does.
 - **Plain ground.** The kit called it right. In what we measured it is where films become each other's, so [that page](../craft-look.md#ground-and-colour) now has a test for a ground.
+
+**The scene to start from** is [templates/boards/nap.tsx](../../templates/boards/nap.tsx). Keep the count that is true, the one mark that stands up and what its fall does to the words; change the hue, the product, the drawing on the sheet, where the mark stands and what turns the marks, until nobody would think of parcels.
