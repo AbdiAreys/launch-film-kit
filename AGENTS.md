@@ -48,6 +48,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | | |
 | --- | --- |
 | Start | `doctor` `ask` `explore` `new` `capture` |
+| Go round again | `round` keeps the version they saw and what they said, then shows approved, last and now on one picture |
 | Learn | `examples` `study` `watch` |
 | Find the idea | `cards` `direct` `sketch` `pick` |
 | Build | `studio` `stills` `photos` `footage` `sounds` `fonts` `beats` `voice` `sound` `demo`, and with rendered 3D `textures` `3d` |

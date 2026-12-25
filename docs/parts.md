@@ -53,6 +53,7 @@ three that your product already has. None of them is a picture until something r
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
 | [A line that bends, carries words and can be gone into](tastes/one-line.md#the-code) | one thick line leads from place to place: a route, a thread, a wave, a word | `Ribbon.tsx`, `stroke.ts` |
+| [A screen in parts](software.md#the-screen-gives-way-to-the-film) that wear the film | the product is software: its parts walk out of the window and are laid out again in the scene | `Pieces.tsx`, `look.ts` |
 | [A front that makes it real](#a-front-that-makes-it-real) | the drawing becomes the working product, or one state becomes the next | `Reveal.tsx` |
 | [Letters that take the room they are given](#letters-that-take-the-room-they-are-given) | one word, once in the film, acts out what it says | `stretch.ts` |
 | [Letters as windows](#letters-as-windows) | one word has to carry a moving picture | `stretch.ts` |

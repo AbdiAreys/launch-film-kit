@@ -7,6 +7,7 @@ import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
 import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, faceFindings, effectFindings, fontFindings, letterFindings, missingComponents, mixFindings, oneWorld, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {signFindings} from '../start/boards.mjs';
+import {openPoints, roundsOf} from '../start/rounds.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
@@ -75,6 +76,7 @@ if (!exempt(film)) {
   const log = fs.existsSync(page) ? readFrames(fs.readFileSync(page, 'utf8')) : null;
   add(logProblems({log, print: fingerprint(ROOT, film), total: TIMING.grid.total}).map((msg) => ({level: 'warn', msg: `Not ready to show: ${msg}. Next: npm run demo -- ${film}, npm run frames -- ${film}`})));
 } else if (brief && !film.startsWith('zz-') && !['press', 'hourfold'].includes(film)) add([{level: 'warn', msg: 'brief.md is from before the questions and the brand exploration, so nobody chose this direction from pictures (docs/start.md).'}]);
+add(openPoints(roundsOf(film)).map((p) => ({level: 'warn', msg: `rounds.md has a point with no answer, ${p}. Write what was changed and where to see it.`})));
 const cardLog = path.join(ROOT, 'memory', 'cards.log');
 const inOrder = Object.entries(TIMING.shots).sort((a, b) => a[1].from - b[1].from).map(([id]) => id);
 add(joinProblems({plan: joinPlan(brief), shots: inOrder, film, log: readLog(fs.existsSync(cardLog) ? fs.readFileSync(cardLog, 'utf8') : '')}).map((msg) => ({level: 'warn', msg})));
