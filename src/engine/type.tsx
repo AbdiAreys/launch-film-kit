@@ -36,7 +36,8 @@ export const fontOf = (s: TypeStyle) => {
   }
   return `${s.italic ? 'italic ' : ''}${s.weight ?? 400} ${s.size}px ${s.family}`;
 };
-const baseOf = (s: TypeStyle) => s.base ?? fontFacts(s.family)?.base ?? 0.1;
+/** How far the baseline sits above the bottom of a line box as tall as the type, in em. */
+export const baseOf = (s: TypeStyle) => s.base ?? fontFacts(s.family)?.base ?? 0.1;
 const spacing = (s: TypeStyle) => (s.tracking ?? -0.02) * s.size;
 
 /** How a unit (a word, or a letter) comes in.

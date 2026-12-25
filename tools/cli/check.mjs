@@ -11,6 +11,9 @@ import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
 import {joinPlan, joinProblems, readLog} from '../direct/cards.mjs';
 import {WORDS_TAG} from '../../src/engine/words.ts';
+import {exempt, nextStep, startOf} from '../start/start.mjs';
+import {logProblems, readLog as readFrames} from '../frames/log.mjs';
+import {fingerprint} from './master-plan.mjs';
 import {facesIn} from '../photos/faces.mjs';
 import {catalog, filmFontsDir, readFilmFonts, sha} from '../fonts/store.mjs';
 import {covers, readFont} from '../fonts/woff2.mjs';
@@ -63,6 +66,14 @@ if (!film.startsWith('zz-')) add(starterFindings(sources));
 const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
 add(codeFindings(sources, brief));
 add(briefFindings(brief));
+if (!exempt(film)) {
+  const start = startOf(film);
+  add(start.problems.map((msg) => ({level: 'error', msg: `The start is not done: ${msg}. Next: ${nextStep(film, start.stage)}`})));
+  if (start.pick?.by === 'agent') add([{level: 'warn', msg: `Nobody but an agent picked direction ${start.pick.picked}. Send out/${film}/explore/ with the film and say so.`}]);
+  const page = path.join(dir, 'frames.md');
+  const log = fs.existsSync(page) ? readFrames(fs.readFileSync(page, 'utf8')) : null;
+  add(logProblems({log, print: fingerprint(ROOT, film), total: TIMING.grid.total}).map((msg) => ({level: 'warn', msg: `Not ready to show: ${msg}. Next: npm run demo -- ${film}, npm run frames -- ${film}`})));
+} else if (brief && !film.startsWith('zz-') && !['press', 'hourfold'].includes(film)) add([{level: 'warn', msg: 'brief.md is from before the questions and the brand exploration, so nobody chose this direction from pictures (docs/start.md).'}]);
 const cardLog = path.join(ROOT, 'memory', 'cards.log');
 const inOrder = Object.entries(TIMING.shots).sort((a, b) => a[1].from - b[1].from).map(([id]) => id);
 add(joinProblems({plan: joinPlan(brief), shots: inOrder, film, log: readLog(fs.existsSync(cardLog) ? fs.readFileSync(cardLog, 'utf8') : '')}).map((msg) => ({level: 'warn', msg})));
@@ -112,6 +123,9 @@ if (fs.existsSync(musicFile)) add(openingFindings({levels: momentary(musicFile, 
 const creditsFile = path.join(ROOT, 'public', film, 'photos', 'credits.json');
 const credits = fs.existsSync(creditsFile) ? readJson(creditsFile).photos : {};
 add(creditFindings(assets.photos, credits));
+const clipCredits = path.join(ROOT, 'public', film, 'clips', 'credits.json');
+const clipLines = fs.existsSync(clipCredits) ? readJson(clipCredits).clips : {};
+add(Object.keys(assets.clips ?? {}).filter((n) => !clipLines[n]?.license).map((n) => ({level: 'warn', msg: `The clip "${n}" has no maker or licence in public/${film}/clips/credits.json. Take it with npm run footage -- get, or write the line by hand (docs/assets.md).`})));
 
 // people in the photos
 const photoDir = path.join(ROOT, 'public', film, 'photos');
