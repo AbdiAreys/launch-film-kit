@@ -1,0 +1,23 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "It was drawn for instruments and interfaces: exact, a little narrow, and light enough to be printed beside a part without shouting.",
+      "family": "Instrument Sans",
+      "kind": "grotesk",
+      "id": "instrument-sans",
+      "package": "@fontsource-variable/instrument-sans",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.97,
+      "descent": 0.25,
+      "files": [
+        {
+          "file": "instrument-sans-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ]
+    }
+  }
+}

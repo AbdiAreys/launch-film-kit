@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Setdown](films/setdown/brief.md), an example film: a practical one, for an invented bench mat that draws round every part of a watch and turns dark round the screw that was forgotten. One place, one camera, everything drawn in code, and `example.json` says what to take from it.
 - [Nap](docs/tastes/nap.md), a taste with its own code: a ground of thousands of the product's marks that an edge, a pointer or a press can comb, and words written in it by the way the marks lean (`src/engine/lean.ts`, `src/engine/Nap.tsx`). [Three questions](docs/craft-look.md#ground-and-colour) now test any ground.
 - [The start](docs/start.md): no film before somebody was asked. `npm run ask` puts nine questions in one message, `npm run explore` draws three directions with three boards each on one page, and the person picks. `npm run new`, `demo`, `render`, `master` and `check` stop until that is done. Films from before this are left alone.
 - [Four directions](docs/directions.md): surreal, practical, motion or tech, and what each changes. The person picks, never the agent.
