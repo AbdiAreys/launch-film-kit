@@ -156,7 +156,7 @@ an app that finds the smoothest way to walk home with a pram, invented **practic
 
 ## Noonward
 
-A calendar that moves the week's meetings before noon. **motion**, taste [low-sun](tastes/low-sun.md), 10 seconds. [Source](../films/noonward).
+A calendar that moves the week's meetings before noon. **motion**, taste [low-sun](tastes/low-sun.md), 12 seconds. [Source](../films/noonward).
 
 **Take from it**
 

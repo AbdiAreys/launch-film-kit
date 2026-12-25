@@ -70,8 +70,8 @@ const END = T.close.to;
 /** One sun for everything. While something is read it creeps to the side and the camera rests. It stands
  * still once, at noon. */
 export const sunAt = (f: number): Sun => [
-  keyed(f, [[W.fall - 10, -0.6], [W.touch, 0.1, ease.sway], [W.pull, 0.13, ease.linear], [W.reads, 0.2, ease.inOut], [W.climb, 0.25, ease.linear], [W.overhead, 0, ease.inOut], [W.evening, 0], [W.name, 1.12, ease.inOut], [END, 1.2, ease.linear]]),
-  keyed(f, [[W.fall - 10, 0], [W.touch, LATE, ease.sway], [W.pull, LATE], [W.reads, 3.1, ease.inOut], [W.climb, 3.1], [W.overhead, 0, ease.inOut], [W.evening, 0], [W.name, 1.12, ease.inOut], [END, 1.17, ease.linear]]),
+  keyed(f, [[W.fall - 10, -0.6], [W.touch, 0.1, ease.sway], [W.pull, 0.13, ease.linear], [W.reads, 0.2, ease.inOut], [W.climb, 0.25, ease.linear], [W.overhead, 0, ease.inOut], [W.evening, 0], [W.name, 1.12, ease.inOut], [END, 1.3, ease.linear]]),
+  keyed(f, [[W.fall - 10, 0], [W.touch, LATE, ease.sway], [W.pull, LATE], [W.reads, 3.1, ease.inOut], [W.climb, 3.1], [W.overhead, 0, ease.inOut], [W.evening, 0], [W.name, 1.12, ease.inOut], [END, 1.22, ease.linear]]),
 ];
 export const groundAt = (f: number) => blend(C.noon, C.evening, lateness(sunAt(f), 2));
 export const shadeAt = (f: number) => blend(C.shadeNoon, C.shadeEvening, lateness(sunAt(f), 2));

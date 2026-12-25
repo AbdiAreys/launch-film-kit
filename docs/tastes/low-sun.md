@@ -135,7 +135,7 @@ const World = () => {
 - It is one canvas and plain arithmetic, with no WebGL. Each frame costs `rays` passes for the page, and as many again for every top, inside that top's own box. A page with fifteen things on it is fine.
 
 - A pointer or a finger over the page has a shadow too. Keep it low, or its shadow falls so far away that it looks like a second one.
-- A whole film to read: [Noonward](../../films/noonward), ten seconds in one place.
+- A whole film to read: [Noonward](../../films/noonward), twelve seconds in one place.
 
 ## Where it comes from
 

@@ -4,7 +4,7 @@
   "direction": "motion",
   "taste": "low-sun",
   "kind": "app",
-  "seconds": 10,
+  "seconds": 12,
   "learn": [
     "A picture can be a measurement: the meeting is half an hour long, and its shadow ends on 4:40 because the height was solved for that line (LATE and BACK_AT in week.ts, frames 0 to 60)",
     "One cause moves everything. The key is pressed, the sun climbs, and fourteen shadows, the colour of the page and the echo of the guitar all answer it (sunAt in week.ts and the ride in score.json, frames 141 to 187)",
