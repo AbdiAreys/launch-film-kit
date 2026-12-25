@@ -57,9 +57,14 @@ In `EXPLORE.md` each says, in a line:
 - `A-use`: the product doing its job in this world. If it has a screen, that is properly designed, with real content.
 - `A-move`: two to four seconds that move, with the hardest change in the direction. A direction whose move does not work is not one.
 
+**Boxes with text in them are not a board.** Each direction has its own file (`boards/A.tsx`, `B.tsx`, `C.tsx`), and starts from something that already looks like something: the code of its [taste](taste.md#3-take-one-taste-and-go-all-the-way), a [part](parts.md), a
+drawn path, a photograph, footage. Before you write one, open the source of the two nearest [examples](examples.md) and see how much is in one frame. `npm run explore -- <film> --read` reads your code and names what makes a board look like nobody designed it: a font that was never loaded, a sheet of paper tilted two
+degrees, small spaced capitals, a pill, a glow, a word that blinks into another word, a taste that is named and not used. Nothing is drawn until that list is empty.
+
 ```tsx
 import type {Board} from '../../../../src/engine/sketch';
-export default [{id: 'A-key', component: AKey}, {id: 'A-use', component: AUse}, {id: 'A-move', component: AMove, frames: 90}] satisfies Board[];
+import * as A from './A';
+export default [{id: 'A-key', component: A.Key}, {id: 'A-use', component: A.Use}, {id: 'A-move', component: A.Move, frames: 90}] satisfies Board[];
 ```
 
 Pictures, footage and fonts for the boards come from the same commands as for a film (`npm run photos`, `footage`, `fonts -- use`), and what is picked is already there when the film starts. Finish all three with the same care. A weak
