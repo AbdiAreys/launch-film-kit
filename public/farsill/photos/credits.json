@@ -40,23 +40,16 @@
     "earth": {
       "file": "earth.webp",
       "source": "NASA",
-      "photographer": "NASA/GSFC/Arizona State University",
-      "photo_url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000496",
+      "photographer": "NASA/JSC, Apollo 17",
+      "photo_url": "https://images.nasa.gov/details/as17-148-22727",
       "license": "public domain"
     },
-    "far-storm": {
-      "file": "far-storm.webp",
-      "source": "Internet Archive",
-      "photographer": "NASA Johnson Space Center",
-      "photo_url": "https://archive.org/details/HurricaneFlorence180912",
+    "hurricane": {
+      "file": "hurricane.webp",
+      "source": "NASA",
+      "photographer": "NASA/JSC, Expedition 56",
+      "photo_url": "https://images.nasa.gov/details/iss056e162187",
       "license": "public domain"
-    },
-    "shadow": {
-      "file": "shadow.webp",
-      "source": "made for this film",
-      "photographer": "Launch Film Kit, from the measurements of the painted window",
-      "photo_url": "https://www.metmuseum.org/art/collection/search/441933",
-      "license": "as the kit"
     }
   }
 }

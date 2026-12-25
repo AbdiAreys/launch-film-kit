@@ -8,11 +8,12 @@ const {at} = G;
 const shots = {
   // 1. Water, close. The camera draws back and the sea is in a bedroom, up to the window sill.
   sea: {from: at(1), to: at(3), events: {back: 0, say: 32, hush: 88, dive: 98}},
-  // 2. The window is the product: its panes are places on the air. One is pressed, and its picture takes the whole window.
+  // 2. The window is the product: its panes are places on the air, and they come on with the beat. One is pressed, and its picture goes on behind
+  // all the others.
   window: {
     from: at(3),
     to: at(5),
-    events: {wake: [0, 6, 12, 18], press: 60, back: 82},
+    events: {wake: [0, 8, 15, 30], press: 60, back: 82},
     join: {how: 'carry', what: 'the camera is on its way to the window and the sea is still under it'},
   },
   // 3. What the window plays is what the room is full of: the sea is a hurricane now.
