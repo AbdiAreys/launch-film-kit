@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Leggio](films/leggio/brief.md), an example film for software: an invented tool that keeps the parts of an orchestra the same. Its interface is the sheet music itself, so eight cut bars fold out of every part, the parts sort into a score, and the score leaves for 29 music stands. All drawn in code, notes included.
 - [The slate](docs/start.md#5-the-slate): what the person approves is the first code of the film. Every board file exports its `LOOK`, `npm run new` copies the picked boards to `films/<film>/slate` and plays them in time with a score, and the shots take every colour, letter and line from there. The three other shapes stay, to learn from.
 - `npm run round`: keeps the version they saw and what they said about it, point by point, and puts what was approved, the last version and the new one on one picture. [What they said, and what they meant](docs/08-review-loop.md#what-they-said-and-what-they-meant).
 - [The screen gives way to the film](docs/software.md#the-screen-gives-way-to-the-film): what of a real interface stays true and what the film may change, with `<Pieces>`, which takes a screen apart and lays its parts out again in the scene's material.
