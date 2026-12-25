@@ -136,26 +136,22 @@ export const readWords = (root: ParentNode = document): Word[] => {
     // the middle of the letters first, then their feet, or the tails if there are any: a card that comes up to a heading often takes only those
     const foot = r.bottom - line * (1 - type.foot) + (!drawn && /[gjpqy]/.test(label) ? cap * 0.15 : -2);
     const across = [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => x0 + (x1 - x0) * k);
-    // a picture as large as the frame lies over it: the scene has gone on, and the line is not on the frame at all
-    let gone = 0;
-    const covered = (y: number) => {
+    const covered = (y: number, share = 0.4) => {
       const points = across.filter((x) => x > 0 && x < W && y > 0 && y < H);
       const hidden = points.filter((x) => {
         for (const top of document.elementsFromPoint(x, y)) {
           if (top === el || el.contains(top) || top.contains(el)) return false;
           if (!drawn && top.textContent?.includes(el.textContent ?? '')) return false;
-          if (!paints(top, x, y) || seen(top) <= 0.6) continue;
-          const b = top.getBoundingClientRect();
-          if (b.width >= W * 0.98 && b.height >= H * 0.98) gone += 1;
-          return true;
+          if (paints(top, x, y) && seen(top) > 0.6) return true;
         }
         return false;
       });
-      return points.length > 0 && hidden.length / points.length >= 0.4;
+      return points.length > 0 && hidden.length / points.length >= share;
     };
-    const middle = covered((y0 + y1) / 2);
-    if (middle && gone >= 4) continue;
-    if (middle) faults.push('is covered by something in front of it');
+    const mid = (y0 + y1) / 2;
+    // something lies over all of it: the scene has gone on, and the line is not on the frame at all. A line half covered is the fault
+    if ([foot - cap * 0.9, mid, foot].every((y) => covered(y, 1))) continue;
+    if (covered(mid)) faults.push('is covered by something in front of it');
     else if (covered(foot)) faults.push('has the feet of its letters covered by something in front of it');
     if (!faults.length && !drawn && tight(x0, x1, (y0 + y1) / 2, cap * 0.35)) faults.push('touches the side of what it stands on');
     out.push({text: label.trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], cap, faults});
