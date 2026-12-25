@@ -2,7 +2,7 @@
 // frames, from src/engine/words.ts. Letters painted on a canvas are not seen here: look at those.
 const [W, H] = [1920, 1080];
 /** A capital under this is texture on a phone. */
-export const READ = 0.03 * H;
+export const READ = Math.floor(0.03 * H);
 const middle = (b) => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
 const inside = ([x, y]) => x > W / 3 && x < (2 * W) / 3 && y > H / 3 && y < (2 * H) / 3;
 const whole = (w) => w.box[0] > -6 && w.box[2] < W + 6 && w.box[1] > -6 && w.box[3] < H + 6;
@@ -11,16 +11,18 @@ const whole = (w) => w.box[0] > -6 && w.box[2] < W + 6 && w.box[1] > -6 && w.box
 export const main = (words) => words.filter(whole).reduce((a, b) => (!a || b.cap > a.cap ? b : a), null);
 
 /** Two lines of one row that run into each other: [left, right]. Words and letters that were set apart to move are one line, so both have to be
- * lines of their own: of another size, or of more than one word. Two that stand on top of each other are a swap on its way. */
+ * lines of their own: of another size, or of more than one word. Two that lie over each other are wrong whatever they are. A swap does it for a
+ * moment, so a film is only told when it lasts. */
 export const collisions = (words) => {
   const own = (a, b) => Math.abs(a.cap - b.cap) >= 0.08 * Math.max(a.cap, b.cap) || (/\S\s\S/.test(a.text) && /\S\s\S/.test(b.text));
   const out = [];
   for (const a of words) for (const b of words) {
-    if (a === b || a.text === b.text || a.box[0] >= b.box[0] || Math.min(a.cap, b.cap) < 0.02 * H || !own(a, b)) continue;
+    if (a === b || a.text === b.text || a.box[0] >= b.box[0] || Math.min(a.cap, b.cap) < 0.02 * H) continue;
     const row = Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1]);
     if (row < 0.6 * Math.min(a.box[3] - a.box[1], b.box[3] - b.box[1])) continue;
     const gap = b.box[0] - a.box[2];
-    if (gap < 0.2 * Math.min(a.cap, b.cap) && -gap < 0.3 * Math.min(a.box[2] - a.box[0], b.box[2] - b.box[0])) out.push([a, b]);
+    const cap = Math.min(a.cap, b.cap);
+    if (gap < -0.3 * cap || (gap < 0.2 * cap && own(a, b))) out.push([a, b]);
   }
   return out;
 };
@@ -61,7 +63,7 @@ export const balanceFindings = (reads) => {
   const out = [];
   const warn = (msg) => out.push({level: 'warn', msg});
   for (const [a, b] of runs(reads, (r) => r.words.length > 0 && Math.max(...r.words.map((w) => w.cap)) < READ, 3)) {
-    warn(`Nothing on the frame is large enough to read on a phone (frames ${a.f} to ${b.f}): the largest capitals are ${Math.max(...a.words.map((w) => w.cap))} px, and what must be read has ${Math.round(READ)} or more. Crop to the part that acts and lay it out larger (docs/balance.md).`);
+    warn(`Nothing on the frame is large enough to read on a phone (frames ${a.f} to ${b.f}): the largest capitals are ${Math.max(...a.words.map((w) => w.cap))} px, and what must be read has ${READ} or more. Crop to the part that acts and lay it out larger (docs/balance.md). Letters painted on a canvas are not counted: look at those.`);
   }
   for (const [a, b] of runs(reads, (r) => r.words.filter((w) => w.cap < 0.02 * H).length >= 12, 4)) {
     warn(`${a.words.filter((w) => w.cap < 0.02 * H).length} lines of small print at once (frames ${a.f} to ${b.f}). Fine as texture; if one of them matters, it alone comes forward (docs/balance.md).`);
@@ -110,15 +112,15 @@ export const boardFindings = (id, read) => {
   const out = [];
   const lead = read.map((r) => ({...r, w: main(r.words)})).filter((r) => r.w);
   for (const {board, words, w} of lead) {
-    if (w.cap < READ) out.push(`${id}-${board}: the largest capitals are ${w.cap} px. What must be read has ${Math.round(READ)} or more.`);
+    if (w.cap < READ) out.push(`${id}-${board}: the largest capitals are ${w.cap} px. What must be read has ${READ} or more.`);
     const small = words.filter((x) => x.cap < 0.02 * H).length;
     if (small >= 12) out.push(`${id}-${board}: ${small} lines of small print. Take the one that matters out and lay it out larger.`);
     const air = Math.min(w.box[0], W - w.box[2]);
     if (air >= 0 && air < 0.025 * W) out.push(`${id}-${board}: "${w.text}" stands ${Math.round(air)} px from the side of the frame.`);
-    // the move is caught on its way, so what is cut off or covered there may be right
-    if (board !== 'move') for (const x of words.filter((y) => y.cap >= 0.02 * H)) for (const fault of x.faults) out.push(`${id}-${board}: "${x.text}" ${fault}.`);
+    // the move is caught on its way, so what is cut off or covered there may be right. The same words twice are one line cut in two on purpose
+    if (board !== 'move') for (const x of words.filter((y) => y.cap >= 0.02 * H && words.filter((z) => z.text === y.text).length === 1)) for (const fault of x.faults) out.push(`${id}-${board}: "${x.text}" ${fault}.`);
     if (board !== 'move') for (const [a, b] of collisions(words)) out.push(`${id}-${board}: "${a.text}" runs into "${b.text}".`);
   }
   if (lead.length === 3 && lead.every(({w}) => inside(middle(w.box)))) out.push(`${id}: the first line is in the middle of all three boards. The middle belongs to the thing: stand the words beside it, on something.`);
-  return out;
+  return [...new Set(out)];
 };

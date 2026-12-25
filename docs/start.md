@@ -79,6 +79,8 @@ board beside a strong one is a way of choosing for somebody.
 
 **Look at all nine before they do.** Would you be glad if they picked the worst one? If not, it is not ready.
 
+**Look again after every fix, at the whole board.** A fix made in the code and never seen breaks what is beside it: a wider button runs off its card, a wider column lands on the next heading. The command names lines that collide, touch a side or are cut off. It does not see an empty half, or a word nobody can make out.
+
 ## 4. Pick
 
 Send the page, and one line for each direction: what it is, and what could go wrong. Say which you would take and why. They may take the ground of one and the move of another: `--mix "the ground of A"`. If they like none, that

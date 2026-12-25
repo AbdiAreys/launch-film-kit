@@ -39,7 +39,22 @@ const solid = (img: HTMLImageElement, x: number, y: number) => {
     return true;
   }
 };
+/** Whether a shape that clips takes an end of the line and leaves its middle. The browser finds nothing at a point that is clipped away. */
+const clipped = (el: Element, x0: number, x1: number, y: number) => {
+  let shape = false;
+  for (let e: Element | null = el; e && !shape; e = e.parentElement) shape = !['', 'none'].includes(getComputedStyle(e).clipPath || '');
+  if (!shape) return false;
+  const there = (x: number) => x < 0 || x > W || document.elementsFromPoint(x, y).some((e) => el.contains(e));
+  return there((x0 + x1) / 2) && !(there(x0 + 4) && there(x1 - 4));
+};
+
+/** A mask hides part of a picture, and which part cannot be asked: say nothing about it. */
+const masked = (el: Element) => {
+  for (let e: Element | null = el; e; e = e.parentElement) if (!['', 'none'].includes(getComputedStyle(e).maskImage || '')) return true;
+  return false;
+};
 const paints = (el: Element, x: number, y: number) => {
+  if (masked(el)) return false;
   if (el instanceof HTMLImageElement) return solid(el, x, y);
   if (el instanceof HTMLVideoElement) return true;
   if (el instanceof SVGGeometryElement) return !clear(getComputedStyle(el).fill) && getComputedStyle(el).fill !== 'none';
@@ -115,24 +130,32 @@ export const readWords = (root: ParentNode = document): Word[] => {
         if (out) faults.push('spills out of its box');
       }
     }
+    if (!faults.length && !drawn && clipped(el, x0, x1, (y0 + y1) / 2)) faults.push('is cut off by the shape it is in');
     const type = drawn ? {cap: 1, foot: 1} : typeOf(style);
     const cap = Math.round(line * type.cap);
     // the middle of the letters first, then their feet, or the tails if there are any: a card that comes up to a heading often takes only those
     const foot = r.bottom - line * (1 - type.foot) + (!drawn && /[gjpqy]/.test(label) ? cap * 0.15 : -2);
     const across = [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => x0 + (x1 - x0) * k);
+    // a picture as large as the frame lies over it: the scene has gone on, and the line is not on the frame at all
+    let gone = 0;
     const covered = (y: number) => {
       const points = across.filter((x) => x > 0 && x < W && y > 0 && y < H);
       const hidden = points.filter((x) => {
         for (const top of document.elementsFromPoint(x, y)) {
           if (top === el || el.contains(top) || top.contains(el)) return false;
           if (!drawn && top.textContent?.includes(el.textContent ?? '')) return false;
-          if (paints(top, x, y) && seen(top) > 0.6) return true;
+          if (!paints(top, x, y) || seen(top) <= 0.6) continue;
+          const b = top.getBoundingClientRect();
+          if (b.width >= W * 0.98 && b.height >= H * 0.98) gone += 1;
+          return true;
         }
         return false;
       });
       return points.length > 0 && hidden.length / points.length >= 0.4;
     };
-    if (covered((y0 + y1) / 2)) faults.push('is covered by something in front of it');
+    const middle = covered((y0 + y1) / 2);
+    if (middle && gone >= 4) continue;
+    if (middle) faults.push('is covered by something in front of it');
     else if (covered(foot)) faults.push('has the feet of its letters covered by something in front of it');
     if (!faults.length && !drawn && tight(x0, x1, (y0 + y1) / 2, cap * 0.35)) faults.push('touches the side of what it stands on');
     out.push({text: label.trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], cap, faults});

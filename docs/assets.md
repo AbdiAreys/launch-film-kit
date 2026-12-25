@@ -31,6 +31,7 @@ npm run footage -- sheet moon                       # a picture of each
 npm run footage -- look moon 14                     # 24 pictures from inside number 14, with their times
 npm run footage -- look moon 14 --from 60 --for 20  # closer
 npm run footage -- get moon 14 fullmoon --film acme --from 71.5 --for 3
+npm run footage -- get clouds 3 morning --film acme --from 10 --for 40 --faster 10   # forty seconds of sky in four
 ```
 
 Nothing is fetched whole: `get` reads that stretch, takes out the repeated pictures of old transfers, stops before a cut, and puts the rest in `public/<film>/clips/`. In a shot:

@@ -50,5 +50,8 @@ test('balance: two lines that run into each other are said, a line set word by w
   assert.ok(boardFindings('C', [{board: 'use', words: [what, many]}]).includes('C-use: "Clear clippings and haul" runs into "1 job".'));
   assert.deepEqual(collisions([word('The', 200, 700, 70, 120), word('tap', 322, 700, 70, 130)]), []);
   assert.deepEqual(collisions([word('Prune lilac', 1016, 320, 36, 190), many]), []);
-  assert.deepEqual(collisions([word('one thing', 300, 300, 60, 400), word('or another', 310, 300, 50, 400)]), []);
+  // a swap is over in a moment. Two headings on top of each other in a still are not
+  const [sent, work] = [word('Reminder sent', 170, 98, 35, 310), word('Work', 384, 98, 35, 114)];
+  assert.equal(collisions([sent, work]).length, 1);
+  assert.deepEqual(balanceFindings(film([[sent], 5], [[sent, work], 2], [[work], 5])).filter((x) => /runs into/.test(x.msg)), []);
 });
