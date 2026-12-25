@@ -1,17 +1,16 @@
 {
  "about": "Somebody getting dressed who is in a good mood: an upright bass that walks, brushes on a snare, a vibraphone and plucked strings. The creased bars limp, with holes in them. The bass starts to walk when the first line is straight. Everybody plays while the iron does the whole shirt, one bar line for each turn, and the vibraphone is alone with the name.",
  "bpm": 120,
- "bars": 8,
+ "bars": 7,
  "seed": 31,
  "swing": 0.24,
  "kick": "kick",
- "chords": {"1": "Fsix", "2": "Fsix", "3": "Dm9", "4": "Gm9 C13", "5": "Fsix Dm9", "6": "Gm9 C13", "7": "Bb C13", "8": "Fsix"},
+ "chords": {"1": "Fsix", "2": "Fsix", "3": "Dm9", "4": "Gm9 C13", "5": "Fsix Dm9", "6": "Gm9 C13", "7": "Fsix"},
  "voicings": {
   "Fsix": "F1 : A3 C4 D4 G4",
   "Dm9": "D2 : F3 A3 C4 E4",
   "Gm9": "G1 : F3 A3 Bb3 D4",
-  "C13": "C2 : E3 Bb3 D4 A4",
-  "Bb": "Bb1 : F3 A3 C4 D4"
+  "C13": "C2 : E3 Bb3 D4 A4"
  },
  "tracks": {
   "pizzicato": {
@@ -22,8 +21,7 @@
     "2": "@1/2! ./3 @3/1 @2/2 ./2 @4/2! ./2 @3/2",
     "3": "@1/2! @3/2 ./2 @4/2 @2/2! ./2 @3/2 @4/2",
     "4-6": ["@1/2! @2/1 @3/1 @4/2! @3/2 @1/2! @2/1 @3/1 @4/2! @3/2"],
-    "7": "[@1 @3]/2! ./2 [@2 @4]/2 ./2 @1/2! @2/2 @3/2 ./2",
-    "8": "./16"
+    "7": "./16"
    }
   },
   "vibes": {
@@ -34,10 +32,9 @@
     "4": "Bb4/3!~ A4/1 F4/4~ E4/2 G4/2 A4/4~",
     "5": "C5/3! D5/1 C5/2 A4/2 F5/3! E5/1 C5/2 A4/2",
     "6": "D5/3! C5/1 Bb4/2 A4/2 E5/3! D5/1 Bb4/2 A4/2",
-    "7": "F4/4!~ A4/4~ ./4 [Bb4 D5]/4?~",
-    "8": "./16"
+    "7": "./16"
    },
-   "on": {"collar.rest": "[F3 C4 A4 D5 G5]/40!~", "collar.still": "C6/16*0.4~"}
+   "on": {"collar.rest": "[F3 C4 A4 D5 G5]/12!~", "collar.still": "C6/8*0.4~"}
   },
   "upright": {
    "instrument": "upright", "gain": 2.5, "velocity": 0.76, "human": [5, 0.07], "drive": 3, "eq": ["hp 46", "low 95 -2", "bell 900 5 0.7"],
@@ -48,14 +45,13 @@
     "4": "G1/4! Bb1/4 C2/4! E2/4",
     "5": "F1/4! A1/4 D2/4! C2/4",
     "6": "G1/4! D2/4 C2/4! E2/4",
-    "7": "Bb1/4! ./4 C2/4! ./4",
-    "8": "F1/16!~"
+    "7": "F1/16!~"
    }
   },
   "brushes": {
    "instrument": "brushes", "gain": -8, "pan": 0.1, "velocity": 0.62, "human": [5, 0.12], "widen": 0.5,
    "sends": {"studio": -14},
-   "play": {"2": "....x.......x.o.", "3-4": ["o...x.o.o...x.ox"], "5-6": ["x.o.X.oox.o.X.ox"], "7": "x...x..........."}
+   "play": {"2": "....x.......x.o.", "3-4": ["o...x.o.o...x.ox"], "5-6": ["x.o.X.oox.o.X.ox"]}
   },
   "hat": {
    "instrument": "hat", "gain": -15, "pan": 0.3, "velocity": 0.55, "human": [4, 0.14], "sends": {"studio": -16},
@@ -63,7 +59,7 @@
   },
   "kick": {
    "instrument": "soft-kick", "gain": -7, "velocity": 0.7, "human": [3, 0.06], "eq": ["hp 45"], "sends": {"studio": -22},
-   "play": {"3-4": ["X.......x......."], "5-6": ["X...x...X...x..."], "7": "X..............."}
+   "play": {"3-4": ["X.......x......."], "5-6": ["X...x...X...x..."]}
   }
  },
  "master": {"lufs": -15.5, "glue": 2, "eq": ["bell 240 -2 0.7", "high 4000 2"], "drive": 1.5, "breathe": 1.5}
