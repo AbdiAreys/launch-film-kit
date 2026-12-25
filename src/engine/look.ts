@@ -22,6 +22,10 @@ export type Look = {
   voice: string;
   weight: number;
   size: number;
+  /** The family for what only a machine reads (times, codes), when there is one. */
+  detail?: string;
+  /** Further inks by the job they have: the steps of a hill, the thread that is cut. */
+  inks?: Readonly<Record<string, string>>;
 };
 
 const COLOURS = ['surface', 'ink', 'soft', 'accent', 'line'] as const;

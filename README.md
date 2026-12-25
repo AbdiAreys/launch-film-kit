@@ -119,6 +119,7 @@ A good cut says it by second two, with the sound off.
 | What is it made of? | [Motion design](docs/level.md#what-carries-it): your product's own parts, letters, lines, light and colour, and [a cast of what can act](docs/parts.md#what-can-act) |
 | Which way does it lean? | [Surreal, practical, motion or tech](docs/directions.md): you pick, from [three directions drawn for your product](docs/start.md) |
 | Where do the pictures come from? | [Every free bank worth knowing](docs/assets.md): archive film, NASA, museums, photographs, sounds, music, fonts and icons, most of them one command away, with the licence written down |
+| Where does everything stand? | [Balance](docs/balance.md): what is heavy, what answers it, where words sit and how large, measured on 68 launch films |
 | Does it hang together? | [Native](docs/native.md): words, screens and characters stand in the scene, and nothing is pasted on |
 | Can it have photographs? | [When the idea is one](docs/06-photos.md): searched, compared, cut out, graded as a family and credited. Paintings, prints and space pictures too. Anything the licence allows, and the product leads |
 | How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |

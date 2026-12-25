@@ -134,7 +134,8 @@ const STOPPED: View = {x: -540, y: -10, z: 1.85};
 const WHOLE: View = {x: 45, y: 0, z: 0.62};
 /** The first three parts and the lines round them. */
 const FIRST: View = {x: -62, y: -388, z: 2.85};
-const MID: View = {x: 12, y: 20, z: 0.98};
+/** Far enough back that the parts on the right and the line of print on the left are both inside, with air, and the title just outside. */
+const MID: View = {x: -26, y: 38, z: 0.9};
 const TRAIN: View = {x: -650, y: -10, z: 1.95};
 const FOUND: View = {x: LAST.lay[0] + 36, y: LAST.lay[1], z: 4.8};
 /** The hole on the left and the balance on the right: the cause and what it does, in one picture. The film opens here and comes back. */

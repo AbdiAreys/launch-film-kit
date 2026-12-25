@@ -10,6 +10,7 @@ top. One orange filter on everything, to hide that none of it matched. This page
 - **Every word stands on, in or behind something in the shot:** the horizon, the edge of a table, a row of the product, the rim of a moon, the side of a building.
 - **It shares the shot.** The same camera, the same perspective, the same light and grain, the same blur when the camera moves. In code: the words are inside the world that the camera moves, and inside its shutter, never on a layer above it.
 - **It comes from there too.** It rises out of the edge it stands on, is uncovered by the thing that passes, lights up as the lamp does. It does not fade in over the picture.
+- **Beside the thing, not over the middle:** [where words sit](balance.md).
 - **Small.** 50 to 90 px at 1080 lines for most of what is said. A word that belongs is read at that size, and it leaves the picture whole. Large letters are an [event](../.agents/skills/set-film-type/SKILL.md#size).
 - **A normal face at a medium weight,** unless the brand has its own: [the skill](../.agents/skills/set-film-type/SKILL.md).
 

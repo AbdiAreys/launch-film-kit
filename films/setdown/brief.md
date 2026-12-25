@@ -59,3 +59,5 @@ A stopped watch becomes its parts, the parts become outlines, the outlines empty
 | 200 to 330 | Three or four straight lines at once, over parts and numbers | One at a time and only for the first two: a bend that runs between the rows, under everything, and the part uses it up |
 | all | Every caption was wiped in from the left | The mat draws the outline of each letter and then fills it. It takes a line back all at once |
 | 377 to 386 | The tweezers crossed "One left." | The words stand higher |
+| 206 to 240 | "Then it says" began 15 pixels from the edge of the frame, by accident | The camera stands further back: the line starts at .07 of the width, and every part is inside |
+| all wide views | The line that says whose watch it is had capitals of .024 of the frame's height | .029 |

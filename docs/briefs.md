@@ -26,6 +26,7 @@ it first (the chain, the owner's rules, the budgets and the only claims allowed 
 Hard rules:
 - No AI video and no generated people. Any picture whose licence allows it may be used, with its credit. A stranger in a photo is never the customer (docs/06-photos.md).
 - No crossfades, no bare cuts, no jumps. The film is one continuous place unless brief.md says otherwise, and every join is a movement, on the beat grid in timing.ts.
+- Balance (docs/balance.md): the thing has the frame, the words stand beside it on something, a small sharp thing answers the heavy side, the empty part is on one side. Nothing that must be read has capitals under 32 px.
 - Native (docs/native.md): words, screens, the mark and footage stand in the place, under its camera and light. Nothing is laid on top, no filter over everything, words small and medium.
 - Hold every shot against the board that was picked, out/<id>/explore/. Do not redesign it.
 - The look is the one brief.md names: docs/tech.md for tech, docs/collage.md for collage, strong grounds for colour.

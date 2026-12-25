@@ -9,5 +9,5 @@
   {"on": "match.join", "play": "tie", "level": -10, "class": "hero", "room": -15, "pan": -0.25},
   {"on": "seal.wind", "play": "reel", "level": -13, "class": "secondary", "room": -15, "pan": -0.3}
  ],
- "silent": {"near.*": "the strings are the threads going past", "say.leave": "words make no sound", "say.comes": "the hand is in the air", "match.tail": "the end is taken hold of a moment later, and that is heard", "match.laid": "the piano lays them down", "match.clear": "the rows leave without a word", "seal.wound": "the swell ends here", "seal.name": "the piano says it", "seal.line": "the chord is ringing", "seal.address": "the piano says it"}
+ "silent": {"near.*": "the strings are the threads going past", "say.comes": "the hand is in the air", "match.tail": "the end is taken hold of a moment later, and that is heard", "match.laid": "the piano lays them down", "match.clear": "the rows leave without a word", "seal.wound": "the swell ends here", "seal.name": "the piano says it", "seal.line": "the chord is ringing", "seal.address": "the piano says it"}
 }

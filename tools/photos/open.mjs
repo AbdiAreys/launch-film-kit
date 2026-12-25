@@ -25,6 +25,23 @@ export const shape = ({id, title, who, page, small, full, spare, width = 0, heig
 export const pick = {
   art: (d) => (d.isPublicDomain && d.primaryImage ? shape({id: d.objectID, title: [d.title, d.objectDate].filter(Boolean).join(', '), who: d.artistDisplayName || d.culture || 'Unknown maker', page: d.objectURL, small: d.primaryImageSmall || d.primaryImage, full: d.primaryImage, source: 'The Met', license: 'CC0', art: true}) : null),
   cleveland: (d) => (d.share_license_status === 'CC0' && d.images?.web ? shape({id: d.id, title: [d.title, d.creation_date].filter(Boolean).join(', '), who: d.creators?.[0]?.description || [].concat(d.culture ?? [])[0] || 'Unknown maker', page: d.url, small: d.images.web.url, full: (d.images.print ?? d.images.web).url, spare: d.images.web.url, width: +(d.images.print ?? d.images.web).width, height: +(d.images.print ?? d.images.web).height, source: 'Cleveland Museum of Art', license: 'CC0', art: true}) : null),
+  smithsonian: (r) => {
+    const n = r.content?.descriptiveNonRepeating ?? {};
+    const m = n.online_media?.media?.find((x) => x.type === 'Images' && x.usage?.access === 'CC0');
+    if (!m) return null;
+    const jpeg = m.resources?.find((x) => x.label === 'High-resolution JPEG');
+    return shape({id: r.id, title: r.title, who: n.data_source, page: n.record_link ?? n.guid ?? m.guid, small: `${m.content}/640`, full: jpeg?.url ?? m.content, spare: m.content, width: jpeg?.width ?? m.width, height: jpeg?.height ?? m.height, source: 'Smithsonian', license: 'CC0', art: true});
+  },
+  // what the museum says of one work, and of the picture of it: two answers
+  rijks: ({work, seen, file}) => {
+    const url = file?.access_point?.[0]?.id;
+    const free = seen?.subject_to?.some((x) => x.classified_as?.some((c) => /publicdomain/.test(c.id)));
+    if (!url || !free) return null;
+    const name = work.identified_by?.filter((x) => x.type === 'Name') ?? [];
+    const maker = (p) => p?.carried_out_by?.[0]?.notation?.find((x) => x['@language'] === 'en')?.['@value'] ?? p?.part?.map(maker).find(Boolean);
+    const at = (w) => url.replace('/full/max/', `/full/${w}/`);
+    return shape({id: work.id.split('/').pop(), title: name[0]?.content ?? '', who: maker(work.produced_by) ?? 'Unknown maker', page: work.id, small: at('640,'), full: url, spare: at('1600,'), source: 'Rijksmuseum', license: 'public domain', art: true});
+  },
   wellcome: (i) => {
     const at = i.locations?.find((l) => l.locationType?.id === 'iiif-image');
     if (!at || !usable(at.license?.id?.replace(/^cc-/, 'cc ').replace('cc 0', 'cc0'))) return null;
@@ -59,6 +76,25 @@ const read = {
     return works.map(pick.art);
   },
   cleveland: async (query, n) => (await ask(`https://openaccess-api.clevelandart.org/api/artworks/?${q({q: query, has_image: 1, limit: n})}&cc0`)).data.map(pick.cleveland),
+  // the shared key answers some 30 searches an hour; a free one of your own answers a thousand
+  smithsonian: async (query, n) => (await ask(`https://api.si.edu/openaccess/api/v1.0/search?${q({q: `${query} AND online_media_type:Images AND media_usage:CC0`, rows: n, api_key: process.env.SMITHSONIAN_API_KEY || 'DEMO_KEY'})}`)).response.rows.map(pick.smithsonian),
+  rijks: async (query, n) => {
+    const ld = {Accept: 'application/ld+json'};
+    const works = [];
+    // it searches one field at a time: the title, then what the work is about
+    for (const field of ['title', 'description']) {
+      if (works.length < n) works.push(...((await ask(`https://data.rijksmuseum.nl/search/collection?${q({[field]: query, imageAvailable: 'true'})}`, ld)).orderedItems ?? []).map((x) => x.id));
+    }
+    return Promise.all([...new Set(works)].slice(0, n).map(async (id) => {
+      try {
+        const work = await ask(id, ld);
+        const seen = await ask(work.shows[0].id, ld);
+        return pick.rijks({work, seen, file: await ask(seen.digitally_shown_by[0].id, ld)});
+      } catch {
+        return null;
+      }
+    }));
+  },
   wellcome: async (query, n) => (await ask(`https://api.wellcomecollection.org/catalogue/v2/images?${q({query, 'locations.license': 'pdm,cc-0,cc-by', pageSize: Math.min(100, n)})}`)).results.map(pick.wellcome),
   space: async (query, n) => (await ask(`https://images-api.nasa.gov/search?${q({q: query, media_type: 'image', page_size: n})}`)).collection.items.map(pick.space),
   commons: async (query, n) => {

@@ -60,7 +60,7 @@ export const parseExplore = (text = '') => {
   }
   return list;
 };
-export const SAYS = ['Leans', 'Look', 'Taste', 'Idea', 'In use', 'Ground', 'Type', 'Colour', 'Made of', 'Moves by', 'Sound', 'Only ours', 'Risk'];
+export const SAYS = ['Leans', 'Look', 'Taste', 'Idea', 'In use', 'Ground', 'Type', 'Colour', 'Balance', 'Made of', 'Moves by', 'Sound', 'Only ours', 'Risk'];
 /** The pictures every direction needs: the one people would send to a friend, the product doing its job, and a few seconds that move. */
 export const BOARDS = ['key', 'use', 'move'];
 

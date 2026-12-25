@@ -13,6 +13,7 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 | --- | --- | --- | --- | --- |
 | [Douse](#douse) | A weighted lid for your phone, so that the evening is yours. Invented. | surreal | one impossible rule, kept by everything in the frame | thing |
 | [Eel](#eel) | a night train and the page that shows you your night, invented | motion | one-line | service |
+| [Farsill](#farsill) | A service that plays live sound from far-away places, to fall asleep to. | surreal, tech | collage | service |
 | [Greylag](#greylag) | A small iron for the one good shirt in a suitcase. | practical | none | thing |
 | [Hourfold](#hourfold) | An app that finds a meeting time across time zones. | motion | none | app |
 | [Latchet](#latchet) | a chip in a luggage tag that still knows where the bag is going when the paper label is gone (invented) | tech | nested | thing |
@@ -51,6 +52,20 @@ a night train and the page that shows you your night, invented **motion**, taste
 - Write a name by running along it. A loop that grows from nothing is a lump until it is wider than the line. A line whose end runs through the letters is right on every frame, and it brings the last words with it (Picture.tsx, Morning, frames 246 to 298).
 
 **Its own, never yours:** The train as one vermilion line, and the line as a sleeper under a blanket; Green, vermilion and pink that change places; The name eel written with one line on a road; Fall asleep here, wake up there.
+
+## Farsill
+
+A service that plays live sound from far-away places, to fall asleep to. **surreal, tech**, taste collage, 20 seconds. [Source](../films/farsill).
+
+**Take from it**
+
+- The interface is made of what the scene already has: the panes of a painted window are the choices and the board between them is the status line. The bars were measured once and everything is placed on them (room.ts, Window.tsx, frames 120 to 205)
+- One impossible rule, kept to the end: what the product plays fills the room. Each press in the window changes the floor, so every surreal picture is the product doing its job (Floor.tsx, frames 204 to 244 and 390 to 430)
+- Things change where nobody is looking, or by their own shape: the storm comes in behind the camera's draw back, and it leaves through its own eye (Floor.tsx, `mask`)
+- Footage needs no bending when it was taken at the angle at which we see a floor: a sea from the beach and a hurricane from orbit both lie in a room as they are, each in its own clean colour (Floor.tsx, frames 46 and 260)
+- The last picture was there all along: the same wall, on the same pixels, and only the camera goes back. The hole in the music comes first (camera.ts, sound/score.json, frames 390 to 540)
+
+**Its own, never yours:** the painted room with a window as the interface; a sea or a storm for a floor; the wall that stands alone on the Moon with the Earth in its window; "Or to nothing at all".
 
 ## Greylag
 
@@ -159,9 +174,9 @@ an accounting app that matches every payment that comes in to the invoice it pay
 
 - One material can be the whole film: the same 84 threads are the payments, the rules of the table and the seal, and `layAt` in Film.tsx only says where they are (frames 0 to 300).
 - One coloured thread is followed from the first frame to the last, and it has a new job each time: a record to read, a line to stand on, the outline of a key, the missing payment, the tail of the letter Q (Film.tsx: `taut`, `looped`, `lost`, `tail`).
-- A button need not lie on the picture: `looped` takes the thread once round the words, and when the key is pressed that outline becomes the edge of the next ground (frames 88 to 123).
+- A button need not lie on the picture: `looped` takes the thread once round the words, and when the key is pressed that outline becomes the edge of the next ground (frames 85 to 123).
 - The table is not a screen that arrives. The threads lie down as its rules, thick where many payments belong to one invoice, and the words are written on them (frames 109 to 141).
-- Room for a sentence comes from `split` in src/engine/lines.ts: the crowd goes to both sides of the frame, so there is no box round the words (frames 33 to 85).
+- Room for a sentence comes from `split` in src/engine/lines.ts: the crowd goes to both sides of the frame, so there is no box round the words. They stay at the left, and what they lead to is drawn out of the same thread at the right, where the table will be (frames 33 to 123).
 
 **Its own, never yours:** 84 threads that become a ledger.; The orange thread and all it turns into.; The Q made of one ring of payments and one thread.; The seven invoices and the one that was missing..
 

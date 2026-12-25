@@ -69,7 +69,7 @@ export const Belt: React.FC<{f: number}> = ({f}) => {
 
       <Case>
         <Tag awake={ramp(f, T.read, T.read + 15, ease.inOut)} />
-        <Uncovered edge={second} x={184} y={-50} size={11.6} fill={C.ink}>{SAYS.tag}</Uncovered>
+        <Uncovered edge={second} x={14} y={5.5} size={16.8} fill={C.ink}>{SAYS.tag}</Uncovered>
         {taken < 0 ? <Label code={CODE} flight={FLIGHT} /> : <Label code={CODE} flight={FLIGHT} torn="stub" />}
       </Case>
       {/* its loose end is in the brushes of the gantry: it goes where the gantry goes, and swings as it is pulled */}

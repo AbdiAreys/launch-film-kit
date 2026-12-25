@@ -9,7 +9,7 @@ const shots = {
   /** so close that a line is a line of writing, and back until it is a line */
   near: {from: 0, to: 3 * b, events: {back: 6, words: 33, wide: 38}},
   /** the sentence stands on the orange thread, and the thread goes once round the next words: that is the key */
-  say: {from: 3 * b, to: 7 * b, events: {leave: 40, key: 43, comes: 32}, join: carry('the orange thread: it was read, and now it is stood on')},
+  say: {from: 3 * b, to: 7 * b, events: {key: 43, comes: 32}, join: carry('the orange thread: it was read, and now it is stood on')},
   /** the key fills with ink, and the ink runs out over everything. Behind its edge the threads lie down in their rows */
   match: {from: 7 * b, to: 13 * b, events: {down: 0, run: 4, laid: 28, tail: 18, grab: 39, join: 60, clear: 81}, join: carry('the key, which is the orange thread gone once round')},
   /** all of them wind up into the seal; the one that was missing stays out and carries the name */

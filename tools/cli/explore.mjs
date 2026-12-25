@@ -6,6 +6,8 @@ import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, die, needDeps, readJson, rel} from '
 import {briefField} from './check-rules.mjs';
 import {contactSheet} from './media.mjs';
 import {esc} from '../direct/sheet.mjs';
+import {boardFindings} from './balance.mjs';
+import {WORDS_TAG} from '../../src/engine/words.ts';
 import {BOARDS, SAYS, nextStep, startOf} from '../start/start.mjs';
 import {boardIndex, boardProblemsOf, brokenBoards, starterOf, starters} from '../start/boards.mjs';
 
@@ -104,11 +106,13 @@ const shownFile = path.join(dir, 'shown.json');
 const boards = fs.existsSync(shownFile) ? readJson(shownFile).boards : {};
 const lengths = (fs.existsSync(shownFile) ? readJson(shownFile).frames : null) ?? {};
 const lost = [];
+const places = [];
 try {
   const comps = new Map((await getCompositions(serveUrl, {puppeteerInstance: browser, chromiumOptions: CHROMIUM})).map((c) => [c.id, c]));
   for (const d of directions) {
     if (only && !only.includes(d.id)) continue;
     boards[d.id] = [];
+    const read = [];
     for (const b of BOARDS) {
       const composition = comps.get(`${film}-board-${d.id}-${b}`);
       if (!composition) {
@@ -120,12 +124,16 @@ try {
         lost.push(`${d.id}-move (it stands still: give it frames)`);
         continue;
       }
-      await renderStill({serveUrl, composition, frame: Math.floor(composition.durationInFrames * 0.6), output: path.join(out, `${d.id}-${b}.jpg`), imageFormat: 'jpeg', jpegQuality: 92, overwrite: true, puppeteerInstance: browser, chromiumOptions: CHROMIUM, timeoutInMilliseconds: FRAME_TIMEOUT});
+      await renderStill({serveUrl, composition: {...composition, props: {...composition.props, words: true}}, inputProps: {words: true}, onBrowserLog: ({text}) => {
+        const at = text.indexOf(WORDS_TAG);
+        if (at >= 0) read.push({board: b, words: JSON.parse(text.slice(at + WORDS_TAG.length)).words});
+      }, frame: Math.floor(composition.durationInFrames * 0.6), output: path.join(out, `${d.id}-${b}.jpg`), imageFormat: 'jpeg', jpegQuality: 92, overwrite: true, puppeteerInstance: browser, chromiumOptions: CHROMIUM, timeoutInMilliseconds: FRAME_TIMEOUT});
       if (moves) await renderVideo({serveUrl, composition, out: path.join(out, `${d.id}-${b}.mp4`), scale: 2 / 3, crf: 20, browser, label: `${d.id}-${b} `});
       boards[d.id].push(b);
       if (b === 'move') lengths[d.id] = composition.durationInFrames;
       console.log(`  ${d.id}-${b}`);
     }
+    places.push(...boardFindings(d.id, read));
   }
 } finally {
   await browser.close({silent: true});
@@ -152,4 +160,5 @@ dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px;margin:18px 0 
 );
 console.log(`${rel(out)}/page.html and sheet.jpg: ${files.length} boards.`);
 if (lost.length) die(`No board for ${lost.join(', ')}. Add ${lost.length === 1 ? 'it' : 'them'} to films/${film}/explore/boards/index.ts.`);
+if (places.length) console.log(`Where the words stand (docs/balance.md):\n${places.map((p) => `  - ${p}`).join('\n')}`);
 console.log(`Look at every one yourself first. Then ${nextStep(film, 'pick')}`);
