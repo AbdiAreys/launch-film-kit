@@ -1,0 +1,42 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "What the film says. Plain, open letters in the manner of airport signs, readable when they are painted on a belt or moulded in a case.",
+      "family": "Radio Canada Big",
+      "kind": "humanist",
+      "id": "radio-canada-big",
+      "package": "@fontsource-variable/radio-canada-big",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.995,
+      "descent": 0.305,
+      "files": [
+        {
+          "file": "radio-canada-big-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "137b9961143a088173e369e90b4913897c398b355e6e4c7fb1fb8cc88b89290a"
+        }
+      ]
+    },
+    "detail": {
+      "why": "What a machine printed: the paper label and the small marks on the tag.",
+      "family": "Azeret Mono",
+      "kind": "mono",
+      "id": "azeret-mono",
+      "package": "@fontsource-variable/azeret-mono",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.937,
+      "descent": 0.23,
+      "files": [
+        {
+          "file": "azeret-mono-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "100 900",
+          "sha256": "d090ca8b9080094d42b06c43f2987bfa8b36fd5565611fd59db84db53c5f74bb"
+        }
+      ]
+    }
+  }
+}
