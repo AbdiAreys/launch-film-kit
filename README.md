@@ -30,6 +30,11 @@ The film above is about this kit, and the kit made it, music included. The soda,
 | **Colour**, the film above | Things people eat, wear, play or give | A strong ground for every thing in the film |
 | **[Collage](docs/collage.md)** | Products that find, read, see or make something | Dark and strange: paintings, eyes, moons and engravings flash past in one shape, half picture and half characters, with quiet type and hype music |
 
+## It asks before it designs
+
+Your agent sends you nine questions in one message, the first being which way the film should lean: **surreal, practical, motion or tech** ([what each means](docs/directions.md)). Then it gathers your brand and draws three directions as real pictures, a few seconds of each moving. You pick one, or the ground of one and the move of another. Only then
+does it design the film, and [the tools hold it to that](docs/start.md). It looks at every single frame before you see one.
+
 ## Install
 
 You need [Node 22.18 or newer](https://nodejs.org) and [ffmpeg](https://ffmpeg.org/download.html). Run this in your terminal.
@@ -112,6 +117,9 @@ A good cut says it by second two, with the sound off.
 | Where does it start? | [A whole film that already moves like the one above](docs/parts.md#acts), with no 3D, in three shapes: for software with a screen, for an API or a model, for things people hold |
 | What does it show? | [Your product](docs/brand.md): its one real control, its screens with real content, what people make with it, its mark, its letters and colours. No invented characters |
 | What is it made of? | [Motion design](docs/level.md#what-carries-it): your product's own parts, letters, lines, light and colour, and [a cast of what can act](docs/parts.md#what-can-act) |
+| Which way does it lean? | [Surreal, practical, motion or tech](docs/directions.md): you pick, from [three directions drawn for your product](docs/start.md) |
+| Where do the pictures come from? | [Every free bank worth knowing](docs/assets.md): archive film, NASA, museums, photographs, sounds, music, fonts and icons, most of them one command away, with the licence written down |
+| Does it hang together? | [Native](docs/native.md): words, screens and characters stand in the scene, and nothing is pasted on |
 | Can it have photographs? | [When the idea is one](docs/06-photos.md): searched, compared, cut out, graded as a family and credited. Paintings, prints and space pictures too. Anything the licence allows, and the product leads |
 | How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
 | How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and [the code for them](docs/parts.md). No bare cuts, no crossfades |
@@ -127,12 +135,16 @@ There is no AI video here, nobody talking to camera and no generated people. A s
 ## See it work
 
 ```sh
-npm run new -- acme --name "Acme" --shape screen   # a film at the level, with sound, to fill with your product
+npm run ask -- acme --name "Acme"        # the questions, and the page for your answers
 npm run capture -- look https://acme.com --film acme
+npm run footage -- search night city lights at night
+npm run explore -- acme                  # three directions on one page: pick one
+npm run new -- acme --shape screen       # a film at the level, with sound, to fill with your product
 npm run photos -- search rack "server rack blue light"
 npm run fonts -- suggest calm outdoors
 npm run studio                          # scrub it while the agent edits
 npm run stills -- acme every:4 --no-words --sheet 10   # do the pictures say it without the words?
+npm run frames -- acme                  # every frame, looked at before you see it
 npm run master -- acme                  # native 4K60 and a phone copy
 ```
 

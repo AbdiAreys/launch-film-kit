@@ -36,6 +36,24 @@ Look at every frame you pull. Check for:
 
 Then watch a 540p copy at phone size, start to end. Watch the first five seconds again with the sound off. If a stranger could not say what the product does, fix that before anything else.
 
+#### Every single frame
+
+```bash
+npm run demo -- <id>
+npm run frames -- <id>     # every frame, thirty on a sheet, and films/<id>/frames.md to fill in
+```
+
+**Nobody sees a film before you have looked at every frame of it.** A sheet every half second misses what people notice: a word that sits across an edge for four frames, a face half shut, a picture that jumps by a hand's width, a screen that is empty for a moment. Open each
+sheet at full size, one at a time, go through it frame by frame, and write in its row what is on it and what is wrong. For each second ask:
+
+1. **Does it flow?** Follow one thing from frame to frame. Does it jump, stop dead, turn back, or arrive before it left? Does the last frame of this sheet lead into the first of the next?
+2. **Does anything lie on top?** A word, a screen or a cut-out that does not share the light, the grain and the angle of its place ([native](native.md)).
+3. **Is every in-between a picture?** The middle of a move is seen as well: an eye half closed, a page half turned, a letter half risen. If it is ugly at rest, it is ugly at speed.
+4. **Would you keep this frame?** Colour, light, what leads, what is empty.
+5. **Is anything generic?** A card, a glow, a slide, a move you have seen in every template.
+
+Fix, render, run it again: only the rows whose frames changed are empty. `check` says which are left, and `master` stops until none is.
+
 #### A jump that is meant
 
 A word that grows out of one letter looks like a cut to `smooth` and like an unreadable line to `audit`. When you have looked at it and it is
@@ -72,6 +90,9 @@ writes `out/<id>/review/round-N.md`. It links every time it names to a contact s
 - Its first test is to prove it can hear: its tempo and first drop must match `analyze.py`. If not, it is guessing.
 - It names real things (an instrument, a late swoosh, a loud click) and it also invents things. Treat every line as a
   claim.
+
+**A second eye while you make it.** Any model that can watch and hear, from another maker than you, is a good adviser for picture and sound. Write down first what the film is meant to do and what each part is for, then ask where it falls short of **that**, never "is this good?". Send it your own film only: a film you studied
+belongs to somebody else, so describe it in your words. Its answer is an opinion to check, like every other.
 
 ### 4. Verify, fix, re-render, send
 

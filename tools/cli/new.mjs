@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ROOT, cli, die, readJson, rel} from './lib.mjs';
+import {needStart} from '../start/start.mjs';
 
 const TEXT = /\.(ts|tsx|md|json|txt)$/;
 
@@ -106,21 +107,24 @@ export const fill = (text, t) => text.replace(/__([A-Z_0-9]+?)__/g, (m, k) => (k
 /** A line that hangs for one bar is not touched again, and the mix refuses a sound for an event that never comes. */
 const heard = (name, text, t) => (name === 'cues.json' && t.N_TAUT === '1' ? text.replace(/^.*"taut\.knock\.\*".*\r?\n/m, '') : text);
 
-/** Folders that are not copied as they are. `npm run direct -- <film> --init` brings the first; docs/05-blender.md makes the second; of the third, one. */
-const APART = new Set(['direction', 'blender', 'shapes']);
+/** Folders that are not copied as they are. `npm run direct -- <film> --init` brings the first; docs/05-blender.md makes the second; of the third, one;
+ * `npm run ask` brought the last two before the film was there. */
+const APART = new Set(['direction', 'blender', 'shapes', 'explore', 'kit']);
 
-/** Copies `templates/film` and one of its shapes from the kit into `<root>/films/<id>`. Returns the files written, relative to the film folder. */
+/** Copies `templates/film` and one of its shapes from the kit into `<root>/films/<id>`. What the start of the film left there, the answered brief and
+ * the fonts of the exploration, is kept. Returns the files written, relative to the film folder. */
 export const newFilm = ({root, kit = ROOT, ...choice}) => {
   const t = tokens(choice);
   const from = path.join(kit, 'templates', 'film');
   const to = path.join(root, 'films', t.ID);
   if (!fs.existsSync(from)) throw new Error('templates/film is missing from this checkout.');
-  if (fs.existsSync(to)) throw new Error(`films/${t.ID} already exists. Pick another name, or delete that folder first.`);
+  if (fs.existsSync(path.join(to, 'index.ts'))) throw new Error(`films/${t.ID} already exists. Pick another name, or delete that folder first.`);
   const written = [];
   const copy = (base, dir, skip) => {
     for (const e of fs.readdirSync(path.join(base, dir), {withFileTypes: true})) {
       if (skip?.has(e.name)) continue;
       const p = path.join(dir, e.name);
+      if (p === 'brief.md' && fs.existsSync(path.join(to, p))) continue;
       if (e.isDirectory()) {
         copy(base, p);
         continue;
@@ -131,6 +135,8 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
       written.push(p.split(path.sep).join('/'));
     }
   };
+  const fontsFile = path.join(to, 'fonts.json');
+  const chosen = fs.existsSync(fontsFile) ? readJson(fontsFile).fonts : {};
   fs.mkdirSync(to, {recursive: true});
   copy(from, '', APART);
   copy(path.join(from, 'shapes', choice.shape), '');
@@ -141,6 +147,8 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
   for (const f of Object.values(readJson(path.join(to, 'fonts.json')).fonts)) {
     for (const name of [...f.files.map((x) => x.file), `${f.id}-LICENSE.txt`]) fs.copyFileSync(path.join(starter, name), path.join(fonts, name));
   }
+  // the fonts of the exploration stay, and one called `voice`, `worker` or `detail` takes the placeholder's place
+  if (Object.keys(chosen).length) fs.writeFileSync(fontsFile, `${JSON.stringify({fonts: {...readJson(fontsFile).fonts, ...chosen}}, null, 2)}\n`);
   // and so do the letters that stretch
   fs.copyFileSync(path.join(starter, 'letters.json'), path.join(to, 'letters.json'));
   fs.copyFileSync(path.join(starter, 'anybody-LICENSE.txt'), path.join(fonts, 'anybody-LICENSE.txt'));
@@ -158,15 +166,18 @@ Put the real product in: everything to replace is in films/<id>/product.tsx, mar
 
 --shape   what the product is, and so how the film opens, what order it goes in and what it stands on:
 ${Object.entries(SHAPES).map(([k, s]) => `            ${k.padEnd(8)}${s.for}: ${Object.keys(s.least).join(', ')}`).join('\n')}
+It works only after the start: npm run ask, then npm run explore, then a direction somebody picked (docs/start.md).
+
 --bpm     120 or 150. Left out, it is the shape's own.
 --bars    the length: ${barsFor(120).join(' to ')} at 120 BPM (2 s each), ${barsFor(150).join(' to ')} at 150 BPM (1.6 s each). Left out, 26 to 29 s.
 `,
     {name: {type: 'string'}, shape: {type: 'string'}, bpm: {type: 'string'}, bars: {type: 'string'}},
   );
   if (!positionals[0]) die('Name the film: npm run new -- <id> --shape screen --name "Product"');
+  needStart(positionals[0], {fresh: true});
   try {
     const files = newFilm({root: ROOT, id: positionals[0], name: o.name, shape: o.shape, bpm: o.bpm && Number(o.bpm), bars: o.bars && Number(o.bars)});
-    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}, then replace what is marked PLACEHOLDER in ${rel(path.join(ROOT, 'films', positionals[0], 'product.tsx'))}. npm run studio shows the film as it is.`);
+    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: finish ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}, then replace what is marked PLACEHOLDER in ${rel(path.join(ROOT, 'films', positionals[0], 'product.tsx'))}. npm run studio shows the film as it is.`);
   } catch (e) {
     die(e.message);
   }

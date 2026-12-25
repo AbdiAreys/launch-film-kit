@@ -3,7 +3,7 @@ import {Composition, Folder, Freeze, Still, continueRender, delayRender, useCurr
 import {FPS} from './engine/grid';
 import {RateContext} from './engine/assets';
 import type {FilmModule} from './engine/film';
-import type {Sketch} from './engine/sketch';
+import type {Board, Sketch} from './engine/sketch';
 import {SketchFrame} from './engine/sketch';
 import {WORDS_TAG, readWords} from './engine/words';
 
@@ -29,6 +29,10 @@ const sketchSets = foundSketches.keys().map((k) => {
     })),
   };
 });
+
+// Every films/<name>/explore/boards/index.ts becomes one composition per board of the brand exploration: <name>-board-A-key.
+const foundBoards = require.context('../films', true, /^\.\/[^/]+\/explore\/boards\/index\.ts$/);
+const boardSets = foundBoards.keys().map((k) => ({film: k.split('/')[1], boards: foundBoards(k).default as Board[]}));
 
 /** The film at 60 fps, natively (no frame blending, no interpolation): frame k shows the 30 fps time k / 2, so every cut
  * lands on an even frame. Freeze hands the half-frame time to the whole film (springs and ramps take it as it is,
@@ -109,6 +113,13 @@ export const Root: React.FC = () => (
             component={s.component}
             defaultProps={{label: '', struck: ''}}
           />
+        ))}
+      </Folder>
+    ))}
+    {boardSets.map((set) => (
+      <Folder key={`board-${set.film}`} name={`${set.film}-explore`}>
+        {set.boards.map((b) => (
+          <Composition key={b.id} id={safeId(`${set.film}-board-${b.id}`)} component={b.component} durationInFrames={b.frames ?? 1} fps={FPS} width={1920} height={1080} />
         ))}
       </Folder>
     ))}
