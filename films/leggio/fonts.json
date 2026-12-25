@@ -1,0 +1,42 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "An orchestra is a room full of instruments, and this is a plain sans that leaves the notes to do the singing.",
+      "family": "Hanken Grotesk",
+      "kind": "grotesk",
+      "id": "hanken-grotesk",
+      "package": "@fontsource-variable/hanken-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1,
+      "descent": 0.303,
+      "files": [
+        {
+          "file": "hanken-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "100 900",
+          "sha256": "e9201eddf1d41d0b62253295d869ce3cf65768f7102b797f02c7f8c876b4a9d5"
+        }
+      ]
+    },
+    "hand": {
+      "why": "The conductor's own pencil, once, for one word.",
+      "family": "Covered By Your Grace",
+      "kind": "handwriting",
+      "id": "covered-by-your-grace",
+      "package": "@fontsource/covered-by-your-grace",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.9717,
+      "descent": 0.375,
+      "files": [
+        {
+          "file": "covered-by-your-grace-latin-400-normal.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "d2e1a521cf22027d0bb0651f2e6fff548320c18482dd8d52bc4e785563136050"
+        }
+      ]
+    }
+  }
+}
