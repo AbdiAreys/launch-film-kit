@@ -1,0 +1,23 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Open, round counters: in this film the letters are holes that the sun comes through, and a narrow one would let too little light in.",
+      "family": "Red Hat Display",
+      "kind": "geometric",
+      "id": "red-hat-display",
+      "package": "@fontsource-variable/red-hat-display",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.018,
+      "descent": 0.305,
+      "files": [
+        {
+          "file": "red-hat-display-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "300 900",
+          "sha256": "f7a7830b81e351f89b91f0201de71c8d937e25df5a3e31ecca9b4ee877abedb7"
+        }
+      ]
+    }
+  }
+}
