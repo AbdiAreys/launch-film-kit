@@ -24,7 +24,7 @@ const hourName = (h: number) => (h === 12 ? 'Noon' : h < 12 ? `${h} am` : `${h -
 const Page: React.FC<{f: number}> = ({f}) => {
   const there = P.printAt(f);
   const back = P.backAt(f);
-  const hero = P.GUTTER + 3 * P.DAY;
+  const hero = P.GUTTER + P.HERO_DAY * P.DAY;
   return (
     <>
       <div style={{opacity: there}}>
@@ -35,7 +35,7 @@ const Page: React.FC<{f: number}> = ({f}) => {
         ))}
         {Array.from({length: 10}, (_, i) => 9 + i).map((h) => (
           <React.Fragment key={h}>
-            <div style={text(19, h === 12 ? 700 : 500, {right: `calc(100% - ${P.GUTTER - 18}px)`, top: P.yOf(h) - 10, opacity: h === 12 ? 1 : 0.72})}>{hourName(h)}</div>
+            <div style={text(22, h === 12 ? 700 : 500, {right: `calc(100% - ${P.GUTTER - 18}px)`, top: P.yOf(h) - 11, opacity: h === 12 ? 1 : 0.72})}>{hourName(h)}</div>
             {h === 12 ? null : <div style={{position: 'absolute', left: P.GUTTER, top: P.yOf(h) - 0.75, width: 5 * P.DAY, height: 1.5, background: C.ink, opacity: 0.2}} />}
           </React.Fragment>
         ))}
@@ -48,17 +48,17 @@ const Page: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-const Face: React.FC<{m: P.Standing}> = ({m}) => (
+const Face: React.FC<{m: P.Standing; near: number}> = ({m, near}) => (
   <div style={{position: 'absolute', inset: 0, opacity: m.words}}>
-    <div style={text(21, 600, {left: 15, top: 11})}>{m.title}</div>
-    <div style={text(17, 500, {right: 15, top: 13, opacity: 0.75})}>{m.long === 1 ? '1 hour' : '30 min'}</div>
+    <div style={text(25, 600, {left: 15, top: 9})}>{m.title}</div>
+    <div style={text(17, 500, {right: 15, top: 13, opacity: 0.75 * (m.hero ? 1 : near)})}>{m.long === 1 ? '1 hour' : '30 min'}</div>
   </div>
 );
 
 const things = (f: number): Thing[] => [
   ...P.meetingsAt(f).filter((m) => m.flat < 1).map((m): Thing => ({
     id: m.id, shape: slab(...m.box, m.r), box: m.box, tall: m.tall, flat: m.flat, top: m.hero ? C.sun : C.card, side: m.hero ? C.sunSide : C.cardSide,
-    face: m.words > 0 ? <Face m={m} /> : undefined,
+    face: m.words > 0 ? <Face m={m} near={P.nearAt(f)} /> : undefined,
   })),
   ...(P.keyFlat(f) < 1 ? [{
     id: 'key', shape: slab(...P.KEY_BOX, 18), box: P.KEY_BOX, tall: P.keyTall(f), flat: P.keyFlat(f), top: C.sun, side: C.sunSide,
