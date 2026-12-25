@@ -7,7 +7,7 @@ import {briefField} from './check-rules.mjs';
 import {contactSheet} from './media.mjs';
 import {esc} from '../direct/sheet.mjs';
 import {BOARDS, SAYS, nextStep, startOf} from '../start/start.mjs';
-import {boardIndex, boardProblemsOf, starterOf, starters} from '../start/boards.mjs';
+import {boardIndex, boardProblemsOf, brokenBoards, starterOf, starters} from '../start/boards.mjs';
 
 const {values: o, positionals: [film]} = cli(
   `
@@ -86,7 +86,7 @@ if (o.pick) {
   process.exit(0);
 }
 
-const weak = boardProblemsOf(film, directions);
+const weak = [...(await brokenBoards(film)), ...boardProblemsOf(film, directions)];
 if (weak.length) die(`The boards of ${film} are not ready to draw:\n${weak.map((p) => `  - ${p}`).join('\n')}\nOpen two examples and see how theirs are made (npm run examples). A line that breaks one of these for a reason ends with "// on purpose: the reason".`);
 if (o.read) {
   console.log(`${film}: nothing in the code of the boards gives them away. Now look at the pictures.`);

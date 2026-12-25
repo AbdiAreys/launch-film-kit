@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {test} from 'node:test';
 import {ROOT} from '../tools/cli/lib.mjs';
-import {boardIndex, boardProblems, signs, starterOf, starters, tasteOf, tastes} from '../tools/start/boards.mjs';
+import {brokenCode, boardIndex, boardProblems, signs, starterOf, starters, tasteOf, tastes} from '../tools/start/boards.mjs';
 
 const dir = (id, Taste = 'Tin: my own') => ({id, name: id, says: {Taste}});
 const good = `import {Ribbon} from '../../../../src/engine/Ribbon';\nimport {F} from '../../theme';\nimport {easeOut} from '../../../../src/engine/motion';\nexport const Key = () => <Ribbon />;`;
@@ -55,4 +55,10 @@ test('a starter scene is a whole board file, belongs to a taste, and has to be m
   }
   assert.match(boardProblems({'A.tsx': `${good}\nconst SAY = 'Hello'; // PLACEHOLDER`}, [dir('A')]).join(), /A still shows 1 thing from the starter scene/);
   assert.match(boardIndex(['A', 'C']), /import \* as C from '.\/C';[\s\S]*C-move', component: C.Move, frames: C.frames/);
+});
+
+test('code that cannot be read is named with its file and line', async (t) => {
+  if (!(await import('typescript').then(() => true, () => false))) return t.skip('TypeScript is not installed');
+  assert.deepEqual(await brokenCode({'A.tsx': 'export const Key = () => <svg><path d="M0 0" /></svg>;', 'read.md': '(('}), []);
+  assert.match((await brokenCode({'B.tsx': 'const a = 1;\nconst b = f(1, [2);'})).join(), /^B\.tsx:2 is not valid code: /);
 });

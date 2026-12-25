@@ -89,9 +89,27 @@ ${ids.map((id) => `  {id: '${id}-key', component: ${id}.Key}, {id: '${id}-use', 
 ] satisfies Board[];
 `;
 
+/** Where the code of a file cannot be read at all, by TypeScript when it is installed: one line each. */
+export const brokenCode = async (files) => {
+  const ts = await import('typescript').then((m) => m.default, () => null);
+  if (!ts) return [];
+  return Object.entries(files)
+    .filter(([name]) => /\.tsx?$/.test(name))
+    .flatMap(([name, text]) => {
+      const source = ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true, name.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+      return source.parseDiagnostics.slice(0, 3).map((d) => `${name}:${source.getLineAndCharacterOfPosition(d.start).line + 1} is not valid code: ${ts.flattenDiagnosticMessageText(d.messageText, ' ')}`);
+    });
+};
+
+const filesOf = (film, root) => {
+  const dir = path.join(root, 'films', film, 'explore', 'boards');
+  if (!fs.existsSync(dir)) return {};
+  return Object.fromEntries(fs.readdirSync(dir).map((f) => [f, fs.statSync(path.join(dir, f)).isFile() ? fs.readFileSync(path.join(dir, f), 'utf8') : '']));
+};
+export const brokenBoards = (film, root = ROOT) => brokenCode(filesOf(film, root));
+
 /** The same, from the disk. */
 export const boardProblemsOf = (film, directions, root = ROOT) => {
-  const dir = path.join(root, 'films', film, 'explore', 'boards');
-  if (!fs.existsSync(dir)) return [];
-  return boardProblems(Object.fromEntries(fs.readdirSync(dir).map((f) => [f, fs.statSync(path.join(dir, f)).isFile() ? fs.readFileSync(path.join(dir, f), 'utf8') : ''])), directions, tastes(root));
+  const files = filesOf(film, root);
+  return Object.keys(files).length ? boardProblems(files, directions, tastes(root)) : [];
 };
