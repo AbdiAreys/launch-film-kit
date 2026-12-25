@@ -8,6 +8,8 @@ tighter, not better: the kit's own rules once produced three full-screen number 
 asked for. It is dug out of the product, sketched as many pictures, and picked by a person, while the obvious film is
 written down on purpose and struck.
 
+**It feeds the exploration and does not replace it.** The ideas that survive here become the three directions in [`EXPLORE.md`](start.md#3-explore), and the person picks there.
+
 `npm run direct -- <film>` shows where a film stands and the next step. Everything lives in `films/<film>/direction/`.
 
 | Stage | File | Done when | Checked by |

@@ -121,7 +121,8 @@ export const capture = (cmd, args, opts = {}) => {
 
 /** Runs a program with its output going straight to the terminal. Stops with a plain sentence when it is not installed. */
 export const run = (cmd, args, opts = {}) => {
-  const r = spawnSync(cmd, args, {stdio: 'inherit', windowsHide: true, ...opts});
+  // ffmpeg reads the keyboard while it works, and in a script it then eats the commands that follow it
+  const r = spawnSync(cmd, cmd === 'ffmpeg' ? ['-nostdin', ...args] : args, {stdio: 'inherit', windowsHide: true, ...opts});
   if (r.error?.code === 'ENOENT') return die(`${path.basename(cmd)} is not installed or not on your PATH.`);
   if (r.error) return die(`Could not run ${path.basename(cmd)}: ${r.error.message}`);
   return r.status ?? 1;
