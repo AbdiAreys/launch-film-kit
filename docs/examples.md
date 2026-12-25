@@ -17,15 +17,16 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 
 ## Greylag
 
-A small iron for the one good shirt in a suitcase. **practical**, no named taste, 16 seconds. [Source](../films/greylag).
+A small iron for the one good shirt in a suitcase. **practical**, no named taste, 14 seconds. [Source](../films/greylag).
 
 **Take from it**
 
-- The words are made of the product's problem and get well with it: a stripe of the shirt turns into writing, and it can only be read easily where the iron has been (cloth.ts and ROWS in place.ts, frames 36 to 176)
-- Before and after share one frame, and the product is the line between them. The change happens under the sole, so nobody sees a switch (creasedAt in place.ts, frames 60 to 182)
+- The words are made of the product's problem and get well with it: a stripe of the shirt turns into writing, and it can only be read easily where the iron has been (cloth.ts and ROWS in place.ts, frames 0 to 176)
+- Before and after share one frame, and the product is the line between them. The change happens under the sole, so nobody sees a switch (creasedAt in place.ts, frames 45 to 182)
 - The place is measured in millimetres. A shirt button is 11 across and the iron 150 long, so the size is right in every shot without tuning, and the camera is one view with a turn in it (viewAt in place.ts, frames 204 to 244)
-- A drawn object belongs because it obeys the scene: one light from the top left for cloth, enamel and cork, a shadow that goes further away when the iron is lifted, steam from under its edge (Iron.tsx, frames 348 to 405)
-- The name is found, not shown: the product does its job once more, on the label in the collar, and moves away from it (Label in Shirt.tsx, frames 369 to 405). The turns of the iron fall on the beats of the tune (whole.turn in timing.ts)
+- A drawn object belongs because it obeys the scene: one light from the top left for cloth, enamel and cork, a shadow that goes further away when the iron is lifted, steam from under its edge (Iron.tsx, frames 317 to 375)
+- The name is found, not shown: the product does its job once more, on the label in the collar, and moves away from it (Label in Shirt.tsx, frames 339 to 375). The turns of the iron fall on the beats of the tune (whole.turn in timing.ts)
+- Crumpled cotton is a net of long ridges that meet in points, not noise, and the stripes move with its height and never with its slope: that bends a letter and cannot tear it (crumple in cloth.ts, frames 5 to 60)
 
 **Its own, never yours:** stripes that turn into writing, and a name on a label in a collar; the striped shirt with a white collar on a pink towel; the grey iron with an orange nose, and the goose in its name.
 

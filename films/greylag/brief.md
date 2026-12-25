@@ -24,7 +24,7 @@ An example for the kit, about a product that does not exist. Nobody was asked an
 
 ## The person and the moment
 
-Somebody has arrived. The one good shirt has been in a suitcase for nine hours, and it is needed now. There is a table, a towel and a small iron.
+Somebody has arrived. The one good shirt has been rolled up in a suitcase for nine hours, and it is needed now. There is a table, a towel and a small iron.
 
 ## Claims allowed on screen
 
@@ -40,7 +40,7 @@ A crumpled stripe becomes a sentence, the sentence becomes a straight line, the 
 
 ## The join plan
 
-- **land to first:** the iron stays, first a nose at the edge of the frame, then the thing we follow.
+- **land to first:** the shirt rolls out over the towel and brings the words with it. Before the roll has left the frame the nose is on its way in, and from there we follow it.
 - **first to second:** the iron stays. It has read one line and goes back along the next.
 - **second to whole:** the shirt stays and turns upright. It was a page to read, and now it is something to wear.
-- **whole to collar:** the finished shirt stays, and the one place that is still creased is the label.
+- **whole to collar:** the finished shirt stays, and the iron goes straight from the last stroke to the one place that is still creased: the label.

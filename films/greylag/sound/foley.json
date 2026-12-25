@@ -6,6 +6,9 @@
    {"make": "felt", "note": "F", "size": 0.8},
    {"make": "paper", "seconds": 0.4, "flutter": 14, "bright": 0.25, "gain": -3},
    {"make": "wind", "seconds": 0.4, "low": 120, "high": 1500, "peak": 0.25, "gain": -4}]},
+  "unroll": {"variants": 1, "layers": [
+   {"make": "wind", "seconds": 0.95, "low": 160, "high": 1900, "peak": 0.55},
+   {"make": "paper", "seconds": 0.9, "flutter": 11, "bright": 0.2, "gain": -5}]},
   "glide": {"variants": 3, "layers": [
    {"make": "wind", "seconds": 1.1, "low": 300, "high": 2400, "peak": 0.45},
    {"make": "paper", "seconds": 0.9, "flutter": 0, "bright": 0.2, "gain": -8}]},
