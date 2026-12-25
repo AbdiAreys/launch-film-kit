@@ -32,21 +32,23 @@ export const BACK = 'Back to work at 4:40';
 /** Day, first hour, hours, what it is, and how tall it stands: how much of the day it takes with it. */
 type Meeting = {day: number; at: number; long: number; title: string; tall: number};
 export const HERO = 'Quick sync';
+/** Its day: the second. The first sentence begins up on the left, and from here the eye has a third less way to go to it than from Thursday. */
+export const HERO_DAY = 1;
 export const WEEK: readonly Meeting[] = [
-  {day: 0, at: 9.5, long: 0.5, title: 'Stand-up', tall: 66},
-  {day: 0, at: 11, long: 1, title: 'Roadmap', tall: 24},
-  {day: 0, at: 14, long: 0.5, title: 'Check-in', tall: 40},
-  {day: 0, at: 16, long: 0.5, title: 'Vendor call', tall: 46},
-  {day: 1, at: 10, long: 0.5, title: 'Hiring chat', tall: 74},
-  {day: 1, at: 12, long: 1, title: 'Design review', tall: 22},
+  {day: 0, at: 9.5, long: 0.5, title: 'Stand-up', tall: 42},
+  {day: 0, at: 11.5, long: 0.5, title: 'One to one', tall: 56},
+  {day: 0, at: 15, long: 1, title: 'Planning', tall: 60},
+  {day: 1, at: 10, long: 0.5, title: 'Budget', tall: 50},
+  {day: HERO_DAY, at: 14, long: 0.5, title: HERO, tall: 75},
   {day: 2, at: 9.5, long: 0.5, title: 'Stand-up', tall: 42},
-  {day: 2, at: 11.5, long: 0.5, title: 'One to one', tall: 56},
-  {day: 2, at: 15, long: 1, title: 'Planning', tall: 60},
-  {day: 3, at: 10, long: 0.5, title: 'Budget', tall: 50},
-  {day: 3, at: 14, long: 0.5, title: HERO, tall: 75},
-  {day: 4, at: 9.5, long: 0.5, title: 'Stand-up', tall: 42},
-  {day: 4, at: 12, long: 0.5, title: 'Demo', tall: 66},
-  {day: 4, at: 15.5, long: 0.5, title: 'Retro', tall: 54},
+  {day: 2, at: 12, long: 0.5, title: 'Demo', tall: 66},
+  {day: 2, at: 15.5, long: 0.5, title: 'Retro', tall: 54},
+  {day: 3, at: 9.5, long: 0.5, title: 'Stand-up', tall: 66},
+  {day: 3, at: 11, long: 1, title: 'Roadmap', tall: 24},
+  {day: 3, at: 14, long: 0.5, title: 'Check-in', tall: 40},
+  {day: 3, at: 16, long: 0.5, title: 'Vendor call', tall: 46},
+  {day: 4, at: 10, long: 0.5, title: 'Hiring chat', tall: 74},
+  {day: 4, at: 12, long: 1, title: 'Design review', tall: 22},
 ];
 /** Where the shadow of the yellow meeting ends when the sun is where the first shot leaves it: 2:30 and 75 x 2.6 px, which is 4:40. */
 export const LATE = 2.6;
@@ -70,12 +72,14 @@ export const shadeAt = (f: number) => blend(C.shadeNoon, C.shadeEvening, latenes
 /** Where the word "noon" stands from the moment it is sharp until the film ends, and how large. The sentence, the mark and the camera are laid out from it. */
 export const NOON = {x: 1290, y: 913, size: 184, tracking: -4};
 export const LIFT = 0.35;
+/** The middle of the yellow meeting's day: where the first shot looks. */
+const CLOSE = GUTTER + (HERO_DAY + 0.5) * DAY;
 export const viewAt = (f: number): View => {
   const k = (keys: [number, number, ((t: number) => number)?][]) => keyed(f, keys);
   const [a, b, c, d] = [W.pull, W.reads, W.climb, W.sink];
   const zoom = Math.exp(k([[W.fall - 12, Math.log(3.3)], [W.touch, Math.log(2.9), ease.arrive], [a, Math.log(2.9)], [b, Math.log(0.86), ease.inOut], [c, Math.log(0.86)], [W.lands, Math.log(0.92), ease.inOut], [d, Math.log(0.92)], [W.name, Math.log(1.24), ease.inOut]]));
   return {
-    x: k([[W.touch, 1495], [a, 1495], [b, 1040, ease.inOut], [c, 1040], [W.lands, 1100, ease.inOut], [d, 1100], [W.name, NOON.x + 174, ease.inOut]]),
+    x: k([[W.touch, CLOSE], [a, CLOSE], [b, 1040, ease.inOut], [c, 1040], [W.lands, 1100, ease.inOut], [d, 1100], [W.name, NOON.x + 174, ease.inOut]]),
     y: k([[W.fall - 12, 975], [W.touch, 1015, ease.arrive], [a, 1015], [b, 582, ease.inOut], [c, 582], [W.lands, 740, ease.inOut], [d, 740], [W.name, NOON.y - 12, ease.inOut]]),
     zoom, lift: LIFT,
   };
@@ -86,7 +90,7 @@ export const MARK: [number, number, number, number] = [NOON.x - 417, NOON.y - 13
 export const meetingsAt = (f: number): Standing[] =>
   WEEK.map((m, i) => {
     const hero = m.title === HERO;
-    const nth = Math.abs(m.day - 3) + (m.day + i) % 3;
+    const nth = Math.abs(m.day - HERO_DAY) + (m.day + i) % 3;
     const go = ramp(f, W.gather + nth, W.gather + nth + 26, ease.inOut);
     const box: [number, number, number, number] = [GUTTER + m.day * DAY + 14, yOf(lerp(m.at, closed[i], go)) + 1.5, DAY - 28, m.long * HOUR - 3];
     // down first, and only then into the colour of the page: a thing that is nearly flat and nearly gone leaves its outline behind
@@ -141,5 +145,7 @@ export const pointerAt = (f: number) => {
 };
 /** The line the shadow of the yellow meeting reaches, and the words under it: they are there while it is true. */
 export const backAt = (f: number) => ramp(f, W.touch - 7, W.touch + 5, ease.out) * (1 - ramp(f, W.pull + 2, W.pull + 9, ease.linear));
+/** How long the other meetings are is printed on them only while the camera is close. From afar it would be 9 pixels high and in nobody's way but the eye's. */
+export const nearAt = (f: number) => 1 - ramp(f, W.pull + 4, W.reads - 12, ease.linear);
 /** What is printed on the page leaves as the page becomes the ground of the name. The noon line stays. */
 export const printAt = (f: number) => 1 - ramp(f, W.sink + 2, W.sink + 18, ease.inOut);

@@ -66,6 +66,20 @@ Two states and the way between them. `blend` and `lateness` in `sun.ts` do it fr
   a larger sun they are hard work on a phone.
 - **Keep a word when the rest goes.** The next line, or the name, can grow from one that is already lying there. It costs nothing and there is no empty page between them.
 
+## Where things stand
+
+Measured in the thirteen films this look comes from, 679 seconds of them. Shares are of the frame's width or height.
+
+- **The shade is a weight, and it can answer.** A shadow is the darkest and often the largest thing here. Let the sun throw it into the half that would be bare: the thing stands high and to one side, its shade falls down and across. If one half of the frame has nothing in it for a
+  second, turn the sun or move the thing. In the best films a heavy side went unanswered for 4% of the time, in the weakest for 13%.
+- **About half is empty, and the empty part is lit.** The best films leave 0.45 bare with a thing in the picture, the weakest 0.75. Only words that stand alone, and the one noon frame that is the reward, may have more.
+- **Words have two seats:** the middle, or a left edge at 0.06 to 0.20 with the thing beginning after 0.36. First sentences never begin on the right. Capitals of a claim are 0.055 to 0.09 of the height, with 10 to 27 letters in a line, and light through a wall needs the upper end of that.
+- **The place is free first.** The page under a sentence has been bare, or evenly in shade, since before the sentence came. A meeting, a line of the table or a second shadow that crosses the letters is in the wrong place, not the letters.
+- **Know where the eye is when the camera draws back.** It is on the one thing in the signal colour. Put that thing within half a frame of the first word, or let something cross from one to the other.
+- **The screen takes the sun, not the other way round.** Its rows are slabs of one height for each meaning, its cards take the page's colour a step lighter, its shade is the sun's, its lines are the ink at a fifth. Letters somebody should read have capitals of 0.02 or more. The rest is
+  texture: leave half of it out, and print the lengths, dates and prices only while the camera is close.
+- **What stays as the product has it:** the order of the rows, the names, the arithmetic, and what a state means.
+
 ## Motion
 
 - **Move the sun, not the thing.** Most of what happens in this look is one light moving, and twenty shadows answering at once.

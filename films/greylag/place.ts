@@ -26,8 +26,8 @@ export const viewAt = (f: number): View => {
   const [c, d] = [collar.from + collar.events.lift + 4, collar.from + collar.events.rest];
   const go = (keys: [number, number, ((t: number) => number)?][]) => keyed(f, keys);
   return {
-    x: go([[land.from - 6, 78], [first.from, 90, ease.arrive], [a, 90], [b, 0, ease.inOut], [c, 0], [d, 60, ease.inOut]]),
-    y: go([[land.from - 6, 330], [first.from, 300, ease.arrive], [a, 300], [b, 112, ease.inOut], [c, 112], [d, -56, ease.inOut]]),
+    x: go([[land.from - 6, 78], [first.from, 90, ease.arrive], [a, 90], [b, 0, ease.inOut], [c, 0], [d, 70, ease.inOut]]),
+    y: go([[land.from - 6, 330], [first.from, 300, ease.arrive], [a, 300], [b, 112, ease.inOut], [c, 112], [d, -48, ease.inOut]]),
     z: Math.exp(go([[land.from - 6, Math.log(7.6)], [first.from, Math.log(5.4), ease.arrive], [a, Math.log(5.4)], [b, Math.log(3.4), ease.inOut], [c, Math.log(3.4)], [d, Math.log(6.1), ease.inOut]])),
     r: go([[a, QUARTER], [b, 0, ease.inOut]]),
   };
@@ -61,8 +61,8 @@ const last = PASSES[PASSES.length - 1];
 const noseIn = (p: Pass, f: number) => lerp(p.y0, p.y1, ramp(f, p.a, p.b, ease.inOut));
 
 /** Where the iron rests: on its cork, beside the collar. */
-export const REST = {x: 170, y: -140};
-export const CORK = {x: 170, y: -66, r: 82};
+export const REST = {x: 172, y: -132};
+export const CORK = {x: 172, y: -58, r: 82};
 /** Nose of the iron, how far it is off the cloth (0 to 1), and whether it is pushing steam. */
 export const ironAt = (f: number) => {
   const [up, down, off, rest] = [collar.from + collar.events.lift, collar.from + collar.events.press, collar.from + collar.events.off, collar.from + collar.events.rest];
