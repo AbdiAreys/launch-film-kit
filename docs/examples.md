@@ -11,7 +11,22 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 
 | | For | Direction | Taste | Kind |
 | --- | --- | --- | --- | --- |
+| [Farsill](#farsill) | A service that plays live sound from far-away places, to fall asleep to. | surreal, tech | collage | service |
 | [Hourfold](#hourfold) | An app that finds a meeting time across time zones. | motion | none | app |
+
+## Farsill
+
+A service that plays live sound from far-away places, to fall asleep to. **surreal, tech**, taste collage, 20 seconds. [Source](../films/farsill).
+
+**Take from it**
+
+- The interface is made of what the scene already has: the panes of a painted window are the choices and the board between them is the status line. The bars were measured once and everything is placed on them (room.ts, Window.tsx, frames 120 to 205)
+- One impossible rule, kept to the end: what the product plays fills the room. Each press in the window changes the floor, so every surreal picture is the product doing its job (Floor.tsx, frames 204 to 244 and 390 to 430)
+- Things change where nobody is looking, or by their own shape: the storm comes in behind the camera's draw back, and it leaves through its own eye (Floor.tsx, `mask`)
+- Footage needs no bending when it was taken at the angle at which we see a floor: a sea from the beach and a hurricane from orbit both lie in a room as they are, each in its own clean colour (Floor.tsx, frames 46 and 260)
+- The last picture was there all along: the same wall, on the same pixels, and only the camera goes back. The hole in the music comes first (camera.ts, sound/score.json, frames 390 to 540)
+
+**Its own, never yours:** the painted room with a window as the interface; a sea or a storm for a floor; the wall that stands alone on the Moon with the Earth in its window; "Or to nothing at all".
 
 ## Hourfold
 
