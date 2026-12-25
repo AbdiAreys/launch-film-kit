@@ -3,7 +3,7 @@
 A launch film is made out of the product. So before any shot, gather what the product already has: its real screens, the one control people touch, what they make with it, its mark, its letters, its
 colours. Put it in `films/<film>/kit/` with a `KIT.md` (`npm run ask` makes the page), use it to draw [the three directions](start.md#3-explore), and after the pick fill `product.tsx` from it. An hour or two is enough when there is a site to read.
 
-**Nothing in it is invented to look at.** No mascot, no creature, no little scene with people in it. A drawn character goes in a film only when the brand already has that character, drawn its way. A film
+**Nothing in it is invented to look at.** The one exception is a product with no screen or thing to show yet: then you design its two to four key screens and mark them as assumed ([how](01-intake.md#5-if-the-owner-is-away)). No mascot, no creature, no little scene with people in it. A drawn character goes in a film only when the brand already has that character, drawn its way. A film
 that invents one is about the drawing, and the owner of the product does not recognise their own company.
 
 ## What goes in it

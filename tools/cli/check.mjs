@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
 import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, faceFindings, effectFindings, fontFindings, letterFindings, missingComponents, mixFindings, oneWorld, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {signFindings} from '../start/boards.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
@@ -139,6 +140,7 @@ if (fs.existsSync(bannedFile)) add(bannedFindings(sources, parseBanned(fs.readFi
 
 // effects from @remotion/effects that imitate a material or weather
 add(effectFindings(sources));
+add(signFindings(sources));
 
 // pictures
 if (o.picture) {
