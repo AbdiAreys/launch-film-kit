@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `npm run explore` and `npm run check -- <film> --picture` name two lines that run into each other, a line that fills its button or card to the side, and a heading whose feet are covered.
+- The [examples](docs/examples.md) have their pictures and a small copy of each film.
 - `npm run check -- <film> --picture` says when the last line of a film arrives too late to be read before it stops, and `npm run footage -- get ... --faster 8` takes a stretch as a time-lapse.
 - [Balance](docs/balance.md): where the thing stands, where the words sit, what stays empty and where the eye is, from 2,500 arrangements in 68 launch films. Every direction now says what is heavy and what answers it, `npm run explore` reads the place of the words off the boards, and `npm run check -- <film> --picture` names words that are too small, stuck to the side, always in the middle or a long way from the last.
 - [Leggio](films/leggio/brief.md), an example film for software: an invented tool that keeps the parts of an orchestra the same. Its interface is the sheet music itself, so eight cut bars fold out of every part, the parts sort into a score, and the score leaves for 29 music stands. All drawn in code, notes included.

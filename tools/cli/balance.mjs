@@ -10,6 +10,21 @@ const whole = (w) => w.box[0] > -6 && w.box[2] < W + 6 && w.box[1] > -6 && w.box
 /** The line somebody reads first: the largest one that is all there. */
 export const main = (words) => words.filter(whole).reduce((a, b) => (!a || b.cap > a.cap ? b : a), null);
 
+/** Two lines of one row that run into each other: [left, right]. Words and letters that were set apart to move are one line, so both have to be
+ * lines of their own: of another size, or of more than one word. Two that stand on top of each other are a swap on its way. */
+export const collisions = (words) => {
+  const own = (a, b) => Math.abs(a.cap - b.cap) >= 0.08 * Math.max(a.cap, b.cap) || (/\S\s\S/.test(a.text) && /\S\s\S/.test(b.text));
+  const out = [];
+  for (const a of words) for (const b of words) {
+    if (a === b || a.text === b.text || a.box[0] >= b.box[0] || Math.min(a.cap, b.cap) < 0.02 * H || !own(a, b)) continue;
+    const row = Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1]);
+    if (row < 0.6 * Math.min(a.box[3] - a.box[1], b.box[3] - b.box[1])) continue;
+    const gap = b.box[0] - a.box[2];
+    if (gap < 0.2 * Math.min(a.cap, b.cap) && -gap < 0.3 * Math.min(a.box[2] - a.box[0], b.box[2] - b.box[0])) out.push([a, b]);
+  }
+  return out;
+};
+
 /** Stretches of readings for which `test` holds, `least` readings or longer: [first, last]. */
 const runs = (reads, test, least) => {
   const out = [];
@@ -66,10 +81,20 @@ export const balanceFindings = (reads) => {
   }
   for (const [text, {f, air}] of edge) warn(`"${text}" stands ${Math.round(air)} px from the side of the frame (frame ${f}). Give it air, or let it run out of the frame on purpose (docs/balance.md).`);
 
+  const met = new Set();
+  for (let i = 2; i < reads.length; i++) for (const [a, b] of collisions(reads[i].words)) {
+    const key = `${a.text}|${b.text}`;
+    if (met.has(key) || ![reads[i - 2], reads[i - 1]].every((r) => collisions(r.words).some(([p, q]) => `${p.text}|${q.text}` === key))) continue;
+    met.add(key);
+    warn(`"${a.text}" runs into "${b.text}" (frame ${reads[i - 2].f}). Give each its own room: a longer column, a shorter word, or a second line.`);
+  }
+
+  const said = (text) => (text.match(/\p{L}{2,}/gu) ?? []).length >= 2;
   const jumps = [];
   for (let i = 1; i < lines.length; i++) {
     const [a, b] = [lines[i - 1], lines[i]];
-    if (a.w.text === b.w.text || b.f - a.f > 20) continue;
+    // two lines somebody reads one after the other: a number that counts or a label in the interface is looked at where it is
+    if (a.w.text === b.w.text || b.f - a.f > 20 || ![a, b].every((x) => said(x.w.text))) continue;
     // the eye leaves the middle of the last line, and has to find the start of the next
     const [x, y] = middle(a.w.box);
     const far = Math.hypot(b.w.box[0] + Math.min(b.w.cap * 3, (b.w.box[2] - b.w.box[0]) / 2) - x, (b.w.box[1] + b.w.box[3]) / 2 - y) / W;
@@ -92,6 +117,7 @@ export const boardFindings = (id, read) => {
     if (air >= 0 && air < 0.025 * W) out.push(`${id}-${board}: "${w.text}" stands ${Math.round(air)} px from the side of the frame.`);
     // the move is caught on its way, so what is cut off or covered there may be right
     if (board !== 'move') for (const x of words.filter((y) => y.cap >= 0.02 * H)) for (const fault of x.faults) out.push(`${id}-${board}: "${x.text}" ${fault}.`);
+    if (board !== 'move') for (const [a, b] of collisions(words)) out.push(`${id}-${board}: "${a.text}" runs into "${b.text}".`);
   }
   if (lead.length === 3 && lead.every(({w}) => inside(middle(w.box)))) out.push(`${id}: the first line is in the middle of all three boards. The middle belongs to the thing: stand the words beside it, on something.`);
   return out;

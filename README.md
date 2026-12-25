@@ -90,6 +90,29 @@ npm run demo -- press
 
 [Hourfold](films/hourfold) is a quieter one, for a scheduling app that does not exist: the sky at each of the 24 hours, cut from 22 photographs. [Watch it](docs/media/hourfold-720p.mp4).
 
+## Thirteen more, each another way
+
+Films for products that do not exist, drawn in code. Click one to watch it. [All of them](docs/examples.md), with what each can teach your film and what it must never lend.
+
+<table>
+<tr>
+<td width="50%"><a href="docs/media/examples/farsill.mp4"><img src="docs/media/examples/farsill.jpg" alt="Six moments of Farsill"></a><br><b>Farsill</b>, surreal: live sound from far away, to fall asleep to</td>
+<td width="50%"><a href="docs/media/examples/eel.mp4"><img src="docs/media/examples/eel.jpg" alt="Six moments of Eel"></a><br><b>Eel</b>, motion: a night train, drawn with one line</td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/media/examples/setdown.mp4"><img src="docs/media/examples/setdown.jpg" alt="Six moments of Setdown"></a><br><b>Setdown</b>, practical: a mat that remembers every part you put down</td>
+<td width="50%"><a href="docs/media/examples/latchet.mp4"><img src="docs/media/examples/latchet.jpg" alt="Six moments of Latchet"></a><br><b>Latchet</b>, tech: a chip in a luggage tag</td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/media/examples/douse.mp4"><img src="docs/media/examples/douse.jpg" alt="Six moments of Douse"></a><br><b>Douse</b>, surreal: a weighted lid for your phone</td>
+<td width="50%"><a href="docs/media/examples/noonward.mp4"><img src="docs/media/examples/noonward.jpg" alt="Six moments of Noonward"></a><br><b>Noonward</b>, motion: a calendar that moves meetings before noon</td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/media/examples/nodalong.mp4"><img src="docs/media/examples/nodalong.jpg" alt="Six moments of Nodalong"></a><br><b>Nodalong</b>, practical: the smoothest way home with a pram</td>
+<td width="50%"><a href="docs/media/examples/leggio.mp4"><img src="docs/media/examples/leggio.jpg" alt="Six moments of Leggio"></a><br><b>Leggio</b>, tech: every part of an orchestra, kept the same</td>
+</tr>
+</table>
+
 ## Try a brief
 
 > Make a 25-second launch film for our uptime monitor. One site goes down at 3:12 in the morning and is back before anybody wakes. Use the real interface.

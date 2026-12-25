@@ -40,7 +40,7 @@ A board without an answer to the second is a thing in the middle of a page.
 
 ## See it
 
-`npm run check -- <film> --picture` reads the words off every tenth frame and names lines that are too small, stuck to the side, always in the middle, or a long way from the last. It does not see letters painted on a canvas, and it does not see the thing. For that:
+`npm run check -- <film> --picture` reads the words off every tenth frame and names lines that are too small, stuck to the side, always in the middle, a long way from the last, run into each other, or fill their button to its edge. It does not see letters painted on a canvas, and it does not see the thing. For that:
 
 - **Squint.** Shrink the frame to 160 px, or blur it. What is left are two or three patches. Which is first? What answers it?
 - **Turn it over.** Mirror the still. A picture that falls to one side shows it at once.

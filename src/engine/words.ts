@@ -47,6 +47,15 @@ const paints = (el: Element, x: number, y: number) => {
   return el instanceof HTMLElement && !clear(s.backgroundColor);
 };
 
+/** Whether a line fills a button or a card to its side: both ends are on it, and `air` px further on one side it has ended. */
+const tight = (x0: number, x1: number, y: number, air: number) => {
+  const under = (x: number) => document.elementsFromPoint(x, y);
+  const on = under((x0 + x1) / 2).find((e) => paints(e, (x0 + x1) / 2, y));
+  if (!on || on instanceof HTMLImageElement || on instanceof HTMLVideoElement || on.getBoundingClientRect().width >= W * 0.98) return false;
+  if (![x0 + 2, x1 - 2].every((x) => under(x).includes(on))) return false;
+  return [x0 - air, x1 + air].some((x) => x > 0 && x < W && !under(x).includes(on));
+};
+
 /** The box round several shapes. */
 const around = (els: Element[]) => {
   const all = els.map((e) => e.getBoundingClientRect()).filter((b) => b.width > 0);
@@ -56,14 +65,15 @@ const around = (els: Element[]) => {
 };
 
 let pen: CanvasRenderingContext2D | null | undefined;
-/** A capital as a part of the box its line stands in. Typefaces differ (0.45 to 0.65), so ask this one. */
-const capOf = (s: CSSStyleDeclaration) => {
+/** A capital, and how far down the letters stand, as parts of the box their line has. Typefaces differ (0.45 to 0.65), so ask this one. */
+const typeOf = (s: CSSStyleDeclaration) => {
+  const usual = {cap: 0.56, foot: 0.78};
   pen ??= document.createElement('canvas').getContext('2d');
-  if (!pen) return 0.56;
+  if (!pen) return usual;
   pen.font = `${s.fontStyle} ${s.fontWeight} 200px ${s.fontFamily}`;
   const m = pen.measureText('H');
   const line = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
-  return line > 0 && m.actualBoundingBoxAscent > 0 ? m.actualBoundingBoxAscent / line : 0.56;
+  return line > 0 && m.actualBoundingBoxAscent > 0 ? {cap: m.actualBoundingBoxAscent / line, foot: m.fontBoundingBoxAscent / line} : usual;
 };
 
 export const readWords = (root: ParentNode = document): Word[] => {
@@ -105,20 +115,27 @@ export const readWords = (root: ParentNode = document): Word[] => {
         if (out) faults.push('spills out of its box');
       }
     }
-    let hidden = 0;
-    const points = [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => [x0 + (x1 - x0) * k, (y0 + y1) / 2]).filter(([x, y]) => x > 0 && x < W && y > 0 && y < H);
-    for (const [x, y] of points) {
-      for (const top of document.elementsFromPoint(x, y)) {
-        if (top === el || el.contains(top) || top.contains(el)) break;
-        if (!drawn && top.textContent?.includes(el.textContent ?? '')) break;
-        if (paints(top, x, y) && seen(top) > 0.6) {
-          hidden += 1;
-          break;
+    const type = drawn ? {cap: 1, foot: 1} : typeOf(style);
+    const cap = Math.round(line * type.cap);
+    // the middle of the letters first, then their feet, or the tails if there are any: a card that comes up to a heading often takes only those
+    const foot = r.bottom - line * (1 - type.foot) + (!drawn && /[gjpqy]/.test(label) ? cap * 0.15 : -2);
+    const across = [0.1, 0.3, 0.5, 0.7, 0.9].map((k) => x0 + (x1 - x0) * k);
+    const covered = (y: number) => {
+      const points = across.filter((x) => x > 0 && x < W && y > 0 && y < H);
+      const hidden = points.filter((x) => {
+        for (const top of document.elementsFromPoint(x, y)) {
+          if (top === el || el.contains(top) || top.contains(el)) return false;
+          if (!drawn && top.textContent?.includes(el.textContent ?? '')) return false;
+          if (paints(top, x, y) && seen(top) > 0.6) return true;
         }
-      }
-    }
-    if (points.length && hidden / points.length >= 0.4) faults.push('is covered by something in front of it');
-    out.push({text: label.trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], cap: Math.round(line * (drawn ? 1 : capOf(style))), faults});
+        return false;
+      });
+      return points.length > 0 && hidden.length / points.length >= 0.4;
+    };
+    if (covered((y0 + y1) / 2)) faults.push('is covered by something in front of it');
+    else if (covered(foot)) faults.push('has the feet of its letters covered by something in front of it');
+    if (!faults.length && !drawn && tight(x0, x1, (y0 + y1) / 2, cap * 0.35)) faults.push('touches the side of what it stands on');
+    out.push({text: label.trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], cap, faults});
   }
   return out;
 };

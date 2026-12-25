@@ -27,7 +27,9 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 
 ## Douse
 
-A weighted lid for your phone, so that the evening is yours. Invented. **surreal**, taste one impossible rule, kept by everything in the frame, 16 seconds. [Source](../films/douse).
+![Six moments of Douse](media/examples/douse.jpg)
+
+A weighted lid for your phone, so that the evening is yours. Invented. **surreal**, taste one impossible rule, kept by everything in the frame, 16 seconds. [Watch it](media/examples/douse.mp4). [Source](../films/douse).
 
 **Take from it**
 
@@ -42,7 +44,9 @@ A weighted lid for your phone, so that the evening is yours. Invented. **surreal
 
 ## Eel
 
-a night train and the page that shows you your night, invented **motion**, taste [one-line](tastes/one-line.md), 12 seconds. [Source](../films/eel).
+![Six moments of Eel](media/examples/eel.jpg)
+
+a night train and the page that shows you your night, invented **motion**, taste [one-line](tastes/one-line.md), 12 seconds. [Watch it](media/examples/eel.mp4). [Source](../films/eel).
 
 **Take from it**
 
@@ -56,7 +60,9 @@ a night train and the page that shows you your night, invented **motion**, taste
 
 ## Farsill
 
-A service that plays live sound from far-away places, to fall asleep to. **surreal, tech**, taste collage, 20 seconds. [Source](../films/farsill).
+![Six moments of Farsill](media/examples/farsill.jpg)
+
+A service that plays live sound from far-away places, to fall asleep to. **surreal, tech**, taste collage, 20 seconds. [Watch it](media/examples/farsill.mp4). [Source](../films/farsill).
 
 **Take from it**
 
@@ -71,7 +77,9 @@ A service that plays live sound from far-away places, to fall asleep to. **surre
 
 ## Greylag
 
-A small iron for the one good shirt in a suitcase. **practical**, no named taste, 14 seconds. [Source](../films/greylag).
+![Six moments of Greylag](media/examples/greylag.jpg)
+
+A small iron for the one good shirt in a suitcase. **practical**, no named taste, 14 seconds. [Watch it](media/examples/greylag.mp4). [Source](../films/greylag).
 
 **Take from it**
 
@@ -86,7 +94,9 @@ A small iron for the one good shirt in a suitcase. **practical**, no named taste
 
 ## Hourfold
 
-An app that finds a meeting time across time zones. **motion**, no named taste, 28 seconds. [Source](../films/hourfold).
+![Six moments of Hourfold](media/examples/hourfold.jpg)
+
+An app that finds a meeting time across time zones. **motion**, no named taste, 28 seconds. [Watch it](media/examples/hourfold.mp4). [Source](../films/hourfold).
 
 **Take from it**
 
@@ -100,7 +110,9 @@ An app that finds a meeting time across time zones. **motion**, no named taste, 
 
 ## Latchet
 
-a chip in a luggage tag that still knows where the bag is going when the paper label is gone (invented) **tech**, taste nested, 16 seconds. [Source](../films/latchet).
+![Six moments of Latchet](media/examples/latchet.jpg)
+
+a chip in a luggage tag that still knows where the bag is going when the paper label is gone (invented) **tech**, taste nested, 16 seconds. [Watch it](media/examples/latchet.mp4). [Source](../films/latchet).
 
 **Take from it**
 
@@ -114,7 +126,9 @@ a chip in a luggage tag that still knows where the bag is going when the paper l
 
 ## Leggio
 
-A tool that keeps every part of an orchestra the same, for the person who looks after them, invented **tech, practical**, taste parts and stage, 20 seconds. [Source](../films/leggio).
+![Six moments of Leggio](media/examples/leggio.jpg)
+
+A tool that keeps every part of an orchestra the same, for the person who looks after them, invented **tech, practical**, taste parts and stage, 20 seconds. [Watch it](media/examples/leggio.mp4). [Source](../films/leggio).
 
 **Take from it**
 
@@ -128,7 +142,9 @@ A tool that keeps every part of an orchestra the same, for the person who looks 
 
 ## Lowroad
 
-A walking app that finds the way with the least noise. Invented. **motion**, taste [relief](tastes/relief.md), 12 seconds. [Source](../films/lowroad).
+![Six moments of Lowroad](media/examples/lowroad.jpg)
+
+A walking app that finds the way with the least noise. Invented. **motion**, taste [relief](tastes/relief.md), 12 seconds. [Watch it](media/examples/lowroad.mp4). [Source](../films/lowroad).
 
 **Take from it**
 
@@ -142,7 +158,9 @@ A walking app that finds the way with the least noise. Invented. **motion**, tas
 
 ## Nodalong
 
-an app that finds the smoothest way to walk home with a pram, invented **practical**, taste the real street, one sun, 14 seconds. [Source](../films/nodalong).
+![Six moments of Nodalong](media/examples/nodalong.jpg)
+
+an app that finds the smoothest way to walk home with a pram, invented **practical**, taste the real street, one sun, 14 seconds. [Watch it](media/examples/nodalong.mp4). [Source](../films/nodalong).
 
 **Take from it**
 
@@ -156,7 +174,9 @@ an app that finds the smoothest way to walk home with a pram, invented **practic
 
 ## Noonward
 
-A calendar that moves the week's meetings before noon. **motion**, taste [low-sun](tastes/low-sun.md), 12 seconds. [Source](../films/noonward).
+![Six moments of Noonward](media/examples/noonward.jpg)
+
+A calendar that moves the week's meetings before noon. **motion**, taste [low-sun](tastes/low-sun.md), 12 seconds. [Watch it](media/examples/noonward.mp4). [Source](../films/noonward).
 
 **Take from it**
 
@@ -170,7 +190,9 @@ A calendar that moves the week's meetings before noon. **motion**, taste [low-su
 
 ## Quittance
 
-an accounting app that matches every payment that comes in to the invoice it pays (invented) **motion**, taste [engraved](tastes/engraved.md), 10 seconds. [Source](../films/quittance).
+![Six moments of Quittance](media/examples/quittance.jpg)
+
+an accounting app that matches every payment that comes in to the invoice it pays (invented) **motion**, taste [engraved](tastes/engraved.md), 10 seconds. [Watch it](media/examples/quittance.mp4). [Source](../films/quittance).
 
 **Take from it**
 
@@ -184,7 +206,9 @@ an accounting app that matches every payment that comes in to the invoice it pay
 
 ## Setdown
 
-A mat for a repairer's bench that draws round every part set down on it, invented **practical**, taste [nap](tastes/nap.md), 17.6 seconds. [Source](../films/setdown).
+![Six moments of Setdown](media/examples/setdown.jpg)
+
+A mat for a repairer's bench that draws round every part set down on it, invented **practical**, taste [nap](tastes/nap.md), 17.6 seconds. [Watch it](media/examples/setdown.mp4). [Source](../films/setdown).
 
 **Take from it**
 
@@ -199,7 +223,9 @@ A mat for a repairer's bench that draws round every part set down on it, invente
 
 ## Teasel
 
-A service that goes through a firm's payments overnight and finds the one that is wrong. **motion**, taste [nap](tastes/nap.md), 12 seconds. [Source](../films/teasel).
+![Six moments of Teasel](media/examples/teasel.jpg)
+
+A service that goes through a firm's payments overnight and finds the one that is wrong. **motion**, taste [nap](tastes/nap.md), 12 seconds. [Watch it](media/examples/teasel.mp4). [Source](../films/teasel).
 
 **Take from it**
 

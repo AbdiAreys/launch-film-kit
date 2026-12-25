@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {balanceFindings, boardFindings, main} from '../tools/cli/balance.mjs';
+import {balanceFindings, boardFindings, collisions, main} from '../tools/cli/balance.mjs';
 
 const word = (text, x, y, cap = 70, w = 600) => ({text, box: [x, y, x + w, y + cap], cap, faults: []});
 const film = (...parts) => parts.flatMap(([words, n]) => Array.from({length: n}, () => words)).map((words, i) => ({f: i * 10, words}));
@@ -19,6 +19,7 @@ test('balance: small print nobody can read, a line stuck to the edge, and a long
   assert.match(balanceFindings(film([[word('tiny', 700, 200, 18)], 5]))[0].msg, /large enough to read.*18 px/);
   assert.match(balanceFindings(film([[word('At the edge', 12, 200)], 5]))[0].msg, /12 px from the side/);
   assert.match(balanceFindings(film([[word('Far left', 100, 100)], 5], [[word('Far right', 1250, 900)], 5]))[0].msg, /has to cross 0\.\d+ .*"Far left" to "Far right"/);
+  assert.deepEqual(balanceFindings(film([[word('4,118 m', 100, 100)], 5], [[word('4,443 m', 1250, 900)], 5])), []);
   const wall = Array.from({length: 14}, (_, i) => word(`row ${i}`, 300, 60 * i, 16));
   assert.match(balanceFindings(film([[word('Read me', 300, 900), ...wall], 5]))[0].msg, /14 lines of small print/);
 });
@@ -41,4 +42,13 @@ test('balance: the three boards of a direction are read together', () => {
   assert.match(boardFindings('A', ['key', 'use', 'move'].map((board) => ({board, words: [centre]}))).join(), /^A: the first line is in the middle of all three boards/);
   const cut = {...word('Cut line', 300, 200), faults: ['is cut off by the box it is in']};
   assert.deepEqual(boardFindings('B', [{board: 'key', words: [cut]}, {board: 'move', words: [cut]}]), ['B-key: "Cut line" is cut off by the box it is in.']);
+});
+
+test('balance: two lines that run into each other are said, a line set word by word is not', () => {
+  const [what, many] = [word('Clear clippings and haul', 1016, 430, 36, 434), word('1 job', 1450, 434, 30, 68)];
+  assert.match(balanceFindings(film([[word('Lilac pruning', 1016, 180, 54, 380), what, many], 4])).map((x) => x.msg).join(), /"Clear clippings and haul" runs into "1 job" \(frame 0\)/);
+  assert.ok(boardFindings('C', [{board: 'use', words: [what, many]}]).includes('C-use: "Clear clippings and haul" runs into "1 job".'));
+  assert.deepEqual(collisions([word('The', 200, 700, 70, 120), word('tap', 322, 700, 70, 130)]), []);
+  assert.deepEqual(collisions([word('Prune lilac', 1016, 320, 36, 190), many]), []);
+  assert.deepEqual(collisions([word('one thing', 300, 300, 60, 400), word('or another', 310, 300, 50, 400)]), []);
 });
