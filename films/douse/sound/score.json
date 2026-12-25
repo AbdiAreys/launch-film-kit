@@ -1,0 +1,18 @@
+{
+ "about": "A small room with an upright bass and a clock in it. Every buzz adds a player and the line climbs, until everything stops on the lid. After that one guitar has the room to itself.",
+ "bpm": 120, "bars": 8, "seed": 9, "swing": 0.12, "kick": "soft-kick",
+ "chords": {"1": "Dm", "2": "Dm", "3": "Bbmaj", "4": "A7", "5": "Dmaj", "6": "Gmaj", "7": "Dmaj", "8": "Dmaj"},
+ "voicings": {"Dm": "D2 : F3 A3 D4 E4", "Bbmaj": "Bb1 : F3 A3 D4 F4", "A7": "A1 : G3 Bb3 C#4 E4", "Dmaj": "D2 : A3 D4 F#4 A4", "Gmaj": "G2 : B3 D4 F#4 A4"},
+ "tracks": {
+  "bass": {"instrument": "upright", "gain": -2, "velocity": 0.75, "human": [6, 0.08], "play": {"1": "R/3! ./1 5/2 R+/2 R/3 ./1 5/2 C#2/2", "2": "R/3! ./1 5/2 R+/2 R/2 E2/2 F2/2 A2/2", "3": "R/2! R/2 5/2 R+/2 R/2! R/2 5/2 R+/2", "4": "R/2! C#2/2 E2/2 G2/2 A2/1! A2/1 Bb2/1 B2/1 C3/1! C#3/1 D3/1 Eb3/1"}},
+  "clock": {"instrument": "rim", "gain": -15, "pan": 0.35, "sends": {"room": -14}, "play": {"1-3": "o...-...o...-...", "4": "o.-.o.-.x.o.x.xx"}},
+  "pizz": {"instrument": "pizz-strings", "gain": -5, "pan": -0.3, "velocity": 0.6, "sends": {"studio": -11}, "play": {"1": "./8 @3/2 @4/2 @3/4", "2": "@3/2 @4/2 @3/2 ./2 @3/2 @4/2 @2/2 ./2", "3": "@1/1 @2/1 @3/1 @4/1 @3/1 @2/1 @1/1 @2/1 @3/1 @4/1 @3/1 @2/1 @3/1 @4/1 @3/1 @4/1", "4": "@1/1 @2/1 @3/1 @4/1 @1/1 @2/1 @3/1 @4/1 @2/1! @3/1 @4/1 @3/1 @4/1! @3/1 @4/1! @4/1!"}},
+  "cellos": {"instrument": "cellos", "gain": -7, "velocity": 0.6, "sends": {"plate": -13}, "play": {"2": "D3/16", "3": "[D3 F3]/16", "4": "[E3 G3]/8! [G3 Bb3]/8!"}},
+  "brush": {"instrument": "brushes", "gain": -13, "pan": 0.15, "play": {"3": "o.x.o.x.o.x.o.x.", "4": "o.x.o.x.xxxxxxxx", "7": "....o.......o...", "8": "....o..........."}},
+  "guitar": {"instrument": "guitar", "gain": -5, "velocity": 0.55, "roll": 22, "human": [9, 0.07], "sends": {"studio": -11, "plate": -17}, "play": {"5": "./4 D4/2~ F#4/2~ A4/4~ F#4/2~ E4/2~", "6": "[G2 D4 F#4]/6~ B3/2~ A4/4~ F#4/4~", "7": "[D3 A3 F#4]/4~ E4/2~ D4/2~ [B2 D4 G4]/4~ F#4/2~ E4/2~", "8": "[D2 A2 D3 F#3 A3 D4]/16~"}},
+  "low": {"instrument": "upright", "gain": -9, "velocity": 0.5, "play": {"6": "R/8~ ./8", "7": "R/8~ G2/8~", "8": "R/16~"}}
+ },
+ "swells": [{"into": "5:1", "instrument": "drum-swell", "beats": 4, "gain": -13}],
+ "stops": [{"at": "5:1", "until": "5:2", "tail": 0.1}],
+ "master": {"lufs": -16, "glue": 2, "drive": 1.5}
+}

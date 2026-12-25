@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `films/douse`, an example: a surreal film for an invented lid that goes over a phone. A checked table sinks round the phone, the letters leave the book, and the lid is pulled shut. All of it is arithmetic on a canvas, with no picture that is not ours.
 - [Relief](docs/tastes/relief.md), a taste: the ground is land whose height is what the product measures. `src/engine/land.ts` and `src/engine/Relief.tsx` draw it in flat inks with real shadows, find the low way through it, turn a word into a valley, and print words and an interface on its layers.
 - [The start](docs/start.md): no film before somebody was asked. `npm run ask` puts nine questions in one message, `npm run explore` draws three directions with three boards each on one page, and the person picks. `npm run new`, `demo`, `render`, `master` and `check` stop until that is done. Films from before this are left alone.
 - [Four directions](docs/directions.md): surreal, practical, motion or tech, and what each changes. The person picks, never the agent.

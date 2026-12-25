@@ -1,0 +1,42 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Everything the film says is printed in a book, so it is set in a face made for reading a long time.",
+      "family": "Newsreader",
+      "kind": "serif",
+      "id": "newsreader",
+      "package": "@fontsource-variable/newsreader",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.735,
+      "descent": 0.265,
+      "files": [
+        {
+          "file": "newsreader-latin-opsz-normal.woff2",
+          "style": "normal",
+          "weight": "200 800",
+          "sha256": "6e4f2958c3a7c4a80acde4e5a679abe7e01bc1e30b92be3c7a8b696ef401d101"
+        }
+      ]
+    },
+    "phone": {
+      "why": "What a phone shows when it wants something: plain, small and everywhere.",
+      "family": "Schibsted Grotesk",
+      "kind": "grotesk",
+      "id": "schibsted-grotesk",
+      "package": "@fontsource-variable/schibsted-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.9766,
+      "descent": 0.2578,
+      "files": [
+        {
+          "file": "schibsted-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 900",
+          "sha256": "4c8b93f431d462c696e12b9d6a033feb3394d36e66e781357c496b95d8a75e05"
+        }
+      ]
+    }
+  }
+}
