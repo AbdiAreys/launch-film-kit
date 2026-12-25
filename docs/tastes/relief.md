@@ -53,6 +53,16 @@ A dark ground with light falling on it for atmosphere. A card floating over a pi
 **It goes against the kit in two places.** [Tech](../tech.md) allows strong colour a tenth of the picture and here it is most of it: a brief for this says `**Look:** colour`. And [the level](../level.md) asks for a new
 place every 4 to 6 seconds: here the place stays and is seen from somewhere new, or becomes something else.
 
+## Where things stand
+
+[Balance](../balance.md) has the rules for every film. On land they come out like this, and the first two are settled before the land is built.
+
+- **The highest hill is the heavy thing, and it stands off the middle.** Its answer is the one thing in the colour that no layer has, small and alone, on the far side of the low ground. Two hills of one height are two first things: lower one.
+- **About half of the picture is low ground, on one side.** Quiet does not mean flat: the grid, the streets or the seats go on there, a shade off the ground. When the hill sinks at the end, that half is where the last thing stands.
+- **Words lie on low ground beside what they speak of,** in line with it. On a slope an edge runs through every letter. The top of the hill holds one number and no more.
+- **What is read has capitals of 32 px at 1920.** In a plain sans that is a size of about 48, so an interface on a shelf has room for some eight lines and not for fifteen. Street names and days may be paler, not smaller.
+- **When the eye has to go far, the thing that is pulled goes there with it.** Then the land may change behind it.
+
 ## The code
 
 `src/engine/land.ts` is the maths and `src/engine/Relief.tsx` puts it on the frame. A land is a function from a place to a height, 0 to 1.
@@ -99,3 +109,9 @@ const town = (x, y) => Math.max(0.3 * rough(x / 200, y / 200), 0.8 * ridge(x, y,
 ## Not proven yet
 
 One film, [Lowroad](../examples.md#lowroad), twelve seconds long. Nobody outside the kit has watched it. Whether it holds for 30 seconds, and whether a product with no measurements can carry it, nobody has tried.
+
+## The scene to start from
+
+[`templates/boards/relief.tsx`](../../templates/boards/relief.tsx), copied with `npm run explore -- <film> --start A=relief`: a week at a clinic, where every booking weighs on the land. **Keep** the land that is worked out from the things on it, the one thing in the held-back colour, the last words
+that lie under the hill from the first frame, and the sheet that is the top step of the land and written in its lowest. **Change** what one mark is, both axes, where the crowd is and where the empty place is, the twelve inks, all the words and the sheet. If yours still has a hill over Tuesday morning,
+it is this clinic again.

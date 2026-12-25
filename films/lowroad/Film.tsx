@@ -220,11 +220,11 @@ const sceneAt = ({stem, name: named, road, arrive}: ReturnType<typeof cast>, f: 
               g.fillStyle = C.bone;
               g.fill();
             }
-            g.font = `560 33px ${F.voice}`;
+            g.font = `560 48px ${F.voice}`;
             g.fillStyle = C.bone;
             g.textAlign = 'center'; // over the end of the walk: beside it the name would run into the side of the frame
             g.globalAlpha = gone * ramp(drawn, 0.9, 1);
-            g.fillText('Quay Library', LIBRARY[0], LIBRARY[1] - 28);
+            g.fillText('Quay Library', LIBRARY[0], LIBRARY[1] - 32);
             g.textAlign = 'left';
             g.globalAlpha = gone * ramp(f, foot.from - 6, foot.from + 6) * (1 - ramp(f, foot.from + foot.events.past, foot.from + foot.events.past + 9));
             g.font = `500 25px ${F.voice}`;
