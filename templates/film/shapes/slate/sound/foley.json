@@ -1,0 +1,88 @@
+{
+ "about": "What each thing in the film sounds like when it is touched. These are neutral stand-ins: replace them with the sounds of what is on the approved boards. Anything that plays more than once needs at least 3 variants.",
+ "seed": 11,
+ "sounds": {
+  "change": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.55,
+     "low": 200,
+     "high": 3600,
+     "peak": 0.55
+    },
+    {
+     "make": "sample",
+     "sample": "page-*",
+     "gain": -9,
+     "delay": 0.12
+    }
+   ]
+  },
+  "act": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "E",
+     "size": 0.7
+    },
+    {
+     "make": "sample",
+     "sample": "switch-2",
+     "gain": -5,
+     "tune": -3
+    },
+    {
+     "make": "click",
+     "low": 900,
+     "high": 6000,
+     "gain": -10
+    }
+   ]
+  },
+  "done": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "paper",
+     "seconds": 0.26,
+     "flutter": 0,
+     "bright": 0.6
+    },
+    {
+     "make": "felt",
+     "note": "G",
+     "size": 0.75,
+     "delay": 0.3
+    },
+    {
+     "make": "sample",
+     "sample": "cajon-soft-2",
+     "gain": -5,
+     "delay": 0.3
+    }
+   ]
+  },
+  "name": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "paper",
+     "seconds": 0.3,
+     "flutter": 0,
+     "bright": 0.6
+    },
+    {
+     "make": "wind",
+     "seconds": 0.3,
+     "low": 300,
+     "high": 2600,
+     "peak": 0.4,
+     "gain": -5
+    }
+   ]
+  }
+ }
+}

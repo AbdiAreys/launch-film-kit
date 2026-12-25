@@ -9,20 +9,31 @@ import {scan} from './scan.mjs';
 /** The film a composition belongs to: `acme`, `acme-60` and `acme-still-card` are all acme's. Undefined when there is none. */
 export const filmOf = (id, ids = filmIds()) => ids.filter((film) => id === film || id.startsWith(`${film}-`)).sort((a, b) => b.length - a.length)[0];
 
-/** Tells the bundle which film is being rendered, so src/engine/fonts.ts loads that film's fonts and leaves the others alone,
- * and whether it is a light render, so Shutter.tsx draws fewer samples. */
-export const onlyFonts = (webpack, film, light = false) => (config) => {
+/** Which file of films/ a bundle for `film` takes in: that film's own, so an unfinished film cannot stop another from rendering. */
+export const ofFilm = (film, regExp) => new RegExp(regExp.source.replace('[^/]+', film));
+
+/** Tells the bundle which film is being rendered, so src/Root.tsx finds that film only and src/engine/fonts.ts loads its fonts and
+ * leaves the others alone, and whether it is a light render, so Shutter.tsx draws fewer samples. */
+export const onlyFilm = (webpack, film, light = false) => (config) => {
   const say = {...(film ? {LAUNCH_FILM: JSON.stringify(film)} : {}), ...(light ? {LAUNCH_LIGHT: 'true'} : {})};
-  return Object.keys(say).length ? {...config, plugins: [...(config.plugins ?? []), new webpack.DefinePlugin(say)]} : config;
+  const plugins = [];
+  if (Object.keys(say).length) plugins.push(new webpack.DefinePlugin(say));
+  if (film)
+    plugins.push(
+      new webpack.ContextReplacementPlugin(/[\\/]films$/, (found) => {
+        if (found.regExp) found.regExp = ofFilm(film, found.regExp);
+      }),
+    );
+  return plugins.length ? {...config, plugins: [...(config.plugins ?? []), ...plugins]} : config;
 };
 
-/** Bundles every film, with the fonts of `film` only (all of them when it is left out). Without `outDir` the bundle is a temporary
+/** Bundles `film` alone, or every film when it is left out. Without `outDir` the bundle is a temporary
  * folder of 100 MB or more, removed when the command ends. */
 export const bundleFilm = async (film, outDir, {light = false} = {}) => {
   needDeps();
   scan();
   const {bundle, webpack} = await import('@remotion/bundler');
-  const dir = await bundle({entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public'), webpackOverride: onlyFonts(webpack, film, light), ...(outDir ? {outDir} : {})});
+  const dir = await bundle({entryPoint: path.join(ROOT, 'src', 'index.ts'), publicDir: path.join(ROOT, 'public'), webpackOverride: onlyFilm(webpack, film, light), ...(outDir ? {outDir} : {})});
   if (!outDir && path.dirname(path.resolve(dir)) === path.resolve(os.tmpdir())) {
     const remove = () => {
       try {

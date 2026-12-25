@@ -140,8 +140,8 @@ const cast = (g: G, page: Matrix, {solids, walls = [], plates = []}: Scene, [rx,
 };
 
 const footOf = (s: Solid) => Math.max(...s.shape[0].map(([, y]) => y));
-/** The order things are drawn in: the one lowest on the page is in front. */
-export const backToFront = <T extends Solid>(solids: readonly T[]): T[] => [...solids].sort((a, b) => footOf(a) - footOf(b));
+/** The order things are drawn in: what has sunk into the page is under everything that still stands, and of those the one lowest on the page is in front. */
+export const backToFront = <T extends Solid>(solids: readonly T[]): T[] => [...solids].sort((a, b) => Number(a.tall > 0) - Number(b.tall > 0) || footOf(a) - footOf(b));
 
 /** The box of a shape on the canvas, a little wider, whole pixels, inside the canvas. Null when it is out of the picture. */
 const boxOf = (shape: Shape, [k, , , , ox, oy]: Matrix, W: number, H: number) => {

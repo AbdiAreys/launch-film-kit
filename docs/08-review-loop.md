@@ -114,6 +114,25 @@ picture timing moved, redo events and sound (`07-sound.md`). Run the self-check 
 **Send the owner:** the phone preview (under 30 MB), a keyframe sheet, and a short list of what changed and what is
 still open. No scores unless they ask.
 
+## What they said, and what they meant
+
+`npm run round -- <id> --words "..."` keeps the version they saw and writes their words down, a line for each point. Before you change anything, find what is behind each line. A remark names the place where somebody noticed, and the cause is usually everywhere.
+
+| They say | It is nearly always | Fix |
+| --- | --- | --- |
+| "It looks slapped on", "like a cutout" | It has no light, no place to stand and no camera in common with the picture | Everywhere, not in that shot: [native](native.md). Build it from what is in the scene |
+| "Generic", "I have seen this" | You took the first idea, or the first move | Go back to [the average](taste.md) and leave it. A new finish does not help |
+| "It jumps", "significant cuts" | The next place was not there before the join, or the eye had to look for it | One place, one camera. Start the next thing while the last still moves, where the eye already is |
+| "It is static", "pieces sliding about" | Things are carried across, and nothing happens inside them or because of them | One thing causes the next. What stands still is alive inside |
+| "The words are too much" | Size, weight and number, all three | Smaller, medium, fewer, and standing on something |
+| "Too practical", "too literal" | You showed the task and not what it is like to be free of it | One impossible thing, plainly shown, with the product doing its ordinary job |
+| "Make it better", "100 times" | The idea is right and nothing in it surprises | Keep the idea. Change its scale, its material and its hardest move |
+| "I love this part" | The only thing you may not touch | Say what makes it work, and give the rest of the film the same |
+
+Answer every point in `rounds.md`, also those you did not follow, with the reason. A point that comes back a second time was not understood the first time: say what you now think it means, and show two versions.
+
+**A round changes the film, it does not patch it.** Look at the whole after every fix (`npm run round -- <id>`: what was approved, the last version, this one). If a row is worse than the one above it, the round is not over.
+
 ## When to stop
 
 Scores find defects. They do not decide the film. The owner accepted round 5 while the model still scored it 6.0 and its

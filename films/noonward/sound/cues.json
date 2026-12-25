@@ -1,0 +1,27 @@
+{
+ "about": "What touches something makes a sound: a shadow reaching its line, a key, blocks closing ranks. Words made of light make none.",
+ "space": "studio",
+ "bed": {"lufs": -15.5},
+ "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "long.touch", "play": "reach", "level": -12, "class": "hero", "room": -13},
+  {"on": "week.pull", "play": "draw-back", "level": -15, "class": "secondary", "room": -14},
+  {"on": "week.wall", "play": "tip-up", "level": -17, "class": "secondary", "room": -13, "pan": -0.3},
+  {"on": "noon.press", "play": "key", "level": -7, "class": "hero", "room": -16, "pan": 0.35},
+  {"on": "noon.gather", "play": "ranks", "level": -12, "class": "hero", "room": -20},
+  {"on": "close.sink", "play": "sink", "level": -15, "class": "secondary", "room": -18},
+  {"on": "close.name", "play": "set-down", "level": -11, "class": "hero", "room": -12, "pan": -0.25}
+ ],
+ "silent": {
+  "long.fall": "the guitar opens the film on this frame",
+  "week.reads": "light on a page makes no sound",
+  "week.pointer": "it touches nothing yet",
+  "noon.climb": "the press is still sounding, and the bass starts under it",
+  "noon.overhead": "the room going dry is the sound of noon",
+  "noon.lands": "light on a page makes no sound",
+  "close.square": "it is heard when it stands",
+  "close.evening": "the room coming back is the sound of evening",
+  "close.line": "the chord is still ringing",
+  "close.address": "the guitar plays it"
+ }
+}

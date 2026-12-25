@@ -1,0 +1,14 @@
+{
+ "about": "What the phone does is loud and dry. What the book does is quiet. The lid is the only thing with weight.",
+ "space": "studio", "bed": {"lufs": -16}, "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": ["read.buzz.*", "pull.buzz.*"], "play": "buzz", "level": -10, "class": "hero", "room": -17, "pan": -0.15},
+  {"on": "pull.leave", "play": "peel", "level": -17, "class": "secondary", "room": -13, "pan": 0.25},
+  {"on": "pull.tip", "play": "drag", "level": -15, "class": "secondary", "room": -14, "pan": -0.3},
+  {"on": "quiet.shut", "play": "shut", "level": -6, "class": "hero", "room": -12},
+  {"on": "quiet.back", "play": "home", "level": -24, "class": "secondary", "room": -13, "pan": 0.25},
+  {"on": "quiet.thrum", "play": "thrum", "level": -19, "class": "secondary", "room": -20, "pan": -0.15},
+  {"on": "turn.leaf.*", "play": "leaf", "level": -18, "class": "secondary", "room": -13, "pan": 0.2}
+ ],
+ "silent": {"read.back": "the camera moves and the bass goes on", "quiet.read": "somebody is reading", "turn.name": "the last chord is on the beat before it"}
+}

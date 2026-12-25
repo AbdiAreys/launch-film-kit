@@ -62,7 +62,9 @@ Two states and the way between them. `blend` and `lateness` in `sun.ts` do it fr
   2. **Shade on a lit page.** Solid letters come down out of the sky: a haze first, then a sharp word.
   3. **Printed on the page or on a thing,** like any other label. Small, and only what the product would say.
 - A line made of light needs 1.2 seconds standing still. It is slower to read than ink.
-- Never more than two lines, and never small. Under about 90 px on a 1080p frame, the soft edge eats the letter.
+- Never more than two lines, and never small. Under about 90 px on a 1080p frame, the soft edge eats the letter. For words that fall through a wall, set `size` to 0.0047, the sun as it is in the sky, and give them a third of the frame: with
+  a larger sun they are hard work on a phone.
+- **Keep a word when the rest goes.** The next line, or the name, can grow from one that is already lying there. It costs nothing and there is no empty page between them.
 
 ## Motion
 
@@ -106,7 +108,7 @@ const World = () => {
 
 | Prop | What it does |
 | --- | --- |
-| `things` | What stands on the page. `tall` is in page pixels, and `face` is what is printed on top. To let one go, bring `tall` to 0 and `flat` to 1 together |
+| `things` | What stands on the page. `tall` is in page pixels, and `face` is what is printed on top. To let one go, bring `tall` to 0 first and then `flat` to 1: a thing that is nearly flat and nearly gone leaves its outline on the page |
 | `walls` | The light through a sentence. `reach` is the sun at which the shade is as large as you drew it: a lower sun makes the letters longer. One wall over one place |
 | `plates` | Letters or shapes that hang over the page. Bring `high` down from thousands to about 20, and the haze becomes a word. `thin` fades the haze in and out |
 | `view` | The camera: the point in the middle, the zoom, and `lift`, how much of a thing's side we see |
@@ -116,6 +118,9 @@ const World = () => {
 - To make a shadow end somewhere exact, solve for the height: `tall = (end - foot) / sun[1]`.
 - Shapes are closed lines, so a mark, a letter or a chart can stand on the page as well as a box. `sweep` turns any outline into its shadow or its side.
 - It is one canvas and plain arithmetic, with no WebGL. Each frame costs `rays` passes for the page, and as many again for every top, inside that top's own box. A page with fifteen things on it is fine.
+
+- A pointer or a finger over the page has a shadow too. Keep it low, or its shadow falls so far away that it looks like a second one.
+- A whole film to read: [Noonward](../../films/noonward), ten seconds in one place.
 
 ## Where it comes from
 

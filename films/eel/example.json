@@ -1,0 +1,21 @@
+{
+  "title": "Eel",
+  "for": "a night train and the page that shows you your night, invented",
+  "direction": "motion",
+  "taste": "one-line",
+  "kind": "service",
+  "seconds": 12,
+  "learn": [
+    "Open inside the action and stand back: the first frame is four lit windows, so close that nobody sees it is a line, and the sentence comes in with the braking train (Picture.tsx, windows and CLOSE, frames 0 to 34).",
+    "A rest has one thing in it that is not yet finished: the windows shut like eyes from the ends to the middle, and one stays awake until the line lies still (timing.ts, shut and last, frames 29 to 72).",
+    "The product's own chart is one of the things the line becomes, with true facts on it, and a use of it runs from start to end (Picture.tsx, Timetable, and trip.ts, frames 90 to 193).",
+    "Go into a thing by following something that already moves in it: the carriages run ahead, close up and are the line of the next place, so there is nothing new to bring in (Picture.tsx, train, frames 192 to 219).",
+    "Write a name by running along it. A loop that grows from nothing is a lump until it is wider than the line. A line whose end runs through the letters is right on every frame, and it brings the last words with it (Picture.tsx, Morning, frames 246 to 298)."
+  ],
+  "own": [
+    "The train as one vermilion line, and the line as a sleeper under a blanket",
+    "Green, vermilion and pink that change places",
+    "The name eel written with one line on a road",
+    "Fall asleep here, wake up there"
+  ]
+}

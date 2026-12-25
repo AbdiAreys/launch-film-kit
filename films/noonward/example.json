@@ -1,0 +1,21 @@
+{
+  "title": "Noonward",
+  "for": "A calendar that moves the week's meetings before noon.",
+  "direction": "motion",
+  "taste": "low-sun",
+  "kind": "app",
+  "seconds": 10,
+  "learn": [
+    "A picture can be a measurement: the meeting is half an hour long, and its shadow ends on 4:40 because the height was solved for that line (LATE and BACK_AT in week.ts, frames 0 to 60)",
+    "One cause moves everything. The key is pressed, the sun climbs, and fourteen shadows, the colour of the page and the echo of the guitar all answer it (sunAt in week.ts and the ride in score.json, frames 141 to 187)",
+    "The first line is light, not ink: it falls through a wall we never see and folds away when the sun moves. It is one third of the frame high, because light is slower to read than ink (wallAt in week.ts, frames 68 to 165)",
+    "The name is already in the sentence before it. \"Nothing after\" leaves, \"noon\" stays where it is, and \"ward\" lands beside it, so there is no empty second between the product and its name (platesAt in week.ts, frames 187 to 259)",
+    "The pointer stops beside the words on the key and stays low over the page. When it hung high, its shadow looked like a second pointer (pointerAt in week.ts, frames 110 to 166)"
+  ],
+  "own": [
+    "the week whose shadows show what meetings cost",
+    "noon as the hour without a shadow",
+    "the yellow half hour that becomes the mark",
+    "a name that grows out of the word noon"
+  ]
+}

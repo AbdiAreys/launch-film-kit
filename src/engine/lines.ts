@@ -58,6 +58,24 @@ export const rows = ({box: b, n, row, meet = 0.35, thick, gap = 1.6}: {box: Room
   return [b.x + b.w * u, lerp(b.y + (b.h * (i + 0.5)) / n, r.y + r.place * gap, t), thick(i)];
 };
 
+/** The crowd goes to both sides of a gap that runs across the whole frame: `gap` is where it is, from and to. The first half goes above it, the rest
+ * below, and each keeps `calm` of its own waves, so the gap has two uneven shores and no outline. This is the way to make room for a line of words.
+ * `box` is the one `loose` was given; `shore` is how far from the gap the nearest thread lies when it is still. */
+export const split = (lay: Lay, {box: b, n, gap, open = 1, calm = 0.35, shore = 60}: {box: Room; n: number; gap: readonly [number, number]; open?: number; calm?: number; shore?: number}): Lay => {
+  if (open <= 0) return lay;
+  const half = Math.ceil(n / 2);
+  return (i, u) => {
+    const [x, y, w] = lay(i, u);
+    const [near, rank] = i < half ? [gap[0], (i + 0.5) / half] : [gap[1], 1 - (i - half + 0.5) / (n - half)];
+    const far = i < half ? b.y : b.y + b.h;
+    // the nearer to the gap, the smaller the wave: held back by force instead, they would all lie along its edge
+    const wave = (y - b.y - (b.h * (i + 0.5)) / n) * calm * (1 - 0.6 * rank);
+    const at = lerp(far, near + (i < half ? -shore : shore), rank) + wave;
+    const to = i < half ? near - over(near - at, 12) : near + over(at - near, 12);
+    return [x, lerp(y, to, open), w];
+  };
+};
+
 /** The threads give way to a word or a control, as water does to a stone. Thread `i` keeps to its side: above when `side(i)` is negative,
  * below when it is positive, and the number is its rank from the middle. `open` goes 0 to 1. */
 export const giveWay = (lay: Lay, box: Room, side: (i: number) => number, {open = 1, pad = 40, ease = 260, corner = 60, gap = 4}: {open?: number; pad?: number; ease?: number; corner?: number; gap?: number} = {}): Lay => {

@@ -1,0 +1,17 @@
+{
+ "about": "Loud first, then hardly anything. Each cue names an event of timing.ts.",
+ "space": "studio", "bed": {"lufs": -16}, "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "loud.horn.*", "play": "horn", "level": [-8, -11, -10], "class": "hero", "room": -13, "pan": [0.2, -0.3, 0.35], "sharp": "a car horn is meant to be unpleasant"},
+  {"on": "loud.shelf", "play": "rise", "level": -10, "class": "hero", "room": -15, "pan": -0.3},
+  {"on": "pull.grab", "play": "grab", "level": -21, "class": "secondary", "room": -15, "pan": -0.3},
+  {"on": "pull.let", "play": "let", "level": -9, "class": "hero", "room": -15, "pan": -0.3},
+  {"on": "pull.dive", "play": "back", "level": -31, "class": "secondary", "room": -13},
+  {"on": "walk.step.*", "why": "each is one shoe on the path, and nothing else is playing", "play": "step", "level": -25, "class": "secondary", "room": -14, "pan": [-0.12, 0.12]},
+  {"on": "walk.bird.*", "play": "bird", "level": [-27, -31], "class": "secondary", "room": -9, "pan": [0.5, -0.45]},
+  {"on": "name.out", "play": "open", "level": -16, "class": "secondary", "room": -12},
+  {"on": "name.land", "play": "land", "level": -11, "class": "hero", "room": -13},
+  {"on": "name.sink", "play": "sink", "level": -22, "class": "secondary", "room": -11}
+ ],
+ "silent": {"loud.back": "the third horn is on the same frame", "name.line": "the chord is still ringing", "name.sunk": "the last note of the piano has it", "walk.past": "words going by"}
+}

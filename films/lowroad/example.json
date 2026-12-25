@@ -1,0 +1,20 @@
+{
+  "title": "Lowroad",
+  "for": "A walking app that finds the way with the least noise. Invented.",
+  "direction": "motion",
+  "taste": "relief",
+  "kind": "app",
+  "seconds": 12,
+  "learn": [
+    "The ground is the product's own numbers. How loud the town is at 8:40 is the height of the land, and the picture, the walk, the chart and the figures are all read from that one function (town in city.ts, frames 0 to 150).",
+    "One pull changes both sides at once. The line goes down in the app and the walk slides off the hills in the town, because both are the same number (wayAt and section in city.ts, frames 81 to 120).",
+    "The app is not laid over the picture. The land levels itself, then rises from its middle as a shelf, and the interface is printed on the top layer (sceneAt in Film.tsx, frames 36 to 68).",
+    "A line carries the join. The first letter opens along the footpath while the path is still bent, and both are pulled straight together, so the eye never lets go of it (besideOf in Film.tsx, frames 209 to 243).",
+    "The end is the promise kept and not a card that stands still: the hills round the name go down through every colour until they are green (frames 285 to 315)."
+  ],
+  "own": [
+    "Noise as hills in red, quiet as valleys in green, and the twelve inks",
+    "The walk that is pulled off the hills",
+    "The name as a valley, with the footpath as the stem of its first letter"
+  ]
+}

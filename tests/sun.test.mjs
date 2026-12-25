@@ -57,6 +57,8 @@ test('slab: rounding takes the corners and nothing else', () => {
 test('things are drawn from the back to the front', () => {
   const at = (id, y) => ({id, tall: 10, shape: slab(0, y, 10, 10)});
   assert.deepEqual(backToFront([at('c', 90), at('a', 0), at('b', 40)]).map((t) => t.id), ['a', 'b', 'c']);
+  // what has sunk into the page never covers what still stands, wherever it lies
+  assert.deepEqual(backToFront([at('a', 0), {...at('sunk', 90), tall: 0}]).map((t) => t.id), ['sunk', 'a']);
 });
 
 test('shade: nothing in the light, the whole colour in full shade, warm in between', () => {
