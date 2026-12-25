@@ -1,0 +1,13 @@
+{
+ "about": "Cloth under a hand, a heavy sheet that opens, one key, two counters that change places.",
+ "seed": 4,
+ "sounds": {
+  "brush": {"variants": 3, "layers": [{"make": "wind", "seconds": 0.9, "low": 900, "high": 6500, "peak": 0.45}, {"make": "paper", "seconds": 0.7, "flutter": 0, "bright": 0.5, "gain": -8}]},
+  "stand": {"variants": 1, "layers": [{"make": "sample", "sample": "pluck-loud-E4*"}, {"make": "felt", "note": "E", "size": 0.4, "gain": -4}]},
+  "near": {"variants": 1, "make": "wind", "seconds": 0.7, "low": 180, "high": 2600, "peak": 0.7},
+  "sheet": {"variants": 1, "layers": [{"make": "paper", "seconds": 0.4, "flutter": 0, "bright": 0.6}, {"make": "slap", "size": 0.5, "gain": -8, "delay": 0.3}]},
+  "threads": {"variants": 1, "make": "sample", "sample": "pluck-soft-B4*"},
+  "press": {"variants": 1, "layers": [{"make": "key", "weight": 0.7}, {"make": "felt", "note": "A", "size": 0.6, "gain": -3}]},
+  "swap": {"variants": 1, "layers": [{"make": "sample", "sample": "block-1"}, {"make": "sample", "sample": "block-3", "gain": -2, "delay": 0.38}]}
+ }
+}

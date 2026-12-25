@@ -1,0 +1,18 @@
+{
+ "about": "Cloth is heard whenever it is touched. Words make no sound.",
+ "space": "studio",
+ "bed": {"lufs": -15.5},
+ "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "count.comb", "play": "brush", "level": -10, "class": "hero", "room": -16, "pan": -0.2},
+  {"on": "out.back", "play": "brush", "level": -11, "class": "hero", "room": -16, "pan": 0.3},
+  {"on": "out.stand", "play": "stand", "level": -9, "class": "hero", "room": -13, "pan": 0.35},
+  {"on": "slip.dive", "play": "near", "level": -14, "class": "secondary", "room": -17},
+  {"on": "slip.open", "play": "sheet", "level": -12, "class": "secondary", "room": -15},
+  {"on": "slip.cross", "play": "threads", "level": -14, "class": "secondary", "room": -14},
+  {"on": "slip.press", "play": "press", "level": -8, "class": "hero", "room": -15, "pan": 0.2},
+  {"on": "slip.swap", "play": "swap", "level": -10, "class": "secondary", "room": -15},
+  {"on": "name.ring", "play": "brush", "level": -9, "class": "hero", "room": -15}
+ ],
+ "silent": {"name.close": "the band comes back here and the ring answers a beat later", "name.morning": "light makes no sound: the chord turns to major"}
+}

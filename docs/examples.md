@@ -13,6 +13,7 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 | --- | --- | --- | --- | --- |
 | [Hourfold](#hourfold) | An app that finds a meeting time across time zones. | motion | none | app |
 | [Setdown](#setdown) | A mat for a repairer's bench that draws round every part set down on it, invented | practical | nap | thing |
+| [Teasel](#teasel) | A service that goes through a firm's payments overnight and finds the one that is wrong. | motion | nap | service |
 
 ## Hourfold
 
@@ -41,3 +42,17 @@ A mat for a repairer's bench that draws round every part set down on it, invente
 - Take the tempo from the product: this watch ticks five times a second, so the film is at 150, and the tune stops one note short until the last screw is in (timing.ts and sound/score.json, frames 228 to 432)
 
 **Its own, never yours:** the bench mat that draws round things; the pocket watch, its nineteen parts and how they are laid out; the sentence with one screw left, and the mat that turns dark round it; the name Setdown, the pale paper on a dark blue bench.
+
+## Teasel
+
+A service that goes through a firm's payments overnight and finds the one that is wrong. **motion**, taste [nap](tastes/nap.md), 12 seconds. [Source](../films/teasel).
+
+**Take from it**
+
+- Build the ground from the thing the product counts: 63,360 payments are 63,360 marks, so the number on screen is true (CLOTH in product.tsx, frames 0 to 60)
+- Let the product show its reason and not a message: a thread from each figure to its twin, and the threads cross where two are swapped (Slip.tsx, frames 143 to 200)
+- Put a flat thing into its ground: the marks stand up against it, a few lean over its edge, and it leaves a print when it goes (nest in src/engine/lean.ts, frames 123 to 240)
+- Change every word of a screen that an act makes untrue, in the same frames as the act: the figures, the line and the button turn over together (Roll in Slip.tsx, frames 184 to 198)
+- Keep one change of light for the end and let it say the promise: the light crosses the cloth, night becomes morning, and nothing else moves (Film.tsx, frames 270 to 306)
+
+**Its own, never yours:** the green cloth that is combed; the coral mark that will not lie down and opens into a slip; the crossed threads between two rows of figures; the name Teasel and the morning that turns it dark on bright.
