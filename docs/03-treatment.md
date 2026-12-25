@@ -6,7 +6,7 @@ Leave it empty unless you use that.)
 
 ## 1. The page
 
-`npm run new -- <film>` makes it. Fill in the answers, the six to ten things and ten chains ([chains](chains.md)). Then, for the chain
+It is there since `npm run ask`, with the answers in it. After the pick, add the six to ten things and ten chains ([chains](chains.md)). Then, for the chain
 you chose, one line for each place in the film:
 
 | Seconds | The thing, and what it does | What the viewer learns about the product | Ground and ink | Fast or quiet, and the line it rests on | Made of | Turns into the next by | Instruments, bass in or out |

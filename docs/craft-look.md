@@ -52,7 +52,7 @@ Text inside a moving screen counts as a sentence too, so a film full of interfac
 ## Texture and photographs
 
 - **Texture comes with the photograph.** Never add it to a ground, to type or to interface. (A [collage](collage.md) puts one grain over all its pictures: that is what makes them a family.) A little noise in a smooth gradient stops banding after an upload; nobody should see it.
-- **Photographs keep their own grade inside a frame on plain ground.** This is the cheapest way to mix sources. Or give them one treatment: black and white, or two inks.
+- **Photographs keep their own grade inside a frame on plain ground.** This is the cheapest way to mix sources. Match their light and their black, one at a time, never with one filter over all.
 - White type on a photograph needs the plate darkened by 30 to 45%, or a dark plate.
 
 ## Printed photographs
@@ -66,7 +66,7 @@ files do it, and every pass renders the same pixels each time:
   (a line screen that thickens in the dark) and `ordered` (an ordered dither in two inks). Use `riso` for a smooth
   two-ink photograph.
 
-Pick one treatment and two or three inks for the whole film, from the brand, and keep them. Paper, grain, leaks, rain
+Keep it to the pictures that need it: a whole film under one treatment is [a filter over everything](native.md#colour). Pick one treatment and two or three inks from the brand. Paper, grain, leaks, rain
 and every other simulated material stay banned: `npm run check` fails a film that imports one from `@remotion/effects`.
 
 ## Expensive or template

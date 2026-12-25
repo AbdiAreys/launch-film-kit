@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Taste](docs/taste.md): how to choose well with no reference film. Write down the average and leave it, take one taste for each direction and go all the way, choose between two and never score one. References are now optional everywhere.
+- [In use](docs/placement.md): the product does its real job in its real place, and the place is different afterwards. Every direction answers where, when, what calls for it and what changed, and has a board of it.
+- [Software in motion](docs/software.md): how data acts, how a flat frame gets depth, and how a film moves somebody with nobody in it.
+- [Examples](docs/examples.md): a shelf of films for products that do not exist, each with what to take from it and what is its own. `npm run examples` lists them, and `--beside <film>` puts your frames next to theirs.
 - [The start](docs/start.md): no film before somebody was asked. `npm run ask` puts nine questions in one message, `npm run explore` draws three directions with three boards each on one page, and the person picks. `npm run new`, `demo`, `render`, `master` and `check` stop until that is done. Films from before this are left alone.
 - [Four directions](docs/directions.md): surreal, practical, motion or tech, and what each changes. The person picks, never the agent.
 - [Every single frame](docs/08-review-loop.md#every-single-frame): `npm run frames` lays out all of them, thirty on a sheet, with a page to write down what you saw. After a change only the seconds that changed come back. `master` stops while one has not been looked at.
@@ -81,6 +85,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The instructions were read by two other models, and every place where two pages disagreed is settled in one: new places and the one place, the size of words, code on screen, tilted screens, filters on pictures, the last note, and where ideas may come from. Pages are read when they are needed and not all at the start.
 - Type is small, in a normal face at a medium weight, unless the brand has its own. `npm run audit` no longer warns when a film keeps to one weight.
 - The collage look is one continuous place by default. A run of quick cuts is a choice, one at most, and no filter goes over everything.
 - The dark look has [a table of moves](docs/collage.md#moves-that-real-films-use) seen frame by frame in real films, and films take their moves from it, from the chains or from a film they studied. A picture that is swapped never bounces.
