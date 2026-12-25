@@ -137,5 +137,5 @@ errors. You pulled a frame at every cut and every half second (`npm run stills -
 at each.
 
 **Stills are not the film.** Each still starts the page fresh, so a fault that builds up while a film plays (a line laid out
-with the last line's widths, for one) never shows in them. Before you call a film done, pull frames out of the rendered
-`demo.mp4` with ffmpeg at every line of text and every cut, and look at those too.
+with the last line's widths, for one) never shows in them. Before you call a film done, look at the rendered `demo.mp4`
+itself: `npm run inspect -- board`, a `zoom` at every join, and at the end `npm run frames -- <id>`.

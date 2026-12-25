@@ -134,8 +134,8 @@ the one you did, the credits spent (counter before and after), and what still so
 You are a creative director who has shipped launch films for top software companies. Review this film cold. You have not
 seen it and have no stake in it.
 
-Read: <path to the render>. Pull frames and contact sheets with ffmpeg or
-npm run stills -- <id> every:15 --sheet 8. Also read the reference films <paths> or their sheets <paths>,
+Read: <path to the render>. Look with npm run inspect -- board <path>,
+and npm run inspect -- zoom <path> --start <s> --end <s> where something needs a closer look. Never pull frames with ffmpeg. Also read the reference films <paths> or their sheets <paths>,
 films/<id>/reference-analysis.md, and the rules section of films/<id>/brief.md. Do not edit any file. Do not read
 earlier reviews.
 

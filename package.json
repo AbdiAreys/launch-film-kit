@@ -43,6 +43,7 @@
     "study": "node tools/cli/study.mjs",
     "review": "node tools/cli/review.mjs",
     "watch": "node tools/cli/watch.mjs",
+    "inspect": "node tools/cli/inspect.mjs",
     "motion": "node tools/cli/motion.mjs",
     "photos": "node tools/cli/photos.mjs",
     "footage": "node tools/cli/footage.mjs",

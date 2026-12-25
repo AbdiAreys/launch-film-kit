@@ -16,7 +16,7 @@ right and down (5 across). Then writes films/<film>/frames.md, one row a sheet, 
 Look at all of them before anybody else sees the film: npm run check says which are left, and npm run master stops until none is. After a
 change render again and run this again: only the rows whose frames changed are empty.
 
-  --file    lay out this video instead, any video, and write no page
+  --file    lay out another render of yours, under out/, and write no page. Any other video: npm run inspect
 `,
   {file: {type: 'string'}},
 );
@@ -30,6 +30,8 @@ const layOut = (file, dir, fps) => {
 };
 
 if (o.file) {
+  const own = rel(path.resolve(o.file)).match(/^out\/([\w-]+)\//)?.[1];
+  if (!own || !fs.existsSync(path.join(ROOT, 'films', own))) die('This lays out every frame, which is for a render of yours. Look at any other video with: npm run inspect -- shots <video>');
   const info = videoInfo(o.file) ?? die(`${o.file} is not a video that can be read.`);
   const dir = path.join(ROOT, 'out', 'frames', path.basename(o.file, path.extname(o.file)).replace(/[^\w-]+/g, '-'));
   console.log(`${rel(dir)}: ${layOut(o.file, dir, info.fps)} sheets of 30 frames`);

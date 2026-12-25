@@ -87,6 +87,8 @@ All photo work goes through one command, `npm run photos -- <step>`. `npm run ph
 7. **Make black and white** with `bw <name> <id>`: a clean WebP with alpha. Only the colour changes.
 8. **Write the credits.** `npm run photos -- credits <id>` writes `public/<id>/photos/credits.json`, and `npm run check` fails
    on a photo that is not in it. It also writes `films/<id>/credits.md`, for when the film is posted.
+9. **Tidy up when the film is whole.** `npm run photos -- tidy <id>` puts the pictures no code names, the starter's among them, aside in
+   `out/<id>/spare-photos` and writes the credits again.
 
 ## Scan every photo for brand marks
 

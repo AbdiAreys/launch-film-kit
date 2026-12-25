@@ -100,8 +100,8 @@ belongs to somebody else, so describe it in your words. Its answer is an opinion
 wastes a round.
 
 1. Turn the time into a frame: seconds x 30. "0:12.4" is frame 372.
-2. Render that frame and its neighbours: `npm run stills -- <id> 371,372,373 --scale 1`. Or pull them from the movie:
-   `ffmpeg -ss 12.4 -i film.mp4 -frames:v 1 f.png`.
+2. Render that frame and its neighbours: `npm run stills -- <id> 371,372,373 --scale 1`. Or look at them in the
+   movie: `npm run inspect -- zoom out/<id>/demo.mp4 --start 12.3 --end 12.6 --fps 30`.
 3. Look. Is the thing the reviewer described there? If it is a fact, the frame settles it.
 4. For a number (tempo, loudness, a cue's offset), measure it: `analyze.py`, `ffmpeg ... ebur128`, `cues-placed.json`.
 5. For taste, there is no test. Record it as an opinion, and let the owner decide.

@@ -10,6 +10,18 @@ npm run study -- <film> ref1.mp4 ref2.mp4 ref3.mp4 ref4.mp4 [--engine gemini|ast
                  [--fps 24] [--clip 8] [--only name] [--dry-run] [--resume] [--fresh] [--blind]
 ```
 
+## Look at a video
+
+Pictures fill an agent's memory faster than anything else: 45 seconds at 60 frames a second is 2,700 of them. So there is one way to look at a video, a reference or a render, and it goes from the whole to the detail:
+
+1. `npm run inspect -- shots ref1.mp4`: **a model that can watch goes first.** Gemini Helium sees the whole film with its sound and writes a timed shot list, the hits of sound and picture, and the two or three moments worth a closer look. The clip ends with [the slate](#2-run-it), and an answer that did not read it is refused.
+2. `npm run inspect -- board ref1.mp4`: the whole arc on one or two sheets of twenty. Scene changes first, then the middle of every long stretch, because the best films hardly cut. Read it beside the shot list.
+3. `npm run inspect -- zoom ref1.mp4 --start 3.2 --end 4.6 --fps 12`: one flagged moment, twenty frames at most, three moments a film.
+
+The ceilings are in `tools/inspect/plan.mjs` and no option raises them. Your own render may be zoomed into anywhere, and `npm run frames` still lays out all of it once, before anybody else sees it. In Claude Code a hook (`.claude/settings.json`) stops an ffmpeg command that turns a video into pictures; in other agents this page is the rule.
+
+Helium's times are good to about half a second, so set the window a little wide. What it says it heard is a claim to check with a measurement.
+
 ## 1. Choose four films
 
 Four is the recommended number (the tool accepts one to six). Each covers a job the others do not, and more than four
@@ -38,7 +50,7 @@ if that CLI is installed, else `app`.
 | `gemini` | Gemini API, clips inline at up to 24 fps with sound | Default model `gemini-4-hydrogen` (free tier, low limits). `--model gemini-4-neon` or `-carbon` cost more. 3 calls at a time, retries on 429 and 5xx. |
 | `astra` | GPT-6.3 Astra asks for the stretches it wants, and this computer cuts frames and sound out of the file | The film is never uploaded whole. The tool logs every stretch it looked at and sends it back when it skipped one. Estimate first: it costs several times more than Gemini. |
 | `app` | Writes one ready-to-paste `.md` per step into `out/<film>/study/app-pack/` | You attach the named clips in ChatGPT or Codex (with GPT-6.3 Astra) or in the Gemini app, save each reply to the path it names, and rerun. This is how the first film was made. Clips default to 30 s here. |
-| `antigravity` | Headless, plan mode, commands and writes denied | Its file viewer opens a video as a few stills without sound, so each clip comes with labelled frame sheets. One run at a time: two in parallel hung for 40+ minutes. The weakest choice. |
+| `antigravity` | Headless, plan mode, commands and writes denied | Its file viewer opens a video as a few stills without sound, so each clip comes with labelled frame sheets. One run at a time: two in parallel hung for 40+ minutes. The weakest choice for the full study. With Gemini Helium it is what `inspect -- shots` uses: there it read the slate, and miscounted its beeps. |
 
 **The slate.** When an upload fails, a video model does not say so. It describes a film that does not exist, in confident detail. So every clip ends with 1.5 seconds that the tool
 added: a random code on screen and a few beeps. The model must report both. The right code means it saw the clip to its end, and the right count means it can hear. An answer without
@@ -70,8 +82,8 @@ Never put the product you are making into a prompt. The analysis stays clean of 
 replies are in `out/<film>/study/<reference>/`.
 
 - Read each film's **Measured** block and **Model against measurements** block first. A low agreement score means the
-  model's timings are loose: lean on the frame sheets, not on its words.
-- **Check what you rely on.** Open the frame sheet linked in a shot row, or any contact sheet, and confirm. A coding
+  model's timings are loose: lean on the measured cuts, not on its words.
+- **Check what you rely on.** Open the one frame sheet linked in that shot row, or `inspect -- zoom` on it, and confirm. Never open them all. A coding
   agent that can only see images can do the same. Never act on a model claim you have not seen.
 - The shot log shows measured times where the model was within 2 frames; "(est.)" marks its own.
 

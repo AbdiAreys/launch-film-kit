@@ -5,7 +5,7 @@ import test from 'node:test';
 import {ROOT, which} from '../tools/cli/lib.mjs';
 import {faceFindings} from '../tools/cli/check-rules.mjs';
 import {facesIn} from '../tools/photos/faces.mjs';
-import {creditsPage} from '../tools/photos/credits.mjs';
+import {creditsPage, unnamed} from '../tools/photos/credits.mjs';
 import {pick, usable} from '../tools/photos/open.mjs';
 
 test('open pictures: only licences that ask for no more than a credit', () => {
@@ -63,4 +63,9 @@ test('two more museums: only what they mark as free, with the maker and the larg
   const free = pick.rijks({work, file, seen: seen('https://creativecommons.org/publicdomain/mark/1.0/')});
   assert.deepEqual([free.user.name, free.alt_description, free.urls.small], ['A. Painter', 'The sea', 'https://iiif/a/full/640,/0/default.jpg']);
   assert.equal(pick.rijks({work, file, seen: seen('https://rightsstatements.org/InC')}), null);
+});
+
+test('a picture is spare when no code names its file or its bare name', () => {
+  const code = "const A = ['window.jpg', `photos/loaf.jpg`]; <Made src=\"moon\" />; // the deck";
+  assert.deepEqual(unnamed(['window.jpg', 'loaf.jpg', 'moon.webp', 'deck.jpg', 'house.jpg', 'house-near.webp', 'credits.json'], code), ['deck.jpg', 'house.jpg', 'house-near.webp']);
 });

@@ -6,6 +6,12 @@ const START = `${ELSE}
 Scans, music, samples, icons and logos that are not yours, one line each. This part is kept as you write it.
 `;
 
+/** The pictures no code of the film names, by file or by bare name. */
+export const unnamed = (files, code) => files.filter((f) => {
+  const m = f.match(/^(.+)\.(jpe?g|png|webp)$/i);
+  return m && !new RegExp(`['"\`/]${m[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\.[a-z]+)?['"\`]`, 'i').test(code);
+});
+
 export const creditsPage = ({film, photos, clips = {}, sounds = {}, fonts, old = ''}) => {
   const kept = old.includes(ELSE) ? old.slice(old.indexOf(ELSE)).trimEnd() + '\n' : START;
   const pics = Object.entries(photos).map(([name, p]) => `- ${name}: ${p.photographer_url ? `[${p.photographer}](${p.photographer_url})` : p.photographer}${p.photo_url ? `, [photo](${p.photo_url})` : ''}${p.source ? `, ${p.source}` : ''}${p.license ? `, ${p.license}` : ''}`);

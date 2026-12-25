@@ -22,6 +22,10 @@ score and foley locked to the picture. This file is the map; the skills hold the
 **No film is designed before the person has been asked how it should feel and has picked a direction from pictures.** `npm run ask -- <film>` prints the questions, `npm run explore -- <film>` draws the three directions, and `new`, `demo`, `render`, `master` and `check` stop until both are done.
 [The start](docs/start.md) says how, also when you were told to run alone.
 
+## Look at a video one way
+
+`npm run inspect -- shots <video>` (Gemini Helium watches it all and flags two or three moments), then `board` (the arc on one or two sheets), then `zoom` on a flagged moment (twenty frames at most). Never turn a video into pictures with ffmpeg or a script of your own. [Why, and how](docs/02-reference-study.md#look-at-a-video).
+
 ## Read in the order you need it
 
 The skill [make-launch-film](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when) says what to open before the directions, what after, and what at each step. Do not read everything at once.
@@ -52,7 +56,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | --- | --- |
 | Start | `doctor` `ask` `explore` `new` `capture` |
 | Go round again | `round` keeps the version they saw and what they said, then shows approved, last and now on one picture |
-| Learn | `examples` `study` `watch` |
+| Learn | `examples` `inspect` `study` `watch` |
 | Find the idea | `cards` `direct` `sketch` `pick` |
 | Build | `studio` `stills` `photos` `footage` `sounds` `icons` `fonts` `beats` `voice` `sound` `demo`, and with rendered 3D `textures` `3d` |
 | Judge | `check` `frames` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |

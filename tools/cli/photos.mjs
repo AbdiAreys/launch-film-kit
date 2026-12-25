@@ -3,7 +3,7 @@
 // public/<film>/photos/. A photo that shows a person is marked, so that somebody thinks about it.
 import fs from 'node:fs';
 import path from 'node:path';
-import {creditsPage} from '../photos/credits.mjs';
+import {creditsPage, unnamed} from '../photos/credits.mjs';
 import {PEOPLE, facesIn} from '../photos/faces.mjs';
 import {PLACES, searchOpen} from '../photos/open.mjs';
 import {VIEW, lookRound, panorama, viewArgs} from '../photos/panorama.mjs';
@@ -50,6 +50,9 @@ npm run photos -- <command> ...
   outline <film> <photo|file> [points]                                    the outline of a cut-out as points, for a drawing or a
                                                                           letter that turns into the thing in the picture
                                                                           -> films/<film>/<photo>.outline.json (docs/parts.md)
+  tidy [film]                                                             the starter's pictures and others that no code of the
+                                                                          film names go to out/<film>/spare-photos, and the
+                                                                          credits are written again. Do it when the film is whole
   credits [film]                                                          write public/<film>/photos/credits.json from the
                                                                           photographers' details saved by get, and
                                                                           films/<film>/credits.md, to post with the film
@@ -157,8 +160,20 @@ if (cmd === 'search') {
   const input = own ?? findInput(args[1], 'cut');
   const out = path.join(ROOT, 'films', film, `${baseName(input)}.outline.json`);
   uv(['opencv-python-headless', 'numpy'], 'outline.py', [input, out, ...(args[2] ? [args[2]] : [])]);
-} else if (cmd === 'credits') {
+} else if (cmd === 'credits' || cmd === 'tidy') {
   const film = filmForAssets(args[0]);
+  if (cmd === 'tidy') {
+    const from = path.join(ROOT, 'public', film, 'photos');
+    const read = (d) => (fs.existsSync(d) ? fs.readdirSync(d, {withFileTypes: true}) : []).map((e) => (e.isDirectory() ? read(path.join(d, e.name)) : /\.(tsx?|json)$/.test(e.name) ? fs.readFileSync(path.join(d, e.name), 'utf8') : '')).join('\n');
+    const spare = unnamed(fs.existsSync(from) ? fs.readdirSync(from) : [], read(path.join(ROOT, 'films', film)));
+    const to = path.join(ROOT, 'out', film, 'spare-photos');
+    if (spare.length) fs.mkdirSync(to, {recursive: true});
+    for (const f of spare) {
+      fs.copyFileSync(path.join(from, f), path.join(to, f));
+      fs.rmSync(path.join(from, f));
+    }
+    console.log(spare.length ? `${spare.length} picture${spare.length === 1 ? '' : 's'} nothing names, put aside in ${rel(to)}: ${spare.join(', ')}` : `Every picture in ${rel(from)} is named by the film.`);
+  }
   const dir = path.join(ROOT, 'public', film, 'photos');
   const file = path.join(dir, 'credits.json');
   const old = fs.existsSync(file) ? readJson(file).photos ?? {} : {};

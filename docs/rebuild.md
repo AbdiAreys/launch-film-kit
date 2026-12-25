@@ -6,8 +6,8 @@ It is for learning. The rebuilt frames stay on this computer, and the film you m
 
 ## Measure, do not describe
 
-1. **True frames.** Take the pictures out with their own times, never at a rate you chose: `ffmpeg -i film.mp4 -fps_mode passthrough frames/%05d.png`. A film at 24 or 60 frames a second read at 30 shows moves that were never there.
-2. **A sheet of all of them** for the stretch you want, thirty or so to a page. Mark where each thing starts and stops. Most moves are shorter than you thought: 8 to 12 frames.
+1. **Let a model watch first.** `npm run inspect -- shots film.mp4` has Gemini Helium see all of it and flag the two or three moments worth your time, and `board` shows the whole arc on one or two sheets ([how to look at a video](02-reference-study.md#look-at-a-video)). Never turn a film into a folder of pictures.
+2. **One close look at the move,** at the film's own rate: `npm run inspect -- zoom film.mp4 --start 3.2 --end 3.8 --fps 30`. Twenty frames is the most, and it is enough. A film at 24 or 60 frames a second read at another rate shows moves that were never there. Mark where each thing starts and stops. Most moves are shorter than you thought: 8 to 12 frames.
 3. **Follow one edge.** Write down where it is on each frame, and draw the numbers. The curve is in the list: half of the way in three frames and then a long settling is an ease-out to the third or fourth power. Put the list into `keyed` as it is when no named curve fits.
 4. **Sizes from type.** Find the font, set the same words at a known size, compare widths. That gives the size to a pixel. Lines, gaps and corners follow from it.
 5. **Colours from flat places,** the middle value of a patch, never one pixel.
