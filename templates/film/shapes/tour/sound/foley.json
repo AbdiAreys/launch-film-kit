@@ -1,0 +1,87 @@
+{
+ "about": "What each thing in the film sounds like when it is touched: lamps, wooden cards, a key, the air of a wide place. Rename and replace them when the things change; anything that plays more than once needs at least 3 variants.",
+ "seed": 17,
+ "sounds": {
+  "lamp": {
+   "variants": 5,
+   "layers": [
+    {"make": "sample", "sample": "switch-*", "gain": -3},
+    {"make": "felt", "note": "E", "size": 0.36, "gain": -5, "delay": 0.02}
+   ]
+  },
+  "swing": {
+   "variants": 3,
+   "layers": [
+    {"make": "wind", "seconds": 0.9, "low": 120, "high": 2800, "peak": 0.72},
+    {"make": "sample", "sample": "cajon-low-*", "gain": -6, "delay": 0.78}
+   ]
+  },
+  "press": {
+   "variants": 4,
+   "layers": [
+    {"make": "sample", "sample": "switch-*"},
+    {"make": "slap", "size": 0.3, "gain": -8}
+   ]
+  },
+  "close-up": {
+   "variants": 4,
+   "layers": [
+    {"make": "sample", "sample": "block-*", "gain": -5},
+    {"make": "sample", "sample": "cajon-soft-*", "gain": -3, "delay": 0.05},
+    {"make": "paper", "seconds": 0.14, "flutter": 0, "bright": 0.5, "gain": -7}
+   ]
+  },
+  "switch": {
+   "variants": 1,
+   "layers": [
+    {"make": "sample", "sample": "switch-2"},
+    {"make": "felt", "note": "B", "size": 0.3, "gain": -6}
+   ]
+  },
+  "catch": {
+   "variants": 5,
+   "layers": [
+    {"make": "sample", "sample": "block-*", "gain": -4},
+    {"make": "click", "low": 1200, "high": 7000, "gain": -12}
+   ]
+  },
+  "set-down": {
+   "variants": 1,
+   "layers": [
+    {"make": "wind", "seconds": 0.3, "low": 240, "high": 2600, "peak": 0.4, "gain": -4},
+    {"make": "sample", "sample": "cajon-low-1", "delay": 0.16},
+    {"make": "felt", "note": "G", "size": 0.6, "gain": -6, "delay": 0.16}
+   ]
+  },
+  "slide": {
+   "variants": 1,
+   "layers": [
+    {"make": "paper", "seconds": 0.5, "flutter": 0, "bright": 0.5},
+    {"make": "wind", "seconds": 0.6, "low": 200, "high": 2200, "peak": 0.5, "gain": -4}
+   ]
+  },
+  "open-night": {
+   "variants": 1,
+   "layers": [
+    {"make": "sample", "sample": "switch-1", "gain": -3},
+    {"make": "wind", "seconds": 1.1, "low": 80, "high": 1600, "peak": 0.45},
+    {"make": "tone", "from": 98, "to": 49, "glide": 0.7, "rise": 0.05, "fall": 0.6, "wave": "sine", "gain": -3}
+   ]
+  },
+  "take": {
+   "variants": 3,
+   "layers": [
+    {"make": "felt", "note": "B", "size": 0.34},
+    {"make": "sample", "sample": "block-*", "gain": -9}
+   ]
+  },
+  "open-day": {
+   "variants": 1,
+   "layers": [
+    {"make": "wind", "seconds": 1.0, "low": 220, "high": 5200, "peak": 0.8},
+    {"make": "sample", "sample": "cajon-low-2", "gain": -2, "delay": 0.86},
+    {"make": "felt", "note": "G", "size": 0.8, "gain": -4, "delay": 0.86}
+   ]
+  }
+ }
+}

@@ -23,11 +23,11 @@ frames next to theirs (`npm run examples -- --beside <film>`) before you show an
 | --- | --- |
 | 1. Ask, gather, explore, pick | [The start](../../../docs/start.md): `npm run ask`, then `npm run explore`. [Directions](../../../docs/directions.md): surreal, practical, motion or tech. [Where to get pictures, footage, sounds and fonts](../../../docs/assets.md). [Intake](../../../docs/01-intake.md). [The brand kit](../../../docs/brand.md), gathered from the product before any chain. Skill `study-launch-films` for the owner's references |
 | 2. Chains | `npm run cards -- <film>`, then [the join plan](../../../docs/chains.md#the-join-plan) in `brief.md`, before any shot. Skill `pitch-launch-film`, when the ideas are all ordinary |
-| 3. The proof | [Software in motion](../../../docs/software.md) when that is the product. [Acts](../../../docs/parts.md#acts), the shots that are ready. [Worlds](../../../docs/worlds.md) for what a place is made of, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
+| 3. The proof | [Software in motion](../../../docs/software.md) and [a real screen, as code](../../../docs/app.md) when that is the product. [Acts](../../../docs/parts.md#acts), the shots that are ready. [Worlds](../../../docs/worlds.md) for what a place is made of, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
 | 4. Building | [Picture](../../../docs/04-picture-remotion.md), skill `set-film-type`, skill `score-launch-film`. Only if the film has them: [pictures](../../../docs/06-photos.md), [a voice](../../../docs/07-sound.md#a-voice-over), [Blender](../../../docs/05-blender.md) |
 | 5. Fresh eyes | Skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
-| A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
+| A move will not come | [Learn it by rebuilding it](../../../docs/rebuild.md), with how the hard ones are made. [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
 In `films/press`, read `timing.ts`, `shots/Font.tsx` and `shots/Climb.tsx`: they are made of letters, a photograph and an app, with nothing rendered, and they are the level for motion. The soda and the guitar around them are
@@ -43,7 +43,7 @@ Never build inside a plugin's cache.
 Only when they told you to run without them do you pick alone, and you say so.
 
 `npm run new` starts the film as [the boards they approved](../../../docs/start.md#5-the-slate): their code, playing in time, with a score. Take that apart into one place with one camera, and take every colour, letter and line from its `LOOK`. To see how a whole film moves, make a scratch one:
-`npm run new -- zz-look --shape screen` (software people look at), `words` (a model, an API, a service with nothing to look at) or `things` (what people eat, wear, hold). Take an act from it when it fits. If a stranger could tell that two films began from the same starter, the second is not finished.
+`npm run new -- zz-look --shape tour` (an app or a site in a real place, with full screens), `screen` (one control and one screen), `words` (a model, an API, a service with nothing to look at) or `things` (what people eat, wear, hold). Take an act from it when it fits. If a stranger could tell that two films began from the same starter, the second is not finished.
 
 **It gets good in rounds.** `npm run round -- <film> --words "what they said"` keeps the version they saw and every point they made. After the next render, `npm run round -- <film>` shows what was approved, the last version and this one together ([what they said, and what they meant](../../../docs/08-review-loop.md#what-they-said-and-what-they-meant)).
 
@@ -115,7 +115,7 @@ and send the boards and your choices with the film. Spending money and publishin
 
 **The picture**
 
-1. **Show the product [in use](../../../docs/placement.md): its real job, in its real place, and what is different after.** Never how it works. No commands, file names, check marks or feature names on screen, and code only when `brief.md` allows it.
+1. **Show the product [in use](../../../docs/placement.md): its real job, in its real place, and what is different after.** Never how it works. No commands, file names or feature names as the film's own words, and code only when `brief.md` allows it. The product's screens have [everything a real one has](../../../docs/app.md#what-a-real-screen-holds).
    Every section sells this product and no other.
 2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed, and the film flows over it.** By default it is [one continuous place](../../../docs/native.md#one-place) with one camera, in the picture and in the sound. One thing visibly becomes, opens, hides or carries the next. No crossfades, no jumps, nothing pops. Quick cuts only inside [one run](../../../docs/collage.md#the-run),
@@ -123,8 +123,8 @@ and send the boards and your choices with the film. Spending money and publishin
 4. **The product is in the picture, and motion design carries it.** Its control, its screens, what it makes, its mark, and letters that act. No invented characters, no illustrated scenes. A plain rectangle, bar, line or disc never stands
    for a thing: show the thing. Any picture [its licence allows](../../../docs/06-photos.md#what-may-be-used) is welcome when it is the thing or carries the idea, and wrong as a filler ([what carries it](../../../docs/level.md#what-carries-it)). **Rendered 3D is never needed:** the film is complete without it,
    and it goes in only when `npm run doctor` says this computer can make it and the owner wants it. Never a plain-coloured 3D shape. No AI video, no founder to camera, no generated people, and [no stranger shown as a customer](../../../docs/06-photos.md#people).
-5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred. **Build on moves that work:** [the ways](../../../docs/chains.md#ways-one-thing-becomes-another), [how software moves](../../../docs/software.md), [the dark film's moves](../../../docs/collage.md#moves-that-real-films-use), a film you studied. What is new is what they are done to. No picture bounces when it is swapped.
-6. **Things move, sentences stand.** One thing moves, for a reason, and lands: the product did something, or this carries us to what is next. Then the line beside it
+5. **The camera goes somewhere and lands, or stands still.** A slow push is never the event: something else happens meanwhile, or it goes. Fast moves are blurred. **Build on moves that work:** [the ways](../../../docs/chains.md#ways-one-thing-becomes-another), [how software moves](../../../docs/software.md), [the dark film's moves](../../../docs/collage.md#moves-that-real-films-use), a film you studied. What is new is what they are done to. No picture bounces when it is swapped.
+6. **Things move, sentences stand.** One thing leads, for a reason, and lands, and what it touched answers a few frames later: the product did something, or this carries us to what is next. Then the line beside it
    stands whole and still while it is read. At rest the frame is a [composed picture](../../../docs/level.md#the-frame-at-rest): one heavy thing and [something that answers it](../../../docs/balance.md).
 7. **The look belongs to this company.** `brief.md` names [tech](../../../docs/tech.md), [collage](../../../docs/collage.md) or colour, never bright by habit, and the key picture. Its material, its light and its
    shape are in every place, up to the mark.

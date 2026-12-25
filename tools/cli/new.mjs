@@ -1,4 +1,4 @@
-// npm run new -- <id> [--shape screen|words|things] [--name "Product"] [--bpm 120] [--bars 16]: makes films/<id> from templates/film.
+// npm run new -- <id> [--shape tour|screen|words|things] [--name "Product"] [--bpm 120] [--bars 16]: makes films/<id> from templates/film.
 // Without a shape the film starts as the boards somebody approved (films/<id>/slate). With one, the copy is a whole film that already moves the way a finished one does, made of the acts in src/engine/acts. Everything the
 // product has to bring is in one file, product.tsx, and npm run check fails while any of the made-up content is left in it.
 import fs from 'node:fs';
@@ -22,6 +22,15 @@ export const SHAPES = {
     grow: ['key', 'use', 'move', 'use', 'use', 'key', 'close', 'use', 'move', 'use'],
     chords: {move: ['Em9', 'Cmaj', 'Em9'], use: ['C', 'G', 'Am', 'D'], key: ['Em9'], close: ['G']},
     hole: ['use', (n) => n * 4 - 6],
+  },
+  tour: {
+    for: 'an app or a site, shown working in a real place',
+    bpm: 120,
+    bars: 14,
+    least: {place: 2, find: 2, inside: 1, page: 2, nights: 2, morning: 1, close: 2},
+    grow: ['morning', 'find', 'inside', 'page', 'nights', 'close', 'place', 'find', 'page', 'nights'],
+    chords: {place: ['Em9', 'Cmaj'], find: ['Em9', 'Cmaj', 'Am', 'D'], inside: ['Cmaj', 'G'], page: ['Em9', 'Cmaj', 'Am', 'D'], nights: ['Am', 'Cmaj', 'Em9', 'D'], morning: ['G', 'C'], close: ['D', 'G', 'G']},
+    hole: ['nights', (n) => n * 4 - 2],
   },
   screen: {
     for: 'software with a screen',
@@ -122,6 +131,16 @@ const heard = (name, text, t) => (name === 'cues.json' && t.N_TAUT === '1' ? tex
  * `npm run ask` brought the last two before the film was there. */
 const APART = new Set(['direction', 'blender', 'shapes', 'explore', 'kit']);
 
+/** The place that the tour and the board "in place" start in: photographs with a free licence, each with its credit. What the film has already is kept. */
+export const starterPictures = (root, film, kit = ROOT) => {
+  const from = path.join(kit, 'assets', 'pictures', 'starter');
+  const to = path.join(root, 'public', film, 'photos');
+  fs.mkdirSync(to, {recursive: true});
+  const had = fs.existsSync(path.join(to, 'credits.json')) ? readJson(path.join(to, 'credits.json')) : null;
+  for (const f of fs.readdirSync(from)) if (!fs.existsSync(path.join(to, f))) fs.copyFileSync(path.join(from, f), path.join(to, f));
+  if (had) fs.writeFileSync(path.join(to, 'credits.json'), `${JSON.stringify({...had, photos: {...readJson(path.join(from, 'credits.json')).photos, ...had.photos}}, null, 2)}\n`);
+};
+
 /** Copies `templates/film` and one of its shapes from the kit into `<root>/films/<id>`. What the start of the film left there, the answered brief and
  * the fonts of the exploration, is kept. Returns the files written, relative to the film folder. */
 export const newFilm = ({root, kit = ROOT, ...choice}) => {
@@ -170,6 +189,9 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
   // the fonts of the exploration stay, and one called `voice`, `worker` or `detail` takes the placeholder's place
   if (Object.keys(chosen).length) fs.writeFileSync(fontsFile, `${JSON.stringify({fonts: {...readJson(fontsFile).fonts, ...chosen}}, null, 2)}\n`);
   if (slate) return written.sort();
+  if (choice.shape === 'tour') {
+    starterPictures(root, t.ID, kit);
+  }
   // and so do the letters that stretch
   fs.copyFileSync(path.join(starter, 'letters.json'), path.join(to, 'letters.json'));
   fs.copyFileSync(path.join(starter, 'anybody-LICENSE.txt'), path.join(fonts, 'anybody-LICENSE.txt'));
@@ -180,7 +202,7 @@ export const newFilm = ({root, kit = ROOT, ...choice}) => {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values: o, positionals} = cli(
     `
-npm run new -- <id> [--shape slate|screen|words|things] [--name "Product"] [--bpm 120] [--bars 14]
+npm run new -- <id> [--shape slate|tour|screen|words|things] [--name "Product"] [--bpm 120] [--bars 14]
 
 Makes films/<id> from the direction somebody approved. The code of its boards is copied to films/<id>/slate, and the film plays them in time with
 a score and foley: the move, the product at work, the one picture, the name. Every shot takes its colours, letters and lines from the slate's LOOK.

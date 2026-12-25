@@ -66,6 +66,23 @@ export const light = (c: string) => {
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 };
 
+/** The skin of the product's screens in a look somebody approved (engine/look.ts). `ground` picks which of its grounds they stand on. */
+export const skinOf = (l: {grounds: readonly string[]; surface: string; ink: string; soft: string; accent: string; line: string; corner: number; voice: string; weight: number; detail?: string}, o: Partial<Skin> & {on?: number} = {}): Skin => {
+  const {on = 0, ...rest} = o;
+  const mix = (a: string, b: string, p: number) => {
+    const [x, y] = [rgb(a), rgb(b)];
+    return `#${x.map((v, i) => Math.round(v + (y[i] - v) * p).toString(16).padStart(2, '0')).join('')}`;
+  };
+  const ground = l.grounds[Math.min(on, l.grounds.length - 1)];
+  const dark = light(ground) < 0.45;
+  return {
+    ground, panel: l.surface, raised: mix(l.surface, l.ink, 0.07), line: l.line, ink: l.ink, soft: l.soft, dim: mix(l.soft, ground, 0.35),
+    accent: l.accent, onAccent: light(l.accent) > 0.5 ? mix(l.accent, '#000000', 0.85) : mix(l.accent, '#ffffff', 0.94),
+    good: dark ? '#8fd6a8' : '#1e7a56', warn: dark ? '#ffb04a' : '#b3650a',
+    voice: l.voice, detail: l.detail ?? l.voice, weight: Math.min(600, Math.max(400, l.weight)), corner: l.corner, ...rest,
+  };
+};
+
 /** 1234567.8 -> "1,234,568"; decimals only when asked. */
 export const figure = (v: number, decimals = 0) => {
   const [a, b] = Math.abs(v).toFixed(decimals).split('.');

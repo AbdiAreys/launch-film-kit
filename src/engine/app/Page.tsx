@@ -123,7 +123,7 @@ export const Grid: React.FC<GridProps> = ({ f, w, items }) => {
   return (
     <div style={{ position: 'relative', width: w, height: H }}>
       {items.map((it, i) => {
-        const p = come(f, i);
+        const p = come(f, i * 0.4);
         const x = (i % 2) * (colW + gap);
         const y = Math.floor(i / 2) * (100 + gap);
         const fromW = it.from ? Math.min(colW * 0.36, wide(it.from, 15, k.detail, 400, 0)) : 0;

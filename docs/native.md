@@ -20,7 +20,7 @@ top. One orange filter on everything, to hide that none of it matched. This page
 
 The screen is the hardest thing to make belong, and the first thing people see is wrong.
 
-- **Never stick a screen on footage.** Not on a found television, not on a photographed laptop, not floating in front of a landscape. The angle, the light and the grain never match, and everybody sees it.
+- **Never stick a screen on footage.** Not on a found television, not on a photographed laptop, not floating in front of a landscape. The angle, the light and the grain never match, and everybody sees it. *One exception:* a flat wall, window or page in a still photograph, with its corners measured, that turns to face us and **becomes** the screen ([in place](tastes/in-place.md)).
 - **Build it from what is already there.** The line that was the horizon becomes the line between two rows. The moon becomes the dot of the first item. The words that stood in the landscape are the headline when the camera arrives. Then nothing has to be put on.
 - **Or go into it.** The camera falls into the thing and the screen is the new place, filling the frame, with its own ground.
 - **Let it give way.** What it says is fixed, what it is made of is the film's: [the parts, laid out again](software.md#the-screen-gives-way-to-the-film) in the material and the light of the place.

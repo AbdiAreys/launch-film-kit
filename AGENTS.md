@@ -13,6 +13,8 @@ score and foley locked to the picture. This file is the map; the skills hold the
 | Choose or fix the type | [set-film-type](.agents/skills/set-film-type/SKILL.md) |
 | Make or fix the sound | [score-launch-film](.agents/skills/score-launch-film/SKILL.md) |
 | Say what is wrong with a film | [review-launch-film](.agents/skills/review-launch-film/SKILL.md) |
+| Learn a move from a film you admire | [Rebuild it](docs/rebuild.md) |
+| Build the product's screens | [A real screen, as code](docs/app.md) |
 | Design a move, a transition or a slow stretch | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), another author's work, bundled whole. Where it and this kit disagree, the kit's rules win |
 
 ## Ask first
@@ -34,8 +36,9 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | `films/press/` | The standard: pace, motion, joins and sound. Match how it moves, never reuse its look. Its soda and guitar are rendered 3D, an extra no film needs |
 | `films/hourfold/` and the rest | [Examples](docs/examples.md) for invented products, each another direction, taste and kind of business. Each has an `example.json` that says what to learn from it |
 | `public/<film>/` | What the film loads: `photos/`, `clips/` (footage), `captures/` (the real product), `audio/`, `fonts/`; `3d/` and `textures/` only with rendered 3D |
-| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, the [acts](docs/parts.md#acts) and the [parts](docs/parts.md) |
-| `templates/film/` | What `npm run new` copies: a whole film at the level, in three shapes, with everything to replace in `product.tsx` |
+| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, the [acts](docs/parts.md#acts), the [parts](docs/parts.md) and, in `app/`, [the product's screens](docs/app.md) |
+| `templates/film/` | What `npm run new` copies: a whole film at the level, in four shapes, with everything to replace in `product.tsx` |
+| `assets/` | What the kit gives a film: fonts, samples to play a score on, idea cards, and one real place to start in (`pictures/starter/`) |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
 | `memory/` | The ideas and cards earlier films used, and what owners picked or turned down, so no film repeats one |
 | `docs/` | The pages of each step, [tastes](docs/taste.md#3-take-one-taste-and-go-all-the-way) (a point of view each, with code), [assets](docs/assets.md) (where to get footage, pictures, sounds and fonts), a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |

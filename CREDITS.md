@@ -37,6 +37,25 @@ The skies in Hourfold, one an hour, in `public/hourfold/photos/` (`day.jpg` is a
 
 They were cropped, and graded into one day. Hourfold does not exist; the photographers and Unsplash have nothing to do with it.
 
+## The place the starter films begin in
+
+In `assets/pictures/starter/`, all free to use with no conditions. `credits.json` there has a line for each file, and `npm run new` and `npm run explore` copy it with the pictures.
+
+| Picture | By | From |
+| --- | --- | --- |
+| `house`, `house-near` | Jarod Guest and Greg Zaal | [Glasshouse Sunset](https://polyhaven.com/a/glasshouse_sunset), Poly Haven, CC0 |
+| `inside`, `kitchen` | Dario Barresi | [Glasshouse Interior](https://polyhaven.com/a/glasshouse_interior), Poly Haven, CC0 |
+| `stars` | Greg Zaal | [Aarfontein Night](https://polyhaven.com/a/aarfontein_night), Poly Haven, CC0 |
+| `spruce` | Andreas Mischok | [Lago Disola](https://polyhaven.com/a/lago_disola), Poly Haven, CC0 |
+| `deck` | Dimitrios Savva and Jarod Guest | [Treetop Balcony](https://polyhaven.com/a/treetop_balcony), Poly Haven, CC0 |
+| `lodge` | Sergej Majboroda | [Wooden Motel](https://polyhaven.com/a/wooden_motel), Poly Haven, CC0 |
+| `reed` | Greg Zaal | [Sabie Tent](https://polyhaven.com/a/sabie_tent), Poly Haven, CC0 |
+| `hearth` | Greg Zaal and Jarod Guest | [Qwantani Patio](https://polyhaven.com/a/qwantani_patio), Poly Haven, CC0 |
+| `pier` | Greg Zaal | [Bell Park Pier](https://polyhaven.com/a/bell_park_pier), Poly Haven, CC0 |
+| `moon` | NASA's Scientific Visualization Studio | [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), public domain |
+
+They are flat views cut out of photographs that go all the way round. The house's sky was cut away, and the stars put in its place.
+
 ## Photographs and scans in Press
 
 From Unsplash, under the [Unsplash licence](https://unsplash.com/license), not MIT:

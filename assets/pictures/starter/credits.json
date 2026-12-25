@@ -1,0 +1,16 @@
+{
+ "photos": {
+  "house": {"file": "house.jpg", "photographer": "Jarod Guest and Greg Zaal", "photo_url": "https://polyhaven.com/a/glasshouse_sunset", "source": "Poly Haven", "license": "CC0"},
+  "house-near": {"file": "house-near.webp", "photographer": "Jarod Guest and Greg Zaal", "photo_url": "https://polyhaven.com/a/glasshouse_sunset", "source": "Poly Haven", "license": "CC0"},
+  "stars": {"file": "stars.jpg", "photographer": "Greg Zaal", "photo_url": "https://polyhaven.com/a/aarfontein_night", "source": "Poly Haven", "license": "CC0"},
+  "inside": {"file": "inside.jpg", "photographer": "Dario Barresi", "photo_url": "https://polyhaven.com/a/glasshouse_interior", "source": "Poly Haven", "license": "CC0"},
+  "kitchen": {"file": "kitchen.jpg", "photographer": "Dario Barresi", "photo_url": "https://polyhaven.com/a/glasshouse_interior", "source": "Poly Haven", "license": "CC0"},
+  "spruce": {"file": "spruce.jpg", "photographer": "Andreas Mischok", "photo_url": "https://polyhaven.com/a/lago_disola", "source": "Poly Haven", "license": "CC0"},
+  "deck": {"file": "deck.jpg", "photographer": "Dimitrios Savva and Jarod Guest", "photo_url": "https://polyhaven.com/a/treetop_balcony", "source": "Poly Haven", "license": "CC0"},
+  "lodge": {"file": "lodge.jpg", "photographer": "Sergej Majboroda", "photo_url": "https://polyhaven.com/a/wooden_motel", "source": "Poly Haven", "license": "CC0"},
+  "reed": {"file": "reed.jpg", "photographer": "Greg Zaal", "photo_url": "https://polyhaven.com/a/sabie_tent", "source": "Poly Haven", "license": "CC0"},
+  "hearth": {"file": "hearth.jpg", "photographer": "Greg Zaal and Jarod Guest", "photo_url": "https://polyhaven.com/a/qwantani_patio", "source": "Poly Haven", "license": "CC0"},
+  "pier": {"file": "pier.jpg", "photographer": "Greg Zaal", "photo_url": "https://polyhaven.com/a/bell_park_pier", "source": "Poly Haven", "license": "CC0"},
+  "moon": {"file": "moon.webp", "photographer": "NASA's Scientific Visualization Studio", "photo_url": "https://svs.gsfc.nasa.gov/4720", "source": "NASA", "license": "public domain"}
+ }
+}

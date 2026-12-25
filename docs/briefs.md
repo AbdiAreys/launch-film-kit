@@ -32,6 +32,7 @@ Hard rules:
 - The look is the one brief.md names: docs/tech.md for tech, docs/collage.md for collage, strong grounds for colour.
 - Things move, sentences stand. One thing leads each frame, nothing covers the words, no plain boxes, no invented characters: the product is in the picture. docs/level.md is the standard.
 - Every transition, type move, camera move and sound comes from the plan in brief.md, docs/parts.md or docs/chains.md.
+- Screens are full and true (docs/app.md): real content in every row, sizes and frames as given, nothing grey standing in.
 - No real brands, logos or domains unless brief.md lists them. Invented names only.
 - Never print, copy or commit an API key. Keys come from environment variables. Check the one you need is set, without
   printing it. If it is not, skip that step and report it.

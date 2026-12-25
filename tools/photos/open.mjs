@@ -65,7 +65,16 @@ export const pick = {
   },
   // a surface seen straight from above, evenly lit: something a flat film can stand on
   material: ([id, a]) => shape({id, title: `${a.name}: ${[...(a.categories ?? []), ...(a.tags ?? [])].join(', ')}`, who: Object.keys(a.authors ?? {}).join(', '), page: `https://polyhaven.com/a/${id}`, small: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/${id}/${id}_diff_1k.jpg`, full: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/${id}/${id}_diff_4k.jpg`, spare: `https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/${id}/${id}_diff_2k.jpg`, width: a.max_resolution?.[0], height: a.max_resolution?.[1], source: 'Poly Haven', license: 'CC0'}),
+  // the whole view from one spot, all the way round: flat pictures of one place are cut out of it (panorama.mjs)
+  place: ([id, a]) => shape({id, title: `${id}: ${[...(a.categories ?? []), ...(a.tags ?? [])].join(', ')}`, who: Object.keys(a.authors ?? {}).join(', '), page: `https://polyhaven.com/a/${id}`, small: `https://cdn.polyhaven.com/asset_img/primary/${id}.png?height=400`, full: `https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/${id}.jpg`, width: a.max_resolution?.[0], height: a.max_resolution?.[1], source: 'Poly Haven', license: 'CC0'}),
   web: (r) => (usable(r.license) && r.url ? shape({id: r.id, title: r.title, who: r.creator, page: r.foreign_landing_url, small: r.thumbnail ?? r.url, full: r.url, width: r.width, height: r.height, source: r.source ?? r.provider, license: `${r.license === 'cc0' || r.license === 'pdm' ? r.license.toUpperCase() : `CC ${r.license.toUpperCase()}`} ${r.license_version ?? ''}`.trim()}) : null),
+};
+
+/** Poly Haven has no search of its own: the list of everything, those with most of the words first. */
+const haven = async (kind, query, n) => {
+  const words = query.toLowerCase().split(/\s+/);
+  const score = ([id, a]) => words.filter((w) => `${id} ${a.name} ${a.categories} ${a.tags} ${a.description ?? ''}`.toLowerCase().includes(w)).length;
+  return Object.entries(await ask(`https://api.polyhaven.com/assets?t=${kind}`)).map((e) => [score(e), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0] || b[1][1].download_count - a[1][1].download_count).slice(0, n).map(([, e]) => e);
 };
 
 const read = {
@@ -102,11 +111,8 @@ const read = {
     if (d.error) throw new Error(`Wikimedia Commons: ${d.error.info}`);
     return Object.values(d.query?.pages ?? {}).sort((a, b) => a.index - b.index).map(pick.commons);
   },
-  material: async (query, n) => {
-    const words = query.toLowerCase().split(/\s+/);
-    const score = ([id, a]) => words.filter((w) => `${id} ${a.name} ${a.categories} ${a.tags}`.toLowerCase().includes(w)).length;
-    return Object.entries(await ask('https://api.polyhaven.com/assets?t=textures')).map((e) => [score(e), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0] || b[1][1].download_count - a[1][1].download_count).slice(0, n).map(([, e]) => pick.material(e));
-  },
+  material: async (query, n) => (await haven('textures', query, n)).map(pick.material),
+  place: async (query, n) => (await haven('hdris', query, n)).map(pick.place),
   web: async (query, n) => (await ask(`https://api.openverse.org/v1/images/?${q({q: query, license: 'cc0,pdm,by', size: 'large', page_size: Math.min(20, n)})}`)).results.map(pick.web),
 };
 export const PLACES = Object.keys(read);

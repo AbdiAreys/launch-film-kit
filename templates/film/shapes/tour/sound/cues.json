@@ -1,0 +1,31 @@
+{
+ "about": "Which sound plays on which picture event. A cue names an event from timing.ts, never a frame, so the sound moves when the picture does. Every field is explained at the top of tools/sound/mix.py. A thing is heard when it touches something; words make no sound.",
+ "space": "studio",
+ "bed": {"lufs": -15.5},
+ "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "place.lit.*", "play": "lamp", "level": -13, "class": "secondary", "room": -13, "pan": [-0.2, 0.3]},
+  {"on": "place.turn", "play": "swing", "level": -11, "class": "hero", "room": -14},
+  {"on": "find.hold", "play": "press", "level": -17, "class": "secondary", "room": -16, "pan": -0.3},
+  {"on": "find.narrow.*", "play": "close-up", "level": -13, "class": "secondary", "room": -15, "pan": [0.05, 0.3]},
+  {"on": "find.tick", "play": "switch", "level": -11, "class": "secondary", "room": -15, "pan": -0.25},
+  {"on": "find.press", "play": "press", "level": -9, "class": "hero", "room": -14},
+  {"on": "inside.in", "play": "swing", "level": -21, "class": "secondary", "room": -14},
+  {"on": "inside.seen.*", "play": "catch", "level": -15, "class": "secondary", "room": -14, "pan": [-0.3, 0.3]},
+  {"on": "page.set", "play": "set-down", "level": -10, "class": "hero", "room": -15},
+  {"on": "page.next", "play": "slide", "level": -15, "class": "secondary", "room": -16},
+  {"on": "page.press", "play": "open-night", "level": -9, "class": "hero", "room": -12},
+  {"on": "nights.take", "play": "press", "level": -15, "class": "secondary", "room": -14, "pan": 0.1},
+  {"on": "nights.night.*", "play": "take", "level": -12, "class": "secondary", "room": -12, "pan": [0.1, 0.4]},
+  {"on": "nights.open", "play": "open-day", "level": -8, "class": "hero", "room": -12},
+  {"on": "morning.row.*", "play": "catch", "level": -17, "class": "secondary", "room": -15, "pan": -0.3},
+  {"on": "close.turn", "play": "swing", "level": -21, "class": "secondary", "room": -14},
+  {"on": "close.mark", "play": "lamp", "level": -8, "class": "hero", "room": -13}
+ ],
+ "silent": {
+  "morning.phone": "the day that opens is the sound of it",
+  "close.name": "the lamp is still ringing",
+  "close.line": "the lamp is still ringing",
+  "close.address": "the lamp is still ringing"
+ }
+}

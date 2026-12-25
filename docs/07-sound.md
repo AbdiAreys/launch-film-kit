@@ -202,6 +202,16 @@ Commercial use of ElevenLabs needs a paid plan.
 `npm run sounds -- search door door closing` finds recordings that ask for no more than a credit, and `get` puts one in `films/<id>/sound/found/` and where the mixer looks. `--music` finds music, for `--score track:<file>`. [Other places](assets.md#places-without-a-command) have thousands more. A real recording under a
 modelled sound is often what makes a place feel real: a room, a street, rain.
 
+### A recording under the whole film
+
+When the picture is made from a sound (birds, an engine, a room, a voice memo), that sound is a track of its own, as long as the film, and the music makes room for it. In `cues.json`:
+
+```json
+"recording": {"file": "public/churr/audio/birds.wav", "lufs": -19, "duck": 4, "room": -14}
+```
+
+`lufs` is how loud it is, `duck` how many dB the music above 300 Hz goes down while it sounds, and `room` how much of the score's own room it gets, so that both were recorded in one place. [Churr](../films/churr/README.md) draws everything on its screens from such a track.
+
 ### 8. Look at the arc
 
 `npm run arc -- <id>` draws loudness and the low, middle and high bands over the film's events, and lists what is flat, missing, cut off or silent by accident. `--ref film.mp4` lays your

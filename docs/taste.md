@@ -26,6 +26,7 @@ A taste is what somebody loves and, more useful, **what they refuse**. These are
 | [Engraved](tastes/engraved.md) | One set of lines, like a banknote. Each is a real record and its width a real number | Many of one thing with an order in them: payments, contracts, logistics, data | tech, motion |
 | [Nap](tastes/nap.md) | A ground of thousands of the product's own marks, combed and written on like velvet | Going through a great many of something: mail, stock, footage, names | practical, tech |
 | [Relief](tastes/relief.md) | The ground is land, and its height is what the product measures | Anything that measures and then chooses: routes, noise, energy, prices | tech, surreal |
+| [In place](tastes/in-place.md) | One real place, photographed, and something flat in it turns out to be the product's screen | Software about somewhere or something real: travel, homes, food, maps, music | practical, tech |
 | [Collage](collage.md) | A dark, strange film cut from footage and old pictures | Big ideas, media, music, night | surreal |
 
 
@@ -51,6 +52,33 @@ Asked "is this good?", every model says seven out of ten. Asked "which of these 
 - Make two versions of anything that matters: the key picture, the main move, the end. Put them side by side, choose, and say in one sentence what the loser lacks.
 - `npm run examples -- --beside <film>` puts your frames next to frames of the examples. Which would you keep if you could keep only one? When it is never yours, name the difference: size, light, detail, courage. Fix that one.
 - Then take things away until it breaks, and put the last one back.
+
+## What well-liked clips have in common
+
+An owner gave us 66 short clips they call tasteful: sport, clocks, cars, films, music, very few of them for a product. Two models read them, one of them with the sound, and a second reading corrected the first. These are the patterns that held, by eye and within two or three either way. They are about pictures in general, so take them as a way of choosing and not as rules for software.
+
+| | In how many of 66 |
+| --- | --- |
+| Black or deep shadow in most of the frame | 28 |
+| Words on the centre line, when the words are the whole picture | 25 |
+| Many places, joined by hard cuts. In the good ones a shape stays where it was | 23 |
+| No words added at all | 20 |
+| One family of colour from end to end | 17 |
+| A small lone figure or thing in a large space | 17 |
+| A surface you can see, which belongs to what was filmed: grain, a tube screen, tape | 15 |
+| One loud colour against a quiet picture | 14 |
+| Something very close: an eye, a dial, a hand filling the frame | 13 |
+| The name only at the end | 12 |
+| One thing that should not be there | 10 |
+| One framing that never moves, while what is in it changes | 9 |
+
+- **Nothing in the middle.** Words are very small, 5% of the height or less, or very large, 12% or more. The size between them is for captions.
+- **Both ends of scale, close together.** Within five seconds something runs over the edges and something is tiny.
+- **Restraint in one thing, heat in another.** One colour, or one framing, or one word, while something else runs hot. Never calm in everything.
+- **They do not explain.** No list, no price at the end, no sentence that says what the picture shows, no smiling person at a laptop.
+- **Short and loud from the start.** The middle one is 20 seconds long, 117 beats a minute, sounds from its very first instant, and is loudest a little after its middle. Under a third of them stop the sound once, for a fifth of a second or more.
+
+**The trap:** a mood reel with a product stapled to it. Eyes and silhouettes that have nothing to do with what is sold are borrowed taste. Take the principle, and find the close thing, the lone thing and the wrong thing in the product's own world.
 
 ## What gives it away
 

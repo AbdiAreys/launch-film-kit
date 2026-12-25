@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [In place](docs/tastes/in-place.md), a taste with a scene to start from: a lit wall in a photograph turns to face us and is the product's screen. `src/engine/doors.ts` and `Doors.tsx` lay a screen on any wall whose corners you know, dive into a picture, open the next place out of a tab, and stand words behind what is nearer.
+- `npm run new -- <film> --shape tour`: a whole film for an app or a site, 28 seconds, seven places, each opening into the next, with full screens, a phone, a real sky and its sound.
+- `npm run photos -- place`, `look`, `view` and `corners`: a real place photographed all the way round, flat views cut out of it, and a grid to prove the corners of a wall.
+- [A real screen, as code](docs/app.md): `src/engine/app/` has rows, tiles, tables, pages, charts, a phone and some forty other parts of a product's screen, with no look of their own, and the page says how much a real screen holds and how fast it moves.
+- [Learn a move by rebuilding it](docs/rebuild.md): how to measure a film, lay your frames beside it, and how the hard moves are made.
+- [What well-liked clips have in common](docs/taste.md#what-well-liked-clips-have-in-common), counted over 66.
+- [Churr](films/churr/README.md), an example film for an invented app that says which bird sang. Every screen is drawn from one recording, and `cues.json` takes such a [recording under the whole film](docs/07-sound.md#a-recording-under-the-whole-film).
+- `picture.tsx`: photographs through a colour ramp, one picture turning into another in cells, words between the things in a picture. `Weave`, `Crumble`, `Ribbons` and `Slab` for a change that should be strange.
 - `npm run explore` and `npm run check -- <film> --picture` name two lines that run into each other, a line that fills its button or card to the side, and a heading whose feet are covered.
 - The [examples](docs/examples.md) have their pictures and a small copy of each film.
 - `npm run check -- <film> --picture` says when the last line of a film arrives too late to be read before it stops, and `npm run footage -- get ... --faster 8` takes a stretch as a time-lapse.

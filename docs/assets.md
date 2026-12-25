@@ -18,6 +18,7 @@ it. What a picture or a clip is **for** is [another page](06-photos.md), and how
 | Sounds and music | `npm run sounds -- search` | Openverse, mostly [Freesound](https://freesound.org). `--music` for music | none, about 10 searches a day with `photos -- web` |
 | Fonts | `npm run fonts -- suggest`, `sheet`, `use` | Every family on [Fontsource](https://fontsource.org), which has all of [Google Fonts](https://fonts.google.com) | none |
 | Surfaces | `photos -- material` | [Poly Haven](https://polyhaven.com/textures): paper, cloth, wood, plaster, seen from above and evenly lit, CC0. Something a flat film can stand on. `npm run textures` brings the same for rendered 3D | none |
+| Whole places | `photos -- place`, `look`, `view` | [Poly Haven](https://polyhaven.com/hdris): rooms, streets, shores and roofs photographed all the way round, CC0. `view` cuts flat pictures out of one, so a film can stay in [one place](tastes/in-place.md#find-the-place) and see it from every side | none |
 | Icons | `npm run icons -- search` | About 200 open sets through [Iconify](https://icon-sets.iconify.design), as outlines a film can draw, bend or open | none |
 | The product itself | `npm run capture` | Its own site: colours, fonts, logo, screens | none |
 
@@ -53,6 +54,8 @@ They have no way in for a program, or refuse one. Open them yourself, or ask the
 | --- | --- | --- |
 | [Mixkit](https://mixkit.co), [Coverr](https://coverr.co) | Footage | [Coverr](https://coverr.co/license): free, no credit, but not its "Premium" or "Sponsored" clips. Mixkit has more than one licence: read the one on the clip |
 | [Art Institute of Chicago](https://www.artic.edu/collection), [Statens Museum for Kunst](https://open.smk.dk/en), [Europeana](https://www.europeana.eu), [Library of Congress](https://www.loc.gov/free-to-use/) | Paintings, prints, posters, maps, old photographs | Item by item. Take the ones marked CC0 or public domain |
+| [iNaturalist](https://www.inaturalist.org) | Animals and plants, photographed and recorded, by name. Filter the pictures or sounds by CC0 | [Item by item](https://help.inaturalist.org/en/support/solutions/articles/151000173511). Each observation says who made it and on what terms |
+| [NASA's Scientific Visualization Studio](https://svs.gsfc.nasa.gov) | The [moon at any hour](https://svs.gsfc.nasa.gov/4720), the sun, weather, the earth at night, with real data | Public domain unless a page says otherwise |
 | [Fontshare](https://www.fontshare.com) | Well-made faces that are not on every site | [Free in a film, not to pass on](https://www.fontshare.com/licenses/itf-ffl): never commit the files to a public repository, and never cut them down or convert them. `fonts -- use <film> voice=./Face.woff2` |
 | [ambientCG](https://ambientcg.com) | Paper, metal, cloth, concrete | CC0 |
 | [Simple Icons](https://simpleicons.org) | Company marks | A mark still belongs to its company: show it only when it is true that the product works with it |

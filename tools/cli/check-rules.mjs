@@ -51,7 +51,7 @@ export const assetFindings = (timing, assets, refs) => {
     const hi = assets.sequences[`${name}-4k60`];
     if (hi && hi.frames < seq.frames * 2) out.push(f('warn', `3D "${name}-4k60" has ${hi.frames} of ${seq.frames * 2} frames: the 4K60 master will use the 1080p frames for it until it is finished.`));
   }
-  for (const name of [...refs.photos].sort()) if (!assets.photos[name]) out.push(f('error', `Photo "${name}" is used but public/<film>/photos/ has no ${name}.jpg, .png or .webp.`));
+  for (const name of [...new Set([...refs.photos].map((n) => n.replace(/\.(?:jpe?g|png|webp)$/, '')))].sort()) if (!assets.photos[name]) out.push(f('error', `Photo "${name}" is used but public/<film>/photos/ has no ${name}.jpg, .png or .webp.`));
   for (const name of [...(refs.clips ?? [])].sort()) if (!assets.clips?.[name]) out.push(f('error', `Clip "${name}" is used but public/<film>/clips/${name}/ has no pictures. Take one with: npm run footage -- get`));
   for (const name of [...refs.side].sort()) if (!(name in assets.side)) out.push(f('error', `Side file "${name}.json" is read but public/<film>/3d/ does not have it (the Blender shot writes it).`));
   return out;
@@ -73,7 +73,7 @@ export const codeFindings = (sources, briefText = '') => {
 };
 
 /** What the starter film says (templates/film/shapes). Found without its mark, it is still the starter's. */
-const STARTER_SAYS = ['yourproduct.com', 'The short way round.', "'Five stops.'", "'Every town has'", "'Any town'", 'Say it, and it is woven.', "'Say a word'", "'One line in.'", 'Painted while it turns.', "'No two'", "'One brush.'"];
+const STARTER_SAYS = ['yourproduct.com', 'The short way round.', "'Five stops.'", "'Every town has'", "'Any town'", 'Say it, and it is woven.', "'Say a word'", "'One line in.'", 'Painted while it turns.', "'No two'", "'One brush.'", 'Far from everyone.', 'Nobody for 14 km', 'Bring a book.'];
 
 /** The made-up content of the starter film. Every piece carries the mark "// PLACEHOLDER" until the product's own is there, and
  * placeholder.tsx holds what stands in for it. A film with any of it left is about nobody's product: it is not finished. */

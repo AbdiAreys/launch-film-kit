@@ -6,6 +6,7 @@ import path from 'node:path';
 import {creditsPage} from '../photos/credits.mjs';
 import {PEOPLE, facesIn} from '../photos/faces.mjs';
 import {PLACES, searchOpen} from '../photos/open.mjs';
+import {VIEW, lookRound, panorama, viewArgs} from '../photos/panorama.mjs';
 import {ROOT, cli, die, filmForAssets, readJson, rel, run, which} from './lib.mjs';
 
 const USAGE = `
@@ -20,12 +21,21 @@ npm run photos -- <command> ...
   space <slug> <query...>      the moon, planets, rockets, earth from above (NASA). No key
   commons <slug> <query...>    Wikimedia Commons, only what needs no more than a credit. No key
   material <slug> <query...>   paper, cloth, wood, plaster, metal, seen from above and evenly lit (Poly Haven, CC0). No key
+  place <slug> <query...>      a whole place, photographed all the way round from one spot: rooms, streets, roofs, shores (Poly Haven, CC0).
+                               No key. The number and its first word go to look and view
   web <slug> <query...>        free pictures from many sites (Openverse), the same licences. No key, about 10 searches a day
                                                                           each adds to <slug>, so one sheet can compare them all
   sheet <slug> [columns] [start]                                          a contact sheet of the results, to look at
   get <slug> <index> <name>                                               download result <index> to photos/raw/<name>_<id>.jpg
                                                                           (with Unsplash's required download ping) and save
                                                                           who made it and the licence beside it
+  look <place>                                                            twelve views round a place, each with its yaw
+                                                                          -> photos/raw/look_<place>.jpg
+  view <film> <place> <name> --yaw 40 [--pitch -5] [--wide 70]            one flat picture out of it, 2560 by 1440, with its credit
+                                                                          -> public/<film>/photos/<name>.jpg
+  corners <film> <photo> [x,y x,y x,y x,y] [cols rows]                    the picture with a ruler over it, to read the four corners
+                                                                          of a wall, a window or a page off; with corners, a grid
+                                                                          as it lies on it, to prove them (docs/tastes/in-place.md)
   cut <name|file> [--ellipse cx,cy,rx,ry[,turn]]                          remove the background (rembg, birefnet-general)
                                                                           -> photos/raw/<name>-cut.png.
                                                                           The first use downloads a model of about 1 GB.
@@ -48,7 +58,7 @@ Needs uv (https://docs.astral.sh/uv/) and, for search, UNSPLASH_ACCESS_KEY (50 r
 People: a photo with a face in it says so on the sheet. ${PEOPLE}
 Look at every photo at full size before using it: logos and text must not be in it.
 `;
-const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}, ellipse: {type: 'string'}});
+const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}, ellipse: {type: 'string'}, yaw: {type: 'string', default: '0'}, pitch: {type: 'string', default: '0'}, wide: {type: 'string', default: '70'}});
 const [cmd, ...args] = positionals;
 if (!cmd) {
   console.log(USAGE.trim());
@@ -101,6 +111,30 @@ if (cmd === 'search') {
 } else if (cmd === 'get') {
   if (args.length < 3) die('photos get <slug> <index> <name>');
   uv(SEE, 'unsplash.py', ['get', ...args.slice(0, 3)]);
+} else if (cmd === 'look') {
+  const pano = await panorama({raw: RAW, id: args[0]}).catch((e) => die(e.message));
+  const out = path.join(RAW, `look_${pano.id}.jpg`);
+  if (run('ffmpeg', ['-v', 'error', '-y', ...lookRound(pano.file), out]) !== 0) die('ffmpeg could not read that picture.');
+  console.log(`${rel(out)}: from the top left, yaw ${Array.from({length: 12}, (_, i) => i * 30 - 180).join(', ')}. Then: npm run photos -- view <film> ${pano.id} <name> --yaw <the one you like>`);
+} else if (cmd === 'view') {
+  const film = filmForAssets(args[0]);
+  if (args.length < 3) die('photos view <film> <place> <name> --yaw 40');
+  const [yaw, pitch, wide] = [o.yaw, o.pitch, o.wide].map(Number);
+  if (![yaw, pitch, wide].every(Number.isFinite) || wide < 20 || wide > 110) die('--yaw and --pitch are degrees, and --wide is 20 (a long lens) to 110 (very wide).');
+  const pano = await panorama({raw: RAW, id: args[1]}).catch((e) => die(e.message));
+  const out = path.join(ROOT, 'public', film, 'photos', `${args[2]}.jpg`);
+  fs.mkdirSync(path.dirname(out), {recursive: true});
+  if (run('ffmpeg', ['-v', 'error', '-y', ...viewArgs(pano.file, {yaw, pitch, wide}), out]) !== 0) die('ffmpeg could not read that picture.');
+  fs.writeFileSync(path.join(RAW, `${args[2]}_${pano.id}.jpg.json`), JSON.stringify({...pano.credit, view: {yaw, pitch, wide}}, null, 1));
+  console.log(`${rel(out)}: ${VIEW.join(' by ')}, by ${pano.credit.photographer} (CC0). Look at it, then: npm run photos -- credits ${film}`);
+} else if (cmd === 'corners') {
+  const film = filmForAssets(args[0]);
+  if (!args[1]) die('photos corners <film> <photo> [x,y x,y x,y x,y]');
+  const input = ['jpg', 'webp', 'png'].map((e) => path.join(ROOT, 'public', film, 'photos', `${args[1]}.${e}`)).find((p) => fs.existsSync(p)) ?? die(`public/${film}/photos/ has no ${args[1]}.`);
+  const out = path.join(ROOT, 'out', film, `corners-${args[1]}.jpg`);
+  fs.mkdirSync(path.dirname(out), {recursive: true});
+  uv(['pillow', 'numpy'], 'corners.py', [input, out, ...args.slice(2)]);
+  console.log(`${rel(out)}: look at it. ${args[2] ? 'The corners are right when the grid runs along the real lines.' : 'Read the corners of the flat thing off it, then run this again with them: top left, top right, bottom right, bottom left.'}`);
 } else if (cmd === 'cut') {
   const input = findInput(args[0], 'raw');
   const out = path.join(RAW, `${baseName(input)}-cut.png`);

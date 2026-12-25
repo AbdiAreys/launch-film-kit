@@ -9,6 +9,7 @@ import {esc} from '../direct/sheet.mjs';
 import {boardFindings} from './balance.mjs';
 import {WORDS_TAG} from '../../src/engine/words.ts';
 import {BOARDS, SAYS, nextStep, startOf} from '../start/start.mjs';
+import {starterPictures} from './new.mjs';
 import {boardIndex, boardProblemsOf, brokenBoards, starterOf, starters} from '../start/boards.mjs';
 
 const {values: o, positionals: [film]} = cli(
@@ -43,6 +44,7 @@ if (o.start) {
     const to = path.join(boardsDir, `${id}.tsx`);
     if (fs.existsSync(to)) die(`${rel(to)} is already there. Move it away first if you want the scene instead.`);
     fs.writeFileSync(to, fs.readFileSync(from, 'utf8').replaceAll('__ID__', film));
+    if (/\/photos\//.test(fs.readFileSync(from, 'utf8'))) starterPictures(ROOT, film);
     console.log(`${rel(to)}: the scene of ${slug}. Everything marked PLACEHOLDER is somebody else's product.`);
   }
   fs.writeFileSync(path.join(boardsDir, 'index.ts'), boardIndex(fs.readdirSync(boardsDir).filter((f) => /^[A-F]\.tsx$/.test(f)).map((f) => f[0]).sort()));

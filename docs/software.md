@@ -24,7 +24,7 @@ A screen that zooms and pans is a recording. This page is for the film whose pro
 - **One surface is lit.** The part that matters is the lightest (on dark) or the most solid (on light). Its neighbours step back by about 5% of lightness each, and the edge of the frame is nearly gone. No glow is needed.
 - **It runs out of the frame.** A screen cut by two edges is a place. A screen with a margin all round is a picture of a screen.
 - **Three sizes and no more:** what it is about, what surrounds it, what only a machine reads. Each at least one and a half times the next.
-- **Leave two thirds quiet.** The empty part has an edge, a line or a slope of light in it, so it is a place and not a hole.
+- **Quiet is a loudness, not a hole.** When one part stands alone, two thirds of the frame may be bare, with an edge, a line or a slope of light in it. When the screen fills the frame it is full, like [a real one](app.md#what-a-real-screen-holds), and quiet because one thing on it is large and has the colour.
 - **Lines are thin and real.** The dividers, the columns and the caret are the architecture: things stand on them, and words do too.
 - **The colour is a verdict.** One hue says one thing (late, paid, wrong) and appears nowhere else.
 - **Real content, all of it.** Names, dates, amounts that add up, one typing mistake. We stop the film and read it, and it is right.
@@ -63,7 +63,9 @@ const PARTS: Piece[] = [{id: 'row', home: {x: 1210, y: 400, w: 520, h: 64}, Draw
 | **The control is a thing of the film** | The thread is the button, the horizon is the slider, the ring of light is the dial. What comes out of it is the next picture |
 | **The product says the line** | The claim is typed in its field, is its empty message, is the question at the top. In words a person would type |
 
-A whole window 0.6 to 0.95 wide, floating in the middle with a margin all round, takes a third of the time in the weakest films and almost none in the best.
+A whole window 0.6 to 0.95 wide, floating in the middle with a margin all round, takes a third of the time in the weakest films and almost none in the best. The best fill the frame with it instead, or show one part.
+
+The parts themselves, forty of them, are ready: [a real screen, as code](app.md).
 
 - **Somebody who uses it every day still knows it.** Show the frame to them, or hold it beside the real screen: the same words in the same order, the same control, the same result. If it promises something the product does not do, it is wrong, however good it looks.
 

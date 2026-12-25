@@ -36,7 +36,7 @@ Photographs or footage carry 24, and in about half of those they show the produc
 | A render | None, or a few seconds, and only if this computer can make it | It lets something move in a way flat cannot, it is lit and textured, and the frame is better for it than without |
 
 - **The test for the last three:** take it out. If the film still says the same, it was decoration, and it stays out. A stock picture of a desk, a city or a server room fails this every time.
-- **Never fetch a picture because a frame looks empty.** Make the thing larger, give it a move, or let the ground be empty on purpose.
+- **An empty frame needs more of the product,** and not a decoration: a fuller screen, the thing larger, the place it is used in. Bare ground is for one moment, a claim or the name, and not for a whole film.
 - **Flat is not plain.** It has depth from size, overlap, light and shadow, a camera that lands, a colour that arrives with a reason. It fails when nothing on it can be named.
 - **Flat films are full of things to look at:** a real app with real content, one control as large as the frame, a crowd of small pictures, words that act, a photograph that a letter turned into. Take those away and put
   rectangles in their place, and the same moves look like a wireframe.
@@ -65,7 +65,8 @@ set the words moving to fill it. Numbers find a dull film. They do not find a ba
 
 - **Things move, sentences stand.** Fast is many changes, not restless words. A line arrives once and then stands whole and still: 1.2 s or more when it matters,
   1.5 s when it answers something. One thing acts beside it. Two lines never ask to be read at once. A word may stretch or jump once in a film, when that is what it means.
-- **One thing leads at a time.** Everything else holds still, so the move is seen.
+- **One thing leads at a time,** and it is the largest or the brightest. The rest may live: rows that fill, a sky that turns, a number that settles. It never moves as far or as fast as the leader.
+- **Something new twice a second.** The films people call quick are not faster in their moves. They overlap: the next thing starts before the last has settled. A whole second in which nothing arrives, changes or answers is a hole, unless it is the one before the biggest moment.
 - **Nothing covers the words,** at any frame: not the thing they are about, not an edge going past while they are being read.
 - **Vary the move.** Push, turn over, open, pour, grow, swap ([ways](chains.md#ways-one-thing-becomes-another)).
 - **Every boundary moves,** and by default the film is [one continuous place](native.md#one-place). `npm run smooth` lists the frames where the picture jumps and the stretches where nothing moves. Fix them all. A wide front
@@ -95,8 +96,8 @@ There is one exception. A single hard shadow from a single sun is not shading: i
 Rendered 3D comes after that and is never needed: many computers cannot make it, and `npm run doctor` says whether this one can. Plan no shot that only works with one: build the flat version first, and let a render replace it. It is never the subject for more than about four seconds in a row, and never a plain-coloured
 shape. If a section starts to look like an advertisement for the 3D itself, replace it.
 
-The product's own screen is filmed like a thing: very close, one action, the control large enough to press with a thumb. A whole
-dashboard, flat and centred, is a slide.
+The product's own screen is filmed like a thing: one action, the control large enough to press with a thumb, and round it [all that a real screen holds](app.md#what-a-real-screen-holds). It fills the frame or runs off it. A whole
+dashboard with a margin round it, where nothing happens, is a slide.
 
 ## Sound
 

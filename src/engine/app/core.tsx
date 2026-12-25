@@ -5,7 +5,7 @@ import {ICONS} from './icons';
 import {cl, figure, land, tap, tint, type Skin} from './skin';
 
 // The small parts every screen is made of: text on its baseline, an icon, a pointer, a tick, a face, a chip. They are drawn from the frame alone and
-// placed in px of a 1920 by 1080 frame. The larger parts (parts.tsx) and the shots (docs/tour.md) are built from these.
+// placed in px of a 1920 by 1080 frame. The larger parts (parts.tsx) and the shots (docs/app.md) are built from these.
 
 type S = React.CSSProperties;
 const Here = React.createContext<Skin | null>(null);
