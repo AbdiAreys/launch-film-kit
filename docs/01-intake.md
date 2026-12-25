@@ -44,10 +44,10 @@ one conversation plus a machine check. Do it first.
 
 - `brief.md`: the answers, budgets, rules and every assumption you made. Its section **Claims allowed on screen** lists
   each claim word for word with its source. Nothing outside that list is ever shown. `films/hourfold/brief.md` is an example.
-- **Code on screen** in `brief.md`: "no" for almost every film. The one exception is the last card of something people install: the single
-  line that gets it, whole, so that it works when it is copied. Write "last card" for that.
+- **Code on screen** in `brief.md`: "no" for almost every film. "One line" when the people watching write code: one real line, large. "Last card" for something people install: the single
+  line that gets it, whole, so that it works when it is copied.
 - `banned.txt` (optional): words that must never appear on screen. `npm run check` reads it.
-- `brand/`, when there is anything to put in it: logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.
+- `kit/`, [the brand kit](brand.md): logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.
 - `credits.md` writes itself: `npm run photos -- credits <id>` lists the photographs and fonts. Add scans, logos and music by hand under
   **Everything else**. (The `CREDITS.md` at the top of the repository is for what the kit itself ships.)
 
@@ -92,13 +92,13 @@ Prove each paid service works. Make one tiny real call, and read the account bal
 
 ### 5. If the owner is away
 
-When they told you to go on without them, quote that in `brief.md`, [still draw three directions](start.md#when-they-told-you-to-run-without-them), and send them with the film. Otherwise wait for the answers. For the rest take defaults, write each one into `brief.md` as an assumption, and carry on: 16:9 only, about 36 s, no AI video, no real
+When they told you to go on without them, quote that in `brief.md`, [still draw three directions](start.md#when-they-told-you-to-run-without-them), and send them with the film. Without such words, wait for the answers. Small things nobody asked about get defaults, write each one into `brief.md` as an assumption, and carry on: 16:9 only, about 36 s, no AI video, no real
 brands, phone-size deliverables. Default budget: up to 15,000 ElevenLabs credits and $0 for everything else. A missing
 key is no reason to guess. Build everything else and leave that step for the owner.
 
 - **A running product or site:** `npm run capture -- look <url> --film <id>` brings in its colours, fonts and logo, and `play` records real interactions. Viewers complain
   most when the product is missing or unclear, so this comes before any drawing.
-- **No product to open:** design the two to four key screens as Remotion stills in `films/<id>/ui/` before round 1 (about an
+- **No product to open:** design the two to four key screens as Remotion stills in `films/<id>/kit/` before round 1 (about an
   hour). The owner signs them off, or they go into `brief.md` as an assumption.
 - **No final logo or wordmark:** set a provisional typeset wordmark, mark it open in `brief.md`, and ask for a
   reference before anyone draws one ([lessons](lessons.md#direction)).

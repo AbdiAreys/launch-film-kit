@@ -28,8 +28,8 @@ guitar string; the pick that plays it is the play button again. Learn how it is 
 Most chains for software need no object at all: the red cell that failed is a full stop, the full stop is the cursor, the cursor draws the line that stays flat all night, and the line is the
 rule under the name. Five changes, all flat, and each says something about the product.
 
-A film can also be **one world with the words laid over it**: one component draws the whole picture from the frame number (one sky, one line, one subject, and where each of them is at every
-moment), and the shots in `timing.ts` hold only words. Then there is nothing to cut between, and every change has to be a thing that moves. It needs a [thing from the product](brand.md) that can act for the whole film.
+Most films are [one world](native.md#one-place): one component draws the whole picture from the frame number (one sky, one line, one subject, and where each of them is at every
+moment), with the words standing in it. Then there is nothing to cut between, and every change has to be a thing that moves. It needs a [thing from the product](brand.md) that can act for the whole film.
 In `Film.tsx`: `<Cuts timing={TIMING} shots={{end: End}} world={World} />`. `World` reads the frame of the whole film, and a shot without words of its own needs no component.
 
 ## The cards

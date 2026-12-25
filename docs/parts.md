@@ -48,8 +48,11 @@ three that your product already has. None of them is a picture until something r
 | --- | --- | --- |
 | [A drawing made of grains](#a-drawing-made-of-grains) | the brand itself is drawn loose and light, and one thing has to become the next | `Grains.tsx` |
 | [A moment of depth](#a-moment-of-depth) | the flat picture opens or tips back, once, for a second or two | `space.ts` |
+| [One sun over the page](#one-sun-over-the-page) | a shadow can say what the thing itself does not: how long, how much, what comes next | `Sunlit.tsx`, `sun.ts` |
+| [One set of lines](#one-set-of-lines) | many of one thing have to find an order: a crowd, a table and a seal out of the same threads | `Threads.tsx` |
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
+| [A line that bends, carries words and can be gone into](tastes/one-line.md#the-code) | one thick line leads from place to place: a route, a thread, a wave, a word | `Ribbon.tsx`, `stroke.ts` |
 | [A front that makes it real](#a-front-that-makes-it-real) | the drawing becomes the working product, or one state becomes the next | `Reveal.tsx` |
 | [Letters that take the room they are given](#letters-that-take-the-room-they-are-given) | one word, once in the film, acts out what it says | `stretch.ts` |
 | [Letters as windows](#letters-as-windows) | one word has to carry a moving picture | `stretch.ts` |
@@ -57,6 +60,7 @@ three that your product already has. None of them is a picture until something r
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [Pictures made into something else](collage.md#parts), a run of them, thin marks, spoken words | the film is a collage, or one second of it is | `collage.tsx`, `passes.ts` |
+| [A ground that can be combed](tastes/nap.md#the-code), and written on by combing | the product goes through thousands of one thing | `lean.ts`, `Nap.tsx` |
 | [A ground made of numbers](tastes/relief.md#the-code), with words, lines and an interface on it | the product measures something, and the ground can show it | `land.ts`, `Relief.tsx` |
 | [One place, one camera, and words that stand in it](native.md#one-place) | the film is one continuous world, which is the default | `place.ts`, `Planted.tsx` |
 | [A stretch of footage](assets.md#footage) | something real moves in the film | `assets.tsx` |
@@ -85,6 +89,15 @@ const cast = () => ({parcel: makePic(420, 420, drawParcel), horn: makePic(420, 4
 - Move `k` at an even speed (`ease.linear`); every grain eases by itself. 16 to 24 frames is enough.
 - Grains cost bits. Look at the busiest second of the finished file, not only at stills.
 
+## One set of lines
+
+*Very close, a line is small writing: one payment. We pull back and it is one of 84, tangled. They part for a sentence, run into the rows of a table, and wind up into a seal with the name standing on the last one.*
+
+`lines.ts` says where every thread is and how thick; `Threads.tsx` draws it on one canvas, with the small print and the motion blur. The page [Engraved](tastes/engraved.md) has the code, the traps and the look it belongs to.
+
+- **A thread is one real thing** and its width is that thing's number. As decoration this is a screensaver.
+- **It is the hand of the whole film or not in it.** The rules of the table are the same threads as the crowd.
+
 ## A moment of depth
 
 *A word stands on the ground line, flat, with somebody waiting at a door in one of its letters. The door swings out towards us and has an edge and a back with crossbars. Later the whole street
@@ -106,6 +119,20 @@ const space = makeSpace({x: middle, y: 150, k: 0.62, ox: 960, oy: lerp(790, 700,
 - **Give the sides a surface** from the kit: a side in one plain colour is the plastic letter everybody has seen.
 - **Farthest first.** `sidesOf` sorts the sides of one thing; draw the things themselves from the far end of the street to the near one.
 - **The film works without it.** Set the thickness and both angles to 0 and watch it: the story must still be whole.
+
+## One sun over the page
+
+Things stand up out of a flat page and one sun lights them all. The page is seen from straight above, so an interface printed on it stays as readable as it was. Shadows have the right length, climb onto the next thing, start sharp and go
+soft with distance, and turn when the sun does. A wall outside the picture can have a sentence cut out of it, so that the words on the page are light.
+
+```tsx
+<Sunlit sun={sunFrom(24, 5)} view={{x: 960, y: 540, zoom: 1, lift: 0.35}} ground="#FF9E85" shade="#5C40D6" rim="#FF6A3D"
+  things={[{id: 'sync', shape: slab(700, 400, 360, 44, 6), box: [700, 400, 360, 44], tall: 60, top: '#FFFBF2', side: '#8C6CC4', face: <Face />}]}>
+  <Page />
+</Sunlit>
+```
+
+It is arithmetic and one canvas, with no WebGL. [Low sun](tastes/low-sun.md) is the look built on it, with every option.
 
 ## Things that push each other
 
@@ -136,6 +163,7 @@ const [from, to] = [along(letterPoints(FONT, 'O', box, 700), 140), headset.all a
 - **Start both at the same place and go the same way round,** or the shape turns inside out. `all` starts at the highest point and runs
   clockwise; `left` and `right` go down each side, which is easier when the shapes stand on something.
 - Choose shapes that already agree: a peaked letter and a mountain, a round one and a lens. Then only the edge changes.
+- This is for the outline of a filled shape. A thick line that bends keeps its length with [`bend`](tastes/one-line.md#a-line-that-bends-and-does-not-shrink).
 - Holes close to a point while it happens. Add one flat shade on the side away from the light just before the photograph
   comes: a flat shape that waits for its picture looks unfinished.
 

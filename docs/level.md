@@ -14,7 +14,7 @@ and nothing about how yours should look. Read it before the first shot, and agai
 | Second 2 | The viewer knows what the product does, because somebody is using it, or already has what it gives. Works muted |
 | Second 3 | The first thing has turned into something else |
 | After that | Burst, rest, burst. In a burst the thing acts, the ground changes, the next thing arrives. In a rest one line is read |
-| Every 4 to 6 seconds | A new place, unlike the one before it. In the colour look it has its own ground, light and instruments. In the tech look the grounds are few ([tech](tech.md#what-it-is-made-of)), so the place is another object, another part of the screen or another state, on one of them |
+| Every 4 to 6 seconds | Somewhere new in [the one place](native.md#one-place): the camera arrives at another part of it, or it has changed. Unlike what was there before. In the colour look it has its own ground, light and instruments. In the tech look the grounds are few ([tech](tech.md#what-it-is-made-of)), so it is another object, another part of the screen or another state, on one of them |
 | Two thirds in | The biggest change in the film, after a hole in the music |
 | Before the end | The product, large, finishing the job, held until it is read |
 | Last 3 seconds | The name, what it is in about five words, where to get it. It lands, and stands while the last note rings. Nothing comes after |
@@ -70,8 +70,8 @@ set the words moving to fill it. Numbers find a dull film. They do not find a ba
 - **Vary the move.** Push, turn over, open, pour, grow, swap ([ways](chains.md#ways-one-thing-becomes-another)).
 - **Every boundary moves,** and by default the film is [one continuous place](native.md#one-place). `npm run smooth` lists the frames where the picture jumps and the stretches where nothing moves. Fix them all. A wide front
   or a fast turn is on the list too: look at those, slow down the ones that strobe, and [declare](08-review-loop.md#a-jump-that-is-meant) the ones that are meant.
-- **Neighbours differ.** Dark beside light, one huge word beside a full screen, close beside far. Two places in a row at the same
-  brightness, made of the same stuff, read as one long shot.
+- **Neighbours differ.** Dark beside light, close beside far, full beside nearly empty. Two in a row at the same
+  brightness and the same size read as one long shot.
 
 ## The frame at rest
 
@@ -88,6 +88,8 @@ Stop the film wherever it rests. That frame is a picture somebody would keep.
 ## Depth
 
 The core is flat, and it looks flat: clean shapes that overlap, one in front of another. Shading, hatching and soft shadows on everything make a 2D film read as a 3D one, so leave them off. Because the rest is flat, one second where the picture [tips back or opens](parts.md#a-moment-of-depth) is a surprise. Two of those in a film are plenty, and the film says the same without them.
+
+There is one exception. A single hard shadow from a single sun is not shading: it has a direction, a length and a cause, and it can tell the viewer something. If it does, the whole film may stand on it, as in [low sun](tastes/low-sun.md). If it tells nothing, leave it off like the rest.
 
 Rendered 3D comes after that and is never needed: many computers cannot make it, and `npm run doctor` says whether this one can. Plan no shot that only works with one: build the flat version first, and let a render replace it. It is never the subject for more than about four seconds in a row, and never a plain-coloured
 shape. If a section starts to look like an advertisement for the 3D itself, replace it.
