@@ -48,6 +48,17 @@ const clipped = (el: Element, x0: number, x1: number, y: number) => {
   return there((x0 + x1) / 2) && !(there(x0 + 4) && there(x1 - 4));
 };
 
+/** A line that waits behind the edge of a box that hides what is outside it, before it comes up or after it has gone, is not on the frame. */
+const waits = (el: Element, [x0, y0, x1, y1]: number[]) => {
+  let [l, t, r, b] = [x0, y0, x1, y1];
+  for (let e: Element | null = el; e; e = e.parentElement) {
+    if (getComputedStyle(e).overflow === 'visible') continue;
+    const o = e.getBoundingClientRect();
+    [l, t, r, b] = [Math.max(l, o.left), Math.max(t, o.top), Math.min(r, o.right), Math.min(b, o.bottom)];
+  }
+  return r - l < (x1 - x0) * 0.15 || b - t < (y1 - y0) * 0.15;
+};
+
 /** A mask hides part of a picture, and which part cannot be asked: say nothing about it. */
 const masked = (el: Element) => {
   for (let e: Element | null = el; e; e = e.parentElement) if (!['', 'none'].includes(getComputedStyle(e).maskImage || '')) return true;
@@ -112,7 +123,7 @@ export const readWords = (root: ParentNode = document): Word[] => {
     const air = drawn ? 0 : 0.22;
     const line = own.length && !(el instanceof SVGElement) ? (range.getClientRects()[0]?.height ?? r.height) : r.height;
     const [x0, x1, y0, y1] = [r.left, r.right, r.top + r.height * air, r.bottom - r.height * air];
-    if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
+    if (x1 < 0 || x0 > W || y1 < 0 || y0 > H || waits(el, [x0, y0, x1, y1])) continue;
     const faults: string[] = [];
     if (x0 < -6 || x1 > W + 6 || y0 < -6 || y1 > H + 6) faults.push('is cut off by the edge of the frame');
     let boxed = false;

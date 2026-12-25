@@ -50,6 +50,10 @@ test('balance: two lines that run into each other are said, a line set word by w
   assert.ok(boardFindings('C', [{board: 'use', words: [what, many]}]).includes('C-use: "Clear clippings and haul" runs into "1 job".'));
   assert.deepEqual(collisions([word('The', 200, 700, 70, 120), word('tap', 322, 700, 70, 130)]), []);
   assert.deepEqual(collisions([word('Prune lilac', 1016, 320, 36, 190), many]), []);
+  // a small line that stands on the heads of the large one under it, and the same two with room
+  const [small, large] = [word('This film shows 30 pictures a second.', 270, 925, 26, 588), word('Your email needs 21.', 270, 951, 44, 554)];
+  assert.ok(boardFindings('C', [{board: 'key', words: [small, large]}]).includes('C-key: "This film shows 30 pictures a second." runs into "Your email needs 21.".'));
+  assert.deepEqual(collisions([small, word('Your email needs 21.', 270, 968, 44, 554)]), []);
   // a swap is over in a moment. Two headings on top of each other in a still are not
   const [sent, work] = [word('Reminder sent', 170, 98, 35, 310), word('Work', 384, 98, 35, 114)];
   assert.equal(collisions([sent, work]).length, 1);

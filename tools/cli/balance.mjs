@@ -10,7 +10,7 @@ const whole = (w) => w.box[0] > -6 && w.box[2] < W + 6 && w.box[1] > -6 && w.box
 /** The line somebody reads first: the largest one that is all there. */
 export const main = (words) => words.filter(whole).reduce((a, b) => (!a || b.cap > a.cap ? b : a), null);
 
-/** Two lines of one row that run into each other: [left, right]. Words and letters that were set apart to move are one line, so both have to be
+/** Two lines that run into each other: of one row [left, right], or one under the other with no room between them [upper, lower]. Words and letters that were set apart to move are one line, so both have to be
  * lines of their own: of another size, or of more than one word. Two that lie over each other are wrong whatever they are. A swap does it for a
  * moment, so a film is only told when it lasts. */
 export const collisions = (words) => {
@@ -23,6 +23,13 @@ export const collisions = (words) => {
     const gap = b.box[0] - a.box[2];
     const cap = Math.min(a.cap, b.cap);
     if (gap < -0.3 * cap || (gap < 0.2 * cap && own(a, b))) out.push([a, b]);
+  }
+  for (const a of words) for (const b of words) {
+    if (a === b || a.text === b.text || a.box[1] >= b.box[1] || Math.min(a.cap, b.cap) < 0.02 * H) continue;
+    const over = Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]);
+    if (over < 0.5 * Math.min(a.box[2] - a.box[0], b.box[2] - b.box[0]) || a.box[3] > b.box[3]) continue;
+    // the feet of the upper line stand on the heads of the lower one
+    if (b.box[1] - a.box[3] < 0.15 * Math.min(a.cap, b.cap) && !out.some(([p, q]) => (p === a && q === b) || (p === b && q === a))) out.push([a, b]);
   }
   return out;
 };
