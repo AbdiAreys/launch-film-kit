@@ -115,3 +115,8 @@ From frame-by-frame notes on launch films.
 | The ground comes from the subject | Another gap: more than a third of the seconds stood on a ground that any product could have used |
 
 The small print, the parting threads and the ink that changes across the sheet are from printed money and certificates, not from a film.
+
+## The scene to start from
+
+`npm run explore -- <film> --start A=engraved` copies [a finished one](../../templates/boards/engraved.tsx): the rooms of an inn, the last one given away, and the same threads as a night sea. **Keep** the one signal thread, the bars made of threads, a column of
+the deep ground standing in the pale one, and that this column opens because the last row is full. **Change** what a row is, the case, both grounds with their inks, and the moon: put the thing your customers look forward to there, and give it the light.
