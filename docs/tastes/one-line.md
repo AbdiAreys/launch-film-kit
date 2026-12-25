@@ -121,3 +121,5 @@ side is the slope of the night's timetable, on the product's own screen, with th
 the pink, and it is morning. The night's green is the line now, and it writes the name.
 
 Learn how it is joined. Do not make another sleeper.
+
+**A scene to start from:** [`templates/boards/one-line.tsx`](../../templates/boards/one-line.tsx). Keep the one line, its thickness, the control cut from the same line and the words that ride on it; change the sentence "in this product the line is ___", the case, the colours, the letters and what the edge between the two grounds means.
