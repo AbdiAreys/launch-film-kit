@@ -35,3 +35,28 @@ export const stillness = (list, fps = 30) => {
   if (rest > inside.length * 0.35) out.push(`${Math.round((100 * rest) / inside.length)}% of the frames between are the same as the one before. Let one thing begin before the last has ended`);
   return out;
 };
+
+/**
+ * Where a whole film stands still: the stretches in which next to nothing changes for `seconds` or more, longest first, in film frames.
+ * A pointer that crosses a finished screen counts as still, because nobody watches a pointer for long.
+ */
+export const rests = (list, fps = 30, {seconds = 0.6, from = 0} = {}) => {
+  const out = [];
+  let start = -1;
+  let busy = 0;
+  const end = (to) => {
+    if (start >= 0 && to - start >= seconds * fps) out.push({from: from + start, to: from + to, seconds: (to - start) / fps});
+    start = -1;
+  };
+  list.forEach((x, i) => {
+    // one frame of change (a letter, a highlight) does not wake a picture up; three in a row do
+    if (x > 0.004) busy++;
+    else {
+      busy = 0;
+      if (start < 0) start = i;
+    }
+    if (busy === 3) end(i - 2);
+  });
+  end(list.length);
+  return out.sort((a, b) => b.seconds - a.seconds);
+};

@@ -26,6 +26,8 @@ The screen is the hardest thing to make belong, and the first thing people see i
 - **Let it give way.** What it says is fixed, what it is made of is the film's: [the parts, laid out again](software.md#the-screen-gives-way-to-the-film) in the material and the light of the place.
 - **Design it as if it ships tomorrow.** Real content, the brand's own spacing and letters, one clear thing to look at, nothing grey standing in. In a dark film it is the dark version of the product, even if you have to design that one. A plain card with a title and three
   lines is the default of every template: if you would not put it in the product, do not put it in the film.
+- **The other app too.** Where the product's work ends up (the chat it is pasted into, the inbox it lands in) belongs to the same place: the film's ground and material, framed close on the one spot that changes, two seconds or so. A whole flat app filling the frame there is the
+  moment a good film goes plain.
 - **Few parts, each alive:** something is read, chosen, changed or closed while we look.
 
 ## The mark, the mascot, the character

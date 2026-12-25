@@ -35,7 +35,7 @@ test('a film goes through answers, kit, explore, boards and pick, in that order'
   const brief = fs.readFileSync(path.join(ROOT, 'templates/film/brief.md'), 'utf8');
   put('brief.md', brief);
   assert.equal(stage(), 'answers');
-  put('brief.md', QUESTIONS.map((q) => `**${q.field}:** ${q.field === 'Direction' ? 'practical' : 'no, leave it to you'}`).join('\n') + '\n**Answered by:** owner\n**In their words:** "calm, like the shop at seven in the morning"\n');
+  put('brief.md', QUESTIONS.map((q) => `**${q.field}:** ${q.field === 'Direction' ? 'practical' : 'no, leave it to you'}`).join('\n') + '\n**Answered by:** owner\n**In their words:** "calm, like the shop at seven in the morning"\n\n## What the film shows\n\n1. a lid\n2. a shelf\n3. a key\n4. a queue\n');
   assert.equal(stage(), 'kit');
   put('kit/KIT.md', '## Colour\n\nGreen, from the lid.\n');
   assert.equal(stage(), 'explore');

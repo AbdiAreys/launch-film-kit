@@ -102,7 +102,7 @@ export const joinProblems = ({plan, shots, log = [], film}) => {
   if (gone.length) out.push(`The join plan in brief.md names ${gone.join(', ')}, which timing.ts does not have.`);
   const thin = plan.filter((r) => need.includes(r.into) && !(r.stays && r.job && r.only)).map((r) => r.into);
   if (thin.length) out.push(`The join plan in brief.md is not finished for ${thin.join(', ')}: what stays, its job before and after, and why only this product.`);
-  const cards = plan.flatMap((r) => r.card.split(/[ ,]+/).filter(Boolean));
+  const cards = plan.flatMap((r) => r.card.split(/[ ,]+/).filter((c) => c && !/^(none|no|-+|–)$/i.test(c)));
   const twice = [...new Set(cards.filter((c, i) => cards.indexOf(c) !== i))];
   if (twice.length) out.push(`Card ${twice.join(', ')} makes more than one join. Twice is a template, unless it is the film's one rule.`);
   for (const id of new Set(cards)) {

@@ -25,7 +25,7 @@ const approved = (root, id) => {
     fs.mkdirSync(path.dirname(path.join(dir, f)), {recursive: true});
     fs.writeFileSync(path.join(dir, f), text);
   };
-  write('brief.md', `${QUESTIONS.map((q) => `**${q.field}:** ${q.field === 'Direction' ? 'tech' : 'yes'}`).join('\n')}\n**Answered by:** owner\n**In their words:** make it feel like three in the morning\n`);
+  write('brief.md', `${QUESTIONS.map((q) => `**${q.field}:** ${q.field === 'Direction' ? 'tech' : 'yes'}`).join('\n')}\n**Answered by:** owner\n**In their words:** make it feel like three in the morning\n\n## What the film shows\n\n1. a lid\n2. a shelf\n3. a key\n4. a queue\n`);
   write('kit/KIT.md', '## Mark\n\nA dot.\n');
   write('explore/EXPLORE.md', `- **The average:** a floating window\n${['A', 'B', 'C'].map((x) => `## ${x}. Way ${x}\n${says.replaceAll('ID', x)}`).join('\n')}\n`);
   write('explore/shown.json', JSON.stringify({boards: {A: BOARDS, B: BOARDS, C: BOARDS}}));

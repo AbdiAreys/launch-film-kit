@@ -89,7 +89,10 @@ def search(slug, orientation, query, pages=1):
 
 
 def load(slug):
-    return json.load(open(os.path.join(RAW, f"search_{slug}.json"), encoding="utf-8"))
+    path = os.path.join(RAW, f"search_{slug}.json")
+    if not os.path.exists(path):
+        sys.exit(f"Nothing has been found for {slug} yet. Search first: npm run photos -- commons {slug} <two or three plain words>.")
+    return json.load(open(path, encoding="utf-8"))
 
 
 def listing(slug):

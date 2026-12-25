@@ -3,6 +3,7 @@
 // cannot be designed before somebody has been asked how it should feel and has chosen a picture of it.
 import fs from 'node:fs';
 import path from 'node:path';
+import {thingsIn} from '../direct/cards.mjs';
 import {ROOT, die} from '../cli/lib.mjs';
 import {briefField} from '../cli/check-rules.mjs';
 
@@ -32,8 +33,8 @@ export const QUESTIONS = [
 const BLANK = /^(|not asked yet\.?|none yet\.?|tbd|todo|\?+|\(fill in\))$/i;
 const said = (brief, field) => briefField(brief, field) ?? '';
 
-/** The leans named in an answer, main one first: "surreal, then tech" gives ['surreal', 'tech']. */
-export const leansIn = (text = '') => [...String(text).toLowerCase().matchAll(/\b(surreal|practical|motion|tech)/g)].map((m) => m[1]).filter((x, i, all) => all.indexOf(x) === i);
+/** The leans named in an answer, main one first: "surreal, then tech" gives ['surreal', 'tech']. What stands in brackets is a reason, not a lean. */
+export const leansIn = (text = '') => [...String(text).replace(/\([^)]*\)?/g, ' ').toLowerCase().matchAll(/\b(surreal|practical|motion|tech)/g)].map((m) => m[1]).filter((x, i, all) => all.indexOf(x) === i);
 
 /** What is wrong with the answers in brief.md. */
 export const answerProblems = (brief) => {
@@ -45,7 +46,7 @@ export const answerProblems = (brief) => {
   }
   const by = said(brief, 'Answered by').toLowerCase();
   if (!/^(owner|assumed)\b/.test(by)) out.push('"Answered by" must say owner, or assumed when they told you to run without them');
-  if (said(brief, 'In their words').replace(/["'“”]/g, '').trim().length < 12) out.push(/^assumed/.test(by) ? '"In their words" must quote where they told you to go on without them' : '"In their words" must quote their answer about how the film should feel');
+  if (said(brief, 'In their words').replace(/["'“”]/g, '').trim().length < 6) out.push(/^assumed/.test(by) ? '"In their words" must quote where they told you to go on without them' : '"In their words" must quote their answer about how the film should feel');
   return out;
 };
 
@@ -101,6 +102,7 @@ export const startOf = (film, root = ROOT) => {
   const directions = parseExplore(page);
   const written = exploreProblems(directions);
   if (BLANK.test(/^- \*\*The average:\*\* ?(.*)$/m.exec(page)?.[1].trim() ?? '')) written.unshift('"The average" is empty: write down the film everybody would make, so that you can leave it (docs/taste.md)');
+  if (thingsIn(brief).length < 4) written.unshift('brief.md names fewer than four things under "What the film shows". The directions are made of them');
   if (written.length) return {stage: 'explore', problems: written, directions};
   const shown = json(path.join(dir, 'explore', 'shown.json'))?.boards ?? {};
   const missing = directions.flatMap((d) => BOARDS.filter((b) => !shown[d.id]?.includes(b)).map((b) => `${d.id}-${b}`));

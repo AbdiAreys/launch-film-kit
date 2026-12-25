@@ -90,6 +90,11 @@ Two things are easy to get wrong. When the wall turns, bring the screen in **win
 
 **It is a floor.** If a stranger could tell that your film and this one began the same way, find another flat thing, another door and another order.
 
+## The scene to start from
+
+[`templates/boards/in-place.tsx`](../../templates/boards/in-place.tsx), copied with `npm run explore -- <film> --start A=in-place`. **Keep** the photographed place, the words on an edge that was already there, and the lit thing that turns to face us and is the screen. **Change** the place and its corners (`npm run photos -- place`, then `corners`),
+what the screen counts and chooses by, every result and its picture, and the light. If yours still has a lit house alone at night, it is this one again.
+
 ## Where it disagrees
 
 - **With [native](../native.md#the-products-screen),** which says never to stick a screen on footage. This is a still photograph whose wall was measured, and the wall turns into the screen. On moving footage the rule stands.

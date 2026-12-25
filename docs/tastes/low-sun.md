@@ -15,7 +15,7 @@ Finish this sentence: **"In this film a shadow is ___."** What it costs. What co
 | --- | --- |
 | Calendars, planning, anything about time | Products about night, sleep or secrets |
 | Money, energy, risk: small now, large later | Code editors and dense tables: the shade fights the small type |
-| Monitoring and security: what is behind this? | Things people choose for their softness: food, toys, care |
+| Monitoring and security: what is behind this? | Things people choose for their softness: food on a plate, toys, care. (A baker's planning tool is work, so the starter below may be one) |
 | Before and after, cause and effect, hidden work | A product with nothing that could stand on a page |
 
 ## What it loves

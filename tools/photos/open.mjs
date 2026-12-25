@@ -107,7 +107,13 @@ const read = {
   wellcome: async (query, n) => (await ask(`https://api.wellcomecollection.org/catalogue/v2/images?${q({query, 'locations.license': 'pdm,cc-0,cc-by', pageSize: Math.min(100, n)})}`)).results.map(pick.wellcome),
   space: async (query, n) => (await ask(`https://images-api.nasa.gov/search?${q({q: query, media_type: 'image', page_size: n})}`)).collection.items.map(pick.space),
   commons: async (query, n) => {
-    const d = await ask(`https://commons.wikimedia.org/w/api.php?${q({action: 'query', generator: 'search', gsrsearch: `filetype:bitmap ${query}`, gsrnamespace: 6, gsrlimit: Math.min(50, n * 2), prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: 640, format: 'json'})}`);
+    const search = () => ask(`https://commons.wikimedia.org/w/api.php?${q({action: 'query', generator: 'search', gsrsearch: `filetype:bitmap ${query}`, gsrnamespace: 6, gsrlimit: Math.min(50, n * 2), prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: 640, format: 'json'})}`);
+    let d = await search();
+    // its search is often too busy for a moment
+    for (let i = 1; d.error && i < 4; i++) {
+      await new Promise((go) => setTimeout(go, 3000 * i));
+      d = await search();
+    }
     if (d.error) throw new Error(`Wikimedia Commons: ${d.error.info}`);
     return Object.values(d.query?.pages ?? {}).sort((a, b) => a.index - b.index).map(pick.commons);
   },

@@ -36,7 +36,7 @@ export const signs = (code) => {
   const tilt = [...code.matchAll(/rotate\((-?\d+(?:\.\d+)?)deg\)|(?<!\.)rotate\((-?\d+(?:\.\d+)?)(?: [^)]*)?\)/g)].find((m) => Math.abs(+(m[1] ?? m[2])) > 0 && Math.abs(+(m[1] ?? m[2])) <= 12);
   if (tilt) say(`"${tilt[0]}" tilts something a little to make it lively. Straight, or turned because something turned it`);
   if (/textTransform:\s*['"]uppercase['"]/.test(code) && /letterSpacing:\s*['"]?0*\.?[1-9]/.test(code)) say('small spaced capitals as a label. Say it in the sentence, or leave it out');
-  if (/borderRadius:\s*(?:['"]?(?:999+|50vh|100vh|\d{3,}px)|\d{3,}\b)/.test(code)) say('a pill. Give the control the shape it has in the product');
+  if (/borderRadius:\s*(?:['"]?(?:999+|50vh|100vh|\d{3,}px)|\d{3,}\b)/.test(code)) say('a pill. Give the control the shape it has in the product. (A whole circle is fine: write it as borderRadius: "50%")');
   if (/boxShadow:\s*['"`]0 0 \d{2,}|(?:textShadow|drop-shadow)[^;\n]*\b0 0 \d{2,}/.test(code)) say('a glow. Light comes from something in the picture and falls on something');
   if (/#ff5f5[67]|#febc2e|#ffbd2e|#28c[89]40|#27c93f/i.test(code)) say('the three coloured dots of a window. The product is not a window on a picture: take it apart and build it into the place (docs/software.md)');
   const swap = /\{?\b(?:f|frame)\s*[<>]=?\s*[\w.]+\s*\?\s*(['"`])[^'"`\n]+\1\s*:\s*(['"`])[^'"`\n]*\2/.exec(code);

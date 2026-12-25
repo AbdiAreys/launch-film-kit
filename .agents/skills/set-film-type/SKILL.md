@@ -91,7 +91,7 @@ Most lines stay plain. If every line has a loud word, none is loud. A family wit
 
 - **A reason for every font,** in one sentence a stranger would accept. "Clean and modern" fits everything, so it is not one.
 - **Inter, Space Grotesk, Sora, Outfit, Manrope** and the others the list marks as common: "it is quiet, and the picture does the talking" is a good enough reason. "It looks modern" is not.
-- **Two films never share a voice,** unless it is the brand's own (`**Brand typeface:**` in `brief.md`). `npm run check` compares them.
+- **Two films of yours never share a voice,** unless it is the brand's own (`**Brand typeface:**` in `brief.md`). `npm run check` compares them.
 - **Letters from a place need a true tie:** drawn there, drawn for something there, or modelled on signs there, and you can name the
   source. Never costume lettering, the fake brush or bamboo kind that only a visitor would draw. If there is no honest tie, use the voice.
   Check that the font has that language's letters.

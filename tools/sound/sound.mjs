@@ -107,5 +107,11 @@ for (const f of ['mix.m4a', 'mix.wav']) if (existsSync(join(p.public, f))) rmSyn
 const made = Object.values(JSON.parse(readFileSync(join(folder, 'index.json'), 'utf8')));
 const taken = made.filter((f) => f[0].from === 'take').length;
 console.log(`${rel(out)}: ${(statSync(out).size / 1e6).toFixed(1)} MB. Music: ${track ? rel(track) : score === 'samples' ? 'score.json on assets/samples' : 'an ElevenLabs take'}. Effects: ${made.length - taken} modelled, ${taken} from takes.`);
+// The mix is only half of it: say here whether the score builds, because nobody runs a second command for it.
+console.log('\nArc');
+const arc = spawnSync(process.execPath, [join('tools', 'cli', 'arc.mjs'), id], {cwd: REPO, encoding: 'utf8'});
+console.log(`${arc.stdout ?? ''}${arc.stderr ?? ''}`.trim() || 'arc said nothing: run npm run arc yourself');
+const flat = /^ERROR/m.test(arc.stdout ?? '');
 if (track || score === 'elevenlabs' || taken) console.log('This mix holds audio that is not CC0. Check its licence before you put the file in a public repo.');
 if (status) die(`\nThe mix is made, but the lines above marked OFF FRAME, INAUDIBLE, NO SOUND, UNCLEAR or NOT SPOKEN need fixing in ${rel(p.sound)}.`);
+if (flat) die(`\nThe mix is made and in time, but the ERROR lines under Arc need fixing in ${rel(p.sound)}.`);

@@ -86,7 +86,7 @@ In `src/engine/collage.tsx`, drawn on a canvas, with no graphics card needed. Gi
 
 | Part | What it does |
 | --- | --- |
-| `<Made src at zoom by={[...]}>` | One picture with things done to it, in order: `pixels`, `chars`, `dots`, `squares`, `smear`, `negative`, `tone`, `grain`, `light`. Most take a `where`, so half the picture can be one thing and half another |
+| `<Made src at zoom by={[...]}>` | One picture with things done to it (`src` is its path under `public/`, never wrapped in `staticFile`), in order: `pixels`, `chars`, `dots`, `squares`, `smear`, `negative`, `tone`, `grain`, `light`. Most take a `where`, so half the picture can be one thing and half another |
 | `<Burst pictures cuts level tear>` | A run on one centre, brought to one brightness. `burstAt` makes the frames, and they go into `timing.ts` |
 | `<Corners>` `<Track>` `<Guides>` `<Link>` | The thin marks |
 | `<Said words>` | A line that arrives word by word, on the frames of a voice or of the beat |
