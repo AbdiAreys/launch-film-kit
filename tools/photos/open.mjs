@@ -7,16 +7,16 @@ const UA = {'User-Agent': 'launch-film-kit/1.0'};
 /** Licences a film can use with a line of credit and nothing else. ShareAlike, NonCommercial and NoDerivatives are left out. */
 export const usable = (code = '') => /^(cc0|pdm|public domain|pd|by|cc[ -]?by)([ -]?\d(\.\d)?)?$/i.test(code.trim());
 
-const ask = async (url) => {
-  const r = await fetch(url, {headers: UA});
+export const ask = async (url, headers = {}) => {
+  const r = await fetch(url, {headers: {...UA, ...headers}, signal: AbortSignal.timeout(45_000)});
   if (!r.ok) throw new Error(`${new URL(url).host} answered ${r.status}`);
   return r.json();
 };
-const text = (html = '') => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+export const text = (html = '') => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 /** Some addresses come with spaces in them. */
-const web = (url) => encodeURI(decodeURI(url));
-const q = (o) => new URLSearchParams(o).toString();
-const shape = ({id, title, who, page, small, full, spare, width = 0, height = 0, source, license, art = false}) => ({
+export const web = (url) => encodeURI(decodeURI(url));
+export const q = (o) => new URLSearchParams(o).toString();
+export const shape = ({id, title, who, page, small, full, spare, width = 0, height = 0, source, license, art = false}) => ({
   id: `${source}-${id}`.replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 60), open: true, art, source, license, width, height, alt_description: title, description: null,
   user: {name: who || source, links: {html: page}}, links: {html: page}, urls: {small: web(small), regular: web(small), raw: web(full), ...(spare && spare !== full ? {spare: web(spare)} : {})},
 });
@@ -24,6 +24,13 @@ const shape = ({id, title, who, page, small, full, spare, width = 0, height = 0,
 /** One reader for each place: (query, limit) => results. `pick` parts are pure, so they can be tested without the network. */
 export const pick = {
   art: (d) => (d.isPublicDomain && d.primaryImage ? shape({id: d.objectID, title: [d.title, d.objectDate].filter(Boolean).join(', '), who: d.artistDisplayName || d.culture || 'Unknown maker', page: d.objectURL, small: d.primaryImageSmall || d.primaryImage, full: d.primaryImage, source: 'The Met', license: 'CC0', art: true}) : null),
+  cleveland: (d) => (d.share_license_status === 'CC0' && d.images?.web ? shape({id: d.id, title: [d.title, d.creation_date].filter(Boolean).join(', '), who: d.creators?.[0]?.description || [].concat(d.culture ?? [])[0] || 'Unknown maker', page: d.url, small: d.images.web.url, full: (d.images.print ?? d.images.web).url, spare: d.images.web.url, width: +(d.images.print ?? d.images.web).width, height: +(d.images.print ?? d.images.web).height, source: 'Cleveland Museum of Art', license: 'CC0', art: true}) : null),
+  wellcome: (i) => {
+    const at = i.locations?.find((l) => l.locationType?.id === 'iiif-image');
+    if (!at || !usable(at.license?.id?.replace(/^cc-/, 'cc ').replace('cc 0', 'cc0'))) return null;
+    const base = at.url.replace(/\/info\.json$/, '');
+    return shape({id: i.id, title: i.source?.title ?? '', who: at.credit || 'Wellcome Collection', page: `https://wellcomecollection.org/works/${i.source?.id}`, small: `${base}/full/640,/0/default.jpg`, full: `${base}/full/max/0/default.jpg`, spare: `${base}/full/1600,/0/default.jpg`, source: 'Wellcome Collection', license: at.license.label.replace(/^.*\((.+)\)$/, '$1')});
+  },
   space: (i) => {
     const d = i.data?.[0] ?? {};
     const at = (w) => i.links?.find((l) => l.href.includes(`~${w}.`))?.href;
@@ -49,6 +56,8 @@ const read = {
     const works = await Promise.all((objectIDs ?? []).slice(0, n * 2).map((id) => ask(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).catch(() => ({}))));
     return works.map(pick.art);
   },
+  cleveland: async (query, n) => (await ask(`https://openaccess-api.clevelandart.org/api/artworks/?${q({q: query, has_image: 1, limit: n})}&cc0`)).data.map(pick.cleveland),
+  wellcome: async (query, n) => (await ask(`https://api.wellcomecollection.org/catalogue/v2/images?${q({query, 'locations.license': 'pdm,cc-0,cc-by', pageSize: Math.min(100, n)})}`)).results.map(pick.wellcome),
   space: async (query, n) => (await ask(`https://images-api.nasa.gov/search?${q({q: query, media_type: 'image', page_size: n})}`)).collection.items.map(pick.space),
   commons: async (query, n) => {
     const d = await ask(`https://commons.wikimedia.org/w/api.php?${q({action: 'query', generator: 'search', gsrsearch: `filetype:bitmap ${query}`, gsrnamespace: 6, gsrlimit: Math.min(50, n * 2), prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: 640, format: 'json'})}`);
@@ -62,6 +71,10 @@ export const PLACES = Object.keys(read);
 /** Search one place and add what is new to photos/raw/search_<slug>.json. Returns the whole list. */
 export const searchOpen = async ({raw, slug, place, query, limit = 24}) => {
   const found = (await read[place](query, limit)).filter(Boolean).slice(0, limit);
+  return keep(raw, slug, found);
+};
+/** Adds what is new to a search, so that one sheet can compare several places. */
+export const keep = (raw, slug, found) => {
   const file = path.join(raw, `search_${slug}.json`);
   const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
   const all = [...old, ...found.filter((p) => !old.some((x) => x.id === p.id))];

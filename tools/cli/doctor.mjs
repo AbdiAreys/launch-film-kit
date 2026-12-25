@@ -80,7 +80,8 @@ row(set('OPENAI_API_KEY') ? 'ok' : 'warn', 'OPENAI_API_KEY', set('OPENAI_API_KEY
 const engineFor = (job) => pickEngine(process.env, {job});
 row('ok', 'Engines', `study: ${engineFor('study')}, review: ${engineFor('review')}, watch: ${engineFor('watch')}; no key is still fine through app (paste packs)`, '');
 row(set('ELEVENLABS_API_KEY') ? 'ok' : 'warn', 'ELEVENLABS_API_KEY', set('ELEVENLABS_API_KEY') ? 'set' : 'not set', 'Without it: the score and foley come from the free sampler, not ElevenLabs.');
-row(set('UNSPLASH_ACCESS_KEY') ? 'ok' : 'warn', 'UNSPLASH_ACCESS_KEY', set('UNSPLASH_ACCESS_KEY') ? 'set' : 'not set', 'Without it: no photo search; download photos by hand and name them in public/<film>/photos/.');
+row(set('UNSPLASH_ACCESS_KEY') ? 'ok' : 'warn', 'UNSPLASH_ACCESS_KEY', set('UNSPLASH_ACCESS_KEY') ? 'set' : 'not set', 'Without it: no Unsplash. Museums, NASA, Wikimedia Commons and Openverse need no key (docs/assets.md).');
+for (const [key, place] of [['PEXELS_API_KEY', 'Pexels'], ['PIXABAY_API_KEY', 'Pixabay']]) row(set(key) ? 'ok' : 'extra', key, set(key) ? 'set' : 'not set (free)', `Without it: no ${place} in npm run footage. The Internet Archive and NASA need no key.`);
 
 // ---- print
 const mark = {ok: 'ok     ', warn: 'limited', extra: 'extra  ', missing: 'MISSING'};

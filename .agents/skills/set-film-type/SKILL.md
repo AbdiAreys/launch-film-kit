@@ -28,7 +28,8 @@ If two fonts do the same job, drop one. If the film has a second speaker, a mach
 
 ## Steps
 
-1. **Start from the brand.** If the product has fonts, look at those first:
+1. **Start from the brand,** and without one from a normal face: a clean sans that people read without noticing, at a medium weight. It is right by default. Made-up display faces, very wide or thin ones, and heavy letters all through were turned down
+   by the people the films were for. If the product has fonts, look at those first:
    `npm run capture -- look <address> --film <film>`, then
    `npm run fonts -- suggest --brand out/<film>/capture/brand.json`. A brand font the owner has a licence for goes in as a file:
    `npm run fonts -- use <film> voice=./Brand.woff2 --family "Brand Sans"`. Otherwise the command names the nearest free one.
@@ -55,7 +56,7 @@ If two fonts do the same job, drop one. If the film has a second speaker, a mach
 
 ## Range
 
-A film set in one weight and one size sounds like one person reading a list. Good films move: from the thinnest to the thickest large letters, the middle one of 81 studied films
+**One medium weight all through is fine when the pictures carry the film.** This section is for a film that is made of words, where one weight and one size sound like one person reading a list. Those films move: from the thinnest to the thickest large letters, the middle one of 81 studied films
 covers 0.08 of a letter's height, which is regular to bold, and its largest lines are three times its usual ones.
 
 **Every difference says something, and the same thing each time.** Decide it once, before the first shot, and write it in `brief.md`:
@@ -77,10 +78,10 @@ Most lines stay plain. If every line has a loud word, none is loud. A family wit
 
 ## Size
 
-- **Sizes far apart, not near each other.** One quiet size for lines, and one at least three times that for the word or number
-  the film turns on. 150 beside 590 is a decision; 190 beside 230 looks like a mistake. A step between them is fine when it is a step: about one and a half times.
+- **Small, and part of the picture.** 50 to 90 px at 1080 lines for most of what is said, [standing on something in the shot](../../../docs/native.md#words). A large word happens once or twice in a film, when it does something.
+- **When a word is large, make it far from the rest:** at least three times the quiet size. 150 beside 590 is a decision; 190 beside 230 looks like a mistake. A step between them is fine when it is a step: about one and a half times.
 - Let the font decide how big. A narrow heavy face can fill the frame with a number; a light wide one cannot.
-- **Heavy is an event.** Light, regular or medium for most of what is said. A film that is bold most of the time looks like every other poster; one heavy word beside light ones is heard.
+- **Heavy is an event.** Medium, about 500, for what is said. A film that is bold most of the time looks like every other poster; one heavy word beside light ones is heard.
 - A font with one weight has size and colour for emphasis. That is enough.
 - Fonts with different proportions need different sizes to look equal. Match the height of the figures, as `OWN` does in
   `films/hourfold/theme.ts`.
@@ -89,7 +90,7 @@ Most lines stay plain. If every line has a loud word, none is loud. A family wit
 ## Rules
 
 - **A reason for every font,** in one sentence a stranger would accept. "Clean and modern" fits everything, so it is not one.
-- **Inter, Space Grotesk, Sora, Outfit, Manrope** and the others the list marks as common need a better reason than the rest.
+- **Inter, Space Grotesk, Sora, Outfit, Manrope** and the others the list marks as common: "it is quiet, and the picture does the talking" is a good enough reason. "It looks modern" is not.
 - **Two films never share a voice,** unless it is the brand's own (`**Brand typeface:**` in `brief.md`). `npm run check` compares them.
 - **Letters from a place need a true tie:** drawn there, drawn for something there, or modelled on signs there, and you can name the
   source. Never costume lettering, the fake brush or bamboo kind that only a visitor would draw. If there is no honest tie, use the voice.
@@ -104,5 +105,5 @@ Most lines stay plain. If every line has a loud word, none is loud. A family wit
 - [ ] `npm run check -- <film>` has nothing to say about fonts.
 - [ ] With the sound and the pictures gone, the type alone suggests what the product is.
 - [ ] You can say what each weight, size and face means, and no two lines with different jobs look alike. `npm run audit` has no `type-flat`.
-- [ ] One frame in the film is carried by type, and its size is at least three times the quiet size.
+- [ ] Every line stands on or in something in its shot, at a medium weight. A film that is carried by its pictures needs no large word.
 - [ ] Every shot has been looked at in the new font, and `brief.md` says what each font is for.
