@@ -35,6 +35,7 @@ A weighted lid for your phone, so that the evening is yours. Invented. **surreal
 - The product arrives because of the problem. Nobody puts the lid on: the phone pulls at everything, so it pulls its own lid shut (lidAt in state.ts, frames 210 to 240).
 - The ground is a scale. A checked cloth is a normal thing to have on a table, and it is also the grid that shows how hard the pull is (paint.ts, frames 84 to 240).
 - The words are the before and the after. The page says one line over and over, loses it letter by letter, and comes back as a story (drawLetters in page.ts, frames 98 to 280).
+- The wait is filled by the same rule, gently: the line that is read gives a little under the one who reads it (gazeAt in state.ts, frames 272 to 341).
 - Pages that turn, drawn flat: 44 strips, each at its own angle, lit by the same lamp as the page they land on (drawLeaves in page.ts, frames 345 to 414).
 
 **Its own, never yours:** The table that sinks round a phone, and the checked cloth that shows it; The line 'You have read this line before.' and the story of the tide; The red lid with the beech knob, and its name.
