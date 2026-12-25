@@ -40,7 +40,9 @@ const INK = {
 };
 /** A bar is as deep as this, and everything that is not full is a hairline. The screen has no other lines: no frame, no cells, no buttons. */
 const BAR = 58;
-export const LOOK: Look = {grounds: [INK.night, INK.page], surface: INK.page, ink: INK.dark, soft: INK.soft, accent: INK.one, line: INK.onPage[0], rule: 4, corner: 0, voice: F.voice, weight: 500, size: 46};
+export const LOOK: Look = {grounds: [INK.night, INK.page], surface: INK.page, ink: INK.dark, soft: INK.soft, accent: INK.one, line: INK.onPage[0], rule: 4, corner: 0, voice: F.voice, weight: 500, size: 48, inks: {onNight: INK.pale}};
+/** Words on the deep ground. */
+const PALE = INK.pale;
 const say = (color: string, size = LOOK.size, more: Partial<TypeStyle> = {}): TypeStyle => ({family: LOOK.voice, size, weight: LOOK.weight, tracking: -0.02, color, ...more});
 
 const [W, H] = [1920, 1080];
@@ -130,7 +132,7 @@ const layAt = (f: number): Lay => {
 
 const Drawn: React.FC<{f: number; ink: readonly string[]}> = ({f, ink}) => {
   const fast = f > E.loose && f < E.sea;
-  return <Threads n={N} lay={fast ? shutter(f, (t) => ({lay: layAt(t)}), 10) : layAt(f)} ink={ink} own={{[ONE]: INK.one}} points={600} />;
+  return <Threads n={N} lay={fast ? shutter(f, (t) => ({lay: layAt(t)}), 10) : layAt(f)} ink={ink} own={{[ONE]: LOOK.accent}} points={600} />;
 };
 
 /** What the screen says. It is written twice, once on each ground, so a word that crosses the edge of the night changes its ink there. */
@@ -148,7 +150,7 @@ const Written: React.FC<{f: number; ink: string}> = ({f, ink}) => {
       {CASE.map((c, r) => (
         <React.Fragment key={c.row}>
           {put(c.row, LEFT, rowY(r) - 15)}
-          {c.stays.map((s) => put(s.who, day(s.from) + 24, rowY(r) - 15, r === ROW ? INK.soft : ink))}
+          {c.stays.map((s) => put(s.who, day(s.from) + 24, rowY(r) - 15, r === ROW ? LOOK.soft : ink))}
         </React.Fragment>
       ))}
       {/* pencilled in until the bar under it is there: the ink comes with the bar, from the finger outwards */}
@@ -163,7 +165,7 @@ const Hand: React.FC<{f: number}> = ({f}) => {
   const [x, y] = [TIP.x + 210 * (1 - come) + 330 * go, TIP.y + 240 * (1 - come) + 760 * go];
   return y > H ? null : (
     <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
-      <path transform={`translate(${x} ${y}) scale(${1.9 * (1 - 0.1 * press(f, E.down))})`} d="M0 0 L0 25.5 L6.2 19.8 L10.4 29.6 L14.6 27.8 L10.5 18.2 L18.6 17.6 Z" fill={INK.pale} stroke={INK.night} strokeWidth={1.7} strokeLinejoin="round" />
+      <path transform={`translate(${x} ${y}) scale(${1.9 * (1 - 0.1 * press(f, E.down))})`} d="M0 0 L0 25.5 L6.2 19.8 L10.4 29.6 L14.6 27.8 L10.5 18.2 L18.6 17.6 Z" fill={PALE} stroke={LOOK.grounds[0]} strokeWidth={1.7} strokeLinejoin="round" />
     </svg>
   );
 };
@@ -175,14 +177,14 @@ const Scene: React.FC<{name?: boolean}> = ({name}) => {
   const p = ramp(f, E.open, E.night, ease.sway);
   const [from, to] = [COLUMN.x * (1 - p), lerp(COLUMN.x + COLUMN.w, W, p)];
   return (
-    <AbsoluteFill style={{background: p < 1 ? INK.page : INK.night}}>
-      {p < 1 && <><Drawn f={f} ink={INK.onPage} /><Written f={f} ink={INK.dark} /></>}
-      <AbsoluteFill style={{background: INK.night, clipPath: p < 1 ? `inset(0 ${W - to}px 0 ${from}px)` : undefined}}>
+    <AbsoluteFill style={{background: p < 1 ? LOOK.surface : LOOK.grounds[0]}}>
+      {p < 1 && <><Drawn f={f} ink={INK.onPage} /><Written f={f} ink={LOOK.ink} /></>}
+      <AbsoluteFill style={{background: LOOK.grounds[0], clipPath: p < 1 ? `inset(0 ${W - to}px 0 ${from}px)` : undefined}}>
         <Drawn f={f} ink={INK.onNight} />
-        <Written f={f} ink={INK.pale} />
+        <Written f={f} ink={PALE} />
         {/* The words stand on the one thread, at the left, and the light is at the right. Turn both round or neither. */}
-        <Line words={SAY.key.split(' ')} at={E.said} stagger={4} style={say(INK.pale, 112, {weight: 400, tracking: -0.025})} x={LEFT - 5} y={HORIZON - 34} align="left" enter={{how: 'mask', frames: 12}} />
-        {name && <Line words={[SAY.name]} at={-30} style={say(INK.pale)} x={LEFT} y={132} align="left" />}
+        <Line words={SAY.key.split(' ')} at={E.said} stagger={4} style={say(PALE, 112, {weight: 400, tracking: -0.025})} x={LEFT - 5} y={HORIZON - 34} align="left" enter={{how: 'mask', frames: 12}} />
+        {name && <Line words={[SAY.name]} at={-30} style={say(PALE)} x={LEFT} y={132} align="left" />}
       </AbsoluteFill>
       <Hand f={f} />
     </AbsoluteFill>
