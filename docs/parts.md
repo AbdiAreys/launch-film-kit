@@ -61,6 +61,7 @@ three that your product already has. None of them is a picture until something r
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [Pictures made into something else](collage.md#parts), a run of them, thin marks, spoken words | the film is a collage, or one second of it is | `collage.tsx`, `passes.ts` |
 | [A ground that can be combed](tastes/nap.md#the-code), and written on by combing | the product goes through thousands of one thing | `lean.ts`, `Nap.tsx` |
+| [A ground made of numbers](tastes/relief.md#the-code), with words, lines and an interface on it | the product measures something, and the ground can show it | `land.ts`, `Relief.tsx` |
 | [One place, one camera, and words that stand in it](native.md#one-place) | the film is one continuous world, which is the default | `place.ts`, `Planted.tsx` |
 | [A stretch of footage](assets.md#footage) | something real moves in the film | `assets.tsx` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
