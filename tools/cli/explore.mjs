@@ -7,10 +7,11 @@ import {briefField} from './check-rules.mjs';
 import {contactSheet} from './media.mjs';
 import {esc} from '../direct/sheet.mjs';
 import {BOARDS, SAYS, nextStep, startOf} from '../start/start.mjs';
+import {boardProblemsOf} from '../start/boards.mjs';
 
 const {values: o, positionals: [film]} = cli(
   `
-npm run explore -- <film> [--only A,B] [--pick B --words "what they said"] [--mix "the ground of A"] [--alone]
+npm run explore -- <film> [--only A,B] [--pick B --words "what they said"] [--mix "the ground of A"] [--alone] [--read]
 
 Three or more directions a film could take, as pictures, before the film is designed. Each is written in films/<film>/explore/EXPLORE.md and
 has three boards in explore/boards/: A-key, A-use and A-move (docs/start.md).
@@ -18,10 +19,11 @@ has three boards in explore/boards/: A-key, A-use and A-move (docs/start.md).
 With nothing else it says what is missing, or draws every board to out/<film>/explore/ with sheet.jpg and page.html, to show to the person.
   --only     draw the boards of these directions again
   --pick     what the person chose. --words is what they said about it, in their words, and --mix what they want from another one
+  --read     only read the code of the boards and say what makes them look like nobody designed them. Draws nothing and needs no install
   --alone    you chose, because they told you to run without them. It works only when brief.md says "Answered by: assumed", and the film
              has to be sent with the page, so that they can still change their mind
 `,
-  {only: {type: 'string'}, pick: {type: 'string'}, words: {type: 'string'}, mix: {type: 'string'}, alone: {type: 'boolean'}},
+  {only: {type: 'string'}, pick: {type: 'string'}, words: {type: 'string'}, mix: {type: 'string'}, alone: {type: 'boolean'}, read: {type: 'boolean'}},
 );
 if (!film) die('Name the film: npm run explore -- <film>');
 const dir = path.join(ROOT, 'films', film, 'explore');
@@ -51,6 +53,13 @@ if (o.pick) {
   fs.writeFileSync(briefFile, brief.replace(/^\*\*Look:\*\*.*$/m, () => `**Look:** ${look}`));
   console.log(`${film}: ${id}, ${chosen.name}, picked by the ${pick.by}.${o.mix ? ` With ${o.mix}.` : ''}\nbrief.md now says Look: ${look}.\nNext: npm run new -- ${film} --shape screen|words|things, or the chains if the film is already there. Every shot is held against out/${film}/explore/${id}-key.jpg.`);
   if (o.alone) console.log(`Send out/${film}/explore/ with the film, and say that you chose.`);
+  process.exit(0);
+}
+
+const weak = boardProblemsOf(film, directions);
+if (weak.length) die(`The boards of ${film} are not ready to draw:\n${weak.map((p) => `  - ${p}`).join('\n')}\nOpen two examples and see how theirs are made (npm run examples). A line that breaks one of these for a reason ends with "// on purpose: the reason".`);
+if (o.read) {
+  console.log(`${film}: nothing in the code of the boards gives them away. Now look at the pictures.`);
   process.exit(0);
 }
 

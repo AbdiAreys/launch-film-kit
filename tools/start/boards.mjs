@@ -1,0 +1,67 @@
+// What the code of the exploration's boards says about them, before anybody looks. A model that is told "design it" often answers with
+// boxes that hold text. These are the signs of that, and each has made a real first round fail.
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT} from '../cli/lib.mjs';
+
+const plain = (s = '') => s.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+
+/** The tastes that are ready: {name, page, code: ['Ribbon', 'stroke']}, read from docs/tastes. */
+export const tastes = (root = ROOT) => {
+  const dir = path.join(root, 'docs', 'tastes');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => {
+    const text = fs.readFileSync(path.join(dir, f), 'utf8');
+    return {
+      name: /^# ([^:\n]+)/.exec(text)?.[1].trim() ?? f,
+      page: `docs/tastes/${f}`,
+      code: [...new Set([...text.matchAll(/src\/engine\/(\w+)/g)].map((m) => m[1]))],
+    };
+  });
+};
+/** The ready taste a direction names, or null when it has one of its own. */
+export const tasteOf = (says = '', list = tastes()) => list.find((t) => plain(says).startsWith(plain(t.name))) ?? null;
+
+const clean = (source) => source.split(/\r?\n/).filter((l) => !/\/\/ on purpose:/.test(l)).join('\n').replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/.*$/gm, '$1');
+const MADE = /<(?:svg|path|canvas|Img|Photo|Clip|Capture|OffthreadVideo)\b|(?:h|createElement)\(\s*['"](?:svg|canvas|path)['"]|getContext\(|staticFile\(/;
+const QUIET = ['sketch', 'motion', 'fonts', 'measure', 'grid', 'film', 'fontGate'];
+const engineParts = (code) => [...code.matchAll(/src\/engine\/([\w/]+)/g)].map((m) => m[1].split('/').at(-1)).filter((n) => !QUIET.includes(n));
+
+/** `files` is {'A.tsx': source}. `directions` is what EXPLORE.md says. Gives a list of sentences, each saying what is wrong and what to do. */
+export const boardProblems = (files, directions, list = tastes()) => {
+  const out = [];
+  const named = Object.entries(files).filter(([f]) => /\.tsx?$/.test(f)).map(([f, s]) => [f, clean(s)]);
+  const all = named.map(([, s]) => s).join('\n');
+  if (!all.trim()) return out;
+  for (const d of directions) {
+    const own = named.filter(([f]) => new RegExp(`^${d.id}(\\W|[a-z-])`).test(f)).map(([, s]) => s).join('\n');
+    if (!own) {
+      out.push(`${d.id} has no file of its own. Give each direction one: boards/${d.id}.tsx, and list them all in boards/index.ts`);
+      continue;
+    }
+    const parts = engineParts(own);
+    const taste = tasteOf(d.says.Taste, list);
+    if (taste && taste.code.length && !taste.code.some((c) => parts.includes(c))) out.push(`${d.id} says its taste is ${taste.name} and does not use it. Open ${taste.page}: its picture comes from src/engine/${taste.code[0]}, and a CSS box does not give it`);
+    else if (!parts.length && !MADE.test(own)) out.push(`${d.id} is made of boxes and text only. Draw the thing itself: a part from docs/parts.md, an SVG path, a canvas, a photograph or footage`);
+  }
+  for (const [file, code] of named) {
+    const say = (what) => out.push(`${file}: ${what}`);
+    if (/fontFamily|<text\b/.test(code) && !/filmFonts\(|theme['"]|look['"]|fonts['"]/.test(code)) say('names a font and never loads it, so the picture is in Arial. Take it with npm run fonts -- use, then filmFonts from src/engine/fonts');
+    const tilt = [...code.matchAll(/rotate\((-?\d+(?:\.\d+)?)deg\)/g)].find((m) => Math.abs(+m[1]) > 0 && Math.abs(+m[1]) <= 12);
+    if (tilt) say(`"${tilt[0]}" tilts something a little to make it lively. Straight, or turned because something turned it`);
+    if (/textTransform:\s*['"]uppercase['"]/.test(code) && /letterSpacing:\s*['"]?0*\.?[1-9]/.test(code)) say('small spaced capitals as a label. Say it in the sentence, or leave it out');
+    if (/borderRadius:\s*(?:['"]?(?:999+|50vh|100vh|\d{3,}px)|\d{3,}\b)/.test(code)) say('a pill. Give the control the shape it has in the product');
+    if (/boxShadow:\s*['"`]0 0 \d{2,}|(?:textShadow|drop-shadow)[^;\n]*\b0 0 \d{2,}/.test(code)) say('a glow. Light comes from something in the picture and falls on something');
+    const swap = /\{?\b(?:f|frame)\s*[<>]=?\s*[\w.]+\s*\?\s*(['"`])[^'"`\n]+\1\s*:\s*(['"`])[^'"`\n]*\2/.exec(code);
+    if (swap && !/^\{?\w+\s*[<>]=?\s*[\w.]+\s*\?\s*(['"`])(?:#|var|none|visible|hidden|auto|block|url)/.test(swap[0])) say(`"${swap[0].slice(0, 48)}" makes one word blink into another. Show what changes it, and let it move (docs/chains.md)`);
+  }
+  if (!/ease|spring\(|cubic|Easing|bezier|stretch|\b\w+\s*\*\s*\w+\s*\*\s*\(3/i.test(all)) out.push('nothing in the moving boards eases: every move starts and stops like a machine. Curves are in src/engine/motion.ts');
+  return out;
+};
+
+/** The same, from the disk. */
+export const boardProblemsOf = (film, directions, root = ROOT) => {
+  const dir = path.join(root, 'films', film, 'explore', 'boards');
+  if (!fs.existsSync(dir)) return [];
+  return boardProblems(Object.fromEntries(fs.readdirSync(dir).map((f) => [f, fs.statSync(path.join(dir, f)).isFile() ? fs.readFileSync(path.join(dir, f), 'utf8') : ''])), directions, tastes(root));
+};

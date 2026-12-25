@@ -3,7 +3,7 @@ import {AbsoluteFill} from 'remotion';
 
 /** One sketch device: its id and the component that draws the single 1920 x 1080 frame. */
 export type Sketch = {id: string; component: React.FC};
-/** One board of a brand exploration (docs/start.md): `A-key`, `A-screen` or `A-move`. With `frames` it moves, at 30 a second. */
+/** One board of a brand exploration (docs/start.md): `A-key`, `A-use` or `A-move`. With `frames` it moves, at 30 a second. */
 export type Board = {id: string; component: React.FC; frames?: number};
 
 const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
