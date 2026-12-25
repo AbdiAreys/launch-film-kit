@@ -59,7 +59,8 @@ test('store: a choice is a family and its weights; starter fonts need no network
 });
 
 test('films: every font file is the locked one, with its licence beside it', () => {
-  for (const id of filmIds()) {
+  // zz- films are private trials that git never sees
+  for (const id of filmIds().filter((x) => !x.startsWith('zz-'))) {
     const fonts = readFilmFonts(id)?.fonts;
     assert.ok(fonts?.voice, `${id} has a voice`);
     for (const f of Object.values(fonts)) {
