@@ -1,0 +1,42 @@
+{
+ "about": "A hand at work: a shaker is the comb, plucked low strings walk, a felt piano answers. The band leaves while the slip is open, so that the press is heard, and comes back on the ring. The night is in A minor and the morning is in C.",
+ "bpm": 120,
+ "bars": 6,
+ "seed": 4,
+ "swing": 0.1,
+ "kick": "drum",
+ "chords": {"1": "Am9", "2": "Fmaj", "3": "Dm9", "4": "E7", "5": "Fmaj", "6": "Cmaj9"},
+ "voicings": {
+  "Am9": "A1 : C4 E4 G4 B4",
+  "Fmaj": "F1 : C4 E4 A4 C5",
+  "Dm9": "D2 : C4 E4 F4 A4",
+  "E7": "E1 : D4 G#4 B4 E5",
+  "Cmaj9": "C2 : E4 G4 B4 D5"
+ },
+ "tracks": {
+  "comb": {
+   "instrument": "shaker", "gain": -9, "pan": 0.2, "velocity": 0.62, "human": [5, 0.12], "widen": 0.5, "sends": {"studio": -16},
+   "play": {"1": "xoxoXoxoxoxoXoxo", "2": "xoxoXoxoxoxo....", "3": "o...o...o...o...", "4": "............xoXo", "5": "xoxoXoxoxoxoXoxo", "6": "X..............."}
+  },
+  "walk": {
+   "instrument": "pizz-bass", "gain": 1, "velocity": 0.74, "human": [5, 0.07], "sends": {"studio": -15},
+   "play": {"1": "R/3! ./1 R/2 5/2 R+/3! ./1 5/2 R/2", "2": "R/3! ./1 R/2 5/2 R+/3! ./5", "3": "R/8! ./8", "4": "./12 R/2 5/2", "5": "R/3! ./1 R/2 5/2 R+/3! ./1 5/2 R/2", "6": "R/16!~"}
+  },
+  "drum": {
+   "instrument": "soft-kick", "gain": -5, "velocity": 0.76, "human": [2, 0.05], "sends": {"studio": -20},
+   "play": {"1": "X...X...X...X...", "2": "X...X...X.......", "5": "X...X...X...X.x.", "6": "X..............."}
+  },
+  "felt": {
+   "instrument": "felt-piano", "gain": -3, "pan": -0.15, "velocity": 0.68, "human": [6, 0.08], "sends": {"studio": -12, "plate": -18},
+   "play": {
+    "1": "@1/2! ./2 @2/2 @3/2 @4/4! @2/4",
+    "2": "@1/2! ./2 @3/2 @2/2 @4/8!",
+    "3": "[@1 @3]/8? [@2 @4]/8?",
+    "4": "./12 @2/2 @3/2",
+    "5": "@1/2! ./2 @2/2 @3/2 [@1 @3]/2! @4/2 @3/2 @4/2",
+    "6": "[@1 @2 @3 @4]/16!~"
+   }
+  }
+ },
+ "master": {"lufs": -15.5, "glue": 2, "drive": 2, "breathe": 2}
+}

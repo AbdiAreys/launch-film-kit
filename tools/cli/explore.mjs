@@ -7,26 +7,56 @@ import {briefField} from './check-rules.mjs';
 import {contactSheet} from './media.mjs';
 import {esc} from '../direct/sheet.mjs';
 import {BOARDS, SAYS, nextStep, startOf} from '../start/start.mjs';
-import {boardProblemsOf} from '../start/boards.mjs';
+import {boardIndex, boardProblemsOf, brokenBoards, starterOf, starters} from '../start/boards.mjs';
 
 const {values: o, positionals: [film]} = cli(
   `
+npm run explore -- <film> --start A=low-sun,B=nap
 npm run explore -- <film> [--only A,B] [--pick B --words "what they said"] [--mix "the ground of A"] [--alone] [--read]
 
 Three or more directions a film could take, as pictures, before the film is designed. Each is written in films/<film>/explore/EXPLORE.md and
 has three boards in explore/boards/: A-key, A-use and A-move (docs/start.md).
 
 With nothing else it says what is missing, or draws every board to out/<film>/explore/ with sheet.jpg and page.html, to show to the person.
+  --start    copies a finished scene of a taste into boards/<letter>.tsx, to build this product's three boards from. Ready:
+             ${starters().join(', ') || 'none yet'}
   --only     draw the boards of these directions again
   --pick     what the person chose. --words is what they said about it, in their words, and --mix what they want from another one
   --read     only read the code of the boards and say what makes them look like nobody designed them. Draws nothing and needs no install
   --alone    you chose, because they told you to run without them. It works only when brief.md says "Answered by: assumed", and the film
              has to be sent with the page, so that they can still change their mind
 `,
-  {only: {type: 'string'}, pick: {type: 'string'}, words: {type: 'string'}, mix: {type: 'string'}, alone: {type: 'boolean'}, read: {type: 'boolean'}},
+  {start: {type: 'string'}, only: {type: 'string'}, pick: {type: 'string'}, words: {type: 'string'}, mix: {type: 'string'}, alone: {type: 'boolean'}, read: {type: 'boolean'}},
 );
 if (!film) die('Name the film: npm run explore -- <film>');
 const dir = path.join(ROOT, 'films', film, 'explore');
+if (o.start) {
+  const boardsDir = path.join(dir, 'boards');
+  if (!fs.existsSync(path.join(ROOT, 'films', film, 'brief.md'))) die(`Ask first: npm run ask -- ${film}`);
+  fs.mkdirSync(boardsDir, {recursive: true});
+  for (const pair of o.start.split(',')) {
+    const [id, slug] = pair.split('=').map((x) => x?.trim());
+    if (!/^[A-F]$/.test(id) || !slug) die(`"${pair}" is not a letter and a taste: --start A=low-sun,B=nap`);
+    const from = starterOf(slug) ?? die(`There is no scene for "${slug}". Ready: ${starters().join(', ')}.`);
+    const to = path.join(boardsDir, `${id}.tsx`);
+    if (fs.existsSync(to)) die(`${rel(to)} is already there. Move it away first if you want the scene instead.`);
+    fs.writeFileSync(to, fs.readFileSync(from, 'utf8').replaceAll('__ID__', film));
+    console.log(`${rel(to)}: the scene of ${slug}. Everything marked PLACEHOLDER is somebody else's product.`);
+  }
+  fs.writeFileSync(path.join(boardsDir, 'index.ts'), boardIndex(fs.readdirSync(boardsDir).filter((f) => /^[A-F]\.tsx$/.test(f)).map((f) => f[0]).sort()));
+  // the boards need a typeface before the film has chosen one
+  const fontsFile = path.join(ROOT, 'films', film, 'fonts.json');
+  if (!fs.existsSync(fontsFile)) {
+    const {ui} = readJson(path.join(ROOT, 'templates', 'film', 'shapes', 'screen', 'fonts.json')).fonts;
+    const at = path.join(ROOT, 'public', film, 'fonts');
+    fs.mkdirSync(at, {recursive: true});
+    for (const name of [...ui.files.map((x) => x.file), `${ui.id}-LICENSE.txt`]) fs.copyFileSync(path.join(ROOT, 'assets', 'fonts', 'starter', name), path.join(at, name));
+    fs.writeFileSync(fontsFile, `${JSON.stringify({fonts: {voice: ui}}, null, 2)}\n`);
+    console.log(`films/${film}/fonts.json: ${ui.family} until you choose (npm run fonts -- suggest ...).`);
+  }
+  console.log('Now change what stands in each scene, how it is framed and what happens in it, until nobody could tell which scene it was.');
+  process.exit(0);
+}
 const out = path.join(ROOT, 'out', film, 'explore');
 const state = startOf(film);
 const stop = () => die(`${state.problems.map((p) => `  - ${p}`).join('\n')}\nNext: ${nextStep(film, state.stage)}`);
@@ -46,17 +76,17 @@ if (o.pick) {
   if (o.alone && !assumed) die('The person answered the questions, so they are here. Show them the page and let them pick.');
   if (!o.alone && assumed && !o.words) die('brief.md says they told you to run without them. Pick with --alone, or with their words if they came back.');
   if (!o.words) die('Say why with --words: what the person said, or with --alone your own reason.');
-  const pick = {at: new Date().toISOString(), picked: id, name: chosen.name, by: o.alone ? 'agent' : 'owner', words: o.words, ...(o.mix ? {mix: o.mix} : {}), rejected: directions.filter((d) => d !== chosen).map((d) => ({id: d.id, name: d.name, idea: d.says.Idea}))};
+  const pick = {at: new Date().toISOString(), picked: id, name: chosen.name, by: o.alone ? 'agent' : 'owner', words: o.words, move: readJson(path.join(dir, 'shown.json')).frames?.[id] ?? 90, ...(o.mix ? {mix: o.mix} : {}), rejected: directions.filter((d) => d !== chosen).map((d) => ({id: d.id, name: d.name, idea: d.says.Idea}))};
   fs.writeFileSync(path.join(dir, 'pick.json'), `${JSON.stringify(pick, null, 2)}\n`);
   // the brief says what the rest of the kit reads
   const look = /^\w+/.exec(chosen.says.Look)[0];
   fs.writeFileSync(briefFile, brief.replace(/^\*\*Look:\*\*.*$/m, () => `**Look:** ${look}`));
-  console.log(`${film}: ${id}, ${chosen.name}, picked by the ${pick.by}.${o.mix ? ` With ${o.mix}.` : ''}\nbrief.md now says Look: ${look}.\nNext: npm run new -- ${film} --shape screen|words|things, or the chains if the film is already there. Every shot is held against out/${film}/explore/${id}-key.jpg.`);
+  console.log(`${film}: ${id}, ${chosen.name}, picked by the ${pick.by}.${o.mix ? ` With ${o.mix}.` : ''}\nbrief.md now says Look: ${look}.\nNext: npm run new -- ${film}. The film starts as these boards, and every shot is held against them (npm run round -- ${film}).`);
   if (o.alone) console.log(`Send out/${film}/explore/ with the film, and say that you chose.`);
   process.exit(0);
 }
 
-const weak = boardProblemsOf(film, directions);
+const weak = [...(await brokenBoards(film)), ...boardProblemsOf(film, directions)];
 if (weak.length) die(`The boards of ${film} are not ready to draw:\n${weak.map((p) => `  - ${p}`).join('\n')}\nOpen two examples and see how theirs are made (npm run examples). A line that breaks one of these for a reason ends with "// on purpose: the reason".`);
 if (o.read) {
   console.log(`${film}: nothing in the code of the boards gives them away. Now look at the pictures.`);
@@ -72,6 +102,7 @@ const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
 fs.mkdirSync(out, {recursive: true});
 const shownFile = path.join(dir, 'shown.json');
 const boards = fs.existsSync(shownFile) ? readJson(shownFile).boards : {};
+const lengths = (fs.existsSync(shownFile) ? readJson(shownFile).frames : null) ?? {};
 const lost = [];
 try {
   const comps = new Map((await getCompositions(serveUrl, {puppeteerInstance: browser, chromiumOptions: CHROMIUM})).map((c) => [c.id, c]));
@@ -92,13 +123,14 @@ try {
       await renderStill({serveUrl, composition, frame: Math.floor(composition.durationInFrames * 0.6), output: path.join(out, `${d.id}-${b}.jpg`), imageFormat: 'jpeg', jpegQuality: 92, overwrite: true, puppeteerInstance: browser, chromiumOptions: CHROMIUM, timeoutInMilliseconds: FRAME_TIMEOUT});
       if (moves) await renderVideo({serveUrl, composition, out: path.join(out, `${d.id}-${b}.mp4`), scale: 2 / 3, crf: 20, browser, label: `${d.id}-${b} `});
       boards[d.id].push(b);
+      if (b === 'move') lengths[d.id] = composition.durationInFrames;
       console.log(`  ${d.id}-${b}`);
     }
   }
 } finally {
   await browser.close({silent: true});
 }
-fs.writeFileSync(shownFile, `${JSON.stringify({at: new Date().toISOString(), boards}, null, 2)}\n`);
+fs.writeFileSync(shownFile, `${JSON.stringify({at: new Date().toISOString(), boards, frames: lengths}, null, 2)}\n`);
 
 const files = directions.flatMap((d) => BOARDS.map((b) => path.join(out, `${d.id}-${b}.jpg`))).filter((f) => fs.existsSync(f));
 if (files.length) {

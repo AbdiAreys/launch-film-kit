@@ -42,9 +42,10 @@ Never build inside a plugin's cache.
 **First, the questions.** `npm run ask -- <film> --name "Product"` prints them. Send them in one message with your own guess beside each, and wait. Then [the exploration](../../../docs/start.md#3-explore): three directions, three boards each, and the person picks from pictures.
 Only when they told you to run without them do you pick alone, and you say so.
 
-The starter film from `npm run new` is a whole film at the level: joins, type, sound and an end. Choose its shape from the product: `--shape screen` for software people look at, `words` for a model, an API or a service with nothing
-to look at, `things` for what people eat, wear, hold or go to. Everything that is not motion is in `product.tsx`, and all of it goes: the name, the words, the control, the screens, the things, the colours, the fonts.
-Then change the acts themselves: their order, which ones are there, and at least one that is new and belongs to this product alone. If a stranger could tell that two films began from the same starter, the second is not finished.
+`npm run new` starts the film as [the boards they approved](../../../docs/start.md#5-the-slate): their code, playing in time, with a score. Take that apart into one place with one camera, and take every colour, letter and line from its `LOOK`. To see how a whole film moves, make a scratch one:
+`npm run new -- zz-look --shape screen` (software people look at), `words` (a model, an API, a service with nothing to look at) or `things` (what people eat, wear, hold). Take an act from it when it fits. If a stranger could tell that two films began from the same starter, the second is not finished.
+
+**It gets good in rounds.** `npm run round -- <film> --words "what they said"` keeps the version they saw and every point they made. After the next render, `npm run round -- <film>` shows what was approved, the last version and this one together ([what they said, and what they meant](../../../docs/08-review-loop.md#what-they-said-and-what-they-meant)).
 
 While you wait, gather the kit and look for footage. Do not build a shot.
 
@@ -130,7 +131,7 @@ and send the boards and your choices with the film. Spending money and publishin
 
 **The words**
 
-8. **Native: nothing is pasted on.** [Words, screens, the mark and footage](../../../docs/native.md) stand in the place, under its camera and its light. No screen stuck on a picture, no mascot cut out and laid on top, no one filter over everything. Words are small, in a normal face at a medium weight.
+8. **Native: nothing is pasted on.** [Words, screens, the mark and footage](../../../docs/native.md) stand in the place, under its camera and its light. The product's [screen gives way to the film](../../../docs/software.md#the-screen-gives-way-to-the-film): its words and its job stay, its material, size and layout are the scene's. No screen stuck on a picture, no mascot cut out and laid on top, no one filter over everything. Words are small, in a normal face at a medium weight.
 9. One short sentence for each thing, as a person says it ([the words](../../../docs/chains.md#the-words)). They arrive through `src/engine/type.tsx` or a helper
    of the film's own. Nothing ever covers a line that is being read. The brand's own typeface comes first; without one, a normal sans that fits the product. Quiet by default, never bold by habit. A film made of words uses
    [a range](../set-film-type/SKILL.md#range).

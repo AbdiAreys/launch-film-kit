@@ -1,0 +1,22 @@
+{
+ "about": "A phone on a cloth, print that is pulled off paper, and a steel lid with felt under it.",
+ "seed": 14,
+ "sounds": {
+  "buzz": {"variants": 4, "layers": [
+   {"make": "tone", "from": 168, "to": 164, "glide": 0.2, "rise": 0.012, "fall": 0.13, "wave": "triangle", "partials": [[1, 0], [2, -5], [3, -7], [5, -14], [7, -19]]},
+   {"make": "tone", "from": 168, "to": 160, "glide": 0.2, "rise": 0.012, "fall": 0.16, "wave": "triangle", "delay": 0.2, "gain": -3, "partials": [[1, 0], [2, -5], [3, -7], [5, -14], [7, -19]]},
+   {"make": "sample", "sample": "rustle-*", "gain": -17}]},
+  "thrum": {"variants": 1, "eq": ["lp 260"], "layers": [
+   {"make": "tone", "from": 166, "to": 162, "glide": 0.2, "rise": 0.02, "fall": 0.13, "wave": "triangle", "partials": [[1, 0], [2, -8]]},
+   {"make": "tone", "from": 166, "to": 160, "glide": 0.2, "rise": 0.02, "fall": 0.14, "wave": "triangle", "delay": 0.2, "gain": -3, "partials": [[1, 0], [2, -8]]}]},
+  "peel": {"variants": 1, "layers": [{"make": "paper", "seconds": 1.7, "flutter": 24, "bright": 0.7}, {"make": "wind", "seconds": 1.9, "low": 300, "high": 3200, "peak": 0.8, "gain": -8}]},
+  "drag": {"variants": 1, "make": "wind", "seconds": 0.95, "low": 90, "high": 900, "peak": 0.95},
+  "shut": {"variants": 1, "layers": [
+   {"make": "struck", "material": "chrome", "note": "D", "ring": 0.35, "gain": -9, "eq": ["lp 3500"]},
+   {"make": "felt", "note": "D", "size": 1},
+   {"make": "sample", "sample": "cajon-low-1", "gain": -3},
+   {"make": "slap", "size": 0.8, "gain": -8}]},
+  "home": {"variants": 1, "layers": [{"make": "paper", "seconds": 0.7, "flutter": 30, "bright": 0.55}]},
+  "leaf": {"variants": 4, "layers": [{"make": "paper", "seconds": 0.62, "flutter": 7, "bright": 0.6}, {"make": "slap", "size": 0.25, "gain": -15, "delay": 0.6}]}
+ }
+}

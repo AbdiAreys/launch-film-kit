@@ -1,0 +1,21 @@
+{
+  "title": "Teasel",
+  "for": "A service that goes through a firm's payments overnight and finds the one that is wrong.",
+  "direction": "motion",
+  "taste": "nap",
+  "kind": "service",
+  "seconds": 12,
+  "learn": [
+    "Build the ground from the thing the product counts: 63,360 payments are 63,360 marks, so the number on screen is true (CLOTH in product.tsx, frames 0 to 60)",
+    "Let the product show its reason and not a message: a thread from each figure to its twin, and the threads cross where two are swapped (Slip.tsx, frames 143 to 200)",
+    "Put a flat thing into its ground: the marks stand up against it, a few lean over its edge, and it leaves a print when it goes (nest in src/engine/lean.ts, frames 123 to 240)",
+    "Change every word of a screen that an act makes untrue, in the same frames as the act: the figures, the line and the button turn over together (Roll in Slip.tsx, frames 184 to 198)",
+    "Keep one change of light for the end and let it say the promise: the light crosses the cloth, night becomes morning, and nothing else moves (Film.tsx, frames 270 to 306)"
+  ],
+  "own": [
+    "the green cloth that is combed",
+    "the coral mark that will not lie down and opens into a slip",
+    "the crossed threads between two rows of figures",
+    "the name Teasel and the morning that turns it dark on bright"
+  ]
+}

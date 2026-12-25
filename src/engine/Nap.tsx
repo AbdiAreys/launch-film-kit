@@ -57,7 +57,8 @@ const STEPS = 40;
 
 /** The ground. `inks` are what a mark looks like from lying along the light to lying across it (two or more, `#rrggbb`), `ground` what is
  * between them. `rest` is how the marks lie before anything has touched them, `turns` what has turned them since, `light` the angle the
- * light comes from: move it a few degrees and the cloth is alive while everything on it stands still. `long` and `thick` are the size of one
+ * light comes from: move it a few degrees and the cloth is alive while everything on it stands still. Give it a field and a light can cross the
+ * cloth. A `ground` of `transparent` draws only the marks, for the few that lie over a thing. `long` and `thick` are the size of one
  * mark in pixels of the cloth. `skip` leaves out the marks that the film draws itself. */
 export const Nap: React.FC<{
   cloth: Cloth;
@@ -65,7 +66,7 @@ export const Nap: React.FC<{
   ground: string;
   rest?: number | Field;
   turns?: readonly Turn[];
-  light?: number;
+  light?: number | Field;
   look?: Look;
   long?: number;
   thick?: number;
@@ -77,6 +78,7 @@ export const Nap: React.FC<{
   React.useLayoutEffect(() => {
     const g = ref.current?.getContext('2d');
     if (!g) return;
+    g.clearRect(0, 0, width, height);
     g.fillStyle = ground;
     g.fillRect(0, 0, width, height);
     const lean = leans(cloth, rest, turns);
@@ -93,7 +95,8 @@ export const Nap: React.FC<{
       const a = (lean[i] * Math.PI) / 180;
       const half = (long * zoom * (0.8 + 0.4 * rand(i + 270001))) / 2;
       const [cx, cy] = [Math.cos(a) * half, Math.sin(a) * half];
-      const p = paths[Math.round(clamp01(sheen(lean[i], light) * 0.86 + 0.14 * own) * (STEPS - 1))];
+      const from = typeof light === 'number' ? light : light(cloth.x[i], cloth.y[i], own);
+      const p = paths[Math.round(clamp01(sheen(lean[i], from) * 0.86 + 0.14 * own) * (STEPS - 1))];
       if (!near) {
         p.moveTo(x - cx, y - cy);
         p.lineTo(x + cx, y + cy);

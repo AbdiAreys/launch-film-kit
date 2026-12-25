@@ -1,0 +1,26 @@
+{
+ "about": "A street, a line that is pulled, shoes on a path, and two birds.",
+ "seed": 5,
+ "sounds": {
+  "horn": {"variants": 3, "layers": [
+   {"make": "tone", "from": 392, "to": 388, "glide": 0.2, "rise": 0.012, "fall": 0.26, "wave": "triangle", "partials": [[1, 0], [1.26, -2], [2, -7], [2.52, -9], [3, -10], [3.78, -13]]},
+   {"make": "click", "low": 500, "high": 3000, "gain": -14}]},
+  "rise": {"variants": 1, "layers": [
+   {"make": "paper", "seconds": 0.5, "flutter": 16, "bright": 0.4},
+   {"make": "sample", "sample": "cajon-low-1", "gain": -4, "delay": 0.3}]},
+  "back": {"variants": 1, "make": "wind", "seconds": 0.9, "low": 160, "high": 2600, "peak": 0.4},
+  "grab": {"variants": 1, "layers": [{"make": "sample", "sample": "switch-2"}, {"make": "felt", "note": "E", "size": 0.5, "gain": -4}]},
+  "let": {"variants": 1, "layers": [{"make": "sample", "sample": "switch-2", "tune": -4}, {"make": "felt", "note": "C", "size": 0.8}]},
+  "step": {"variants": 8, "layers": [
+   {"make": "sample", "sample": "rustle-*"},
+   {"make": "felt", "note": "G", "size": 0.35, "gain": -7},
+   {"make": "sample", "sample": "cabasa-*", "gain": -14}]},
+  "bird": {"variants": 3, "layers": [
+   {"make": "tone", "from": 3100, "to": 4300, "glide": 0.05, "rise": 0.008, "fall": 0.05, "wave": "sine"},
+   {"make": "tone", "from": 4400, "to": 3300, "glide": 0.06, "rise": 0.008, "fall": 0.05, "wave": "sine", "delay": 0.11, "gain": -2},
+   {"make": "tone", "from": 3500, "to": 4700, "glide": 0.05, "rise": 0.008, "fall": 0.07, "wave": "sine", "delay": 0.21, "gain": -4}]},
+  "open": {"variants": 1, "layers": [{"make": "wind", "seconds": 1.0, "low": 120, "high": 1900, "peak": 0.5}, {"make": "sample", "sample": "rustle-*", "gain": -8}]},
+  "sink": {"variants": 1, "layers": [{"make": "wind", "seconds": 1.1, "low": 90, "high": 900, "peak": 0.35}, {"make": "felt", "note": "D", "size": 0.8, "gain": -8, "delay": 0.5}]},
+  "land": {"variants": 1, "layers": [{"make": "felt", "note": "G", "size": 0.9}, {"make": "sample", "sample": "cajon-soft-1", "gain": -5}]}
+ }
+}

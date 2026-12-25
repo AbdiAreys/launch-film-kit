@@ -1,0 +1,69 @@
+{
+  "film": "nodalong",
+  "note": "CC0 materials from Poly Haven, lit again by films/nodalong/bake.mjs.",
+  "photos": {
+    "cobbles": {
+      "file": "cobbles.jpg",
+      "source": "Poly Haven",
+      "license": "CC0",
+      "photographer": "Rob Tuytel",
+      "photo_url": "https://polyhaven.com/a/cobblestone_floor_08"
+    },
+    "asphalt": {
+      "file": "asphalt.jpg",
+      "source": "Poly Haven",
+      "license": "CC0",
+      "photographer": "Dimitrios Savva",
+      "photo_url": "https://polyhaven.com/a/clean_asphalt"
+    },
+    "slabs": {
+      "file": "slabs.jpg",
+      "source": "Poly Haven",
+      "license": "CC0",
+      "photographer": "Charlotte Baglioni",
+      "photo_url": "https://polyhaven.com/a/concrete_pavement_02"
+    },
+    "grass": {
+      "file": "grass.jpg",
+      "source": "Poly Haven",
+      "license": "CC0",
+      "photographer": "Charlotte Baglioni",
+      "photo_url": "https://polyhaven.com/a/leafy_grass"
+    },
+    "blanket": {
+      "file": "blanket.jpg",
+      "source": "Poly Haven",
+      "license": "CC0",
+      "photographer": "colormass, Rico Cilliers",
+      "photo_url": "https://polyhaven.com/a/waffle_pique_cotton"
+    },
+    "hood": {
+      "file": "hood.jpg",
+      "source": "Poly Haven",
+      "license": "CC0",
+      "photographer": "colormass, Rico Cilliers",
+      "photo_url": "https://polyhaven.com/a/ribbed_corduroy"
+    },
+    "leather": {
+      "file": "leather.jpg",
+      "source": "Poly Haven",
+      "license": "CC0",
+      "photographer": "Rob Tuytel",
+      "photo_url": "https://polyhaven.com/a/brown_leather"
+    },
+    "mat": {
+      "file": "mat.jpg",
+      "source": "Poly Haven",
+      "license": "CC0",
+      "photographer": "colormass, Rico Cilliers",
+      "photo_url": "https://polyhaven.com/a/hessian_380"
+    },
+    "shade": {
+      "file": "shade.jpg",
+      "source": "made by films/nodalong/bake.mjs",
+      "license": "the kit",
+      "photographer": "Launch Film Kit",
+      "photo_url": "https://github.com/AbdiAreys/launch-film-kit"
+    }
+  }
+}

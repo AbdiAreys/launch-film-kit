@@ -1,0 +1,13 @@
+{
+ "about": "A sound for every time the hand or the paper touches something. Words make none.",
+ "space": "studio", "bed": {"lufs": -15.5}, "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "say.key", "play": "pull", "level": -18, "class": "secondary", "room": -15},
+  {"on": "match.down", "play": "key", "level": -7, "class": "hero", "room": -15},
+  {"on": "match.run", "play": "sheet", "level": -19, "class": "secondary", "room": -15},
+  {"on": "match.grab", "play": "take", "level": -16, "class": "secondary", "room": -15, "pan": -0.3},
+  {"on": "match.join", "play": "tie", "level": -10, "class": "hero", "room": -15, "pan": -0.25},
+  {"on": "seal.wind", "play": "reel", "level": -13, "class": "secondary", "room": -15, "pan": -0.3}
+ ],
+ "silent": {"near.*": "the strings are the threads going past", "say.leave": "words make no sound", "say.comes": "the hand is in the air", "match.tail": "the end is taken hold of a moment later, and that is heard", "match.laid": "the piano lays them down", "match.clear": "the rows leave without a word", "seal.wound": "the swell ends here", "seal.name": "the piano says it", "seal.line": "the chord is ringing", "seal.address": "the piano says it"}
+}

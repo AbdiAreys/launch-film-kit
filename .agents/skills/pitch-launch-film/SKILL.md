@@ -8,6 +8,8 @@ description: Find the idea for a launch film before anything is built. List spec
 A competent film with an ordinary idea is the most common way to fail, and no polish fixes it later. Your first answer is the
 average film, well described. So collect real things, ban the average, write many chains, and prove one in motion.
 
+**Where this fits.** Steps 1 to 3 feed the [three directions](../../../docs/start.md#3-explore) the person picks from: do them first, and give each direction its own things. Steps 4 to 7 come after the pick, inside the direction they chose. Nothing here replaces the pick.
+
 1. **Collect.** Read what the owner gave you, in their words. Then list twenty facts with a source: what people really made,
    booked, sent or fixed with this product, the name taken literally, the mark turned and cropped, one true thing about the
    person watching. Facts, not feelings.
@@ -22,8 +24,7 @@ average film, well described. So collect real things, ban the average, write man
 6. **Pick three and write them out,** each with its [join plan](../../../docs/chains.md#the-join-plan). For each: what is moving on frame 1; the middle frame of every change; the picture
    people would send to a friend; how the last shot answers the first; the tune's instruments in each world; and why it
    could fail, honestly.
-7. **Prove one in eight seconds,** with music, in final materials: the opening and the hardest change. Two if the owner
-   should choose. Show it to somebody who was told nothing, with the words hidden.
+7. **Prove one in eight seconds,** with music, in final materials: the opening and the hardest change. Show it to somebody who was told nothing, with the words hidden.
 
 ## Tests
 

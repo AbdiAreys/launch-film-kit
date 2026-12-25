@@ -11,9 +11,46 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 
 | | For | Direction | Taste | Kind |
 | --- | --- | --- | --- | --- |
+| [Douse](#douse) | A weighted lid for your phone, so that the evening is yours. Invented. | surreal | one impossible rule, kept by everything in the frame | thing |
+| [Eel](#eel) | a night train and the page that shows you your night, invented | motion | one-line | service |
 | [Greylag](#greylag) | A small iron for the one good shirt in a suitcase. | practical | none | thing |
 | [Hourfold](#hourfold) | An app that finds a meeting time across time zones. | motion | none | app |
+| [Latchet](#latchet) | a chip in a luggage tag that still knows where the bag is going when the paper label is gone (invented) | tech | nested | thing |
+| [Leggio](#leggio) | A tool that keeps every part of an orchestra the same, for the person who looks after them, invented | tech, practical | parts and stage | tool |
+| [Lowroad](#lowroad) | A walking app that finds the way with the least noise. Invented. | motion | relief | app |
+| [Nodalong](#nodalong) | an app that finds the smoothest way to walk home with a pram, invented | practical | the real street, one sun | app |
 | [Noonward](#noonward) | A calendar that moves the week's meetings before noon. | motion | low-sun | app |
+| [Quittance](#quittance) | an accounting app that matches every payment that comes in to the invoice it pays (invented) | motion | engraved | app |
+| [Setdown](#setdown) | A mat for a repairer's bench that draws round every part set down on it, invented | practical | nap | thing |
+| [Teasel](#teasel) | A service that goes through a firm's payments overnight and finds the one that is wrong. | motion | nap | service |
+
+## Douse
+
+A weighted lid for your phone, so that the evening is yours. Invented. **surreal**, taste one impossible rule, kept by everything in the frame, 16 seconds. [Source](../films/douse).
+
+**Take from it**
+
+- One rule is the whole film: attention has weight. The cloth, the page, the letters, the pencil, the camera and in the end the product itself obey it, and all of them ask the same function (bend.ts, state.ts, frames 0 to 264).
+- The product arrives because of the problem. Nobody puts the lid on: the phone pulls at everything, so it pulls its own lid shut (lidAt in state.ts, frames 210 to 240).
+- The ground is a scale. A checked cloth is a normal thing to have on a table, and it is also the grid that shows how hard the pull is (paint.ts, frames 84 to 240).
+- The words are the before and the after. The page says one line over and over, loses it letter by letter, and comes back as a story (drawLetters in page.ts, frames 98 to 280).
+- Pages that turn, drawn flat: 44 strips, each at its own angle, lit by the same lamp as the page they land on (drawLeaves in page.ts, frames 345 to 414).
+
+**Its own, never yours:** The table that sinks round a phone, and the checked cloth that shows it; The line 'You have read this line before.' and the story of the tide; The red lid with the beech knob, and its name.
+
+## Eel
+
+a night train and the page that shows you your night, invented **motion**, taste [one-line](tastes/one-line.md), 12 seconds. [Source](../films/eel).
+
+**Take from it**
+
+- Open inside the action and stand back: the first frame is four lit windows, so close that nobody sees it is a line, and the sentence comes in with the braking train (Picture.tsx, windows and CLOSE, frames 0 to 34).
+- A rest has one thing in it that is not yet finished: the windows shut like eyes from the ends to the middle, and one stays awake until the line lies still (timing.ts, shut and last, frames 29 to 72).
+- The product's own chart is one of the things the line becomes, with true facts on it, and a use of it runs from start to end (Picture.tsx, Timetable, and trip.ts, frames 90 to 193).
+- Go into a thing by following something that already moves in it: the carriages run ahead, close up and are the line of the next place, so there is nothing new to bring in (Picture.tsx, train, frames 192 to 219).
+- Write a name by running along it. A loop that grows from nothing is a lump until it is wider than the line. A line whose end runs through the letters is right on every frame, and it brings the last words with it (Picture.tsx, Morning, frames 246 to 298).
+
+**Its own, never yours:** The train as one vermilion line, and the line as a sleeper under a blanket; Green, vermilion and pink that change places; The name eel written with one line on a road; Fall asleep here, wake up there.
 
 ## Greylag
 
@@ -44,6 +81,62 @@ An app that finds a meeting time across time zones. **motion**, no named taste, 
 
 **Its own, never yours:** the drum of skies; the bands of hours; the outline that opens into the next hour; the lettering of six cities.
 
+## Latchet
+
+a chip in a luggage tag that still knows where the bag is going when the paper label is gone (invented) **tech**, taste nested, 16 seconds. [Source](../films/latchet).
+
+**Take from it**
+
+- A product with no screen can be shown by the work it causes: the chip is seen for three seconds and its result, a belt that turns, for the rest (timing.ts, frames 120 to 300).
+- One plan drawn twice makes a join that needs no trick: `Wiring` and `Hall` in hall.tsx read the same paths, the same bags and the same letters, and a growing circle swaps one for the other on a ground of one colour (frames 180 to 206).
+- Places can lie inside each other: plan.ts keeps the hall, the case and the chip as three sizes and one camera, so the film falls from a suitcase into a chip without a cut (frames 54 to 132).
+- The thing that does the damage also brings the words: in belt.tsx the words are printed on the rubber and on the case, and the gantry uncovers them as it goes over (frames 6 to 20 and 80 to 88).
+- To go along with a moving thing, move its place in the frame evenly and work the camera out from that: `follow` in plan.ts (frames 288 to 364).
+
+**Its own, never yours:** The fall from case to tag to chip to hall, and coming out at the same case.; Belts and bags seen straight from above, with the yellow case among them.; Wiring that becomes a baggage hall.; The three notes for a three-letter place..
+
+## Leggio
+
+A tool that keeps every part of an orchestra the same, for the person who looks after them, invented **tech, practical**, taste parts and stage, 20 seconds. [Source](../films/leggio).
+
+**Take from it**
+
+- Build the interface out of the thing it is about, with no window round it, and it can act: one strip of paper is written on, folded, sorted and carried to a music stand as the same drawing (ui/Row.tsx and stage/Sheets.tsx, frames 0 to 357)
+- Show an edit as what it does to the material: eight bars are not deleted, they fold up until the bars on both sides meet (the panels in ui/Row.tsx, frames 98 to 120)
+- Follow one row. It is changed first, picked up first, goes furthest and lands last, and the camera rides with it (rowAt and camera in plan.ts, frames 244 to 290)
+- Give one colour one meaning and let the film end without it: red is the cut, and after the last part has it the only red left is the pencil, put down (theme.ts, frames 0 to 240, then 360 to 440)
+- Change the ground once, for the calm picture two thirds in: white paper leaves and a maple stage is under it, with 45 empty chairs instead of people (stage/Floor.tsx, frames 318 to 420)
+
+**Its own, never yours:** the parts of an orchestra as an interface, and the stage they fly to; eight bars that fold up like a fan; 29 pages that turn at once; the name that runs on into a stave, with a note head for the dot of its i.
+
+## Lowroad
+
+A walking app that finds the way with the least noise. Invented. **motion**, taste [relief](tastes/relief.md), 12 seconds. [Source](../films/lowroad).
+
+**Take from it**
+
+- The ground is the product's own numbers. How loud the town is at 8:40 is the height of the land, and the picture, the walk, the chart and the figures are all read from that one function (town in city.ts, frames 0 to 150).
+- One pull changes both sides at once. The line goes down in the app and the walk slides off the hills in the town, because both are the same number (wayAt and section in city.ts, frames 81 to 120).
+- The app is not laid over the picture. The land levels itself, then rises from its middle as a shelf, and the interface is printed on the top layer (sceneAt in Film.tsx, frames 36 to 68).
+- A line carries the join. The first letter opens along the footpath while the path is still bent, and both are pulled straight together, so the eye never lets go of it (besideOf in Film.tsx, frames 209 to 243).
+- The end is the promise kept and not a card that stands still: the hills round the name go down through every colour until they are green (frames 285 to 315).
+
+**Its own, never yours:** Noise as hills in red, quiet as valleys in green, and the twelve inks; The walk that is pulled off the hills; The name as a valley, with the footpath as the stem of its first letter.
+
+## Nodalong
+
+an app that finds the smoothest way to walk home with a pram, invented **practical**, taste the real street, one sun, 14 seconds. [Source](../films/nodalong).
+
+**Take from it**
+
+- Photographed materials belong together when one sun lights them all: bake.mjs takes the colour and the relief of each and relights it once, so nothing needs a filter (every frame).
+- Depth without 3D: each layer has a height in metres and one division gives its size, so a phone rushes up while the street hardly grows (walk.ts, seenAt, frames 58 to 108).
+- One cause, three effects: the list of knocks shakes the bar, draws the line on the phone and is the drum part of the score (walk.ts, KNOCKS, frames 0 to 183).
+- The product acts and the place obeys: the switch is pulled, the way on the map bends, the pram turns, the ground changes, in that order and without a cut (Phone.tsx and walk.ts, frames 130 to 200).
+- The place is laid out from the timing: kerb, painted words and doormat are put where the pram is on a given frame, so nothing slides in and the end card is somewhere we arrive (Street.tsx, frames 183, 247 and 345).
+
+**Its own, never yours:** The pram seen from above, with the yellow blanket, the coffee and the phone on a leather bar; Words painted on the road, first white on cobbles, then yellow on asphalt; A name printed on a doormat; Quick against Quiet.
+
 ## Noonward
 
 A calendar that moves the week's meetings before noon. **motion**, taste [low-sun](tastes/low-sun.md), 10 seconds. [Source](../films/noonward).
@@ -57,3 +150,46 @@ A calendar that moves the week's meetings before noon. **motion**, taste [low-su
 - The pointer stops beside the words on the key and stays low over the page. When it hung high, its shadow looked like a second pointer (pointerAt in week.ts, frames 110 to 166)
 
 **Its own, never yours:** the week whose shadows show what meetings cost; noon as the hour without a shadow; the yellow half hour that becomes the mark; a name that grows out of the word noon.
+
+## Quittance
+
+an accounting app that matches every payment that comes in to the invoice it pays (invented) **motion**, taste [engraved](tastes/engraved.md), 10 seconds. [Source](../films/quittance).
+
+**Take from it**
+
+- One material can be the whole film: the same 84 threads are the payments, the rules of the table and the seal, and `layAt` in Film.tsx only says where they are (frames 0 to 300).
+- One coloured thread is followed from the first frame to the last, and it has a new job each time: a record to read, a line to stand on, the outline of a key, the missing payment, the tail of the letter Q (Film.tsx: `taut`, `looped`, `lost`, `tail`).
+- A button need not lie on the picture: `looped` takes the thread once round the words, and when the key is pressed that outline becomes the edge of the next ground (frames 88 to 123).
+- The table is not a screen that arrives. The threads lie down as its rules, thick where many payments belong to one invoice, and the words are written on them (frames 109 to 141).
+- Room for a sentence comes from `split` in src/engine/lines.ts: the crowd goes to both sides of the frame, so there is no box round the words (frames 33 to 85).
+
+**Its own, never yours:** 84 threads that become a ledger.; The orange thread and all it turns into.; The Q made of one ring of payments and one thread.; The seven invoices and the one that was missing..
+
+## Setdown
+
+A mat for a repairer's bench that draws round every part set down on it, invented **practical**, taste [nap](tastes/nap.md), 17.6 seconds. [Source](../films/setdown).
+
+**Take from it**
+
+- Let the product be the ground: the mat is the stage, the screen and the place where the film speaks, so no word is laid on top (Mat.tsx, every frame)
+- Look straight down when you draw a real object in code: from above, a flat drawing with one light, true parts and true shadows is not a cartoon (Parts.tsx, frames 0 to 76)
+- Give a thing weight by leaving the ground: it rises, its shadow goes wide and soft, it comes down on its place, and nothing slides (poseOf in movement.ts, frames 74 to 171 and 196 to 336)
+- Save the biggest change of the picture for the moment the product is needed: the whole mat turns dark in a ring from the one part that was forgotten (Film.tsx, frames 354 to 376)
+- Take the tempo from the product: this watch ticks five times a second, so the film is at 150, and the tune stops one note short until the last screw is in (timing.ts and sound/score.json, frames 216 to 432)
+- Let the words be made the way the product makes its own marks: this mat draws outlines, so it draws each letter and then fills it (Print in Mat.tsx, frames 31 to 60)
+
+**Its own, never yours:** the bench mat that draws round things; the pocket watch, its nineteen parts and how they are laid out; the sentence with one screw left, and the mat that turns dark round it; the name Setdown, the pale paper on a dark blue bench.
+
+## Teasel
+
+A service that goes through a firm's payments overnight and finds the one that is wrong. **motion**, taste [nap](tastes/nap.md), 12 seconds. [Source](../films/teasel).
+
+**Take from it**
+
+- Build the ground from the thing the product counts: 63,360 payments are 63,360 marks, so the number on screen is true (CLOTH in product.tsx, frames 0 to 60)
+- Let the product show its reason and not a message: a thread from each figure to its twin, and the threads cross where two are swapped (Slip.tsx, frames 143 to 200)
+- Put a flat thing into its ground: the marks stand up against it, a few lean over its edge, and it leaves a print when it goes (nest in src/engine/lean.ts, frames 123 to 240)
+- Change every word of a screen that an act makes untrue, in the same frames as the act: the figures, the line and the button turn over together (Roll in Slip.tsx, frames 184 to 198)
+- Keep one change of light for the end and let it say the promise: the light crosses the cloth, night becomes morning, and nothing else moves (Film.tsx, frames 270 to 306)
+
+**Its own, never yours:** the green cloth that is combed; the coral mark that will not lie down and opens into a slip; the crossed threads between two rows of figures; the name Teasel and the morning that turns it dark on bright.

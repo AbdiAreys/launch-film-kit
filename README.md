@@ -138,13 +138,14 @@ There is no AI video here, nobody talking to camera and no generated people. A s
 npm run ask -- acme --name "Acme"        # the questions, and the page for your answers
 npm run capture -- look https://acme.com --film acme
 npm run footage -- search night city lights at night
-npm run explore -- acme                  # three directions on one page: pick one
-npm run new -- acme --shape screen       # a film at the level, with sound, to fill with your product
+npm run explore -- acme                  # three directions on one page: pick one, and the film starts as those boards
+npm run new -- acme                      # your pick, playing in time with a score: the slate the film grows from
 npm run photos -- search rack "server rack blue light"
 npm run fonts -- suggest calm outdoors
 npm run studio                          # scrub it while the agent edits
 npm run stills -- acme every:4 --no-words --sheet 10   # do the pictures say it without the words?
 npm run frames -- acme                  # every frame, looked at before you see it
+npm run round -- acme --words "the words are too big, love the door"   # and again
 npm run master -- acme                  # native 4K60 and a phone copy
 ```
 

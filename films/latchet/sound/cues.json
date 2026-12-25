@@ -1,0 +1,12 @@
+{
+ "about": "What touches something makes a sound: the paper, the reader, the fork, the curtain. The word is played by the vibraphone.",
+ "space": "studio", "bed": {"lufs": -15.5}, "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "belt.tear", "play": "tear", "level": -9, "class": "hero", "room": -16, "pan": -0.1},
+  {"on": "tag.read", "play": "gantry", "level": -21, "class": "secondary", "room": -14},
+  {"on": "tag.dive", "play": "fall", "level": -30, "class": "secondary", "room": -14},
+  {"on": "hall.fork", "play": "fork", "level": -10, "class": "hero", "room": -14, "pan": 0.05},
+  {"on": "home.curtain", "play": "curtain", "level": -10, "class": "hero", "room": -13, "pan": 0.1}
+ ],
+ "silent": {"belt.dive": "the paper is still tearing", "tag.land": "the gantry comes next", "tag.seen": "the gantry has only just gone", "chip.land": "the fall ends in the low note", "chip.word": "the vibraphone says it", "chip.down": "the swell leads down", "hall.turn": "the band comes in here", "hall.real": "the band has it", "hall.follow": "the camera makes no sound", "home.close": "the camera makes no sound", "home.land": "the camera makes no sound", "home.name": "the vibraphone says it", "home.line": "the chord is ringing", "home.address": "the chord is ringing"}
+}

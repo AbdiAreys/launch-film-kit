@@ -1,0 +1,12 @@
+{
+ "about": "Paper, a key and a string. Nothing digital.",
+ "seed": 4,
+ "sounds": {
+  "pull": {"variants": 1, "layers": [{"make": "sample", "sample": "palm-brush", "gain": -6}, {"make": "felt", "note": "B", "size": 0.2}]},
+  "key": {"variants": 1, "layers": [{"make": "felt", "note": "E", "size": 0.6}, {"make": "sample", "sample": "switch-2", "gain": -5, "tune": -2}]},
+  "sheet": {"variants": 1, "layers": [{"make": "wind", "seconds": 0.7, "low": 220, "high": 3600, "peak": 0.45}, {"make": "sample", "sample": "sheet-*", "gain": -8, "delay": 0.08}]},
+  "take": {"variants": 1, "layers": [{"make": "sample", "sample": "palm-brush", "gain": -6}, {"make": "felt", "note": "D", "size": 0.25}]},
+  "tie": {"variants": 1, "layers": [{"make": "sample", "sample": "switch-1", "gain": -4}, {"make": "felt", "note": "D", "size": 0.4}]},
+  "reel": {"variants": 1, "layers": [{"make": "sample", "sample": "riffle", "gain": -4}, {"make": "wind", "seconds": 0.9, "low": 300, "high": 3000, "peak": 0.7, "gain": -8}]}
+ }
+}
