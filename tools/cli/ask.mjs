@@ -45,7 +45,8 @@ if (open.length) {
 }
 if (problems.length) {
   console.log(`Still open in ${rel(path.join(dir, 'brief.md'))}:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
-  process.exit(1);
+  // the first run made the pages and asked: that is what it is for, and no failure
+  process.exit(made.length ? 0 : 1);
 }
 const s = startOf(film);
 console.log(s.stage === 'done' ? `The start of ${film} is done: direction ${s.pick.picked}.` : `Everything is answered. Next: ${nextStep(film, s.stage)}`);

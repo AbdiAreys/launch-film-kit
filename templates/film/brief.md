@@ -40,7 +40,7 @@ In their words: quote how they said the film should feel. When assumed, quote wh
 **Key picture:** 
 **Only ours:** 
 
-The colours and letters of the product's own site (`npm run capture -- look <address>`), the path of its `KIT.md`, the board they picked, and what a
+The colours and letters of the product's own site (`npm run capture -- look <address>`; on a computer without a browser, the pictures and SVG files on its public pages, saved to `out/<film>/ref/`), the path of its `KIT.md`, the board they picked, and what a
 rival could not show or say. Type range: what each weight, size and second face means in this film ([range](../../.agents/skills/set-film-type/SKILL.md#range)). "none yet" is an answer for the first two.
 
 **Code on screen:** no
@@ -52,7 +52,7 @@ It becomes "yes" only when the people the film is for write code.
 
 ## Claims allowed on screen
 
-Word for word, each with who said it. Nothing else is claimed.
+Word for word, each with who said it. Nothing else is claimed. A number that changes by itself, such as "last 7 days", gets the day you read it, here and small on the screen.
 
 - 
 

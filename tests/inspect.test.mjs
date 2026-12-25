@@ -14,7 +14,7 @@ test('the storyboard never holds more than two sheets, and shows a film without 
   assert.equal(busy.length, 40);
   const still = storyTimes({duration: 12});
   assert.equal(still.length, 20);
-  assert.ok(still.every((t, i) => !i || (t > still[i - 1] && t - still[i - 1] < 1.6)));
+  assert.ok(still.every((t, i) => !i || (t > still[i - 1] && t - still[i - 1] < 0.7)));
   assert.equal(storyTimes({duration: 45, max: 500}).length, 40);
   assert.ok(storyTimes({duration: 45, scenes: [{t: 20.02, score: 0.9}]}).includes(20.02));
   assert.deepEqual(readScenes('frame:0 pts:1 pts_time:1.5\nlavfi.scene_score=0.41\nframe:1 pts:2 pts_time:3\nlavfi.scene_score=0.9\n'), [{t: 1.5, score: 0.41}, {t: 3, score: 0.9}]);

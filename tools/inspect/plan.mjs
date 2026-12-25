@@ -6,7 +6,7 @@ export const CAPS = Object.freeze({sheet: 20, sheets: 2, zoom: 20, zooms: 3, mom
 /** How far a close look may reach past the moment that was flagged, in seconds. */
 export const SLACK = 0.5;
 
-/** The times on the storyboard: the strongest scene changes first, then the middle of whatever is the longest gap, so that a film with no
+/** The times on the storyboard: the strongest scene changes first, then the longest gaps, so that a film with no
  * cut in it still shows its whole arc. `scenes` is [{t, score}]. */
 export const storyTimes = ({duration, scenes = [], max = CAPS.sheet * CAPS.sheets}) => {
   const most = Math.min(max, CAPS.sheet * CAPS.sheets, duration <= CAPS.sheet ? CAPS.sheet : Infinity);
@@ -18,12 +18,15 @@ export const storyTimes = ({duration, scenes = [], max = CAPS.sheet * CAPS.sheet
     if (s.t < last && times.every((t) => Math.abs(t - s.t) > 0.1)) times.push(s.t);
   }
   times.sort((a, b) => a - b);
-  while (times.length < most) {
-    let at = 0;
-    for (let i = 1; i < times.length - 1; i++) if (times[i + 1] - times[i] > times[at + 1] - times[at] + 1e-9) at = i;
-    if (times[at + 1] - times[at] < 0.1) break;
-    times.splice(at + 1, 0, (times[at] + times[at + 1]) / 2);
+  // the rest go one by one into the stretch that is seen least, spread evenly inside it
+  const gaps = times.slice(1).map((t, i) => ({from: times[i], long: t - times[i], parts: 1}));
+  for (let left = most - times.length; left > 0; left--) {
+    const wide = gaps.reduce((a, g) => (g.long / g.parts > a.long / a.parts + 1e-9 ? g : a), gaps[0]);
+    if (!wide || wide.long / (wide.parts + 1) < 0.05) break;
+    wide.parts++;
   }
+  for (const g of gaps) for (let k = 1; k < g.parts; k++) times.push(g.from + (g.long * k) / g.parts);
+  times.sort((a, b) => a - b);
   return times.map((t) => Number(t.toFixed(3)));
 };
 

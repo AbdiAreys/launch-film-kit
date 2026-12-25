@@ -66,7 +66,7 @@ does that, and it is the first thing that makes a film look like a template.
 ## What it is made of
 
 1. **A ground that is a picture turned down:** a night sea, a drawing in dots, a field of characters in one ink. Never plain black with a glow. The white version works as well: paper, black engravings, one colour.
-2. **Pictures and footage from many places, made into one family by choosing,** by one light and one brightness, and never by a filter: each keeps [its own clean colour](native.md#colour). Old films, museums and space agencies give theirs away
+2. **Pictures and footage from many places, made into one family by choosing,** by one light and one brightness, and never by a filter: each keeps [its own clean colour](native.md#colour). One series from one place, each picture with its own number, is a collage too, and it is the hardest to turn into noise. Old films, museums and space agencies give theirs away
    ([where to look](assets.md)). Things that move beat things that stand: an eye that blinks, a sea, a press. Cut them out: a hand, an eye, a statue, a shell.
 3. **One shape in one place** that all of them pass through.
 4. **Thin marks that measure something true:** four small squares at the corners of the thing being looked at, a fine line, a label with a real time or source. One signal colour. If a label says nothing, take it off.
