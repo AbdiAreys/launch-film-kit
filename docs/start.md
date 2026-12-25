@@ -61,10 +61,13 @@ In `EXPLORE.md` each says, in a line:
 drawn path, a photograph, footage. Before you write one, open the source of the two nearest [examples](examples.md) and see how much is in one frame. `npm run explore -- <film> --read` reads your code and names what makes a board look like nobody designed it: a font that was never loaded, a sheet of paper tilted two
 degrees, small spaced capitals, a pill, a glow, a word that blinks into another word, a taste that is named and not used. Nothing is drawn until that list is empty.
 
+**Start from a scene, not from an empty page.** `npm run explore -- <film> --start A=low-sun,B=nap,C=relief` copies a finished scene of each taste: a key picture, the product at work, and a move, with real light and real parts. Then make it this product's: what stands there, what is on its screen, where the camera is, what causes
+the move. Everything that belongs to somebody else is marked `PLACEHOLDER`, and nothing is drawn while a mark is left. If a scene fights your idea, keep its light and its material and throw the rest away. A direction with a taste of its own has no scene: build it from the source of the nearest [example](examples.md).
+
 ```tsx
 import type {Board} from '../../../../src/engine/sketch';
 import * as A from './A';
-export default [{id: 'A-key', component: A.Key}, {id: 'A-use', component: A.Use}, {id: 'A-move', component: A.Move, frames: 90}] satisfies Board[];
+export default [{id: 'A-key', component: A.Key}, {id: 'A-use', component: A.Use}, {id: 'A-move', component: A.Move, frames: A.frames}] satisfies Board[];
 ```
 
 Pictures, footage and fonts for the boards come from the same commands as for a film (`npm run photos`, `footage`, `fonts -- use`), and what is picked is already there when the film starts. Finish all three with the same care. A weak

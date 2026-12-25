@@ -55,6 +55,8 @@ export const boardProblems = (files, directions, list = tastes()) => {
       out.push(`${d.id} has no file of its own. Give each direction one: boards/${d.id}.tsx, and list them all in boards/index.ts`);
       continue;
     }
+    const left = named.filter(([f]) => f.startsWith(`${d.id}.`)).reduce((n, [f]) => n + (files[f].match(/\/\/ PLACEHOLDER\b/g) ?? []).length, 0);
+    if (left) out.push(`${d.id} still shows ${left} thing${left === 1 ? '' : 's'} from the starter scene. Put this product there and delete each PLACEHOLDER comment`);
     const parts = engineParts(own);
     const taste = tasteOf(d.says.Taste, list);
     if (taste && taste.code.length && !taste.code.some((c) => parts.includes(c))) out.push(`${d.id} says its taste is ${taste.name} and does not use it. Open ${taste.page}: its picture comes from src/engine/${taste.code[0]}, and a CSS box does not give it`);
@@ -68,6 +70,24 @@ export const boardProblems = (files, directions, list = tastes()) => {
   if (!/ease|spring\(|cubic|Easing|bezier|stretch|\b\w+\s*\*\s*\w+\s*\*\s*\(3/i.test(all)) out.push('nothing in the moving boards eases: every move starts and stops like a machine. Curves are in src/engine/motion.ts');
   return out;
 };
+
+/** The finished scene a taste starts from, or null: templates/boards/<taste>.tsx. */
+export const starterOf = (slug, root = ROOT) => {
+  const file = path.join(root, 'templates', 'boards', `${slug}.tsx`);
+  return fs.existsSync(file) ? file : null;
+};
+export const starters = (root = ROOT) => {
+  const dir = path.join(root, 'templates', 'boards');
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.tsx')).map((f) => f.slice(0, -4)).sort() : [];
+};
+/** boards/index.ts for the directions that have a file. Every file exports Key, Use, Move and frames. */
+export const boardIndex = (ids) => `import type {Board} from '../../../../src/engine/sketch';
+${ids.map((id) => `import * as ${id} from './${id}';`).join('\n')}
+
+export default [
+${ids.map((id) => `  {id: '${id}-key', component: ${id}.Key}, {id: '${id}-use', component: ${id}.Use}, {id: '${id}-move', component: ${id}.Move, frames: ${id}.frames},`).join('\n')}
+] satisfies Board[];
+`;
 
 /** The same, from the disk. */
 export const boardProblemsOf = (film, directions, root = ROOT) => {
