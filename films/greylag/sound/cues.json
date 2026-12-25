@@ -1,0 +1,26 @@
+{
+ "about": "Cotton, steam and a sole of enamel. The iron is heard when it moves over cloth and when it is put down; the turns are quiet, because the brushes play them.",
+ "space": "studio",
+ "bed": {"lufs": -15.5},
+ "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "land.drop", "play": "flump", "level": -9, "class": "hero", "room": -15},
+  {"on": "land.enter", "play": "glide", "level": -19, "class": "secondary", "room": -16, "pan": -0.4},
+  {"on": "first.nose", "play": "steam", "level": -27, "class": "secondary", "room": -14, "pan": -0.1},
+  {"on": "second.back", "play": "glide", "level": -23, "class": "secondary", "room": -16, "pan": 0.3},
+  {"on": "whole.turn.*", "play": "stroke", "level": -18, "class": "secondary", "room": -16, "pan": [0.4, -0.4]},
+  {"on": "collar.press", "play": "press", "level": -9, "class": "hero", "room": -14},
+  {"on": "collar.rest", "play": "cork", "level": -8, "class": "hero", "room": -13, "pan": 0.35}
+ ],
+ "silent": {
+  "land.settled": "the shirt has stopped moving",
+  "first.end": "the bass comes in here",
+  "second.end": "the iron is out of the picture",
+  "second.pull": "a camera makes no sound",
+  "whole.done": "the last stroke is still ringing",
+  "whole.stand": "the finished shirt gets a quiet moment",
+  "collar.lift": "it is in the air",
+  "collar.off": "it is in the air",
+  "collar.still": "the vibraphone plays it"
+ }
+}
