@@ -11,7 +11,7 @@ const shots = {
   // somebody pulls the line down and the walk slides off the hills
   pull: {from: at(2), to: at(3, 2), events: {grab: b + 6, let: 4 * b, dive: 5 * b}, join: carry('the land')},
   // down there, on foot
-  walk: {from: at(3, 2), to: at(4, 3), events: {step: [3, 12, 21, 30, 39, 48, 57, 66], bird: [18, 45], past: 46}, join: carry('the way, which the camera now follows')},
+  walk: {from: at(3, 2), to: at(4, 3), events: {step: [3, 12, 21, 30, 39, 48, 57, 66], bird: [18, 45], past: 37}, join: carry('the way, which the camera now follows')},
   // the valley was a letter, and then the hills go down
   name: {from: at(4, 3), to: at(7), events: {out: 0, land: 2 * b, line: 2 * b + 6, sink: 4 * b, sunk: 6 * b}, join: carry('the valley, which is the first letter')},
 } satisfies Timing['shots'];

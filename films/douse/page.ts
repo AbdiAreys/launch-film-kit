@@ -6,6 +6,7 @@ import {lamp, swell} from './paint.ts';
 import {BOOK, LEFT, PHONE, RIGHT, TYPE} from './place.ts';
 import type {Pen} from './solid.ts';
 import {C, F} from './theme.ts';
+import {gazeAt} from './state.ts';
 import {SHUT, T} from './timing.ts';
 import {AGAIN, NAME, STORY, WHAT, WHEN} from './words.ts';
 
@@ -52,7 +53,7 @@ const setName = (g: Pen) => {
   g.fillText(NAME, x, 476);
   g.font = font(34);
   g.fillText(WHAT, x, 536);
-  g.font = font(21);
+  g.font = font(24);
   g.fillText(WHEN, x, 790);
 };
 
@@ -106,6 +107,7 @@ export const drawLetters = (g: Pen, book: Book, f: number, bent: Bent, air: bool
   g.fillStyle = C.ink;
   const half = TYPE.size * 0.25;
   const fall = f < SHUT;
+  const gaze = gazeAt(f);
   const list = fall ? book.before : book.after;
   list.forEach((l, i) => {
     const t = fall ? clamp01((f - book.leave[i]) / FLIGHT) : 1 - clamp01((f - book.come[i]) / 22);
@@ -114,7 +116,10 @@ export const drawLetters = (g: Pen, book: Book, f: number, bent: Bent, air: bool
     const home = {x: l.x + half, y: l.y - half};
     if (!flying) {
       const to = bent.to(home);
-      place(g, l, to, to.m, 0, 1);
+      // a line gives under the one who reads it, and the word that is read is a little nearer
+      const [dx, dy] = [home.x - gaze.x, home.y - gaze.y];
+      const under = fall ? 0 : gaze.much * Math.exp(-((dx / 88) ** 2) - (dy / 44) ** 2);
+      place(g, l, {x: to.x + 0.16 * dx * under, y: to.y + 9 * under}, to.m, -0.0032 * dx * under, 1 + 0.17 * under);
       return;
     }
     // round and in: slow to come off the page, and then it has no choice
