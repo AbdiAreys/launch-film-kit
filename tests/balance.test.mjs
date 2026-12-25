@@ -23,6 +23,15 @@ test('balance: small print nobody can read, a line stuck to the edge, and a long
   assert.match(balanceFindings(film([[word('Read me', 300, 900), ...wall], 5]))[0].msg, /14 lines of small print/);
 });
 
+test('balance: the last line has to stand before the film stops', () => {
+  const name = word('noonward', 760, 500, 80);
+  const line = word('Meetings before noon.', 760, 640, 32);
+  assert.match(balanceFindings(film([[name], 8], [[name, line], 2]))[0].msg, /"Meetings before noon\." is there at frame 80 and the film stops 0\.7 s later/);
+  assert.deepEqual(balanceFindings(film([[name], 8], [[name, line], 4])), []);
+  const clock = (t) => word(t, 760, 640, 32);
+  assert.deepEqual(balanceFindings(film([[name, clock('08:08')], 8], [[name, clock('08:09')], 1], [[name, clock('08:10')], 1])), []);
+});
+
 test('balance: a line that runs out of the frame on purpose is not the main line', () => {
   assert.equal(main([word('huge', -300, 100, 300, 2600), word('small', 300, 800, 60)]).text, 'small');
 });

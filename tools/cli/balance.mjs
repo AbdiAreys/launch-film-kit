@@ -25,6 +25,23 @@ const runs = (reads, test, least) => {
   return out;
 };
 
+/** The last thing a film says has to stand before the film stops: 1.2 s, the shortest a line that matters may have (docs/level.md). A number that
+ * goes on counting where it was is not a new line. */
+const STANDS = 36;
+const endFindings = (reads) => {
+  if (reads.length < 5) return [];
+  const step = reads.at(-1).f - reads.at(-2).f;
+  const end = reads.at(-1).f + step;
+  let last = null;
+  for (const w of reads.at(-1).words.filter((x) => x.cap >= 0.018 * H)) {
+    let i = reads.length - 1;
+    while (i > 0 && reads[i - 1].words.some((o) => o.text === w.text || middle(o.box).every((v, k) => Math.abs(v - middle(w.box)[k]) <= 16))) i--;
+    if (i > 0 && (!last || reads[i].f > last.f)) last = {f: reads[i].f, text: w.text};
+  }
+  if (!last || end - last.f >= STANDS) return [];
+  return [{level: 'warn', msg: `"${last.text}" is there at frame ${last.f} and the film stops ${((end - last.f) / 30).toFixed(1)} s later, too soon to read it. Bring the last line in as the name settles, or let the end stand longer (docs/level.md).`}];
+};
+
 export const balanceFindings = (reads) => {
   const out = [];
   const warn = (msg) => out.push({level: 'warn', msg});
@@ -59,6 +76,7 @@ export const balanceFindings = (reads) => {
     if (far > 0.4) jumps.push({f: b.f, far, a: a.w.text, b: b.w.text});
   }
   for (const j of jumps.sort((p, q) => q.far - p.far).slice(0, 3)) warn(`The eye has to cross ${j.far.toFixed(2)} of the frame to get from "${j.a}" to "${j.b}" (frame ${j.f}). Start the next line near the last, or let something that moves lead there (docs/balance.md).`);
+  out.push(...endFindings(reads));
   return out;
 };
 

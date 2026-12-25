@@ -34,7 +34,7 @@ Rules under all of them:
   a film whose music starts later than that, and warns when the first 2.5 s are more than 14 LU under the rest.
 - **To thin music, take out the low end and keep the top.** Open a high-pass at about 150 Hz. The "music through a wall" sound is the opposite, and models
   report it in films where the top never went away. Use it only for a thing that is being switched on, and open it in 8 to 12 frames.
-- **One full stop per film,** 0.5 to 0.7 s, for the moment that deserves it.
+- **One full stop per film,** 0.5 to 0.7 s, for the moment that deserves it. It may last up to 1.5 s when the picture goes on acting inside it, and something small is heard there. (The 0.7 s above is for the opening, where nobody knows yet that there is sound.)
 - **The loudest moment is the main reveal.** In the 21 films where we placed it, it fell on the logo twice.
 - **Choose how cuts meet the beat** ([craft-edit](craft-edit.md)): every cut, or only three to six section changes.
 

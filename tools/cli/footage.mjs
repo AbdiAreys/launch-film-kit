@@ -17,15 +17,16 @@ npm run footage -- <command> ...
                                                    (PEXELS_API_KEY) and Pixabay (PIXABAY_API_KEY) when their free keys are set
   sheet <slug> [columns] [start]                   one picture of every result, to look at
   look <slug> <index> [--from 60 --for 30]         24 pictures from inside one film, or from a part of it, with their times
-  get <slug> <index> <name> --film <film> --from 74.5 --for 3 [--width 1280] [--cuts]
+  get <slug> <index> <name> --film <film> --from 74.5 --for 3 [--width 1280] [--cuts] [--faster 8]
                                                    that stretch as pictures in public/<film>/clips/<name>/, for <Clip name="..."> (docs/assets.md).
-                                                   It stops before the first cut inside the old film; --cuts keeps going
+                                                   It stops before the first cut inside the old film; --cuts keeps going.
+                                                   --faster 8 makes a time-lapse: eight seconds of it in one
 
 The licence and the maker are written down beside it, and \`npm run photos -- credits <film>\` puts them on the credits page. Only results
 that ask for nothing more than a credit are shown. On the Archive the licence is what the uploader said: open the page and read it before you use one.
 Needs ffmpeg. sheet needs uv.
 `,
-  {in: {type: 'string'}, film: {type: 'string'}, from: {type: 'string'}, for: {type: 'string'}, width: {type: 'string', default: '1280'}, cuts: {type: 'boolean'}},
+  {in: {type: 'string'}, film: {type: 'string'}, from: {type: 'string'}, for: {type: 'string'}, width: {type: 'string', default: '1280'}, cuts: {type: 'boolean'}, faster: {type: 'string', default: '1'}},
 );
 const [cmd, slug, ...rest] = positionals;
 const RAW = process.env.LF_RAW_DIR || path.join(ROOT, 'photos', 'raw');
@@ -111,7 +112,9 @@ if (cmd === 'search') {
   if (o.from === undefined || o.for === undefined) die('Say which stretch: --from 74.5 --for 3. `look` shows the times.');
   const film = filmForAssets(o.film);
   const [from, span, width] = [secs(o.from, 'from'), secs(o.for, 'for'), Number(o.width)];
-  if (!span || span > 20) die('--for is between a moment and 20 seconds. A longer piece is somebody else\'s film.');
+  const faster = Number(o.faster);
+  if (!(faster >= 1 && faster <= 60)) die('--faster is between 1 and 60: how many seconds of the old film go into one of ours.');
+  if (!span || span / faster > 20) die('--for is between a moment and 20 seconds (with --faster 8, eight times that). A longer piece is somebody else\'s film.');
   if (!(width >= 320 && width <= 3840)) die('--width is between 320 and 3840.');
   const hit = chosen(index);
   const src = await found(hit);
@@ -120,8 +123,8 @@ if (cmd === 'search') {
   const work = fs.mkdtempSync(path.join(fs.mkdirSync(path.join(ROOT, 'out', 'footage'), {recursive: true}) ?? path.join(ROOT, 'out', 'footage'), 'get-'));
   // the film's own pictures, each once: old transfers repeat one in four or five, and a repeat is a stutter
   const [a, b = 1] = capture('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', src.url]).out.trim().split('/').map(Number);
-  const fast = a / b > 31 ? `fps=30,` : '';
-  const wrong = await ffmpeg(['-ss', String(from), '-i', src.url, '-t', String(span), '-an', '-vf', `bwdif=deint=interlaced,${fast}mpdecimate=max=1,scale='min(${width},iw)':-2`, '-fps_mode', 'vfr', '-q:v', '3', path.join(work, '%04d.jpg')]);
+  const fast = faster > 1 ? `setpts=PTS/${faster},fps=${Math.min(30, a / b || 30)},` : a / b > 31 ? 'fps=30,' : '';
+  const wrong = await ffmpeg(['-ss', String(from), '-i', src.url, '-t', String(span / faster), '-an', '-vf', `bwdif=deint=interlaced,${fast}mpdecimate=max=1,scale='min(${width},iw)':-2`, '-fps_mode', 'vfr', '-q:v', '3', path.join(work, '%04d.jpg')]);
   let files = fs.readdirSync(work).sort();
   if (wrong || !files.length) die(`Could not read that stretch: ${wrong ?? 'no pictures came'}.`);
   const small = capture('ffmpeg', ['-v', 'error', '-i', path.join(work, '%04d.jpg'), '-vf', 'scale=32:18:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], {encoding: 'buffer'});
@@ -136,7 +139,7 @@ if (cmd === 'search') {
   fs.rmSync(work, {recursive: true, force: true});
   const credits = path.join(ROOT, 'public', film, 'clips', 'credits.json');
   const old = fs.existsSync(credits) ? readJson(credits).clips : {};
-  const line = {who: hit.user.name, title: hit.alt_description, page: hit.links.html, source: hit.source, license: hit.license, from, pictures: files.length};
+  const line = {who: hit.user.name, title: hit.alt_description, page: hit.links.html, source: hit.source, license: hit.license, from, ...(faster > 1 ? {faster} : {}), pictures: files.length};
   fs.writeFileSync(credits, `${JSON.stringify({note: 'Written by npm run footage -- get.', clips: {...old, [name]: line}}, null, 2)}\n`);
   console.log(`${rel(dir)}: ${files.length} pictures, ${(files.length / 30).toFixed(1)} s in the film. In a shot: <Clip name="${name}" i={f} w={1920} h={1080} />`);
   if (files.length < 20) console.log('That is less than a second. Take a stretch without a cut in it.');
