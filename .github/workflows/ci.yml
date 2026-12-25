@@ -68,7 +68,7 @@ jobs:
         run: |
           mkdir -p films/ci-starter/blender
           cp tools/blender/starter/*.py films/ci-starter/blender/
-          npm run 3d -- ci-starter object --still 48 --quick
+          npm run 3d -- ci-starter object --still 48 --quick --anyway
       - uses: actions/upload-artifact@v4
         with:
           name: still-${{ matrix.os }}

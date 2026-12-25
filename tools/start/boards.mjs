@@ -15,7 +15,7 @@ export const tastes = (root = ROOT) => {
     return {
       name: /^# ([^:\n]+)/.exec(text)?.[1].trim() ?? f,
       page: `docs/tastes/${f}`,
-      code: [...new Set([...text.matchAll(/src\/engine\/(\w+)/g)].map((m) => m[1]))],
+      code: [...new Set([...text.matchAll(/src\/engine\/([\w-]+)/g)].map((m) => m[1]))],
     };
   });
 };
@@ -25,7 +25,7 @@ export const tasteOf = (says = '', list = tastes()) => list.find((t) => plain(sa
 const clean = (source) => source.split(/\r?\n/).filter((l) => !/\/\/ on purpose:/.test(l)).join('\n').replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/.*$/gm, '$1');
 const MADE = /<(?:svg|path|canvas|Img|Photo|Clip|Capture|OffthreadVideo)\b|(?:h|createElement)\(\s*['"](?:svg|canvas|path)['"]|getContext\(|staticFile\(/;
 const QUIET = ['sketch', 'motion', 'fonts', 'measure', 'grid', 'film', 'fontGate'];
-const engineParts = (code) => [...code.matchAll(/src\/engine\/([\w/]+)/g)].map((m) => m[1].split('/').at(-1)).filter((n) => !QUIET.includes(n));
+const engineParts = (code) => [...code.matchAll(/src\/engine\/([\w/-]+)/g)].map((m) => m[1].split('/').at(-1)).filter((n) => !QUIET.includes(n));
 
 const LOADS = /filmFonts\(|theme['"]|look['"]|fonts['"]/;
 
