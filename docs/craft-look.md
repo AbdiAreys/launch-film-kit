@@ -18,6 +18,8 @@ The standard for every film here is [the level](level.md). Three things to do be
 
 ## Ground and colour
 
+- **A test before you draw a ground.** Name the thing in the product it comes from, and the moment in the film that changes it. In 357 grounds of 13 launch films, the ones that answered the action were the hardest to copy, and the ones
+  that only drifted were as generic as the ones that stood still. If you cannot name both, use one flat colour and spend the work on what stands in front.
 - **Many grounds, each with a reason.** Here every thing brings its own place and its own colour, and one rule holds them together. 22 of the 39 films change at
   most twice, and the ones with many grounds and no rule for them felt weaker: it is the rule that was missing.
 - **Light and dark are equally common** (18 and 17). Light grounds are mostly a warm off-white near `#F8F7F4`, not pure white. Pure black means "no place at all". A lifted black near `#141414`

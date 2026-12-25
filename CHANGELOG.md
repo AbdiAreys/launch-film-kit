@@ -12,6 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [Examples](docs/examples.md): a shelf of films for products that do not exist, each with what to take from it and what is its own. `npm run examples` lists them, and `--beside <film>` puts your frames next to theirs.
 - [Low sun](docs/tastes/low-sun.md), a taste of its own: one hard sun over a flat page, where the shadow of a thing says what the thing does not. `src/engine/Sunlit.tsx` and `sun.ts` draw it with true lengths, soft far ends, shadows that
   climb onto the next thing, and sentences made of the light that falls through a wall. No WebGL and no Blender.
+- [One line](docs/tastes/one-line.md), a taste of its own: flat strong colours and one thick line that carries the words, becomes the product's screen and is the next place when the camera goes into it. `src/engine/stroke.ts` and `Ribbon.tsx` bend a line without
+  shrinking it, let loops grow out of it so that it writes a word, and hide the next scene inside it.
+- [A test for every ground](docs/craft-look.md#ground-and-colour): what in the product it comes from, and what changes it.
 - [The start](docs/start.md): no film before somebody was asked. `npm run ask` puts nine questions in one message, `npm run explore` draws three directions with three boards each on one page, and the person picks. `npm run new`, `demo`, `render`, `master` and `check` stop until that is done. Films from before this are left alone.
 - [Four directions](docs/directions.md): surreal, practical, motion or tech, and what each changes. The person picks, never the agent.
 - [Every single frame](docs/08-review-loop.md#every-single-frame): `npm run frames` lays out all of them, thirty on a sheet, with a page to write down what you saw. After a change only the seconds that changed come back. `master` stops while one has not been looked at.
