@@ -1,0 +1,80 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Early grotesk for Direction A dark UI and facade.",
+      "family": "Work Sans",
+      "kind": "grotesk",
+      "id": "work-sans",
+      "package": "@fontsource-variable/work-sans",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.93,
+      "descent": 0.243,
+      "files": [
+        {
+          "file": "work-sans-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "100 900",
+          "sha256": "1dd49afc07fb2231b2ff686cbf007725fb2742271bb1f28ebd98f22a0d817343"
+        }
+      ]
+    },
+    "kitchen": {
+      "why": "Kitchen sans for Direction B night collage.",
+      "family": "Afacad",
+      "kind": "humanist",
+      "id": "afacad",
+      "package": "@fontsource-variable/afacad",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1,
+      "descent": 0.3333,
+      "files": [
+        {
+          "file": "afacad-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "ff2a238d8a4740d916ad51763532885299da46e9a6059de635d44a7dd4351c53"
+        }
+      ]
+    },
+    "worker": {
+      "why": "Compact shop sans inside Direction C ribbon.",
+      "family": "Karla",
+      "kind": "humanist",
+      "id": "karla",
+      "package": "@fontsource-variable/karla",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.917,
+      "descent": 0.252,
+      "files": [
+        {
+          "file": "karla-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "200 800",
+          "sha256": "cd614fed3fa0bf1b083d1a127a593081e2a1aa732ad61481eb12baee212c933d"
+        }
+      ]
+    },
+    "detail": {
+      "why": "Schedule mono for oven and bike times.",
+      "family": "Spline Sans Mono",
+      "kind": "mono",
+      "id": "spline-sans-mono",
+      "package": "@fontsource-variable/spline-sans-mono",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.9635,
+      "descent": 0.2365,
+      "files": [
+        {
+          "file": "spline-sans-mono-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "300 700",
+          "sha256": "46b7dcafe3e51dbe87be1bafaac3fed7646db1fe0a146647a6ffce3699f2752d"
+        }
+      ]
+    }
+  }
+}

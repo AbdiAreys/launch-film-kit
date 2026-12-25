@@ -1,0 +1,122 @@
+{
+ "about": "Every picture event in timing.ts paired with a bakehouse/bicycle/doorstep sound or an explicit silent reason.",
+ "space": "studio",
+ "bed": {
+  "lufs": -15.5
+ },
+ "bus": {
+  "glue": 1.2,
+  "drive": 1.4
+ },
+ "cues": [
+  {
+   "on": "window.shelf.*",
+   "play": "oven-lamp",
+   "level": [
+    -15,
+    -17,
+    -18
+   ],
+   "class": "secondary",
+   "room": -16
+  },
+  {
+   "on": "window.swing",
+   "play": "iron-latch",
+   "level": -10,
+   "class": "hero",
+   "room": -14
+  },
+  {
+   "on": "window.settle",
+   "play": "wood-settle",
+   "level": -24,
+   "class": "secondary",
+   "room": -15
+  },
+  {
+   "on": "week.press",
+   "play": "toggle-wood",
+   "level": -9,
+   "class": "hero",
+   "room": -16,
+   "pan": -0.2
+  },
+  {
+   "on": "week.swap",
+   "play": "cloth-turn",
+   "level": -10,
+   "class": "hero",
+   "room": -15,
+   "pan": 0.15
+  },
+  {
+   "on": "week.dive",
+   "play": "cloth-turn",
+   "level": -13,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": "boule.ride",
+   "play": "freewheel",
+   "level": -10,
+   "class": "hero",
+   "room": -14,
+   "pan": 0.12
+  },
+  {
+   "on": "morning.dawn",
+   "play": "doorstep-bag",
+   "level": -9,
+   "class": "hero",
+   "room": -14
+  },
+  {
+   "on": "morning.dive",
+   "play": "cloth-turn",
+   "level": -13,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": "morning.lid",
+   "play": "iron-latch",
+   "level": -12,
+   "class": "hero",
+   "room": -15
+  },
+  {
+   "on": "close.mark",
+   "play": "score-cut",
+   "level": -14,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": "close.shelf.*",
+   "play": "wood-settle",
+   "level": [
+    -19,
+    -18,
+    -17
+   ],
+   "class": "secondary",
+   "room": -15
+  }
+ ],
+ "silent": {
+  "window.say": "words stand on the top wooden shelf edge; felt piano carries them",
+  "week.focus": "upright bass and brushes arrive to carry the continuous move into the household week",
+  "week.who": "words arrive silently right after the cloth swap",
+  "week.bike": "words arrive silently as the camera begins its dive",
+  "boule.say": "words stand on the bare ochre table; words make no sound",
+  "lantern.say": "words sit quietly on the dark wooden door beside the lantern",
+  "lantern.daybreak": "quiet breath before the doorstep; felt piano holds the stillness while dawn light reaches the lantern",
+  "morning.say": "the full G major morning ensemble opens under Before seven",
+  "close.name": "the final G major chord rings out over Sorrel",
+  "close.line": "the final chord is still ringing",
+  "close.address": "the soft open-piano chime on close.address marks sorrel.example",
+  "close.open": "the lid has already sounded; the loaf fills the frame under the last chord"
+ }
+}

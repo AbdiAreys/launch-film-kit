@@ -1,0 +1,320 @@
+{
+ "about": "Sorrel acoustic score (10 bars, 120 BPM, 20 s): one soft felt piano in the 03:10 night (bars 1-2); upright bass, brushes, soft kick and pizzicato arrive with the app (bars 3-5) with guitar entering on bar 4; bar 6 eases into the 04:40 lantern doorstep; bar 7 beats 1-2 hold a quiet breath before morning blooms in G major on bar 7 beat 3 through bar 8; one warm chord rings out over bars 9-10.",
+ "bpm": 120,
+ "bars": 10,
+ "seed": 42,
+ "swing": 0.14,
+ "kick": "kick",
+ "chords": {
+  "1": "Em9",
+  "2": "Cmaj7",
+  "3": "G",
+  "4": "D",
+  "5": "Em9",
+  "6": "Am9",
+  "7": "D G",
+  "8": "C D",
+  "9": "G",
+  "10": "G"
+ },
+ "voicings": {
+  "Em9": "E2 : D4 F#4 G4 B4",
+  "Cmaj7": "C2 : E4 G4 B4 D5",
+  "C": "C2 : E4 G4 C5 E5",
+  "G": "G1 : D4 G4 B4 D5",
+  "D": "D2 : D4 F#4 A4 D5",
+  "Am9": "A1 : E4 G4 B4 C5"
+ },
+ "tracks": {
+  "felt": {
+   "instrument": "felt-piano",
+   "gain": -3.5,
+   "pan": -0.1,
+   "velocity": 0.64,
+   "human": [
+    8,
+    0.09
+   ],
+   "widen": 0.35,
+   "eq": [
+    "hp 160",
+    "lp 5200"
+   ],
+   "sends": {
+    "studio": -13,
+    "room": -16,
+    "plate": -18
+   },
+   "play": {
+    "1": "@1/4 @2/4 @3/4 @4/4",
+    "2": "@1/4 @3/4 @4/4 @2/4",
+    "3-5": [
+     "@1/3 ./1 @3/2 @4/2 @2/3 ./1 @3/4",
+     "@1/3 ./1 @4/2 @3/2 @2/4 @4/4"
+    ],
+    "6": "@1/4 @3/4 @2/4 @4/4",
+    "7": "@3/4? ./4 ./8"
+   }
+  },
+  "wood": {
+   "instrument": "wood",
+   "gain": -11,
+   "pan": -0.26,
+   "velocity": 0.6,
+   "human": [
+    4,
+    0.1
+   ],
+   "sends": {
+    "studio": -14
+   },
+   "play": {
+    "2": "....o.......o...",
+    "3-5": [
+     "..x...x...x..x.."
+    ],
+    "7": "........x..x..x.",
+    "8": "..x..x..x...x.x."
+   }
+  },
+  "upright": {
+   "instrument": "upright",
+   "gain": 2.5,
+   "velocity": 0.78,
+   "human": [
+    5,
+    0.07
+   ],
+   "drive": 3,
+   "eq": [
+    "hp 46",
+    "low 95 -2.5",
+    "bell 900 4.5 0.7"
+   ],
+   "sends": {
+    "studio": -17
+   },
+   "play": {
+    "3-5": [
+     "R/3! ./1 5/2 R+/2 R/3! ./1 5/2 R/2",
+     "R/3! ./1 R/2 5/2 R+/3! ./1 5/2 R/2"
+    ],
+    "6": "R/4! ./4 5/4 ./4",
+    "7": "./8 R/3! ./1 5/2 R+/2",
+    "8": "C2/4! E2/4 D2/4! F#2/4",
+    "9": "R/16!~"
+   }
+  },
+  "kick": {
+   "instrument": "soft-kick",
+   "gain": -6,
+   "velocity": 0.76,
+   "human": [
+    3,
+    0.05
+   ],
+   "eq": [
+    "hp 45",
+    "low 90 -2.5"
+   ],
+   "sends": {
+    "studio": -22
+   },
+   "play": {
+    "3-5": [
+     "X.....x.X.......",
+     "X.....x.X..x...."
+    ],
+    "7": "........X...x...",
+    "8": "X...x...X..x.xx.",
+    "9": "X..............."
+   }
+  },
+  "brushes": {
+   "instrument": "brushes",
+   "gain": -7.5,
+   "pan": 0.14,
+   "velocity": 0.66,
+   "human": [
+    5,
+    0.11
+   ],
+   "widen": 0.45,
+   "sends": {
+    "studio": -14
+   },
+   "play": {
+    "3-5": [
+     "o...x.o.o...x.o.",
+     "o...x.o.o...x.ox"
+    ],
+    "6": "o...x...o.......",
+    "7": "........x.o.X.oo",
+    "8": "x.o.X.oox.o.X.oX"
+   }
+  },
+  "hat": {
+   "instrument": "hat",
+   "gain": -13,
+   "pan": 0.3,
+   "velocity": 0.6,
+   "human": [
+    4,
+    0.12
+   ],
+   "sends": {
+    "studio": -16
+   },
+   "play": {
+    "7": "........x..ox..o",
+    "8": "x..ox..ox..ox.oo"
+   }
+  },
+  "pizz": {
+   "instrument": "pizz-strings",
+   "gain": -2.5,
+   "pan": 0.24,
+   "velocity": 0.74,
+   "human": [
+    6,
+    0.1
+   ],
+   "widen": 0.5,
+   "eq": [
+    "hp 160",
+    "high 3000 2.5"
+   ],
+   "sends": {
+    "studio": -12,
+    "plate": -20
+   },
+   "play": {
+    "3-5": [
+     "./2 [@1 @2]/2! ./2 @3/2 ./2 [@2 @4]/2! ./2 @3/2",
+     "./2 [@1 @3]/2! ./2 @4/2 ./2 [@2 @3]/2! ./4"
+    ],
+    "7": "./8 [@1 @3]/2! @2/2 @4/2! @3/2",
+    "8": "[@1 @3]/2! @2/2 @4/2! @3/2 [@1 @2]/2! @3/2 @4/2! @2/2"
+   }
+  },
+  "guitar": {
+   "instrument": "guitar",
+   "gain": -2,
+   "roll": 12,
+   "pan": -0.18,
+   "velocity": 0.78,
+   "human": [
+    3,
+    0.06
+   ],
+   "widen": 0.35,
+   "eq": [
+    "hp 90",
+    "bell 210 -4 0.7",
+    "high 2800 5"
+   ],
+   "sends": {
+    "studio": -12,
+    "room": -17
+   },
+   "play": {
+    "4-5": [
+     "@/6! ./2 @/4 @/4",
+     "@/4! ./2 @/2 @/4 ./4"
+    ],
+    "7": "./8 @/4! @/2 @/2",
+    "8": "@/4! @/4 @/4! @/4"
+   },
+   "on": {
+    "close.mark": "[G2 D3 G3 B3 D4 G4]/32!~"
+   }
+  },
+  "vibes": {
+   "instrument": "vibes",
+   "gain": -3.5,
+   "pan": 0.22,
+   "velocity": 0.74,
+   "human": [
+    6,
+    0.08
+   ],
+   "widen": 0.45,
+   "eq": [
+    "hp 180"
+   ],
+   "sends": {
+    "studio": -12,
+    "plate": -14
+   },
+   "play": {
+    "7": "./8 B4/3!~ D5/1 G5/4~",
+    "8": "E5/3!~ D5/1 C5/4~ A4/2 B4/2 D5/4~"
+   },
+   "on": {
+    "close.name": "[G4 B4 D5 G5]/36!~"
+   }
+  },
+  "piano": {
+   "instrument": "open-piano",
+   "gain": -1.5,
+   "pan": -0.06,
+   "velocity": 0.8,
+   "human": [
+    7,
+    0.07
+   ],
+   "widen": 0.4,
+   "eq": [
+    "hp 95"
+   ],
+   "sends": {
+    "studio": -13,
+    "plate": -12
+   },
+   "play": {
+    "7": "./8 [@1 @3 @4]/4! [@2 @4]/4!",
+    "8": "[@1 @3]/4! [@2 @4]/4! [@1 @3]/4! [@2 @4]/4!",
+    "10": "./16"
+   },
+   "on": {
+    "close.mark": "[G2 D3 G3 B3 D4 G4]/48!~",
+    "close.address": "[D5 G5]/24*0.48~"
+   }
+  },
+  "cellos": {
+   "instrument": "cello-pad",
+   "gain": -6,
+   "velocity": 0.6,
+   "widen": 0.5,
+   "eq": [
+    "hp 90",
+    "bell 300 -2 1"
+   ],
+   "sends": {
+    "plate": -12
+   },
+   "on": {
+    "close.mark": "[G2 D3 B3 D4]/32!~"
+   }
+  }
+ },
+ "swells": [
+  {
+   "into": "morning.dawn",
+   "instrument": "cymbal-swell",
+   "beats": 2,
+   "gain": -16
+  }
+ ],
+ "master": {
+  "lufs": -15.5,
+  "glue": 2,
+  "eq": [
+   "bell 240 -2.5 0.7",
+   "bell 1200 2 0.6",
+   "high 4000 5.5"
+  ],
+  "drive": 1.8,
+  "breathe": 2
+ }
+}

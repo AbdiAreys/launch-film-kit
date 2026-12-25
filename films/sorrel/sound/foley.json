@@ -1,0 +1,79 @@
+{
+ "about": "Sorrel foley from the bakehouse and morning round: timber shelves warming, iron oven latch, wooden peel settling, tactile wood toggle, waxed linen cloth turning, bicycle freewheel coasting to a stop, and a bread sack set on the doorstep. No noise whooshes, no dry clicks.",
+ "seed": 23,
+ "sounds": {
+  "oven-lamp": {
+   "variants": 3,
+   "eq": ["lp 1600"],
+   "layers": [
+    {"make": "felt", "note": "E", "size": 0.74},
+    {"make": "sample", "sample": "wood-*", "gain": -9, "delay": 0.008}
+   ]
+  },
+  "iron-latch": {
+   "variants": 1,
+   "eq": ["lp 2400"],
+   "layers": [
+    {"make": "felt", "note": "E", "size": 0.8},
+    {"make": "struck", "material": "brass", "note": "E", "ring": 0.14, "gain": -10, "delay": 0.01},
+    {"make": "sample", "sample": "anvil", "gain": -15, "tune": -7, "delay": 0.012},
+    {"make": "sample", "sample": "cajon-soft-1", "gain": -5, "delay": 0.018}
+   ]
+  },
+  "wood-settle": {
+   "variants": 3,
+   "eq": ["lp 1700"],
+   "layers": [
+    {"make": "felt", "note": "G", "size": 0.76},
+    {"make": "sample", "sample": "wood-*", "gain": -8, "delay": 0.006},
+    {"make": "sample", "sample": "place-*", "gain": -9, "delay": 0.014}
+   ]
+  },
+  "toggle-wood": {
+   "variants": 1,
+   "eq": ["lp 2200"],
+   "layers": [
+    {"make": "felt", "note": "B", "size": 0.66},
+    {"make": "sample", "sample": "switch-2", "gain": -12, "tune": -4, "delay": 0.006}
+   ]
+  },
+  "cloth-turn": {
+   "variants": 3,
+   "eq": ["hp 180", "lp 2400"],
+   "layers": [
+    {"make": "felt", "note": "G", "size": 0.7, "gain": -4},
+    {"make": "sample", "sample": "swish-*", "gain": -7, "delay": 0.012},
+    {"make": "sample", "sample": "rustle-*", "gain": -9, "delay": 0.025}
+   ]
+  },
+  "freewheel": {
+   "variants": 1,
+   "eq": ["hp 220", "lp 2800"],
+   "layers": [
+    {"make": "felt", "note": "A", "size": 0.62, "gain": -4},
+    {"make": "sample", "sample": "xstick-a-1", "gain": -11, "tune": 3, "delay": 0.01},
+    {"make": "sample", "sample": "xstick-a-2", "gain": -12, "tune": 2, "delay": 0.11},
+    {"make": "sample", "sample": "xstick-a-1", "gain": -13, "tune": 1, "delay": 0.23},
+    {"make": "sample", "sample": "xstick-b-1", "gain": -14, "tune": 0, "delay": 0.38},
+    {"make": "sample", "sample": "xstick-b-2", "gain": -16, "tune": -1, "delay": 0.56}
+   ]
+  },
+  "doorstep-bag": {
+   "variants": 1,
+   "eq": ["lp 2200"],
+   "layers": [
+    {"make": "felt", "note": "G", "size": 0.86},
+    {"make": "sample", "sample": "cajon-soft-2", "gain": -5, "delay": 0.01},
+    {"make": "sample", "sample": "rustle-1", "gain": -10, "delay": 0.028}
+   ]
+  },
+  "score-cut": {
+   "variants": 1,
+   "eq": ["hp 240", "lp 2600"],
+   "layers": [
+    {"make": "felt", "note": "G", "size": 0.72, "gain": -3},
+    {"make": "sample", "sample": "sheet-*", "gain": -8, "delay": 0.015}
+   ]
+  }
+ }
+}

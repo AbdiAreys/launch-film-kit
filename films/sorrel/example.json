@@ -1,0 +1,27 @@
+{
+ "title": "Sorrel",
+ "for": "A bakery that bakes for a household's week and brings the bread before seven.",
+ "direction": "practical",
+ "taste": "in-place",
+ "kind": "thing",
+ "seconds": 20,
+ "learn": [
+  "The screen's layout comes out of the first photograph: three lit shelves swing square and are the three ovens (`BAY` in product.tsx)",
+  "Words stand on what is in the picture: a shelf's edge, a bare table, a door, a pale wall. Each has its own four corners in product.tsx",
+  "One press changes a number, a day, a loaf, a weight and a bar, and nothing else on the screen moves",
+  "The film leaves the screen through the photograph of what was ordered",
+  "The last join is a lid that opens: the opening starts at the lid's own size and place, and the loaf inside grows with it (`doorstep` in World.tsx)"
+ ],
+ "own": [
+  "the lit shelves that become ovens",
+  "the words on the table beside the loaf",
+  "dawn that reaches the lantern",
+  "the bottle lid that opens onto the loaf"
+ ],
+ "assumed": [
+  "Sorrel, 42 Alder Rd, its people, the ovens and the bikes are invented",
+  "The person was asleep: the direction was picked by the lead agent from the boards, not by an owner",
+  "The times, weights and loaf counts are made up",
+  "Nobody has heard the sound"
+ ]
+}

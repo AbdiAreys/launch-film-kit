@@ -25,6 +25,7 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 | [Noonward](#noonward) | A calendar that moves the week's meetings before noon. | motion | low-sun | app |
 | [Quittance](#quittance) | an accounting app that matches every payment that comes in to the invoice it pays (invented) | motion | engraved | app |
 | [Setdown](#setdown) | A mat for a repairer's bench that draws round every part set down on it, invented | practical | nap | thing |
+| [Sorrel](#sorrel) | A bakery that bakes for a household's week and brings the bread before seven. | practical | in-place | thing |
 | [Teasel](#teasel) | A service that goes through a firm's payments overnight and finds the one that is wrong. | motion | nap | service |
 
 ## Churr
@@ -254,6 +255,22 @@ A mat for a repairer's bench that draws round every part set down on it, invente
 - Let the words be made the way the product makes its own marks: this mat draws outlines, so it draws each letter and then fills it (Print in Mat.tsx, frames 31 to 60)
 
 **Its own, never yours:** the bench mat that draws round things; the pocket watch, its nineteen parts and how they are laid out; the sentence with one screw left, and the mat that turns dark round it; the name Setdown, the pale paper on a dark blue bench.
+
+## Sorrel
+
+![Six moments of Sorrel](media/examples/sorrel.jpg)
+
+A bakery that bakes for a household's week and brings the bread before seven. **practical**, taste [in-place](tastes/in-place.md), 20 seconds. [Watch it](media/examples/sorrel.mp4). [Source](../films/sorrel).
+
+**Take from it**
+
+- The screen's layout comes out of the first photograph: three lit shelves swing square and are the three ovens (`BAY` in product.tsx)
+- Words stand on what is in the picture: a shelf's edge, a bare table, a door, a pale wall. Each has its own four corners in product.tsx
+- One press changes a number, a day, a loaf, a weight and a bar, and nothing else on the screen moves
+- The film leaves the screen through the photograph of what was ordered
+- The last join is a lid that opens: the opening starts at the lid's own size and place, and the loaf inside grows with it (`doorstep` in World.tsx)
+
+**Its own, never yours:** the lit shelves that become ovens; the words on the table beside the loaf; dawn that reaches the lantern; the bottle lid that opens onto the loaf.
 
 ## Teasel
 

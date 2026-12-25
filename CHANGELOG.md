@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `npm run inspect` is the one way to look at a video. Gemini Helium watches all of it first and writes a timed shot list with two or three moments to look at, `board` puts the whole arc on two sheets at most, and `zoom` shows one flagged moment in twenty frames at most. A hook stops ffmpeg commands that turn a video into pictures.
 - `npm run photos -- tidy <film>` puts the pictures the film does not use aside and writes its credits again.
+- [Sorrel](films/sorrel), an example made of photographs, for an invented bakery whose shelves turn into its app.
 - [Halyard](films/halyard/README.md), an example film for an invented app that finds a sailing boat its crew: one camera, no cut, and the water carries the words, the wakes and the screen.
 - `npm run check` names the stretches in which `timing.ts` starts nothing new, before anything is drawn.
 - `npm run sound` ends with the arc of the mix and fails a score that never builds.

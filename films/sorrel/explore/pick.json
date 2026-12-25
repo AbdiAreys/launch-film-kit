@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-25T15:23:00.439Z",
+  "picked": "A",
+  "name": "Before Seven",
+  "by": "agent",
+  "words": "Picked by the lead agent, not by the owner, who was asleep and had said to go on alone: the shelves become the ovens",
+  "move": 120,
+  "rejected": [
+    {
+      "id": "B",
+      "name": "Night Shift",
+      "idea": "On a soot-black hearth, one dead-center circle turns cleanly from a real scored sourdough boule to a cast-iron oven dial to a spinning bicycle wheel while a sharp machine reading line scans your household's week directly across the crust."
+    },
+    {
+      "id": "C",
+      "name": "The Route",
+      "idea": "One thick 64 px crust-red line IS both your household's weekly bread weight and the 04:40 bicycle route — bending smoothly without shrinking when Thursday's guests are dragged in, carrying the words right along its spine, and diving straight into itself to arrive on the doorstep at seven."
+    }
+  ]
+}
