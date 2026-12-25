@@ -1,4 +1,4 @@
-// Steam over the tea: the one thing that moves while somebody reads. Three threads of soft puffs that rise towards the camera, so they grow and
+// Steam over the tea, which nobody saw while the phone was on. Three threads of soft puffs that rise towards the camera, so they grow and
 // thin out, and the shadow they throw away from the lamp, over the cloth and the corner of the page.
 import {rand} from '../../src/engine/motion.ts';
 import {CUP} from './place.ts';
@@ -17,8 +17,8 @@ const puff = (ink: string) => {
 let inks: HTMLCanvasElement[] | undefined;
 
 const THREADS = 3;
-const PUFFS = 46;
-const LIFE = 150; // frames from the tea until it is gone
+const PUFFS = 64;
+const LIFE = 130; // frames from the tea until it is gone
 
 export const drawSteam = (g: Pen, f: number, much: number) => {
   inks ??= [puff('10,14,40'), puff('255,250,240')];
@@ -28,16 +28,17 @@ export const drawSteam = (g: Pen, f: number, much: number) => {
       for (let i = 0; i < PUFFS; i++) {
         const age = (((f + (i * LIFE) / PUFFS) % LIFE) + LIFE) % LIFE / LIFE;
         const born = (f - age * LIFE) / 30; // what the air did when it left the cup, in seconds
-        const curl = Math.sin(born * 1.5 + t * 2.1 + 3 * age) * 34 * age + Math.sin(born * 3.1 + t * 4.4 - 5 * age) * 13 * age;
+        const curl = Math.sin(born * 0.8 + t * 2.1 + 3 * age) * 58 * age + Math.sin(born * 1.3 + t * 4.4 - 3 * age) * 18 * age;
         const start = 34 * (rand(t + 640) - 0.5);
-        const x = CUP.x + start + 46 * (t - 1) * (0.35 + 0.5 * age) + curl + 26 * age;
-        const y = CUP.y + 8 + 150 * age + curl * 0.35;
-        const size = 26 + 74 * age;
+        const x = CUP.x + start + 46 * (t - 1) * (0.35 + 0.5 * age) + curl + 70 * age;
+        const y = CUP.y + 8 + 190 * age + curl * 0.35;
+        const size = 22 + 66 * age;
         const thick = Math.sin(Math.PI * Math.min(1, age * 4) / 2) * (1 - age) ** 1.4;
         // higher steam throws its shadow further
-        const off = light ? 0 : 40 + 190 * age;
-        g.globalAlpha = before * much * thick * (light ? 0.085 : 0.05);
-        g.drawImage(inks[light], x + off * 1.05 - size / 2, y + off * 0.62 - size / 2, size, size);
+        const off = light ? 0 : 46 + 210 * age;
+        const wind = light ? 0 : 0.9 * curl; // the shadow of a curl lies on its side
+        g.globalAlpha = before * much * thick * (light ? 0.13 : 0.1);
+        g.drawImage(inks[light], x + off * 1.05 + 0.5 * wind - size / 2, y + off * 0.62 - 0.9 * wind - size / 2, size, size);
       }
     }
   }

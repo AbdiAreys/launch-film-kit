@@ -30,7 +30,7 @@ export const drawApp = (g: Pen, {heights, cap, minutes, held, done}: State) => {
   const wide = g.measureText(String(decibels(peak))).width;
   g.letterSpacing = '0px';
   say('dB', L + wide + 14, 402, 44, 450);
-  say('at its loudest', L, 452, 29, 450, C.soft);
+  say('at its loudest', L, 454, 33, 450, C.soft);
 
   // the section
   const x = (i: number) => lerp(L, R, i / (heights.length - 1));
@@ -60,7 +60,7 @@ export const drawApp = (g: Pen, {heights, cap, minutes, held, done}: State) => {
   g.fillRect(GRIP - 11, y + 3, 22, 2.5);
 
   say(`${minutes} min`, L, 896, 52, 520);
-  say(done ? `${minutes - 11} minutes longer` : 'Pull the line down.', L, 940, 27, 450, C.soft);
+  say(done ? `${minutes - 11} minutes longer` : 'Pull the line down.', L, 943, 33, 450, C.soft);
 };
 
 /** A pointer with its tip at 0, 0. */

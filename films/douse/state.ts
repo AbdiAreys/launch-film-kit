@@ -2,7 +2,7 @@
 import {type View, visits} from '../../src/engine/place.ts';
 import {clamp01, ease, keyed, lerp, ramp} from '../../src/engine/motion.ts';
 import type {Bend} from './bend.ts';
-import {LID, PHONE, SEE} from './place.ts';
+import {LEFT, LID, PHONE, SEE, TYPE} from './place.ts';
 import {BUZZES, SHUT, T} from './timing.ts';
 
 const [read, pull, quiet, turn] = [T.read, T.pull, T.quiet, T.turn];
@@ -68,3 +68,17 @@ export const moments = (f: number) => {
 export const slowTable = (f: number) => f >= pull.from + pull.events.leave && f < SHUT - 16 && !BUZZES.some((b) => f >= b && f < b + 12);
 /** how much of the steam over the tea one sees: it was there all the time, and nobody looked */
 export const steamAt = (f: number) => ramp(f, SHUT + 14, SHUT + 60, ease.sway);
+/** Where somebody is reading now, and how much. It has weight, as the phone had: the line gives a little under it. Two lines, and then the page is turned. */
+export const gazeAt = (f: number) => {
+  const [from, to] = [quiet.from + quiet.events.read - 2, turn.from];
+  const each = (to - from) / 2;
+  const i = Math.min(1, Math.max(0, Math.floor((f - from) / each)));
+  const along = (f - from - i * each) / each; // over the line, and quickly back to the next one
+  const next = i ? 0 : ramp(along, 0.84, 1, ease.inOut);
+  const wide = 356;
+  return {
+    x: LEFT + wide * (next ? lerp(0.97, 0.04, next) : lerp(0.04, 0.97, clamp01(along / 0.84))),
+    y: TYPE.first - 6 + TYPE.line * (i + next),
+    much: ramp(f, from - 4, from + 8, ease.sway) * (1 - ramp(f, to - 9, to - 1, ease.sway)),
+  };
+};
