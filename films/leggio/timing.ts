@@ -15,7 +15,7 @@ const shots = {
   // the same pencil line runs through every other part, nearest first, and each one folds
   all: {from: at(4), to: at(5), events: {spread: 6, done: 57}, join: carry('the gap closes and the pencil line goes on into the parts under it')},
   // the parts are in the order somebody opened them; they slide into the order of a score, and ours goes furthest
-  score: {from: at(5), to: at(6, 1), events: {lift: 4, ride: 10, land: 48, bars: 48}, join: carry('the first violins are picked up out of the list, and the camera rides with them')},
+  score: {from: at(5), to: at(6, 1), events: {lift: 4, ride: 10, land: 60, bars: 60}, join: carry('the first violins are picked up out of the list, and the camera rides with them')},
   // each part leaves the score for the stands of the people who play it
   stage: {from: at(6, 1), to: at(8), events: {deal: 3, landed: 42, line: 50}, join: carry('the rows of the score are the sheets that fly to the stands')},
   // the calm picture ends: 29 pages, one turn, and the camera goes down to the first desk

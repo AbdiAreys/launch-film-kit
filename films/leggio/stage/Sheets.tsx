@@ -9,8 +9,8 @@ import {End} from './End';
 // A row of the score on its way to a stand, and the open sheet it is once it lies there. It is one drawing at every size: the strip shows
 // the first line of the sheet, and as it gets smaller the lines under that one come into it.
 
-const Card: React.FC<{seat: Seat; i: number; f: number; tied: number}> = ({seat, i, f, tied}) => {
-  const at = flight(f, seat, i);
+const Card: React.FC<{seat: Seat; f: number; tied: number}> = ({seat, f, tied}) => {
+  const at = flight(f, seat);
   const up = Math.sin(Math.PI * at.t);
   return (
     <div style={{position: 'absolute', left: at.x - at.w / 2, top: at.y - at.h / 2, width: at.w, height: at.h, overflow: 'hidden', background: C.paper, transform: `rotate(${at.turn}deg)`, boxShadow: up > 0.01 ? `${5 * up}px ${13 * up}px ${14 * up}px rgba(70, 38, 6, ${0.3 * up})` : undefined}}>
@@ -37,8 +37,8 @@ const Next: React.FC<{seat: Seat; side: 'left' | 'right'; f: number}> = ({seat, 
     ? <Small by={(2 * LEAF.w) / 1920} shift={side === 'left' ? 0 : -LEAF.w}><End f={f} /></Small>
     : <Small by={LEAF.w / SHEET.w}><Page part={seat.part} /></Small>;
 
-const Spread: React.FC<{seat: Seat; i: number; f: number}> = ({seat, i, f}) => {
-  const {open} = flight(f, seat, i);
+const Spread: React.FC<{seat: Seat; f: number}> = ({seat, f}) => {
+  const {open} = flight(f, seat);
   if (open <= 0) return null;
   const k = turning(f, seat);
   const c = Math.cos(Math.PI * k);
@@ -60,8 +60,8 @@ export const Sheets: React.FC<{f: number; tied: number}> = ({f, tied}) => {
   const near = (s: Seat) => c.z < 1.01 || Math.hypot(s.x - c.x, s.y - c.y) < 1102 / c.z + 80;
   return (
     <>
-      {[...SEATS.keys()].reverse().map((i) => (near(SEATS[i]) ? <Card key={i} seat={SEATS[i]} i={i} f={f} tied={tied} /> : null))}
-      {SEATS.map((s, i) => (near(s) ? <Spread key={i} seat={s} i={i} f={f} /> : null))}
+      {[...SEATS.keys()].reverse().map((i) => (near(SEATS[i]) ? <Card key={i} seat={SEATS[i]} f={f} tied={tied} /> : null))}
+      {SEATS.map((s, i) => (near(s) ? <Spread key={i} seat={s} f={f} /> : null))}
     </>
   );
 };

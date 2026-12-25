@@ -16,13 +16,13 @@ export const FIRST_X = 500; // bar 47 begins
 export const CUT_X = FIRST_X + CUT.from * BAR_W;
 export const CUT_W = CUT.bars * BAR_W;
 export const TAIL_BARS = PARTS[0].bars.length - CUT.from - CUT.bars;
-const GAP = 170;
+const GAP = 150;
 
 /** How far the pencil and the fold have got in one part. Ours is first; the others follow from the top of the list down. */
 export const change = (f: number, part: number) => {
   if (part === VIOLINS) return {strike: lerp(0.6, 1, ramp(f, AT.cut.strike, AT.cut.land, ease.arrive)), open: 1 - ramp(f, AT.one.fold, AT.one.shut, ease.inOut), lit: 1};
-  const s = AT.all.spread + Math.min(OPENED.indexOf(part) - 1, 6) * 3.5;
-  const done = ramp(f, s + 9, s + 25, ease.inOut);
+  const s = AT.all.spread + Math.min(OPENED.indexOf(part) - 1, 4) * 6;
+  const done = ramp(f, s + 9, s + 27, ease.inOut);
   return {strike: ramp(f, s, s + 10, ease.sway), open: 1 - done, lit: done};
 };
 
@@ -34,7 +34,7 @@ export const rowAt = (f: number, part: number) => {
   const from = OPENED.indexOf(part);
   if (part === VIOLINS) return {y: ROW * lerp(from, part, ramp(f, AT.score.ride, AT.score.land, ease.inOut)), lift: ramp(f, AT.score.lift, AT.score.lift + 6) * (1 - ramp(f, AT.score.land - 6, AT.score.land + 1, ease.inOut))};
   const s = AT.score.lift + (part % 6) * 1.5;
-  return {y: ROW * lerp(from, part, ramp(f, s, s + 30, ease.inOut)) + (from > 0 ? gap(f) : 0), lift: 0};
+  return {y: ROW * lerp(from, part, ramp(f, s, s + 44, ease.inOut)) + (from > 0 ? gap(f) : 0), lift: 0};
 };
 
 /** Instruments of one kind share their bar lines. */
@@ -50,7 +50,8 @@ export const BOARD = 46;
 export const LEAF = {w: 62, h: 84};
 /** One leaf in the pixels of the list: the first line on it is the row it was. */
 export const SHEET = {w: 760, h: (760 * LEAF.h) / LEAF.w};
-export const PODIUM = {x: 960, y: STAGE_Y + 84};
+/** The orchestra is not in the middle: it runs out of the frame on the right and below, and the floor on the left is free for the words. */
+export const PODIUM = {x: 1290, y: STAGE_Y + 204};
 
 export type Seat = {part: number; desk: number; x: number; y: number; turn: number; chairs: number; rank: number};
 const WIDE = 1.27;
@@ -71,9 +72,10 @@ export const SEATS: Seat[] = PLAN.map(([name, desk, rank, deg]) => {
 });
 export const OURS = SEATS[0];
 
-/** A row leaves the score, gets smaller and lands on its stand; the other half of the sheet opens there. */
-export const flight = (f: number, seat: Seat, i: number) => {
-  const go = AT.stage.deal + seat.rank * 2.5 + (i % 4) * 0.8;
+/** A row leaves the score, the bottom one first, so that the stage comes out from under them. It gets smaller, turns late, and lands on its stand;
+ * the other half of the sheet opens there. */
+export const flight = (f: number, seat: Seat) => {
+  const go = AT.stage.deal + (PARTS.length - 1 - seat.part) * 0.6 + seat.desk * 0.8;
   const t = ramp(f, go, go + 23, ease.inOut);
   const size = (a: number, b: number) => a * (b / a) ** t;
   const w = size(1920, LEAF.w);
@@ -86,7 +88,7 @@ export const flight = (f: number, seat: Seat, i: number) => {
     scale: size(1, LEAF.w / SHEET.w),
     x: lerp(960, seat.x - (LEAF.w / 2) * Math.cos(r), u),
     y: lerp((seat.part + 0.5) * ROW, seat.y - (LEAF.w / 2) * Math.sin(r), u),
-    turn: seat.turn * t,
+    turn: seat.turn * t ** 1.7,
     open: ramp(f, go + 18, go + 27, ease.inOut),
   };
 };
@@ -96,19 +98,26 @@ export const turning = (f: number, seat: Seat) => ramp(f, AT.turn.page + seat.ra
 
 // ---- the camera ----
 const PENCIL: View = {x: 1420, y: 100, z: 3.6};
-const LIST: View = {x: 960, y: 410, z: 1};
+/** Close enough to read, so the strips run out of the frame. Its lower edge falls between two of them, with the gap open and shut. */
+const LIST: View = {x: 960 / 1.35, y: 245, z: 1.35};
 const STAGE: View = {x: 960, y: STAGE_Y + 540, z: 1};
 /** The last card is one open sheet, and the frame is just inside its edges. */
 const PAGE: View = {x: OURS.x, y: OURS.y, z: 1932 / (2 * LEAF.w)};
 
+/** Down the list beside the strip we follow, a little further back all the way, with the left edge of the paper on the left edge of the frame. */
+const ride = (t: number): View => {
+  const z = LIST.z * (STAGE.z / LIST.z) ** t;
+  return {x: 960 / z, y: lerp(LIST.y, STAGE.y, t), z};
+};
+
 export const camera = (f: number): View & {roll: number} => {
-  const v = visits(f, PENCIL, [
+  const down = ramp(f, AT.score.ride, AT.score.land + 2, ease.inOut);
+  const dive = ramp(f, AT.turn.dive, AT.name.sing[0], ease.inOut);
+  const v = down > 0 ? ride(down) : visits(f, PENCIL, [
     [AT.cut.strike, AT.cut.land, {...PENCIL, x: 1640}, ease.arrive],
     [AT.cut.pull, AT.cut.pull + 24, LIST],
-    [AT.score.ride, AT.score.land + 2, STAGE, ease.inOut],
   ]);
-  const t = ramp(f, AT.turn.dive, AT.name.sing[0], ease.inOut);
-  return {...(t > 0 ? between(v, PAGE, t) : v), roll: -OURS.turn * clamp01(t)};
+  return {...(dive > 0 ? between(v, PAGE, dive) : v), roll: -OURS.turn * clamp01(dive)};
 };
 
 /** The stretches that move fast enough to blur. */

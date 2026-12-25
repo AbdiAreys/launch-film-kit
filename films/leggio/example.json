@@ -8,9 +8,9 @@
   "learn": [
     "Build the interface out of the thing it is about, with no window round it, and it can act: one strip of paper is written on, folded, sorted and carried to a music stand as the same drawing (ui/Row.tsx and stage/Sheets.tsx, frames 0 to 357)",
     "Show an edit as what it does to the material: eight bars are not deleted, they fold up until the bars on both sides meet (the panels in ui/Row.tsx, frames 98 to 120)",
-    "Follow one row. It is changed first, picked up first, goes furthest and lands last, and the camera rides with it (rowAt and camera in plan.ts, frames 244 to 290)",
+    "Follow one row. It is changed first, picked up first, goes furthest and lands last, and the camera rides with it (rowAt and camera in plan.ts, frames 244 to 302)",
     "Give one colour one meaning and let the film end without it: red is the cut, and after the last part has it the only red left is the pencil, put down (theme.ts, frames 0 to 240, then 360 to 440)",
-    "Change the ground once, for the calm picture two thirds in: white paper leaves and a maple stage is under it, with 45 empty chairs instead of people (stage/Floor.tsx, frames 318 to 420)"
+    "Change the ground once, for the calm picture two thirds in: white paper leaves and a maple stage is under it, with empty chairs instead of people. It runs out of the frame on one side and leaves the other to four words (PODIUM in plan.ts, frames 318 to 420)"
   ],
   "own": [
     "the parts of an orchestra as an interface, and the stage they fly to",

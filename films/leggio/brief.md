@@ -8,9 +8,9 @@ An example for the shelf, made for an invented product. Nobody was asked how it 
 **Music:** acoustic
 **Brand colours:** paper white #FFFFFF and its ink #141B2D; one red pencil #E2231A, only ever the cut; the maple of a stage floor #EDB25E
 **Brand typeface:** none yet
-**Type range:** one face at one weight, 530. Size and ink say the rest: what a part is called, who plays it, what the bar is. The conductor writes one word by hand
+**Type range:** one face at one weight, 530. Size and ink say the rest: what the film says, what a part is called, which bar this is. The conductor writes one word by hand
 **Brand kit:** a strip of paper with a stave on it, the red pencil, the fold, the open sheet on its stand
-**Key picture:** an empty stage from straight above, 45 chairs, 29 open sheets, and the red pencil put down
+**Key picture:** an empty stage from straight above, an open sheet on every stand, and the red pencil put down. The orchestra runs out of the frame on the right; the floor on the left has the words
 **Only ours:** a cut that is folded out of the paper, in every part at once
 **Code on screen:** no
 

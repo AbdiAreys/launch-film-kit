@@ -9,8 +9,6 @@ export const CUT = {from: 1, bars: 8};
 export type Clef = 'treble' | 'alto' | 'bass';
 export type Part = {
   name: string;
-  /** who sits at the first desk */
-  player: string;
   players: number;
   /** pages on stands: a string player shares one with a neighbour */
   stands: number;
@@ -58,28 +56,28 @@ const withTune = (bars: string[]) => bars.map((b, i) => (i >= 13 && i <= 16 ? TU
 
 const Bb = {sharps: 3, up: [1, 2] as [number, number]};
 const F = {sharps: 2, up: [4, 7] as [number, number]};
-const part = (name: string, player: string, players: number, stands: number, clef: Clef, range: Part['range'], bars: string[], own: {sharps?: number; up?: [number, number]} = {}): Part => ({name, player, players, stands, clef, range, bars, sharps: 1, ...own});
+const part = (name: string, players: number, stands: number, clef: Clef, range: Part['range'], bars: string[], own: {sharps?: number; up?: [number, number]} = {}): Part => ({name, players, stands, clef, range, bars, sharps: 1, ...own});
 
 /** In score order. 45 players at 29 stands. */
 export const PARTS: Part[] = [
-  part('Flute 1', 'Hana Sato', 1, 1, 'treble', ['C5', 'G5', 'B5'], turns(['c/8 b/8', './16'], ['b/4 c/4 a/8', 'c/8 b/8'])),
-  part('Flute 2', 'Greta Lund', 1, 1, 'treble', ['A4', 'D5', 'G5'], turns(['./16', 'a/8 c/8'], ['a/8 c/8', 'a/16'])),
-  part('Oboe 1', 'Luc Perrin', 1, 1, 'treble', ['A4', 'D5', 'A5'], withTune(turns(['c/4 b/4 a/8', 'a/16'], ['b/8 c/8', './16']))),
-  part('Oboe 2', 'Ana Vidal', 1, 1, 'treble', ['D4', 'B4', 'D5'], turns(['a/16', './16'], ['./16', 'b/8 a/8'])),
-  part('Clarinet 1', 'Jonas Beck', 1, 1, 'treble', ['G4', 'B4', 'G5'], turns(['a/2 b/2 c/4 a/2 b/2 c/4'], ['a/2 b/2 c/4 b/8', 'c/2 b/2 a/4 c/8']), Bb),
-  part('Clarinet 2', 'Mei Tan', 1, 1, 'treble', ['D4', 'G4', 'D5'], turns(['c/8 b/8'], ['a/2 c/2 b/4 a/2 c/2 b/4', 'a/8 b/8']), Bb),
-  part('Bassoon 1', 'Omar Said', 1, 1, 'bass', ['E3', 'G3', 'E4'], turns(['a/4 ./4 c/4 ./4'], ['a/8 c/8', 'c/16'])),
-  part('Bassoon 2', 'Eva Novak', 1, 1, 'bass', ['G2', 'C3', 'G3'], turns(['a/8 a/8'], ['a/4 ./4 a/4 ./4', 'a/16'])),
-  part('Horn 1', 'Carl Ekman', 1, 1, 'treble', ['G3', 'C4', 'G4'], turns(['c/16', 'b/16'], ['c/8 b/8', 'c/16']), F),
-  part('Horn 2', 'Rosa Bianchi', 1, 1, 'treble', ['D3', 'G3', 'D4'], turns(['a/16'], ['a/8 a/8', 'a/16']), F),
-  part('Trumpet 1', 'Dov Levin', 1, 1, 'treble', ['D4', 'G4', 'D5'], turns(['./16', './8 c/4 c/4'], ['./8 c/4 c/4', 'c/16'])),
-  part('Trumpet 2', 'Kate Moran', 1, 1, 'treble', ['C4', 'D4', 'B4'], turns(['./16'], ['./8 a/4 a/4', './16'])),
-  part('Timpani', 'Ivo Petrov', 1, 1, 'bass', ['G2', 'D3', 'D3'], ['D3/4 ./4 ./8', ...Array<string>(8).fill('./16'), 'G2/4 ./4 D3/4 ./4', './16', './8 D3/4 D3/4', './16', './16', 'G2/4 ./4 D3/4 ./4', './8 D3/4 D3/4', 'G2/16', './16', 'D3/4 ./4 D3/4 ./4', 'G2/4 ./4 ./8'], {sharps: 0}),
-  part('Violin I', 'Ilse Marten', 10, 5, 'treble', ['G3', 'D5', 'B5'], TUNE),
-  part('Violin II', 'Tomasz Wilk', 8, 4, 'treble', ['F#4', 'B4', 'E5'], turns(['b/2 c/2 b/2 c/2 a/4 c/4', 'a/4 b/4 c/8'], ['b/2 a/2 b/4 c/2 b/2 a/4', 'c/8 b/8'])),
-  part('Viola', 'Noor Haddad', 6, 3, 'alto', ['D3', 'G3', 'D4'], turns(['./4 b/4 ./4 c/4'], ['./4 c/4 ./4 b/4', './4 b/4 ./4 b/4'])),
-  part('Cello', 'Bram Oosting', 6, 3, 'bass', ['E2', 'C3', 'G3'], turns(['a/8 c/8', 'a/4 b/4 c/8'], ['a/4 c/4 b/8', 'a/8 c/8'])),
-  part('Double bass', 'Paula Reis', 2, 1, 'bass', ['E2', 'G2', 'E3'], turns(['a/4 ./4 c/4 ./4'], ['a/4 ./4 c/4 ./4', 'a/8 ./8'])),
+  part('Flute 1', 1, 1, 'treble', ['C5', 'G5', 'B5'], turns(['c/8 b/8', './16'], ['b/4 c/4 a/8', 'c/8 b/8'])),
+  part('Flute 2', 1, 1, 'treble', ['A4', 'D5', 'G5'], turns(['./16', 'a/8 c/8'], ['a/8 c/8', 'a/16'])),
+  part('Oboe 1', 1, 1, 'treble', ['A4', 'D5', 'A5'], withTune(turns(['c/4 b/4 a/8', 'a/16'], ['b/8 c/8', './16']))),
+  part('Oboe 2', 1, 1, 'treble', ['D4', 'B4', 'D5'], turns(['a/16', './16'], ['./16', 'b/8 a/8'])),
+  part('Clarinet 1', 1, 1, 'treble', ['G4', 'B4', 'G5'], turns(['a/2 b/2 c/4 a/2 b/2 c/4'], ['a/2 b/2 c/4 b/8', 'c/2 b/2 a/4 c/8']), Bb),
+  part('Clarinet 2', 1, 1, 'treble', ['D4', 'G4', 'D5'], turns(['c/8 b/8'], ['a/2 c/2 b/4 a/2 c/2 b/4', 'a/8 b/8']), Bb),
+  part('Bassoon 1', 1, 1, 'bass', ['E3', 'G3', 'E4'], turns(['a/4 ./4 c/4 ./4'], ['a/8 c/8', 'c/16'])),
+  part('Bassoon 2', 1, 1, 'bass', ['G2', 'C3', 'G3'], turns(['a/8 a/8'], ['a/4 ./4 a/4 ./4', 'a/16'])),
+  part('Horn 1', 1, 1, 'treble', ['G3', 'C4', 'G4'], turns(['c/16', 'b/16'], ['c/8 b/8', 'c/16']), F),
+  part('Horn 2', 1, 1, 'treble', ['D3', 'G3', 'D4'], turns(['a/16'], ['a/8 a/8', 'a/16']), F),
+  part('Trumpet 1', 1, 1, 'treble', ['D4', 'G4', 'D5'], turns(['./16', './8 c/4 c/4'], ['./8 c/4 c/4', 'c/16'])),
+  part('Trumpet 2', 1, 1, 'treble', ['C4', 'D4', 'B4'], turns(['./16'], ['./8 a/4 a/4', './16'])),
+  part('Timpani', 1, 1, 'bass', ['G2', 'D3', 'D3'], ['D3/4 ./4 ./8', ...Array<string>(8).fill('./16'), 'G2/4 ./4 D3/4 ./4', './16', './8 D3/4 D3/4', './16', './16', 'G2/4 ./4 D3/4 ./4', './8 D3/4 D3/4', 'G2/16', './16', 'D3/4 ./4 D3/4 ./4', 'G2/4 ./4 ./8'], {sharps: 0}),
+  part('Violin I', 10, 5, 'treble', ['G3', 'D5', 'B5'], TUNE),
+  part('Violin II', 8, 4, 'treble', ['F#4', 'B4', 'E5'], turns(['b/2 c/2 b/2 c/2 a/4 c/4', 'a/4 b/4 c/8'], ['b/2 a/2 b/4 c/2 b/2 a/4', 'c/8 b/8'])),
+  part('Viola', 6, 3, 'alto', ['D3', 'G3', 'D4'], turns(['./4 b/4 ./4 c/4'], ['./4 c/4 ./4 b/4', './4 b/4 ./4 b/4'])),
+  part('Cello', 6, 3, 'bass', ['E2', 'C3', 'G3'], turns(['a/8 c/8', 'a/4 b/4 c/8'], ['a/4 c/4 b/8', 'a/8 c/8'])),
+  part('Double bass', 2, 1, 'bass', ['E2', 'G2', 'E3'], turns(['a/4 ./4 c/4 ./4'], ['a/4 ./4 c/4 ./4', 'a/8 ./8'])),
 ];
 export const VIOLINS = PARTS.findIndex((p) => p.name === 'Violin I');
 

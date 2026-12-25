@@ -60,7 +60,7 @@
   {
    "on": "stage.deal",
    "play": "leave",
-   "level": -30,
+   "level": -40,
    "class": "secondary",
    "room": -11
   },

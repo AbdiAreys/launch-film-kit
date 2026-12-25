@@ -28,12 +28,12 @@ const List: React.FC<{f: number}> = ({f}) => {
         const {y, lift} = rowAt(f, part);
         return (
           <React.Fragment key={part}>
-            {part === VIOLINS && room > 1 ? <Planted f={f} text="Thirty-five players don’t know yet." style={say(84)} x={57} y={ROW + room - 1} at={one.line} leave={one.leave} /> : null}
+            {part === VIOLINS && room > 1 ? <Planted f={f} text="Thirty-five players don’t know yet." style={say(78)} x={57} y={ROW + room - 1} at={one.line} leave={one.leave} /> : null}
             {y > bottom || y + ROW + 20 < top ? null : <Row part={part} y={y} lift={lift} tied={tied} word={part === VIOLINS ? word : 0} {...change(f, part)} />}
           </React.Fragment>
         );
       })}
-      {f < one.fold ? <Planted f={f} text="The conductor cut eight bars." style={say(22)} x={1398} y={ROW - 3} at={cut.line} leave={cut.leave} /> : null}
+      {f < one.fold ? <Planted f={f} text="The conductor cut eight bars." style={say(26)} x={1398} y={ROW - 3} at={cut.line} leave={cut.leave} /> : null}
     </>
   );
 };
@@ -41,7 +41,7 @@ const List: React.FC<{f: number}> = ({f}) => {
 const Stage: React.FC<{f: number}> = ({f}) => (
   <>
     <Floor />
-    <Planted f={f} text="Now they all do." style={say(72)} x={62} y={STAGE_Y + 3 * BOARD} at={AT.stage.line} />
+    <Planted f={f} text="Now they all do." style={say(118)} x={110} y={STAGE_Y + 4 * BOARD} at={AT.stage.line} />
     <Score />
     <PencilDown />
     <Sheets f={f} tied={1} />

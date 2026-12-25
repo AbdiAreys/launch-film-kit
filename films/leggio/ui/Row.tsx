@@ -1,6 +1,6 @@
 import React from 'react';
 import {interpolateColors} from 'remotion';
-import {clamp01} from '../../../src/engine/motion';
+import {clamp01, lerp} from '../../../src/engine/motion';
 import {CUT, FIRST_BAR, PARTS, VIOLINS} from '../music/parts';
 import {Inked} from '../music/Plates';
 import {BAR_W, CUT_W, CUT_X, FIRST_X, joined, LABEL_X, ROW, STAVE, TAIL_BARS} from '../plan';
@@ -10,10 +10,10 @@ import {Pencil} from './Pencil';
 // One part, and the whole interface: there is no window and no table round it. A row is a strip of the paper it stands for, so it can be
 // written on, folded, pushed aside, tied to its neighbours and in the end carried off to a music stand, all as the same drawing.
 
-const Text: React.FC<{x: number; y: number; size: number; color?: string; weight?: number; anchor?: 'start' | 'middle'; children: React.ReactNode}> = ({x, y, size, color = C.ink, weight = 530, anchor = 'start', children}) => (
-  <text x={x} y={y} fontFamily={SAY} fontSize={size} fontWeight={weight} letterSpacing={TRACK * size} textAnchor={anchor} fill={color}>{children}</text>
+const Text: React.FC<{x: number; y: number; size: number; color?: string; anchor?: 'start' | 'middle' | 'end'; children: React.ReactNode}> = ({x, y, size, color = C.ink, anchor = 'start', children}) => (
+  <text x={x} y={y} fontFamily={SAY} fontSize={size} fontWeight={530} letterSpacing={TRACK * size} textAnchor={anchor} fill={color}>{children}</text>
 );
-const BarNumber: React.FC<{x: number; bar: number}> = ({x, bar}) => <Text x={x} y={STAVE.y - 11} size={17} color={C.quiet} anchor="middle">{FIRST_BAR + bar}</Text>;
+const BarNumber: React.FC<{x: number; bar: number; size?: number; anchor?: 'middle' | 'end'}> = ({x, bar, size = 17, anchor = 'middle'}) => (size < 1 ? null : <Text x={x} y={STAVE.y - 12} size={size} color={C.quiet} anchor={anchor}>{FIRST_BAR + bar}</Text>);
 
 export type RowState = {
   part: number;
@@ -33,13 +33,15 @@ export type RowState = {
 
 /** Everything on the strip, in its own pixels, for an <svg>. */
 export const RowInk: React.FC<RowState> = ({part, strike, open, lit, tied = 0, word = 0, wide = Infinity}) => {
-  const p = PARTS[part];
   const paper = interpolateColors(clamp01(lit), [0, 1], [C.waiting, C.paper]);
   const tall = ROW - 2 * (1 - tied);
   const tail = CUT_X + CUT_W * open;
   const ties = joined(part);
+  const ours = part === VIOLINS;
+  // the two bars that meet say so: their numbers grow as the paper closes, and no other bar has one
+  const number = lerp(ours ? 17 : 0, 34, 1 - open);
   // the paper folds like a fan: each bar is a panel that turns away from us, one leaning left, the next leaning right
-  const lean = 15 * Math.sqrt(Math.max(0, 1 - open * open));
+  const lean = 20 * Math.sqrt(Math.max(0, 1 - open * open));
   const up = ties.above ? STAVE.y * tied : 0;
   const down = ties.below ? (ROW - STAVE.y - STAVE.h) * tied : 0;
   const Tie = (x: number, wide = 1.8) => <rect key={x} x={x - wide / 2} y={STAVE.y - up} width={wide} height={STAVE.h + up + down} fill={C.ink} />;
@@ -47,13 +49,11 @@ export const RowInk: React.FC<RowState> = ({part, strike, open, lit, tied = 0, w
     <>
       <rect x={-40} width={CUT_X + 40} height={tall} fill={paper} />
       <rect x={tail} width={TAIL_BARS * BAR_W + 700} height={tall} fill={paper} />
-      <Text x={LABEL_X} y={77} size={38}>{p.name}</Text>
-      <Text x={LABEL_X} y={110} size={25} color={C.quiet}>{p.player}{p.players > 1 ? ` + ${p.players - 1}` : ''}</Text>
+      <Text x={LABEL_X} y={90} size={46}>{PARTS[part].name}</Text>
       <Inked of={`head-${part}`} x={STAVE.x} y={STAVE.y} />
       {Tie(STAVE.x)}
-      <BarNumber x={FIRST_X} bar={0} />
+      <BarNumber x={FIRST_X} bar={0} size={number} />
       <Inked of={`tail-${part}`} x={tail} y={STAVE.y} />
-      {Array.from({length: TAIL_BARS}, (_, i) => (tail + i * BAR_W < wide ? <BarNumber key={i} x={tail + i * BAR_W} bar={CUT.from + CUT.bars + i} /> : null))}
       {tied > 0 ? [CUT_X, ...Array.from({length: TAIL_BARS}, (_, i) => tail + (i + 1) * BAR_W)].filter((x) => x < wide).map((x) => Tie(x)) : null}
       {open > 0.002
         ? Array.from({length: CUT.bars}, (_, i) => {
@@ -63,23 +63,24 @@ export const RowInk: React.FC<RowState> = ({part, strike, open, lit, tied = 0, w
                 <rect width={BAR_W + 0.4} height={tall} fill={paper} />
                 {away ? null : <rect width={BAR_W + 0.4} height={tall} fill={C.crease} opacity={Math.min(1, (1 - open) * 1.6)} />}
                 <Inked of={`cut-${part}-${i}`} x={0} y={STAVE.y} />
-                <BarNumber x={0} bar={CUT.from + i} />
+                {ours ? <BarNumber x={0} bar={CUT.from + i} /> : null}
                 <Pencil part={part} from={i * BAR_W} to={Math.min(i + 1, strike * CUT.bars) * BAR_W} />
-                {word > 0 && part === VIOLINS && i >= 5 ? <Sorry left={(5 - i) * BAR_W} k={word} /> : null}
+                {word > 0 && ours && i >= 5 ? <Sorry left={(5 - i) * BAR_W} k={word} /> : null}
               </g>
             );
           })
         : null}
+      <BarNumber x={tail - 6} bar={CUT.from + CUT.bars} size={number} anchor="end" />
     </>
   );
 };
 
-/** Written over bar 54 and cut where the paper folds, so it goes with them. */
+/** Written over bar 55 and cut where the paper folds, so it goes with them. */
 const Sorry: React.FC<{left: number; k: number}> = ({left, k}) => (
   <svg x={0} y={-20} width={BAR_W} height={80} viewBox={`0 -20 ${BAR_W} 80`} overflow="hidden">
-    <g transform={`translate(${left + 165} 34) rotate(-4)`}>
+    <g transform={`translate(${left + 301} 44) rotate(-2)`}>
       <svg x={-8} y={-56} width={140 * k} height={90} overflow="hidden">
-        <text x={8} y={56} fontFamily={HAND} fontSize={50} fill={C.red}>sorry!</text>
+        <text x={8} y={56} fontFamily={HAND} fontSize={46} fill={C.red}>sorry!</text>
       </svg>
     </g>
   </svg>
