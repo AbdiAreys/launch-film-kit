@@ -59,7 +59,7 @@ and their size. The three boards take everything from it. If the direction is pi
 
 - `A-key`: the picture people would send to a friend, with the words standing in it.
 - `A-use`: the product doing its job in this world. If it has a screen, that is properly designed, with real content.
-- `A-move`: two to four seconds that move, with the hardest change in the direction. A direction whose move does not work is not one.
+- `A-move`: two to four seconds that move, with the hardest change in the direction. The still on the sheet is taken at 60% of it, so something has to be happening there. A direction whose move does not work is not one.
 
 **Boxes with text in them are not a board.** Each direction has its own file (`boards/A.tsx`, `B.tsx`, `C.tsx`), and starts from something that already looks like something: the code of its [taste](taste.md#3-take-one-taste-and-go-all-the-way), a [part](parts.md), a
 drawn path, a photograph, footage. Before you write one, open the source of the two nearest [examples](examples.md) and see how much is in one frame. `npm run explore -- <film> --read` reads your code and names what makes a board look like nobody designed it: a font that was never loaded, a sheet of paper tilted two

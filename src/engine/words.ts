@@ -55,6 +55,17 @@ const around = (els: Element[]) => {
   return all.length ? new DOMRect(left, top, right - left, bottom - top) : new DOMRect();
 };
 
+let pen: CanvasRenderingContext2D | null | undefined;
+/** A capital as a part of the box its line stands in. Typefaces differ (0.45 to 0.65), so ask this one. */
+const capOf = (s: CSSStyleDeclaration) => {
+  pen ??= document.createElement('canvas').getContext('2d');
+  if (!pen) return 0.56;
+  pen.font = `${s.fontStyle} ${s.fontWeight} 200px ${s.fontFamily}`;
+  const m = pen.measureText('H');
+  const line = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
+  return line > 0 && m.actualBoundingBoxAscent > 0 ? m.actualBoundingBoxAscent / line : 0.56;
+};
+
 export const readWords = (root: ParentNode = document): Word[] => {
   const out: Word[] = [];
   for (const el of root.querySelectorAll('*')) {
@@ -107,7 +118,7 @@ export const readWords = (root: ParentNode = document): Word[] => {
       }
     }
     if (points.length && hidden / points.length >= 0.4) faults.push('is covered by something in front of it');
-    out.push({text: label.trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], cap: Math.round(line * (1 - 2 * air)), faults});
+    out.push({text: label.trim().replace(/\s+/g, ' ').slice(0, 60), box: [x0, y0, x1, y1].map(Math.round) as Word['box'], cap: Math.round(line * (drawn ? 1 : capOf(style))), faults});
   }
   return out;
 };

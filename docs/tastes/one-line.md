@@ -66,6 +66,7 @@ const pts = bend(FLAT, ROUTE, (u) => ramp(f, E.bend + 6 * u, E.bend + 22 + 6 * u
 - **No turn tighter than the line is thick.** Where a bend is sharper than half the thickness, the inner edge folds and the letters collide.
 - `at` is a length along the line. Add to it and the words travel. Words that have run off an end are gone, so nothing needs a fade.
 - `runs` colours a stretch of the line, or puts something thinner inside it: a train, the part that is done, the part where it is morning.
+- `u` runs over the whole line, the ends outside the frame too. With ends at -2000 and 4000 the frame is only about 0.33 to 0.65 of it, so time the bend by that part, or it is over before anyone sees it.
 - Read a sentence while the line is straight or nearly. Let it bend after that.
 
 ### Loops, and a word written with one line
