@@ -99,7 +99,8 @@ key is no reason to guess. Build everything else and leave that step for the own
 - **A running product or site:** `npm run capture -- look <url> --film <id>` brings in its colours, fonts and logo, and `play` records real interactions. Viewers complain
   most when the product is missing or unclear, so this comes before any drawing.
 - **No product to open:** design the two to four key screens as Remotion stills in `films/<id>/kit/` before round 1 (about an
-  hour). The owner signs them off, or they go into `brief.md` as an assumption.
+  hour). The owner signs them off, or they go into `brief.md` as an assumption. They hold one real case with real names and
+  numbers, and they look like this product, not like an app template ([software in motion](software.md)).
 - **No final logo or wordmark:** set a provisional typeset wordmark, mark it open in `brief.md`, and ask for a
   reference before anyone draws one ([lessons](lessons.md#direction)).
 
