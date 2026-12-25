@@ -59,13 +59,14 @@ A service that plays live sound from far-away places, to fall asleep to. **surre
 
 **Take from it**
 
-- The interface is made of what the scene already has: the panes of a painted window are the choices and the board between them is the status line. The bars were measured once and everything is placed on them (room.ts, Window.tsx, frames 120 to 205)
+- The interface is made of what the scene already has: the panes of a painted window are the choices and the board between them is the status line. The bars were measured once and everything is placed on them. A pane is a hole and not a thumbnail, so a press only lets the rest of the picture in (room.ts, Window.tsx, frames 120 to 205)
 - One impossible rule, kept to the end: what the product plays fills the room. Each press in the window changes the floor, so every surreal picture is the product doing its job (Floor.tsx, frames 204 to 244 and 390 to 430)
-- Things change where nobody is looking, or by their own shape: the storm comes in behind the camera's draw back, and it leaves through its own eye (Floor.tsx, `mask`)
-- Footage needs no bending when it was taken at the angle at which we see a floor: a sea from the beach and a hurricane from orbit both lie in a room as they are, each in its own clean colour (Floor.tsx, frames 46 and 260)
+- Things change by their own shape: the storm grows out of its eye while the camera draws back, and it leaves through it (Hurricane.tsx, `mask`)
+- Look for the angle that a picture was taken from. A sea from the beach lies in a room as it is. A hurricane from straight above can be laid down and can turn, so one photograph moves for three seconds (Floor.tsx, Hurricane.tsx, frames 46 and 260)
+- Light is not a colour laid over the picture. Take it away with multiply and give it back with color-dodge, and the wall keeps its own colour and its dark edges (Floor.tsx, `Glow`, frames 70 and 276)
 - The last picture was there all along: the same wall, on the same pixels, and only the camera goes back. The hole in the music comes first (camera.ts, sound/score.json, frames 390 to 540)
 
-**Its own, never yours:** the painted room with a window as the interface; a sea or a storm for a floor; the wall that stands alone on the Moon with the Earth in its window; "Or to nothing at all".
+**Its own, never yours:** the painted room with a window as the interface; a sea or a storm for a floor; the wall that stands alone on the Moon with the Earth in its window; a hurricane that turns on the floor of a room; "Or to nothing at all".
 
 ## Greylag
 
