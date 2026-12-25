@@ -155,3 +155,8 @@ answers everything, all the time, is what this look is made of.
 
 [The level](../level.md#depth) says to leave soft shadows off, because they make a flat film read as 3D. That is right about shading, and this look has none: every colour on the page is flat. What it has is one shadow, with a direction, a length and a cause. A shadow that tells
 the viewer something is not decoration, so the level now has that exception.
+
+## The scene to start from
+
+[`templates/boards/low-sun.tsx`](../../templates/boards/low-sun.tsx), copied with `npm run explore -- <film> --start A=low-sun`. **Keep** the one thing that stands in the way, the shadow that says what it costs, and the same place with the shade gone. **Change** the shelf and the cards for your product's own place
+and shape, both sentences, what height means, where the sun stands and why it is that hour, and the two colours. If yours still has a row of cards with one of them standing, it is this bakery again.
