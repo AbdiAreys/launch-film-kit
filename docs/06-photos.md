@@ -11,7 +11,7 @@ When something real is on screen, it is a real photograph, painting or print, fo
 
 1. **Find the subject.** What in this product's world is worth looking at? Ask for a thing, not a mood: "dusk sky orange", not "time" or "connection".
 2. **Search wide, keep little.** Three or four searches, forty pictures on the sheets, four kept. Choose for light, for a plain background and for an edge you can cut. Hourfold's 24 hours were chosen one at a time, each beside its neighbours.
-3. **Make one family.** The same kind of light, angle and distance, then one grade over all of them. Put them side by side at thumbnail size: the one your eye stops on is the one to replace.
+3. **Make one family.** The same kind of light, angle and distance. Then clean each one by itself until its white, its black and its light fit the others ([colour](native.md#colour)). Put them side by side at thumbnail size: the one your eye stops on is the one to replace.
 4. **Give them a simple shape.** A strip, a circle, a band, a row: a shape that says what the product does and can slide, turn, open and fold. [Nine ways](craft-look.md#nine-ways-to-put-a-photograph-in-motion).
 5. **Finish one still** with the real words on it before you build a shot.
 

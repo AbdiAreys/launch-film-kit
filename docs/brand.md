@@ -17,7 +17,7 @@ that invents one is about the drawing, and the owner of the product does not rec
    shoe, it is a photograph (`npm run photos`), cut out. When it lives on a screen, it is that piece of the screen.
 5. **The mark, taken apart.** Its angle, its curve, its gap, its dot, as paths. Which part can be a mask, a hinge, a cursor, a road? Give it a job in the film. Never redraw it, bend it or
    recolour it on the last card. If the brand has a character, take its own live version, whole, and [stand it in the scene](native.md#the-mark-the-mascot-the-character).
-6. **Letters.** What the film says, in a face with a character of its own, and the range it will use ([the skill](../.agents/skills/set-film-type/SKILL.md)). The brand's own typeface is for its screens and its name. Large
+6. **Letters.** What the film says, in the brand's own typeface or a normal one that fits, and the range it will use ([the skill](../.agents/skills/set-film-type/SKILL.md)). The brand's own typeface is for its screens and its name. Large
    words may use another one, when there is a reason. Light and thin is as strong as heavy, and heavy all the time is tiring.
 7. **Grounds that come from the product.** Two to five. Each has a source you can name (the keys it is typed on, the paper it prints, the hour it is used, its own window seen very close) and does a job: it answers
    what happens on it. A dark ground with a beam of light, a gradient or a grid belongs to everybody.

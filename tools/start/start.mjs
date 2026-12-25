@@ -20,7 +20,7 @@ export const LOOK_OF = {surreal: 'collage', practical: 'tech', motion: 'colour',
 export const QUESTIONS = [
   {field: 'Direction', ask: `How should it feel? Pick one, or a main one and a second:\n${Object.entries(LEANS).map(([k, v]) => `   - ${k}: ${v}.`).join('\n')}`},
   {field: 'Must say', ask: 'If a viewer remembers one thing, what is it? And which numbers or promises may be on screen?'},
-  {field: 'Films they love', ask: 'Two to four films you love, and what exactly you love in each. Which one is the bar?'},
+  {field: 'Films they love', ask: 'Is there a film you love, and what exactly do you love in it? None is a fine answer: then point at one or two of our examples, or leave it to me (npm run examples).'},
   {field: 'Never', ask: 'What do you never want to see or hear? Looks, words, colours, clichés.'},
   {field: 'Brand assets', ask: 'What do you have? Logo, brand guide, fonts, a mascot, product screens, footage, a login I can use.'},
   {field: 'Audience', ask: 'Who is it for, and where will they see it?'},
@@ -60,9 +60,9 @@ export const parseExplore = (text = '') => {
   }
   return list;
 };
-export const SAYS = ['Leans', 'Look', 'Idea', 'Ground', 'Type', 'Colour', 'Made of', 'Moves by', 'Product', 'Sound', 'Only ours', 'Risk'];
-/** The pictures every direction needs: the one people would send to a friend, the product's own screen, and a few seconds that move. */
-export const BOARDS = ['key', 'screen', 'move'];
+export const SAYS = ['Leans', 'Look', 'Taste', 'Idea', 'In use', 'Ground', 'Type', 'Colour', 'Made of', 'Moves by', 'Sound', 'Only ours', 'Risk'];
+/** The pictures every direction needs: the one people would send to a friend, the product doing its job, and a few seconds that move. */
+export const BOARDS = ['key', 'use', 'move'];
 
 const same = (a, b) => a && b && a.toLowerCase().replace(/\W+/g, ' ').trim() === b.toLowerCase().replace(/\W+/g, ' ').trim();
 
@@ -78,7 +78,7 @@ export const exploreProblems = (directions) => {
   }
   for (const [i, a] of directions.entries())
     for (const b of directions.slice(i + 1)) {
-      const alike = ['Idea', 'Ground', 'Type', 'Moves by'].filter((s) => same(a.says[s], b.says[s]));
+      const alike = ['Taste', 'Idea', 'In use', 'Ground', 'Moves by'].filter((s) => same(a.says[s], b.says[s]));
       if (alike.length) out.push(`${a.id} and ${b.id} have the same ${alike.join(', ').toLowerCase()}. Two versions of one direction are one direction`);
     }
   return out;
@@ -97,8 +97,10 @@ export const startOf = (film, root = ROOT) => {
   const kit = read(path.join(dir, 'kit', 'KIT.md'));
   const holes = [...kit.replace(/<!--[\s\S]*?-->/g, '').matchAll(/^## (.+)\n+\(fill in\)/gm)].map((m) => m[1]);
   if (!kit || holes.length) return {stage: 'kit', problems: [kit ? `kit/KIT.md is empty under: ${holes.join('; ')}` : 'there is no kit/KIT.md: gather what the brand already has']};
-  const directions = parseExplore(read(path.join(dir, 'explore', 'EXPLORE.md')));
+  const page = read(path.join(dir, 'explore', 'EXPLORE.md'));
+  const directions = parseExplore(page);
   const written = exploreProblems(directions);
+  if (BLANK.test(/^- \*\*The average:\*\* ?(.*)$/m.exec(page)?.[1].trim() ?? '')) written.unshift('"The average" is empty: write down the film everybody would make, so that you can leave it (docs/taste.md)');
   if (written.length) return {stage: 'explore', problems: written, directions};
   const shown = json(path.join(dir, 'explore', 'shown.json'))?.boards ?? {};
   const missing = directions.flatMap((d) => BOARDS.filter((b) => !shown[d.id]?.includes(b)).map((b) => `${d.id}-${b}`));
@@ -117,9 +119,9 @@ const NEXT = {
 };
 export const nextStep = (film, stage) => NEXT[stage]?.(film) ?? '';
 
-/** Films that came before this rule: the two examples, and any whose brief has no Direction line. zz- films are scratch, for tests. */
+/** Films nobody has to be asked about: the kit's own examples, and any whose brief is from before this rule and has no Direction line. zz- films are scratch, for tests. */
 export const exempt = (film, root = ROOT) => {
-  if (film.startsWith('zz-') || ['press', 'hourfold'].includes(film)) return true;
+  if (film.startsWith('zz-') || film === 'press' || fs.existsSync(path.join(root, 'films', film, 'example.json'))) return true;
   const brief = read(path.join(root, 'films', film, 'brief.md'));
   return Boolean(brief) && briefField(brief, 'Direction') === null;
 };
