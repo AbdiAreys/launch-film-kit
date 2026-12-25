@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, oneWorld, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, briefField, briefFindings, bannedFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, oneWorld, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, waitFindings} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -202,4 +202,13 @@ test('brief: the lines that make a film this company\'s own are asked for while 
   assert.match(one.msg, /brand typeface, key picture\./);
   assert.deepEqual(briefFindings('**Look:** tech\n'), [], 'a brief from before these lines');
   assert.equal(briefFindings(fs.readFileSync('templates/film/brief.md', 'utf8')).length, 1, 'the empty template is asked');
+});
+
+test('a long stretch in which timing.ts starts nothing is named, and the end card is not', () => {
+  const T = (events) => ({grid: {total: 300}, shots: {a: {from: 0, to: 150, events}, b: {from: 150, to: 300, events: {say: 15}}}});
+  assert.deepEqual(waitFindings(T({say: 10, more: [40, 80], end: 120})), []);
+  const [slow] = waitFindings(T({say: 10}));
+  assert.equal(slow.level, 'warn');
+  assert.match(slow.msg, /10 to 150 \(4\.7 s\)/);
+  assert.doesNotMatch(slow.msg, /300/);
 });

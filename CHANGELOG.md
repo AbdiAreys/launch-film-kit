@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `npm run check` names the stretches in which `timing.ts` starts nothing new, before anything is drawn.
 - `npm run sound` ends with the arc of the mix and fails a score that never builds.
 - `npm run demo` ends with the stretches in which the film stands still, so that the next thing can start before them.
 - `npm run explore` measures how long each moving board stands still at its start, its end and between.

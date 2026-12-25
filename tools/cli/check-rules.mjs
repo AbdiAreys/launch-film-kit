@@ -309,6 +309,18 @@ export const briefFindings = (brief) => {
   return empty.length ? [f('warn', `brief.md does not say: ${empty.join(', ').toLowerCase()}. That is what makes the film this company's and nobody else's (docs/brand.md).`)] : [];
 };
 
+/** Stretches in which timing.ts starts nothing new, before anything is drawn. The end card is left out: it has to stand.
+ * The finished films of this kit seldom wait longer than two seconds; first takes that felt slow waited close to three. */
+export const waitFindings = (TIMING, most = 70) => {
+  const total = TIMING.grid.total;
+  const starts = Object.values(TIMING.shots).flatMap((s) => [s.from, ...Object.values(s.events ?? {}).flat(3).filter((n) => typeof n === 'number').map((n) => s.from + n)]);
+  const at = [...new Set([0, ...starts])].filter((n) => n >= 0 && n < total).sort((a, b) => a - b);
+  const waits = at.slice(1).map((n, i) => ({from: at[i], to: n})).filter((w) => w.to - w.from > most).sort((a, b) => b.to - b.from - (a.to - a.from));
+  if (!waits.length) return [];
+  const say = waits.slice(0, 4).map((w) => `${w.from} to ${w.to} (${((w.to - w.from) / 30).toFixed(1)} s)`).join(', ');
+  return [f('warn', `timing.ts starts nothing new in frames ${say}. A slow zoom does not fill that. Start the next thing earlier, shorten the shot, or, when something does begin there, give it its event (docs/craft-edit.md).`)];
+};
+
 /** The film's fonts. `fonts` is fonts.json's list or null, `files` {name: sha256 or null} for what is in public/<film>/fonts,
  * `voices` the voice of every other film, `common` the families every second film uses, `covered(ch)` whether any of the
  * film's fonts has a letter, `boards` the code of the drawn directions, which may still use a font the film dropped, `brand` the typeface brief.md says is the product's own. */
