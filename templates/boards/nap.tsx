@@ -42,9 +42,10 @@ const INK = {
 
 /** How many times nearer the camera is when the sheet is read. */
 const NEAR = 6;
-/** Everything drawn on the sheet has the thickness of one mark seen from there, and its corner. That is why the screen belongs to the cloth. */
-const LINE = 12;
-export const LOOK: Look = {grounds: [INK.cloth, INK.under], surface: INK.out, ink: INK.under, soft: INK.cloth, accent: INK.out, line: INK.under, rule: LINE, corner: 18, voice: F.voice, weight: 500, size: 50};
+/** The film's look: the cloth, the sheet and every line and letter below take their values from here. `rule` is the thickness of one mark seen from
+ * `NEAR`, and that is why the product's screen belongs to the cloth. */
+export const LOOK: Look = {grounds: [INK.cloth, INK.under], surface: INK.out, ink: INK.under, soft: INK.cloth, accent: INK.out, line: INK.under, rule: 12, corner: 18, voice: F.voice, weight: 500, size: 50};
+const [CLOTHED, UNDER] = LOOK.grounds;
 const say = (size: number, tracking = -0.03): TypeStyle => ({family: LOOK.voice, size, weight: LOOK.weight, tracking});
 
 // The words stand low and left, the one that is out high and right, and its shadow points from one to the other. Move them together or not at
@@ -101,20 +102,20 @@ const Sheet: React.FC<{mend: number; down: number}> = ({mend, down}) => {
       <clipPath id="roll"><rect x={0} y={BUTTON.y} width={SHEET.w} height={BUTTON.h} /></clipPath>
       <Words x={70} y={112} size={76}>{CASE.who}</Words>
       <Words x={SHEET.w - 70} y={84} end>{CASE.what}</Words>
-      <Words x={SHEET.w - 70} y={138} size={38} end>{CASE.when}</Words>
+      <Words x={SHEET.w - 70} y={142} size={46} end>{CASE.when}</Words>
       {/* the way it took: down to every door, and straight over one */}
-      <path d={`M-20 ${high}${thread.join('')}H${SHEET.w + 20}`} fill="none" stroke={LOOK.line} strokeWidth={LINE} strokeLinejoin="round" />
+      <path d={`M-20 ${high}${thread.join('')}H${SHEET.w + 20}`} fill="none" stroke={LOOK.line} strokeWidth={LOOK.rule} strokeLinejoin="round" />
       {CASE.stops.map((name, i) => {
         const [x, here] = [first + i * step, i === CASE.missed ? mend : 1];
         return (
           <g key={name}>
             <path d={`M${x - 33} 448V${448 - 118 * here}H${x + 33}V448Z`} fill={LOOK.ink} />
-            <path d={`M${x - 33} 448V330H${x + 33}V448`} fill="none" stroke={LOOK.line} strokeWidth={LINE} strokeLinejoin="round" />
-            <Words x={x} y={504} size={38} mid>{name}</Words>
+            <path d={`M${x - 33} 448V330H${x + 33}V448`} fill="none" stroke={LOOK.line} strokeWidth={LOOK.rule} strokeLinejoin="round" />
+            <Words x={x} y={508} size={46} mid>{name}</Words>
           </g>
         );
       })}
-      <path d={`M70 448H${SHEET.w - 70}`} stroke={LOOK.line} strokeWidth={LINE} strokeLinecap="round" />
+      <path d={`M70 448H${SHEET.w - 70}`} stroke={LOOK.line} strokeWidth={LOOK.rule} strokeLinecap="round" />
       {roll(CASE.wrong, CASE.right, BUTTON.y + 64, 70, {})}
       <g transform={`translate(${BUTTON.x + BUTTON.w / 2} ${BUTTON.y + BUTTON.h / 2}) scale(${1 - 0.05 * down})`}>
         <rect x={-BUTTON.w / 2} y={-BUTTON.h / 2} width={BUTTON.w} height={BUTTON.h} rx={LOOK.corner} fill={LOOK.ink} />
@@ -158,19 +159,19 @@ const World: React.FC<{f: number; standing?: boolean}> = ({f, standing = false})
   // the cloth catches the light round the one that stands up, and is nearly dark where the words are. It moves a few degrees and never says why.
   // Put this bright patch where the eye should go first, and never behind a word: there the letters would be as bright as their ground
   const light = (x: number, y: number) => 10 - 38 * Math.exp(-(((x - 1690) / 470) ** 2) - ((y - 250) / 330) ** 2) + 4 * Math.sin((f + 20) / 24);
-  const cloth = {cloth: CLOTH, inks: [INK.dark, INK.cloth, INK.bright], turns, light, look, long: 10.5, thick: 2};
+  const cloth = {cloth: CLOTH, inks: [INK.dark, CLOTHED, INK.bright], turns, light, look, long: 10.5, thick: 2};
   const [px, py] = pointer(1 - ramp(f, E.mended - 6, E.close + 4, ease.in));
   return (
-    <AbsoluteFill style={{background: INK.under}}>
-      <Nap {...cloth} ground={INK.under} />
+    <AbsoluteFill style={{background: UNDER}}>
+      <Nap {...cloth} ground={UNDER} />
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
         <linearGradient id="shade" gradientUnits="userSpaceOnUse" x1={fx} y1={fy} x2={fx - long} y2={fy + 0.12 * long}>
-          <stop stopColor={INK.under} />
-          <stop offset={0.45} stopColor={INK.under} stopOpacity={0.8} />
-          <stop offset={1} stopColor={INK.under} stopOpacity={0} />
+          <stop stopColor={UNDER} />
+          <stop offset={0.45} stopColor={UNDER} stopOpacity={0.8} />
+          <stop offset={1} stopColor={UNDER} stopOpacity={0} />
         </linearGradient>
         {open === 0 && long > 1 && <path d={`M${fx + 7} ${fy - 4}L${fx - long} ${fy + 0.12 * long - 20}V${fy + 0.12 * long + 34}L${fx - 4} ${fy + 7}Z`} fill="url(#shade)" />}
-        {open > 0 && <path d={outline(shape)} transform={`translate(${-14 * near} ${12 * near})`} fill={INK.under} opacity={0.8} style={{filter: `blur(${15 * near}px)`}} />}
+        {open > 0 && <path d={outline(shape)} transform={`translate(${-14 * near} ${12 * near})`} fill={UNDER} opacity={0.8} style={{filter: `blur(${15 * near}px)`}} />}
         <path d={outline(shape)} fill={LOOK.surface} fillOpacity={1 - sink} />
       </svg>
       {open > 0.02 && (
@@ -184,7 +185,7 @@ const World: React.FC<{f: number; standing?: boolean}> = ({f, standing = false})
       {open > 0 && <Nap {...cloth} ground="transparent" skip={(i) => { const d = outside(CLOTH.x[i], CLOTH.y[i], ODD, half); return d === 0 || d > 4.5; }} />}
       {!standing && f < E.close + 4 && (
         <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-          <path d="M0 0L0 62L16 48L27 74L40 68L29 43L50 42Z" transform={`translate(${px} ${py}) scale(${1 - 0.1 * down})`} fill={INK.bright} stroke={INK.under} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M0 0L0 62L16 48L27 74L40 68L29 43L50 42Z" transform={`translate(${px} ${py}) scale(${1 - 0.1 * down})`} fill={INK.bright} stroke={UNDER} strokeWidth={5} strokeLinejoin="round" />
         </svg>
       )}
     </AbsoluteFill>

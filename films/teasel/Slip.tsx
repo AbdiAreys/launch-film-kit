@@ -60,7 +60,7 @@ export const Slip: React.FC<{f: number}> = ({f}) => {
   return (
     <svg width={SIZE.w} height={SIZE.h} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', fontVariantNumeric: 'tabular-nums'}}>
       <Text x={70} y={84} size={54}>{SLIP.who}</Text>
-      <Text x={1330} y={84} size={44} right>{SLIP.when}</Text>
+      <Text x={1330} y={84} size={46} right>{SLIP.when}</Text>
       <Text x={70} y={ROW[0]} size={54}>{SLIP.bank[0]}</Text>
       <Text x={70} y={ROW[1]} size={54}>{SLIP.books[0]}</Text>
       {digits.map(({i}) => {
