@@ -63,8 +63,8 @@ const Felt: React.FC<{f: number}> = ({f}) => {
 const SW = {x: 18, y: 640, w: 354, h: 158, r: 40};
 const Way: React.FC<{x: number; words: readonly [string, string]; ink: string; soft: string; font: string}> = ({x, words, ink, soft, font}) => (
   <g fontFamily={font} fontWeight={500} textAnchor="middle">
-    <text x={x} y={SW.y + 74} fontSize={42} fill={ink}>{words[0]}</text>
-    <text x={x} y={SW.y + 112} fontSize={30} fill={soft}>{words[1]}</text>
+    <text x={x} y={SW.y + 70} fontSize={46} fill={ink}>{words[0]}</text>
+    <text x={x} y={SW.y + 119} fontSize={44} fill={soft}>{words[1]}</text>
   </g>
 );
 /** One switch, wide enough to hit without looking. The knob is pulled: its front edge goes with the thumb, its back edge follows. At the door it opens over both ways. */
@@ -113,8 +113,8 @@ export const Phone: React.FC<{f: number; font: string}> = ({f, font}) => {
       <rect width={390} height={290} fill={`url(#${id}f)`} />
       <rect y={606} width={390} height={216} fill={C.ink} />
       <g fontFamily={font} fontWeight={500}>
-        <text x={28} y={72} fontSize={32} fill={C.soft}>{SAY.asleep}</text>
-        <text x={26} y={138} fontSize={70} fill={C.chalk}>{SAY.minutes(nap)}</text>
+        <text x={28} y={66} fontSize={44} fill={C.soft}>{SAY.asleep}</text>
+        <text x={26} y={140} fontSize={70} fill={C.chalk}>{SAY.minutes(nap)}</text>
       </g>
       <Felt f={f} />
       <Switch f={f} font={font} id={id} />

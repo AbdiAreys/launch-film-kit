@@ -9,6 +9,8 @@ import {at} from './timing.ts';
 import {eye, rough, scaleAt, seenAt, shaken, walked} from './walk.ts';
 
 const MM = 1000;
+/** The round corners of the cot, in millimetres: the blanket in it, its side, its rim. */
+const COT = {in: 104, side: 118, rim: 120};
 /** One layer at a height. `loose` is how much of the knocks reaches it: the wheels take them all, the blanket is on springs. */
 const At: React.FC<{f: number; z: number; loose?: number; children: React.ReactNode}> = ({f, z, loose = 1, children}) => {
   const s = shaken(f);
@@ -47,14 +49,14 @@ const Blanket: React.FC<{f: number; src: Src}> = ({f, src}) => {
   // asleep: a breath every two seconds, and it can be seen once the knocking stops
   const breath = 0.5 - 0.5 * Math.cos((f / 60) * 2 * Math.PI);
   return (
-    <div style={{...box(128, -905, 394, 745), borderRadius: 104, overflow: 'hidden', ...cloth(src('blanket'), 250)}}>
+    <div style={{...box(128, -905, 394, 745), borderRadius: COT.in, overflow: 'hidden', ...cloth(src('blanket'), 250)}}>
       <Folds w={394} h={745} wide={34} lines={['M-10 690C90 640 130 590 122 500', 'M404 640C330 610 300 560 306 470', 'M70 760C150 706 250 706 330 760']} />
       {/* who lies there, under it */}
       <div style={{position: 'absolute', left: 92, top: 210, width: 214, height: 420, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,250,214,0.62), rgba(255,240,180,0.2) 62%, transparent)', filter: 'blur(10px)', transform: `translate(10px, -6px) scale(${1 + 0.035 * breath}, ${1 + 0.02 * breath})`, mixBlendMode: 'soft-light'}} />
       <div style={{position: 'absolute', left: 74, top: 200, width: 226, height: 440, borderRadius: '50%', boxShadow: `inset ${16 + 6 * breath}px ${8 + 3 * breath}px 38px -8px rgba(84,40,0,0.62)`, filter: 'blur(9px)'}} />
       {/* the edge is turned back */}
       <div style={{position: 'absolute', left: -10, right: -10, top: 205, height: 74, ...cloth(src('blanket'), 170), filter: 'brightness(1.16) saturate(0.72)', boxShadow: '-5px 9px 14px rgba(60,28,0,0.6), inset 0 3px 5px rgba(255,255,255,0.4)', borderRadius: '0 0 60px 60px / 0 0 26px 26px'}} />
-      <div style={{position: 'absolute', inset: 0, borderRadius: 104, boxShadow: 'inset 16px 0 26px rgba(70,34,0,0.55), inset -8px -8px 18px rgba(255,240,190,0.35)'}} />
+      <div style={{position: 'absolute', inset: 0, borderRadius: COT.in, boxShadow: 'inset 16px 0 26px rgba(70,34,0,0.55), inset -8px -8px 18px rgba(255,240,190,0.35)'}} />
       <Leaves f={f} src={src} />
     </div>
   );
@@ -140,10 +142,10 @@ export const Pram: React.FC<{f: number; src: Src; font: string}> = ({f, src, fon
       </At>
       {/* the side of the cot: the same outline at rising heights */}
       {[0.5, 0.54, 0.58, 0.62, 0.66, 0.7, 0.74].map((z) => (
-        <At key={z} f={f} z={z} loose={0.8}><div style={{...box(114, -920, 422, 774), borderRadius: 118, ...cloth(src('hood'), 260), filter: `brightness(${0.34 + (z - 0.5) * 1.1})`}} /></At>
+        <At key={z} f={f} z={z} loose={0.8}><div style={{...box(114, -920, 422, 774), borderRadius: COT.side, ...cloth(src('hood'), 260), filter: `brightness(${0.34 + (z - 0.5) * 1.1})`}} /></At>
       ))}
       <At f={f} z={0.78} loose={0.8}>
-        <div style={{...box(110, -924, 430, 782), borderRadius: 120, overflow: 'hidden', ...cloth(src('hood'), 260), boxShadow: 'inset 0 0 12px rgba(0,0,0,0.4)'}}><Leaves f={f} src={src} /></div>
+        <div style={{...box(110, -924, 430, 782), borderRadius: COT.rim, overflow: 'hidden', ...cloth(src('hood'), 260), boxShadow: 'inset 0 0 12px rgba(0,0,0,0.4)'}}><Leaves f={f} src={src} /></div>
         <Blanket f={f} src={src} />
       </At>
       <At f={f} z={0.98} loose={0.9}><Hood f={f} src={src} /></At>

@@ -87,13 +87,13 @@ export const Street: React.FC<{f: number; src: Src; font: string}> = ({f, src, f
       <div style={{position: 'absolute', left: KERB.x * M, top: KERB.y * M, transform: `rotate(${TURN}deg)`, transformOrigin: '0 0'}}>
         {/* the park: grass, a border of stones, and the smooth path */}
         <div style={{...box(-6, -9, 12, 9), ...stuff(src('grass'), 1.5)}} />
-        <div style={{...box(-1.12, -9, 6, 9.02), background: '#23282A', boxShadow: `0 0 10px ${C.shadow}`}} />
+        <div style={{...box(-1.12, -9, 6, 9.02), background: '#23282A', boxShadow: `-4px 0 9px ${C.shadow}`}} />
         <div style={{...box(-1.105, -9, 0.105, 9), ...stuff(src('slabs'), 0.63, 0, 0.1)}} />
         <div style={{...box(-0.99, -9, 6, 8.9), ...stuff(src('asphalt'), 1.4)}} />
         <div style={{...box(-6, -0.092, 12, 0.1), ...stuff(src('slabs'), 0.84), boxShadow: `0 4px 7px ${C.shadow}`}} />
         <Painted on={quiet} lines={SAY.quiet} size={0.17} font={font} ink={C.yellow} road={src('asphalt')} tile={1.4} cover={0.92} />
         {/* the door */}
-        <div style={{...box(-6, DOOR.y - 4, 12, 4), ...stuff(src('slabs'), 1.92, 0.22), boxShadow: `0 0 9px ${C.shadow}`}} />
+        <div style={{...box(-6, DOOR.y - 4, 12, 4), ...stuff(src('slabs'), 1.92, 0.22), boxShadow: `0 4px 8px ${C.shadow}`}} />
         <div style={{...box(-6, -9, 12, 9.4), ...stuff(src('shade'), 1.7, 0.3), mixBlendMode: 'multiply', opacity: 0.66, maskImage: `linear-gradient(to top, transparent 4%, #000 14%, #000 ${((9.4 - (DOOR.y + 9) + 0.3) / 9.4) * 100}%, transparent ${((9.4 - (DOOR.y + 9) + 1.3) / 9.4) * 100}%)`}} />
         <Mat on={mat} src={src} font={font} />
       </div>

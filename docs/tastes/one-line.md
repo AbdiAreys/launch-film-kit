@@ -31,6 +31,16 @@ This is a poster that moves: three or four flat colours that fight a little, ver
 | **Motion** | Everything travels along the line or bends with it. It bends in 12 to 22 frames, then rests long enough to read. No bounce |
 | **Sound** | The line is the instrument. Things in it tick as they pass, its height is a pitch when it bends, a loop is a slide up to a note. Kick and bass under that, so that it still hits |
 
+## Where things stand
+
+Measured on the thirteen films, best against weakest. The general rules are in [balance](../balance.md).
+
+- **The line keeps its row and the words travel along it.** In the best films the next line of text starts at the same height 85% of the time, in the weakest 62%. When the row does change, the line has bent there.
+- **Cut it or clear it.** The line runs out of the frame on both sides, or its end is far inside. Things that almost touch the edge are five times as common in weak films.
+- **Short words, large.** About nine letters a line and capitals of 60 px or more, so the line has to be thick enough for them, or the camera near enough.
+- **In the product, one row is lit.** What is read has capitals of 32 px or more. The other rows are there and pale, and the light goes from row to row with whatever travels on the line.
+- **Symmetry is allowed.** These are flat pictures with few things in them, and the best were symmetric as often as the weak. What answers the line is a change of colour, not a second object.
+
 ## Where it disagrees
 
 - **With [tech](../tech.md):** strong colour in 3% of the picture is the middle of twelve films, not a law. This one fills the frame with it. It does not look like a snack, because there are few things in it, all with an edge, and because the screen is true and can be read.
