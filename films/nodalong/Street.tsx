@@ -2,7 +2,7 @@
 import React from 'react';
 import {C, SAY} from './theme.ts';
 import {at} from './timing.ts';
-import {aheadOf, heading, KERB, pram, SLABS, streetAt, SUN, TURN, type Spot} from './walk.ts';
+import {aheadOf, heading, KERB, pram, SLABS, streetAt, SUN, TURN, wind, type Spot} from './walk.ts';
 
 export type Src = (name: string) => string;
 const M = 500;
@@ -56,14 +56,14 @@ export const Shadow: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-/** The mat at the door, a metre wide. The name is printed on it. */
+/** The mat at the door, 0.92 metres wide: drawn a metre wide and made smaller. The name is printed on it. */
 const Mat: React.FC<{on: Spot; src: Src; font: string}> = ({on, src, font}) => {
   const weave = stuff(src('mat'), 0.42);
   const line = (text: string, size: number, y: number) => (
     <div style={{position: 'absolute', left: 0, right: 0, top: y * M, textAlign: 'center', font: `500 ${size * M}px/${size * M}px ${font}`, color: C.ink}}>{text}</div>
   );
   return (
-    <div style={{...box(on.x - 0.5, on.y - 0.29, 1, 0.58), filter: 'drop-shadow(-5px -3px 4px rgba(15,22,38,0.55))'}}>
+    <div style={{...box(on.x - 0.5, on.y - 0.29, 1, 0.58), transform: 'scale(0.92)', filter: 'drop-shadow(-5px -3px 4px rgba(15,22,38,0.55))'}}>
       <div style={{position: 'absolute', inset: 0, ...weave, borderRadius: 7}} />
       <div style={{position: 'absolute', inset: 0, isolation: 'isolate'}}>
         <div style={{position: 'absolute', inset: 0, borderRadius: 7, background: '#fff'}} />
@@ -76,10 +76,22 @@ const Mat: React.FC<{on: Spot; src: Src; font: string}> = ({on, src, font}) => {
   );
 };
 
+/** The shade of two branches of one tree: until there is wind they lie on each other and are one. Each turns a little round its trunk, far off to the right, so the
+ * leaves near it hardly move and no leaf slides away. */
+const Shade: React.FC<{f: number; src: Src}> = ({f, src}) => (
+  <>
+    {[0, 1].map((tree) => (
+      <div key={tree} style={{...box(-6, -9, 12, 9.4), mixBlendMode: 'multiply', opacity: 0.42, maskImage: `linear-gradient(to top, transparent 4%, #000 14%, #000 ${((9.4 - (DOOR.y + 9) + 0.9) / 9.4) * 100}%, transparent ${((9.4 - (DOOR.y + 9) + 1.9) / 9.4) * 100}%)`}}>
+        <div style={{position: 'absolute', inset: 0, ...stuff(src('shade'), 1.7, 0.3), transformOrigin: `${(6 + 2.2) * M}px ${(REST.y + 9 + 0.7) * M}px`, transform: `rotate(${0.5 * wind(f, tree)}deg)`}} />
+      </div>
+    ))}
+  </>
+);
+
 export const Street: React.FC<{f: number; src: Src; font: string}> = ({f, src, font}) => {
   const quick = aheadOf(0, 0.68, -1.4);
   const quiet = {x: onPath(aheadOf(at('quiet', 'words'), 0)).x - 0.72, y: onPath(aheadOf(at('quiet', 'words'), 0.98)).y};
-  const mat = {x: REST.x - 0.585, y: REST.y - 0.06};
+  const mat = {x: REST.x - 0.471, y: REST.y - 0.06};
   return (
     <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: streetAt(f, M)}}>
       <div style={{...box(-5, -9, 10, 12), ...stuff(src('cobbles'), 2.0625, 5, 9)}} />
@@ -94,8 +106,8 @@ export const Street: React.FC<{f: number; src: Src; font: string}> = ({f, src, f
         <Painted on={quiet} lines={SAY.quiet} size={0.17} font={font} ink={C.yellow} road={src('asphalt')} tile={1.4} cover={0.92} />
         {/* the door */}
         <div style={{...box(-6, DOOR.y - 4, 12, 4), ...stuff(src('slabs'), 1.92, 0.22), boxShadow: `0 4px 8px ${C.shadow}`}} />
-        <div style={{...box(-6, -9, 12, 9.4), ...stuff(src('shade'), 1.7, 0.3), mixBlendMode: 'multiply', opacity: 0.66, maskImage: `linear-gradient(to top, transparent 4%, #000 14%, #000 ${((9.4 - (DOOR.y + 9) + 0.3) / 9.4) * 100}%, transparent ${((9.4 - (DOOR.y + 9) + 1.3) / 9.4) * 100}%)`}} />
         <Mat on={mat} src={src} font={font} />
+        <Shade f={f} src={src} />
       </div>
     </div>
   );

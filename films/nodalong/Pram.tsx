@@ -6,7 +6,7 @@ import {Phone, SCREEN} from './Phone.tsx';
 import type {Src} from './Street.tsx';
 import {C} from './theme.ts';
 import {at} from './timing.ts';
-import {eye, rough, scaleAt, seenAt, shaken, walked} from './walk.ts';
+import {breath, eye, rough, scaleAt, seenAt, shaken, slosh, walked, wind} from './walk.ts';
 
 const MM = 1000;
 /** The round corners of the cot, in millimetres: the blanket in it, its side, its rim. */
@@ -20,9 +20,13 @@ const At: React.FC<{f: number; z: number; loose?: number; children: React.ReactN
 };
 const box = (x: number, y: number, w: number, h: number): React.CSSProperties => ({position: 'absolute', left: x, top: y, width: w, height: h});
 const cloth = (src: string, tile: number): React.CSSProperties => ({backgroundImage: `url(${src})`, backgroundSize: `${tile}px ${tile}px`});
-/** The leaves' shade goes over the pram as well as over the path: the same picture, pinned to the street. */
+/** The leaves' shade goes over the pram as well as over the path: the same picture, pinned to the street, and two branches of it as in Street.tsx. */
 const Leaves: React.FC<{f: number; src: Src}> = ({f, src}) => (
-  <div style={{position: 'absolute', inset: 0, ...cloth(src('shade'), 900), backgroundPosition: `120px ${walked(f) * MM}px`, mixBlendMode: 'multiply', opacity: 0.75 * ramp(f, at('choose', 'smooth') + 10, at('quiet', 'rise') + 22, ease.sway) * (1 - ramp(f, at('home', 'slabs') - 6, at('home', 'slabs') + 24, ease.sway))}} />
+  <>
+    {[0, 1].map((tree) => (
+      <div key={tree} style={{position: 'absolute', inset: -60, ...cloth(src('shade'), 900), backgroundPosition: `180px ${walked(f) * MM + 60}px`, transformOrigin: '1600px 60%', transform: `rotate(${0.75 * wind(f, tree)}deg)`, mixBlendMode: 'multiply', opacity: 0.5 * ramp(f, at('choose', 'smooth') + 10, at('quiet', 'rise') + 22, ease.sway) * (1 - 0.35 * ramp(f, at('home', 'slabs') - 6, at('home', 'slabs') + 24, ease.sway))}} />
+    ))}
+  </>
 );
 
 const Wheel: React.FC<{f: number; x: number; y: number}> = ({f, x, y}) => (
@@ -46,14 +50,15 @@ const Folds: React.FC<{lines: readonly string[]; w: number; h: number; wide?: nu
 );
 
 const Blanket: React.FC<{f: number; src: Src}> = ({f, src}) => {
-  // asleep: a breath every two seconds, and it can be seen once the knocking stops
-  const breath = 0.5 - 0.5 * Math.cos((f / 60) * 2 * Math.PI);
+  // the middle rises, and at the door the folds at the foot are pulled up and let go
+  const b = breath(f);
+  const up = 16 * b * ramp(f, at('home', 'brake'), at('home', 'stop'), ease.sway);
   return (
     <div style={{...box(128, -905, 394, 745), borderRadius: COT.in, overflow: 'hidden', ...cloth(src('blanket'), 250)}}>
-      <Folds w={394} h={745} wide={34} lines={['M-10 690C90 640 130 590 122 500', 'M404 640C330 610 300 560 306 470', 'M70 760C150 706 250 706 330 760']} />
+      <Folds w={394} h={745} wide={34} lines={[`M-10 ${690 - up * 0.4}C90 ${640 - up} 130 ${590 - up} 122 500`, `M404 ${640 - up * 0.4}C330 ${610 - up} 300 ${560 - up} 306 470`, `M70 760C150 ${706 - up} 250 ${706 - up} 330 760`]} />
       {/* who lies there, under it */}
-      <div style={{position: 'absolute', left: 92, top: 210, width: 214, height: 420, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,250,214,0.62), rgba(255,240,180,0.2) 62%, transparent)', filter: 'blur(10px)', transform: `translate(10px, -6px) scale(${1 + 0.035 * breath}, ${1 + 0.02 * breath})`, mixBlendMode: 'soft-light'}} />
-      <div style={{position: 'absolute', left: 74, top: 200, width: 226, height: 440, borderRadius: '50%', boxShadow: `inset ${16 + 6 * breath}px ${8 + 3 * breath}px 38px -8px rgba(84,40,0,0.62)`, filter: 'blur(9px)'}} />
+      <div style={{position: 'absolute', left: 92, top: 210, width: 214, height: 420, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,250,214,0.62), rgba(255,240,180,0.2) 62%, transparent)', filter: 'blur(10px)', transform: `translate(10px, -6px) scale(${1 + 0.035 * b}, ${1 + 0.02 * b})`, mixBlendMode: 'soft-light'}} />
+      <div style={{position: 'absolute', left: 74, top: 200, width: 226, height: 440, borderRadius: '50%', boxShadow: `inset ${16 + 6 * b}px ${8 + 3 * b}px 38px -8px rgba(84,40,0,0.62)`, filter: 'blur(9px)'}} />
       {/* the edge is turned back */}
       <div style={{position: 'absolute', left: -10, right: -10, top: 205, height: 74, ...cloth(src('blanket'), 170), filter: 'brightness(1.16) saturate(0.72)', boxShadow: '-5px 9px 14px rgba(60,28,0,0.6), inset 0 3px 5px rgba(255,255,255,0.4)', borderRadius: '0 0 60px 60px / 0 0 26px 26px'}} />
       <div style={{position: 'absolute', inset: 0, borderRadius: COT.in, boxShadow: 'inset 16px 0 26px rgba(70,34,0,0.55), inset -8px -8px 18px rgba(255,240,190,0.35)'}} />
@@ -76,7 +81,9 @@ const Hood: React.FC<{f: number; src: Src}> = ({f, src}) => (
 /** A cup of coffee as a spirit level: it moves with the last knocks, and lies still on the path. */
 const Cup: React.FC<{f: number}> = ({f}) => {
   const [r, s] = [rough(f), shaken(f)];
-  const lean = {x: 4.5 * r * Math.sin(f * 0.83), y: 4 * r * Math.sin(f * 0.61 + 1) + s.up * 500};
+  const still = Math.exp(-Math.max(0, f - at('home', 'stop')) / 40);
+  const rings = Math.max(r, f < at('home', 'brake') ? 0 : 0.4 * still * ramp(f, at('home', 'brake'), at('home', 'stop')));
+  const lean = {x: 4.5 * r * Math.sin(f * 0.83), y: 4 * r * Math.sin(f * 0.61 + 1) + s.up * 500 - 5 * slosh(f)};
   return (
     <svg width={130} height={130} viewBox="-65 -65 130 130" style={{position: 'absolute', left: 236 - 65, top: -72 - 65, overflow: 'visible'}}>
       <defs>
@@ -93,7 +100,7 @@ const Cup: React.FC<{f: number}> = ({f}) => {
         <ellipse cx={lean.x} cy={lean.y} rx={36.5} ry={36.5} fill="url(#coffee)" />
         {[0, 1, 2].map((i) => {
           const u = (((f / 15 + i / 3) % 1) + 1) % 1;
-          return <circle key={i} cx={lean.x * 1.4} cy={lean.y * 1.4} r={4 + 33 * u} fill="none" stroke="#E3B588" strokeWidth={2.6} opacity={0.85 * r * (1 - u) * Math.min(1, u * 5)} />;
+          return <circle key={i} cx={lean.x * 1.4} cy={lean.y * 1.4} r={4 + 33 * u} fill="none" stroke="#E3B588" strokeWidth={2.6} opacity={0.85 * rings * (1 - u) * Math.min(1, u * 5)} />;
         })}
         <path d="M8 -27A29 29 0 0 1 28 -5" fill="none" stroke="#F3D9BD" strokeOpacity="0.55" strokeWidth="3.4" strokeLinecap="round" transform={`translate(${lean.x * 1.8} ${lean.y * 1.8})`} />
         <circle r="37" fill="none" stroke="#000" strokeOpacity="0.35" strokeWidth="5" />

@@ -91,7 +91,7 @@ const Switch: React.FC<{f: number; font: string; id: string}> = ({f, font, id}) 
       <rect {...knob} fill={C.yellow} />
       <g clipPath={`url(#${id}k)`}>
         {ways(C.ink, '#5B4A12')}
-        <text x={195} y={SW.y + 98} fontSize={56} textAnchor="middle" fontFamily={font} fontWeight={500} fill={C.ink} opacity={said}>{SAY.done}</text>
+        <text x={195} y={SW.y + 100} fontSize={62} textAnchor="middle" fontFamily={font} fontWeight={500} fill={C.ink} opacity={said}>{SAY.done}</text>
       </g>
     </g>
   );

@@ -98,18 +98,32 @@ export const rough = (f: number) => {
   return r;
 };
 
+/** The wind at the door, about -1 to 1: it gets up as the pram stops. `tree` is which branch: two of them never move together. */
+export const wind = (f: number, tree: number) => {
+  const t = f - at('home', 'brake');
+  return ramp(f, at('home', 'brake'), at('home', 'near'), ease.sway) * (0.6 * Math.sin(t * 0.071 + tree * 2.1) + 0.4 * Math.sin(t * 0.163 + tree * 4.4));
+};
+/** What the stop does to the coffee, 1 to -1: it runs up the front of the cup and comes back, a little less each time. */
+export const slosh = (f: number) => {
+  const t = f - at('home', 'stop') + 12;
+  return t < 0 ? 0 : (1 - Math.exp(-t / 5)) * Math.exp(-t / 24) * Math.cos(t * 0.42);
+};
+/** Asleep: a breath every two seconds, 0 to 1. */
+export const breath = (f: number) => 0.5 - 0.5 * Math.cos((f / 60) * 2 * Math.PI);
+
 /** The eye: over the bar, looking straight down. `x` and `y` are measured from the bar, `h` is metres above the street. Things near it are large and quick, the street is small and slow, and this is all the depth there is. */
 export type Eye = {x: number; y: number; h: number};
-const EYES: readonly [number, number, Eye][] = [
+/** From, to, where, and how much sooner the eye goes along than down (1 is together): at the door the phone would touch the lower edge on the way in. */
+const EYES: readonly [number, number, Eye, number?][] = [
   [at('quick', 'kneel'), at('choose', 'read') + 14, {x: 0.078, y: -0.022, h: 1.246}],
   [at('quiet', 'rise'), at('quiet', 'risen'), {x: -0.075, y: -0.26, h: 1.86}],
-  [at('home', 'slabs'), at('home', 'stop') + 4, {x: -0.069, y: -0.1, h: 1.5}],
+  [at('home', 'slabs'), at('home', 'near'), {x: 0.005, y: -0.055, h: 1.325}, 1.6],
 ];
 export const eye = (f: number): Eye =>
-  EYES.reduce<Eye>((v, [a, b, to]) => {
+  EYES.reduce<Eye>((v, [a, b, to, sooner = 1]) => {
     const t = ramp(f, a, b, ease.sway);
     // height changes evenly to the eye for what lies on the bar
-    return {x: lerp(v.x, to.x, t), y: lerp(v.y, to.y, t), h: 1 + (v.h - 1) * ((to.h - 1) / (v.h - 1)) ** t};
+    return {x: lerp(v.x, to.x, t), y: lerp(v.y, to.y, 1 - (1 - t) ** sooner), h: 1 + (v.h - 1) * ((to.h - 1) / (v.h - 1)) ** t};
   }, {x: -0.075, y: -0.27, h: 1.98});
 
 /** Pixels in one metre, for a thing `z` metres above the street. */
