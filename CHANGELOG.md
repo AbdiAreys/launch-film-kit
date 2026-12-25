@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [In use](docs/placement.md): the product does its real job in its real place, and the place is different afterwards. Every direction answers where, when, what calls for it and what changed, and has a board of it.
 - [Software in motion](docs/software.md): how data acts, how a flat frame gets depth, and how a film moves somebody with nobody in it.
 - [Examples](docs/examples.md): a shelf of films for products that do not exist, each with what to take from it and what is its own. `npm run examples` lists them, and `--beside <film>` puts your frames next to theirs.
+- [Low sun](docs/tastes/low-sun.md), a taste of its own: one hard sun over a flat page, where the shadow of a thing says what the thing does not. `src/engine/Sunlit.tsx` and `sun.ts` draw it with true lengths, soft far ends, shadows that
+  climb onto the next thing, and sentences made of the light that falls through a wall. No WebGL and no Blender.
 - [The start](docs/start.md): no film before somebody was asked. `npm run ask` puts nine questions in one message, `npm run explore` draws three directions with three boards each on one page, and the person picks. `npm run new`, `demo`, `render`, `master` and `check` stop until that is done. Films from before this are left alone.
 - [Four directions](docs/directions.md): surreal, practical, motion or tech, and what each changes. The person picks, never the agent.
 - [Every single frame](docs/08-review-loop.md#every-single-frame): `npm run frames` lays out all of them, thirty on a sheet, with a page to write down what you saw. After a change only the seconds that changed come back. `master` stops while one has not been looked at.
