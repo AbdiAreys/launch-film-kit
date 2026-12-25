@@ -11,9 +11,23 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 
 | | For | Direction | Taste | Kind |
 | --- | --- | --- | --- | --- |
+| [Douse](#douse) | A weighted lid for your phone, so that the evening is yours. Invented. | surreal | one impossible rule, kept by everything in the frame | thing |
 | [Hourfold](#hourfold) | An app that finds a meeting time across time zones. | motion | none | app |
-| [Setdown](#setdown) | A mat for a repairer's bench that draws round every part set down on it, invented | practical | nap | thing |
-| [Teasel](#teasel) | A service that goes through a firm's payments overnight and finds the one that is wrong. | motion | nap | service |
+| [Lowroad](#lowroad) | A walking app that finds the way with the least noise. Invented. | motion | relief | app |
+
+## Douse
+
+A weighted lid for your phone, so that the evening is yours. Invented. **surreal**, taste one impossible rule, kept by everything in the frame, 16 seconds. [Source](../films/douse).
+
+**Take from it**
+
+- One rule is the whole film: attention has weight. The cloth, the page, the letters, the pencil, the camera and in the end the product itself obey it, and all of them ask the same function (bend.ts, state.ts, frames 0 to 264).
+- The product arrives because of the problem. Nobody puts the lid on: the phone pulls at everything, so it pulls its own lid shut (lidAt in state.ts, frames 210 to 240).
+- The ground is a scale. A checked cloth is a normal thing to have on a table, and it is also the grid that shows how hard the pull is (paint.ts, frames 84 to 240).
+- The words are the before and the after. The page says one line over and over, loses it letter by letter, and comes back as a story (drawLetters in page.ts, frames 98 to 280).
+- Pages that turn, drawn flat: 44 strips, each at its own angle, lit by the same lamp as the page they land on (drawLeaves in page.ts, frames 345 to 414).
+
+**Its own, never yours:** The table that sinks round a phone, and the checked cloth that shows it; The line 'You have read this line before.' and the story of the tide; The red lid with the beech knob, and its name.
 
 ## Hourfold
 
@@ -29,30 +43,16 @@ An app that finds a meeting time across time zones. **motion**, no named taste, 
 
 **Its own, never yours:** the drum of skies; the bands of hours; the outline that opens into the next hour; the lettering of six cities.
 
-## Setdown
+## Lowroad
 
-A mat for a repairer's bench that draws round every part set down on it, invented **practical**, taste [nap](tastes/nap.md), 17.6 seconds. [Source](../films/setdown).
-
-**Take from it**
-
-- Let the product be the ground: the mat is the stage, the screen and the place where the film speaks, so no word is laid on top (Mat.tsx, every frame)
-- Look straight down when you draw a real object in code: from above, a flat drawing with one light, true parts and true shadows is not a cartoon (Parts.tsx, frames 0 to 48)
-- Give a thing weight by leaving the ground: it rises, its shadow goes wide and soft, it comes down on its place, and nothing slides (poseOf in movement.ts, frames 56 to 126 and 208 to 330)
-- Save the biggest change of the picture for the moment the product is needed: the whole mat turns dark in a ring from the one part that was forgotten (Film.tsx, frames 354 to 376)
-- Take the tempo from the product: this watch ticks five times a second, so the film is at 150, and the tune stops one note short until the last screw is in (timing.ts and sound/score.json, frames 228 to 432)
-
-**Its own, never yours:** the bench mat that draws round things; the pocket watch, its nineteen parts and how they are laid out; the sentence with one screw left, and the mat that turns dark round it; the name Setdown, the pale paper on a dark blue bench.
-
-## Teasel
-
-A service that goes through a firm's payments overnight and finds the one that is wrong. **motion**, taste [nap](tastes/nap.md), 12 seconds. [Source](../films/teasel).
+A walking app that finds the way with the least noise. Invented. **motion**, taste [relief](tastes/relief.md), 12 seconds. [Source](../films/lowroad).
 
 **Take from it**
 
-- Build the ground from the thing the product counts: 63,360 payments are 63,360 marks, so the number on screen is true (CLOTH in product.tsx, frames 0 to 60)
-- Let the product show its reason and not a message: a thread from each figure to its twin, and the threads cross where two are swapped (Slip.tsx, frames 143 to 200)
-- Put a flat thing into its ground: the marks stand up against it, a few lean over its edge, and it leaves a print when it goes (nest in src/engine/lean.ts, frames 123 to 240)
-- Change every word of a screen that an act makes untrue, in the same frames as the act: the figures, the line and the button turn over together (Roll in Slip.tsx, frames 184 to 198)
-- Keep one change of light for the end and let it say the promise: the light crosses the cloth, night becomes morning, and nothing else moves (Film.tsx, frames 270 to 306)
+- The ground is the product's own numbers. How loud the town is at 8:40 is the height of the land, and the picture, the walk, the chart and the figures are all read from that one function (town in city.ts, frames 0 to 150).
+- One pull changes both sides at once. The line goes down in the app and the walk slides off the hills in the town, because both are the same number (wayAt and section in city.ts, frames 81 to 120).
+- The app is not laid over the picture. The land levels itself, then rises from its middle as a shelf, and the interface is printed on the top layer (sceneAt in Film.tsx, frames 36 to 68).
+- A line carries the join. The first letter opens along the footpath while the path is still bent, and both are pulled straight together, so the eye never lets go of it (besideOf in Film.tsx, frames 209 to 243).
+- The end is the promise kept and not a card that stands still: the hills round the name go down through every colour until they are green (frames 285 to 315).
 
-**Its own, never yours:** the green cloth that is combed; the coral mark that will not lie down and opens into a slip; the crossed threads between two rows of figures; the name Teasel and the morning that turns it dark on bright.
+**Its own, never yours:** Noise as hills in red, quiet as valleys in green, and the twelve inks; The walk that is pulled off the hills; The name as a valley, with the footpath as the stem of its first letter.
