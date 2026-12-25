@@ -48,6 +48,7 @@ three that your product already has. None of them is a picture until something r
 | --- | --- | --- |
 | [A drawing made of grains](#a-drawing-made-of-grains) | the brand itself is drawn loose and light, and one thing has to become the next | `Grains.tsx` |
 | [A moment of depth](#a-moment-of-depth) | the flat picture opens or tips back, once, for a second or two | `space.ts` |
+| [One set of lines](#one-set-of-lines) | many of one thing have to find an order: a crowd, a table and a seal out of the same threads | `Threads.tsx` |
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
 | [A front that makes it real](#a-front-that-makes-it-real) | the drawing becomes the working product, or one state becomes the next | `Reveal.tsx` |
@@ -81,6 +82,15 @@ const cast = () => ({parcel: makePic(420, 420, drawParcel), horn: makePic(420, 4
 - The light comes from the right here, because grains hang off the left. `hot` and `cool` are the colours a grain has on its way: take them from the thing it comes out of.
 - Move `k` at an even speed (`ease.linear`); every grain eases by itself. 16 to 24 frames is enough.
 - Grains cost bits. Look at the busiest second of the finished file, not only at stills.
+
+## One set of lines
+
+*Very close, a line is small writing: one payment. We pull back and it is one of 84, tangled. They part for a sentence, run into the rows of a table, and wind up into a seal with the name standing on the last one.*
+
+`lines.ts` says where every thread is and how thick; `Threads.tsx` draws it on one canvas, with the small print and the motion blur. The page [Engraved](tastes/engraved.md) has the code, the traps and the look it belongs to.
+
+- **A thread is one real thing** and its width is that thing's number. As decoration this is a screensaver.
+- **It is the hand of the whole film or not in it.** The rules of the table are the same threads as the crowd.
 
 ## A moment of depth
 
