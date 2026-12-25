@@ -1,0 +1,47 @@
+{
+ "about": "Wood blocks and stone on a warm floor. Nothing electronic.",
+ "seed": 14,
+ "sounds": {
+  "reach": {
+   "variants": 1,
+   "layers": [
+    {"make": "felt", "note": "E", "size": 0.6},
+    {"make": "sample", "sample": "block-2", "gain": -8, "tune": -5}
+   ]
+  },
+  "draw-back": {"variants": 1, "make": "wind", "seconds": 0.7, "low": 140, "high": 2600, "peak": 0.45},
+  "tip-up": {
+   "variants": 1,
+   "layers": [
+    {"make": "scrape", "seconds": 0.4, "size": 0.35, "gain": -4},
+    {"make": "wind", "seconds": 0.6, "low": 120, "high": 1600, "peak": 0.6}
+   ]
+  },
+  "key": {
+   "variants": 1,
+   "layers": [
+    {"make": "felt", "note": "D", "size": 0.65},
+    {"make": "sample", "sample": "switch-2", "gain": -5, "tune": -4},
+    {"make": "sample", "sample": "cajon-soft-1", "gain": -5}
+   ]
+  },
+  "ranks": {
+   "variants": 1,
+   "layers": [
+    {"make": "sample", "sample": "block-1", "tune": -3, "delay": 0.0},
+    {"make": "sample", "sample": "block-3", "tune": -5, "gain": -2, "delay": 0.21},
+    {"make": "sample", "sample": "block-2", "tune": -1, "gain": -1, "delay": 0.4},
+    {"make": "sample", "sample": "block-4", "tune": -5, "gain": -2, "delay": 0.56},
+    {"make": "sample", "sample": "block-1", "tune": -6, "delay": 0.72}
+   ]
+  },
+  "sink": {"variants": 1, "make": "paper", "seconds": 0.45, "flutter": 0, "bright": 0.45},
+  "set-down": {
+   "variants": 1,
+   "layers": [
+    {"make": "felt", "note": "E", "size": 0.9},
+    {"make": "sample", "sample": "cajon-soft-2", "tune": -3, "gain": -5, "delay": 0.006}
+   ]
+  }
+ }
+}

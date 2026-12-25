@@ -1,0 +1,21 @@
+{
+ "about": "A shirt, a towel, steam, and an iron put down on cork.",
+ "seed": 31,
+ "sounds": {
+  "flump": {"variants": 1, "layers": [
+   {"make": "felt", "note": "F", "size": 0.8},
+   {"make": "paper", "seconds": 0.4, "flutter": 14, "bright": 0.25, "gain": -3},
+   {"make": "wind", "seconds": 0.4, "low": 120, "high": 1500, "peak": 0.25, "gain": -4}]},
+  "glide": {"variants": 3, "layers": [
+   {"make": "wind", "seconds": 1.1, "low": 300, "high": 2400, "peak": 0.45},
+   {"make": "paper", "seconds": 0.9, "flutter": 0, "bright": 0.2, "gain": -8}]},
+  "steam": {"variants": 1, "make": "wind", "seconds": 1.0, "low": 2200, "high": 9000, "peak": 0.2},
+  "stroke": {"variants": 5, "make": "wind", "seconds": 0.36, "low": 500, "high": 3600, "peak": 0.5},
+  "press": {"variants": 1, "layers": [
+   {"make": "felt", "note": "C", "size": 0.75},
+   {"make": "wind", "seconds": 0.8, "low": 2000, "high": 9000, "peak": 0.18, "gain": -5}]},
+  "cork": {"variants": 1, "layers": [
+   {"make": "felt", "note": "F", "size": 0.7},
+   {"make": "sample", "sample": "cajon-soft-1", "gain": -4, "delay": 0.004}]}
+ }
+}

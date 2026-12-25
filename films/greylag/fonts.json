@@ -1,0 +1,23 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Square shoulders and even strokes, like the letters woven into a label: thread cannot draw a thin line, and this face has none.",
+      "family": "Familjen Grotesk",
+      "kind": "grotesk",
+      "id": "familjen-grotesk",
+      "package": "@fontsource-variable/familjen-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.025,
+      "descent": 0.225,
+      "files": [
+        {
+          "file": "familjen-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "414d5dfe5f3d02a327f99ad9121bd77ae931b5b754565578fb0ce4fede2de268"
+        }
+      ]
+    }
+  }
+}

@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [In use](docs/placement.md): the product does its real job in its real place, and the place is different afterwards. Every direction answers where, when, what calls for it and what changed, and has a board of it.
 - [Software in motion](docs/software.md): how data acts, how a flat frame gets depth, and how a film moves somebody with nobody in it.
 - [Examples](docs/examples.md): a shelf of films for products that do not exist, each with what to take from it and what is its own. `npm run examples` lists them, and `--beside <film>` puts your frames next to theirs.
+- Two examples: [Greylag](films/greylag), a suitcase iron and a shirt whose stripes turn into sentences where it has passed, and [Noonward](films/noonward), a calendar in low sun.
 - [Low sun](docs/tastes/low-sun.md), a taste of its own: one hard sun over a flat page, where the shadow of a thing says what the thing does not. `src/engine/Sunlit.tsx` and `sun.ts` draw it with true lengths, soft far ends, shadows that
   climb onto the next thing, and sentences made of the light that falls through a wall. No WebGL and no Blender.
 - [One line](docs/tastes/one-line.md), a taste of its own: flat strong colours and one thick line that carries the words, becomes the product's screen and is the next place when the camera goes into it. `src/engine/stroke.ts` and `Ribbon.tsx` bend a line without

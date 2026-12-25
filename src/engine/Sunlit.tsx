@@ -8,7 +8,7 @@ import {blend, type Cut, type Plate, type Solid, type Sun, type View, type Wall,
 
 /** A thing on the page. `top` is the colour that the sun is on, `side` the colour of the side we see, which is in shade. `face` is what is printed on it, laid
  * out in a box as large as the thing, and `box` says where that is. `flat` 0 to 1 turns it into the page: take
- * `tall` to 0 at the same time and it sinks in, and at 1 there is nothing left of it. */
+ * `tall` to 0 just before and it sinks in, and at 1 there is nothing left of it. */
 export type Thing = Solid & {id: string; top: string; side: string; box: readonly [number, number, number, number]; face?: React.ReactNode; flat?: number};
 
 const wanted = (walls: readonly Wall[], plates: readonly Plate[]) =>
