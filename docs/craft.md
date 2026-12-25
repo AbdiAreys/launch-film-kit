@@ -125,7 +125,7 @@ who made it. One film never did.
   full-screen number cards a beat each, each on a new ground, reads as a slide deck and looks cheap. Pick the one number
   that matters, or let the numbers arrive inside the picture that proves them (the terminal prints them, the counter
   rolls on the screen).
-- **Do it once at full length, then in half to two thirds of the time.** A loop that repeats at the same length sags.
+- **Do it once at full length, then in half to two thirds of the time.** A loop that repeats at the same length sags, and one that repeats in the same place sags sooner. When the product does its job three times, that is three pictures: another size, another side of the frame, another way to get there, the last ones on consecutive beats.
 - **Show the result.** One film taught a feature for forty seconds and never showed what it made.
 
 ## Words

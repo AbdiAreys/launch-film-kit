@@ -22,7 +22,7 @@ A taste is what somebody loves and, more useful, **what they refuse**. These are
 | Taste | In one line | Fits | Leans |
 | --- | --- | --- | --- |
 | [Low sun](tastes/low-sun.md) | One hard sun over a flat page, and the shadow says what the thing does not | Time, money, risk, before and after | practical, surreal |
-| [One line](tastes/one-line.md) | One thick line on strong flat colour: it carries the words, is the screen, and is the next place | A route, a wait, a voice, anything that goes from here to there | motion, practical |
+| [One line](tastes/one-line.md) | One thick line on strong flat colour: it carries the words, is the screen, and is the next place. No grain, no shadow, no dark screen | A route, a wait, a voice, anything that goes from here to there | motion, practical |
 | [Engraved](tastes/engraved.md) | One set of lines, like a banknote. Each is a real record and its width a real number | Many of one thing with an order in them: payments, contracts, logistics, data | tech, motion |
 | [Nap](tastes/nap.md) | A ground of thousands of the product's own marks, combed and written on like velvet | Going through a great many of something: mail, stock, footage, names | practical, tech |
 | [Relief](tastes/relief.md) | The ground is land, and its height is what the product measures | Anything that measures and then chooses: routes, noise, energy, prices | tech, surreal |

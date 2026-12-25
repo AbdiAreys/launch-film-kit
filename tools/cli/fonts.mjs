@@ -27,6 +27,7 @@ use       Downloads the fonts, puts them in public/<film>/fonts with their licen
           idea wants them (hanoi=phudu lagos=agbalumo). --why says what each has to do with the product.
           <font> is an id and, if you like, weights: overpass, overpass:400,600, literata:500,500i. Any family on
           fontsource.org works, and so does a .woff2 file you have a licence for: voice=./Brand.woff2 --family "Brand Sans"
+          One file for each weight, with commas: voice=./Brand-400.woff2,./Brand-500.woff2. The weight is read from the file.
 stretch   Letters that take any room they are given, for src/engine/stretch.ts: writes films/<film>/letters.json from a free font
           with a width and a weight axis, and its licence. Only what is needed: give it every word the letters will say. Needs uv.
           When the font is not one of the film's own, --why says why the big letters are a different design.
@@ -123,9 +124,10 @@ const use = async () => {
     const pick = c.slice(i + 1);
     if (i < 1 || !/^[a-z][a-zA-Z0-9]*$/.test(name)) die(`"${c}" needs a name in front, in letters and digits: voice=${c.replace(/^.*=/, '')}`);
     const file = /\.woff2$/i.test(pick);
-    if (file && !fs.existsSync(pick)) die(`There is no file ${pick}.`);
+    const own = file ? pick.split(',') : [];
+    for (const p of own) if (!fs.existsSync(p)) die(`There is no file ${p}.`);
     if (file && !o.family) die('Give the font its name: --family "Brand Sans"');
-    const {font, files} = file ? ownFont({file: pick, family: o.family}) : await getFont(parseChoice(pick));
+    const {font, files} = file ? ownFont({files: own, family: o.family}) : await getFont(parseChoice(pick));
     const why = o.why ?? (fonts[name]?.family === font.family ? fonts[name].why : undefined);
     fonts[name] = {...(why ? {why} : {}), ...font};
     fs.mkdirSync(dir, {recursive: true});

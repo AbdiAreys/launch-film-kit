@@ -10,6 +10,7 @@ import {boardFindings} from './balance.mjs';
 import {WORDS_TAG} from '../../src/engine/words.ts';
 import {BOARDS, SAYS, nextStep, startOf} from '../start/start.mjs';
 import {starterPictures} from './new.mjs';
+import {changes, stillness} from '../start/moves.mjs';
 import {boardIndex, boardProblemsOf, brokenBoards, starterOf, starters} from '../start/boards.mjs';
 
 const {values: o, positionals: [film]} = cli(
@@ -109,6 +110,7 @@ const boards = fs.existsSync(shownFile) ? readJson(shownFile).boards : {};
 const lengths = (fs.existsSync(shownFile) ? readJson(shownFile).frames : null) ?? {};
 const lost = [];
 const places = [];
+const slow = [];
 try {
   const comps = new Map((await getCompositions(serveUrl, {puppeteerInstance: browser, chromiumOptions: CHROMIUM})).map((c) => [c.id, c]));
   for (const d of directions) {
@@ -132,7 +134,10 @@ try {
       }, frame: Math.floor(composition.durationInFrames * 0.6), output: path.join(out, `${d.id}-${b}.jpg`), imageFormat: 'jpeg', jpegQuality: 92, overwrite: true, puppeteerInstance: browser, chromiumOptions: CHROMIUM, timeoutInMilliseconds: FRAME_TIMEOUT});
       if (moves) await renderVideo({serveUrl, composition, out: path.join(out, `${d.id}-${b}.mp4`), scale: 2 / 3, crf: 20, browser, label: `${d.id}-${b} `});
       boards[d.id].push(b);
-      if (b === 'move') lengths[d.id] = composition.durationInFrames;
+      if (b === 'move') {
+        lengths[d.id] = composition.durationInFrames;
+        slow.push(...stillness(changes(path.join(out, `${d.id}-move.mp4`)), composition.fps).map((s) => `${d.id}-move: ${s}`));
+      }
       console.log(`  ${d.id}-${b}`);
     }
     places.push(...boardFindings(d.id, read));
@@ -163,4 +168,5 @@ dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px;margin:18px 0 
 console.log(`${rel(out)}/page.html and sheet.jpg: ${files.length} boards.`);
 if (lost.length) die(`No board for ${lost.join(', ')}. Add ${lost.length === 1 ? 'it' : 'them'} to films/${film}/explore/boards/index.ts.`);
 if (places.length) console.log(`Where the words stand (docs/balance.md):\n${places.map((p) => `  - ${p}`).join('\n')}`);
+if (slow.length) console.log(`How the moves go, measured:\n${slow.map((s) => `  - ${s}`).join('\n')}`);
 console.log(`Look at every one yourself first. Then ${nextStep(film, 'pick')}`);

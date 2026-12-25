@@ -10,7 +10,7 @@ however well each picture is made. So the idea is written as a chain, and the jo
    it does not have to be an object somebody could photograph. It does have to be [something to look at](brand.md#what-goes-in-it) that comes from the product, so say beside each one what it looks like.
 2. **Look at their shapes, colours, darkness and movement,** and find what two of them already share. A wedge of melon is
    a play button. Six wedges are a lid. The inside of a can is black, and so is a night.
-3. **Deal the cards:** `npm run cards -- <film>`. Each thing gets three moves that were seen to work on finished films, with why they work and how fast they go. Cross them with your things.
+3. **Deal the cards:** write your things under "What the film shows" in `brief.md`, then `npm run cards -- <film>`. Each thing gets three moves that were seen to work on finished films, with why they work and how fast they go. Cross them with your things.
    [How the cards work](#the-cards).
 4. **Write ten chains, one line each:** "A becomes B becomes C, becomes the mark". Write the best three out with the
    frame in the middle of each change described: that frame has to be a picture worth stopping on.

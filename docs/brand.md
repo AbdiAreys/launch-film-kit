@@ -11,7 +11,7 @@ that invents one is about the drawing, and the owner of the product does not rec
 1. **What happens, in one line,** in plain words, as somebody using it would say it: "you press two keys and the thing you wanted is there".
 2. **The control.** The smallest real part of the product that starts everything: a key, a button, a field, a switch, a lid. Copy it exactly from the product, large enough to fill most of the frame, in each state it
    has: waiting, pressed, done. This is usually the best picture in the film, and nobody else has it.
-3. **The screens.** Two or three, built as components with the product's own spacing, letters, icons and words, so that every part can move by itself (`npm run capture` measures them, or records them). Real
+3. **The screens.** Two or three, built as components with the product's own spacing, letters, icons and words, so that every part can move by itself (`npm run capture` measures them, or records them; when it cannot, take the sizes from a screenshot in the press kit or the help pages). Real
    content, whole enough to use: never grey bars. No screen? Then what goes in and what comes out: the message, the sound wave, the picture, the row.
 4. **The things.** Six to ten things people have because of the product, with names: what they made, sent, booked, found, fixed. As they really look. When a thing is real and has a surface, food, a place, a
    shoe, it is a photograph (`npm run photos`), cut out. When it lives on a screen, it is that piece of the screen.

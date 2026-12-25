@@ -11,7 +11,7 @@ top. One orange filter on everything, to hide that none of it matched. This page
 - **It shares the shot.** The same camera, the same perspective, the same light and grain, the same blur when the camera moves. In code: the words are inside the world that the camera moves, and inside its shutter, never on a layer above it.
 - **It comes from there too.** It rises out of the edge it stands on, is uncovered by the thing that passes, lights up as the lamp does. It does not fade in over the picture.
 - **Beside the thing, not over the middle:** [where words sit](balance.md).
-- **Small.** 50 to 90 px at 1080 lines for most of what is said. A word that belongs is read at that size, and it leaves the picture whole. Large letters are an [event](../.agents/skills/set-film-type/SKILL.md#size).
+- **Small.** 50 to 90 px at 1080 lines for most of what is said. A word that belongs is read at that size, and it leaves the picture whole. Large letters are an [event](../.agents/skills/set-film-type/SKILL.md#size). A word that is made of the ground itself, combed, cut or grown, needs about 200 px before its strokes hold enough marks to be read: that is one short word, once or twice in a film.
 - **A normal face at a medium weight,** unless the brand has its own: [the skill](../.agents/skills/set-film-type/SKILL.md).
 
 `<Planted>` in `src/engine/Planted.tsx` stands a line on an edge, word by word, on the frames of the voice.
@@ -32,7 +32,7 @@ The screen is the hardest thing to make belong, and the first thing people see i
 
 - **Use the brand's own, whole, as they made it.** Take the live version from the brand kit when there is one: the moving one, not a picture of it. Never a crop, a silhouette or your own drawing of it.
 - **It stands in the place.** Its feet are on the ground, it is lit from the side the light comes from, it has the grain of the picture, it casts what it should, and the ground answers when it lands.
-- **It has weight and wants something.** It looks at a thing before it goes there.
+- **It has weight and wants something.** It looks at a thing before it goes there. It does only what its own version can do: one that has no wings hops in an arc. Never add a part, mirror it or squash it to turn it round.
 - A cut-out with a clean edge over a photograph is a sticker. If you cannot make it belong, build the place in the material the character is made of.
 
 ## Colour

@@ -32,7 +32,7 @@ If two fonts do the same job, drop one. If the film has a second speaker, a mach
    by the people the films were for. If the product has fonts, look at those first:
    `npm run capture -- look <address> --film <film>`, then
    `npm run fonts -- suggest --brand out/<film>/capture/brand.json`. A brand font the owner has a licence for goes in as a file:
-   `npm run fonts -- use <film> voice=./Brand.woff2 --family "Brand Sans"`. Otherwise the command names the nearest free one.
+   `npm run fonts -- use <film> voice=./Brand-400.woff2,./Brand-500.woff2 --family "Brand Sans"`. Otherwise the command names the nearest free one.
 2. **Ask what the letters could come from.** The product's own world has type in it: the till receipt, the trail sign, the
    page of a book, the timetable, the terminal. That beats a mood word.
 3. **Get a shortlist.** `npm run fonts -- suggest <three to six words>` with how the product feels and where it comes from. Add

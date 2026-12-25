@@ -71,10 +71,10 @@ const ranges = (t) => {
   return out;
 };
 
-/** {ascent, descent} in em (both positive), `axes` by tag as [min, max], and `chars` as [first, last] ranges. */
+/** {ascent, descent} in em (both positive), the `weight` and `italic` it calls itself, `axes` by tag as [min, max], and `chars` as [first, last] ranges. */
 export const readFont = (buf) => {
   const table = tables(buf);
-  const [head, hhea, cmap, fvar] = ['head', 'hhea', 'cmap', 'fvar'].map(table);
+  const [head, hhea, cmap, fvar, os2] = ['head', 'hhea', 'cmap', 'fvar', 'OS/2'].map(table);
   if (!head || !hhea || !cmap) throw new Error('This .woff2 file has no line metrics or no characters in it.');
   const em = head.readUInt16BE(18);
   const axes = {};
@@ -87,7 +87,7 @@ export const readFont = (buf) => {
     }
   }
   const round = (n) => Math.round(n * 10000) / 10000;
-  return {ascent: round(hhea.readInt16BE(4) / em), descent: round(-hhea.readInt16BE(6) / em), axes, chars: ranges(cmap)};
+  return {ascent: round(hhea.readInt16BE(4) / em), descent: round(-hhea.readInt16BE(6) / em), weight: os2 ? os2.readUInt16BE(4) : null, italic: Boolean(head.readUInt16BE(44) & 2), axes, chars: ranges(cmap)};
 };
 
 export const covers = (chars, ch) => {

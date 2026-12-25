@@ -48,6 +48,9 @@ Remotion shows a picture for each frame, so a shader has to be told the time and
 
 Neither is part of the kit. They cost an install and a graphics card, and most of what they give (grain, dots, bands, glass) is thirty lines of canvas here. Take one for a single material, never as the ground of a whole film, where it reads as a filter.
 
+**The brand has a live one of its own?** Take it as it is: `live` and `<Live>` in `src/engine/Live.tsx` hold one hidden canvas for it, seed its chance, and copy its picture onto a flat canvas in the frame, so that it stands inside the scene, under the same camera and the same words. Plain `.js` needs a small `.d.ts` beside it. On a computer
+with no screen set `LAUNCH_GL=angle-egl`.
+
 ## When several agents build it
 
 One lead who has seen the film decides, the others build. What worked, with cheap models too:

@@ -69,7 +69,7 @@ import {LOOK} from './slate';
 
 Times are frames of the shot, places are pixels of a 1920 by 1080 frame, and everything is drawn from the frame alone.
 
-- **Start from the product's own screen.** `npm run capture` and the [brand kit](brand.md) say what is on it. Rebuild that with these parts: its order, its words, its control. A part that does not fit is changed or written again, never the product.
+- **Start from the product's own screen.** `npm run capture` and the [brand kit](brand.md) say what is on it. From a screenshot: read off the width of the window, the height of one row, the size of its words and its corner, as a share of the window, and give those to the skin. Rebuild that with these parts: its order, its words, its control. A part that does not fit is changed or written again, never the product.
 - **A generic part looks generic.** Before you use `Results` as it is, ask what this product's row has that no other has: a waveform, a swatch, a tiny map, a moon. Draw that with `Art`.
 - **Three kinds of screen at least** in one film: a list, a page and a control that is held, or whatever this product has. The same list three times is one shot.
 - **The skin comes from the look they approved:** `skinOf(LOOK)`. For the light theme, `skinOf(LOOK, {on: 1, ...})` with the paper colours.

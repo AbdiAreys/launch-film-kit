@@ -55,6 +55,7 @@ three that your product already has. None of them is a picture until something r
 | [A line that bends, carries words and can be gone into](tastes/one-line.md#the-code) | one thick line leads from place to place: a route, a thread, a wave, a word | `Ribbon.tsx`, `stroke.ts` |
 | [A screen in parts](software.md#the-screen-gives-way-to-the-film) that wear the film | the product is software: its parts walk out of the window and are laid out again in the scene | `Pieces.tsx`, `look.ts` |
 | [Whole screens, rows, tables, pages, a phone](app.md) | the product is software, and it should look like software somebody uses | `app/` |
+| [The brand's own live mark or a shader, inside the scene](rebuild.md#a-shader-when-it-helps) | the brand already draws something with code | `Live.tsx` |
 | [A wall that turns into the screen, and doors to the next place](tastes/in-place.md#the-code) | the film starts in a real place | `Doors.tsx`, `doors.ts` |
 | [Photographs with another hour, in cells, with words behind things](rebuild.md#how-the-hard-ones-are-made) | one picture has to be several, or turn into the next | `picture.tsx` |
 | [Woven labels, falling apart, ribbons, glass](rebuild.md#how-the-hard-ones-are-made) | one change in the film should be strange, and it means something | `Weave.tsx`, `Crumble.tsx`, `Ribbons.tsx`, `Slab.tsx` |

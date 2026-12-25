@@ -33,7 +33,7 @@ const LOADS = /filmFonts\(|theme['"]|look['"]|fonts['"]/;
 export const signs = (code) => {
   const out = [];
   const say = (what) => out.push(what);
-  const tilt = [...code.matchAll(/rotate\((-?\d+(?:\.\d+)?)deg\)/g)].find((m) => Math.abs(+m[1]) > 0 && Math.abs(+m[1]) <= 12);
+  const tilt = [...code.matchAll(/rotate\((-?\d+(?:\.\d+)?)deg\)|(?<!\.)rotate\((-?\d+(?:\.\d+)?)(?: [^)]*)?\)/g)].find((m) => Math.abs(+(m[1] ?? m[2])) > 0 && Math.abs(+(m[1] ?? m[2])) <= 12);
   if (tilt) say(`"${tilt[0]}" tilts something a little to make it lively. Straight, or turned because something turned it`);
   if (/textTransform:\s*['"]uppercase['"]/.test(code) && /letterSpacing:\s*['"]?0*\.?[1-9]/.test(code)) say('small spaced capitals as a label. Say it in the sentence, or leave it out');
   if (/borderRadius:\s*(?:['"]?(?:999+|50vh|100vh|\d{3,}px)|\d{3,}\b)/.test(code)) say('a pill. Give the control the shape it has in the product');
@@ -133,7 +133,10 @@ export const slateOf = (film, id, root = ROOT) => slateFrom(filesIn(path.join(ro
 /** Where the code of a file cannot be read at all, by TypeScript when it is installed: one line each. */
 export const brokenCode = async (files) => {
   const ts = await import('typescript').then((m) => m.default, () => null);
-  if (!ts) return [];
+  if (!ts) {
+    console.log('Note: npm install has not been run here, so nobody has checked that the code of the boards can be read.');
+    return [];
+  }
   return Object.entries(files)
     .filter(([name]) => /\.tsx?$/.test(name))
     .flatMap(([name, text]) => {

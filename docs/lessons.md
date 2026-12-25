@@ -93,6 +93,9 @@ a film made by recolouring another is thrown away.
 the owner asked what they were. Rule: a thing on screen looks like itself at the size and speed it is seen, with its icon, its name and its words, and is
 readable for half a second before it moves away.
 
+**The best idea was shown six times in one place.** A bird that eats the posts nobody needed: a strong start, a strong end, and ten seconds between them in which it sat on the left and a line of 40 px came and went on the right. Every rule about
+size, pace and rest had passed. Rule: [each time is another picture](craft.md#showing-the-product), and a wall, a crowd or a night behind the action is light enough to be seen, or the frame counts as empty.
+
 **A false number, a wrong clock and a real domain reached the picture.** A clock read 07:59 and then 07:09. Rule: every
 claim and every animated number comes from the facts file, and domains and names are invented unless listed.
 

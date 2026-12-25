@@ -24,7 +24,7 @@ Then `npm run new -- <film>` starts the film **as the boards they approved**: [t
 
 ## 2. Gather
 
-[The brand kit](brand.md) says how. It is also the part of the exploration that looks outwards: put three rivals side by side and write what they all do. That is the look you may not have.
+[The brand kit](brand.md) says how. It is also the part of the exploration that looks outwards: put three rivals side by side and write what they all do. That is the look you may not have. If you cannot open a site, write what you know of three real products of the same kind, and mark it as from memory.
 
 ## 3. Explore
 
@@ -39,7 +39,7 @@ In `EXPLORE.md` each says, in a line:
 | --- | --- |
 | Leans | surreal, practical, motion or tech, one or two |
 | Look | [tech](tech.md), [collage](collage.md) or colour ([worlds](worlds.md)) |
-| Taste | One of [the tastes](taste.md#3-take-one-taste-and-go-all-the-way), a different one for each, or your own on a page beside this one |
+| Taste | One of [the tastes](taste.md#3-take-one-taste-and-go-all-the-way), a different one for each, or your own, on a page beside `EXPLORE.md` (`taste-<its name>.md`) |
 | Idea | The film in one sentence, with this product in it |
 | In use | [Where and when, what calls for it, what it does, what is different after](placement.md#before-the-first-drawing) |
 | Ground | What everything stands on, and where in the product it comes from |
@@ -59,7 +59,7 @@ and their size. The three boards take everything from it. If the direction is pi
 
 - `A-key`: the picture people would send to a friend, with the words standing in it.
 - `A-use`: the product doing its job in this world. If it has a screen, that is properly designed, with real content.
-- `A-move`: two to four seconds that move, with the hardest change in the direction. The still on the sheet is taken at 60% of it, so something has to be happening there. A direction whose move does not work is not one.
+- `A-move`: two to four seconds that move, with the hardest change in the direction. The still on the sheet is taken at 60% of it, so something has to be happening there. It is already going on its first frame and still going on its last: the tool measures how long it stands still and says so. A direction whose move does not work is not one.
 
 **Boxes with text in them are not a board.** Each direction has its own file (`boards/A.tsx`, `B.tsx`, `C.tsx`), and starts from something that already looks like something: the code of its [taste](taste.md#3-take-one-taste-and-go-all-the-way), a [part](parts.md), a
 drawn path, a photograph, footage. Before you write one, open the source of the two nearest [examples](examples.md) and see how much is in one frame. `npm run explore -- <film> --read` reads your code and names what makes a board look like nobody designed it: a font that was never loaded, a sheet of paper tilted two
@@ -76,6 +76,8 @@ export default [{id: 'A-key', component: A.Key}, {id: 'A-use', component: A.Use}
 
 Pictures, footage and fonts for the boards come from the same commands as for a film (`npm run photos`, `footage`, `fonts -- use`), and what is picked is already there when the film starts. Finish all three with the same care. A weak
 board beside a strong one is a way of choosing for somebody.
+
+**Before the tool draws**, `brief.md` (the answers and "What the film shows"), `KIT.md` and `EXPLORE.md` are complete: `npm run explore -- <film> --read` names what is missing. The idea cards (`npm run cards`) are a help and not a gate.
 
 **Look at all nine before they do.** Would you be glad if they picked the worst one? If not, it is not ready.
 

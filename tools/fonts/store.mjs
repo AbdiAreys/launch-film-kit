@@ -121,22 +121,26 @@ export const getFont = async ({id, weights}) => {
   return {font, files: [...got.map(({name, buf}) => ({name, buf})), {name: `${id}-LICENSE.txt`, buf: licence}]};
 };
 
-/** A .woff2 file the owner has a licence for. It is never downloaded again, so it has no package. */
-export const ownFont = ({file, family, weight}) => {
-  const buf = fs.readFileSync(file);
-  const facts = readFont(buf);
-  const range = facts.axes.wght;
-  const name = path.basename(file).toLowerCase().replace(/[^a-z0-9.]+/g, '-');
+/** .woff2 files the owner has a licence for, one for each weight. They are never downloaded again, so they have no package. The weight is
+ * what the file calls itself. */
+export const ownFont = ({files, family}) => {
+  const got = files.map((file) => {
+    const buf = fs.readFileSync(file);
+    const facts = readFont(buf);
+    return {name: path.basename(file).toLowerCase().replace(/[^a-z0-9.]+/g, '-'), buf, facts, style: facts.italic ? 'italic' : 'normal', weight: facts.axes.wght ? facts.axes.wght.join(' ') : String(facts.weight ?? 400)};
+  });
+  const twice = got.find((a, i) => got.some((b, k) => k < i && b.weight === a.weight && b.style === a.style));
+  if (twice) throw new Error(`Two of these files call themselves weight ${twice.weight}. Give the second one a name of its own.`);
   return {
     font: {
       family,
       kind: 'own',
       license: 'your own licence',
-      ascent: facts.ascent,
-      descent: facts.descent,
-      files: [{file: name, style: 'normal', weight: range ? range.join(' ') : String(weight ?? 400), sha256: sha(buf)}],
+      ascent: got[0].facts.ascent,
+      descent: got[0].facts.descent,
+      files: got.map(({name, buf, style, weight}) => ({file: name, style, weight, sha256: sha(buf)})),
     },
-    files: [{name, buf}],
+    files: got.map(({name, buf}) => ({name, buf})),
   };
 };
 
