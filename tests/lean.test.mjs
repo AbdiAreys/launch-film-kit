@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {blade, clothOf, comb, leans, lookTo, onCloth, onFrame, ring, sheen, slab, wake} from '../src/engine/lean.ts';
+import {blade, clothOf, comb, leans, lookTo, nest, onCloth, onFrame, outside, ring, sheen, slab, wake} from '../src/engine/lean.ts';
 
 const cloth = clothOf(96, 54, 1920, 1080);
 const mean = (list) => list.reduce((s, v) => s + v, 0) / list.length;
@@ -75,4 +75,20 @@ test('a mark and a sheet have the same points in the same order', () => {
   assert.deepEqual([reach(m, 0), reach(m, 1), reach(s, 0), reach(s, 1)], [[95, 105], [60, 140], [-50, 250], [0, 200]]);
   // both start at the top and go clockwise: a quarter of the way round, each is on the right
   assert.ok(m[30][0] > 104 && s[30][0] === 250);
+});
+
+test('a sheet lies in the pile: flat under it, standing against its edge, untouched further off', () => {
+  const [at, half] = [[960, 540], [300, 150]];
+  const a = leans(cloth, 4, [nest(at, half, 184, 60)]);
+  const by = (from, to) => [...a].filter((_, i) => { const d = outside(cloth.x[i], cloth.y[i], at, half); return d >= from && d <= to; });
+  assert.ok(by(0, 0).every((v) => sheen(v, 0) < 0.05));
+  assert.ok(mean(by(0.01, 12).map((v) => sheen(v, 0))) > 0.4);
+  assert.ok(by(60, 5000).every((v) => v === 4));
+});
+
+test('the corners of a slab can be rounded, and nothing else moves', () => {
+  const [sharp, soft] = [slab(0, 0, 400, 200, 480), slab(0, 0, 400, 200, 480, 30)];
+  assert.ok(soft.every(([x, y]) => Math.abs(x) <= 200.001 && Math.abs(y) <= 100.001));
+  assert.ok(soft.every(([x, y]) => Math.abs(x) < 170 || Math.abs(y) < 70 || Math.abs(Math.hypot(Math.abs(x) - 170, Math.abs(y) - 70) - 30) < 0.001));
+  assert.deepEqual(soft[0], sharp[0]);
 });

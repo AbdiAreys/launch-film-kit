@@ -97,6 +97,26 @@ export const wake = (path: readonly Point[], wide: number): Turn => {
   };
 };
 
+/** How far outside a sheet a point is: 0 anywhere under it. `half` is half its width and half its height. */
+export const outside = (x: number, y: number, at: Point, half: Point) => Math.hypot(Math.max(0, Math.abs(x - at[0]) - half[0]), Math.max(0, Math.abs(y - at[1]) - half[1]));
+
+/** What a sheet does to the pile it lies in: the marks within `wide` of its edge stand up against it, some leaning over it and some away.
+ * Under it they are pressed flat, to `flat`. Draw the ones nearest the edge again on top of the sheet, and it lies in the cloth and not on it. */
+export const nest = (at: Point, half: Point, flat: number, wide = 30): Turn => ({
+  by: (x, y, own) => {
+    const d = outside(x, y, at, half);
+    return d === 0 ? 1 : soft(clamp01((wide * (0.55 + 0.45 * own) - d) / (0.8 * wide)));
+  },
+  to: (x, y, own) => {
+    if (outside(x, y, at, half) === 0) return flat;
+    // across the edge, whichever edge it is, but never square to it: a pile leans with its neighbours, a little one way and then the other
+    const side = (Math.abs(x - at[0]) - half[0]) / half[0] > (Math.abs(y - at[1]) - half[1]) / half[1];
+    const along = side ? y : x;
+    return (side ? 0 : 90) + 44 * Math.sin(along / 17 + 1.4 * Math.sin(along / 41)) + 30 * (own - 0.5);
+  },
+  short: true,
+});
+
 /** The camera over the cloth: the point it looks at, and how close it is. */
 export type Look = {x: number; y: number; zoom: number};
 /** From one look to another, at a steady rate to the eye. The place it closes on stays under it: with a plain lerp of x and y it swims. */
@@ -123,12 +143,16 @@ export const blade = (x: number, y: number, lean: number, long: number, wide: nu
   });
 };
 
-/** A plain sheet as an outline, from the middle of its top, clockwise, with the points of `blade` in the same order. */
-export const slab = (x: number, y: number, w: number, h: number, n = 120): Point[] =>
+/** A plain sheet as an outline, from the middle of its top, clockwise, with the points of `blade` in the same order. `r` rounds its corners. */
+export const slab = (x: number, y: number, w: number, h: number, n = 120, r = 0): Point[] =>
   Array.from({length: n}, (_, i) => {
     const t = (i / n) * Math.PI * 2;
     const [sx, sy] = [Math.sin(t), -Math.cos(t)];
     // the corner is where both reach 1; a quarter of the points goes to each side
     const k = 1 / Math.max(Math.abs(sx), Math.abs(sy));
-    return [x + (sx * k * w) / 2, y + (sy * k * h) / 2];
+    const [px, py] = [(sx * k * w) / 2, (sy * k * h) / 2];
+    const [qx, qy] = [Math.abs(px) - (w / 2 - r), Math.abs(py) - (h / 2 - r)];
+    if (r <= 0 || qx <= 0 || qy <= 0) return [x + px, y + py];
+    const q = r / Math.hypot(qx, qy);
+    return [x + Math.sign(px) * (w / 2 - r + qx * q), y + Math.sign(py) * (h / 2 - r + qy * q)];
   });

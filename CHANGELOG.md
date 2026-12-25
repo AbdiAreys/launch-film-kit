@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Teasel](films/teasel/brief.md), an example film in the taste [nap](docs/tastes/nap.md), with what was wrong in its first render and what was done about it. `nest` lays a sheet into the pile, and `Nap` takes a light that crosses the cloth.
+- [Setdown](films/setdown/brief.md), an example film: a practical one, for an invented bench mat that draws round every part of a watch and turns dark round the screw that was forgotten. One place, one camera, everything drawn in code, and `example.json` says what to take from it.
 - [Taste](docs/taste.md): how to choose well with no reference film. Write down the average and leave it, take one taste for each direction and go all the way, choose between two and never score one. References are now optional everywhere.
 - `npm run explore -- <film> --read` reads the code of the boards and refuses the ones nobody designed: boxes with text, a font that was never loaded, a sheet tilted two degrees, spaced capitals, pills, glows, a word that blinks into another, a taste that is named and not used. Each direction now has its own file. `npm run check` names the same signs in a finished film.
 - [In use](docs/placement.md): the product does its real job in its real place, and the place is different afterwards. Every direction answers where, when, what calls for it and what changed, and has a board of it.

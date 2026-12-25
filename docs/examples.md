@@ -12,8 +12,8 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 | | For | Direction | Taste | Kind |
 | --- | --- | --- | --- | --- |
 | [Hourfold](#hourfold) | An app that finds a meeting time across time zones. | motion | none | app |
-| [Latchet](#latchet) | a chip in a luggage tag that still knows where the bag is going when the paper label is gone (invented) | tech | nested | thing |
-| [Quittance](#quittance) | an accounting app that matches every payment that comes in to the invoice it pays (invented) | motion | engraved | app |
+| [Setdown](#setdown) | A mat for a repairer's bench that draws round every part set down on it, invented | practical | nap | thing |
+| [Teasel](#teasel) | A service that goes through a firm's payments overnight and finds the one that is wrong. | motion | nap | service |
 
 ## Hourfold
 
@@ -29,30 +29,30 @@ An app that finds a meeting time across time zones. **motion**, no named taste, 
 
 **Its own, never yours:** the drum of skies; the bands of hours; the outline that opens into the next hour; the lettering of six cities.
 
-## Latchet
+## Setdown
 
-a chip in a luggage tag that still knows where the bag is going when the paper label is gone (invented) **tech**, taste nested, 16 seconds. [Source](../films/latchet).
-
-**Take from it**
-
-- A product with no screen can be shown by the work it causes: the chip is seen for three seconds and its result, a belt that turns, for the rest (timing.ts, frames 120 to 300).
-- One plan drawn twice makes a join that needs no trick: `Wiring` and `Hall` in hall.tsx read the same paths, the same bags and the same letters, and a growing circle swaps one for the other on a ground of one colour (frames 180 to 206).
-- Places can lie inside each other: plan.ts keeps the hall, the case and the chip as three sizes and one camera, so the film falls from a suitcase into a chip without a cut (frames 54 to 132).
-- The thing that does the damage also brings the words: in belt.tsx the words are printed on the rubber and on the case, and the gantry uncovers them as it goes over (frames 6 to 20 and 80 to 88).
-- To go along with a moving thing, move its place in the frame evenly and work the camera out from that: `follow` in plan.ts (frames 288 to 364).
-
-**Its own, never yours:** The fall from case to tag to chip to hall, and coming out at the same case.; Belts and bags seen straight from above, with the yellow case among them.; Wiring that becomes a baggage hall.; The three notes for a three-letter place..
-
-## Quittance
-
-an accounting app that matches every payment that comes in to the invoice it pays (invented) **motion**, taste [engraved](tastes/engraved.md), 10 seconds. [Source](../films/quittance).
+A mat for a repairer's bench that draws round every part set down on it, invented **practical**, taste [nap](tastes/nap.md), 17.6 seconds. [Source](../films/setdown).
 
 **Take from it**
 
-- One material can be the whole film: the same 84 threads are the payments, the rules of the table and the seal, and `layAt` in Film.tsx only says where they are (frames 0 to 300).
-- One coloured thread is followed from the first frame to the last, and it has a new job each time: a record to read, a line to stand on, the outline of a key, the missing payment, the tail of the letter Q (Film.tsx: `taut`, `looped`, `lost`, `tail`).
-- A button need not lie on the picture: `looped` takes the thread once round the words, and when the key is pressed that outline becomes the edge of the next ground (frames 88 to 123).
-- The table is not a screen that arrives. The threads lie down as its rules, thick where many payments belong to one invoice, and the words are written on them (frames 109 to 141).
-- Room for a sentence comes from `split` in src/engine/lines.ts: the crowd goes to both sides of the frame, so there is no box round the words (frames 33 to 85).
+- Let the product be the ground: the mat is the stage, the screen and the place where the film speaks, so no word is laid on top (Mat.tsx, every frame)
+- Look straight down when you draw a real object in code: from above, a flat drawing with one light, true parts and true shadows is not a cartoon (Parts.tsx, frames 0 to 48)
+- Give a thing weight by leaving the ground: it rises, its shadow goes wide and soft, it comes down on its place, and nothing slides (poseOf in movement.ts, frames 56 to 126 and 208 to 330)
+- Save the biggest change of the picture for the moment the product is needed: the whole mat turns dark in a ring from the one part that was forgotten (Film.tsx, frames 354 to 376)
+- Take the tempo from the product: this watch ticks five times a second, so the film is at 150, and the tune stops one note short until the last screw is in (timing.ts and sound/score.json, frames 228 to 432)
 
-**Its own, never yours:** 84 threads that become a ledger.; The orange thread and all it turns into.; The Q made of one ring of payments and one thread.; The seven invoices and the one that was missing..
+**Its own, never yours:** the bench mat that draws round things; the pocket watch, its nineteen parts and how they are laid out; the sentence with one screw left, and the mat that turns dark round it; the name Setdown, the pale paper on a dark blue bench.
+
+## Teasel
+
+A service that goes through a firm's payments overnight and finds the one that is wrong. **motion**, taste [nap](tastes/nap.md), 12 seconds. [Source](../films/teasel).
+
+**Take from it**
+
+- Build the ground from the thing the product counts: 63,360 payments are 63,360 marks, so the number on screen is true (CLOTH in product.tsx, frames 0 to 60)
+- Let the product show its reason and not a message: a thread from each figure to its twin, and the threads cross where two are swapped (Slip.tsx, frames 143 to 200)
+- Put a flat thing into its ground: the marks stand up against it, a few lean over its edge, and it leaves a print when it goes (nest in src/engine/lean.ts, frames 123 to 240)
+- Change every word of a screen that an act makes untrue, in the same frames as the act: the figures, the line and the button turn over together (Roll in Slip.tsx, frames 184 to 198)
+- Keep one change of light for the end and let it say the promise: the light crosses the cloth, night becomes morning, and nothing else moves (Film.tsx, frames 270 to 306)
+
+**Its own, never yours:** the green cloth that is combed; the coral mark that will not lie down and opens into a slip; the crossed threads between two rows of figures; the name Teasel and the morning that turns it dark on bright.

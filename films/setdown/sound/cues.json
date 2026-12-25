@@ -1,0 +1,26 @@
+{
+ "about": "What touches is heard, in its own metal. The marimba plays the run of parts, so only the first of them has a sound of its own. Print is silent.",
+ "space": "studio",
+ "bed": {"lufs": -15.5},
+ "bus": {"glue": 1.2, "drive": 1.5},
+ "cues": [
+  {"on": "stop.stops", "play": "stop", "level": -19, "class": "secondary", "room": -13, "pan": -0.2},
+  {"on": "apart.down", "play": "first", "level": -20, "class": "secondary", "room": -14, "pan": -0.1},
+  {"on": "left.flip", "play": "dark", "level": -9, "class": "hero", "room": -13},
+  {"on": "left.grip", "play": "grip", "level": -13, "class": "hero", "room": -13, "pan": -0.1},
+  {"on": "left.seat", "play": "seat", "level": -17, "class": "secondary", "room": -14, "pan": -0.15},
+  {"on": "left.turn", "play": "turn", "level": -23, "class": "secondary", "room": -14, "pan": -0.15},
+  {"on": "runs.tick", "play": "runs", "level": -7, "class": "hero", "room": -13, "pan": -0.1}
+ ],
+ "silent": {
+  "stop.tick": "the watch ticks in the score",
+  "apart.kept": "print is silent",
+  "apart.settled": "the marimba's last note is this part",
+  "back.home": "the marimba plays the way home, one note for each part",
+  "back.train": "the same run",
+  "back.whole": "the same run stops here, on a note that wants another",
+  "left.dive": "the band has left, and the mat turning dark still rings",
+  "runs.wipe": "one frame after the watch starts, and part of it",
+  "runs.name": "print is silent"
+ }
+}

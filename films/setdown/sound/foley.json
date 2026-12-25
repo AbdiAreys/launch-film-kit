@@ -1,0 +1,13 @@
+{
+ "about": "Small metal on a hard mat, a bench tool, and one screw. Nothing large: the biggest thing in the film is a pocket watch.",
+ "seed": 19,
+ "sounds": {
+  "stop": {"variants": 1, "layers": [{"make": "struck", "material": "brass", "note": "D", "ring": 0.5, "gain": -6}, {"make": "key", "weight": 0.2, "gain": -8}]},
+  "first": {"variants": 1, "layers": [{"make": "felt", "note": "D", "size": 0.3}, {"make": "struck", "material": "brass", "note": "D", "ring": 0.25, "gain": -16}]},
+  "dark": {"variants": 1, "layers": [{"make": "felt", "note": "A", "size": 1}, {"make": "wind", "seconds": 0.8, "low": 150, "high": 1500, "peak": 0.3, "gain": -9}]},
+  "grip": {"variants": 1, "layers": [{"make": "felt", "note": "E", "size": 0.2}, {"make": "struck", "material": "brass", "note": "E", "ring": 0.3, "gain": -16}]},
+  "seat": {"variants": 1, "layers": [{"make": "felt", "note": "A", "size": 0.4}, {"make": "struck", "material": "brass", "note": "A", "ring": 0.35, "gain": -15}]},
+  "turn": {"variants": 1, "make": "scrape", "seconds": 0.45, "size": 0.1},
+  "runs": {"variants": 1, "layers": [{"make": "struck", "material": "brass", "note": "D", "ring": 0.8}, {"make": "key", "weight": 0.8, "gain": -2}, {"make": "felt", "note": "D", "size": 0.8, "gain": -4}]}
+ }
+}

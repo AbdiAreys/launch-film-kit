@@ -42,7 +42,7 @@ neon will look borrowed in it.
 
 ## The code
 
-`src/engine/lean.ts` is the arithmetic and `src/engine/Nap.tsx` draws it. Neither has a colour or a subject.
+`src/engine/lean.ts` is the arithmetic and `src/engine/Nap.tsx` draws it. Neither has a colour or a subject. A whole film with it: [Teasel](../../films/teasel/brief.md).
 
 ```tsx
 const cloth = clothOf(384, 165, 1920, 1080);                       // 63,360 marks: the number the film says
@@ -66,10 +66,12 @@ const words = useBrushed([{text: '63,360', style: say(330), x: 190, y: 520}]);
 | `comb` `ring` `wake` | Who turns them: an edge, a press, a thing that moves. A turn has a `by` (how far) and a `to` (the angle). Later turns win |
 | `useBrushed` | Words as places on the cloth. Inside a letter give a mark about 60 degrees more than outside |
 | `blade` `slab` | The one mark, and the sheet it becomes, with the same points: put them through `morph` |
+| `nest` `outside` | A sheet that lies *in* the pile: flat under it, standing up against its edge. Draw the marks nearest the edge again on top, with a second `Nap` whose `ground` is `transparent` |
 | `lookTo` `onFrame` `onCloth` | The camera, and the way between the frame and the cloth. Close up a mark is drawn as a blade |
 
 - **Angles go the way you write them.** From 4 to 184 a mark goes right over and flashes. From 4 to 10 nobody sees it. `wake` takes the short way.
 - **A word needs marks.** A stem under about four marks wide falls apart: bigger letters, or more marks.
+- **The light can cross the cloth.** Give `light` a field. From along the marks to across them, about 70 degrees, dark becomes bright and the words change places with the ground, though no mark has moved. Once in a film.
 - **Change the mark.** `long` and `thick` make it hair, straw, a tally or a hyphen. Take the one your product's rows look like from far away.
 - Sixty thousand marks are a canvas and one path for each brightness, with no WebGL. Put `Shutter` only round the camera's fast stretches: the marks do not need it, and it draws the cloth once for every sample.
 
