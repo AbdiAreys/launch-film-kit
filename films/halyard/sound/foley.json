@@ -1,0 +1,320 @@
+{
+ "about": "The boat's own materials, all soft at the front: water (the ocean recording and filtered noise), rope run through a hand (rustle), canvas (sheet) and wood that sings (log drum, marimba).",
+ "seed": 11,
+ "sounds": {
+  "harbour": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "ocean",
+     "gain": -6,
+     "eq": [
+      "hp 120",
+      "lp 3500"
+     ]
+    }
+   ]
+  },
+  "haul": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.5,
+     "low": 400,
+     "high": 2200,
+     "peak": 0.7,
+     "gain": -10
+    },
+    {
+     "make": "sample",
+     "sample": "rustle-1",
+     "gain": -4,
+     "eq": [
+      "hp 250",
+      "lp 5000"
+     ]
+    }
+   ]
+  },
+  "ring": {
+   "variants": 3,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.35
+    },
+    {
+     "make": "sample",
+     "sample": "swish-*",
+     "gain": -14,
+     "eq": [
+      "lp 4000"
+     ]
+    }
+   ]
+  },
+  "surface": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.7,
+     "low": 150,
+     "high": 1800,
+     "peak": 0.5
+    },
+    {
+     "make": "felt",
+     "note": "E",
+     "size": 0.9,
+     "gain": -9,
+     "delay": 0.25
+    }
+   ]
+  },
+  "pick-low": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "log-lo-2",
+     "gain": -8,
+     "eq": [
+      "lp 4000"
+     ]
+    },
+    {
+     "make": "felt",
+     "note": "G",
+     "size": 0.5,
+     "gain": -6
+    }
+   ]
+  },
+  "pick-high": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "log-hi-2",
+     "gain": -9,
+     "eq": [
+      "lp 4000"
+     ]
+    },
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.5,
+     "gain": -6
+    }
+   ]
+  },
+  "press": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "E",
+     "size": 0.8
+    },
+    {
+     "make": "sample",
+     "sample": "log-lo-3",
+     "gain": -8,
+     "eq": [
+      "lp 3500"
+     ]
+    }
+   ]
+  },
+  "splash": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.55,
+     "low": 220,
+     "high": 2800,
+     "peak": 0.35
+    },
+    {
+     "make": "sample",
+     "sample": "swish-1",
+     "gain": -10,
+     "eq": [
+      "lp 4500"
+     ]
+    }
+   ]
+  },
+  "yes-one": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "marimba-*",
+     "gain": -4
+    },
+    {
+     "make": "felt",
+     "note": "G",
+     "size": 0.7,
+     "gain": -8
+    }
+   ]
+  },
+  "yes-two": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "sample",
+     "sample": "marimba-*",
+     "gain": -4,
+     "tune": 4
+    },
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.7,
+     "gain": -8
+    }
+   ]
+  },
+  "step-one": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.8
+    },
+    {
+     "make": "wind",
+     "seconds": 0.25,
+     "low": 200,
+     "high": 1600,
+     "peak": 0.3,
+     "gain": -10
+    }
+   ]
+  },
+  "step-two": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "G",
+     "size": 0.8
+    },
+    {
+     "make": "wind",
+     "seconds": 0.25,
+     "low": 200,
+     "high": 1600,
+     "peak": 0.3,
+     "gain": -10
+    }
+   ]
+  },
+  "full": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "E",
+     "size": 1.0
+    },
+    {
+     "make": "sample",
+     "sample": "log-lo-2",
+     "gain": -7,
+     "eq": [
+      "lp 3000"
+     ]
+    },
+    {
+     "make": "wind",
+     "seconds": 0.6,
+     "low": 200,
+     "high": 1600,
+     "peak": 0.2,
+     "gain": -9
+    }
+   ]
+  },
+  "got": {
+   "variants": 3,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.3
+    },
+    {
+     "make": "sample",
+     "sample": "log-hi-3",
+     "gain": -14,
+     "eq": [
+      "lp 4000"
+     ]
+    }
+   ]
+  },
+  "canvas": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.9,
+     "low": 120,
+     "high": 2000,
+     "peak": 0.4,
+     "gain": -6
+    },
+    {
+     "make": "sample",
+     "sample": "sheet-1",
+     "gain": -5,
+     "eq": [
+      "lp 6000"
+     ]
+    },
+    {
+     "make": "sample",
+     "sample": "sheet-3",
+     "gain": -7,
+     "delay": 0.3,
+     "eq": [
+      "lp 6000"
+     ]
+    }
+   ]
+  },
+  "rush": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 1.3,
+     "low": 180,
+     "high": 3200,
+     "peak": 0.65
+    },
+    {
+     "make": "sample",
+     "sample": "ocean",
+     "gain": -12,
+     "length": 1.3,
+     "eq": [
+      "hp 200",
+      "lp 4000"
+     ]
+    }
+   ]
+  }
+ }
+}

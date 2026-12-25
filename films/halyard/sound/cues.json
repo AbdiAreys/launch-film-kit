@@ -1,0 +1,165 @@
+{
+ "about": "Water, rope and wood, soft: nothing is a dry knock and nothing stands over the band. A cue names an event from timing.ts, never a frame.",
+ "space": "studio",
+ "bed": {
+  "lufs": -15
+ },
+ "bus": {
+  "glue": 1.2,
+  "drive": 1.5
+ },
+ "cues": [
+  {
+   "on": "open.water",
+   "play": "harbour",
+   "level": -20,
+   "class": "texture",
+   "room": -14
+  },
+  {
+   "on": "open.flag",
+   "play": "haul",
+   "level": -25,
+   "class": "secondary",
+   "room": -14,
+   "pan": -0.1
+  },
+  {
+   "on": [
+    "open.trim",
+    "open.bow"
+   ],
+   "play": "ring",
+   "level": -20,
+   "class": "texture",
+   "room": -14
+  },
+  {
+   "on": "ask.surface",
+   "play": "surface",
+   "level": -21,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": [
+    "ask.maya",
+    "ask.jonas"
+   ],
+   "play": [
+    "pick-low",
+    "pick-high"
+   ],
+   "level": -18,
+   "class": "secondary",
+   "room": -14,
+   "pan": 0.1
+  },
+  {
+   "on": "ask.press",
+   "play": "press",
+   "level": -13,
+   "class": "hero",
+   "room": -14,
+   "pan": 0.15
+  },
+  {
+   "on": "come.lift",
+   "play": "splash",
+   "level": -17,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": "come.yesMaya",
+   "play": "yes-one",
+   "level": -14,
+   "class": "hero",
+   "room": -14,
+   "pan": 0.2
+  },
+  {
+   "on": "come.yesJonas",
+   "play": "yes-two",
+   "level": -14,
+   "class": "hero",
+   "room": -14,
+   "pan": -0.2
+  },
+  {
+   "on": [
+    "aboard.maya",
+    "aboard.jonas"
+   ],
+   "play": [
+    "step-one",
+    "step-two"
+   ],
+   "level": -17,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": "aboard.full",
+   "play": "full",
+   "level": -13,
+   "class": "hero",
+   "room": -14
+  },
+  {
+   "on": "plan.surface",
+   "play": "surface",
+   "level": -18,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": "plan.got.*",
+   "play": "got",
+   "level": -21,
+   "class": "texture",
+   "room": -14,
+   "why": "three people answer one plan: one soft note each"
+  },
+  {
+   "on": "go.sails",
+   "play": "canvas",
+   "level": -14,
+   "class": "hero",
+   "room": -14
+  },
+  {
+   "on": "go.out",
+   "play": "rush",
+   "level": -16,
+   "class": "secondary",
+   "room": -14
+  },
+  {
+   "on": "go.knot",
+   "play": "haul",
+   "level": -19,
+   "class": "texture",
+   "room": -14
+  },
+  {
+   "on": "close.price",
+   "play": "surface",
+   "level": -22,
+   "class": "texture",
+   "room": -14
+  }
+ ],
+ "silent": {
+  "open.thursday": "words make no sound",
+  "open.short": "words make no sound",
+  "ask.wind": "the tune carries the wind cells",
+  "ask.rows": "six rows in a row would be tapping",
+  "come.near": "the camera only arrives",
+  "aboard.flag": "the flag turns inside the full-boat chord",
+  "plan.dawn": "the light makes no sound; the music changes chord",
+  "go.turn": "inside the canvas and the rush",
+  "close.name": "the piano chord is the sound of the name",
+  "close.line": "the name is still ringing"
+ }
+}

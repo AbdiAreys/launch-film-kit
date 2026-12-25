@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-25T14:02:21.500Z",
+  "picked": "A",
+  "name": "Read the water",
+  "by": "agent",
+  "words": "The words are combed into the water and the screen is woven out of it, so nothing is laid on top, and the boat fills up in front of you. It is the product seen from above in one picture.",
+  "move": 100,
+  "mix": "the signal flags of C, flown once from the boat when the second yes comes",
+  "rejected": [
+    {
+      "id": "B",
+      "name": "The halyard",
+      "idea": "One thick rope, the halyard itself, is slack on Thursday, is hauled tight by two yeses, hoists the plan and ties itself into the name."
+    },
+    {
+      "id": "C",
+      "name": "Three flags",
+      "idea": "Sailors already have flags for this: V \"I require assistance\", C \"Yes\", P \"All aboard\". The whole film is one flag the size of a house turning from one into the next, and the app is printed on its cloth."
+    }
+  ]
+}

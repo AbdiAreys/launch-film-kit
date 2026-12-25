@@ -1,0 +1,86 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "voice is the interface and the words in the water; rope rides inside the halyard; flag stands on the flag cloth",
+      "family": "Instrument Sans",
+      "kind": "grotesk",
+      "id": "instrument-sans",
+      "package": "@fontsource-variable/instrument-sans",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.97,
+      "descent": 0.25,
+      "files": [
+        {
+          "file": "instrument-sans-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ]
+    },
+    "detail": {
+      "why": "voice is the interface and the words in the water; rope rides inside the halyard; flag stands on the flag cloth",
+      "family": "DM Mono",
+      "kind": "mono",
+      "id": "dm-mono",
+      "package": "@fontsource/dm-mono",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.992,
+      "descent": 0.31,
+      "files": [
+        {
+          "file": "dm-mono-latin-400-normal.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "e1896b13b2b1bb112fac2f9571bd6c40e118746e77a4511edbf43fbb41bf3e1e"
+        },
+        {
+          "file": "dm-mono-latin-500-normal.woff2",
+          "style": "normal",
+          "weight": "500",
+          "sha256": "9964608a849396bd00c4bfd7034afe03486469dcf20b4f6b8cbdfdd310369951"
+        }
+      ]
+    },
+    "rope": {
+      "why": "voice is the interface and the words in the water; rope rides inside the halyard; flag stands on the flag cloth",
+      "family": "Familjen Grotesk",
+      "kind": "grotesk",
+      "id": "familjen-grotesk",
+      "package": "@fontsource-variable/familjen-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.025,
+      "descent": 0.225,
+      "files": [
+        {
+          "file": "familjen-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "414d5dfe5f3d02a327f99ad9121bd77ae931b5b754565578fb0ce4fede2de268"
+        }
+      ]
+    },
+    "flag": {
+      "why": "voice is the interface and the words in the water; rope rides inside the halyard; flag stands on the flag cloth",
+      "family": "Radio Canada Big",
+      "kind": "humanist",
+      "id": "radio-canada-big",
+      "package": "@fontsource-variable/radio-canada-big",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.995,
+      "descent": 0.305,
+      "files": [
+        {
+          "file": "radio-canada-big-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "137b9961143a088173e369e90b4913897c398b355e6e4c7fb1fb8cc88b89290a"
+        }
+      ]
+    }
+  }
+}

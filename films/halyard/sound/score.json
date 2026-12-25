@@ -1,0 +1,308 @@
+{
+ "about": "Acoustic and brisk at 120: marimba on the water, upright bass, hands and shaker, brushes for the rope's tick. The tune starts on frame 0, gains a note with each yes, stops short of the sails and opens in G with the morning.",
+ "bpm": 120,
+ "bars": 12,
+ "seed": 21,
+ "swing": 0.08,
+ "kick": "kick",
+ "chords": {
+  "1": "Em9",
+  "2": "Em9",
+  "3": "Cmaj",
+  "4": "Am",
+  "5": "Em9",
+  "6": "C",
+  "7": "G",
+  "8": "Am",
+  "9": "D",
+  "10": "G",
+  "11": "C",
+  "12": "G"
+ },
+ "voicings": {
+  "G": "G1 : D4 G4 B4 D5",
+  "C": "C2 : E4 G4 C5 E5",
+  "D": "D2 : D4 F#4 A4 D5",
+  "Em": "E1 : E4 G4 B4 E5",
+  "Em9": "E2 : D4 F#4 G4 B4",
+  "Cmaj": "C2 : E4 G4 B4 D5",
+  "Am": "A1 : E4 A4 C5 E5",
+  "A": "A1 : E4 A4 C#5 E5"
+ },
+ "tracks": {
+  "marimba": {
+   "instrument": "marimba",
+   "gain": 0.5,
+   "pan": -0.12,
+   "velocity": 0.74,
+   "human": [
+    5,
+    0.08
+   ],
+   "widen": 0.35,
+   "eq": [
+    "hp 150",
+    "high 3000 3"
+   ],
+   "sends": {
+    "studio": -13,
+    "room": -19
+   },
+   "play": {
+    "1-2": [
+     "@1/4 ./4 @3/4 ./4"
+    ],
+    "3-4": [
+     "@1/3 @3/3 ./2 @2/2 ./2 @3/4"
+    ],
+    "5": [
+     "@1/2 @2/2 @3/4 ./2 @2/2 @3/4"
+    ],
+    "6-7": [
+     "@1/2 @2/2 @3/2 @4/2 ./2 @3/2 @4/4"
+    ],
+    "8-9": [
+     "@1/2 @2/2 @3/2 @4/2 @3/2 @2/2 @4/4"
+    ],
+    "10-11": [
+     "@4/2! @3/2 ./2 @2/2 @4/2! @3/2 @2/2 @3/2"
+    ]
+   }
+  },
+  "upright": {
+   "instrument": "upright",
+   "gain": 2.5,
+   "velocity": 0.78,
+   "human": [
+    5,
+    0.07
+   ],
+   "drive": 4,
+   "eq": [
+    "hp 48",
+    "low 95 -2.5",
+    "bell 900 5 0.7"
+   ],
+   "sends": {
+    "studio": -16
+   },
+   "play": {
+    "3-7": [
+     "R/6 ./2 5/4 R/4"
+    ],
+    "8-9": [
+     "R/4 5/4 R+/4 5/4"
+    ],
+    "10-11": [
+     "R/3! ./1 5/2 R+/2 R/3! ./1 R/2 5/2"
+    ],
+    "12": "R/16"
+   }
+  },
+  "kick": {
+   "instrument": "kick",
+   "gain": -5,
+   "velocity": 0.8,
+   "human": [
+    2,
+    0.05
+   ],
+   "eq": [
+    "hp 50",
+    "low 90 -3",
+    "bell 1800 4 0.8"
+   ],
+   "sends": {
+    "studio": -20
+   },
+   "play": {
+    "3-9": [
+     "X.......X......."
+    ],
+    "10-11": [
+     "X...X...X...X..."
+    ]
+   }
+  },
+  "hands": {
+   "instrument": "hand-drum",
+   "gain": -10,
+   "pan": -0.25,
+   "velocity": 0.7,
+   "human": [
+    5,
+    0.12
+   ],
+   "sends": {
+    "studio": -12
+   },
+   "play": {
+    "1-9": [
+     "..x...x...x...xo"
+    ]
+   }
+  },
+  "shaker": {
+   "instrument": "shaker",
+   "gain": -12.5,
+   "pan": 0.34,
+   "velocity": 0.6,
+   "human": [
+    5,
+    0.14
+   ],
+   "widen": 0.5,
+   "sends": {
+    "studio": -18
+   },
+   "play": {
+    "5-9": [
+     "xoxoXoxoxoxoXoxo"
+    ],
+    "10-11": [
+     "xoxoXoxoxoxoXoxo"
+    ]
+   }
+  },
+  "guitar": {
+   "instrument": "guitar",
+   "gain": -3,
+   "roll": 13,
+   "pan": 0.05,
+   "velocity": 0.74,
+   "human": [
+    2,
+    0.06
+   ],
+   "widen": 0.3,
+   "eq": [
+    "hp 85",
+    "bell 200 -5 0.7",
+    "bell 420 -2 1",
+    "high 2600 6"
+   ],
+   "sends": {
+    "studio": -12,
+    "room": -18
+   },
+   "play": {
+    "10-11": [
+     "[G3 B3 D4 G4]/6! [G3 B3 D4 G4]/2 ./2 [G3 B3 D4 G4]/6"
+    ]
+   }
+  },
+  "soft": {
+   "instrument": "soft-piano",
+   "gain": -4,
+   "pan": -0.08,
+   "velocity": 0.6,
+   "human": [
+    10,
+    0.08
+   ],
+   "widen": 0.4,
+   "eq": [
+    "hp 90"
+   ],
+   "sends": {
+    "studio": -14,
+    "plate": -11
+   },
+   "play": {
+    "9": "[D3 A3 D4 F#4]/16",
+    "12": "./16"
+   },
+   "on": {
+    "close.name": "[G2 D3 G3 B3 D4 G4]/40!~",
+    "close.price": "[D4 B4]/20*0.5~"
+   }
+  },
+  "brushes": {
+   "instrument": "brushes",
+   "gain": -12,
+   "pan": -0.3,
+   "velocity": 0.62,
+   "human": [
+    4,
+    0.12
+   ],
+   "sends": {
+    "studio": -13
+   },
+   "play": {
+    "1-9": [
+     "x..x..x...x.x..."
+    ],
+    "10-11": [
+     "x..x..x.x..x..x."
+    ]
+   }
+  }
+ },
+ "swells": [
+  {
+   "into": "go.sails",
+   "instrument": "cymbal-swell",
+   "beats": 2,
+   "gain": -15
+  }
+ ],
+ "stops": [
+  {
+   "at": "9:4",
+   "until": "10:2",
+   "tail": 0.1
+  }
+ ],
+ "master": {
+  "lufs": -15.5,
+  "glue": 2,
+  "eq": [
+   "bell 240 -2.5 0.7",
+   "bell 1200 2 0.6",
+   "high 4000 3.5"
+  ],
+  "drive": 2,
+  "breathe": 2
+ },
+ "rides": [
+  {
+   "track": "all",
+   "what": "gain",
+   "points": [
+    [
+     "1:1",
+     -4
+    ],
+    [
+     "2:4.9",
+     -4
+    ],
+    [
+     "3:1",
+     -1.5
+    ],
+    [
+     "7:4.9",
+     -1
+    ],
+    [
+     "8:1",
+     0
+    ],
+    [
+     "9:4",
+     0
+    ],
+    [
+     "10:1",
+     1
+    ],
+    [
+     "12:4",
+     1
+    ]
+   ]
+  }
+ ]
+}

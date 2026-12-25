@@ -16,6 +16,7 @@ npm run stills -- <example> every:4 --sheet 10    # read one closely, and its so
 | [Eel](#eel) | a night train and the page that shows you your night, invented | motion | one-line | service |
 | [Farsill](#farsill) | A service that plays live sound from far-away places, to fall asleep to. | surreal, tech | collage | service |
 | [Greylag](#greylag) | A small iron for the one good shirt in a suitcase. | practical | none | thing |
+| [Halyard](#halyard) | An app that finds a sailing boat the crew it is short of, by Saturday. | practical, motion | nap | app |
 | [Hourfold](#hourfold) | An app that finds a meeting time across time zones. | motion | none | app |
 | [Latchet](#latchet) | a chip in a luggage tag that still knows where the bag is going when the paper label is gone (invented) | tech | nested | thing |
 | [Leggio](#leggio) | A tool that keeps every part of an orchestra the same, for the person who looks after them, invented | tech, practical | parts and stage | tool |
@@ -108,6 +109,22 @@ A small iron for the one good shirt in a suitcase. **practical**, no named taste
 - Crumpled cotton is a net of long ridges that meet in points, not noise, and the stripes move with its height and never with its slope: that bends a letter and cannot tear it (crumple in cloth.ts, frames 5 to 60)
 
 **Its own, never yours:** stripes that turn into writing, and a name on a label in a collar; the striped shirt with a white collar on a pink towel; the grey iron with an orange nose, and the goose in its name.
+
+## Halyard
+
+![Six moments of Halyard](media/examples/halyard.jpg)
+
+An app that finds a sailing boat the crew it is short of, by Saturday. **practical, motion**, taste [nap](tastes/nap.md), 24 seconds. [Watch it](media/examples/halyard.mp4). [Source](../films/halyard).
+
+**Take from it**
+
+- The ground is the product's own place, the water, and it does the film's work: wakes, rings and words are the same marks turned another way
+- One camera and no cut: the wake is the road to the screen, two chosen rows become two rowing boats, their initials step into the empty places
+- Words combed into the ground need their own room, cleared by the letters' shape and never by a box
+- A screen lies in the material: the water is pushed aside round it
+- The marks are fixed in the world and fewer of them are drawn as the camera pulls out, so a wide view costs no more than a close one and nothing boils
+
+**Its own, never yours:** the combed sea; the two signal flags that say two short and yes; the rows that turn into hulls; the wake that writes the name; the figure-of-eight knot.
 
 ## Hourfold
 
