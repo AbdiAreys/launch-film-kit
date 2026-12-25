@@ -60,7 +60,7 @@ npm run photos -- credits acme
 
 ## The code
 
-`src/engine/doors.ts` is the arithmetic and `src/engine/Doors.tsx` draws it.
+`src/engine/doors-math.ts` is the arithmetic and `src/engine/Doors.tsx` draws it.
 
 | Part | What it does |
 | --- | --- |

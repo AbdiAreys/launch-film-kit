@@ -3,7 +3,7 @@ import {Img, staticFile} from 'remotion';
 import type {Skin} from '../../src/engine/app/skin';
 import type {Tile} from '../../src/engine/app/Tiles';
 import {assets} from '../../src/engine/assets';
-import {corners, facing, laid, type Quad, type Spot} from '../../src/engine/doors.ts';
+import {corners, facing, laid, type Quad, type Spot} from '../../src/engine/doors-math.ts';
 import {filmFonts} from '../../src/engine/fonts';
 import {rand} from '../../src/engine/motion';
 import {fill, pad} from '../../src/engine/picture';

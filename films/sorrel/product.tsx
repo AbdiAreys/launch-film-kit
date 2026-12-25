@@ -1,7 +1,7 @@
 import {staticFile} from 'remotion';
 import {skinOf} from '../../src/engine/app/skin';
 import {assets} from '../../src/engine/assets';
-import {type Quad, type Rect} from '../../src/engine/doors.ts';
+import {type Quad, type Rect} from '../../src/engine/doors-math.ts';
 import type {TypeStyle} from '../../src/engine/type';
 import {LOOK} from './slate';
 

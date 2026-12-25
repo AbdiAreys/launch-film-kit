@@ -5,7 +5,7 @@ import {Slider, Toggle} from '../../../../src/engine/app/parts';
 import {keyed, land, part, skinOf, tint, travel} from '../../../../src/engine/app/skin';
 import {type Shown, type Slot, type Tile, Tiles} from '../../../../src/engine/app/Tiles';
 import {Facing} from '../../../../src/engine/Doors';
-import {corners, css, facing, laid, type Quad} from '../../../../src/engine/doors.ts';
+import {corners, css, facing, laid, type Quad} from '../../../../src/engine/doors-math.ts';
 import {filmFonts} from '../../../../src/engine/fonts';
 import type {Look} from '../../../../src/engine/look';
 import {ease, rand, ramp} from '../../../../src/engine/motion';

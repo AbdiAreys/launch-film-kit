@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {after, coming, corners, css, facing, into, laid, moon, opened, under} from '../src/engine/doors.ts';
+import {after, coming, corners, css, facing, into, laid, moon, opened, under} from '../src/engine/doors-math.ts';
 
 const FRAME = {x: 0, y: 0, w: 1920, h: 1080};
 const WALL = [[969, 611.2], [1492.8, 506.8], [1549.8, 859.6], [969, 847.6]];

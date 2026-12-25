@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `npm run explore` measures how long each moving board stands still at its start, its end and between.
 - `src/engine/Live.tsx` puts a mark or a shader the brand already draws with WebGL inside a film.
 - `npm run fonts -- use` takes several files of your own at once, one for each weight, and reads the weight from the file.
-- [In place](docs/tastes/in-place.md), a taste with a scene to start from: a lit wall in a photograph turns to face us and is the product's screen. `src/engine/doors.ts` and `Doors.tsx` lay a screen on any wall whose corners you know, dive into a picture, open the next place out of a tab, and stand words behind what is nearer.
+- [In place](docs/tastes/in-place.md), a taste with a scene to start from: a lit wall in a photograph turns to face us and is the product's screen. `src/engine/doors-math.ts` and `Doors.tsx` lay a screen on any wall whose corners you know, dive into a picture, open the next place out of a tab, and stand words behind what is nearer.
 - `npm run new -- <film> --shape tour`: a whole film for an app or a site, 28 seconds, seven places, each opening into the next, with full screens, a phone, a real sky and its sound.
 - `npm run photos -- place`, `look`, `view` and `corners`: a real place photographed all the way round, flat views cut out of it, and a grid to prove the corners of a wall.
 - [A real screen, as code](docs/app.md): `src/engine/app/` has rows, tiles, tables, pages, charts, a phone and some forty other parts of a product's screen, with no look of their own, and the page says how much a real screen holds and how fast it moves.

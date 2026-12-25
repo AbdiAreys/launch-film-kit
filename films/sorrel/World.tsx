@@ -4,7 +4,7 @@ import {App, Icon, Meter, Paint, Pointer, Txt, useSkin} from '../../src/engine/a
 import {Toggle} from '../../src/engine/app/parts';
 import {land, part, tap, tint, travel} from '../../src/engine/app/skin';
 import {Facing} from '../../src/engine/Doors';
-import {corners, css, facing, into, laid} from '../../src/engine/doors.ts';
+import {corners, css, facing, into, laid} from '../../src/engine/doors-math.ts';
 import {ease, lerp, ramp} from '../../src/engine/motion';
 import {fill, usePictures} from '../../src/engine/picture';
 import {Line} from '../../src/engine/type';

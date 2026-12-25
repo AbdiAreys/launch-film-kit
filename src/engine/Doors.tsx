@@ -1,9 +1,9 @@
 import React from 'react';
 import {Paint} from './app/core';
-import {after, coming, corners, css, facing, opened, type Quad, type Rect} from './doors.ts';
+import {after, coming, corners, css, facing, opened, type Quad, type Rect} from './doors-math.ts';
 import {fill, onPicture, pad, toned} from './picture';
 
-// The ways from a place into the product and back, drawn: `Facing`, `Opening` and `Standing`. The arithmetic is in doors.ts.
+// The ways from a place into the product and back, drawn: `Facing`, `Opening` and `Standing`. The arithmetic is in doors-math.ts.
 
 const FRAME: Rect = {x: 0, y: 0, w: 1920, h: 1080};
 

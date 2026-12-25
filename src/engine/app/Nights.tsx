@@ -1,10 +1,10 @@
 import React from 'react';
 import {Img} from 'remotion';
-import {moon} from '../doors.ts';
+import {moon} from '../doors-math.ts';
 import {at, Txt, useSkin} from './core';
 import {cl, land, tint} from './skin';
 
-// A month whose days are moons. The phases are the real ones for that month (engine/doors.ts), so a screen that promises a dark sky shows a true one.
+// A month whose days are moons. The phases are the real ones for that month (engine/doors-math.ts), so a screen that promises a dark sky shows a true one.
 
 /** The lit part of a moon `d` wide, as a clip path. `p` is its phase: 0 new, 0.5 full. */
 export const litPart = (p: number, d: number) => {

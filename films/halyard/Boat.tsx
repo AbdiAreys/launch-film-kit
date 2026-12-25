@@ -1,7 +1,7 @@
 // Tern from straight above, bow to the right in its own measure, with sails that open and a flag flown from the mast.
 import React from 'react';
 import {clamp01, lerp} from '../../src/engine/motion';
-import type {Placing} from './boat';
+import type {Placing} from './boat-math';
 import {INK, LOOK} from './product';
 
 const HULL = 'M312 0C232 -66 80 -103 -92 -101C-200 -99 -272 -90 -308 -78L-308 78C-272 90 -200 99 -92 101C80 103 232 66 312 0Z';

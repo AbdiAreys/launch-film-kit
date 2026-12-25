@@ -7,7 +7,7 @@ import {Phone} from '../../src/engine/app/plan';
 import {cl, keyed, land, part, tap, tint, travel} from '../../src/engine/app/skin';
 import {artOf, Tiles, type Shown, type Slot, tileAt} from '../../src/engine/app/Tiles';
 import {Facing, Opening, Standing} from '../../src/engine/Doors';
-import {css, corners, facing, into, moon, opened} from '../../src/engine/doors.ts';
+import {css, corners, facing, into, moon, opened} from '../../src/engine/doors-math.ts';
 import {ease, ramp} from '../../src/engine/motion';
 import {fill, Found, pad, toned, usePictures} from '../../src/engine/picture';
 import * as P from './product';

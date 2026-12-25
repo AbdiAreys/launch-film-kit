@@ -1,5 +1,5 @@
 import React, {useLayoutEffect, useRef} from 'react';
-import {unwoven, WEAVES, weaveStage, woven} from './weave.ts';
+import {unwoven, WEAVES, weaveStage, woven} from './weave-math.ts';
 
 /** A pixel-woven rectangle: `f` build frame, `w`/`h` outer size, `px` pixel size, `color` fill, `seed` block jitter, `out` frame the weave reverses from, `style` outer style. */
 export const Weave: React.FC<{f: number; w: number; h: number; px: number; color: string; seed?: number; out?: number; style?: React.CSSProperties}> = ({

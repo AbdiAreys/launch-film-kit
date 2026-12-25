@@ -10,7 +10,7 @@ import {curved} from '../../src/engine/stroke';
 import type {Point} from '../../src/engine/stretch';
 import {fontOf} from '../../src/engine/type';
 import {Boat, Flag} from './Boat';
-import {aboard, PLACES, type Placing, tern, wakeOf} from './boat';
+import {aboard, PLACES, type Placing, tern, wakeOf} from './boat-math';
 import {ADDRESS, INK, LINE, LOOK, Mix, MORNING, NAME, PRICE, say, WORDS} from './product';
 import {BUTTON, Crew, Harbour, PANEL, Person, Plan, PLAN, rowY, Txt} from './Screens';
 import {type Box, type Combed, type Eye, Sea, type Wake} from './Sea';

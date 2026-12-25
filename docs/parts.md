@@ -56,7 +56,7 @@ three that your product already has. None of them is a picture until something r
 | [A screen in parts](software.md#the-screen-gives-way-to-the-film) that wear the film | the product is software: its parts walk out of the window and are laid out again in the scene | `Pieces.tsx`, `look.ts` |
 | [Whole screens, rows, tables, pages, a phone](app.md) | the product is software, and it should look like software somebody uses | `app/` |
 | [The brand's own live mark or a shader, inside the scene](rebuild.md#a-shader-when-it-helps) | the brand already draws something with code | `Live.tsx` |
-| [A wall that turns into the screen, and doors to the next place](tastes/in-place.md#the-code) | the film starts in a real place | `Doors.tsx`, `doors.ts` |
+| [A wall that turns into the screen, and doors to the next place](tastes/in-place.md#the-code) | the film starts in a real place | `Doors.tsx`, `doors-math.ts` |
 | [Photographs with another hour, in cells, with words behind things](rebuild.md#how-the-hard-ones-are-made) | one picture has to be several, or turn into the next | `picture.tsx` |
 | [Woven labels, falling apart, ribbons, glass](rebuild.md#how-the-hard-ones-are-made) | one change in the film should be strange, and it means something | `Weave.tsx`, `Crumble.tsx`, `Ribbons.tsx`, `Slab.tsx` |
 | [A front that makes it real](#a-front-that-makes-it-real) | the drawing becomes the working product, or one state becomes the next | `Reveal.tsx` |

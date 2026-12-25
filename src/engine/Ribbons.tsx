@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {edgeAt, frontAt, ribbonsDepth} from './ribbons';
+import {edgeAt, frontAt, ribbonsDepth} from './ribbons-math';
 
 // A wipe made of tall wavy ribbons whose trailing sides break up into halftone dots.
 

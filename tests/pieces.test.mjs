@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {crumb, leaves, spans} from '../src/engine/crumble.ts';
-import {edgeAt, frontAt, ribbonsDepth, wipeProgress} from '../src/engine/ribbons.ts';
-import {unwoven, WEAVES, weaveStage, woven} from '../src/engine/weave.ts';
+import {crumb, leaves, spans} from '../src/engine/crumble-math.ts';
+import {edgeAt, frontAt, ribbonsDepth, wipeProgress} from '../src/engine/ribbons-math.ts';
+import {unwoven, WEAVES, weaveStage, woven} from '../src/engine/weave-math.ts';
 
 test('crumble: a cell starts at home, ends at the point it is pulled to, and is gone by then', () => {
   const home = {x: 900, y: 500}, to = {x: 960, y: 240};

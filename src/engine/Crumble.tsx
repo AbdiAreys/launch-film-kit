@@ -1,8 +1,8 @@
 import React, {useLayoutEffect, useRef} from 'react';
 import {clamp01, lerp} from './motion.ts';
-import {crumb, leaves} from './crumble.ts';
+import {crumb, leaves} from './crumble-math.ts';
 
-// A picture that breaks into lit cubes and streams to a point. The maths is in crumble.ts.
+// A picture that breaks into lit cubes and streams to a point. The maths is in crumble-math.ts.
 
 const W = 1920;
 const H = 1080;
