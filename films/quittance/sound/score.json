@@ -1,0 +1,22 @@
+{
+ "about": "Every thread is a string. A crowd of plucked ones, all talking; one low string nobody answers. The key stops them. They come back as one chord, the missing note lands on its row, and the piano says the name.",
+ "bpm": 120, "bars": 5, "seed": 3, "swing": 0.06, "kick": "kick",
+ "chords": {"1": "Em9", "2": "Em9", "3": "C", "4": "D", "5": "G"},
+ "voicings": {"Em9": "E2 : D4 F#4 G4 B4", "C": "C2 : E4 G4 B4 D5", "D": "D2 : D4 F#4 A4 E5", "G": "G1 : D4 G4 B4 D5"},
+ "tracks": {
+  "crowd": {"instrument": "pizz-strings", "gain": -2, "pan": -0.3, "widen": 0.6, "velocity": 0.62, "human": [14, 0.22], "eq": ["hp 160", "high 3000 3"], "sends": {"studio": -11, "plate": -18},
+   "play": {"1": "@1/1! @3/1 @2/1 @4/1 @3/1 @1/1! @4/1 @2/1 @3/1! @4/1 @1/1 @2/1 @4/1! @3/1 @2/1 @1/1", "2": "@4/1! @2/1 @3/1 @1/1 @2/1 @4/1! @1/1 @3/1 @2/1! @1/1 @4/1 @3/1 ./4", "3": "./4 @1/1 @2/1 @3/1 @4/1! ./8", "4": "./8 @1/2? @2/2? @3/2 @4/2"}},
+  "answer": {"instrument": "marimba", "gain": -4, "pan": 0.32, "widen": 0.4, "velocity": 0.6, "human": [10, 0.16], "eq": ["hp 180", "high 3000 3"], "sends": {"studio": -12, "room": -18},
+   "play": {"1": "./2 @2/2 ./1 @4/3! ./2 @1/2 ./1 @3/3", "2": "@3/2! ./1 @1/3 ./2 @4/2! ./2 ./4", "3": "./8 @4/2? @3/2? @2/2? @3/2?", "4": "@1/2! @3/2 @2/2 @4/2 @1/2! @3/2 @2/2 @4/2"}},
+  "lost": {"instrument": "guitar", "gain": 0, "pan": 0.05, "velocity": 0.8, "human": [2, 0.05], "eq": ["hp 80", "bell 200 -4 0.7", "high 2600 5"], "sends": {"studio": -12, "room": -16},
+   "play": {"1": "E3/10!~ ./6"}, "on": {"match.join": "[D4 A3 D3]/30!~", "near.words": "B3/12*0.6~"}},
+  "upright": {"instrument": "upright", "gain": 1.5, "velocity": 0.75, "human": [5, 0.07], "drive": 3, "eq": ["hp 48", "low 95 -2"], "sends": {"studio": -16},
+   "play": {"1": "R/6! ./2 R/4 5/4", "2": "R/6! ./2 R/3 ./5", "3": "R/8!~ ./8", "4": "R/6! ./2 R+/4 5/4", "5": "R/16!~"}},
+  "kick": {"instrument": "kick", "gain": -6, "velocity": 0.75, "human": [2, 0.05], "eq": ["hp 50"], "sends": {"studio": -20},
+   "play": {"1": "X...x...X...x...", "2": "X...x...X.......", "4": "X...X...X...X.x.", "5": "X..............."}},
+  "piano": {"instrument": "soft-piano", "gain": -2, "pan": -0.08, "roll": 16, "velocity": 0.66, "human": [8, 0.07], "widen": 0.4, "eq": ["hp 80"], "sends": {"studio": -13, "plate": -12},
+   "play": {"5": "./16"}, "on": {"match.laid": "[C3 G3 E4 B4]/20*0.5~", "seal.name": "[G2 D3 G3 B3 D4 G4]/40!~", "seal.address": "[D5 G5]/24*0.42~"}}
+ },
+ "swells": [{"into": "seal.wound", "instrument": "cymbal-swell", "beats": 2, "gain": -20}],
+ "master": {"lufs": -16, "glue": 2, "eq": ["bell 240 -2 0.7", "high 4000 3"], "drive": 2, "breathe": 2}
+}

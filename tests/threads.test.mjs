@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {along, between, darkOf, engraved, except, giveWay, inkAt, loose, printShows, reeled, rows, strokeOf, woven} from '../src/engine/lines.ts';
+import {along, between, darkOf, engraved, except, giveWay, inkAt, loose, printShows, reeled, rows, split, strokeOf, woven} from '../src/engine/lines.ts';
 
 const N = 20;
 const box = {x: 0, y: 0, w: 1920, h: 1080};
@@ -37,6 +37,19 @@ test('no thread goes through the room that was made for a word', () => {
       if (x >= room.x && x <= room.x + room.w) assert.ok(i < 10 ? y <= room.y : y >= room.y + room.h, `thread ${i} is at ${x}, ${y}`);
     }
   near(giveWay(crowd, room, () => 1, {open: 0})(2, 0.5), crowd(2, 0.5));
+});
+
+test('a crowd that parts leaves the whole width of the gap free, and has no straight edge along it', () => {
+  const gap = [440, 660];
+  const lay = split(crowd, {box, n: N, gap});
+  const shore = [];
+  for (let u = 0; u <= 1; u += 0.02) {
+    const ys = Array.from({length: N}, (_, i) => lay(i, u)[1]);
+    ys.forEach((y, i) => assert.ok(i < N / 2 ? y <= gap[0] : y >= gap[1], `thread ${i} is at ${y}`));
+    shore.push(Math.max(...ys.slice(0, N / 2)));
+  }
+  assert.ok(Math.max(...shore) - Math.min(...shore) > 15, 'the shore is a ruled line');
+  near(split(crowd, {box, n: N, gap, open: 0})(2, 0.5), crowd(2, 0.5));
 });
 
 test('a seal closes, its rings share out all the threads, and winding ends on it', () => {

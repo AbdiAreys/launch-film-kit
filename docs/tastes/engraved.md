@@ -45,7 +45,7 @@ Everything takes a lay and gives one back, so they stack.
 ```tsx
 const thick = (i: number) => 1 + 4 * Math.sqrt(PAYMENTS[i].amount / LARGEST);                      // a true number
 const crowd = loose({box: FRAME, n: 84, t: f, thick});
-const parted = giveWay(crowd, WORDS, (i) => i - 41.5, {open: ramp(f, S.open, S.open + 20, ease.inOut)});  // room for a line of type
+const parted = split(crowd, {box: FRAME, n: 84, gap: [440, 665], open: ramp(f, S.open, S.open + 20, ease.inOut)});  // room for a line of type
 const table = rows({box: PAGE, n: 84, row: (i) => ({y: ROW_Y[PAYMENTS[i].row], place: PAYMENTS[i].place}), thick: () => 2});
 const lay = between(parted, table, along(ramp(f, M.run, M.laid, ease.inOut)));
 
@@ -58,7 +58,8 @@ const lay = between(parted, table, along(ramp(f, M.run, M.laid, ease.inOut)));
 | --- | --- |
 | `loose` | A crowd that keeps drifting. The same on every computer |
 | `rows` | Threads that come together and run side by side as the rules of a table |
-| `giveWay` | The same threads, going round a box. `side` is negative for those above it, and its size is the place in the queue |
+| `split` | The same threads, on both sides of a gap as wide as the frame. The way to make room for words |
+| `giveWay` | The same threads, going round a box. For one small thing, never for a line of words. `side` is negative for those above it, and its size is the place in the queue |
 | `woven` | A seal out of rings. The rings must share out all the threads |
 | `reeled` | Threads being wound onto a shape |
 | `engraved`, `darkOf` | A picture made by thickness only, from a small grid of light and dark |
@@ -68,7 +69,10 @@ const lay = between(parted, table, along(ramp(f, M.run, M.laid, ease.inOut)));
 
 Things that go wrong:
 
-- **The clearing becomes a pill.** Threads that all stop at the same distance draw an outline. Give `giveWay` a long `ease` and a `gap` of 4 or more, and let the words be shorter than the room.
+- **The clearing becomes a pill.** Threads that go round a box draw its outline, whatever numbers you give `giveWay`. For words use `split`, which has no ends, and let the words stand on the signal thread.
+- **The button lies on top.** Draw it with the signal thread: it goes once round the words and runs on. The key is then part of the picture, and its edge becomes the edge of the sheet.
+- **The pull-back has no subject.** A fast camera blurs every thread it does not hold. Keep the signal thread in the middle and the others away from it until the camera stops.
+- **The seal is a doily.** Several rings of petals are nobody's mark. Use one fine ring with an open middle, and let the signal thread turn it into the first letter of the name.
 - **The small print shows too early.** It appears when a line is about 5 to 11 pixels thick on screen. Choose the closest camera so that one record is readable, and only one.
 - **Two lines of print cross on the word that matters.** Look at frame 0 at full size and move the seed.
 - **The engraved picture has steps in its edge.** The grid given to `darkOf` is too small: 100 columns or more, and `points` at 400.
