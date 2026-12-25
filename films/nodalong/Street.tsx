@@ -78,7 +78,7 @@ const Mat: React.FC<{on: Spot; src: Src; font: string}> = ({on, src, font}) => {
 
 export const Street: React.FC<{f: number; src: Src; font: string}> = ({f, src, font}) => {
   const quick = aheadOf(0, 0.68, -1.4);
-  const quiet = {x: onPath(aheadOf(at('quiet', 'words'), 0)).x - 0.8, y: onPath(aheadOf(at('quiet', 'words'), 0.98)).y};
+  const quiet = {x: onPath(aheadOf(at('quiet', 'words'), 0)).x - 0.72, y: onPath(aheadOf(at('quiet', 'words'), 0.98)).y};
   const mat = {x: REST.x - 0.585, y: REST.y - 0.06};
   return (
     <div style={{position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: streetAt(f, M)}}>
