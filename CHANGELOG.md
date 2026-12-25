@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Nap](docs/tastes/nap.md), a taste with its own code: a ground of thousands of the product's marks that an edge, a pointer or a press can comb, and words written in it by the way the marks lean (`src/engine/lean.ts`, `src/engine/Nap.tsx`). [Three questions](docs/craft-look.md#ground-and-colour) now test any ground.
 - [Collage](docs/collage.md), a third look beside tech and colour: dark and surreal, pictures that flash past in one shape, half picture and half characters, quiet type. `src/engine/collage.tsx` has the parts, and `npm run bar` holds it to numbers of its own.
 - [A voice-over](docs/07-sound.md#a-voice-over), offered once and never added without a yes: `npm run voice` speaks with ElevenLabs, with files from any other tool or a microphone, or free on this computer. It checks what was said, times every word, and the mix makes room for it.
 - [Hype music](docs/craft-sound.md#hype): how to write it at 120 or 150 beats a minute without a key.
