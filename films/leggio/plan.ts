@@ -111,7 +111,7 @@ const ride = (t: number): View => {
 };
 
 export const camera = (f: number): View & {roll: number} => {
-  const down = ramp(f, AT.score.ride, AT.score.land + 2, ease.inOut);
+  const down = ramp(f, AT.score.ride, AT.score.land, ease.inOut);
   const dive = ramp(f, AT.turn.dive, AT.name.sing[0], ease.inOut);
   const v = down > 0 ? ride(down) : visits(f, PENCIL, [
     [AT.cut.strike, AT.cut.land, {...PENCIL, x: 1640}, ease.arrive],
