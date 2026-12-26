@@ -362,16 +362,24 @@ def onset(x):
     return i
 
 
-def from_takes(name, want, takes, count):
-    """Generated takes chosen in sfx.json, cut to start 4 ms before their hit."""
+def begins(x, part=30):
+    """Where a recording is first heard: one thirtieth of its loudest 5 ms, or another part of it."""
+    e = rms_env(x[:, None], 5)
+    return int(np.argmax(e > e.max() / part))
+
+
+def from_takes(name, want, takes, at=None):
+    """Generated takes chosen in sfx.json, cut to start 4 ms before their hit. With "at": "start" in sfx.json a take plays
+    whole and its first sound is what lands on the picture: speech, a servo, a ball that rolls for a second."""
     got = []
     for t in want:
         f = next((p for p in sorted(Path(takes).glob(f'{name}-{t}.*')) if p.suffix in ('.wav', '.mp3', '.flac')), None)
         if f is None:
             return None, t
         x = decode(f, 1).reshape(-1)
-        s = max(0, onset(x) - int(0.004 * SR))
-        got.append((x[s:] / np.abs(x).max() * lin(-1), onset(x) - s))
+        s = max(0, (begins(x) if at == 'start' else onset(x)) - int(0.004 * SR))
+        x = x[s:] / np.abs(x).max() * lin(-1)
+        got.append((x, begins(x) if at == 'start' else begins(band(x[:, None], lo=250)[:, 0], 4)))
     return got, None
 
 
@@ -396,7 +404,7 @@ def main():
             continue
         spec, got = doc['sounds'].get(name), None
         if a.takes and picks.get(name, {}).get('pick'):
-            got, missing = from_takes(name, picks[name]['pick'], a.takes, 0)
+            got, missing = from_takes(name, picks[name]['pick'], a.takes, picks[name].get('at'))
             if got:
                 taken.append(name)
             else:
@@ -411,7 +419,8 @@ def main():
             f = f'{name}-{v}.wav'
             encode(out / f, x[:, None])
             index[name].append(dict(file=f, hit=round(anchor / SR, 5), seconds=round(len(x) / SR, 3),
-                                    from_=('take' if name in taken else 'model')))
+                                    from_=('take' if name in taken else 'model'),
+                                    **({'whole': True} if name in taken and picks[name].get('at') == 'start' else {})))
     (out / 'index.json').write_text(json.dumps(index, indent=1).replace('"from_"', '"from"') + '\n', encoding='utf-8')
     print(f'{out}: {len(index)} sounds, {sum(map(len, index.values()))} files; {modelled} modelled, {len(taken)} from takes')
 

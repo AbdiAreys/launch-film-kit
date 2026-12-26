@@ -16,6 +16,7 @@ THE MAP: films/<film>/sound/conform.json. Without one, film bar 1 is the track's
 
 {
   "first_downbeat": 1.23,         seconds; only when analyze.py picked the wrong beat as the "one"
+  "bpm": 112,                     only when analyze.py counted a swung track in threes: 74.67 where the drummer plays 112
   "map": [                        film bars, then the track's bar that the first of them comes from
     ["1", null],                  silence: what came before dies over "tail" seconds
     ["2-10", 2],                  film bars 2 to 10 are the track's 2 to 10
@@ -33,6 +34,7 @@ the film's tempo.
 import argparse
 import json
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -160,8 +162,10 @@ def main():
 
     m = analyse(a.track, film['bpm'], a.t0, a.t1)
     per, first = m['beat'], float(cfg.get('first_downbeat', m['first_downbeat']))
+    if 'bpm' in cfg:                              # the measured beat stays, counted again as a simple part of itself
+        per *= float(Fraction(60 / cfg['bpm'] / per).limit_denominator(4))
     off = per / film_beat - 1
-    print(f"{a.track}: {m['bpm']} BPM (the film is {film['bpm']:g}), first downbeat {first:.4f} s, beats scatter {m['scatter_ms']} ms")
+    print(f"{a.track}: {60 / per:.3f} BPM (the film is {film['bpm']:g}), first downbeat {first:.4f} s, beats scatter {m['scatter_ms']} ms")
     if abs(off) > 0.01:
         sys.exit(f'Its tempo is {off * 100:+.1f}% off the film. That cannot be cut to fit, and stretching would be heard.')
     x = decode(a.track, 2)

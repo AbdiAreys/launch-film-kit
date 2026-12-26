@@ -11,6 +11,8 @@
 //   "sounds": {"card": {"prompt": "one object, one action, the material, close, dry", "seconds": 1, "influence": 0.6, "takes": 4, "pick": [2]}}
 // }
 // "pick" holds the takes the film uses, in order, once you have chosen. foley.py models every sound that has no pick.
+// "at": "start" plays a take whole, with its first sound on the picture event. Left out, a take is cut to its loudest hit.
+// A sound with "say" (the words) instead of "prompt" is speech you made elsewhere: put its takes in the same folder.
 // Writes out/<film>/sound/takes/sfx/<sound>-N.wav. Never in git. Next: uv run tools/sound/inspect_sfx.py <film>
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -36,7 +38,7 @@ const only = new RegExp(`^${(a.only ?? '*').replace(/[.+?^${}()|[\]\\]/g, '\\$&'
 const jobs = [];
 let seconds = 0;
 for (const [name, s] of Object.entries(list.sounds)) {
-  if (a.only && !only.test(name)) continue;
+  if ((a.only && !only.test(name)) || s.say) continue;
   if (!/^[a-z0-9-]+$/.test(name)) die(`${name}: a sound's name is lower-case letters, digits and dashes`);
   const last = Math.max(0, ...have.map((f) => (f.replace(/-\d+\.\w+$/, '') === name ? Number(f.match(/-(\d+)\.\w+$/)?.[1] ?? 0) : 0)));
   const count = a.takes ?? (last ? 0 : s.takes ?? list.takes ?? 3);

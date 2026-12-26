@@ -100,7 +100,7 @@ def place(sheet, film, foley):
             at = events[ev] / film['fps'] + c.get('offset_ms', 0) / 1000
             placed.append(dict(event=ev, sound=name, file=f['file'], source=f['from'], frame=events[ev], at=at, x=x, start=int(round((at - f['hit']) * SR)),
                                level=float(deal(c.get('level'), i, -10)), pan=float(deal(c.get('pan'), i, 0)), room=deal(c.get('room'), i), cls=c.get('class', 'secondary'), gain=0.0,
-                               offset=c.get('offset_ms', 0), sharp_ok=bool(c.get('sharp'))))
+                               offset=c.get('offset_ms', 0), whole=f.get('whole', False), sharp_ok=bool(c.get('sharp'))))
     return sorted(placed, key=lambda p: p['at'])
 
 
@@ -142,9 +142,10 @@ class Masking:
 
 def found_at(p):
     """Where a listener would put the hit, in seconds: the first time the sound is a quarter as strong as it gets.
+    A take that plays whole ("at": "start" in sfx.json) counts from its first sound, a thirtieth of its loudest.
     It looks at the audio only, so a wrong hit point in the index shows up here."""
-    e = rms_env(band(p['x'], lo=250), 4)
-    return (p['start'] + int(np.argmax(e > 0.25 * e.max()))) / SR
+    e = rms_env(p['x'] if p['whole'] else band(p['x'], lo=250), 4)
+    return (p['start'] + int(np.argmax(e > e.max() / (30 if p['whole'] else 4)))) / SR
 
 
 def master(x, out, n, target, ceiling, fade):
