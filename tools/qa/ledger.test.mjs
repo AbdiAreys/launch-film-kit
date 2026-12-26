@@ -373,7 +373,7 @@ test('a line of the standard is one finding wherever in the film it is', () => {
   assert.deepEqual(l.findings[0].seen, [1, 2]);
 });
 
-test('verdict next sorts by severity, sightings then time, keeps at most 8 and copies findings', () => {
+test('verdict next sorts by severity, sightings then time, and copies findings', () => {
   const mk = (id, severity, t, seen, status = 'open') => ({
     id,
     round: 1,
@@ -410,8 +410,7 @@ test('verdict next sorts by severity, sightings then time, keeps at most 8 and c
   const snapshot = structuredClone(ledger);
   const v = verdict(ledger, {sha: SHA, measured: measuredOk});
   assert.deepEqual(ledger, snapshot);
-  assert.deepEqual(v.next.map((f) => f.id), [3, 4, 2, 5, 1, 11, 10, 8]);
-  assert.equal(v.next.length, 8);
+  assert.deepEqual(v.next.map((f) => f.id), [3, 4, 2, 5, 1, 11, 10, 8, 7]);
   v.next[0].status = 'closed';
   assert.equal(ledger.findings[2].status, 'open');
 });

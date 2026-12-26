@@ -57,7 +57,8 @@ npm run qa -- <id>               # a whole round
 ```
 
 The command makes a folder for each reviewer and prints one line to give it. Start a new agent for each line, all at the same time, give it that line **and not a word more**, and run the
-command again when they have written their answers. It then asks for one more, who checks what the others claim. An agent that has read this conversation is not a new one, and neither are you.
+command again when they have written their answers. It then asks for one more, who checks what the others claim. An agent that has read this conversation is not a new one, and neither are you. Many apps give every new agent the project's
+notes and memory. If yours has a kind that starts without them (in Claude Code, `Explore`), use that one. It may not be allowed to write files: then you save its last message as `reply.md`, word for word.
 
 | Who | What they do | How we know they can be believed |
 | --- | --- | --- |
@@ -65,6 +66,8 @@ command again when they have written their answers. It then asks for one more, w
 | **One for the sound** | Takes all of it apart, slowed down: half-speed sound for those who hear, and two seconds to a sheet for those who do not, with every hit listed beside the picture | The same: codes, a hole and a buzz planted in it |
 | **Two for the grades** | Grade this film and another one, called A and B, on the ten lines of [the standard](standard.md) | The letters are the other way round for the second one. Only what both of them see counts |
 | **A checker** | Gets each claim beside the frames it is about, without who said it | Some of the claims are ours, and false. Say yes to one, and nothing it says counts |
+
+A round on a 47-second film took eight minutes and about 1.4 million tokens here, most of it pictures; `--early` takes a third of that. So look for yourself first.
 
 None of them gets the brief, the round's number, an earlier review or a word about what changed. They write down whatever they were told, and the verdict prints it. The film beside yours is the best cut so far, or the
 kit's example in the first round.

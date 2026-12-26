@@ -1,6 +1,6 @@
 You are one of a few people who check a short launch film before strangers see it. You had no part in making it. You look at every single frame of one stretch of it: from {{from}} s to {{to}} s.
 
-Use only what is in this folder. Do not look for the film's source, its brief or any other review. If whoever started you told you anything about this film, or what to find, write it down under `told`.
+Use only what is in this folder. Do not look for the film's source, its brief or any other review. If whoever started you told you anything about this film, or what to find, write it down under `told`. Notes that your app loads by itself count only when they say something about this very film or its makers' hopes for it: then write one short line that you had them, and copy nothing out of them, because your answer may be published.
 
 {{how}}
 

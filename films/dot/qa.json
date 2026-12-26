@@ -1,0 +1,434 @@
+{
+ "version": 1,
+ "rounds": [
+  {
+   "n": 1,
+   "date": "2026-12-26",
+   "sha": "974d57d4e98dd7e3",
+   "file": "out/dot/launch-film-kit-dot-720p30.mp4",
+   "early": false,
+   "reviewers": "new agents",
+   "trusted": {
+    "picture": true,
+    "sound": true
+   },
+   "ears": "read",
+   "told": 5,
+   "measured": {
+    "check": true,
+    "audit": true,
+    "bar": false
+   },
+   "against": "the kit's example",
+   "best": true,
+   "better": "this",
+   "great": [
+    "flow",
+    "feeling"
+   ],
+   "notYet": [],
+   "doubts": [],
+   "otherGreat": [
+    "look",
+    "surprise"
+   ],
+   "keep": [
+    {
+     "t": 28.6,
+     "what": "The commit wall, up to 33 s: 'first commit', 'demo day. it did not move', '3:12 am. it works', 'first customer', 'launch day', with the dot waiting in the last square, then all of it falling into the dot and the sun coming up. Nearly silent, nearly black, small words. It is the reason the film exists."
+    },
+    {
+     "t": 31.8,
+     "what": "The calendar of commits with its four small notes ('demo day. it did not move', '3:12 am. it works'), which breaks up and gathers into the sun. Do not touch the words, the quiet or the order."
+    }
+   ],
+   "bigger": [
+    {
+     "t": 34.1,
+     "what": "The real machines around the dot: jet engine, lens, watch, safe, hard disk. The best subject in the film, and it is treated as still photographs with an orange tint on the middle, 0.3 s each. These are things that turn, tick and burn. They could be as alive as the sun that came just before them."
+    },
+    {
+     "t": 32.3,
+     "what": "Two years of dots rushing into one red point. It takes about half a second and ends as a disc less than half the height of the frame. This is what the whole film is for, and it could fill the frame, the room and far more time."
+    }
+   ],
+   "sells": [
+    {
+     "what": "A free, open source kit that your own AI agent reads so that it can make a launch film for whatever you built.",
+     "clearAt": 3,
+     "leaveAt": 13.2
+    },
+    {
+     "what": "A free kit that your AI coding agent reads, so that it can make the launch film for the thing you spent years building.",
+     "clearAt": 3,
+     "leaveAt": 19
+    }
+   ],
+   "grades": {
+    "idea": [
+     {
+      "grade": "good",
+      "t": 2.4,
+      "why": "One sentence holds it: the dot at the end of your request becomes the working part of everything you built, and ends as the play button. Cursor, send button, slider, elbow, letter o, train, switch, sun, play. It stops short of great because a dot that becomes everything could carry another company's film too; only the request at the start and the play mark at the end tie it to this product."
+     },
+     {
+      "grade": "good",
+      "t": 32.2,
+      "why": "One red dot is the cursor, the joint, the train, the switch, the finger, launch day, the sun and at last the play button, and everything in the film hangs on it. 'You spent two years building it. Give it one good day.' is the best sentence in either film. But a dot that travels is anybody's dot, and a rival could borrow it."
+     }
+    ],
+    "product": [
+     {
+      "grade": "good",
+      "t": 3,
+      "why": "'Make us a launch film for our robot arm.' is typed and sent by 2.5 s, and 'Your agent reads launch film kit.' follows at 3.0 s, so a stranger knows in time. Then elbow, monorail and nod show three results in three different looks. But the kit's own work is four coloured rows of file names for about a second and a half, and you never see a film being made, only finished."
+     },
+     {
+      "grade": "good",
+      "t": 3,
+      "why": "By 3 s I have read the request, seen it sent and been told that my agent reads launch film kit. That is clear. The agent's real work is then four coloured bars with file names, which only a developer enjoys, and after that I see results and not the making."
+     }
+    ],
+    "flow": [
+     {
+      "grade": "great",
+      "t": 8.7,
+      "why": "The slider bar folds at its own thumb and is the robot arm; the thumb runs down the arm, is gripped as a ball and is set down as the o of elbow (9.0 to 10.9). That o is threaded on a line, the line sags and becomes a metro, the metro writes monorail, the word's tail curls into a switch (17.6). For 23 seconds the eye never lets go. The later changes at 23.5, 27.5 and 34.1 are hard cuts, but the dot keeps its place through each of them."
+     },
+     {
+      "grade": "great",
+      "t": 8.6,
+      "why": "The slider that sets the elbow bends at its red knob and becomes the arm, the arm sets the knob down as the o of the name, and a line runs through that o and becomes the next product's track. The eye never loses the dot, not even over the hard changes at 23.5 to 25.2 s or from the sun to the turbine at 34.1 s. I would show this to somebody as how to do it."
+     }
+    ],
+    "motion": [
+     {
+      "grade": "good",
+      "t": 14.2,
+      "why": "The dot has weight: it squashes as it wipes letters on, hangs in the line until the line sags, leans into corners, presses a piano key down. The frame holds and the parts move. What is ordinary is everything around it: nearly every caption arrives as words fading in one after another."
+     },
+     {
+      "grade": "good",
+      "t": 16,
+      "why": "The frame mostly holds and the dot does the work: it stretches the way it travels, presses the line down at 13.6 s, and writes monorail as one track. It pushes things and they answer. The words around it mostly fade in one after the other, scene after scene, and the file bars at 3 s just slide in."
+     }
+    ],
+    "pace": [
+     {
+      "grade": "good",
+      "t": 27.5,
+      "why": "Five words on five grounds in two seconds, a run up the piano, then the lights go out and it waits. At 34.1 the machines arrive and split into four and then sixteen. That is a real rush and a real hush. It loses time at 12.7 to 14.0, where 'Now one for deploys.' stands on black, and in the last five seconds, which are one card with a ripple of weight going through the name."
+     },
+     {
+      "grade": "good",
+      "t": 34.1,
+      "why": "Hush from 27.5 s, then the burst of turbine, lens, watch and dial at 34.1 s: the rush is loud because of the rest. But there is slack at 13.3 s, where a finished sentence waits on a line, and at 23.1 s, and the end card is done at 44.9 s and stays two seconds more. The third invented company at 19 s has the shape of the first two: request, demo, name, slogan."
+     }
+    ],
+    "native": [
+     {
+      "grade": "good",
+      "t": 10.6,
+      "why": "The arm's shadow falls across the w of its own logo and the arm puts in the missing letter; nod is spelled in its own switches; the product's sliders are the mechanism of the scene. Less so at 34.5 to 36: the orange middles of the lens and the turbine read as a tinted disc laid on a photograph, not as something lit in the same place."
+     },
+     {
+      "grade": "good",
+      "t": 10.9,
+      "why": "The product's own control becomes the robot, the ball becomes the letter and nod is spelled in its own switches: the screen takes part. The weak place is the photographs from 34.4 s, where the red is a flat tint laid over a lens or a copper bowl and does not take the light of the thing it sits in."
+     }
+    ],
+    "look": [
+     {
+      "grade": "good",
+      "t": 15.4,
+      "why": "The metro on true black, the pink field of switches at 20.9 and the sun at 33 are pictures to hang up. Flat blue, green, pink and yellow stand well apart, with one orange running through. Between them are plain stretches: grey windows from 4.4 to 6.1, white type on empty black, and an end card any tidy start-up could have."
+     },
+     {
+      "grade": "good",
+      "t": 11.5,
+      "why": "The white arm on hard blue with the red ball in the name is a picture to hang up, and so is the field of pink switches at 20.9 s. Too many other seconds are a plain white sentence on black (1.0, 13.2 s) or grey windows (5.0 s), and between the invented companies the letters are polite and nothing more."
+     }
+    ],
+    "sound": [
+     {
+      "grade": "not heard",
+      "t": 34.1,
+      "why": "I could not hear it. On paper it has a shape: a steady pulse, a run of rising notes under the piano at 26 to 27 s, a fall to about -30 dB as the screen goes black at 28, five seconds of growing under the commits, a tenth of a second of silence at 34.0, then the loudest second of the film on the jet engine."
+     },
+     {
+      "grade": "not heard",
+      "t": 34,
+      "why": "I could not hear it. On the picture of the sound there is a tune from the first frame that climbs while the request is typed, then little but a beat under the arm, and a rising run again while the dot walks up the keys at 25.6 to 27.4 s. It drops by about 12 dB at 28 s for the two years, grows for six seconds, stops dead just before 34.1 s and comes back at its loudest on the turbine. That is the shape I would want. From 4.4 to 12.7 s it looks thin."
+     }
+    ],
+    "feeling": [
+     {
+      "grade": "great",
+      "t": 29.8,
+      "why": "'3:12 am. it works' lights up on the wall and you remember your own. No face and no speech, just the days somebody worked, and then a wish for them: 'Give it one good day.' Everything loud before and after makes it land."
+     },
+     {
+      "grade": "great",
+      "t": 29.8,
+      "why": "After the keys everything goes black and small. A calendar fills in with 'demo day. it did not move' and '3:12 am. it works', and then 'Give it one good day.' Anyone who has built something knows that night. The rest of the film is there so that this lands, and it lands."
+     }
+    ],
+    "surprise": [
+     {
+      "grade": "great",
+      "t": 32,
+      "why": "A commit history that breaks up and rises as the sun, and one cut later that sun is the hub of a jet engine. I had not seen that, and it is what I would tell somebody. The slider folding into an elbow at 8.7 is the second thing."
+     },
+     {
+      "grade": "good",
+      "t": 8.7,
+      "why": "I did not see the slider turning into the arm, and I did not expect a commit calendar to become a sunrise. But following one dot is a game I have played before, and after the first company I knew how the next two would go."
+     }
+    ]
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": 1,
+   "round": 1,
+   "t": 2.9,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "For one frame a blurred piece of the old sentence shows through the new blue bar at the left edge and sticks out below it.",
+   "fix": "Clear the old line before the bar comes in, or draw the bar above it.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 2,
+   "round": 1,
+   "t": 4.7,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "The base of the arm sticks out about 3 pixels below the dark panel in the screenshot window.",
+   "fix": "Clip the arm to the panel.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 3,
+   "round": 1,
+   "t": 6.8,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "At the right edge the grey faces of the windows are gone from one frame to the next, and for two frames loose bars and overlapping numbers hang on black.",
+   "fix": "Keep the window faces until the blue has covered them.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "round": 1,
+   "t": 7,
+   "kind": "covered",
+   "area": "picture",
+   "severity": "should",
+   "what": "For about 9 frames, from 6.97 s to 7.23 s, the top of the big elbow number (40° up to 76°) runs into the white knob of the slider above it, white on white.",
+   "fix": "Make the big number smaller or lower, so that it clears the knob.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 5,
+   "round": 1,
+   "t": 9.6,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "Where the wipe crosses the arm, the flat forearm and the 3D forearm do not line up, and the edges step by about 10 pixels for about 4 frames.",
+   "fix": "Match the outline of the flat arm to the 3D arm at the wipe.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "round": 1,
+   "t": 9.7,
+   "kind": "untrue",
+   "area": "picture",
+   "severity": "should",
+   "what": "The arm stands in the pose it held at 8.0 to 8.3 s, when the elbow read 84°, but the same elbow is now labelled 100° and then 99°.",
+   "fix": "Take both numbers from the same angle.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 7,
+   "round": 1,
+   "t": 10.1,
+   "kind": "covered",
+   "area": "picture",
+   "severity": "should",
+   "what": "The lower angle label (79° to 85° and back) runs into the dark joint as the arm turns, for about 13 frames.",
+   "fix": "Move the label to the right with the joint.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 8,
+   "round": 1,
+   "t": 15.5,
+   "kind": "unreadable",
+   "area": "picture",
+   "severity": "should",
+   "what": "'looks good' under 'review' is at strength for about 4 frames, in very small type, and is nearly gone by the sixth.",
+   "fix": "Hold it longer before the green swells.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 9,
+   "round": 1,
+   "t": 19.3,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "A dark pointed stub sticks out of the left side of the toggle for one frame as each row fills (19.0, 19.3 and 19.7 s), and at 19.3 s it cuts through the h of 'March'.",
+   "fix": "Start the fill at the size and shape of the toggle itself.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 10,
+   "round": 1,
+   "t": 32.3,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "The big orange disc is not round for about four frames: a larger disc turns up in one frame on top of the moving one, and the old one sticks out at the right as a lump with two kinks in the edge.",
+   "fix": "Hide the moving disc on the frame the larger one comes in, or bring the larger one in only when both have the same place and size.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 11,
+   "round": 1,
+   "t": 41.1,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "The ball is doubled for one frame as it starts to roll: the edge of a second ball shows as a crescent at its left, over the l.",
+   "fix": "Hide the resting ball on the frame the rolling one starts to move (frame 1233).",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 12,
+   "round": 1,
+   "t": 34.9,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "The turning yellow fan shows its seam: the blades are cut off along a circle, and dark stubs of the blade tips stay still on the housing around it while the blades turn past them.",
+   "fix": "Clean the still blade tips off the housing behind the turning part, or make the turning circle reach the inner edge of the housing.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 13,
+   "round": 1,
+   "t": 35.2,
+   "kind": "unreadable",
+   "area": "picture",
+   "severity": "should",
+   "what": "The maker's plate under the safe dial, 'GARY SAFE CO. LOS ANGELES', is upside down.",
+   "fix": "Turn that photograph half a turn, or crop or paint out the plate.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 14,
+   "round": 1,
+   "t": 36.3,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "On the emergency stop button the orange disc does not fit the red cap: it sits off the middle, its edge runs through the word 'Electric', and a rim of another red is left around it.",
+   "fix": "Move and scale that photograph so the cap fills the disc, as in the other pictures.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 15,
+   "round": 1,
+   "t": 30.4,
+   "kind": "unreadable",
+   "area": "picture",
+   "severity": "should",
+   "what": "The small label 'first customer' is there for only about 0.6 s with its fades, beside a second label and above the big sentence, and 'launch day' after it for about 0.7 s.",
+   "fix": "Bring 'first customer' in earlier or let it stay until the row is full, so that it stands for at least a second.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 16,
+   "round": 1,
+   "t": 37.3,
+   "kind": "sound-late",
+   "area": "sound",
+   "severity": "should",
+   "what": "The double low boom, one of the heaviest hits of the film, starts at 37.34 s, but the jump from four pictures to sixteen that it belongs to is at 37.23 s, so the sound is 3 frames late.",
+   "fix": "Move the change to sixteen pictures 3 frames later, to 37.33 s, where the running beat falls, or start the boom at 37.23 s.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  }
+ ],
+ "owner": []
+}

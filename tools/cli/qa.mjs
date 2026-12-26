@@ -73,7 +73,7 @@ const show = (measured) => {
   const last = ledger.rounds.at(-1);
   console.log(`\n${film}: ${stateLine(v.state)}`);
   for (const r of v.reasons) console.log(`  ${r}`);
-  for (const t of last?.told ?? []) console.log(`  A reviewer was told this before it looked, so it was not blind: "${t}"`);
+  if (last?.told) console.log(`  ${last.told} of the reviewers knew something about the film before they looked, so they were not blind. It is under "told" in their answers in out/qa/.`);
   if (last?.sells?.length) {
     console.log(`\n  A stranger says it sells: ${last.sells.map((x) => `${x.what}${x.clearAt == null ? '' : ` (knew at ${clock(x.clearAt)})`}`).join(' | ')}\n  Is that your brief.md?`);
     const leave = last.sells.filter((x) => x.leaveAt != null).map((x) => clock(x.leaveAt));
@@ -176,9 +176,10 @@ const reply = async (name, i = 0) => {
 const stopIfWaiting = () => {
   if (!waiting.length) return;
   console.log(`\nWaiting for ${waiting.length === 1 ? 'one reviewer' : `${waiting.length} reviewers`}. Start a new agent of your own kind for each (a subagent, or a new session), one that has not seen this film or
-this conversation. They can all work at once. Give each its line and not a word more: what you add is what it will find.\n`);
-  for (const d of waiting) console.log(`Read ${rel(d)}/task.md and do exactly what it says, using only that folder. Write your whole answer to ${rel(d)}/reply.md.`);
-  console.log(`\nDo not read their folders, and do not write a reply yourself. When all of them are done: npm run qa -- ${film}${o.early ? ' --early' : ''}`);
+this conversation. If your app has a kind that starts without the project's notes, take that one: it knows least. They can all work at once.
+Give each its line and not a word more: what you add is what it will find.\n`);
+  for (const d of waiting) console.log(`Read ${rel(d)}/task.md and do exactly what it says, using only that folder. Write your whole answer to ${rel(d)}/reply.md, or, if you may not write files, make it your last message.`);
+  console.log(`\nDo not read their folders, and do not write a reply yourself. An answer that comes back as a message goes into its reply.md as it is, unread and unchanged. When all of them are done: npm run qa -- ${film}${o.early ? ' --early' : ''}`);
   process.exit(2);
 };
 
@@ -187,7 +188,8 @@ const names = Object.keys(round.jobs).filter((x) => x !== 'check');
 const texts = {};
 for (const [i, name] of names.entries()) texts[name] = await reply(name, name === 'grade-2' ? 1 : name.startsWith('grade') ? 0 : i);
 stopIfWaiting();
-const told = [...new Set(names.map((x) => toldIn(texts[x])).filter(Boolean))];
+// how many, and not what: this file is committed, and what an agent was told may be private
+const told = names.filter((x) => toldIn(texts[x])).length;
 
 const claims = [];
 const trust = {picture: true, sound: null};

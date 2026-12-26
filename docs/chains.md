@@ -11,14 +11,16 @@ however well each picture is made. So the idea is written as a chain, and the jo
    a play button. Six wedges are a lid. The inside of a can is black, and so is a night.
 3. **Write ten chains, one line each:** "A becomes B becomes C, becomes the mark". Write the best three out with the
    frame in the middle of each change described: that frame has to be a picture worth stopping on.
-4. **Read it to somebody who has not seen the product.** They can say each link back, and why it follows. A link they
+4. **Make one link quiet.** About two thirds in, the rush stops and the film says what this is to a person: the two years somebody put in, the message that finally went out. A few words, small, and one
+   thing still moving. It is a link like the others: it comes out of the thing before it, and the biggest change in the film comes out of it.
+5. **Read it to somebody who has not seen the product.** They can say each link back, and why it follows. A link they
    forget is a cut in disguise.
 
 One rule can run under the whole chain, and films that have one hold together with any subjects at all: every change goes
 through the same grid of tiles; the same sentence keeps being typed while the worlds behind it swap; the same shape is
 there in every material. One rule, kept from the first frame to the mark.
 
-`films/press` is written this way: a wedge of melon, pressed, is a melon, is a can's lid; inside the can it is black, and
+`films/dot` keeps one rule and one thing: an orange dot is the send button, a slider's knob, a ball in a robot's hand, a letter in every name it passes, the day you launch, the play button. `films/press` is written this way: a wedge of melon, pressed, is a melon, is a can's lid; inside the can it is black, and
 in the black a line of type opens; one of its letters grows into a mountain; the route up it pulls tight into a
 guitar string; the pick that plays it is the play button again. Learn how it is made, from [its parts](parts.md). Never use its chain.
 

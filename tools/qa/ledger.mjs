@@ -129,7 +129,6 @@ export const verdict = (ledger, {sha, measured} = {}) => {
   const next = active
     .map((f) => ({f, seen: Array.isArray(f.seen) ? f.seen.length : 0}))
     .sort((a, b) => (SEVERITY_RANK[a.f.severity] ?? 1) - (SEVERITY_RANK[b.f.severity] ?? 1) || b.seen - a.seen || a.f.t - b.f.t)
-    .slice(0, 8)
     .map((x) => clone(x.f));
   if (!rounds.length) return {state: 'none', reasons: ['Nobody has reviewed this film yet.'], next};
   const last = rounds[rounds.length - 1];
