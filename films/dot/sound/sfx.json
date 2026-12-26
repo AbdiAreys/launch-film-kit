@@ -1,0 +1,224 @@
+{
+ "model": "eleven_text_to_sound_v3",
+ "influence": 0.3,
+ "sounds": {
+  "click": {
+   "prompt": "One large soft arcade button pressed once, springy round plastic thock, close, dry",
+   "seconds": 0.6,
+   "pick": [
+    2,
+    3
+   ]
+  },
+  "suck": {
+   "prompt": "Many small paper letters sucked quickly into a narrow tube, short fluttering slurp that stops abruptly, close, dry",
+   "seconds": 0.8,
+   "pick": [
+    2
+   ],
+   "at": "start"
+  },
+  "fader": {
+   "prompt": "Mixing desk fader pushed fast to its end stop, smooth short felt slide with one small click at the end, close, dry",
+   "seconds": 0.6,
+   "pick": [
+    1
+   ],
+   "at": "start"
+  },
+  "grip": {
+   "prompt": "Rubber tipped robot gripper closing on a ball, very short servo then one soft solid clack, close, dry",
+   "seconds": 0.6,
+   "pick": [
+    1
+   ]
+  },
+  "switch": {
+   "prompt": "Heavy old toggle switch flipped once, one deep satisfying clunk, close, dry",
+   "seconds": 0.5,
+   "pick": [
+    3
+   ]
+  },
+  "cards": {
+   "prompt": "Thick plastic cards riffled together quickly, ending in one flat tap, close, dry",
+   "seconds": 0.8,
+   "pick": [
+    1
+   ],
+   "at": "start"
+  },
+  "beads": {
+   "prompt": "Handful of tiny glass beads scattering softly across felt, gentle, sparse, very quiet room, close",
+   "seconds": 2.5,
+   "pick": [
+    2
+   ],
+   "at": "start"
+  },
+  "gather": {
+   "prompt": "Thousands of tiny glass beads rushing together faster and faster, ending in one soft deep thump, close",
+   "seconds": 1.5,
+   "pick": [
+    3
+   ],
+   "at": "start"
+  },
+  "roll": {
+   "prompt": "Heavy billiard ball rolling fast across a smooth wooden table, low steady rumble, close, dry",
+   "seconds": 1.3,
+   "pick": [
+    1
+   ],
+   "at": "start"
+  },
+  "typing": {
+   "prompt": "Very fast typing on a soft low-profile keyboard, one short burst, close, dry",
+   "seconds": 1.2,
+   "pick": [
+    1,
+    4,
+    3
+   ],
+   "at": "start"
+  },
+  "plop": {
+   "prompt": "One big drop of thick paint landing in paint, round wet plop, close, dry",
+   "seconds": 0.6,
+   "pick": [
+    2
+   ]
+  },
+  "shutter": {
+   "prompt": "Big heavy mechanical camera shutter fired once, one fast solid metal clack, deep, close, dry, no reverb",
+   "seconds": 0.6,
+   "pick": [
+    2,
+    1,
+    3
+   ]
+  },
+  "rise": {
+   "prompt": "Smooth warm air pressure swelling steadily louder and brighter for two seconds, then cut off dead at its loudest moment, no melody, no impact, clean",
+   "seconds": 2.2,
+   "pick": [
+    1
+   ],
+   "at": "start"
+  },
+  "boom": {
+   "prompt": "One massive deep sub bass impact with a hard tight front edge, clean, expensive, fades within one second, no rumble, no metal",
+   "seconds": 1.6,
+   "pick": [
+    1
+   ]
+  },
+  "zip": {
+   "prompt": "Industrial robot joint turning very fast and stopping exactly, one tight clean electric servo zip with a crisp locking click at the end, close, dry",
+   "seconds": 0.8,
+   "pick": [
+    3
+   ],
+   "at": "start"
+  },
+  "thrum": {
+   "prompt": "Warm low tuned string on E plucked hard once and let go, deep round thrum with a long soft tail, no snap, close, dry",
+   "seconds": 1.0,
+   "pick": [
+    1
+   ]
+  },
+  "train": {
+   "prompt": "Small smooth electric train rushing along a polished rail very close, one second, quick rising whirr with light wheel ticks, ends exactly, clean, dry, no horn",
+   "seconds": 1.1,
+   "pick": [
+    4
+   ],
+   "at": "start"
+  },
+  "lamp": {
+   "prompt": "Small lamp losing its power, one soft dull click and a very short falling hum that dies, close, dry",
+   "seconds": 0.7,
+   "pick": [
+    1
+   ]
+  },
+  "reel": {
+   "prompt": "Steel tape measure snapping back into its case at full speed, a fast metallic zip that ends in one hard clack, close, dry, no voice",
+   "seconds": 1,
+   "pick": [
+    3
+   ],
+   "at": "start"
+  },
+  "riffle": {
+   "prompt": "A whole deck of stiff plastic cards riffled fast on a table for one second, dozens of dry sharp ticks speeding up then slowing down, very close, dry, no voice",
+   "seconds": 1.5,
+   "pick": [
+    3
+   ],
+   "at": "start"
+  },
+  "slam": {
+   "prompt": "Heavy industrial relay slamming shut together with a large camera shutter, one hard metallic double clack with weight, very close, dry, no reverb",
+   "seconds": 0.6,
+   "pick": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "jet": {
+   "prompt": "Jet engine turbine fan whipping past once, one short violent metallic whoosh with a hard front edge, very close, dry, under one second",
+   "seconds": 0.5,
+   "pick": [
+    2
+   ]
+  },
+  "tick": {
+   "prompt": "One tick of a big mechanical watch movement, escapement lever hitting a steel wheel once, huge macro close-up, crisp, metallic, dry",
+   "seconds": 0.5,
+   "pick": [
+    1
+   ]
+  },
+  "bolt": {
+   "prompt": "Bank vault door bolt slammed home once, one heavy solid steel clunk, deep, close, dry, no echo",
+   "seconds": 2,
+   "pick": [
+    1
+   ]
+  },
+  "motor": {
+   "prompt": "Powerful electric motor kicking on for a split second, one hard electric thunk with a short tight buzz, close, dry, under one second",
+   "seconds": 0.5,
+   "pick": [
+    2
+   ]
+  },
+  "blades": {
+   "prompt": "Stiff plastic fan blades flicked once with a finger, short fast flutter of six clicks, very close, dry, under half a second",
+   "seconds": 0.5,
+   "pick": [
+    3
+   ]
+  },
+  "marble": {
+   "prompt": "Heavy glass marble rolling fast across a smooth stone table and stopping with one crisp tap, grounded, solid, close, dry, one and a half seconds",
+   "seconds": 1.5,
+   "pick": [
+    2
+   ],
+   "at": "start"
+  },
+  "servo": {
+   "prompt": "Small precise robot arm swinging quickly once, clean electric servo whirr rising then falling, close, dry",
+   "seconds": 1.2,
+   "pick": [
+    3
+   ],
+   "at": "start"
+  }
+ }
+}

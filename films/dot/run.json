@@ -1,0 +1,46 @@
+{
+ "about": "The last run of notes before the music stops, bar 13 of the film: sixteenth, length in sixteenths, midi number. sound/run.py plays it and the Table shot draws it.",
+ "bar": 13,
+ "notes": [
+  [
+   0,
+   2,
+   64
+  ],
+  [
+   3,
+   2,
+   67
+  ],
+  [
+   6,
+   1.6,
+   71
+  ],
+  [
+   8,
+   1.6,
+   74
+  ],
+  [
+   10,
+   1,
+   76
+  ],
+  [
+   11,
+   1,
+   79
+  ],
+  [
+   12,
+   1,
+   81
+  ],
+  [
+   13,
+   1,
+   83
+  ]
+ ]
+}

@@ -1,0 +1,166 @@
+{
+  "film": "dot",
+  "note": "Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.",
+  "photos": {
+    "brake": {
+      "file": "brake.jpg",
+      "source": "Unsplash",
+      "photographer": "Andreas Conrad",
+      "photographer_url": "https://unsplash.com/@frontrowsociety_net",
+      "photo_url": "https://unsplash.com/photos/bicycle-disc-brake-rotor-and-caliper-78Oq0Oh6mAE",
+      "unsplash_id": "78Oq0Oh6mAE"
+    },
+    "disk": {
+      "file": "disk.jpg",
+      "source": "Unsplash",
+      "photographer": "Denny Müller",
+      "photographer_url": "https://unsplash.com/@redaquamedia",
+      "photo_url": "https://unsplash.com/photos/white-and-silver-hard-disk-drive-1qL31aacAPA",
+      "unsplash_id": "1qL31aacAPA"
+    },
+    "engine": {
+      "file": "engine.jpg",
+      "source": "Unsplash",
+      "photographer": "Felix Berger",
+      "photographer_url": "https://unsplash.com/@felixberger",
+      "photo_url": "https://unsplash.com/photos/a-close-up-view-of-a-jet-engine-PfYaLrYS1Oc",
+      "unsplash_id": "PfYaLrYS1Oc"
+    },
+    "fan": {
+      "file": "fan.jpg",
+      "source": "Unsplash",
+      "photographer": "Andrey Matveev",
+      "photographer_url": "https://unsplash.com/@zelebb",
+      "photo_url": "https://unsplash.com/photos/black-computer-fan-on-a-bright-yellow-background-Gd9mokGNo3o",
+      "unsplash_id": "Gd9mokGNo3o"
+    },
+    "gauge": {
+      "file": "gauge.jpg",
+      "source": "Unsplash",
+      "photographer": "Timo Müller",
+      "photographer_url": "https://unsplash.com/@timomue90",
+      "photo_url": "https://unsplash.com/photos/round-white-and-gray-analog-gauge-Nkv9UVE2JhA",
+      "unsplash_id": "Nkv9UVE2JhA"
+    },
+    "hatch": {
+      "file": "hatch.jpg",
+      "source": "Unsplash",
+      "photographer": "Patrick Hendry",
+      "photographer_url": "https://unsplash.com/@worldsbetweenlines",
+      "photo_url": "https://unsplash.com/photos/a-close-up-of-a-metal-object-on-a-wall-06mbPR2CjcM",
+      "unsplash_id": "06mbPR2CjcM"
+    },
+    "horn": {
+      "file": "horn.jpg",
+      "source": "Unsplash",
+      "photographer": "SteinMusic",
+      "photographer_url": "https://unsplash.com/@steinmusic",
+      "photo_url": "https://unsplash.com/photos/a-large-brown-donut-sitting-on-top-of-a-white-box-BlCyRo4uNZQ",
+      "unsplash_id": "BlCyRo4uNZQ"
+    },
+    "lens": {
+      "file": "lens.jpg",
+      "source": "Unsplash",
+      "photographer": "Jorge Campos",
+      "photographer_url": "https://unsplash.com/@pelagikus",
+      "photo_url": "https://unsplash.com/photos/close-up-of-a-camera-lens-with-reflection-NaVL4hl_Hcs",
+      "unsplash_id": "NaVL4hl_Hcs"
+    },
+    "rear": {
+      "file": "rear.jpg",
+      "source": "Unsplash",
+      "photographer": "Marc Snailum",
+      "photographer_url": "https://unsplash.com/@snailumm",
+      "photo_url": "https://unsplash.com/photos/close-up-of-a-jet-engines-intricate-turbine-eeCmlu95MmI",
+      "unsplash_id": "eeCmlu95MmI"
+    },
+    "ring": {
+      "file": "ring.jpg",
+      "source": "Unsplash",
+      "photographer": "Michael Shtern",
+      "photographer_url": "https://unsplash.com/@mic222",
+      "photo_url": "https://unsplash.com/photos/circular-opening-in-red-wall-auTjVCOQULw",
+      "unsplash_id": "auTjVCOQULw"
+    },
+    "stair": {
+      "file": "stair.jpg",
+      "source": "Unsplash",
+      "photographer": "Adrian Schledorn",
+      "photographer_url": "https://unsplash.com/@aemes",
+      "photo_url": "https://unsplash.com/photos/a-spiral-staircase-in-a-building-with-white-walls-3xFnNIQBHQQ",
+      "unsplash_id": "3xFnNIQBHQQ"
+    },
+    "stator": {
+      "file": "stator.jpg",
+      "source": "Unsplash",
+      "photographer": "Troy Winther",
+      "photographer_url": "https://unsplash.com/@troywinther",
+      "photo_url": "https://unsplash.com/photos/a-close-up-of-a-circular-object-on-a-table-4qxoVuMP2kY",
+      "unsplash_id": "4qxoVuMP2kY"
+    },
+    "stop": {
+      "file": "stop.jpg",
+      "source": "Unsplash",
+      "photographer": "Angelo Moleele",
+      "photographer_url": "https://unsplash.com/@angelokarabo053",
+      "photo_url": "https://unsplash.com/photos/red-and-yellow-round-metal-1FpJCVuYoFY",
+      "unsplash_id": "1FpJCVuYoFY"
+    },
+    "sun": {
+      "file": "sun.jpg",
+      "source": "Unsplash",
+      "photographer": "viswaprem anbarasapandian",
+      "photographer_url": "https://unsplash.com/@viswaprem",
+      "photo_url": "https://unsplash.com/photos/the-sun-is-shining-brightly-in-the-dark-sky-n6V7gk-LUfA",
+      "unsplash_id": "n6V7gk-LUfA"
+    },
+    "tunnel": {
+      "file": "tunnel.jpg",
+      "source": "Unsplash",
+      "photographer": "Evangelos Mpikakis",
+      "photographer_url": "https://unsplash.com/@mpikman",
+      "photo_url": "https://unsplash.com/photos/a-view-of-the-inside-of-a-train-tunnel-L7wGCmV-f08",
+      "unsplash_id": "L7wGCmV-f08"
+    },
+    "vault": {
+      "file": "vault.jpg",
+      "source": "Unsplash",
+      "photographer": "Alex Duffy",
+      "photographer_url": "https://unsplash.com/@some_random_guy",
+      "photo_url": "https://unsplash.com/photos/gray-vault-1AucbckEJWk",
+      "unsplash_id": "1AucbckEJWk"
+    },
+    "watch": {
+      "file": "watch.jpg",
+      "source": "Unsplash",
+      "photographer": "Jonathan Peters",
+      "photographer_url": "https://unsplash.com/@jjppeters",
+      "photo_url": "https://unsplash.com/photos/close-up-of-intricate-watch-movement-with-gears-and-jewels-Azwt4Bsu3QY",
+      "unsplash_id": "Azwt4Bsu3QY"
+    },
+    "engine-disc": {
+      "file": "engine.jpg",
+      "source": "Unsplash",
+      "photographer": "Felix Berger",
+      "photographer_url": "https://unsplash.com/@felixberger",
+      "photo_url": "https://unsplash.com/photos/a-close-up-view-of-a-jet-engine-PfYaLrYS1Oc",
+      "unsplash_id": "PfYaLrYS1Oc"
+    },
+    "fan-disc": {
+      "file": "fan.jpg",
+      "source": "Unsplash",
+      "photographer": "Andrey Matveev",
+      "photographer_url": "https://unsplash.com/@zelebb",
+      "photo_url": "https://unsplash.com/photos/black-computer-fan-on-a-bright-yellow-background-Gd9mokGNo3o",
+      "unsplash_id": "Gd9mokGNo3o"
+    },
+    "stair-disc": {
+      "file": "stair.jpg",
+      "source": "Unsplash",
+      "photographer": "Adrian Schledorn",
+      "photographer_url": "https://unsplash.com/@aemes",
+      "photo_url": "https://unsplash.com/photos/a-spiral-staircase-in-a-building-with-white-walls-3xFnNIQBHQQ",
+      "unsplash_id": "3xFnNIQBHQQ"
+    }
+  }
+}

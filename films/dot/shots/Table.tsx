@@ -1,0 +1,157 @@
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {clamp01, ease, keyed, lerp, ramp} from '../../../src/engine/motion';
+import {Dot, mixP, type P, railway, Sheet, Speak, useLetters} from '../kit';
+import RUN from '../run.json';
+import {C, ELBOW, H, RAIL, SAY, W} from '../theme';
+import {T} from '../timing';
+import {bar, CELL, cell, CELLS, LAST, mix, OFF, ring} from './Nod';
+
+// Five words, one on each hit, and each is made of the place it stands in: the asker's black, the arm's slider, the railway's line, the wall of
+// switches, and a yellow that only music has. The frame is cut; the dot is not: it goes on through all five in one move. Then it goes back
+// across the last word and leaves a keyboard behind it, and plays the run that ends the music.
+
+const E = T.table.events;
+const AT = [E.play, ...E.beats];
+const X = 146;
+
+/** The first word stands with its o round the dot. */
+const YOUR = {text: 'Your', face: {size: 720, track: -0.035}, y: LAST[1] + 181};
+const AGENT = {text: 'agent', face: {family: ELBOW, size: 800, weight: 600, track: -0.03}, y: 648};
+const CUTS = {text: 'cuts', face: {family: RAIL, size: 700, weight: 500, track: -0.02}, y: 652};
+const BEAT = {text: 'beat', face: {size: 660, track: -0.035}, y: 740};
+
+/** The slider of the second word, and the line of the third: the same line, and the dot runs on along it. */
+const TRACK = {y: 890, x0: 172, x1: 1748, thick: 44};
+const WAY = railway([[-60, TRACK.y], [1772, TRACK.y], [1772, -80]], 210);
+
+/** The wall says it with the switches that are on. Cells from the middle of the frame. */
+const O = -8.5;
+const says = (u: number, v: number) => {
+  const n = Math.min(bar(u, v, 1.6, 5.4, -7.6, 7.6), bar(u, v, 13, 16.8, -0.4, 7.6), Math.max(ring(u, v, 9.2, 7.6, 3.8), v));
+  return clamp01(0.5 - Math.min(n, ring(u, v, O, 7.6, 3.8)) * 1.3);
+};
+
+// The keyboard: twelve white keys as wide as the frame, from the E above middle C; every note of the run is on a white one.
+const KEY = {n: 12, w: W / 12, y: 272, gap: 6, sharp: 470};
+const WHITE = [0, 2, 4, 5, 7, 9, 11];
+const FIRST = 64;
+const place = (midi: number) => WHITE.length * Math.floor(midi / 12) + WHITE.indexOf(midi % 12) - (WHITE.length * Math.floor(FIRST / 12) + WHITE.indexOf(FIRST % 12));
+/** Between which white keys there is a black one. */
+const SHARPS = [1, 2, 3, 5, 6, 8, 9, 10];
+const NOTES = RUN.notes.map(([, long, midi], i) => ({at: E.run[i], long: long * 4, key: place(midi)}));
+const HIT = {y: 930, r: 40};
+/** How far a key goes down, and the dot on it. */
+const DOWN = 34;
+/** Where the dot is when the music stops: on the last key. The next shot starts from here. */
+export const END: readonly [number, number, number] = [(NOTES[NOTES.length - 1].key + 0.5) * KEY.w, HIT.y, HIT.r];
+const held = (f: number, key: number) => NOTES.reduce((v, n) => (n.key === key ? Math.max(v, ramp(f, n.at - 1, n.at + 1, ease.out) * (1 - ramp(f, n.at + n.long, n.at + n.long + 10, ease.inOut))) : v), 0);
+
+/** The dot, from the o to the slider, along the line, into the next o, to the full stop, and over the keys. `stop` is where the last word ends. */
+const path = (stop: number) => (t: number): readonly [number, number, number] => {
+  const along = WAY.walk(keyed(t, [[AT[2] - 1, 1700], [AT[3], 2720, ease.linear]]));
+  const knob = keyed(t, [[AT[1] - 3, LAST[0]], [AT[1] + 2, 330, ease.out], [AT[2] - 1, 1640, ease.inOut]]);
+  let p: P = [knob, lerp(LAST[1], TRACK.y, ramp(t, AT[1] - 3, AT[1] + 1, ease.inOut))];
+  if (t >= AT[2] - 1) p = along;
+  p = mixP(p, [960 + O * CELL, 540], ramp(t, AT[3] - 1, AT[3] + 5, ease.out));
+  p = mixP(p, [stop, BEAT.y - 84], ramp(t, AT[4] - 3, AT[4] + 3, ease.inOut));
+  let r = keyed(t, [[AT[0], LAST[2]], [AT[0] + 4, 88, ease.out], [AT[1] - 3, 88], [AT[1] + 2, 74, ease.out], [AT[2], 74], [AT[2] + 3, 62, ease.out], [AT[3], 62], [AT[3] + 6, 132, ease.out], [AT[4] - 3, 132], [AT[4] + 3, 84, ease.inOut]]);
+  let dip = 0;
+  NOTES.forEach((n, i) => {
+    const since = i === 0 ? n.at - 7 : NOTES[i - 1].at;
+    const k = clamp01((t - since) / (n.at - since));
+    if (k <= 0) return;
+    const to: P = [(n.key + 0.5) * KEY.w, HIT.y];
+    // it glides from key to key at one height, and goes down with each
+    p = mixP(p, to, i === 0 ? sweep(k) : lerp(k, ease.inOut(k), 0.6));
+    r = lerp(r, HIT.r, k);
+    dip = Math.max(dip, ramp(t, n.at - 1, n.at + 1, ease.out) * (1 - ramp(t, n.at + 1, n.at + 4, ease.inOut)));
+  });
+  return [p[0], p[1] + DOWN * dip, r];
+};
+const sweep = (k: number) => lerp(k, ease.inOut(k), 0.5);
+
+type Word = {text: string; face: {family?: string; size: number; weight?: number; track?: number}; y: number};
+/** A word whose letters stand still while their weight jumps on the hit and settles. */
+const Hit: React.FC<{word: Word; xs: number[]; x: number; since: number; from?: number; fill?: string}> = ({word, xs, x, since, from = 0, fill = C.white}) => (
+  <g>
+    {[...word.text].map((c, i) => (
+      <text key={i} x={x + (xs[i] + xs[i + 1] - (word.face.track ?? 0) * word.face.size) / 2} y={word.y} textAnchor="middle" style={{fontFamily: word.face.family ?? SAY, fontSize: word.face.size, fontWeight: (word.face.weight ?? 500) + from * Math.exp(-Math.max(0, since - i * 0.6) / 3), fill}}>
+        {c}
+      </text>
+    ))}
+  </g>
+);
+
+export const Table: React.FC = () => {
+  const f = useCurrentFrame();
+  const your = useLetters(YOUR.text, YOUR.face);
+  const agent = useLetters(AGENT.text, AGENT.face);
+  const cuts = useLetters(CUTS.text, CUTS.face);
+  const beat = useLetters(BEAT.text, BEAT.face);
+  if (!your || !agent || !cuts || !beat) return null;
+  const n = AT.filter((t) => f >= t).length - 1;
+  const at = path(X + beat[4] + 92);
+  const dot = at(f);
+  const over = f >= E.stop;
+  const ground = over ? C.black : [C.black, C.cobalt, C.green, C.pink, C.yellow][n];
+  const since = f - AT[n];
+  // how much of the last word is left: up to the dot on its way back, and nothing once the dot is on the first key
+  const edge = f < E.swell - 7 ? W : f < E.swell ? dot[0] * (1 - ramp(f, E.swell - 2, E.swell, ease.in)) : 0;
+  return (
+    <AbsoluteFill style={{background: ground}}>
+      <Sheet>
+        <defs>
+          <clipPath id="table-word"><rect x={0} y={0} width={Math.max(0, edge)} height={H} /></clipPath>
+          <clipPath id="table-keys"><rect x={edge} y={0} width={W} height={H} /></clipPath>
+        </defs>
+        {n === 0 && <Hit word={YOUR} xs={your} x={LAST[0] - (your[1] + your[2] - YOUR.face.track * YOUR.face.size) / 2} since={since} from={160} />}
+        {n === 1 && (
+          <g strokeLinecap="round" strokeWidth={TRACK.thick}>
+            <Hit word={AGENT} xs={agent} x={X} since={since} from={200} />
+            <path d={`M${TRACK.x0} ${TRACK.y}H${TRACK.x1}`} stroke="#5F74FF" />
+            <path d={`M${TRACK.x0} ${TRACK.y}H${Math.max(TRACK.x0, dot[0])}`} stroke={C.white} />
+          </g>
+        )}
+        {n === 2 && (
+          <g>
+            <Hit word={CUTS} xs={cuts} x={X} since={since} from={200} />
+            <path d={WAY.d} fill="none" stroke={C.white} strokeWidth={26} />
+            {[340, 860, 1380].map((x) => <circle key={x} cx={x} cy={TRACK.y} r={38} fill={C.green} stroke={C.white} strokeWidth={18} />)}
+          </g>
+        )}
+        {n === 3 && CELLS.map(({c, r}) => {
+          const [x, y] = cell(c, r);
+          const far = Math.hypot(c - 20 - O, r - 11);
+          const on = says(c - 20, r - 11) * ramp(f, AT[3] - 5 + far * 0.17, AT[3] - 1 + far * 0.17, ease.inOut);
+          return (
+            <g key={`${c}-${r}`}>
+              <rect x={x - 20} y={y - 11.5} width={40} height={23} rx={11.5} fill={mix(OFF, C.wine, on)} />
+              <circle cx={x + lerp(-9.5, 9.5, on)} cy={y} r={8.6} fill={mix('#F79DB8', C.pink, on)} />
+            </g>
+          );
+        })}
+        {n === 4 && !over && (
+          <g>
+            {/* left of the dot the word still stands, right of it there are keys */}
+            {f < E.swell && <g clipPath="url(#table-word)"><Hit word={BEAT} xs={beat} x={X} since={since} from={300} fill={C.ink} /></g>}
+            {f > E.swell - 8 && (
+              <g clipPath="url(#table-keys)">
+                {/* the wood under the keys: it shows between them, and under the edge of one that is down */}
+                <rect x={0} y={KEY.y} width={W} height={H - KEY.y} fill={C.ink} />
+                {Array.from({length: KEY.n}, (_, i) => {
+                  const down = held(f, i);
+                  return <rect key={i} x={i * KEY.w + KEY.gap / 2} y={KEY.y} width={KEY.w - KEY.gap} height={H - KEY.y - DOWN * down + 20 * (1 - Math.min(1, down * 8))} rx={10} fill={mix(C.yellow, C.white, down)} />;
+                })}
+                {SHARPS.map((i) => <rect key={i} x={i * KEY.w - 47} y={KEY.y - 20} width={94} height={KEY.sharp + 20} rx={10} fill={C.ink} />)}
+                <rect x={0} y={KEY.y - 16} width={W} height={16} fill={C.ink} />
+              </g>
+            )}
+            <Speak f={f} at={E.swell - 3} text="And writes the music." x={118} y={184} face={{size: 138}} fill={C.ink} rate={0.5} />
+          </g>
+        )}
+        <Dot f={f} at={at} lean={0.9} />
+      </Sheet>
+    </AbsoluteFill>
+  );
+};

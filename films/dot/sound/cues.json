@@ -1,0 +1,464 @@
+{
+ "about": "The record plays the cuts. An effect is heard when the dot touches something, in the material it has just become; in the last part every photograph lands like a shutter.",
+ "space": "studio",
+ "bed": {
+  "lufs": -15.5
+ },
+ "bus": {
+  "glue": 1.2,
+  "drive": 1.5
+ },
+ "cues": [
+  {
+   "on": "ask.shrink",
+   "play": "shrink",
+   "level": -13,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": [
+    "ask.type",
+    "ask.second"
+   ],
+   "play": "typing",
+   "level": -11,
+   "room": -20,
+   "class": "key"
+  },
+  {
+   "on": "ask.send",
+   "play": "pop",
+   "level": -13,
+   "room": -16,
+   "class": "secondary",
+   "pan": 0.4
+  },
+  {
+   "on": "ask.press",
+   "play": "click",
+   "level": -6,
+   "room": -16,
+   "class": "hero",
+   "pan": 0.4
+  },
+  {
+   "on": "ask.eat",
+   "play": "reel",
+   "level": -11,
+   "room": -16,
+   "class": "secondary",
+   "pan": 0.25,
+   "offset_ms": 80
+  },
+  {
+   "on": "ask.work.*",
+   "play": "file",
+   "level": -15,
+   "room": -18,
+   "class": "key"
+  },
+  {
+   "on": "grey.open",
+   "play": "panel",
+   "level": -7,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "grey.drag",
+   "play": "riffle",
+   "level": -11,
+   "room": -16,
+   "class": "secondary",
+   "offset_ms": -30
+  },
+  {
+   "on": "grey.wake",
+   "play": "pop",
+   "level": -8,
+   "room": -16,
+   "class": "hero",
+   "pan": 0.1
+  },
+  {
+   "on": "grey.slide",
+   "play": "fader",
+   "level": -11,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "grey.fold",
+   "play": "hinge",
+   "level": -7,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "elbow.grip",
+   "play": "grip",
+   "level": -6,
+   "room": -16,
+   "class": "hero"
+  },
+  {
+   "on": "elbow.swing",
+   "play": "zip",
+   "level": -13,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "elbow.swing",
+   "play": "servo",
+   "level": -11,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "elbow.place",
+   "play": "set",
+   "level": -4,
+   "room": -16,
+   "class": "hero"
+  },
+  {
+   "on": "elbow.open",
+   "play": "let-go",
+   "level": -10,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "elbow.line",
+   "play": "zing",
+   "level": -11,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "elbow.dark",
+   "play": "panel",
+   "level": -9,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "rail.go",
+   "play": "thrum",
+   "level": -7,
+   "room": -16,
+   "class": "hero"
+  },
+  {
+   "on": "rail.stops.*",
+   "play": [
+    "station",
+    "station-2",
+    "station-3"
+   ],
+   "level": [
+    -6,
+    -6,
+    -5
+   ],
+   "room": -16,
+   "class": "secondary",
+   "pan": [
+    -0.4,
+    0,
+    0.4
+   ]
+  },
+  {
+   "on": "rail.word",
+   "play": "train",
+   "level": -10,
+   "room": -14,
+   "class": "texture"
+  },
+  {
+   "on": "rail.second",
+   "play": "pop",
+   "level": -14,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "rail.curl",
+   "play": "drop",
+   "level": -11,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "nod.light",
+   "play": "switch",
+   "level": -6,
+   "room": -16,
+   "class": "hero"
+  },
+  {
+   "on": "nod.row",
+   "play": "row",
+   "level": -14,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "nod.flips.*",
+   "play": "switch",
+   "level": [
+    -8,
+    -7
+   ],
+   "room": -16,
+   "class": "hero"
+  },
+  {
+   "on": "nod.many",
+   "play": "ripple",
+   "level": -7,
+   "room": -16,
+   "class": "secondary",
+   "sharp": "sixty small switches flipping: each is a click, and together they are a rush",
+   "offset_ms": -330,
+   "why": "the pink runs out of the last switch eleven frames before the wall is full, and the wall flips behind it"
+  },
+  {
+   "on": "nod.waves.0",
+   "play": "ripple-out",
+   "level": -13,
+   "room": -16,
+   "class": "secondary",
+   "sharp": "sixty small switches flipping: each is a click, and together they are a rush"
+  },
+  {
+   "on": "nod.waves.1",
+   "play": "ripple-in",
+   "level": -13,
+   "room": -16,
+   "class": "secondary",
+   "sharp": "sixty small switches flipping: each is a click, and together they are a rush"
+  },
+  {
+   "on": "nod.word",
+   "play": "ripple-word",
+   "level": -8,
+   "room": -16,
+   "class": "secondary",
+   "sharp": "sixty small switches flipping: each is a click, and together they are a rush"
+  },
+  {
+   "on": "nod.nods.*",
+   "play": "nod",
+   "level": [
+    -6,
+    -6
+   ],
+   "room": -16,
+   "class": "hero"
+  },
+  {
+   "on": "table.play",
+   "play": "slam",
+   "level": -12,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "table.beats.*",
+   "play": [
+    "fader",
+    "station",
+    "switch",
+    "slam"
+   ],
+   "level": [
+    -9,
+    -8,
+    -6,
+    -7
+   ],
+   "room": -16,
+   "class": "secondary",
+   "why": "each word lands with the thing it is made of: the slider, the line, the switch, the drum"
+  },
+  {
+   "on": "days.fall",
+   "play": "beads",
+   "level": -24,
+   "room": -10,
+   "class": "texture"
+  },
+  {
+   "on": "days.count",
+   "play": "ticks",
+   "level": -28,
+   "room": -12,
+   "class": "texture"
+  },
+  {
+   "on": "days.last",
+   "play": "gather",
+   "level": -20,
+   "room": -12,
+   "class": "texture"
+  },
+  {
+   "on": "days.dawn",
+   "play": "rise",
+   "level": -17,
+   "room": -12,
+   "class": "texture",
+   "offset_ms": -490,
+   "why": "it stops short, so that there is nothing for an eighth of a second before the sun becomes an engine"
+  },
+  {
+   "on": "all.hit",
+   "play": "boom",
+   "level": -3,
+   "room": -16,
+   "class": "hero"
+  },
+  {
+   "on": "all.hit",
+   "play": "jet",
+   "level": -10,
+   "room": -16,
+   "class": "secondary",
+   "sharp": "it lies under the low hit of the same frame, and is the engine in the picture passing by"
+  },
+  {
+   "on": "all.flash.*",
+   "play": "slam",
+   "level": [
+    -14,
+    -14,
+    -14,
+    -14,
+    -14,
+    -14,
+    -14
+   ],
+   "room": -16,
+   "class": "secondary",
+   "why": "each is another photograph cut in on the half beat, and the shutter is what cuts it"
+  },
+  {
+   "on": "all.flash.*",
+   "play": [
+    "shutter",
+    "tick",
+    "blades",
+    "bolt",
+    "switch",
+    "motor",
+    "thump"
+   ],
+   "level": [
+    -6,
+    -6,
+    -7,
+    -5,
+    -5,
+    -7,
+    -4
+   ],
+   "room": -16,
+   "class": "secondary",
+   "why": "what is in the picture is heard: a lens, a watch, a fan, the bolt of a safe, a cipher machine, a disk drive, a gauge"
+  },
+  {
+   "on": "all.four",
+   "play": "slam",
+   "level": -7,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "all.sixteen",
+   "play": "boom",
+   "level": -8,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "all.line",
+   "play": "panel",
+   "level": -11,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "all.gather",
+   "play": "pops",
+   "level": -12,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "all.swell",
+   "play": "rise",
+   "level": -14,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "name.one",
+   "play": "plop",
+   "level": -11,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "name.roll",
+   "play": "marble",
+   "level": -6,
+   "room": -16,
+   "class": "secondary",
+   "offset_ms": -40,
+   "why": "the tap at the end of the recording is the ball standing still"
+  },
+  {
+   "on": "name.stop",
+   "play": "stop",
+   "level": -9,
+   "room": -16,
+   "class": "hero",
+   "pan": 0.4
+  },
+  {
+   "on": "name.press",
+   "play": "click",
+   "level": -6,
+   "room": -16,
+   "class": "secondary",
+   "pan": 0.4
+  }
+ ],
+ "silent": {
+  "grey.apart": "the band comes in here",
+  "grey.says": "words make no sound",
+  "elbow.fold": "the hinge has just sounded",
+  "elbow.roll": "short, and the grip follows at once",
+  "elbow.real": "the arm turns solid without a sound",
+  "elbow.letters.*": "words make no sound",
+  "table.swell": "the band",
+  "name.line": "words make no sound",
+  "name.last": "the last hit of the record",
+  "rail.ask": "words make no sound",
+  "rail.press": "the line is drawn like a bow: it sounds when it is let go",
+  "table.stop": "the record stops dead here, and that is the sound",
+  "days.says": "words make no sound",
+  "days.give": "words make no sound",
+  "name.clone": "words make no sound",
+  "name.free": "words make no sound",
+  "table.run.*": "the run in the score plays them",
+  "all.whole": "it lands at the start of the next shot",
+  "ask.says": "words make no sound",
+  "nod.alone": "the switches go out without a sound, so that the next cut is heard",
+  "days.named.*": "a key of the piano, in the score"
+ }
+}
