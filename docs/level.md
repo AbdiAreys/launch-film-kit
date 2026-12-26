@@ -3,7 +3,7 @@
 There are two looks, and `brief.md` names one: [tech](tech.md), near-black or near-white with one signal colour, or `colour`, many strong grounds. This page holds for both. Where it
 asks for strong colour, a tech film reads: strong light, strong contrast, and the signal colour when it means something.
 
-Every film made with this kit is held to this page. It says what [the example](../films/press/README.md) does, second by second and in numbers,
+Every film made with this kit is held to this page, and graded on [the standard](standard.md). It says what [the example](../films/press/README.md) does, second by second and in numbers,
 and nothing about how yours should look. Read it before the first shot, and again when the film is whole.
 
 ## Second by second
@@ -58,8 +58,8 @@ purpose, or shorten the hold. Numbers find a dull film. They do not find a bad i
 texture and stands on a flat, strong colour or in a real place. It is never the subject for more than about four seconds in a row, and
 never a plain-coloured shape. If a section starts to look like an advertisement for the 3D itself, replace it.
 
-The product's own screen is filmed like a thing: very close, one action, the control large enough to press with a thumb. A whole
-dashboard, flat and centred, is a slide.
+The product's own screen is [rebuilt in code](ui.md) and filmed like a thing: very close, one action, the control large enough to press with a thumb. A whole
+dashboard, flat and centred, is a slide. A screenshot is a slide with a shadow.
 
 ## Sound
 

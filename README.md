@@ -26,7 +26,7 @@ The film above is about this kit, and the kit made it, music included. The soda,
 
 | | For | What it is |
 | --- | --- | --- |
-| **[Tech](docs/tech.md)**, where a new film starts | Software, AI, developer tools, hardware | Near-black or near-white, one signal colour that means something, your real screen filmed close, words and photographs made of lamps |
+| **[Tech](docs/tech.md)**, where a new film starts | Software, AI, developer tools, hardware | Near-black or near-white, one signal colour that means something, your real screen rebuilt so that it can move, words and photographs made of lamps |
 | **Colour**, the film above | Things people eat, wear, play or give | A strong ground for every thing in the film |
 
 ## Install
@@ -115,7 +115,8 @@ A good cut says it by second two, with the sound off.
 | How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and [the code for them](docs/parts.md). No bare cuts, no crossfades |
 | Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |
 | What does it sound like? | [Music from the first frame and one sound for each visible change](.agents/skills/score-launch-film/SKILL.md), placed from the same frame numbers as the picture |
-| Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
+| Is it any good? | [New agents that know nothing](docs/08-review-loop.md) open every frame, take the sound apart at half speed and grade the film against [the standard](docs/standard.md). They are of the same kind as the one that made it, so you need no second product. Faults are planted in their copy, so you know that they looked |
+| How do two films not look alike? | Every new film starts with [three limits drawn by lot](tools/cli/spark.mjs) and a step in which [nothing is judged](.agents/skills/make-launch-film/SKILL.md#play-first) |
 | Can it have 3D? | [Yes](docs/worlds.md), in Blender, on your own computer, when it makes a movement possible. Never a plain-coloured shape |
 
 There is no AI video here and nobody talking to camera. There are no faces either: a stock licence does not cover the person in the picture, so the photo tools refuse them. Nothing on screen is code either: a film shows what people will have, not how it works.

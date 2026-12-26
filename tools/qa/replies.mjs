@@ -1,0 +1,195 @@
+// Reading a reviewer model's reply: plain text in, plain data out. No files, network or ffmpeg.
+import {parseTime} from '../study/lib.mjs';
+
+/** The ten lines of docs/standard.md, which a film is graded on. A test holds the two together. */
+export const LINES = ['idea', 'product', 'flow', 'motion', 'pace', 'native', 'look', 'sound', 'feeling', 'surprise'];
+
+export const KINDS = {
+  picture: ['covered', 'cut-off', 'unreadable', 'misspelt', 'frozen', 'flash', 'jump', 'broken', 'untrue'],
+  sound: ['sound-missing', 'sound-wrong', 'sound-late', 'sound-loud'],
+  standard: LINES,
+};
+
+export const SEVERITIES = ['must', 'should'];
+
+/** The area (picture, sound, standard) a kind belongs to, or null when the kind is unknown. */
+export const areaOf = (kind) => {
+  for (const [area, kinds] of Object.entries(KINDS)) if (kinds.includes(kind)) return area;
+  return null;
+};
+
+/** Where the JSON value starting at `start` ends, respecting strings and escapes. `cut` is true when the text runs out first. */
+const scanValue = (s, start) => {
+  const stack = [];
+  let inStr = false;
+  let esc = false;
+  for (let i = start; i < s.length; i++) {
+    const ch = s[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (ch === '\\') esc = true;
+      else if (ch === '"') inStr = false;
+      continue;
+    }
+    if (ch === '"') {
+      inStr = true;
+      continue;
+    }
+    if (ch === '{') stack.push('}');
+    else if (ch === '[') stack.push(']');
+    else if (ch === '}' || ch === ']') {
+      if (stack.pop() !== ch) return {end: -1, cut: false};
+      if (!stack.length) return {end: i, cut: false};
+    }
+  }
+  return {end: -1, cut: true};
+};
+
+/** The last parseable top-level JSON object or array in a reply, or null. Prose and fences around it are ignored. */
+export const jsonIn = (text) => {
+  const s = String(text ?? '');
+  let last = null;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch !== '{' && ch !== '[') continue;
+    const {end, cut} = scanValue(s, i);
+    if (end < 0) {
+      // a reply that stops in the middle of JSON has nothing usable inside it
+      if (cut) break;
+      continue;
+    }
+    try {
+      const parsed = JSON.parse(s.slice(i, end + 1));
+      if (parsed && typeof parsed === 'object') last = parsed;
+      i = end;
+    } catch {
+      // prose can hold braces too; step past this one and keep looking
+    }
+  }
+  return last;
+};
+
+const noJson = 'the reply has no JSON';
+
+/** Findings from a reviewer reply, with bad entries dropped and listed in problems. */
+export const readFindings = (text, {duration = 0} = {}) => {
+  const parsed = jsonIn(text);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return {findings: [], problems: [noJson]};
+  }
+  const raw = Array.isArray(parsed.findings) ? parsed.findings : [];
+  const findings = [];
+  const problems = [];
+  raw.forEach((x, i) => {
+    const at = i + 1;
+    if (!x || typeof x !== 'object') {
+      problems.push(`finding ${at}: it is not an object`);
+      return;
+    }
+    const t = parseTime(x.t);
+    if (t === null || !Number.isFinite(t) || t < 0 || t > duration + 0.5) {
+      problems.push(`finding ${at}: t is missing or outside the film`);
+      return;
+    }
+    const kind = typeof x.kind === 'string' ? x.kind : '';
+    const area = areaOf(kind);
+    if (!area) {
+      problems.push(`finding ${at}: unknown kind "${kind}"`);
+      return;
+    }
+    const what = typeof x.what === 'string' ? x.what.trim() : '';
+    if (what.length < 12) {
+      problems.push(`finding ${at}: what is shorter than 12 characters`);
+      return;
+    }
+    if (findings.length >= 25) return;
+    findings.push({
+      t: Math.round(t * 10) / 10,
+      kind,
+      area,
+      severity: SEVERITIES.includes(x.severity) ? x.severity : 'should',
+      what,
+      fix: typeof x.fix === 'string' ? x.fix : '',
+    });
+  });
+  return {findings, problems};
+};
+
+/** One answer per id: the model's reply where it has one, 'unsure' where it does not. */
+export const readChecks = (text, ids) => {
+  const parsed = jsonIn(text);
+  const list = ids ?? [];
+  const answers = {};
+  for (const id of list) answers[id] = {seen: 'unsure', note: ''};
+  const problems = [];
+  if (!parsed || typeof parsed !== 'object') {
+    problems.push(noJson);
+    return {answers, problems};
+  }
+  const rows = Array.isArray(parsed.answers) ? parsed.answers : [];
+  for (const row of rows) {
+    if (!row || typeof row !== 'object' || !Object.prototype.hasOwnProperty.call(answers, row.id)) continue;
+    const seen = row.seen === 'yes' || row.seen === 'no' || row.seen === 'unsure' ? row.seen : 'unsure';
+    answers[row.id] = {seen, note: typeof row.note === 'string' ? row.note : ''};
+  }
+  return {answers, problems};
+};
+
+const GRADES = ['great', 'good', 'not yet', 'not heard'];
+/** More than this many `great` in one film is politeness: those after the fourth count as `good`. */
+export const MOST_GREAT = 4;
+const moment = (x) => (x && typeof x === 'object' && typeof x.what === 'string' && x.what.trim() ? {t: parseTime(x.t) ?? null, what: x.what.trim()} : null);
+
+/** What the reviewer says it was told before it began, or '' when nothing. */
+export const toldIn = (text) => {
+  const said = String(jsonIn(text)?.told ?? '').trim();
+  return /^(nothing|none|no|n\/a|-)?[.\s]*$/i.test(said) ? '' : said;
+};
+
+/** Sheet codes in a look or listen reply: {file: code}. */
+export const codesIn = (text) => {
+  const log = jsonIn(text)?.log;
+  return Object.fromEntries((Array.isArray(log) ? log : []).filter((x) => x && typeof x.sheet === 'string').map((x) => [x.sheet.split(/[\\/]/).pop(), String(x.code ?? '').toUpperCase()]));
+};
+
+/** A reviewer's grades for films A and B. */
+export const readGrades = (text) => {
+  const parsed = jsonIn(text);
+  const problems = [];
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {better: 'same', why: '', codes: {A: [], B: []}, A: null, B: null, problems: [noJson]};
+  const film = (letter) => {
+    const x = parsed[letter];
+    if (!x || typeof x !== 'object') {
+      problems.push(`film ${letter} was not graded`);
+      return null;
+    }
+    const grades = {};
+    let greats = 0;
+    for (const line of LINES) {
+      const g = x.grades?.[line];
+      let grade = String(g?.grade ?? g ?? '').trim().toLowerCase();
+      if (!GRADES.includes(grade)) {
+        problems.push(`film ${letter}: no grade for ${line}`);
+        grade = null;
+      }
+      if (grade === 'great' && ++greats > MOST_GREAT) grade = 'good';
+      grades[line] = {grade, t: parseTime(g?.t) ?? null, why: String(g?.why ?? '').trim(), lift: String(g?.lift ?? '').trim()};
+    }
+    return {sells: String(x.sells ?? '').trim(), clearAt: parseTime(x.clear_at) ?? null, leaveAt: parseTime(x.leave_at) ?? null, keep: moment(x.keep), bigger: moment(x.bigger), grades};
+  };
+  const codes = Object.fromEntries(['A', 'B'].map((l) => [l, (Array.isArray(parsed.codes?.[l]) ? parsed.codes[l] : []).map((c) => String(c).toUpperCase())]));
+  return {better: ['A', 'B'].includes(parsed.better) ? parsed.better : 'same', why: String(parsed.why ?? ''), codes, A: film('A'), B: film('B'), problems};
+};
+
+/** Two reviewers' grades of one film. `views` is [{film, better}] with `better` already said as this, other or same. Only what both see counts. */
+export const combineGrades = (views) => {
+  const lines = {};
+  for (const line of LINES) lines[line] = views.map((v) => v.film.grades[line]);
+  const all = (line, grade) => views.length > 1 && lines[line].every((g) => g.grade === grade);
+  const notYet = LINES.filter((l) => all(l, 'not yet'));
+  const great = LINES.filter((l) => all(l, 'great'));
+  const doubts = LINES.filter((l) => !notYet.includes(l) && lines[l].some((g) => g.grade === 'not yet'));
+  const said = views.map((v) => v.better);
+  const better = said.includes('this') && said.includes('other') ? 'split' : said.includes('this') ? 'this' : said.includes('other') ? 'other' : 'same';
+  return {lines, notYet, great, doubts, better, keep: views.map((v) => v.film.keep).filter(Boolean), bigger: views.map((v) => v.film.bigger).filter(Boolean)};
+};

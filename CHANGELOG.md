@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `npm run qa`: a round of review by new agents of the same kind as the one that made the film. Between them they open every frame, take the sound apart slowed down, and grade the film against
+  [the standard](docs/standard.md) beside its best earlier cut. Faults planted in their copies show whether they looked, and only somebody else can close a finding ([the round](docs/08-review-loop.md)).
+- [The standard](docs/standard.md): the ten things that make a launch film great. Two of them have to be, not all.
+- `npm run spark` and "Drawn by lot" in every new brief: three limits nobody chose. [Play first](.agents/skills/make-launch-film/SKILL.md#play-first) is a step in which nothing is judged.
+- [The product's screens, rebuilt in code](docs/ui.md). `npm run check` warns about a screenshot in a film, about a join that is used more than twice, and stops a film whose brief has no chain.
+- `films/dot`, a second film about the kit, made of the product's own screen.
 - [The tech look](docs/tech.md), and `**Look:** tech` or `colour` in `brief.md`. New films start dark, with one signal colour. `npm run bar` holds each look to its own
   numbers, measured on twelve software and AI launches, and no longer pushes every film towards bright grounds.
 - The example film ends on its melon wedge turning into a chrome play mark, one move from the shot before (`films/press/blender/chrome.py`).

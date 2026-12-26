@@ -77,6 +77,34 @@ export const starterFindings = (sources) => {
   return out;
 };
 
+/** The film's idea, written down as a chain before anything is drawn, with every join saying what crosses it. A film without one is a row of slides. */
+export const chainFindings = (briefText, timing) => {
+  const out = [];
+  const part = /^##[^\n]*\bchain\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im.exec(String(briefText ?? ''))?.[1] ?? '';
+  const said = part.replace(/<!--[\s\S]*?-->/g, ' ').replace(/^Before any shot is drawn\.[\s\S]*?somebody feels something\.\s*/m, ' ').replace(/\(fill in\)/gi, ' ').trim();
+  if (said.split(/\s+/).filter(Boolean).length < 20) out.push(f('error', 'brief.md has no chain. Write what turns into what, from the first frame to the mark, under "## The chain" before you draw a shot (docs/chains.md).'));
+  // the ready-made joins: one of them everywhere is a template
+  const names = Object.keys(timing?.shots ?? {});
+  const ways = new Map();
+  for (const id of names) {
+    const how = timing.shots[id].join?.how;
+    if (how && how !== 'carry') ways.set(how, [...(ways.get(how) ?? []), id]);
+  }
+  for (const [how, ids] of ways) if (ids.length > 2) out.push(f('warn', `The join "${how}" is used ${ids.length} times (into ${ids.join(', ')}). Twice is the most for one way of changing: let the thing itself turn into the next one (docs/chains.md).`));
+  return out;
+};
+
+/** A screenshot or a recording of the product on screen. The product's screens are drawn again in code, so that they can move and belong to the film. */
+export const captureFindings = (sources, briefText = '') => {
+  if (/\*\*Capture on screen:\*\*\s*\S{3,}/i.test(String(briefText))) return [];
+  const out = [];
+  for (const [file, source] of Object.entries(sources ?? {})) {
+    const hit = /<Capture\w*\b|captures\/[\w./-]*/.exec(stripComments(String(source)));
+    if (hit) out.push(f('warn', `${file} shows a capture of the product (${hit[0].slice(0, 40)}). Draw that part again in code, so that it can move and belong to the film (docs/ui.md). When the film needs the picture itself, say why in brief.md: "**Capture on screen:** why".`));
+  }
+  return out;
+};
+
 /** The mix against the film: length within a frame, -14 LUFS +-0.5, true peak at or under -1 dBTP. */
 export const mixFindings = ({mixSeconds, filmSeconds, lufs, peak}, fps = 30) => {
   const out = [];

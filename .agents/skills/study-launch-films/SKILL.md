@@ -18,7 +18,7 @@ the others do not, and what not to copy.
    - `app`: no key. The tool writes clips and prompts. Attach them in ChatGPT or Codex with GPT-6.3 Astra, or in the Gemini app, save each answer where the prompt says, and run
      the command again.
    - **You are Astra or Gemini with the video attached:** answer the same prompts yourself (`tools/study/prompts/`), one film at a time.
-   - `antigravity`: stills and separate audio only. Use it when nothing else is there.
+   - `antigravity`: no key, one clip at a time. What it sees and hears depends on the model, and the slate tells you.
 4. **Trust nothing unproven.** Models invent whole films when an upload fails. Each clip ends with a slate the model must read back, and the tool refuses an
    answer without it. It also compares shot times with the measured cuts. Measured numbers win.
 5. **Look yourself.** Open the frame sheet of every move you plan to borrow.

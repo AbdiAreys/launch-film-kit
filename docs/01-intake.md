@@ -91,9 +91,9 @@ Take defaults, write each one into `brief.md` as an assumption, and carry on: 16
 brands, phone-size deliverables. Default budget: up to 15,000 ElevenLabs credits and $0 for everything else. A missing
 key is no reason to guess. Build everything else and leave that step for the owner.
 
-- **A running product or site:** `npm run capture -- look <url> --film <id>` brings in its colours, fonts and logo, and `play` records real interactions. Viewers complain
-  most when the product is missing or unclear, so this comes before any drawing.
-- **No product to open:** design the two to four key screens as Remotion stills in `films/<id>/ui/` before round 1 (about an
+- **A running product or site:** `npm run capture -- look <url> --film <id>` brings in its colours, fonts and logo, to draw its screens from. No capture goes on
+  screen: [the part that acts is rebuilt in code](ui.md). Viewers complain most when the product is missing or unclear, so this comes before any other drawing.
+- **No product to open:** design the two to four key screens as components in `films/<id>/ui/` before round 1 (about an
   hour). The owner signs them off, or they go into `brief.md` as an assumption.
 - **No final logo or wordmark:** set a provisional typeset wordmark, mark it open in `brief.md`, and ask for a
   reference before anyone draws one ([lessons](lessons.md#direction)).

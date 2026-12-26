@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ROOT, cli, die, readJson, rel} from './lib.mjs';
+import {asLines, briefs, draw} from './spark.mjs';
 
 const TEXT = /\.(ts|tsx|md|json|txt)$/;
 
@@ -37,8 +38,8 @@ export const tokens = ({id, name, bpm, bars}) => {
 export const fill = (text, t) => text.replace(/__([A-Z_0-9]+)__/g, (m, k) => (k in t ? t[k] : m));
 
 /** Copies `templates/film` from the kit into `<root>/films/<id>`. Returns the files written, relative to the film folder. */
-export const newFilm = ({root, kit = ROOT, ...choice}) => {
-  const t = tokens(choice);
+export const newFilm = ({root, kit = ROOT, rand = Math.random, ...choice}) => {
+  const t = {...tokens(choice), LIMITS: asLines(draw(briefs(root), rand))};
   const from = path.join(kit, 'templates', 'film');
   const to = path.join(root, 'films', t.ID);
   if (!fs.existsSync(from)) throw new Error('templates/film is missing from this checkout.');

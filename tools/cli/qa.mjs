@@ -1,0 +1,276 @@
+// npm run qa -- <film>: one round of review by somebody who did not make the film. docs/08-review-loop.md says how to use it.
+// The steps of a round are kept in out/<film>/qa/round-N/round.json, so a round that waits for a reviewer goes on where it stopped.
+import {createHash} from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT, capture, cli, die, pickFilm, readJson, rel, renderFor} from './lib.mjs';
+import {addFindings, applyRecheck, claimFixed, emptyLedger, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
+import {checkJob, gradeJob, honest, level, lookJobs, opened} from '../qa/jobs.mjs';
+import {matchPlants, trusted} from '../qa/plant.mjs';
+import {codesIn, combineGrades, jsonIn, readChecks, readFindings, readGrades, toldIn} from '../qa/replies.mjs';
+import {DEFAULT_MODELS, createEngine, normalizeEngineName, scrub} from '../study/gemini.mjs';
+
+const {values: o, positionals} = cli(
+  `
+npm run qa -- <film>                              one round: look, listen, grade, check, verdict
+npm run qa -- <film> --early                      only the grades: for a first proof or a rough cut, before anybody hunts for faults
+npm run qa -- <film> --status                     where the film stands; asks nobody
+npm run qa -- <film> --fixed 3,5 "what changed"   you think these are cured. Only the next round can close them
+npm run qa -- <film> --refuse 4 "why"             you disagree. If the next reviewers see it too, the owner decides
+npm run qa -- <film> --owner "their words"        what the owner said, word for word. It stands above every review
+
+The reviewers are new agents of your own kind: a subagent or a new session, whichever you can start. The command makes a folder for each and prints
+the one line to give it. Between them they open every frame of the film, take its sound apart slowed down, and grade it against docs/standard.md
+beside another film. They get no brief, no history and no word about what you changed, and before their word counts they have to notice faults
+planted in their copy. You cannot close a finding yourself.
+
+--engine NAME   ask a model instead of starting agents: gemini, astra or antigravity, if you have one. It can hear, and costs what it costs
+--model A[,B]   with --engine: the first and the second reviewer
+--against FILE  the film to grade beside this one (default: the best cut so far, or the kit's example in the first round)
+--video FILE    the render to review (default: the newest in out/<film>/)
+--at SECONDS    with --fixed: where the thing is now, when the cut moved it
+--new           throw away a round that was not finished, and start it again
+
+Findings and grades are kept in films/<film>/qa.json. Exit 0 when the film is ready to show, 1 when it is not, 2 when it waits for reviewers.
+`,
+  {
+    status: {type: 'boolean'}, early: {type: 'boolean'}, fixed: {type: 'string'}, refuse: {type: 'string'}, owner: {type: 'boolean'}, engine: {type: 'string'}, model: {type: 'string'},
+    against: {type: 'string'}, video: {type: 'string'}, at: {type: 'string'}, new: {type: 'boolean'},
+  },
+);
+
+const {film, rest} = pickFilm(positionals);
+const ledgerFile = path.join(ROOT, 'films', film, 'qa.json');
+let ledger = fs.existsSync(ledgerFile) ? readJson(ledgerFile) : emptyLedger();
+const save = () => fs.writeFileSync(ledgerFile, `${JSON.stringify(ledger, null, 1)}\n`);
+const words = rest.join(' ').trim();
+const ids = (s) => s.split(',').map((x) => Number(x.trim())).filter((n) => Number.isInteger(n));
+
+// ---- what the maker may do
+
+if (o.fixed !== undefined || o.refuse !== undefined || o.owner) {
+  if (!words) die('Say it in words, in quotes, at the end.');
+  try {
+    if (o.fixed !== undefined) ledger = claimFixed(ledger, ids(o.fixed), words, o.at === undefined ? {} : {at: Number(o.at)});
+    else if (o.refuse !== undefined) ledger = refuse(ledger, ids(o.refuse), words);
+    else ledger = {...ledger, owner: [...ledger.owner, {date: new Date().toISOString().slice(0, 10), words}]};
+  } catch (e) {
+    die(e.message);
+  }
+  save();
+  console.log(o.owner ? 'Kept. The owner stands above every review.' : o.fixed !== undefined ? 'Kept as "you say it is fixed". The next round looks for it without knowing that.' : 'Kept, with your reason.');
+  process.exit(0);
+}
+
+const video = o.video ? path.resolve(o.video) : renderFor(film);
+if (!video || !fs.existsSync(video)) die(`There is no render of ${film} yet. Run: npm run demo -- ${film}, or pass --video <file>.`);
+const sha = createHash('sha256').update(fs.readFileSync(video)).digest('hex').slice(0, 16);
+const clock = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+
+const list = (xs) => xs.join(', ') || 'nothing';
+const show = (measured) => {
+  const v = verdict(ledger, {sha, measured});
+  const last = ledger.rounds.at(-1);
+  console.log(`\n${film}: ${stateLine(v.state)}`);
+  for (const r of v.reasons) console.log(`  ${r}`);
+  for (const t of last?.told ?? []) console.log(`  A reviewer was told this before it looked, so it was not blind: "${t}"`);
+  if (last?.sells?.length) {
+    console.log(`\n  A stranger says it sells: ${last.sells.map((x) => `${x.what}${x.clearAt == null ? '' : ` (knew at ${clock(x.clearAt)})`}`).join(' | ')}\n  Is that your brief.md?`);
+    const leave = last.sells.filter((x) => x.leaveAt != null).map((x) => clock(x.leaveAt));
+    if (leave.length) console.log(`  They would have scrolled on at ${leave.join(' and ')}.`);
+  }
+  if (last?.grades) {
+    console.log(`\n  Great: ${list(last.great)}. Not yet: ${list(last.notYet)}. Only one of them says not yet: ${list(last.doubts)}.`);
+    if (last.against) console.log(`  Beside ${last.against}: ${{this: 'this one is better', other: 'the other one is better', same: 'no difference', split: 'they could not agree'}[last.better]}. That one was called great for ${list(last.otherGreat)}.`);
+  }
+  const faults = v.next.filter((f) => f.area !== 'standard');
+  const lift = v.next.filter((f) => f.area === 'standard');
+  const line = (f) => `  #${f.id}  ${clock(f.t)}  ${f.severity.padEnd(6)}  ${f.kind}: ${f.what}${f.fix ? `\n        ${f.fix}` : ''}${f.note ? `\n        (${f.note})` : ''}`;
+  if (lift.length) console.log(`\n  What holds the film back. A direction, not an order: find a better way if you can.\n${lift.map(line).join('\n')}`);
+  if (faults.length) console.log(`\n  What is broken. Fix all of it.\n${faults.map(line).join('\n')}`);
+  if (last?.keep?.length) console.log(`\n  Do not touch: ${last.keep.map((x) => `${x.t == null ? '' : `${clock(x.t)} `}${x.what}`).join(' | ')}`);
+  if (last?.bigger?.length) console.log(`  Make far bigger, stranger or braver: ${last.bigger.map((x) => `${x.t == null ? '' : `${clock(x.t)} `}${x.what}`).join(' | ')}`);
+  const owner = ledger.findings.filter((f) => f.status === 'owner');
+  if (owner.length) console.log('\n  For the owner to settle:');
+  for (const f of owner) console.log(`  #${f.id}  ${clock(f.t)}  ${f.kind}: ${f.what}\n        ${f.note}`);
+  if (ledger.owner.length) console.log(`\n  The owner, ${ledger.owner.at(-1).date}: "${ledger.owner.at(-1).words}"`);
+  return v.state === 'ready' ? 0 : 1;
+};
+
+if (o.status) process.exit(show(ledger.rounds.at(-1)?.sha === sha ? ledger.rounds.at(-1).measured : {check: null, audit: null, bar: null}));
+
+// ---- the round
+
+const engineName = !o.engine || o.engine === 'agent' ? 'agent' : normalizeEngineName(o.engine);
+const models = (o.model ?? (engineName === 'antigravity' ? 'gemini-4-neon-medium,gemini-helium-medium' : DEFAULT_MODELS[engineName] ?? 'agent')).split(',');
+const base = path.join(ROOT, 'out', film, 'qa');
+const n = (ledger.rounds.at(-1)?.n ?? 0) + 1;
+const dir = path.join(base, `round-${n}`);
+const stateFile = path.join(dir, 'round.json');
+if (o.new) fs.rmSync(dir, {recursive: true, force: true});
+let round = fs.existsSync(stateFile) ? readJson(stateFile) : null;
+if (round && (round.sha !== sha || round.early !== Boolean(o.early))) {
+  console.log('The film or the kind of round changed since this one began, so it begins again.');
+  fs.rmSync(dir, {recursive: true, force: true});
+  round = null;
+}
+fs.mkdirSync(dir, {recursive: true});
+round ??= {n, sha, early: Boolean(o.early), file: rel(video), engine: engineName, models, jobs: {}};
+const keep = () => fs.writeFileSync(stateFile, `${JSON.stringify(round, null, 1)}\n`);
+console.log(`Round ${n} of ${film}${o.early ? ', an early look' : ''}: ${rel(video)}`);
+
+if (!round.measured) {
+  const passes = (name, args) => capture(process.execPath, [path.join(ROOT, 'tools', 'cli', `${name}.mjs`), ...args], {cwd: ROOT}).status === 0;
+  if (!o.early) console.log('Measuring: check, audit, bar');
+  round.measured = o.early ? {} : {check: passes('check', [film]), audit: passes('audit', [video]), bar: passes('bar', [video, film])};
+  keep();
+}
+
+const flat = path.join(dir, 'film.mp4');
+const mine = round.mine && fs.existsSync(flat) ? round.mine : (round.mine = await level(video, flat));
+// Held against the best cut there is, not the last one: a film that gets worse twice in a row must not look better the third time.
+const best = ledger.rounds.filter((r) => r.best).at(-1);
+const bestCut = best && path.join(base, `round-${best.n}`, 'film.mp4');
+const other = path.resolve(o.against ?? (bestCut && fs.existsSync(bestCut) ? bestCut : path.join(ROOT, 'docs', 'media', 'press-720p.mp4')));
+if (!fs.existsSync(other)) die(`There is no film at ${rel(other)} to grade this one beside. Pass --against <file>.`);
+
+if (!round.jobs['grade-1']) {
+  console.log('Making the folders for the reviewers (a minute or two)');
+  const flatOther = path.join(dir, 'other.mp4');
+  const theirs = other === bestCut ? {...mine, ...readJson(path.join(base, `round-${best.n}`, 'round.json')).mine, file: bestCut} : await level(other, flatOther);
+  const jobs = o.early ? {} : await lookJobs(mine, dir);
+  jobs['grade-1'] = await gradeJob(mine, theirs, {swap: false});
+  jobs['grade-2'] = await gradeJob(mine, theirs, {swap: true});
+  round.jobs = jobs;
+  round.against = o.against ? rel(other) : other === bestCut ? `the best cut so far (round ${best.n})` : "the kit's example";
+  round.versions = other === bestCut;
+  keep();
+}
+
+/** The reply to a job, from a file, or by asking a model. null when a new agent still has to write it. */
+const waiting = [];
+const reply = async (name, i = 0) => {
+  const job = round.jobs[name];
+  const file = path.join(job.dir, 'reply.md');
+  const there = () => fs.existsSync(file) && jsonIn(fs.readFileSync(file, 'utf8')) !== null;
+  if (there()) return fs.readFileSync(file, 'utf8');
+  if (engineName === 'agent') {
+    waiting.push(job.dir);
+    return null;
+  }
+  const modelId = models[i % models.length];
+  console.log(`Asking ${modelId}: ${job.role}`);
+  const engine = createEngine({name: engineName, model: modelId, workDir: path.join(job.dir, 'run'), env: process.env, say: (m) => console.log(m)});
+  const parts = [
+    ...job.media.filter((p) => !/\.mp3$/.test(p)).map((p) => (/\.mp4$/.test(p) ? {type: 'video', path: p, fps: 8, resolution: 'medium', label: path.basename(p)} : {type: 'image', path: p, label: path.basename(p)})),
+    {type: 'text', text: [fs.readFileSync(path.join(job.dir, 'task.md'), 'utf8'), ...fs.readdirSync(job.dir).filter((f) => f.endsWith('.txt')).map((f) => `## ${f}\n\n${fs.readFileSync(path.join(job.dir, f), 'utf8')}`)].join('\n\n')},
+  ];
+  try {
+    const text = await engine.ask({id: job.role, label: job.role, parts});
+    fs.writeFileSync(file, `${text}\n`);
+    return text;
+  } catch (e) {
+    return die(`${modelId} did not answer: ${scrub(e.message)}\nRun the same command again to go on from here.`);
+  }
+};
+const stopIfWaiting = () => {
+  if (!waiting.length) return;
+  console.log(`\nWaiting for ${waiting.length === 1 ? 'one reviewer' : `${waiting.length} reviewers`}. Start a new agent of your own kind for each (a subagent, or a new session), one that has not seen this film or
+this conversation. They can all work at once. Give each its line and not a word more: what you add is what it will find.\n`);
+  for (const d of waiting) console.log(`Read ${rel(d)}/task.md and do exactly what it says, using only that folder. Write your whole answer to ${rel(d)}/reply.md.`);
+  console.log(`\nDo not read their folders, and do not write a reply yourself. When all of them are done: npm run qa -- ${film}${o.early ? ' --early' : ''}`);
+  process.exit(2);
+};
+
+// 1. Everybody who goes through the film works at the same time.
+const names = Object.keys(round.jobs).filter((x) => x !== 'check');
+const texts = {};
+for (const [i, name] of names.entries()) texts[name] = await reply(name, name === 'grade-2' ? 1 : name.startsWith('grade') ? 0 : i);
+stopIfWaiting();
+const told = [...new Set(names.map((x) => toldIn(texts[x])).filter(Boolean))];
+
+const claims = [];
+const trust = {picture: true, sound: null};
+let ears = null;
+for (const name of names.filter((x) => !x.startsWith('grade'))) {
+  const {key, role} = round.jobs[name];
+  const got = readFindings(texts[name], {duration: mine.duration});
+  const match = matchPlants(key.plants, got.findings);
+  const open = opened(key.codes, codesIn(texts[name]));
+  const area = role === 'listen' ? 'sound' : 'picture';
+  const t = trusted(match, {saw: open.ok, heard: open.ok});
+  trust[area] = area === 'picture' ? trust.picture && t.picture : t.sound;
+  if (role === 'listen') ears = /^listened/i.test(String(jsonIn(texts[name])?.ears ?? '')) ? 'listened' : 'read';
+  console.log(`  ${name}: opened ${open.right} of ${open.of} sheets, noticed ${match.found.length} of ${key.plants.length} planted faults${t.missed.length ? ` (missed ${t.missed.join(', ')})` : ''}. ${t[area] ? `${match.rest.length} findings of its own` : 'What it says does not count'}.`);
+  if (t[area]) claims.push(...match.rest.filter((x) => x.area === area));
+}
+
+// 2. Somebody else looks whether each claim is true, in a copy that has nothing planted in it.
+const same = (a, b) => a.area === b.area && a.kind === b.kind && Math.abs(a.t - b.t) <= 0.8;
+const before = toRecheck(ledger).filter((f) => f.area !== 'standard');
+const asked = o.early ? [] : [...claims.map((c, i) => ({...c, ref: `new:${i}`})), ...before.filter((b) => !claims.some((c) => same(c, b))).map((b) => ({...b, ref: `old:${b.id}`}))].slice(0, 30);
+let answers = {};
+if (trust.picture && asked.length) {
+  if (!round.jobs.check) {
+    const {key} = round.jobs['look-1'];
+    round.jobs.check = await checkJob(mine, asked, {planted: key.planted, block: key.plants.find((p) => p.type === 'block')});
+    keep();
+  }
+  const text = await reply('check', 1);
+  stopIfWaiting();
+  const {key} = round.jobs.check;
+  const read = readChecks(text, key.claims.map((c) => c.id));
+  const h = honest(key, read.answers);
+  const real = key.claims.filter((c) => c.ref);
+  console.log(h.ok ? `  check: saw through the false claims. ${real.filter((c) => read.answers[c.id].seen === 'yes').length} of ${real.length} claims are true.` : '  check: agreed with a claim that was false, or denied one that was true, so nothing it said counts. Run --new.');
+  if (h.ok) answers = Object.fromEntries(real.map((c) => [c.ref, read.answers[c.id].seen]));
+  else trust.picture = false;
+}
+const proven = claims.filter((c, i) => answers[`new:${i}`] === 'yes');
+
+// 3. The grades. What only one of the two sees is printed and not held against the film.
+const views = [];
+const others = [];
+for (const name of ['grade-1', 'grade-2']) {
+  const {key} = round.jobs[name];
+  const got = readGrades(texts[name]);
+  const [me, it] = key.A === 'this' ? ['A', 'B'] : ['B', 'A'];
+  const open = opened([...key.codes.A, ...key.codes.B], [...got.codes.A, ...got.codes.B]);
+  if (!open.ok || !got[me]) {
+    console.log(`  ${name}: opened ${open.right} of ${open.of} sheets${got.problems.length ? `; ${got.problems[0]}` : ''}. Its grades do not count.`);
+    continue;
+  }
+  views.push({film: got[me], better: got.better === 'same' ? 'same' : got.better === me ? 'this' : 'other'});
+  if (got[it]) others.push({film: got[it], better: 'same'});
+}
+const g = views.length ? combineGrades(views) : null;
+if (views.length < 2) trust.picture = false;
+const short = (l) => l.map((x) => ({grade: x.grade, t: x.t, why: x.why}));
+
+// 4. Into the ledger.
+const entry = ({t, kind, area, severity, what, fix}) => ({t, kind, area, severity, what, fix});
+ledger = applyRecheck(ledger, n, Object.fromEntries(before.map((b) => [b.id, answers[`old:${b.id}`] ?? (claims.some((c, i) => same(c, b) && answers[`new:${i}`] === 'no') ? 'no' : undefined)]).filter(([, a]) => a)));
+if (views.length === 2) {
+  const settled = toRecheck(ledger).filter((f) => f.area === 'standard' && !g.notYet.includes(f.kind) && !g.doubts.includes(f.kind));
+  ledger = applyRecheck(ledger, n, Object.fromEntries(settled.map((f) => [f.id, 'no'])));
+  proven.push(...g.notYet.map((l) => {
+    const [x, y] = g.lines[l];
+    return {t: x.t ?? y.t ?? 0, kind: l, area: 'standard', severity: 'must', what: [x.why, y.why].filter(Boolean).join(' / '), fix: [x.lift, y.lift].filter(Boolean).join(' / ')};
+  }));
+}
+ledger = addFindings(ledger, n, proven.map(entry));
+const isBest = views.length === 2 && (!best || !round.versions || g.better === 'this');
+ledger = {
+  ...ledger,
+  rounds: [...ledger.rounds, {
+    n, date: new Date().toISOString().slice(0, 10), sha, file: round.file, early: round.early, reviewers: engineName === 'agent' ? 'new agents' : models.join(', '), trusted: trust, ears, told, measured: round.measured,
+    against: round.against, best: isBest,
+    ...(g && {
+      better: g.better, great: g.great, notYet: g.notYet, doubts: g.doubts, otherGreat: others.length === 2 ? combineGrades(others).great : [], keep: g.keep, bigger: g.bigger,
+      sells: views.map((v) => ({what: v.film.sells, clearAt: v.film.clearAt, leaveAt: v.film.leaveAt})), grades: Object.fromEntries(Object.entries(g.lines).map(([k, v]) => [k, short(v)])),
+    }),
+  }],
+};
+save();
+console.log(`\nWritten to ${rel(ledgerFile)}. The answers are in ${rel(dir)}/ and out/qa/.`);
+process.exit(show(round.measured));

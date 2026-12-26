@@ -22,7 +22,7 @@ const useCanvas = (draw: (g: CanvasRenderingContext2D) => void, deps: React.Depe
 
 /** Black the way a room is black: a little light from one side, falling away, with a tooth so it does not band. `light` is where it
  * comes from, 0..1 across and down; `lift` is the brightest it gets and `floor` the darkest. Move `light` and the room is alive. */
-export const Night: React.FC<{light?: readonly [number, number]; lift?: string; floor?: string; reach?: number; children?: React.ReactNode} & Frame> = ({light = [0.36, 0.18], lift = '#24262B', floor = '#08090A', reach = 0.8, width = W, height = H, children}) => {
+export const Night: React.FC<{light?: readonly [number, number]; lift?: string; floor?: string; reach?: number; children?: React.ReactNode} & Frame> = ({light = [0.36, 0.18], lift = '#1C1E22', floor = '#000000', reach = 0.6, width = W, height = H, children}) => {
   const grain = useCanvas(
     (g) => {
       const px = g.createImageData(480, 270);
@@ -49,7 +49,7 @@ export type Shot = {x: number; y: number; zoom: number; tilt?: number; turn?: nu
 /** The product's own screen, filmed like an object on a dark table: seen at an angle, close enough to leave the frame, in focus
  * where it matters and dark where it does not. Children are the real interface at its natural size (a component, or a capture).
  * `focus` is the sharp band down the frame, 0..1 [top, bottom]; `dim` is how dark the far edges go. */
-export const Filmed: React.FC<{size: readonly [number, number]; shot: Shot; focus?: readonly [number, number]; blur?: number; dim?: number; floor?: string; children: React.ReactNode} & Frame> = ({size, shot, focus = [0.22, 0.8], blur = 7, dim = 0.85, floor = '#08090A', width = W, height = H, children}) => {
+export const Filmed: React.FC<{size: readonly [number, number]; shot: Shot; focus?: readonly [number, number]; blur?: number; dim?: number; floor?: string; children: React.ReactNode} & Frame> = ({size, shot, focus = [0.22, 0.8], blur = 7, dim = 0.85, floor = '#000000', width = W, height = H, children}) => {
   const {x, y, zoom, tilt = 0, turn = 0, roll = 0} = shot;
   const plane = (extra: React.CSSProperties = {}) => (
     <div style={{position: 'absolute', inset: 0, perspective: 1900, ...extra}}>

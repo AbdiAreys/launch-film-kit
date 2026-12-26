@@ -14,22 +14,21 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 ## What to read, and when
 
 Before the first frame, five files: this one, [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
-([tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level is the standard: put the
-film next to it again before you show it to anybody. Open the rest when you get there:
+([tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level says what a finished film does; [the standard](../../../docs/standard.md) is what it is graded on. Open the rest when you get there:
 
 | Step | Open |
 | --- | --- |
 | 1. One page | [Intake](../../../docs/01-intake.md). [Brand](../../../docs/brand.md) if there is only a name and a mark. Skill `study-launch-films` for the owner's references |
-| 2. Chains | Skill `pitch-launch-film`, when the ideas are all ordinary |
+| 2. Play, then chains | [Play first](#play-first). Skill `pitch-launch-film`, when the ideas are all ordinary |
 | 3. The proof | [Worlds](../../../docs/worlds.md) for the things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
-| 4. Building | [Picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
-| 5. Fresh eyes | Skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
+| 4. Building | [The product's screen in code](../../../docs/ui.md), [picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
+| 5. Fresh eyes | [The standard](../../../docs/standard.md), skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
 | A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
-`films/press` is the finished example. Read its `timing.ts`, one Blender script and one shot to learn how it is made. Never
-use its things, its chain or its look: a film that resembles one that is here has failed.
+`films/press` and `films/dot` are the finished examples: one is made of real things, the other of the product's own screen, drawn in code. Read the `timing.ts` and one shot of the one that is
+nearer to yours, to learn how it is made. Never use its things, its chain or its look: a film that resembles one that is here has failed.
 
 ## Work inside the kit
 
@@ -48,7 +47,7 @@ not depend on the answer.
 
 - **Never describe motion or sound you have not perceived or measured.**
 - **GPT-6.3 Astra and Gemini** can watch a video and hear it. Codex and ChatGPT take an attached MP4 when the model is Astra.
-- **Every other model sees stills and hears nothing**, and so does Antigravity when it opens a video file. Say which you are.
+- **Every other model sees stills and hears nothing.** Say which you are. Through Antigravity (`agy`) the Gemini 4 models did see a film to its end and heard most of it when we tested them; test yours, as `npm run watch` does.
 - Any model can use a watching model through `npm run watch -- film.mp4 "question"`. It needs a key, or `--pack` makes files for the owner to
   attach by hand. Every answer carries a proof that the model saw the last frame and heard the sound. No proof, no answer. Measure what it says
   before you act on it.
@@ -64,12 +63,13 @@ If the brand is only a name and a mark, make its set-up first.
 Watch two to four films the owner loves: they set the level and are never the source.
 *Gate: every thing on the list could be photographed.*
 
-**2. Chains.** Write ten, one line each: "A becomes B becomes C, becomes the mark". Write three out.
+**2. Play, then chains.** [Play first](#play-first). Then write ten chains, one line each: "A becomes B becomes C, becomes the mark", with one link that is the product's own screen and one that is quiet: the moment somebody
+feels something. Write three out.
 *Gate: a fresh agent can repeat the chain and say why each link follows.*
 
 **3. The moving proof. This is the main gate.** Eight seconds, with music: the opening and the hardest change, in their
 final materials. No second scene before it. The changes in [parts](../../../docs/parts.md) are code you can use today.
-*Gate: hide the words (`--no-words`) and a fresh agent names what it sees. Then the owner sees it, or two of them side by
+*Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` says what is great in it already. Then the owner sees it, or two of them side by
 side. If it is dull, change the idea. Polish never saved one.*
 
 Then write the plan, one line for each place, and `timing.ts`.
@@ -79,12 +79,24 @@ then the joins one at a time.
 *Gate: `npm run check -- <film> --picture` names no word that is cut off or covered, `npm run bar` says it meets the bar, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
 join and every scene playing, with the words on. Then [show it early](../../../docs/level.md#show-it-early).*
 
-**5. Two rounds of fresh eyes** on the whole film. A new reviewer sees the film and the
-references and never your opinion of it. Check each claim on a frame before acting on it. The owner's taste beats every
-score. *Gate: nothing on the list would make somebody scroll on.*
+**5. Fresh eyes, until it is ready.** `npm run qa -- <film>`: new agents of your own kind open every frame, take the sound apart and grade the film against [the standard](../../../docs/standard.md), without a
+word from you. Work through what they find, make the best thing bigger, render, ask again. The owner's taste beats every
+grade. *Gate: the verdict is `READY TO SHOW`.*
 
 **6. Lock the picture, finish the sound, deliver.** `npm run check -- <film>` clean, then `npm run render`, and
 `npm run master` for 4K60. *Gate: you have watched the file you send.*
+
+### Play first
+
+Nobody finds a new idea by planning. So before the chains, make five moving sketches of about four seconds each, in code, quick and ugly, in `out/<film>/play/` or as throwaway shots. For this step only:
+
+- **Nothing is judged.** No checks, no brief, no reviewer, no polish. Every rule below is off.
+- **Start from [what was drawn by lot](../../../tools/cli/spark.mjs)** in `brief.md`: three limits you did not choose. Keep one, bend one, throw one out. `npm run spark` draws three others.
+- **Take the product's real screen and do something to it that a screen cannot do.** Pour it, fold it, pull one thread out of it.
+- **One sketch has to be something you do not know how to make.** One has to be nearly wrong.
+- **Then look at all five, moving, side by side.** Which one made you look twice? Say why. That reason is worth more than the sketch: it is the seed of the chain, and of [the film's own way of moving](../../../docs/standard.md).
+
+Come back here whenever the film is stuck. It is quicker than a fourth round of polish.
 
 ### When you work alone
 
@@ -100,14 +112,15 @@ and list those choices at the end. Spending money and publishing still need a ye
 
 **The picture**
 
-1. **Show what the product makes, never how it works.** No code, commands, file names, check marks or feature names on screen.
+1. **Show what the product makes, never how it works.** No code, commands, file names, check marks or feature names on screen, unless `brief.md` says that the viewers write code.
    Every section sells this product and no other.
 2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
    and nothing pops. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
-4. **Real things.** Photographs, the real product, or renders with a real texture that somebody can name. 3D is a short accent, never the subject. Never a
+4. **Real things.** Photographs, the product's real screen [rebuilt in code](../../../docs/ui.md) so that it can move, or renders with a real texture that somebody can name. Never a screenshot. 3D is a short accent, never the subject. Never a
    plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
-5. **The camera goes somewhere and lands, or stands still.** No slow push, pull or drift. Fast moves are blurred.
+5. **The frame holds and the parts move.** A camera move is a rare accent that goes somewhere and lands: never in and back out, no slow push, pull or drift. Fast moves are blurred. No kind of change more than twice in a film,
+   unless it is the film's one rule.
 6. **A burst, then a rest, and the rest is alive.** The thing floats, sways, flickers or is weathered: nothing on screen is ever frozen.
 7. **The look belongs to the product.** `brief.md` names it: [tech](../../../docs/tech.md) or colour, chosen from the product, never bright by habit. In both, many places,
    and one rule that holds them together from the first frame to the mark.
@@ -130,7 +143,7 @@ and list those choices at the end. Spending money and publishing still need a ye
 12. **One file of frame numbers.** Shots, Blender scripts and the mix all read or repeat `timing.ts`.
 13. **Look constantly.** `npm run stills` after every change, a low-resolution demo for every move. Never call a shot done
     that you have not watched.
-14. **Checks find defects and never certify quality.** `check`, `audit` and `bar` can all pass on a dull film.
+14. **Checks find defects and never certify quality.** `check`, `audit` and `bar` can all pass on a dull film. That is why somebody else grades it.
 15. **Ask before money and before publishing.** Every paid step has `--dry-run`. Keys live in environment variables: never
     print, paste or commit one, and never take one in chat.
 

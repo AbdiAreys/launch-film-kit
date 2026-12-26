@@ -8,12 +8,12 @@ like a snack. Everything else in [the level](level.md) still holds: moving on fr
 
 ## What it is made of
 
-1. **A ground that is a place.** Near-black with a little light falling on it from one side ([`Night`](../src/engine/tech.tsx)), or a clean near-white. Pure `#000` is a hole, and a glow
-   behind everything is a template. Two or three grounds in a film: dark, light, and one shock of the signal colour, once.
+1. **A ground that is a place.** Black, or a clean near-white. Black is `#000000`: a grey that is nearly black looks like a mistake beside it. What makes it a place is what stands in it and the light on that
+   ([`Night`](../src/engine/tech.tsx)), never beams, a haze or a glow behind everything. Two or three grounds in a film: dark, light, and one shock of the signal colour, once.
 2. **One signal colour, and it means something.** Found, failing, live, yours. It is on screen when that is true and gone when it is not. Under a tenth of any one picture, until the one
    moment it takes all of it. (The [limit](level.md#in-numbers) for the whole film also counts the colour in your screens and photographs.) Choose it from the brand. Purple into blue is nobody's.
 3. **The real screen, filmed like an object.** So close that letters are as tall as a hand, at an angle, sharp where something happens and falling into the dark at the edges
-   ([`Filmed`](../src/engine/tech.tsx)). The camera flies from one real thing on it to the next and lands. One action at a time. Never the whole window, flat, in the middle.
+   ([`Filmed`](../src/engine/tech.tsx)). The frame holds, and the thing in it acts: a control is dragged, a line is written, a part comes loose and becomes the next picture. One action at a time. Never the whole window, flat, in the middle.
 4. **Real objects on black.** A wafer, a lens, a connector, a cooling fan, a satellite dish: macro photographs with one hard light. Ask for the thing: "silicon wafer macro", "fiber optic
    cable dark", "server rack blue light". They are the texture this look is otherwise short of.
 5. **Small, exact type.** One neutral sans or one mono with a character of its own ([the skill](../.agents/skills/set-film-type/SKILL.md)), two sizes, medium weight, set on a grid you can feel. The big moment is one
@@ -27,8 +27,8 @@ In `src/engine/tech.tsx`. None has a colour, and none is a look by itself.
 
 | Part | What it does |
 | --- | --- |
-| `<Night light={[x, y]}>` | The dark that is a place. Move the light slowly behind something fast, and the room is alive |
-| `<Filmed size={[w, h]} shot={{x, y, zoom, tilt, turn, roll}}>` | Your interface as a component or a capture, filmed close. Feed `shot` from `track` or `keyed`, with the camera at rest while somebody reads |
+| `<Night light={[x, y]}>` | Black, with a little light on one side for something to stand in |
+| `<Filmed size={[w, h]} shot={{x, y, zoom, tilt, turn, roll}}>` | Your interface, [rebuilt as a component](ui.md), filmed close. Feed `shot` from `track` or `keyed`, with the camera at rest while somebody reads |
 | `<Lamps from={[...]} to={[...]} front={sweep(f, 30, 14)}>` | A screen of lamps that shows words or photographs, and turns one into the other lamp by lamp. `spread` starts the change at a point: the click, the alarm |
 | `<Cells text="03:12:07">` | What a machine says: each letter has a cell and turns up in it |
 | `plot(values, box, p)` | A measurement being drawn in one ink. It gives you the last point: hang the light, the label or the next shot on it |
@@ -40,7 +40,7 @@ In `src/engine/tech.tsx`. None has a colour, and none is a look by itself.
 </Night>
 ```
 
-A camera over the product, that lands where the words are:
+A camera over the product is a rare accent, once in a film. When you use it, it lands where the words are:
 
 ```tsx
 const [x, y, zoom, tilt, turn, roll] = track(f, [[0, 300, 200, 5, 38, -14, 8], [22, 980, 420, 2.6, 18, -6, 2], [60, 1010, 430, 2.6, 16, -5, 2]]);

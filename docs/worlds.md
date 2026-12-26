@@ -8,7 +8,7 @@ objects under one light.
 
 1. **A photograph,** whenever one exists. Search for the light and the angle, not only the subject. With a cut-out
    (`tools/photos/cutout.py`) it becomes two or three planes, and lettering can stand between them.
-2. **The real product,** captured large (`npm run capture`).
+2. **The real product,** rebuilt large [in code](ui.md).
 3. **A photograph wrapped on a shape.** A disc of cut melon on a wedge, a painted label on a can, a tulip field on the mark.
    This is most of what good small 3D is.
 4. **Scanned surfaces and plants** in Blender: free and public domain at [Poly Haven](https://polyhaven.com). Grass, rock,

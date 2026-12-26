@@ -16,3 +16,8 @@
 8. **Rendered 3D:** no. Everything is photographs and type, drawn in Remotion.
 
 **Look:** colour
+
+## The chain
+
+Six rows of a night going by, the same six rows on one drum, the window that looks for an hour, the sky of that hour, the same sky at a different time for each of the six,
+the two that move when the clocks change, the drum unrolled and folded into the mark.

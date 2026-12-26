@@ -100,7 +100,7 @@ and settle.
 ## Interface
 
 - **Show the real product, rebuilt large.** Most films do not play a raw recording. They rebuild one or two parts as clean vectors on plain ground and take away the window frame, the menus and every panel
-  not in use. `npm run capture` gives you the real thing to rebuild from or to play. Change its layout for legibility, never what it does.
+  not in use. `npm run capture` gives you the real thing to rebuild from ([how](ui.md)). Change its layout for legibility, never what it does.
 - **Enlarge far past real size,** 140 to 280%. Text under 2.5% H is texture, so treat it as texture.
 - **Flat and square for work.** Tilting a working screen is rarer than it looks and costs legibility. Tilt to arrive, then lie flat.
 - **Keep it alive on arrival:** counters still running, one row still coming in.

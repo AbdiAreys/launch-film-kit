@@ -19,12 +19,14 @@ score and foley locked to the picture. This file is the map; the skills hold the
 
 For a film, five files before the first frame, about 40 KB in all. Everything else waits until its step.
 
-1. [make-launch-film](.agents/skills/make-launch-film/SKILL.md): the method, its gates and the rules. It has a table of
+1. [make-launch-film](.agents/skills/make-launch-film/SKILL.md): the method, its gates, room to play, and the rules. It has a table of
    [what to open at each step](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when).
 2. [The level](docs/level.md): what a finished film does, second by second and in numbers.
 3. [Chains](docs/chains.md): the idea, and how one thing becomes the next.
 4. The look: [tech](docs/tech.md) for software, AI and hardware, or [worlds](docs/worlds.md) for the colour look.
 5. [Parts](docs/parts.md): the moves that are ready as code.
+
+Before you show a film to anybody: [the standard](docs/standard.md) it is graded on, and [the round](docs/08-review-loop.md) that grades it.
 
 Each rule has one home and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
 
@@ -33,14 +35,14 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | Path | What is there |
 | --- | --- |
 | `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
-| `films/press/` | The finished example, about this kit. Learn how it is made, never reuse its look |
+| `films/press/`, `films/dot/` | The finished examples, both about this kit: one made of real things, one of the product's own screen in code. Learn how they are made, never reuse their look |
 | `films/hourfold/` | An older example, for an invented product: one device on plain ground |
-| `public/<film>/` | What the film loads: `photos/`, `captures/` (the real product), `audio/`, `fonts/`; `3d/` and `textures/` only with rendered 3D |
+| `public/<film>/` | What the film loads: `photos/`, `audio/`, `fonts/`, `captures/` (the real product, to draw its screens from); `3d/` and `textures/` only with rendered 3D |
 | `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, and the [parts](docs/parts.md) |
 | `templates/film/` | What `npm run new` copies |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
 | `memory/` | The devices earlier films used and what owners picked, so no film repeats one |
-| `docs/` | The five above, a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
+| `docs/` | The pages above, a guide for each kind of work (`01` to `09`), [the product's screen in code](docs/ui.md), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
 | `references/`, `out/` | Other people's films, and everything generated. Never committed |
 
 ## Commands
@@ -51,9 +53,9 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | --- | --- |
 | Start | `doctor` `new` `capture` |
 | Learn | `study` `watch` |
-| Find the idea | `direct` `sketch` `pick` |
+| Find the idea | `spark` `direct` `sketch` `pick` |
 | Build | `studio` `stills` `photos` `fonts` `beats` `sound` `demo`, and with rendered 3D `textures` `3d` |
-| Judge | `check` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
+| Judge | `qa` (new agents look at every frame, take the sound apart and grade the film), `check` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
 | Finish | `render` `master` |
 | The kit itself | `assets` (what each film has in `public/`) `typecheck`, and `npm test` |
 

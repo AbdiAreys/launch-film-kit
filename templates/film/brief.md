@@ -23,6 +23,11 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 "tech": near-black or near-white, one signal colour, the real screen filmed close (`docs/tech.md`). For software, AI, developer tools and hardware. "colour": many strong
 grounds, for things people eat, wear, play or give. Choose from the product.
 
+**Screens:** rebuilt in code
+
+No screenshot, recording or laptop mockup. The one part that acts is drawn again as a component, so that it can move, stretch and turn into the next thing (`docs/ui.md`).
+Name that part here, and where you read the real one:
+
 **Code on screen:** no
 
 It becomes "yes" only when the people the film is for write code.
@@ -39,9 +44,16 @@ Six to ten specific things somebody will have with this product. Things that cou
 
 1.
 
+## Drawn by lot
+
+Three limits nobody chose, so that this film starts somewhere no other film here did. Play with them before you plan anything ([play first](../../.agents/skills/make-launch-film/SKILL.md#play-first)). They are there to
+get you past your first idea: keep one, bend one, throw one out.
+
+__LIMITS__
+
 ## The chain
 
-Ten, one line each: A becomes B becomes C, becomes the mark. Then the one you chose, with the middle frame of every
-change (`docs/chains.md`).
+Before any shot is drawn. Ten, one line each: A becomes B becomes C, becomes the mark. Then the one you chose, with the middle frame of every
+change (`docs/chains.md`). One link is the product's own screen, and one is quiet: the moment somebody feels something.
 
 (fill in)

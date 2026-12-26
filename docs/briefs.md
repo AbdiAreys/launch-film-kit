@@ -28,7 +28,7 @@ Hard rules:
 - No crossfades, no bare cuts. Every join is a movement, on the beat grid in timing.ts.
 - The look is the one brief.md names: docs/tech.md for tech, strong grounds for colour.
 - Something new every second, nothing covering the words: docs/level.md is the standard.
-- Every transition, type move, camera move and sound comes from the plan in brief.md, docs/parts.md or docs/chains.md.
+- The frame holds and the parts move. No kind of change more than twice in the film, unless it is the film's one rule.
 - No real brands, logos or domains unless brief.md lists them. Invented names only.
 - Never print, copy or commit an API key. Keys come from environment variables. Check the one you need is set, without
   printing it. If it is not, skip that step and report it.
@@ -86,7 +86,7 @@ Deliver: the finished files, one alternate per role, and for each photo a credit
 Build the whole film in Remotion from brief.md. Read docs/level.md, docs/parts.md and docs/04-picture-remotion.md, and films/press/shots/ to learn how it is made (never its look).
 You own theme.ts (palette <hex list>, fonts already in fonts.json, loaded with filmFonts), Film.tsx (one component
 per shot id in timing.ts) and shots/. Take every key frame from T.<shot>.events. Measure text only with useWidths.
-Use the product's real UI where it exists (<paths to UI components and CSS>) with invented data, in ui/. Declare the UI
+Rebuild the one part of the product's real screen that acts as a component in ui/ (docs/ui.md; the real one: <paths to UI components and CSS, or captures to draw from>), with invented data. No screenshots. Declare the UI
 as stills in index.ts and run npm run textures -- <id> early: the 3D builder needs them. Say when they are there.
 3D shots (if the owner asked for them) and photos arrive in parallel. Read them through Shot3D, side() and Photo. Each draws a labelled stand-in
 when its asset is missing, so the film always renders.
@@ -119,34 +119,13 @@ Deliver: the files in films/<id>/sound/, public/<id>/audio/mix.flac, loudness an
 the one you did, the credits spent (counter before and after), and what still sounds weak.
 ```
 
-## Fresh reviewer (a new agent every round)
+## Reviewers
 
-```
-You are a creative director who has shipped launch films for top software companies. Review this film cold. You have not
-seen it and have no stake in it.
-
-Read: <path to the render>. Pull frames and contact sheets with ffmpeg or
-npm run stills -- <id> every:15 --sheet 8. Also read the reference films <paths> or their sheets <paths>,
-films/<id>/reference-analysis.md, and the rules section of films/<id>/brief.md. Do not edit any file. Do not read
-earlier reviews.
-
-1. Say what the product does, from the first five seconds, then from the whole film.
-2. Score out of 10 against the references: concept, product clarity, craft, type, pacing, sound against picture,
-   uniqueness, brand fit, ending. Then one overall score.
-3. Must-fixes, most important first, each with a timestamp and a frame you pulled to prove it: anything broken, clipped,
-   misspelled, off the grid, out of sync, unreadable on a phone, a real brand or domain, a claim that looks false, a
-   placeholder, an ending that does not match its plan.
-4. Every second in which nothing new happens, every join that is a bare cut or pops, every frame where something covers the
-   words, and every section that could advertise a different product.
-5. What reads as AI-made, generic, or copied from one reference.
-6. The three changes that would raise the score most.
-Under 600 words. Facts with timestamps. No compliments.
-```
+`npm run qa -- <id>` writes their briefs. It prints one line for each: give a new agent that line and nothing else ([the round](08-review-loop.md)).
 
 ## Listener (a model that can hear, one run at a time)
 
-`npm run review -- <id>` does this with Gemini or GPT-6.3 Astra. For another route, such as a ChatGPT, Codex or Gemini app chat, give the
-model the mix, a reference track and the film, and ask it:
+For a second opinion on the sound from an app that hears, such as a ChatGPT or Gemini chat, give it the mix, a reference track and the film, and ask it:
 
 ```
 You are a senior music supervisor reviewing a <seconds>-second launch film. Read only the files given.

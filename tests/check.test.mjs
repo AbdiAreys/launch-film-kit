@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -42,6 +42,22 @@ test('code on screen: warns about commands, code and file names that are drawn, 
   assert.deepEqual(codeFindings({'a.tsx': `<Line text="git clone https://example.com/x" />`}, last), []);
   assert.equal(codeFindings({'a.tsx': `<Line text="git clone https://example.com/x" />`, 'b.tsx': `<p>npm install</p>`}, last).length, 1);
   assert.equal(codeFindings({'a.tsx': `<p>Film.tsx</p>`}, last).length, 1);
+});
+
+test('a film has a chain before it has shots, and no way of changing more than twice', () => {
+  const brief = '## The chain\n\nA slider in a dull window, the same slider as wide as the frame, an arm that bends at its knob, a ball in the hand of the arm, the ball as the o of the name.\n\n## Rules\n\nFast.';
+  assert.deepEqual(chainFindings(brief, timing), []);
+  assert.deepEqual(levels(chainFindings('', timing)), ['error']);
+  assert.deepEqual(levels(chainFindings('## The chain\n\n(fill in)\n\n## Rules\n\nA long list of words that is not the chain and that must not be counted as one, whatever it says here at length.', timing)), ['error']);
+  assert.deepEqual(levels(chainFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'), timing)), ['error'], 'the template is not a chain');
+  const whips = {shots: Object.fromEntries(['a', 'b', 'c', 'd'].map((id, i) => [id, i ? {join: {how: 'whip'}} : {}]))};
+  assert.match(chainFindings(brief, whips)[0].msg, /"whip" is used 3 times \(into b, c, d\)/);
+});
+
+test('the product is drawn in code, not shown as a capture', () => {
+  assert.deepEqual(captureFindings({'a.tsx': '// <Capture name="x" />\n<Slider v={3} />'}), []);
+  assert.deepEqual(levels(captureFindings({'a.tsx': '<Capture name="x" />', 'b.tsx': "<Img src={staticFile('x/captures/page.png')} />"})), ['warn', 'warn']);
+  assert.deepEqual(captureFindings({'a.tsx': '<Capture name="x" />'}, '**Capture on screen:** the film takes the picture apart'), []);
 });
 
 test('the starter film may not be left in a finished one', () => {
