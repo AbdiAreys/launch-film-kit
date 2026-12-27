@@ -4,6 +4,19 @@ Ten things, learned from the films we took apart, from making our own, and from 
 It never says how to get over it: there are a hundred ways, and the best one is not written here. Whoever [reviews a film](08-review-loop.md) grades it from this page.
 [The level](level.md) has the numbers.
 
+## Enterprise level, always
+
+Every film from this kit looks as if a company with its own brand team paid a motion studio, a type designer and a composer for it, and could stand at the top of that company's page on the day it launches. There is no lower setting: not for a small product,
+a quick request, a test, or somebody who only wrote one line. Nobody has to ask for it.
+
+- **One world.** Show a stranger any two frames, and they say both come from the same company. One material, one palette, one family of type, one way of moving, one sound.
+- **Sure of itself.** Fewer things, each of them finished. Nothing is explained twice, and nothing asks to be liked.
+- **True to the last digit.** The product's screens hold what a real customer's would: names, times and amounts that agree with each other from shot to shot. A buyer looks closely.
+- **Exact.** Edges, spacing, beats and masks still hold at 4K, one frame at a time.
+- **It could not belong to anybody else.** Enterprise is a level of work, not a look. Blue gradients, glass offices, handshakes, a globe with lines on it and a wall of dashboards are what a company gets when nobody dared to decide.
+
+**Only the best of what you make goes on.** Make more than you need, and throw the rest away: five sketches for one chain, two proofs for one film. A cut that is as good as the last one is not the next one. When a thing is only fine, it goes.
+
 | | Great | Not yet |
 | --- | --- | --- |
 | **`idea`** | You can say the film in one sentence, and only this product could have it. Everything in it comes from that sentence | A list of features. A rival could put their name on it |
@@ -29,8 +42,16 @@ It never says how to get over it: there are a hundred ways, and the best one is 
 
 ## When it is good enough to show
 
-Two reviewers who did not talk to each other grade it. It is ready when they do not agree on a `not yet` for `idea`, `product`, `flow`, `motion`, `native`, `look` or `sound`, and when two lines are `great`: one for both of them, and
-another for at least one. Which two is up to the film. Nobody remembers a film for having no faults, so once the faults are gone, the next cut makes the best thing in it bigger.
+Two reviewers who did not talk to each other grade it, beside the kit's example until it has held its own there, and after that beside its own best cut. It is ready when all of this is true:
+
+- **Neither** of them says `not yet` for `idea`, `product`, `flow` or `look`, and they do not both say it for `motion`, `native` or `sound`.
+- They do not both take the kit's example over it. Beating your own weak cut is not enough.
+- Two lines are `great`: one for both of them, and another for at least one. Which two is up to the film.
+- Nothing is broken, and `npm run check`, `audit` and `bar` pass.
+
+Until then it is a cut. `npm run master` refuses it, `demo` and `render` say where it stands, and so do you when you send it. Only the owner can take a film that is not ready, in their own words.
+
+Nobody remembers a film for having no faults, so once the faults are gone, the next cut makes the best thing in it bigger.
 
 A `not yet` for `pace`, `feeling` or `surprise` says where the film could go. It does not hold it back, because the film we were asked to make again and again has two of them. Go there only while the product is on screen: the film that
 went for the feeling first lost the product for fifteen seconds.

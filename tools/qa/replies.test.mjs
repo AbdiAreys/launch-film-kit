@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import {areaOf, codesIn, combineGrades, jsonIn, KINDS, LINES, MOST_GREAT, readChecks, readFindings, readGrades, SEVERITIES, shownIn, toldIn} from './replies.mjs';
+import {areaOf, codesIn, combineGrades, jsonIn, KINDS, lineFindings, LINES, MOST_GREAT, readChecks, readFindings, readGrades, SEVERITIES, shownIn, toldIn} from './replies.mjs';
 
 test('kinds, severities and areas', () => {
   assert.deepEqual(Object.keys(KINDS), ['picture', 'sound', 'standard']);
@@ -223,6 +223,13 @@ test('combineGrades keeps only what both saw', () => {
   assert.equal(c.better, 'split');
   assert.equal(combineGrades([{film: a, better: 'this'}, {film: b, better: 'same'}]).better, 'this');
   assert.deepEqual(combineGrades([{film: a, better: 'this'}]).great, []);
+});
+
+test('one reviewer is enough on the lines where nobody doubted the approved film', () => {
+  const view = (grades) => ({film: readGrades(JSON.stringify({better: 'A', A: film('good', {grades}), B: film('good')})).A, better: 'this'});
+  const g = combineGrades([view({look: 'not yet', motion: 'not yet', pace: 'not yet'}), view({pace: 'not yet'})]);
+  assert.deepEqual(g.doubts, ['motion', 'look']);
+  assert.deepEqual(lineFindings(g).map((f) => [f.kind, f.severity]), [['pace', 'should'], ['look', 'must']]);
 });
 
 test('codesIn and toldIn read what a reviewer says about its own work', () => {

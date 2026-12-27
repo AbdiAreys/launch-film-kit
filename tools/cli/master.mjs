@@ -11,11 +11,14 @@ import {estimateSeconds, fingerprint, phoneKbps, planChunks, resumePlan} from '.
 import {meanAbsDiff} from './qc-metrics.mjs';
 import {bundleFilm, pickComposition, renderVideo} from './remotion.mjs';
 import {scan} from './scan.mjs';
+import {ownerTakes, standing} from '../qa/gate.mjs';
+import {stateLine} from '../qa/ledger.mjs';
 
 const {values: o, positionals} = cli(
   `
 npm run master -- [film] [--scale 2] [--fps 60] [--resume]
 
+Only a film that is READY TO SHOW gets a master (npm run qa), or one its owner takes as it is: --owner "their words".
 Renders the film in chunks (out/<film>/master/parts/), checks each one, joins them and writes:
   out/<film>/<film>-master.mp4       3840x2160 at 60 fps with the mix (at --scale 2 --fps 60), BT.709
   out/<film>/<film>-1080p60.mp4      the same at 1080p
@@ -28,9 +31,10 @@ unless the film's sources changed since they were rendered. Without --resume it 
   --fps 60|30 the native 60 fps composition (default) or the 30 fps one
   --chunk N   frames per chunk (default 504 at 60 fps)
   --frames N  render only the first N frames (a test of the whole path)
+  --owner "..." the owner said yes to this cut: their own words, kept in films/<film>/qa.json. Never yours
   --concurrency N  browser pages drawing at once (default: half the CPU threads, at most 8)
 `,
-  {scale: {type: 'string', default: '2'}, fps: {type: 'string', default: '60'}, resume: {type: 'boolean'}, chunk: {type: 'string'}, frames: {type: 'string'}, concurrency: {type: 'string'}},
+  {scale: {type: 'string', default: '2'}, fps: {type: 'string', default: '60'}, resume: {type: 'boolean'}, owner: {type: 'string'}, chunk: {type: 'string'}, frames: {type: 'string'}, concurrency: {type: 'string'}},
 );
 const {film} = pickFilm(positionals);
 const scale = Number(o.scale);
@@ -40,6 +44,13 @@ if (fps !== 60 && fps !== 30) die('--fps must be 60 or 30.');
 if (!which('ffmpeg') || !which('ffprobe')) die('ffmpeg and ffprobe are needed. Install ffmpeg, then run npm run doctor.');
 const [W, H] = [Math.round(1920 * scale), Math.round(1080 * scale)];
 if (W % 2 || H % 2) die(`--scale ${scale} gives ${W}x${H}; H.264 needs even sizes. Use 2, 1, 0.5 or 0.25.`);
+
+// a test of the path (a few frames, or a tiny size) is no master and needs no review
+if (o.owner?.trim()) ownerTakes(film, o.owner.trim());
+else if (!o.frames && scale >= 1) {
+  const s = standing(film);
+  if (!s.ready) die(`${film} gets no master yet. ${stateLine(s.state)}: ${s.reasons.join(' ')}\nRun: npm run qa -- ${film}. When the owner has seen this very cut and wants it as it is, pass their words: --owner "..."`);
+}
 
 const out = path.join(ROOT, 'out', film);
 const work = path.join(out, 'master');

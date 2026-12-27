@@ -2,10 +2,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  EXAMPLE,
   addFindings,
   applyRecheck,
   claimFixed,
   emptyLedger,
+  heldUp,
   refuse,
   stateLine,
   toRecheck,
@@ -28,6 +30,7 @@ const round = (n, extra = {}) => ({
   sha: SHA,
   trusted: {picture: true, sound: true},
   ears: 'listened',
+  against: EXAMPLE,
   better: 'this',
   best: true,
   great: ['idea', 'flow'],
@@ -334,14 +337,28 @@ test('verdict again when too little is great, a measure fails, or an earlier cut
   assert.match(at([round(1, {great: []})]).reasons[0], /Nothing is great/);
   const v = at([round(1)], {check: true, audit: false, bar: false});
   assert.deepEqual(v.reasons, ['npm run audit, npm run bar does not pass.']);
-  assert.match(at([round(1), round(2, {better: 'other', best: false})]).reasons[0], /still an earlier one/);
-  assert.equal(at([round(1, {better: 'other'})]).state, 'ready', 'a first cut may lose to the example');
+  assert.match(at([round(1), round(2, {against: 'the best cut so far (round 1)', better: 'other', best: false})]).reasons[0], /still an earlier one/);
+  assert.match(at([round(1, {better: 'other'})]).reasons[0], /has not held its own beside the kit's example/);
 });
 
-test('an early look says so, whatever the grades', () => {
-  const v = verdict({...emptyLedger(), rounds: [round(1, {early: true, great: []})]}, {sha: SHA, measured: {}});
-  assert.equal(v.state, 'early');
-  assert.equal(v.reasons.length, 2);
+test('a cut has to hold its own beside the example, and beating a weak cut of your own is not enough', () => {
+  const beside = (n, better, extra) => round(n, {better, ...extra});
+  const mine = (n, better, extra) => round(n, {against: 'the best cut so far (round 1)', better, ...extra});
+  assert.equal(heldUp([]), false);
+  assert.equal(heldUp([beside(1, 'other')]), false);
+  for (const better of ['this', 'same', 'split']) assert.equal(heldUp([beside(1, better)]), true, better);
+  assert.equal(heldUp([beside(1, 'other'), mine(2, 'this')]), false);
+  assert.equal(heldUp([beside(1, 'other'), beside(2, 'split'), mine(3, 'this')]), true);
+  assert.equal(heldUp([beside(1, 'this'), mine(2, 'other', {best: false})]), false);
+  assert.equal(heldUp([beside(1, 'this'), mine(2, 'other', {best: false}), mine(3, 'same', {best: false})]), true);
+});
+
+test('an early look says so, and one in which nobody saw anything great starts again', () => {
+  const at = (extra) => verdict({...emptyLedger(), rounds: [round(1, {early: true, ...extra})]}, {sha: SHA, measured: {}});
+  assert.equal(at({great: [], greatForOne: ['look']}).state, 'early');
+  assert.equal(at({great: [], greatForOne: ['look']}).reasons.length, 2);
+  assert.equal(at({great: []}).state, 'restart');
+  assert.match(at({great: []}).reasons[0], /throw the idea out/);
 });
 
 test('verdict ready with all the extra sentences that apply', () => {
@@ -419,6 +436,7 @@ test('stateLine labels every verdict state', () => {
   assert.equal(stateLine('none'), 'NOT REVIEWED');
   assert.equal(stateLine('stale'), 'REVIEW IS OLD');
   assert.equal(stateLine('untrusted'), 'REVIEW DOES NOT COUNT');
+  assert.equal(stateLine('restart'), 'START AGAIN');
   assert.equal(stateLine('stuck'), 'STUCK');
   assert.equal(stateLine('owner'), 'ASK THE OWNER');
   assert.equal(stateLine('again'), 'GO AGAIN');

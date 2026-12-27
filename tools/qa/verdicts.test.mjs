@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {combineGrades, lineFindings, readGrades} from './replies.mjs';
-import {addFindings, emptyLedger, verdict} from './ledger.mjs';
+import {EXAMPLE, addFindings, emptyLedger, verdict} from './ledger.mjs';
 
 const opinions = JSON.parse(readFileSync(new URL('./fixtures/verdicts.json', import.meta.url), 'utf8'));
 const judged = (name) => {
@@ -14,7 +14,7 @@ const judged = (name) => {
     const me = A === name ? 'A' : 'B';
     return {film: got[me], better: got.better === me ? 'this' : 'other'};
   }));
-  const ledger = {...addFindings(emptyLedger(), 1, lineFindings(g)), rounds: [{n: 1, sha: 'x', trusted: {picture: true, sound: true}, ears: 'listened', best: true, ...g}]};
+  const ledger = {...addFindings(emptyLedger(), 1, lineFindings(g)), rounds: [{n: 1, sha: 'x', trusted: {picture: true, sound: true}, ears: 'listened', best: true, against: EXAMPLE, ...g}]};
   return {g, v: verdict(ledger, {sha: 'x', measured: {check: true, bar: true}})};
 };
 

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, cli, die, fmtSeconds, loadTiming, mb, pickFilm, rel} from './lib.mjs';
 import {bundleFilm, pickComposition, renderVideo, shotRange} from './remotion.mjs';
+import {standingLine} from '../qa/gate.mjs';
 
 const {values: o, positionals} = cli(
   `
@@ -28,3 +29,4 @@ const serveUrl = await bundleFilm(film);
 const composition = await pickComposition(serveUrl, film);
 const secs = await renderVideo({serveUrl, composition, out, scale: o.scale ? +o.scale : 1, crf: 14, imageFormat: 'png', range});
 console.log(`${rel(out)}  ${mb(fs.statSync(out).size)}  rendered in ${fmtSeconds(secs)}`);
+if (!range) console.log(standingLine(film));

@@ -38,6 +38,8 @@ test('fingerprint changes with a source file or a 3D frame, not with the mix or 
   w('public/f/audio/mix.wav', 'audio');
   w('src/engine/assets.generated.json', '{"mix":1}');
   w('films/f/sound/score.json', '{}');
+  w('films/f/qa.json', '{}');
+  w('films/f/brief.md', 'words');
   assert.equal(fingerprint(root, 'f'), a);
   w('films/f/Film.tsx', 'y');
   assert.notEqual(fingerprint(root, 'f'), a);

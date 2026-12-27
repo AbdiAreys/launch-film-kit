@@ -3,6 +3,9 @@
 Make a product launch film on one computer: motion design in Remotion, real photographs, the real product on screen, a
 score and foley locked to the picture. This file is the map; the skills hold the method.
 
+**Every film is made at [enterprise level](docs/standard.md#enterprise-level-always), whether or not anybody asks for it: what a company would pay a studio for.** Good enough is not finished. A film is finished when `npm run qa -- <film>` says `READY TO SHOW`, or when its owner says so. Until then it is a cut, and you
+say so when you send it.
+
 ## Start here
 
 | You were asked to | Follow |
@@ -72,5 +75,6 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
   a width.
 - Every photo, font, sample and 3D asset that is not yours gets a line: a film's in `films/<film>/credits.md`, the kit's own in `CREDITS.md`.
 - A new rule or check has to let `films/press` pass. Its owner approved that film, so if it fails, the rule is wrong (`tools/qa/verdicts.test.mjs`).
+- The bar only goes up. Never write a verdict, an answer of a reviewer or a word of the owner yourself.
 - A check that fails is about the film, so change the film. Never add movement, words or a comment only to get past a check or a number, and never change a check while you make a film. If one is wrong, say so in your report.
 - No key in a file, a log or a commit. Paid steps show their cost with `--dry-run` and wait for a yes.

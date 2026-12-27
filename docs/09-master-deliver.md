@@ -49,6 +49,9 @@ npm run master -- <id>                  # 3840x2160, 60 fps
 npm run master -- <id> --resume         # after a crash, a sleep or a power cut
 ```
 
+`master` takes only a film that is [ready to show](standard.md#when-it-is-good-enough-to-show), as it was reviewed: after a change to the picture or the mix it asks for a new round. When the owner has seen this very cut and wants it as it is, `--owner "their words"`
+keeps what they said and goes on. Never write that for them.
+
 Before it starts, `master` times a few frames and prints an honest estimate. It says if any hi-res 3D is missing. Then
 it:
 

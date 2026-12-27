@@ -140,6 +140,8 @@ const GRADES = ['great', 'good', 'not yet', 'not heard'];
 export const MOST_GREAT = 4;
 /** The lines that stop a film while both reviewers call them `not yet`. The others say where it could go: waiting is measured by `npm run bar`, and a film can be right without a tear. */
 export const HOLDS = ['idea', 'product', 'flow', 'motion', 'native', 'look', 'sound'];
+/** Of those, the lines where one reviewer is enough. Nobody ever gave the film our owner approved a `not yet` for one of these; for `motion` and `native` one of them did. */
+export const ONE_IS_ENOUGH = ['idea', 'product', 'flow', 'look'];
 const moment = (x) => (x && typeof x === 'object' && typeof x.what === 'string' && x.what.trim() ? {t: parseTime(x.t) ?? null, what: x.what.trim()} : null);
 
 /** What the reviewer says it was told before it began, or '' when nothing. */
@@ -223,8 +225,8 @@ export const combineGrades = (views) => {
   return {lines, notYet, great, greatForOne, doubts, better, keep: views.map((v) => v.film.keep).filter(Boolean), bigger: views.map((v) => v.film.bigger).filter(Boolean)};
 };
 
-/** What both reviewers call `not yet`, as findings. Only the lines in HOLDS stop the film. */
-export const lineFindings = (g) => g.notYet.map((l) => {
-  const [x, y] = g.lines[l];
+/** What the reviewers call `not yet`, as findings: both of them, or one of them on a line where one is enough. Only the lines in HOLDS stop the film. */
+export const lineFindings = (g) => [...g.notYet, ...(g.doubts ?? []).filter((l) => ONE_IS_ENOUGH.includes(l))].map((l) => {
+  const [x, y] = g.lines[l].filter((v) => v.grade === 'not yet');
   return {t: x.t ?? y?.t ?? 0, kind: l, area: 'standard', severity: HOLDS.includes(l) ? 'must' : 'should', what: [x.why, y?.why].filter(Boolean).join(' / '), fix: [x.lift, y?.lift].filter(Boolean).join(' / ')};
 });

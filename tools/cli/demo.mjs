@@ -3,6 +3,7 @@
 import path from 'node:path';
 import {ROOT, cli, die, fmtSeconds, loadTiming, mb, pickFilm, rel} from './lib.mjs';
 import {bundleFilm, pickComposition, renderVideo, shotRange} from './remotion.mjs';
+import {standingLine} from '../qa/gate.mjs';
 import fs from 'node:fs';
 
 const {values: o, positionals} = cli(
@@ -28,3 +29,4 @@ const composition = await pickComposition(serveUrl, film);
 // 720 / 1080: a scale like 0.6667 gives a height of 720.036, which the encoder refuses
 const secs = await renderVideo({serveUrl, composition, out, scale: o.scale ? +o.scale : 2 / 3, crf: 23, imageFormat: 'jpeg', range});
 console.log(`${rel(out)}  ${mb(fs.statSync(out).size)}  rendered in ${fmtSeconds(secs)}`);
+if (!range) console.log(standingLine(film));

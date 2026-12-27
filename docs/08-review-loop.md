@@ -65,13 +65,13 @@ notes and memory. If yours has a kind that starts without them (in Claude Code, 
 | --- | --- | --- |
 | **One for every 24 seconds of picture** | Opens every single frame, in order, 30 to a sheet, and writes down what is damaged | Every sheet has a code on it, so we know it was opened. Two faults are planted in their copy: a picture that stops, a stray frame. Miss both, and nothing they say counts |
 | **One for the sound** | Takes all of it apart, slowed down: half-speed sound for those who hear, and two seconds to a sheet for those who do not, with every hit listed beside the picture | The same: codes, a hole and a buzz planted in it |
-| **Two for the grades** | List every line of the film with what they *saw* do it, and every stretch without the product. Then grade this film and another one, called A and B, on the ten lines of [the standard](standard.md) | The letters are the other way round for the second one. Only what both of them see counts. When fewer than six in ten lines are done, or the product is gone for more than six seconds, `product` is "not yet" and the other film is the better one, whatever they thought. What they *like* is weak evidence: they preferred the film our owner turned down |
+| **Two for the grades** | List every line of the film with what they *saw* do it, and every stretch without the product. Then grade this film and another one, called A and B, on the ten lines of [the standard](standard.md) | The letters are the other way round for the second one. Only what both of them see counts, except for `idea`, `product`, `flow` and `look`, where one `not yet` is enough to hold a film. When fewer than six in ten lines are done, or the product is gone for more than six seconds, `product` is "not yet" and the other film is the better one, whatever they thought. What they *like* is weak evidence: they preferred the film our owner turned down |
 | **A checker** | Gets each claim beside the frames it is about, without who said it | Some of the claims are ours, and false. Say yes to one, and nothing it says counts |
 
 A round on a 47-second film took eight minutes and about 1.4 million tokens here, most of it pictures; `--early` takes a third of that. So look for yourself first.
 
-None of them gets the brief, the round's number, an earlier review or a word about what changed. They write down whatever they were told, and the verdict prints it. The film beside yours is the best cut so far, or the
-kit's example in the first round.
+None of them gets the brief, the round's number, an earlier review or a word about what changed. They write down whatever they were told, and the verdict prints it. The film beside yours is the
+kit's example until a cut of yours has held its own beside it, and then your best cut so far.
 
 #### The rules for looking and listening
 
@@ -118,9 +118,10 @@ If picture timing moved, redo events and sound ([sound](07-sound.md)). Run the s
 | `REVIEW IS OLD` | The film changed since. A verdict belongs to one file |
 | `REVIEW DOES NOT COUNT` | A reviewer missed the faults we planted, or did not open everything. `--new`, with new agents |
 | `EARLY LOOK` | Only graded. Change the idea now if it has to change: it costs nothing yet |
+| `START AGAIN` | An early look in which nobody called one thing great. Do not polish it. Take another idea |
 | `STUCK` | Three cuts in a row, none better than the best one. More polish will not help. Go back to the best cut and [play](../.agents/skills/make-launch-film/SKILL.md#play-first), or ask the owner |
 | `ASK THE OWNER` | You and the reviewers disagree. Show the owner that second and ask |
-| `READY TO SHOW` | Nothing is broken, none of [the lines that hold a film](standard.md#when-it-is-good-enough-to-show) is "not yet", and two things are great. It is not a promise that the owner will like it |
+| `READY TO SHOW` | [Everything the standard asks for](standard.md#when-it-is-good-enough-to-show) is there. It is not a promise that the owner will like it |
 
 It also says when the sound was read from pictures and not heard. Then a person listens to it before it goes anywhere.
 
@@ -128,7 +129,7 @@ It also says when the sound was read from pictures and not heard. Then a person 
 
 ## When to stop
 
-`READY TO SHOW` is the earliest moment to show a finished film, and the latest to stop polishing. **Only the owner says that it is good.** On our own films the
+`READY TO SHOW` is the earliest moment to call a film finished, and `npm run master` makes no master before it. A rough cut you show earlier goes out with its verdict beside it. **Only the owner says that it is good.** On our own films the
 marks out of ten that models gave were far from the owner's, so there are none here, only `great`, `good` and `not yet`. What the owner says is kept word for word, above every review:
 
 ```bash

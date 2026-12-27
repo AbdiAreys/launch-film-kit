@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Enterprise level, always](docs/standard.md#enterprise-level-always): the one level every film is made at, without anybody asking. A film now has to hold its own beside the kit's example, one reviewer is enough to hold it back for `idea`, `product`, `flow` or `look`, and an early look in which nobody
+  sees anything great says `START AGAIN`. `npm run master` makes no master of a film that is not `READY TO SHOW`, unless its owner takes it in their own words, and `demo` and `render` say where a film stands.
 - [A picture that changes has no sound of its own](docs/craft-sound.md#what-gets-a-sound). `npm run check` stops a cue that sounds on every picture of a declared burst, and a `why` no longer excuses it.
 - New films start from [plates](docs/plates.md): designed like the new example, [Moons](films/moons/README.md), a film about this kit, and moved like [Press](films/press/README.md). The page says what stays in every film of this look and what each one has to find for itself. `**Look:** plates` has its own
   numbers in `npm run bar`. A [burst](docs/plates.md#a-burst) of pictures round a shape that does not move no longer counts against a film's `flow`.

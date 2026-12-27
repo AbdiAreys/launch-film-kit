@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, capture, cli, die, pickFilm, readJson, rel, renderFor} from './lib.mjs';
-import {addFindings, applyRecheck, claimFixed, emptyLedger, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
+import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
+import {sourceOf} from '../qa/gate.mjs';
 import {checkJob, gradeJob, honest, level, lookJobs, opened} from '../qa/jobs.mjs';
 import {matchPlants, trusted} from '../qa/plant.mjs';
 import {codesIn, combineGrades, jsonIn, lineFindings, readChecks, readFindings, readGrades, toldIn} from '../qa/replies.mjs';
@@ -26,7 +27,7 @@ planted in their copy. You cannot close a finding yourself.
 
 --engine NAME   ask a model instead of starting agents: gemini, astra or antigravity, if you have one. It can hear, and costs what it costs
 --model A[,B]   with --engine: the first and the second reviewer
---against FILE  the film to grade beside this one (default: the best cut so far, or the kit's example in the first round)
+--against FILE  the film to grade beside this one (default: the kit's example until a cut has held its own beside it, then the best cut so far)
 --video FILE    the render to review (default: the newest in out/<film>/)
 --at SECONDS    with --fixed: where the thing is now, when the cut moved it
 --new           throw away a round that was not finished, and start it again
@@ -117,7 +118,7 @@ if (round && (round.sha !== sha || round.early !== Boolean(o.early))) {
   round = null;
 }
 fs.mkdirSync(dir, {recursive: true});
-round ??= {n, sha, early: Boolean(o.early), file: rel(video), engine: engineName, models, jobs: {}};
+round ??= {n, sha, source: sourceOf(film), early: Boolean(o.early), file: rel(video), engine: engineName, models, jobs: {}};
 const keep = () => fs.writeFileSync(stateFile, `${JSON.stringify(round, null, 1)}\n`);
 console.log(`Round ${n} of ${film}${o.early ? ', an early look' : ''}: ${rel(video)}`);
 
@@ -132,8 +133,11 @@ const flat = path.join(dir, 'film.mp4');
 const mine = round.mine && fs.existsSync(flat) ? round.mine : (round.mine = await level(video, flat));
 // Held against the best cut there is, not the last one: a film that gets worse twice in a row must not look better the third time.
 const best = ledger.rounds.filter((r) => r.best).at(-1);
+// But first it has to hold its own beside the kit's example. Beating your own weak cut is not enough.
 const bestCut = best && path.join(base, `round-${best.n}`, 'film.mp4');
-const other = path.resolve(o.against ?? (bestCut && fs.existsSync(bestCut) ? bestCut : path.join(ROOT, 'docs', 'media', 'press-720p.mp4')));
+const example = path.join(ROOT, 'docs', 'media', 'press-720p.mp4');
+const bestHolds = best && heldUp(ledger.rounds.slice(0, ledger.rounds.indexOf(best) + 1)) && fs.existsSync(bestCut);
+const other = path.resolve(o.against ?? (bestHolds ? bestCut : example));
 if (!fs.existsSync(other)) die(`There is no film at ${rel(other)} to grade this one beside. Pass --against <file>.`);
 
 if (!round.jobs['grade-1']) {
@@ -144,7 +148,7 @@ if (!round.jobs['grade-1']) {
   jobs['grade-1'] = await gradeJob(mine, theirs, {swap: false});
   jobs['grade-2'] = await gradeJob(mine, theirs, {swap: true});
   round.jobs = jobs;
-  round.against = o.against ? rel(other) : other === bestCut ? `the best cut so far (round ${best.n})` : "the kit's example";
+  round.against = other === example ? EXAMPLE : other === bestCut ? `the best cut so far (round ${best.n})` : rel(other);
   round.versions = other === bestCut;
   keep();
 }
@@ -232,7 +236,7 @@ if (trust.picture && asked.length) {
 }
 const proven = claims.filter((c, i) => answers[`new:${i}`] === 'yes');
 
-// 3. The grades. What only one of the two sees is printed and not held against the film.
+// 3. The grades. What only one of the two sees is printed, and holds the film back on the lines where one is enough.
 const views = [];
 const others = [];
 for (const name of ['grade-1', 'grade-2']) {
@@ -260,11 +264,11 @@ if (views.length === 2) {
   proven.push(...lineFindings(g));
 }
 ledger = addFindings(ledger, n, proven.map(entry));
-const isBest = views.length === 2 && (!best || !round.versions || g.better === 'this');
+const isBest = views.length === 2 && (!best || (round.versions ? g.better === 'this' : g.better !== 'other'));
 ledger = {
   ...ledger,
   rounds: [...ledger.rounds, {
-    n, date: new Date().toISOString().slice(0, 10), sha, file: round.file, early: round.early, reviewers: engineName === 'agent' ? 'new agents' : models.join(', '), trusted: trust, ears, told, measured: round.measured,
+    n, date: new Date().toISOString().slice(0, 10), sha, source: round.source, file: round.file, early: round.early, reviewers: engineName === 'agent' ? 'new agents' : models.join(', '), trusted: trust, ears, told, measured: round.measured,
     against: round.against, best: isBest,
     ...(g && {
       better: g.better, great: g.great, greatForOne: g.greatForOne, notYet: g.notYet, doubts: g.doubts, otherGreat: others.length === 2 ? combineGrades(others).great : [], keep: g.keep, bigger: g.bigger,

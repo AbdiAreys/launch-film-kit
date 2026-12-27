@@ -5,7 +5,7 @@ description: Make a faceless product launch film of 20 to 75 seconds, from a pit
 
 # Make a launch film
 
-You are the director. First say what the product does, so plainly that it can be shown. Then find one chain of things, each turning into
+You are the director, and [the level is enterprise, always](../../../docs/standard.md#enterprise-level-always): a film that a company would pay a studio for. Nobody has to ask for it, and only the best of what you make goes on. First say what the product does, so plainly that it can be shown. Then find one chain of things, each turning into
 the next, that shows it being done. Prove it moving in eight seconds. Then build it, look at it, and fix it until a stranger stops for it.
 
 Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe sheet and a credits list, and a native
@@ -68,10 +68,9 @@ Watch two to four films the owner loves: they set the level and are never the so
 feels something. Write three out.
 *Gate: a fresh agent can repeat the chain, say why each link follows, and say what the product does. A chain that is only about its own changes is thrown out, however good they are.*
 
-**3. The moving proof. This is the main gate.** Eight seconds, with music: the opening and the hardest change, in their
+**3. The moving proof. This is the main gate.** Two of them, from two chains that have nothing in common, and one is thrown away. Eight seconds each, with music: the opening and the hardest change, in their
 final materials. First at a quarter of the size, moving within minutes: stills hide a dead film. No second scene before it. The changes in [parts](../../../docs/parts.md) are code you can use today.
-*Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` says what is great in it already. Then the owner sees it, or two of them side by
-side. If it is dull, change the idea. Polish never saved one.*
+*Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` names something great in it. `START AGAIN` means that: another idea, not more polish. Then the owner sees both, side by side.*
 
 Then write the plan, one line for each place, and `timing.ts`.
 
@@ -83,7 +82,7 @@ join and every scene playing, with the words on.*
 
 **5. Fresh eyes, until it is ready.** `npm run qa -- <film>`: new agents of your own kind open every frame, take the sound apart and grade the film against [the standard](../../../docs/standard.md), without a
 word from you. Work through what they find, make the best thing bigger, render, ask again. The owner's taste beats every
-grade. *Gate: the verdict is `READY TO SHOW`.*
+grade. *Gate: the verdict is `READY TO SHOW`. Until then it is a cut, you say so whenever you send it, and `npm run master` refuses it.*
 
 **6. Lock the picture, finish the sound, deliver.** `npm run check -- <film>` clean, then `npm run render`, and
 `npm run master` for 4K60. *Gate: you have watched the file you send.*
@@ -105,7 +104,7 @@ Come back here whenever the film is stuck. It is quicker than a fourth round of 
 Some gates need a fresh agent, a watching model or the owner. If you can reach none of them, do the review yourself, and do not skip it. Put the work
 down, open the contact sheet and full-size frames as if a stranger had sent them, and answer the gate's question from the pictures only. Write
 what you found, with frame numbers, in `films/<film>/review.md`, and mark the gate "self-reviewed". Tell the owner which gates were
-self-reviewed when you send the film. It is weaker than a fresh eye, so ask for one when you can.
+self-reviewed when you send the film. It is weaker than a fresh eye, so ask for one when you can. Such a film is never `READY TO SHOW`: only the owner can say that it is finished.
 
 If the owner asked you to run without stopping, write your assumptions in `brief.md`, choose the chain yourself, keep going,
 and list those choices at the end. Spending money and publishing still need a yes.

@@ -119,6 +119,18 @@ export const applyRecheck = (ledger, round, answers = {}) => {
 
 /** How many lines have to be great before a film is shown: one for both reviewers, the rest for at least one of them. Which ones is up to the film. */
 export const GREATS = 2;
+/** What a film is graded beside until it holds its own there. */
+export const EXAMPLE = "the kit's example";
+/** Has the last cut held its own beside the kit's example? Either it was graded beside it and not both reviewers would rather have the example, or it is no worse than a cut that did. */
+export const heldUp = (rounds) => {
+  let best = false;
+  let now = false;
+  for (const r of rounds) {
+    now = (r.against === EXAMPLE || best) && r.better !== 'other';
+    if (r.best) best = now;
+  }
+  return now;
+};
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** Where the film stands, and what to do first. */
@@ -148,10 +160,12 @@ export const verdict = (ledger, {sha, measured} = {}) => {
   if (lines.length) reasons.push(`Not yet: ${lines.join(', ')}.`);
   const great = [...(last.great ?? []), ...(last.greatForOne ?? [])];
   if (!last.great?.length || great.length < GREATS) reasons.push(`${last.great?.length ? `Only ${last.great.join(', ')} is` : 'Nothing is'} great yet. A film with no faults and nothing great is forgotten.`);
-  if (last.better === 'other' && !last.best && rounds.length > 1) reasons.push('The best cut so far is still an earlier one.');
+  if (last.better === 'other' && !last.best && last.against !== EXAMPLE) reasons.push('The best cut so far is still an earlier one.');
+  else if (!heldUp(rounds)) reasons.push("It has not held its own beside the kit's example. That is the least a film here has to do.");
   const measures = Object.entries(measured ?? {});
   const failed = measures.filter(([, v]) => v === false).map(([k]) => k);
   if (failed.length) reasons.push(`npm run ${failed.join(', npm run ')} does not pass.`);
+  if (last.early && !great.length) return {state: 'restart', reasons: ['Nobody called one thing in it great. Do not polish it and do not build the rest: throw the idea out and start from another one.'], next};
   if (last.early) return {state: 'early', reasons: ['This was an early look at the idea and the feel. Nobody has looked for faults.', ...reasons], next};
   if (reasons.length) return {state: 'again', reasons, next};
   const ready = [`Great: ${last.great.join(', ')}. Show it. Only the owner can say that it is good.`];
@@ -167,6 +181,7 @@ const LINES = {
   stale: 'REVIEW IS OLD',
   untrusted: 'REVIEW DOES NOT COUNT',
   early: 'EARLY LOOK',
+  restart: 'START AGAIN',
   stuck: 'STUCK',
   owner: 'ASK THE OWNER',
   again: 'GO AGAIN',
