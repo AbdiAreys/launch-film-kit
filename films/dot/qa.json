@@ -383,8 +383,8 @@
    "severity": "should",
    "what": "For one frame a blurred piece of the old sentence shows through the new blue bar at the left edge and sticks out below it.",
    "fix": "Clear the old line before the bar comes in, or draw the bar above it.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -398,8 +398,8 @@
    "severity": "should",
    "what": "The base of the arm sticks out about 3 pixels below the dark panel in the screenshot window.",
    "fix": "Clip the arm to the panel.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -413,8 +413,8 @@
    "severity": "should",
    "what": "At the right edge the grey faces of the windows are gone from one frame to the next, and for two frames loose bars and overlapping numbers hang on black.",
    "fix": "Keep the window faces until the blue has covered them.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -428,8 +428,8 @@
    "severity": "should",
    "what": "For about 9 frames, from 6.97 s to 7.23 s, the top of the big elbow number (40° up to 76°) runs into the white knob of the slider above it, white on white.",
    "fix": "Make the big number smaller or lower, so that it clears the knob.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -443,8 +443,8 @@
    "severity": "should",
    "what": "Where the wipe crosses the arm, the flat forearm and the 3D forearm do not line up, and the edges step by about 10 pixels for about 4 frames.",
    "fix": "Match the outline of the flat arm to the 3D arm at the wipe.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -458,8 +458,8 @@
    "severity": "should",
    "what": "The arm stands in the pose it held at 8.0 to 8.3 s, when the elbow read 84°, but the same elbow is now labelled 100° and then 99°.",
    "fix": "Take both numbers from the same angle.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -473,8 +473,8 @@
    "severity": "should",
    "what": "The lower angle label (79° to 85° and back) runs into the dark joint as the arm turns, for about 13 frames.",
    "fix": "Move the label to the right with the joint.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -488,8 +488,8 @@
    "severity": "should",
    "what": "'looks good' under 'review' is at strength for about 4 frames, in very small type, and is nearly gone by the sixth.",
    "fix": "Hold it longer before the green swells.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -503,8 +503,8 @@
    "severity": "should",
    "what": "A dark pointed stub sticks out of the left side of the toggle for one frame as each row fills (19.0, 19.3 and 19.7 s), and at 19.3 s it cuts through the h of 'March'.",
    "fix": "Start the fill at the size and shape of the toggle itself.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -518,8 +518,8 @@
    "severity": "should",
    "what": "The big orange disc is not round for about four frames: a larger disc turns up in one frame on top of the moving one, and the old one sticks out at the right as a lump with two kinks in the edge.",
    "fix": "Hide the moving disc on the frame the larger one comes in, or bring the larger one in only when both have the same place and size.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -533,8 +533,8 @@
    "severity": "should",
    "what": "The ball is doubled for one frame as it starts to roll: the edge of a second ball shows as a crescent at its left, over the l.",
    "fix": "Hide the resting ball on the frame the rolling one starts to move (frame 1233).",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -548,8 +548,8 @@
    "severity": "should",
    "what": "The turning yellow fan shows its seam: the blades are cut off along a circle, and dark stubs of the blade tips stay still on the housing around it while the blades turn past them.",
    "fix": "Clean the still blade tips off the housing behind the turning part, or make the turning circle reach the inner edge of the housing.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -563,8 +563,8 @@
    "severity": "should",
    "what": "The maker's plate under the safe dial, 'GARY SAFE CO. LOS ANGELES', is upside down.",
    "fix": "Turn that photograph half a turn, or crop or paint out the plate.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -578,8 +578,8 @@
    "severity": "should",
    "what": "On the emergency stop button the orange disc does not fit the red cap: it sits off the middle, its edge runs through the word 'Electric', and a rim of another red is left around it.",
    "fix": "Move and scale that photograph so the cap fills the disc, as in the other pictures.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -593,8 +593,8 @@
    "severity": "should",
    "what": "The small label 'first customer' is there for only about 0.6 s with its fades, beside a second label and above the big sentence, and 'launch day' after it for about 0.7 s.",
    "fix": "Bring 'first customer' in earlier or let it stay until the row is full, so that it stands for at least a second.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "Redrawn or retimed in the second cut, and looked at frame by frame",
    "seen": [
     1
    ]
@@ -608,8 +608,8 @@
    "severity": "should",
    "what": "The double low boom, one of the heaviest hits of the film, starts at 37.34 s, but the jump from four pictures to sixteen that it belongs to is at 37.23 s, so the sound is 3 frames late.",
    "fix": "Move the change to sixteen pictures 3 frames later, to 37.33 s, where the running beat falls, or start the boom at 37.23 s.",
-   "status": "open",
-   "note": "",
+   "status": "refused",
+   "note": "The jump to sixteen pictures is at frame 1120, 37.33 s, and the boom starts at 37.34 s",
    "seen": [
     1
    ]
@@ -623,8 +623,8 @@
    "severity": "must",
    "what": "The dot is alive and most of the frame stands and waits for it. In about six of ten steps between pictures less than a tenth of the frame changes, and in a quarter of them almost nothing does. Under the finished monorail name only small colours run through the letters; at the piano one key and one dot move for two seconds. The bending slider at 8.7 s and the waves of switches at 20.7 s show what it could be. / The dot is a real character: it stretches, squashes, pushes and taps. Around it the frame mostly stands and watches. By my measurement about 13 of 47 s are close to still, among them 12.6 to 13.9 and most of the end card, and nearly every caption simply fades in word by word.",
    "fix": "Let the dot have weight in its worlds, so that what it touches gives way and the whole picture answers, as the switches do, and not only the spot where the dot is. / Let what the dot touches answer it with weight, as the slider does at 8.6 and the field of switches does at 20.7. The words and the ground could be moved by it too, instead of waiting for it to pass.",
-   "status": "open",
-   "note": "",
+   "status": "claimed",
+   "note": "New movement: the files are bands that fold, the sliders fold into the arm, five strings become the map, a yes turns the whole room over, every note repaints the keyboard, and each place comes back behind the name",
    "seen": [
     2
    ]

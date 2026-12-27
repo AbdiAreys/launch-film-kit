@@ -10,13 +10,15 @@ import numpy as np
 from PIL import Image
 
 SIZE, R = (2560, 1440), 250 * 4 / 3
-TURNS = {'engine': 650, 'fan': 640, 'stair': 560}
+TURNS = {'engine': 650, 'fan': 700, 'stair': 560, 'lens': 610, 'vault': 455, 'ring': 694, 'hatch': 250, 'watch': 250}
+WALL = {'stop'}
+FLIP = {'hatch'}   # hung the right way up: its maker's plate is upside down in the photograph
 ROUND = {
     'sun': (.5155, .4938, .0777, 'night'), 'engine': (.501, .476, .122, 'paint'), 'ring': (.4895, .4655, .1265, 'lit'),
     'fan': (.4455, .4875, .072, 'paint'), 'stair': (.501, .531, .066, 'lit'), 'disk': (.615, .469, .097, 'paint'),
     'horn': (.566, .500, .090, 'lit'), 'rear': (.501, .486, .055, 'paint'), 'brake': (.421, .547, .041, 'paint'),
     'lens': (.495, .515, .080, 'lit'), 'watch': (.5106, .598, .089, 'paint'), 'vault': (.511, .521, .112, 'paint'), 'hatch': (.514, .498, .0875, 'paint'),
-    'stator': (.496, .509, .126, 'lit'), 'gauge': (.497, .475, .125, 'paint'), 'stop': (.678, .435, .083, 'paint'),
+    'stator': (.496, .509, .126, 'lit'), 'gauge': (.497, .475, .125, 'paint'), 'stop': (.6752, .4365, .1165, 'paint'),
 }
 DEEP, DOT, HOT = (np.array(c, float) / 255 for c in ((0x8E, 0x1E, 0x02), (0xFF, 0x4B, 0x12), (0xFF, 0xC9, 0xA8)))
 
@@ -41,7 +43,7 @@ def paint(a, kind):
     # lit: something bright behind the opening; the rim and what stands near it take the light
     fall = np.exp(-np.maximum(d - R, 0) / (R * .34))[..., None] * (1 - inside)
     near = (d / R).clip(0, 1)[..., None]
-    c = DOT * (1.04 - .16 * near ** 3) + (light[..., None] - mid) * .22
+    c = DOT * (1.1 - .3 * near ** 5) + (light[..., None] - mid) * .5
     out = a * (1 - inside) + c * inside
     return out + fall * (light[..., None] * 1.1 + .05) * DOT * .95
 
@@ -49,9 +51,15 @@ def paint(a, kind):
 def cut(name, size, to):
     cx, cy, r, kind = ROUND[name]
     im = Image.open(glob.glob(f'photos/raw/{name}_*.jpg')[0]).convert('RGB')
+    if name in FLIP:
+        im, cx, cy = im.rotate(180), 1 - cx, 1 - cy
     w, h = im.size
     k = r * w / R                                  # photograph pixels for one of ours
     want = [cx * w - size[0] * k / 2, cy * h - size[1] * k / 2, cx * w + size[0] * k / 2, cy * h + size[1] * k / 2]
+    if name in WALL and want[2] > w:
+        # beside it there is only a plain wall: it goes on, mirrored, instead of the picture being stretched
+        im = Image.fromarray(np.pad(np.asarray(im), ((0, 0), (0, int(want[2] - w) + 2), (0, 0)), mode='reflect'))
+        w = im.size[0]
     box = [max(0, want[0]), max(0, want[1]), min(w, want[2]), min(h, want[3])]
     short = max(abs(a - b) for a, b in zip(want, box)) / k
     print(f'{to}: {k:.2f} px of the photograph for one' + (f', {short:.0f} px short at an edge' if short > 1 else ''))

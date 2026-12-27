@@ -2733,6 +2733,312 @@
      "gain": -12
     }
    ]
+  },
+  "band": {
+   "variants": 4,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.55
+    },
+    {
+     "make": "slap",
+     "size": 0.4,
+     "gain": -13,
+     "delay": 0.004
+    },
+    {
+     "make": "tone",
+     "from": 150,
+     "to": 260,
+     "glide": 0.05,
+     "rise": 0.004,
+     "fall": 0.06,
+     "gain": -11
+    }
+   ]
+  },
+  "joint": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "slap",
+     "size": 0.5,
+     "gain": -4
+    },
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.7
+    },
+    {
+     "make": "key",
+     "weight": 0.7,
+     "gain": -9,
+     "delay": 0.006
+    }
+   ]
+  },
+  "joint-2": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "slap",
+     "size": 0.42,
+     "gain": -5
+    },
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.55
+    },
+    {
+     "make": "key",
+     "weight": 0.6,
+     "gain": -9,
+     "delay": 0.006
+    }
+   ]
+  },
+  "joint-3": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "slap",
+     "size": 0.36,
+     "gain": -6
+    },
+    {
+     "make": "felt",
+     "note": "F#",
+     "size": 0.45
+    },
+    {
+     "make": "key",
+     "weight": 0.5,
+     "gain": -9,
+     "delay": 0.006
+    }
+   ]
+  },
+  "joint-4": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "slap",
+     "size": 0.55,
+     "gain": -3
+    },
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.5
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "F#",
+     "ring": 0.16,
+     "gain": -13,
+     "delay": 0.004
+    },
+    {
+     "make": "key",
+     "weight": 0.8,
+     "gain": -8,
+     "delay": 0.006
+    }
+   ]
+  },
+  "strum": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.3,
+     "gain": -2
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "B",
+     "ring": 0.55,
+     "gain": -10,
+     "delay": 0.002
+    },
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.3,
+     "gain": -3,
+     "delay": 0.053
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "D",
+     "ring": 0.5,
+     "gain": -11,
+     "delay": 0.055
+    },
+    {
+     "make": "felt",
+     "note": "F#",
+     "size": 0.3,
+     "gain": -4,
+     "delay": 0.106
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "F#",
+     "ring": 0.45000000000000007,
+     "gain": -12,
+     "delay": 0.108
+    },
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.3,
+     "gain": -5,
+     "delay": 0.159
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "B",
+     "ring": 0.4,
+     "gain": -13,
+     "delay": 0.161
+    },
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.3,
+     "gain": -6,
+     "delay": 0.212
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "D",
+     "ring": 0.35000000000000003,
+     "gain": -14,
+     "delay": 0.214
+    }
+   ]
+  },
+  "land": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.42
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "B",
+     "ring": 0.3,
+     "gain": -14
+    }
+   ]
+  },
+  "land-2": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "D",
+     "size": 0.42
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "D",
+     "ring": 0.3,
+     "gain": -14
+    }
+   ]
+  },
+  "land-3": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "F#",
+     "size": 0.42
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "F#",
+     "ring": 0.3,
+     "gain": -14
+    }
+   ]
+  },
+  "land-4": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.42
+    },
+    {
+     "make": "struck",
+     "material": "chrome",
+     "note": "B",
+     "ring": 0.3,
+     "gain": -14
+    }
+   ]
+  },
+  "pour": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.34,
+     "low": 160,
+     "high": 1500,
+     "peak": 0.62,
+     "gain": -5
+    },
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.8,
+     "gain": -6,
+     "delay": 0.27
+    }
+   ]
+  },
+  "grow": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "wind",
+     "seconds": 0.52,
+     "low": 150,
+     "high": 2600,
+     "peak": 0.86,
+     "gain": -4
+    },
+    {
+     "make": "tone",
+     "from": 60,
+     "to": 190,
+     "glide": 0.36,
+     "rise": 0.3,
+     "fall": 0.12,
+     "gain": -9
+    }
+   ]
   }
  }
 }

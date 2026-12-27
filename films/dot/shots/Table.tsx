@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {clamp01, ease, keyed, lerp, ramp} from '../../../src/engine/motion';
+import {clamp01, ease, keyed, lerp, ramp, swell} from '../../../src/engine/motion';
 import {Dot, mixP, type P, railway, Sheet, Speak, useLetters} from '../kit';
 import RUN from '../run.json';
 import {C, ELBOW, H, RAIL, SAY, W} from '../theme';
@@ -47,6 +47,15 @@ const DOWN = 34;
 export const END: readonly [number, number, number] = [(NOTES[NOTES.length - 1].key + 0.5) * KEY.w, HIT.y, HIT.r];
 const held = (f: number, key: number) => NOTES.reduce((v, n) => (n.key === key ? Math.max(v, ramp(f, n.at - 1, n.at + 1, ease.out) * (1 - ramp(f, n.at + n.long, n.at + n.long + 10, ease.inOut))) : v), 0);
 
+/** Every note paints the whole frame, key by key, outwards from the key it is on: a world for each, [ground, what is written on it]. */
+const WORLDS = [[C.yellow, C.ink], [C.pink, C.wine], [C.green, C.white], [C.cobalt, C.white], [C.yellow, C.ink], [C.pink, C.wine], [C.cobalt, C.white], [C.green, C.white], [C.paper, C.ink]] as const;
+const SPREAD = 0.62;
+/** When the paint of note `j` is on key `i`. */
+const reached = (j: number, i: number) => NOTES[j].at + Math.abs(i - NOTES[j].key) * SPREAD;
+const world = (f: number, i: number) => WORLDS[NOTES.reduce((v, _, j) => (f >= reached(j, i) ? j + 1 : v), 0)];
+/** A key gives a little as the paint goes by. */
+const shiver = (f: number, i: number) => NOTES.reduce((v, n, j) => v + (n.key === i ? 0 : 20 * swell(f, reached(j, i) + 1, 1.7)), 0);
+
 /** The dot, from the o to the slider, along the line, into the next o, to the full stop, and over the keys. `stop` is where the last word ends. */
 const path = (stop: number) => (t: number): readonly [number, number, number] => {
   const along = WAY.walk(keyed(t, [[AT[2] - 1, 1700], [AT[3], 2720, ease.linear]]));
@@ -72,14 +81,19 @@ const path = (stop: number) => (t: number): readonly [number, number, number] =>
 const sweep = (k: number) => lerp(k, ease.inOut(k), 0.5);
 
 type Word = {text: string; face: {family?: string; size: number; weight?: number; track?: number}; y: number};
-/** A word whose letters stand still while their weight jumps on the hit and settles. */
-const Hit: React.FC<{word: Word; xs: number[]; x: number; since: number; from?: number; fill?: string}> = ({word, xs, x, since, from = 0, fill = C.white}) => (
+/** A word whose letters stand still while their weight jumps on the hit and settles. The dot goes by under them, and they lean their weight on it:
+ * `near` is where it is, and `pull` how much they feel it. */
+const Hit: React.FC<{word: Word; xs: number[]; x: number; since: number; from?: number; fill?: string; near?: number; pull?: number}> = ({word, xs, x, since, from = 0, fill = C.white, near = 0, pull = 0}) => (
   <g>
-    {[...word.text].map((c, i) => (
-      <text key={i} x={x + (xs[i] + xs[i + 1] - (word.face.track ?? 0) * word.face.size) / 2} y={word.y} textAnchor="middle" style={{fontFamily: word.face.family ?? SAY, fontSize: word.face.size, fontWeight: (word.face.weight ?? 500) + from * Math.exp(-Math.max(0, since - i * 0.6) / 3), fill}}>
-        {c}
-      </text>
-    ))}
+    {[...word.text].map((c, i) => {
+      const mid = x + (xs[i] + xs[i + 1] - (word.face.track ?? 0) * word.face.size) / 2;
+      const weight = (word.face.weight ?? 500) - 0.45 * pull + from * Math.exp(-Math.max(0, since - i * 0.6) / 3) + pull * 1.45 * Math.exp(-(((mid - near) / 330) ** 2));
+      return (
+        <text key={i} x={mid} y={word.y} textAnchor="middle" style={{fontFamily: word.face.family ?? SAY, fontSize: word.face.size, fontWeight: Math.max(200, Math.min(900, weight)), fill}}>
+          {c}
+        </text>
+      );
+    })}
   </g>
 );
 
@@ -105,17 +119,17 @@ export const Table: React.FC = () => {
           <clipPath id="table-word"><rect x={0} y={0} width={Math.max(0, edge)} height={H} /></clipPath>
           <clipPath id="table-keys"><rect x={edge} y={0} width={W} height={H} /></clipPath>
         </defs>
-        {n === 0 && <Hit word={YOUR} xs={your} x={LAST[0] - (your[1] + your[2] - YOUR.face.track * YOUR.face.size) / 2} since={since} from={160} />}
+        {n === 0 && <Hit word={YOUR} xs={your} x={LAST[0] - (your[1] + your[2] - YOUR.face.track * YOUR.face.size) / 2} since={since % 8} from={300} />}
         {n === 1 && (
           <g strokeLinecap="round" strokeWidth={TRACK.thick}>
-            <Hit word={AGENT} xs={agent} x={X} since={since} from={200} />
+            <Hit word={AGENT} xs={agent} x={X} since={since} from={120} near={dot[0]} pull={300 * ramp(since, 0, 4)} />
             <path d={`M${TRACK.x0} ${TRACK.y}H${TRACK.x1}`} stroke="#5F74FF" />
             <path d={`M${TRACK.x0} ${TRACK.y}H${Math.max(TRACK.x0, dot[0])}`} stroke={C.white} />
           </g>
         )}
         {n === 2 && (
           <g>
-            <Hit word={CUTS} xs={cuts} x={X} since={since} from={200} />
+            <Hit word={CUTS} xs={cuts} x={X} since={since} from={120} near={dot[0]} pull={300 * ramp(since, 0, 3)} />
             <path d={WAY.d} fill="none" stroke={C.white} strokeWidth={26} />
             {[340, 860, 1380].map((x) => <circle key={x} cx={x} cy={TRACK.y} r={38} fill={C.green} stroke={C.white} strokeWidth={18} />)}
           </g>
@@ -123,7 +137,10 @@ export const Table: React.FC = () => {
         {n === 3 && CELLS.map(({c, r}) => {
           const [x, y] = cell(c, r);
           const far = Math.hypot(c - 20 - O, r - 11);
-          const on = says(c - 20, r - 11) * ramp(f, AT[3] - 5 + far * 0.17, AT[3] - 1 + far * 0.17, ease.inOut);
+          const own = says(c - 20, r - 11);
+          // the word comes on from its o, and a ring runs on through every switch that is not in it
+          const ring2 = (1 - clamp01(own * 2)) * swell(far, (f - AT[3]) * 3.1 - 1, 1.7);
+          const on = Math.max(own * ramp(f, AT[3] - 5 + far * 0.17, AT[3] - 1 + far * 0.17, ease.inOut), ring2);
           return (
             <g key={`${c}-${r}`}>
               <rect x={x - 20} y={y - 11.5} width={40} height={23} rx={11.5} fill={mix(OFF, C.wine, on)} />
@@ -134,20 +151,31 @@ export const Table: React.FC = () => {
         {n === 4 && !over && (
           <g>
             {/* left of the dot the word still stands, right of it there are keys */}
-            {f < E.swell && <g clipPath="url(#table-word)"><Hit word={BEAT} xs={beat} x={X} since={since} from={300} fill={C.ink} /></g>}
+            {f < E.swell && <g clipPath="url(#table-word)"><Hit word={BEAT} xs={beat} x={X} since={since % 6} from={320} fill={C.ink} /></g>}
             {f > E.swell - 8 && (
               <g clipPath="url(#table-keys)">
+                {Array.from({length: KEY.n}, (_, i) => <rect key={i} x={i * KEY.w - 0.5} y={0} width={KEY.w + 1} height={KEY.y} fill={world(f, i)[0]} />)}
                 {/* the wood under the keys: it shows between them, and under the edge of one that is down */}
                 <rect x={0} y={KEY.y} width={W} height={H - KEY.y} fill={C.ink} />
                 {Array.from({length: KEY.n}, (_, i) => {
                   const down = held(f, i);
-                  return <rect key={i} x={i * KEY.w + KEY.gap / 2} y={KEY.y} width={KEY.w - KEY.gap} height={H - KEY.y - DOWN * down + 20 * (1 - Math.min(1, down * 8))} rx={10} fill={mix(C.yellow, C.white, down)} />;
+                  const deep = DOWN * down + shiver(f, i);
+                  return <rect key={i} x={i * KEY.w + KEY.gap / 2} y={KEY.y} width={KEY.w - KEY.gap} height={H - KEY.y - deep + 20 * (1 - Math.min(1, deep / 4))} rx={10} fill={mix(world(f, i)[0], C.white, down)} />;
                 })}
-                {SHARPS.map((i) => <rect key={i} x={i * KEY.w - 47} y={KEY.y - 20} width={94} height={KEY.sharp + 20} rx={10} fill={C.ink} />)}
+                {SHARPS.map((i) => <rect key={i} x={i * KEY.w - 47} y={KEY.y - 20} width={94} height={KEY.sharp + 20 - 0.5 * shiver(f, i)} rx={10} fill={C.ink} />)}
                 <rect x={0} y={KEY.y - 16} width={W} height={16} fill={C.ink} />
               </g>
             )}
-            <Speak f={f} at={E.swell - 3} text="And writes the music." x={118} y={184} face={{size: 138}} fill={C.ink} rate={0.5} />
+            {/* what is written over the keys is in the ink of each key's world */}
+            {[C.ink, C.wine, C.white].map((ink, k) => {
+              const keys = Array.from({length: KEY.n}, (_, i) => i).filter((i) => world(f, i)[1] === ink);
+              return keys.length === 0 ? null : (
+                <g key={ink} clipPath={`url(#table-ink-${k})`}>
+                  <clipPath id={`table-ink-${k}`}>{keys.map((i) => <rect key={i} x={i * KEY.w} y={0} width={KEY.w} height={KEY.y} />)}</clipPath>
+                  <Speak f={f} at={E.swell - 6} text="And writes the music." x={118} y={184} face={{size: 138}} fill={ink} rate={0.4} />
+                </g>
+              );
+            })}
           </g>
         )}
         <Dot f={f} at={at} lean={0.9} />

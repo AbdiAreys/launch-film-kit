@@ -59,6 +59,19 @@
    "class": "key"
   },
   {
+   "on": "ask.work.*",
+   "play": "band",
+   "level": [
+    -9,
+    -9,
+    -9,
+    -8
+   ],
+   "room": -16,
+   "class": "secondary",
+   "why": "each file springs open under the dot and presses the others together"
+  },
+  {
    "on": "grey.open",
    "play": "panel",
    "level": -7,
@@ -71,7 +84,8 @@
    "level": -11,
    "room": -16,
    "class": "secondary",
-   "offset_ms": -30
+   "offset_ms": -30,
+   "why": "the first card leaves before the window does"
   },
   {
    "on": "grey.wake",
@@ -94,6 +108,30 @@
    "level": -7,
    "room": -16,
    "class": "secondary"
+  },
+  {
+   "on": "elbow.folds.*",
+   "play": [
+    "joint",
+    "joint-2",
+    "joint-3",
+    "joint-4"
+   ],
+   "level": [
+    -9,
+    -11,
+    -11,
+    -7
+   ],
+   "room": -16,
+   "class": "secondary",
+   "pan": [
+    0.4,
+    0.35,
+    -0.3,
+    0.3
+   ],
+   "why": "each slider locks into the arm as a joint: foot, shoulder, hand, elbow"
   },
   {
    "on": "elbow.grip",
@@ -138,11 +176,43 @@
    "class": "secondary"
   },
   {
+   "on": "elbow.strings",
+   "play": "strum",
+   "level": -9,
+   "room": -16,
+   "class": "secondary",
+   "why": "five lines leave the dot one after another, like a thumb drawn over strings"
+  },
+  {
    "on": "elbow.dark",
    "play": "panel",
    "level": -9,
    "room": -16,
    "class": "secondary"
+  },
+  {
+   "on": "rail.lands.*",
+   "play": [
+    "land",
+    "land-2",
+    "land-3",
+    "land-4"
+   ],
+   "level": [
+    -12,
+    -12,
+    -12,
+    -11
+   ],
+   "room": -16,
+   "class": "secondary",
+   "pan": [
+    -0.5,
+    -0.3,
+    -0.1,
+    0.3
+   ],
+   "why": "each word lands on the line and makes it sound"
   },
   {
    "on": "rail.go",
@@ -186,6 +256,15 @@
    "class": "secondary"
   },
   {
+   "on": "rail.second",
+   "play": "train",
+   "level": -12,
+   "room": -14,
+   "class": "texture",
+   "pan": 0.5,
+   "why": "the trains above run the other way"
+  },
+  {
    "on": "rail.curl",
    "play": "drop",
    "level": -11,
@@ -215,6 +294,18 @@
    ],
    "room": -16,
    "class": "hero"
+  },
+  {
+   "on": "nod.pours.*",
+   "play": "pour",
+   "level": [
+    -10,
+    -9,
+    -8
+   ],
+   "room": -16,
+   "class": "secondary",
+   "why": "the colour runs out of the switch over the whole room"
   },
   {
    "on": "nod.many",
@@ -338,13 +429,17 @@
     -14,
     -14,
     -14,
-    -14,
-    -14,
-    -14
+    -17,
+    -17,
+    -15,
+    -17,
+    -15,
+    -17,
+    -15
    ],
    "room": -16,
    "class": "secondary",
-   "why": "each is another photograph cut in on the half beat, and the shutter is what cuts it"
+   "why": "each is another photograph cut in, from the fifth on twice as fast, and the shutter is what cuts it"
   },
   {
    "on": "all.flash.*",
@@ -352,23 +447,31 @@
     "shutter",
     "tick",
     "blades",
-    "bolt",
-    "switch",
     "motor",
-    "thump"
+    "thump",
+    "switch",
+    "bolt",
+    "tick",
+    "thump",
+    "switch",
+    "shutter"
    ],
    "level": [
     -6,
     -6,
     -7,
-    -5,
-    -5,
     -7,
-    -4
+    -7,
+    -9,
+    -6,
+    -8,
+    -8,
+    -9,
+    -6
    ],
    "room": -16,
    "class": "secondary",
-   "why": "what is in the picture is heard: a lens, a watch, a fan, the bolt of a safe, a cipher machine, a disk drive, a gauge"
+   "why": "what is in the picture is heard: a lens, a watch, a fan, a turbine, a ring, a disk drive, the bolt of a safe, a gauge, a stair, a brake, a horn"
   },
   {
    "on": "all.four",
@@ -436,12 +539,69 @@
    "room": -16,
    "class": "secondary",
    "pan": 0.4
+  },
+  {
+   "on": "name.plays.*",
+   "play": [
+    "fader",
+    "thrum",
+    "station-2",
+    "switch",
+    "panel",
+    "tick",
+    "boom",
+    "blades"
+   ],
+   "level": [
+    -10,
+    -9,
+    -9,
+    -9,
+    -9,
+    -7,
+    -12,
+    -8
+   ],
+   "room": -16,
+   "class": "secondary",
+   "why": "pressed, it plays: every place of the film for a sixteenth, with the sound it had"
+  },
+  {
+   "on": "name.plays.*",
+   "play": "slam",
+   "level": [
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15,
+    -15
+   ],
+   "room": -16,
+   "class": "secondary",
+   "why": "the same cut as in the photographs"
+  },
+  {
+   "on": "name.rest",
+   "play": "panel",
+   "level": -12,
+   "room": -16,
+   "class": "secondary"
+  },
+  {
+   "on": "name.again",
+   "play": "grow",
+   "level": -9,
+   "room": -16,
+   "class": "secondary",
+   "why": "the button opens until it is the first frame again"
   }
  ],
  "silent": {
   "grey.apart": "the band comes in here",
   "grey.says": "words make no sound",
-  "elbow.fold": "the hinge has just sounded",
   "elbow.roll": "short, and the grip follows at once",
   "elbow.real": "the arm turns solid without a sound",
   "elbow.letters.*": "words make no sound",
@@ -460,5 +620,8 @@
   "ask.says": "words make no sound",
   "nod.alone": "the switches go out without a sound, so that the next cut is heard",
   "days.named.*": "a key of the piano, in the score"
+ },
+ "master": {
+  "ceiling": -3.0
  }
 }

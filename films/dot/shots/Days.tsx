@@ -52,10 +52,10 @@ const today = (f: number) => keyed(f, [[E.count, 0], ...NOTES.slice(1, -1).map((
 
 const at = (f: number): readonly [number, number, number] => {
   const p = mixP([END[0], END[1]], LAST, ramp(f, E.fall, E.fall + 14, ease.inOut));
-  const go = ramp(f, E.last + 2, E.last + 34, ease.inOut);
+  const go = ramp(f, E.last + 2, E.dawn + 5, ease.inOut);
   const q = mixP(p, [SUN[0], SUN[1]], go);
   // a day takes in all the others
-  return [q[0], q[1], lerp(lerp(END[2], 13, ramp(f, E.fall, E.fall + 14)), SUN[2], ramp(f, E.last + 5, E.last + 36, ease.inOut))];
+  return [q[0], q[1], lerp(lerp(END[2], 13, ramp(f, E.fall, E.fall + 14)), SUN[2], ramp(f, E.last + 4, E.dawn + 5, ease.inOut))];
 };
 
 const ONE = 'You spent two years building it.';
@@ -68,7 +68,7 @@ export const Days: React.FC = () => {
   const two = useWide(TWO, FACE);
   if (!one || !two) return null;
   const now = today(f);
-  const [dx, dy] = at(f);
+  const [dx, dy, dr] = at(f);
   const dawn = ramp(f, E.dawn, E.dawn + 26, ease.inOut);
   const reach = lerp(SUN[2] - 520, 1240, ramp(f, E.dawn, E.dawn + 44, (t) => t * (0.45 + 0.55 * t)));
   const rise = ramp(f, E.dawn + 6, T.days.to - T.days.from + 2, (t) => t ** 1.3);
@@ -111,7 +111,7 @@ export const Days: React.FC = () => {
           <AbsoluteFill style={{mixBlendMode: 'screen', background: `radial-gradient(circle at ${SUN[0]}px ${SUN[1]}px, ${glow(0.2)} ${SUN[2] * 0.93}px, ${glow(0.95)} ${SUN[2] * 1.01}px, ${glow(0.62)} ${lerp(SUN[2], 480, rise)}px, ${glow(0.34)} ${lerp(SUN[2] * 1.5, 860, rise)}px, ${glow(0.12)} ${lerp(SUN[2] * 2, 1300, rise)}px)`}} />
         </AbsoluteFill>
       )}
-      {dawn > 0 && dawn < 1 && <Sheet><circle cx={SUN[0]} cy={SUN[1]} r={SUN[2]} fill={C.dot} opacity={1 - dawn} /></Sheet>}
+      {dawn > 0 && dawn < 1 && <Sheet><circle cx={dx} cy={dy} r={dr} fill={C.dot} opacity={1 - ramp(f, E.dawn + 5, E.dawn + 26, ease.inOut)} /></Sheet>}
       <Sheet>
         <Speak f={f} at={E.give} text={TWO} x={960 - two / 2} y={944} face={FACE} fill={C.white} rate={0.9} />
       </Sheet>

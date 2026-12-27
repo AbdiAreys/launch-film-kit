@@ -18,41 +18,55 @@ const CARET = 76;
 /** The dot writes on from here: the line runs away under it. */
 const HOLD = 1530;
 const BUTTON = 168;
-/** Under the line at the top the frame is four bands high, one for each file. */
+/** Under the line at the top the frame belongs to the files. The one the dot has just landed on takes nearly all of it, and presses the ones before
+ * it together to this height each. */
 const TOP = 386;
-const BAND = (H - TOP) / 4;
+const SHUT = 104;
 /** Each file is read on the ground of a place the film is about to go to. */
-const GROUNDS = [[C.cobalt, C.white], [C.green, C.white], [C.pink, C.wine], [C.paper, C.ink]];
+const GROUNDS = [[C.cobalt, C.white], [C.green, C.white], [C.pink, C.wine], [C.yellow, C.ink]];
 /** What the agent does first: the kit's own guide, the product's own code, and two files of the film. */
 const WORK = [
   {did: 'read', file: 'launch-film-kit/AGENTS.md'},
   {did: 'read', file: 'elbow/src/Joint.tsx'},
   {did: 'made', file: 'films/elbow/timing.ts'},
   {did: 'made', file: 'films/elbow/shots/Joint.tsx'},
-].map((w, i) => ({...w, y: TOP + BAND * i + 115, at: E.work[i]}));
-const MARK = {x: X + 34, r: 34, up: 27};
+].map((w, i) => ({...w, i, top: TOP + SHUT * i, at: E.work[i]}));
+/** The name of an open file, and of one that is pressed together. */
+const [BIG, SMALL] = [100, 50];
+const MARK = {x: X + 34, r: 40, up: 34};
+const openLine = (i: number) => (WORK[i].top + H) / 2 + 74;
 /** Where the dot is when the screenshot comes: in front of the last file. The next shot starts from here. */
-export const SENT = {x: MARK.x, y: WORK[3].y - MARK.up, r: MARK.r};
+export const SENT = {x: MARK.x, y: openLine(3) - MARK.up, r: MARK.r};
 /** The band of the last file: the next shot turns it into the window of the screenshot. */
-export const LASTBAND = {x: 0, y: TOP + BAND * 3, w: W, h: BAND + 1};
+export const LASTBAND = {x: 0, y: WORK[3].top, w: W, h: H - WORK[3].top + 1};
 
 const SAYS = 'Your agent reads launch film kit.';
 
-/** The agent's work, a file on every half beat, each read in a colour of its own. It is still there when the next shot opens over it. */
+/** The agent's work, a file on every half beat, each read in a colour of its own. The dot lands, the band springs open under it, and the others give
+ * way. It is still there when the next shot opens over it. */
 export const Work: React.FC<{f: number; out?: number}> = ({f, out = 1e6}) => (
-  <g style={{fontFamily: MONO, fontSize: 80, fontWeight: 400, whiteSpace: 'pre'}} fill={C.white}>
+  <g style={{fontFamily: MONO, fontWeight: 400, whiteSpace: 'pre'}} fill={C.white}>
     <Speak f={f} at={E.says} out={out} text={SAYS} x={X - 4} y={262} face={{size: 122, track: -0.035}} fill={C.white} rate={0.28} />
     {WORK.map((w, i) => {
-      const n = clamp01((f - w.at) / 8);
       if (f < w.at - 2) return null;
-      // the band runs across ahead of the letters, and back into the mark when the screenshot comes
-      const edge = W * ramp(f, w.at - 2, w.at + 8, ease.out) * (1 - ramp(f, out + (3 - i) * 0.8, out + 7 + (3 - i) * 0.8, ease.in));
+      const next = WORK[i + 1]?.at ?? 1e6;
+      const open = ramp(f, w.at - 2, w.at + 5, ease.out);
+      const shut = ramp(f, next - 2, next + 5, ease.out);
+      // it is a spring: every band above gives when the dot lands, and comes back
+      const give = WORK.slice(i).reduce((v, n) => v - 26 * pluck(f, n.at + 1, 2.6), 0) * (i ? 1 : 0);
+      const from = w.top + SHUT * 1.6;
+      const top = lerp(from, w.top + give, open);
+      const foot = lerp(from, H + 1, open);
+      const edge = W * (1 - ramp(f, out + (3 - i) * 0.8, out + 7 + (3 - i) * 0.8, ease.in));
+      const size = lerp(BIG, SMALL, shut);
+      const line = lerp(openLine(i), w.top + give + SHUT / 2 + 17, shut);
+      const n = clamp01((f - w.at) / 7);
       return (
         <g key={w.file}>
-          {(i < 3 || f < out) && <rect x={0} y={TOP + BAND * i} width={edge} height={BAND + 1} fill={GROUNDS[i][0]} />}
+          {(i < 3 || f < out) && <rect x={0} y={top} width={edge} height={foot - top} fill={GROUNDS[i][0]} />}
           <g opacity={i === 3 && f >= out ? 0 : 1 - ramp(f, out, out + 5, ease.in)} fill={GROUNDS[i][1]}>
-            {f >= w.at && <text x={X + 112} y={w.y}>{w.did}</text>}
-            <text x={X + 352} y={w.y}>{w.file.slice(0, Math.ceil(n * w.file.length))}</text>
+            {f >= w.at && <text x={X + 112} y={lerp(line - 122, line, shut)} style={{fontSize: lerp(56, SMALL, shut)}}>{w.did}</text>}
+            <text x={X + 112 + 152 * Math.min(1, shut * 2.2)} y={line} style={{fontSize: size, letterSpacing: '-0.02em'}}>{w.file.slice(0, Math.ceil(n * w.file.length))}</text>
           </g>
         </g>
       );
@@ -93,9 +107,9 @@ export const Ask: React.FC = () => {
     // back along the line to the first file, and down from file to file
     const go = ramp(t, E.work[0] - 9, E.work[0] + 1, ease.inOut);
     if (go <= 0) return [x, LINE.mid, r];
-    const line = WORK.slice(1).reduce((v, w) => lerp(v, w.y, ramp(t, w.at - 4, w.at + 1, ease.inOut)), WORK[0].y) - MARK.up;
+    const line = WORK.slice(1).reduce((v, w) => lerp(v, openLine(w.i), ramp(t, w.at - 4, w.at + 1, ease.inOut)), openLine(0)) - MARK.up;
     const hit = WORK.reduce((v, w) => v + pluck(t, w.at, 3), 0);
-    return [lerp(x, MARK.x, go), lerp(LINE.mid, line, go ** 2.4), lerp(r, MARK.r + 8 * hit, go)];
+    return [lerp(x, MARK.x, go), lerp(LINE.mid, line, go ** 2.4), lerp(r, MARK.r + 12 * hit, go)];
   };
   const dot = at(f);
   const off = run(f);
@@ -112,7 +126,6 @@ export const Ask: React.FC = () => {
           <filter id="ask-run" filterUnits="userSpaceOnUse" x={-300} y={260} width={2520} height={560}><feGaussianBlur stdDeviation={`${soft.toFixed(2)} 0`} /></filter>
         </defs>
         <Folder f={f} at={E.type - 2} out={E.eat} name="elbow" x={X + 10} y={318} fill={C.white} />
-        <Work f={f} />
         {f < E.work[0] && (
           <g filter={soft > 1.5 ? 'url(#ask-run)' : undefined}>
             {chars.map((c, i) => {
@@ -129,6 +142,7 @@ export const Ask: React.FC = () => {
             })}
           </g>
         )}
+        <Work f={f} />
         <Dot f={f} at={at} lean={f < E.type ? 0 : 1}>
           {sign > 0 && <path d={playSign(dot[2] * 0.42 * sign, dot[2] * 0.05)} fill={C.white} />}
           {arrow > 0 && (

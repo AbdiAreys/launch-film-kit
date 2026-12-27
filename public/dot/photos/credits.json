@@ -161,6 +161,46 @@
       "photographer_url": "https://unsplash.com/@aemes",
       "photo_url": "https://unsplash.com/photos/a-spiral-staircase-in-a-building-with-white-walls-3xFnNIQBHQQ",
       "unsplash_id": "3xFnNIQBHQQ"
+    },
+    "hatch-disc": {
+      "file": "hatch.jpg",
+      "source": "Unsplash",
+      "photographer": "Patrick Hendry",
+      "photographer_url": "https://unsplash.com/@worldsbetweenlines",
+      "photo_url": "https://unsplash.com/photos/a-close-up-of-a-metal-object-on-a-wall-06mbPR2CjcM",
+      "unsplash_id": "06mbPR2CjcM"
+    },
+    "lens-disc": {
+      "file": "lens.jpg",
+      "source": "Unsplash",
+      "photographer": "Jorge Campos",
+      "photographer_url": "https://unsplash.com/@pelagikus",
+      "photo_url": "https://unsplash.com/photos/close-up-of-a-camera-lens-with-reflection-NaVL4hl_Hcs",
+      "unsplash_id": "NaVL4hl_Hcs"
+    },
+    "ring-disc": {
+      "file": "ring.jpg",
+      "source": "Unsplash",
+      "photographer": "Michael Shtern",
+      "photographer_url": "https://unsplash.com/@mic222",
+      "photo_url": "https://unsplash.com/photos/circular-opening-in-red-wall-auTjVCOQULw",
+      "unsplash_id": "auTjVCOQULw"
+    },
+    "vault-disc": {
+      "file": "vault.jpg",
+      "source": "Unsplash",
+      "photographer": "Alex Duffy",
+      "photographer_url": "https://unsplash.com/@some_random_guy",
+      "photo_url": "https://unsplash.com/photos/gray-vault-1AucbckEJWk",
+      "unsplash_id": "1AucbckEJWk"
+    },
+    "watch-disc": {
+      "file": "watch.jpg",
+      "source": "Unsplash",
+      "photographer": "Jonathan Peters",
+      "photographer_url": "https://unsplash.com/@jjppeters",
+      "photo_url": "https://unsplash.com/photos/close-up-of-intricate-watch-movement-with-gears-and-jewels-Azwt4Bsu3QY",
+      "unsplash_id": "Azwt4Bsu3QY"
     }
   }
 }

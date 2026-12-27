@@ -19,6 +19,9 @@ export const arm = (f: number): Pose => {
   return {S: mixP(a.S, b.S, t), E: mixP(a.E, b.E, t), W: mixP(a.W, b.W, t), ball: [lerp(a.ball[0], b.ball[0], t), lerp(a.ball[1], b.ball[1], t), lerp(a.ball[2], b.ball[2], t)], bend: lerp(a.bend, b.bend, t), lift: lerp(a.lift, b.lift, t)};
 };
 
+/** Where the camera sees its joints when it first appears, and how thick it is there: what is drawn ends as exactly this. */
+export const REAL = {S: [1611, 765] as P, E: [1407, 232] as P, W: [904, 306] as P, r: {S: 79, E: 62, W: 45}};
+
 /** The arm as an empty outline: what the sliders are for, before there is an arm. `hollow` is 0 for a plain drawn line. */
 export const Outline: React.FC<{pose: Pick<Pose, 'S' | 'E' | 'W'>; thick: number; ink: string; ground: string; hollow?: number; foot?: number; o?: number}> = ({pose: {S, E, W}, thick, ink, ground, hollow = 1, foot = H + 20, o = 1}) => {
   const [half, k] = [(thick * 92) / 108, thick / 108];

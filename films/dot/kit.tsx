@@ -56,26 +56,39 @@ export const Say: React.FC<{x: number; y: number; size: number; family?: string;
   </text>
 );
 
-/** A line that opens from its middle letter outwards: each letter turns up to its full weight in its own place. Nothing slides. */
-export const Speak: React.FC<{f: number; at: number; out?: number; text: string; x: number; y: number; face: Face; fill?: string; rate?: number}> = ({f, at, out = 1e6, text, x, y, face, fill = C.ink, rate = 0.55}) => {
+/** One letter, in the middle of its own place. Closed it is a small dot of its own ink; `open` (0 to 1) turns it into the letter, heavier on the
+ * way than where it ends. `dot` is how much of the closed one is there. */
+export const Letter: React.FC<{c: string; mid: number; y: number; face: Face; open: number; dot?: number; fill?: string; extra?: number; turn?: number}> = ({c, mid, y, face, open, dot = 1, fill = C.ink, extra = 0, turn = 0}) => {
+  if (c === ' ') return null;
+  const up = face.size * 0.255;
+  const k = lerp(0.1, 1, open);
+  const r = face.size * 0.062 * dot * clamp01(1 - open / 0.32);
+  return (
+    <g transform={`translate(${mid} ${y - up})${turn ? ` rotate(${turn})` : ''}`}>
+      {r > 0.2 && <circle r={r} fill={fill} />}
+      {open > 0.02 && (
+        <text transform={open < 1 ? `scale(${k})` : undefined} y={up} textAnchor="middle" style={{fontFamily: face.family ?? SAY, fontSize: face.size, fontWeight: Math.min(900, lerp(260, face.weight ?? 500, open) + 300 * Math.sin(Math.PI * Math.min(1, open * 1.02)) * (1 - open) + extra), fill}}>
+          {c}
+        </text>
+      )}
+    </g>
+  );
+};
+/** The middle of letter `i`, from the left edge of its line. */
+export const midOf = (xs: number[], i: number, face: Face) => (xs[i] + xs[i + 1] - (face.track ?? -0.03) * face.size) / 2;
+
+/** What the film says is first a row of dots, one for each letter, and the dots open into the letters where they stand. When it has been read, they
+ * close again. `extra` is weight that passes through the line, by the place in the frame. */
+export const Speak: React.FC<{f: number; at: number; out?: number; text: string; x: number; y: number; face: Face; fill?: string; rate?: number; extra?: (x: number) => number}> = ({f, at, out = 1e6, text, x, y, face, fill = C.ink, rate = 0.55, extra}) => {
   const xs = useLetters(text, face);
-  if (!xs || f < at - 1) return null;
-  const words = text.split(' ');
-  let i = 0;
+  if (!xs || f < at - 1 || f > out + text.length * 0.12 + 9) return null;
   return (
     <g>
-      {words.map((w, n) => {
-        const from = i;
-        i += w.length + 1;
-        const t = at + from * rate;
-        const p = ramp(f, t, t + 9, ease.out);
-        const gone = ramp(f, out + n * 0.2, out + n * 0.2 + 6, ease.in);
-        const k = p * (1 - gone);
-        return k <= 0.002 ? null : (
-          <text key={n} x={x + xs[from]} y={y} opacity={clamp01(k * 1.6)} style={{fontFamily: face.family ?? SAY, fontSize: face.size, fontWeight: lerp(300, face.weight ?? 500, k), letterSpacing: `${(face.track ?? -0.03) + 0.05 * (1 - p)}em`, fill, whiteSpace: 'pre'}}>
-            {w}
-          </text>
-        );
+      {[...text].map((c, i) => {
+        const mid = x + midOf(xs, i, face);
+        const t = at + 2 + i * rate;
+        const o = out + i * 0.12;
+        return <Letter key={i} c={c} mid={mid} y={y} face={face} fill={fill} open={ramp(f, t, t + 8, ease.out) * (1 - ramp(f, o, o + 6, ease.in))} dot={ramp(f, at - 1 + i * 0.12, at + 2 + i * 0.12) * (1 - ramp(f, o + 5, o + 8))} extra={extra?.(mid)} />;
       })}
     </g>
   );
@@ -118,6 +131,16 @@ export const railway = (pts: readonly P[], r = 70) => {
     return mixP(out[i - 1], out[i], (v - len[i - 1]) / (len[i] - len[i - 1] || 1));
   };
   return {d, total, walk};
+};
+
+/** A link between two round ends of different size, and the straight lines that touch both. */
+export const link = (a: P, b: P, ra: number, rb: number) => {
+  const d = Math.max(1e-3, Math.hypot(b[0] - a[0], b[1] - a[1]));
+  const way = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const lean = Math.acos(Math.max(-1, Math.min(1, (ra - rb) / d)));
+  const wide = lean > Math.PI / 2 ? 1 : 0;
+  const p = ([x, y]: P, r: number, t: number) => `${(x + r * Math.cos(t)).toFixed(2)} ${(y + r * Math.sin(t)).toFixed(2)}`;
+  return `M${p(a, ra, way + lean)}L${p(b, rb, way + lean)}A${rb} ${rb} 0 ${wide} 0 ${p(b, rb, way - lean)}L${p(a, ra, way - lean)}A${ra} ${ra} 0 ${1 - wide} 0 ${p(a, ra, way + lean)}Z`;
 };
 
 /** The play sign, its middle on x, y; corners softened. */

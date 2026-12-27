@@ -17,12 +17,12 @@ const E = T.all.events;
  * degrees a frame. */
 type Pic = {name: string; turns?: readonly [number, number]};
 const PICS: Pic[] = [
-  {name: 'engine', turns: [650, 3.6]}, {name: 'lens'}, {name: 'watch'}, {name: 'fan', turns: [640, 9]}, {name: 'stator'}, {name: 'stop'}, {name: 'hatch'}, {name: 'horn'},
-  {name: 'vault'}, {name: 'gauge'}, {name: 'ring'}, {name: 'brake'}, {name: 'disk'}, {name: 'stair', turns: [560, 1.6]}, {name: 'rear'}, {name: 'tunnel'},
+  {name: 'engine', turns: [650, 3.6]}, {name: 'lens', turns: [610, 1.5]}, {name: 'watch', turns: [250, -5]}, {name: 'fan', turns: [700, 9]}, {name: 'stator'}, {name: 'stop'}, {name: 'hatch', turns: [250, 7]}, {name: 'horn'},
+  {name: 'vault', turns: [455, -4]}, {name: 'gauge'}, {name: 'ring', turns: [694, 1.2]}, {name: 'brake'}, {name: 'disk'}, {name: 'stair', turns: [560, 1.6]}, {name: 'rear'}, {name: 'tunnel'},
 ];
-/** The first eight, a half beat each; light and dark, warm and cold by turns. */
-const FIRST = [0, 1, 2, 3, 6, 8, 12, 9];
-const FOURS = [[14, 10, 4, 5], [14, 11, 4, 5], [14, 11, 4, 13], [14, 11, 7, 13], [2, 11, 7, 13], [2, 1, 7, 13], [2, 1, 7, 0], [2, 1, 3, 0]];
+/** The first twelve: a half beat each, and from the fifth on twice as fast. Light and dark, warm and cold by turns, and nearly all of them turn. */
+const FIRST = [0, 1, 2, 3, 8, 10, 12, 6, 9, 13, 11, 7];
+const FOURS = [[14, 0, 4, 5], [14, 3, 4, 5], [14, 3, 4, 15], [14, 3, 10, 15], [1, 3, 10, 15], [1, 8, 10, 15], [1, 8, 10, 0], [1, 8, 5, 0]];
 const BAND = 256;
 const band = (f: number) => BAND * ramp(f, E.line - 4, E.line + 8, ease.inOut);
 export const SAYS = 'Whatever you built.';
@@ -37,7 +37,7 @@ const box = (i: number, f: number) => {
 };
 /** Which photograph a tile holds: one at a time changes, round the frame, and the neighbours are never the same. */
 const pick = (i: number, f: number) => {
-  if (f < E.four) return FIRST[Math.min(7, Math.floor(f / 8))];
+  if (f < E.four) return FIRST[E.flash.filter((t) => f >= t).length];
   if (f < E.sixteen) return FOURS[Math.floor((f - E.four) / 4)][i];
   // the four tiles of a slant hand their photographs round among themselves, one slant after the other
   const [c, r] = [i % 4, Math.floor(i / 4)];

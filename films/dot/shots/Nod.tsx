@@ -6,14 +6,14 @@ import {C, NOD} from '../theme';
 import {T} from '../timing';
 import {KNOB, PILL} from './monorail';
 
-// The switch goes over and the light is on. It is the first of three requests, then one of a wall of nine hundred, and the wall says the
-// product's name and does what it says.
+// The switch goes over and the light is on. It is the first of three requests, and every yes changes the whole room: the switch that has gone over grows until
+// it is the ground. Then it is one of a wall of nine hundred, and the wall says the product's name and does what it says.
 
 const E = T.nod.events;
 const ROWS = [
   {who: 'Priya', what: 'a new laptop', n: '$1,420', y: 440},
   {who: 'Omar', what: 'three days off', n: '9 – 11 March', y: 696},
-  {who: 'June', what: 'the Lisbon contract', n: '14 pages', y: 952},
+  {who: 'June', what: 'the Lisbon lease', n: '14 pages', y: 952},
 ];
 const SX = 1650;
 const [SW, SH] = [208, 108];
@@ -21,12 +21,20 @@ const KR = 40;
 export const OFF = '#FFE9F0';
 /** How fast the pink runs out of the last switch, in pixels a frame. */
 const FLOOD = 180;
-/** A row that has been approved: its switch pours the wine across the frame. */
-const BAND = 256;
-const poured = (f: number, i: number) => {
-  const t = i === 0 ? E.row + 12 : E.flips[i - 1] + 2;
-  return ramp(f, t - 1, t + 9, ease.inOut);
+/** When a switch has gone over it grows, in its own shape and colour, until the room is that colour: wine, pink, wine. */
+const YES = E.pours;
+const FULL = 9;
+const grown = (f: number, i: number) => {
+  const k = ramp(f, YES[i], YES[i] + FULL, ease.in);
+  const h = lerp(SH, 2300, k);
+  const w = lerp(SW, 5200, k);
+  return {k, x: SX - w / 2, y: ROWS[i].y - h / 2, w, h, r: h / 2};
 };
+/** The room by day and by night: its ground, what is written, and a switch that is off, its knob, one that is on, its knob. */
+const ROOMS = [
+  {ground: C.pink, ink: C.wine, off: '#FFE9F0', idle: '#F79DB8', on: C.wine, knob: C.pink},
+  {ground: C.wine, ink: C.pink, off: '#5A1B37', idle: '#96426A', on: C.pink, knob: C.wine},
+];
 
 // the wall: 41 by 23 switches, the middle one in the middle of the frame
 export const CELL = 48;
@@ -117,50 +125,60 @@ const Wall: React.FC<{f: number}> = ({f}) => {
   );
 };
 
+/** The three requests in one of the two lights. */
+const Asks: React.FC<{f: number; room: (typeof ROOMS)[number]}> = ({f, room}) => {
+  const small = ramp(f, E.row, E.row + 12, ease.inOut);
+  const first = {x: lerp(PILL.x, SX, small), y: lerp(PILL.y, ROWS[0].y, small), w: lerp(PILL.w + PILL.line, SW, small), h: lerp(PILL.h + PILL.line, SH, small)};
+  // a yes runs back through what was asked, letter by letter, away from the switch
+  const yes = (i: number) => (x: number) => 330 * swell(f, YES[i] - 2 + (SX - x) / 190, 2.4);
+  return (
+    <g>
+      <rect width={1920} height={1080} fill={room.ground} />
+      <Folder f={f} at={E.row - 6} out={E.many + 6} name="nod" x={154} y={104} fill={room.ink} />
+      <Speak f={f} at={E.row - 5} out={E.many + 6} text="And one for approvals." x={150} y={226} face={{family: NOD, size: 130}} fill={room.ink} rate={0.4} extra={(x) => YES.reduce((v, _, i) => v + 0.7 * yes(i)(x - 300), 0)} />
+      {ROWS.map((row, i) => {
+        const t = i === 0 ? -9 : E.flips[i - 1];
+        const on = ramp(f, t, t + 6, ease.inOut);
+        const here = f >= t - 2 && f < (i < 2 ? E.flips[i] - 9 : E.many - 11);
+        const come = i === 0 ? 1 : ramp(f, E.row + 5 + i * 3, E.row + 14 + i * 3, ease.out);
+        const {x, y, w, h} = i === 0 ? first : {x: SX, y: row.y, w: SW * come, h: SH * come};
+        const said = E.row + 2 + i * 2;
+        return (
+          <g key={row.who}>
+            <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} fill={mix(room.off, room.on, on)} />
+            {!here && <circle cx={x + lerp(-1, 1, on) * (w / 2 - h / 2)} cy={y} r={KR * come} fill={mix(room.idle, room.knob, on)} />}
+            <g opacity={lerp(0.55, 1, on)}>
+              <Speak f={f} at={said} text={row.who} x={150} y={row.y + 40} face={{family: NOD, size: 142}} fill={room.ink} extra={yes(i)} />
+              <Speak f={f} at={said + 2} text={row.what} x={590} y={row.y + 40} face={{family: NOD, size: 64, weight: 400, track: -0.01}} fill={room.ink} rate={0.4} extra={yes(i)} />
+              <Speak f={f} at={said + 4} text={row.n} x={1112} y={row.y + 40} face={{family: NOD, size: 64, weight: 400, track: -0.01}} fill={room.ink} rate={0.4} extra={yes(i)} />
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
 export const Nod: React.FC = () => {
   const f = useCurrentFrame();
-  const small = ramp(f, E.row, E.row + 12, ease.inOut);
   const lit = f >= E.light;
-  // the last switch goes over, and pink pours out of it over all three rows; the wall is on it
+  // the last switch goes over, and pink pours out of it over the whole room; the wall is on it
   const flood = (f - E.many + 11) * FLOOD;
-  const first = {x: lerp(PILL.x, SX, small), y: lerp(PILL.y, ROWS[0].y, small), w: lerp(PILL.w + PILL.line, SW, small), h: lerp(PILL.h + PILL.line, SH, small)};
+  // the light the room is in, and the next one growing over it
+  const done = YES.filter((t) => f >= t + FULL).length;
+  const next = done < YES.length && f > YES[done] ? grown(f, done) : null;
   return (
     <AbsoluteFill style={{background: lit ? C.pink : C.black}}>
       <Sheet>
         {!lit && <rect x={PILL.x - PILL.w / 2} y={PILL.y - PILL.h / 2} width={PILL.w} height={PILL.h} rx={PILL.h / 2} fill={C.black} stroke={C.white} strokeWidth={PILL.line} />}
         {lit && <g>
-          <Folder f={f} at={E.row - 6} out={E.many + 6} name="nod" x={154} y={104} fill={C.wine} />
-          <Speak f={f} at={E.row - 5} out={E.many + 6} text="And one for approvals." x={150} y={226} face={{family: NOD, size: 130}} fill={C.wine} rate={0.6} />
-          {f < E.many + 1 && ROWS.map((row, i) => {
-            const k = poured(f, i);
-            const tall = BAND * Math.min(1, k * 1.6);
-            const band = <rect x={lerp(SX, 0, k)} y={row.y - tall / 2} width={lerp(SX, 1920, k) - lerp(SX, 0, k) + 1} height={tall + 1} rx={60 * (1 - k)} fill={C.wine} />;
-            return k <= 0 ? null : <g key={row.who}><clipPath id={`nod-pour-${i}`}>{band}</clipPath>{band}</g>;
-          })}
-          {f < E.many + 1 && ROWS.map((row, i) => {
-            const t = i === 0 ? -9 : E.flips[i - 1];
-            const on = ramp(f, t, t + 6, ease.inOut);
-            const here = f >= t - 2 && f < (i < 2 ? E.flips[i] - 9 : E.many - 11);
-            const come = i === 0 ? 1 : ramp(f, E.row + 5 + i * 3, E.row + 14 + i * 3, ease.out);
-            const p = i === 0 ? first : {x: SX, y: row.y, w: SW * come, h: SH * come};
-            const {w, h} = p;
-            const said = E.row + 3 + i * 2;
-            const seen = lerp(0.5, 1, on);
-            const pour = poured(f, i);
-            return (
-              <g key={row.who}>
-                <rect x={p.x - w / 2} y={p.y - h / 2} width={w} height={h} rx={h / 2} fill={mix(mix(OFF, C.wine, on), '#7C1F47', pour)} />
-                {!here && <circle cx={p.x + lerp(-1, 1, on) * (w / 2 - h / 2)} cy={p.y} r={KR * come} fill={on > 0.5 ? C.pink : '#F79DB8'} />}
-                {/* the words are wine, and pink as far as the wine has come */}
-                {[C.wine, C.pink].map((ink, j) => (j === 1 && pour <= 0 ? null : (
-                <g key={ink} opacity={j ? 1 : seen} clipPath={j ? `url(#nod-pour-${i})` : undefined}>
-                  <Speak f={f} at={said} text={row.who} x={150} y={row.y + 40} face={{family: NOD, size: 142}} fill={ink} />
-                  <Speak f={f} at={said + 3} text={row.what} x={590} y={row.y + 40} face={{family: NOD, size: 64, weight: 400, track: -0.01}} fill={ink} />
-                  <Speak f={f} at={said + 6} text={row.n} x={1150} y={row.y + 40} face={{family: NOD, size: 64, weight: 400, track: -0.01}} fill={ink} />
-                </g>)))}
-              </g>
-            );
-          })}
+          {f < E.many + 1 && <Asks f={f} room={ROOMS[done % 2]} />}
+          {next && (
+            <g clipPath="url(#nod-yes)">
+              <clipPath id="nod-yes"><rect x={next.x} y={next.y} width={next.w} height={next.h} rx={next.r} /></clipPath>
+              <Asks f={f} room={ROOMS[(done + 1) % 2]} />
+            </g>
+          )}
           {flood > 0 && <circle cx={SX} cy={ROWS[2].y} r={flood} fill={C.pink} />}
           {flood > 0 && <Wall f={f} />}
           <Speak f={f} at={E.word + 4} out={E.alone - 3} text="Approvals, in one tap." x={960 - 17.4 * CELL} y={1010} face={{family: NOD, size: 84, track: -0.02}} fill={C.wine} rate={0.4} />
