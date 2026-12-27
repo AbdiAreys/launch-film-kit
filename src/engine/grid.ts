@@ -16,11 +16,12 @@ export type Grid = {
   at: (b: number, beats?: number) => number;
 };
 
-/** A film's grid. The beat must be a whole number of frames at 30 fps: 90 BPM = 20, 100 = 18, 112.5 = 16, 120 = 15, 150 = 12. */
+/** A film's grid. The beat must be a whole number of frames at 30 fps: 90 BPM = 20, 100 = 18, 112.5 = 16, 120 = 15, 1800 / 14 (128.57) = 14, 150 = 12. */
 export const makeGrid = (bpm: number, bars: number): Grid => {
-  const beat = (FPS * 60) / bpm;
-  if (!Number.isInteger(beat)) {
-    throw new Error(`${bpm} BPM gives a beat of ${beat.toFixed(2)} frames at ${FPS} fps. Pick one with a whole beat: 90, 100, 112.5, 120 or 150.`);
+  const frames = (FPS * 60) / bpm;
+  const beat = Math.round(frames);
+  if (Math.abs(frames - beat) > 1e-6) {
+    throw new Error(`${bpm} BPM gives a beat of ${frames.toFixed(2)} frames at ${FPS} fps. Pick one with a whole beat: 90, 100, 112.5, 120, 1800 / 14 or 150.`);
   }
   const bar = beat * 4;
   return {bpm, bars, beat, bar, total: bar * bars, seconds: (bar * bars) / FPS, at: (b, beats = 0) => (b - 1) * bar + beats * beat};

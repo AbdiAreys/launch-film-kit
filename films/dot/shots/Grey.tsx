@@ -146,12 +146,12 @@ export const Grey: React.FC = () => {
           const [dx, dy] = dragged(Math.min(f, E.drag + i * STEP));
           return <g key={i} transform={`translate(${dx} ${dy})`}><Screen f={f} s={GREY} live={false} /></g>;
         })}
-        <Speak f={f} at={E.drag - 2} out={E.slide + 6} text="Nobody falls for a screenshot." x={420} y={948} face={{size: 78}} fill={C.white} />
+        <Speak f={f} at={E.drag - 2} out={E.slide + 6} text="Nobody likes screenshots." x={420} y={948} face={{size: 78}} fill={C.white} />
         {f > E.slide - 3 && (
           <g clipPath="url(#grey-front)">
             <rect x={-10} y={-10} width={W + 20} height={H + 20} fill={C.cobalt} />
             <Screen f={f} s={LIVE} live />
-            <Speak f={f} at={E.says} out={E.fold - 6} text="So your agent rebuilds it, in parts that move." x={TRACK.x0 - 20} y={968} face={{family: ELBOW, size: 104, track: 0}} fill={C.white} rate={0.26} />
+            <Speak f={f} at={E.says} out={E.fold - 6} text="So we rebuild the UI." x={TRACK.x0 - 20} y={984} face={{family: ELBOW, size: 136, track: 0}} fill={C.white} />
             <Parts f={f} />
           </g>
         )}

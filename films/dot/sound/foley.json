@@ -62,6 +62,40 @@
     }
    ]
   },
+  "hop": {
+   "variants": 1,
+   "layers": [
+    {
+     "make": "felt",
+     "note": "B",
+     "size": 0.8
+    },
+    {
+     "make": "click",
+     "low": 1800,
+     "high": 7000,
+     "rise": 0.0005,
+     "fall": 0.008,
+     "gain": -14
+    },
+    {
+     "make": "wind",
+     "seconds": 0.24,
+     "low": 320,
+     "high": 2600,
+     "peak": 0.5,
+     "gain": -8,
+     "delay": 0.1
+    },
+    {
+     "make": "felt",
+     "note": "F#",
+     "size": 0.6,
+     "delay": 0.333,
+     "gain": -2
+    }
+   ]
+  },
   "hinge": {
    "variants": 1,
    "layers": [

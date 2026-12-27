@@ -3,7 +3,7 @@
 **Product.** launch-film-kit: a free, open-source folder that an AI coding agent works in to make a launch film.
 **Viewer.** Somebody who builds for developers, for robotics or for companies, and has something to launch.
 **What they should think.** "My screen could do that."
-**What they should feel.** That the two years they put in deserve one good day.
+**What they should feel.** That the night they put in deserves one good day.
 **Claims allowed.** Your AI agent makes the film. It rebuilds your screens in code, finds the story, writes the music and changes what you ask it to.
 Free and open source. The address.
 
@@ -14,7 +14,8 @@ Free and open source. The address.
 ## What the film shows
 
 A sentence somebody typed, the files their agent reads, a dead screenshot, the control panel of a robot arm, the arm itself, a deploy running round
-its railway, a wall of switches, five words cut on the beat and each made of the place it stands in, a keyboard, two years of days, sixteen parts of sixteen products at
+its railway, a wall of switches, five words on the beat, of which two do what they say (motion is a path with its keys, design is a frame that is pulled to size), a keyboard, one
+night of work, sixteen parts of sixteen products at
 once, a play button.
 None of these products exist. No real brand is shown.
 
@@ -41,4 +42,5 @@ every name it passes: the o of elbow and of nod, the dot on the i of monorail, w
 ## Who chose
 
 The subject is the owner's. The idea, the look and everything after it were chosen by the agent overnight, on 26 December 2026, with the owner's leave to
-finish without them. They have not approved any of it yet.
+finish without them. Three things are the owner's own, from the evening of 26 December: "nobody likes screenshots, so we rebuild the ui", a part about
+motion design, and no line about two years, because nobody builds that slowly any more. They have not approved the whole yet.

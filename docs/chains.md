@@ -11,7 +11,7 @@ however well each picture is made. So the idea is written as a chain, and the jo
    a play button. Six wedges are a lid. The inside of a can is black, and so is a night.
 3. **Write ten chains, one line each:** "A becomes B becomes C, becomes the mark". Write the best three out with the
    frame in the middle of each change described: that frame has to be a picture worth stopping on.
-4. **Make one link quiet.** About two thirds in, the rush stops and the film says what this is to a person: the two years somebody put in, the message that finally went out. A few words, small, and one
+4. **Make one link quiet.** About two thirds in, the rush stops and the film says what this is to a person: the night somebody put in, the message that finally went out. A few words, small, and one
    thing still moving. It is a link like the others: it comes out of the thing before it, and the biggest change in the film comes out of it.
 5. **Read it to somebody who has not seen the product.** They can say each link back, and why it follows. A link they
    forget is a cut in disguise.

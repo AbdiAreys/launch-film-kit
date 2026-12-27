@@ -1,9 +1,13 @@
 import {makeGrid, type ShotTiming, type Timing} from '../../src/engine/grid.ts';
 
-// 112.5 BPM: a beat is 16 frames at 30 fps, a sixteenth is 4. Shots tile the film; events count from the start of their shot.
-export const GRID = makeGrid(112.5, 22);
-const at = GRID.at;
-const B = GRID.beat;
+// Two clocks. The shots were drawn at 112.5 BPM, a beat of 16 frames and a sixteenth of 4, and they still read that clock: T is in drawn frames.
+// The music is techno, a beat of 14 frames (128.57 BPM), so the whole film plays 8/7 as fast (Film.tsx) and TIMING is what plays: the sound and the checks read it.
+// Shots tile the film; events count from the start of their shot.
+const DRAWN = makeGrid(112.5, 22);
+export const GRID = makeGrid(1800 / 14, 22);
+export const SPEED = DRAWN.beat / GRID.beat;
+const at = DRAWN.at;
+const B = DRAWN.beat;
 
 export const T = {
   ask: {
@@ -31,7 +35,7 @@ export const T = {
     // a word on each hit; then the run is run.json, note by note: the dot is on each key when it sounds
     events: {play: 0, beats: [16, 28, 40, 52], swell: 64, run: [64, 76, 88, 96, 104, 108, 112, 116], stop: 120},
   },
-  // a hard cut on the last hit: the keyboard is gone with the music, and only the dot is left, the last of two years of days
+  // a hard cut on the last hit: the keyboard is gone with the music, and only the dot is left, the last minute of a night
   days: {
     from: at(14), to: at(17), join: {how: 'carry', what: 'the dot stays where the last note left it, and everything round it is gone'},
     events: {fall: 0, count: 8, named: [10, 28, 54, 68, 100], says: 18, last: 112, give: 124, dawn: 137},
@@ -48,4 +52,16 @@ export const T = {
 } as const satisfies Record<string, ShotTiming>;
 
 export type ShotId = keyof typeof T;
-export const TIMING: Timing = {grid: GRID, shots: T};
+const shots = Object.entries<ShotTiming>(T);
+const played = (from: number, x: number) => Math.round((from + x) / SPEED) - Math.round(from / SPEED);
+/** The shots as they were drawn, for the edit; Film.tsx runs it at SPEED. */
+export const AS_DRAWN: Timing = {grid: DRAWN, shots: T};
+export const TIMING: Timing = {
+  grid: GRID,
+  shots: Object.fromEntries(shots.map(([id, s]) => [id, {
+    ...s,
+    from: Math.round(s.from / SPEED),
+    to: Math.round(s.to / SPEED),
+    events: Object.fromEntries(Object.entries(s.events).map(([name, v]) => [name, typeof v === 'number' ? played(s.from, v) : v.map((x) => played(s.from, x))])),
+  }])),
+};

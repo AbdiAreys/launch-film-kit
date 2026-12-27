@@ -47,8 +47,8 @@ const DROP = 1;
 /** From this row down the wall makes room for a line of words. */
 const CLEAR = 19;
 
-export const ring = (u: number, v: number, x: number, R: number, w: number) => Math.abs(Math.hypot(u - x, v) - (R - w / 2)) - w / 2;
-export const bar = (u: number, v: number, a: number, b: number, top: number, end: number) => Math.max(a - u, u - b, top - v, v - end);
+const ring = (u: number, v: number, x: number, R: number, w: number) => Math.abs(Math.hypot(u - x, v) - (R - w / 2)) - w / 2;
+const bar = (u: number, v: number, a: number, b: number, top: number, end: number) => Math.max(a - u, u - b, top - v, v - end);
 /** How far a cell is from the word, in cells: less than nothing inside it. u and v are cells from the middle of the o. */
 const off = (u: number, v: number) => {
   const [R, w] = [5.4, 2.7];
