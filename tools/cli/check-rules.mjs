@@ -164,6 +164,55 @@ export const musicFindings = (score, briefText = '') => {
   return found.length ? [f('warn', `The brief asks for dark techno and the score plays ${found.join(', ')}: that is cheerful music. Take them out, or write what the owner asked for after "**Music:**" in brief.md (docs/craft-sound.md, "Which music").`)] : [];
 };
 
+/** Something that shakes. A sine of the frame number that swings faster than once in eight frames is a tremble: the cheapest way to say danger, or to keep a still
+ * thing busy (docs/level.md, "Finesse"). Two kinds are left alone: a ring that dies away (Math.exp or pluck on the same line), and one with its cause
+ * written beside it or on the line above: `// shakes: the drum under it`. */
+const SHAKE = /Math\.(?:sin|cos)\(\s*\(*\s*(?:f|frame)\b(?:\s*[-+]\s*[\w.]+\s*\))?\s*([*/])\s*(\d*\.?\d+)(?!\s*\*\s*Math\.PI|[\w.])/g;
+export const shakeFindings = (sources) => {
+  const out = [];
+  for (const [file, raw] of Object.entries(sources ?? {})) {
+    const lines = String(raw ?? '').split(/\r?\n/);
+    const said = (line) => /(?:\/\/|\*).*\bshakes:\s*\S{3,}/.test(line ?? '');
+    const hits = [];
+    lines.forEach((line, i) => {
+      const code = stripComments(line);
+      if (said(line) || said(lines[i - 1]) || /Math\.exp\(|\bpluck\(/.test(code)) return;
+      const fast = [...code.matchAll(SHAKE)].some(([, op, n]) => (op === '*' ? Number(n) : 1 / Number(n)) > (2 * Math.PI) / 8);
+      if (fast) hits.push(i + 1);
+    });
+    if (hits.length) out.push(f('error', `${file}:${hits.join(', ')} shakes something. Draw what does it and let the thing follow (lean, slide, tip, settle), or hold it still (docs/level.md#finesse). If the viewer sees what shakes it, say so on the line above: "// shakes: the drum under it".`));
+  }
+  return out;
+};
+
+/** Whether a .webp or .png has see-through parts, from its first bytes. */
+export const seeThrough = (b) => {
+  const at = (i, s) => b.length > i + s.length && String.fromCharCode(...b.subarray(i, i + s.length)) === s;
+  if (at(8, 'WEBPVP8X')) return (b[20] & 0x10) !== 0;
+  if (at(8, 'WEBPVP8L')) return (b[24] & 0x10) !== 0;
+  if (at(1, 'PNG')) return b[25] === 4 || b[25] === 6;
+  return false;
+};
+
+/** A cut-out laid over a photograph of somewhere else: a sticker (docs/06-photos.md). `cutouts` holds the names of the film's see-through photos, `credits` where each
+ * photo came from: a cut-out of the very photograph it lies on is a layer of it and is fine. So is one whose shot uses <Stand>, or says how it stands:
+ * `// stands: its shadow and light are in Bench.tsx`. */
+export const pastedFindings = (sources, photos = {}, cutouts = new Set(), credits = {}) => {
+  const from = (n) => credits?.[n]?.photo_url;
+  const out = [];
+  for (const [file, raw] of Object.entries(sources ?? {})) {
+    if (/(?:\/\/|\*).*\bstands:\s*\S{3,}/.test(String(raw))) continue;
+    const text = stripComments(String(raw)).replace(/<Stand\b[^>]*?\bphoto=\{photo\([^)]*\)\}/g, ' ');
+    const drawn = new Set([...referencedAssets([text]).photos, ...[...text.matchAll(/photos\/([\w-]+)\.(?:webp|png|jpe?g)/g)].map((m) => m[1])].filter((n) => photos[n]));
+    const whole = [...drawn].filter((n) => !cutouts.has(n));
+    for (const n of [...drawn].filter((x) => cutouts.has(x))) {
+      const under = whole.find((w) => !from(n) || from(w) !== from(n));
+      if (under && !whole.some((w) => from(n) && from(w) === from(n))) out.push(f('error', `${file} lays the cut-out "${n}" over the photograph "${under}", with a light of its own and no shadow. Find a photograph that has the thing in it, or draw it with <Stand> from src/engine/Stand.tsx (docs/06-photos.md#a-thing-in-a-photograph-of-somewhere-else).`));
+    }
+  }
+  return out;
+};
+
 /** The music bus on its own (out/<film>/sound/music-only.wav): `levels` is its momentary loudness every 100 ms from the
  * start, `lufs` its integrated loudness. Launch films have music or a real sound from the first frame and hold back the
  * bass, not the whole score. A film that opens on silence with a few effects over it reads as unfinished. A silence on

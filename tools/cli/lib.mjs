@@ -137,7 +137,13 @@ export const forward = (script, args) => {
 /** The Remotion CLI entry, so the studio starts with this repo's own copy and no shell. */
 export const remotionCli = () => path.join(ROOT, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
 
-export const depsInstalled = () => fs.existsSync(path.join(ROOT, 'node_modules', '@remotion', 'renderer', 'package.json'));
+/** Node looks for packages in every folder above too, so a git worktree inside the repo uses the ones of the repo. */
+export const depsInstalled = (from = ROOT) => {
+  for (let d = path.resolve(from); ; d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, 'node_modules', '@remotion', 'renderer', 'package.json'))) return true;
+    if (d === path.dirname(d)) return false;
+  }
+};
 export const needDeps = () => {
   if (!depsInstalled()) die('The packages are not installed. Run: npm ci');
 };

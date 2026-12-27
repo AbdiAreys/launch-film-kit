@@ -5,7 +5,7 @@ import {parseTime} from '../study/lib.mjs';
 export const LINES = ['idea', 'product', 'flow', 'motion', 'pace', 'native', 'look', 'sound', 'feeling', 'surprise'];
 
 export const KINDS = {
-  picture: ['covered', 'cut-off', 'unreadable', 'misspelt', 'frozen', 'flash', 'jump', 'broken', 'untrue'],
+  picture: ['covered', 'cut-off', 'unreadable', 'misspelt', 'frozen', 'flash', 'jump', 'shaking', 'pasted', 'broken', 'untrue'],
   sound: ['sound-missing', 'sound-wrong', 'sound-late', 'sound-loud'],
   standard: LINES,
 };

@@ -21,8 +21,9 @@ Damage counts however short it is, and whether or not it could be meant. Say wha
 ## Kinds
 
 `covered` something lies over the picture or the words. `cut-off` words or a thing run out of the frame or out of their box. `unreadable` too small, too faint or gone too soon. `misspelt`. `frozen`
-the picture stops in the middle of something. `flash` there for an instant, and does not belong. `jump` the picture skips, or a thing turns up or goes with nothing carrying it. `broken` a thing is missing a
-piece, doubled, torn, or has the wrong edge, shadow or layer. `untrue` two things on screen contradict each other.
+the picture stops in the middle of something. `flash` there for an instant, and does not belong. `jump` the picture skips, or a thing turns up or goes with nothing carrying it. `shaking` a thing trembles, jitters
+or wobbles, and nothing you can see makes it. `pasted` a thing
+lies on the picture instead of standing in it: a light of its own, a clean edge all round, no shadow where it touches. `broken` a thing is missing a piece, doubled, torn, or has the wrong edge, shadow or layer. `untrue` two things on screen contradict each other.
 
 Severity: `must` when a stranger would notice it, even without knowing what it was. `should` when only somebody who looks closely would.
 

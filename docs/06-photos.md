@@ -74,6 +74,18 @@ clothing. One street photo in the first film had six ([lessons](lessons.md#photo
 
 A cut-out removes background marks along with the background, which is one reason to cut things out.
 
+## A thing in a photograph of somewhere else
+
+It has to look as if it was there when the picture was taken. In this order:
+
+1. **Find a photograph that already has the thing in it.** The box on the shelf, the arm at its bench. Nothing beats it, and light, words and a cursor can still move over it.
+2. **Or give it the whole frame,** on a plain ground with its own shadow.
+3. **Or stand it in the other photograph with `Stand`** ([parts](parts.md#a-thing-that-stands-in-a-photograph)), never with a bare `<Photo>` on top. Choose the two together: the same height of the camera, the same lens, light from the same
+   side. No filter mends a box seen from above in a room seen from the floor.
+
+Then look at one still, small and in grey. If your eye goes to the edge of the thing, or it is brighter than anything the lamp in that room could make it, it is still a sticker. `npm run check` stops a shot that draws a cut-out over a
+photograph without `Stand`. A cut-out of that same photograph, put back where it was so that something can pass behind it, is fine. When the film's own code does the job, say how on the line above: `// stands: its shadow and light are in Bench.tsx`.
+
 ## Styling photos for the film
 
 - **Black and white cut-outs on a ground,** with a brand-colour graphic shape or fill behind or in the garments. A

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, plainRenderFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -193,6 +193,57 @@ test('rendered 3D: the starter and the example film are textured', () => {
     assert.ok(Object.values(scripts).some((s) => /\bargs\(/.test(s)));
     assert.deepEqual(plainRenderFindings(scripts), [], d);
   }
+});
+
+test('finesse: a thing that shakes with no cause written down is an error', () => {
+  const at = (source) => shakeFindings({'films/x/shots/Box.tsx': source});
+  const box = 'const shakeX = amp * (0.6 * Math.sin(f * 1.9) + 0.4 * Math.sin(f * 3.1 + 0.8));';
+  const [found] = at(`const a = 1;\n${box}`);
+  assert.equal(found.level, 'error');
+  assert.match(found.msg, /Box\.tsx:2 shakes something/);
+  assert.equal(at('const y = 3 * Math.cos((f - E.warn) * 2.7 + 1);').length, 1);
+  assert.equal(at('const y = 3 * Math.sin(f / 0.8);').length, 1);
+  // its cause is written down, it dies away, or it is slow enough to be a sway
+  assert.deepEqual(at(`// shakes: the motor under it\n${box}`), []);
+  assert.deepEqual(at(`${box} // shakes: the motor under it`), []);
+  assert.deepEqual(at('const ring = 0.2 * Math.exp(-(f - E.loud) / 6) * Math.sin((f - E.loud) * 1.9 + i);'), []);
+  assert.deepEqual(at('const y = H / 2 + Math.sin(f / 9) * 12;'), []);
+  assert.deepEqual(at(`// ${box}`), []);
+  assert.equal(at(`// shakes:\n${box}`).length, 1);
+});
+
+test('finesse: the example films and the starter shake nothing without a cause', () => {
+  for (const d of ['films/press', 'films/hourfold', 'templates/film']) {
+    const names = fs.readdirSync(new URL(`../${d}/`, import.meta.url), {recursive: true}).map(String).filter((n) => /\.tsx?$/.test(n));
+    assert.ok(names.length > 3, d);
+    assert.deepEqual(shakeFindings(Object.fromEntries(names.map((n) => [n, fs.readFileSync(new URL(`../${d}/${n.replaceAll('\\', '/')}`, import.meta.url), 'utf8')]))), [], d);
+  }
+});
+
+test('native: a cut-out laid over a photograph of somewhere else is an error', () => {
+  const photos = {box: {file: 'x/photos/box.webp'}, bay: {file: 'x/photos/bay.jpg'}, peak: {file: 'x/photos/peak.jpg'}, 'peak-cut': {file: 'x/photos/peak-cut.webp'}};
+  const credits = {box: {photo_url: 'u/1'}, bay: {photo_url: 'u/2'}, peak: {photo_url: 'u/3'}, 'peak-cut': {photo_url: 'u/3'}};
+  const at = (source) => pastedFindings({'films/x/shots/Bay.tsx': source}, photos, new Set(['box', 'peak-cut']), credits);
+  const bare = '<Photo name="bay" w={9} h={9} />\n<Photo\n  name="box"\n  w={9} />';
+  assert.equal(at(bare).length, 1);
+  assert.equal(at(bare)[0].level, 'error');
+  assert.match(at(bare)[0].msg, /"box" over the photograph "bay"/);
+  assert.equal(at("<Img src={staticFile('x/photos/bay.jpg')} /><Img src={staticFile('x/photos/box.webp')} />").length, 1);
+  assert.deepEqual(at('<Photo name="bay" w={9} h={9} /><Stand photo={photo(\'box\')} x={1} floor={2} w={3} />'), []);
+  assert.deepEqual(at(`// stands: its shadow and light are in Bench.tsx\n${bare}`), []);
+  assert.deepEqual(at('<Photo name="box" w={9} h={9} />'), [], 'alone on a plain ground');
+  assert.deepEqual(at('<Photo name="peak" /><Photo name="peak-cut" />'), [], 'a layer of the same photograph');
+});
+
+test('native: which pictures have see-through parts', () => {
+  const webp = (kind, i, v) => { const b = Buffer.alloc(40); b.write('RIFF', 0); b.write(`WEBP${kind}`, 8); b[i] = v; return b; };
+  assert.equal(seeThrough(webp('VP8X', 20, 0x10)), true);
+  assert.equal(seeThrough(webp('VP8X', 20, 0x20)), false);
+  assert.equal(seeThrough(webp('VP8 ', 20, 0x10)), false);
+  const png = Buffer.alloc(40); png.write('PNG', 1); png[25] = 6;
+  assert.equal(seeThrough(png), true);
+  png[25] = 2;
+  assert.equal(seeThrough(png), false);
 });
 
 test('music: a brief for dark techno and a score on cheerful instruments is a warning, and only then', () => {

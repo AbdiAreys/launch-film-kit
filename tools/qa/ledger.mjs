@@ -2,7 +2,7 @@
 import {areaOf} from './replies.mjs';
 
 const SEVERITY_RANK = {must: 0, should: 1};
-const BROKEN = ['covered', 'frozen', 'flash', 'cut-off', 'unreadable', 'misspelt', 'broken', 'untrue', 'sound-missing'];
+const BROKEN = ['covered', 'frozen', 'flash', 'cut-off', 'unreadable', 'misspelt', 'shaking', 'pasted', 'broken', 'untrue', 'sound-missing'];
 const clone = (x) => structuredClone(x);
 const asIds = (ids) => (Array.isArray(ids) ? ids : [ids]);
 

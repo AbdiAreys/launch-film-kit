@@ -71,4 +71,5 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
   a width.
 - Every photo, font, sample and 3D asset that is not yours gets a line: a film's in `films/<film>/credits.md`, the kit's own in `CREDITS.md`.
 - A new rule or check has to let `films/press` pass. Its owner approved that film, so if it fails, the rule is wrong (`tools/qa/verdicts.test.mjs`).
+- A check that fails is about the film, so change the film. Never add movement, words or a comment only to get past a check or a number, and never change a check while you make a film. If one is wrong, say so in your report.
 - No key in a file, a log or a commit. Paid steps show their cost with `--dry-run` and wait for a yes.

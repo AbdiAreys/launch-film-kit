@@ -107,6 +107,12 @@ const word = [...'films'].map((ch, i) => letterPath(FONT, ch, {x: parts[i].at + 
 
 Heavy letters, one short word, and a picture with strong colour that moves inside them. If the picture is grey the word is lost.
 
+## A thing that stands in a photograph
+
+`<Stand photo={photo('box')} x={960} floor={820} w={300} light={0.66} left="#5a4433" right="#e6e0ec" wet={0.8} />` puts a cut-out into another photograph: the light of that room on each side, darker towards the floor, a shadow with its own
+outline where it touches, and its reflection when the floor is wet. `lift` and `turn` raise and tip it, and the shadow and the reflection follow, so a thing that falls lands. Take the two colours from the wall and the floor beside it.
+[When to use it at all](06-photos.md#a-thing-in-a-photograph-of-somewhere-else).
+
 ## The film shows its own shots
 
 `<Live Shot={Outage} at={40 + f} w={592} />` is a whole shot, small, playing. When the product makes things, end on all of
@@ -120,6 +126,7 @@ after the last one, and add it to a size or a weight. The row is played instead 
 frames (`on` in `score.json`), so the notes are what the picture plucks.
 
 A small wave that never stops (`Math.sin` with a place in the row as its phase) keeps a word alive while it is being read.
+Slow is a second or more for each wave. Faster than that is a tremble, and a tremble needs [a cause that can be seen](level.md#finesse).
 
 ## An open shutter
 

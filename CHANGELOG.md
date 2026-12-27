@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Finesse](docs/level.md#finesse): what moves has a cause you can see, things are drawn whole and stand in their place, one thing is the picture. The pages that asked for constant small movement no longer do. `npm run check` stops a shot
+  that shakes something without saying what shakes it, and reviewers in `npm run qa` can report `shaking`.
+- [`Stand`](docs/parts.md#a-thing-that-stands-in-a-photograph) puts a cut-out into another photograph with the light, the shadow and the wet floor of that room. `npm run check` stops a shot that lays one on top without it, and reviewers can report `pasted`.
 - [Which music](docs/craft-sound.md#which-music). The owner is asked, and with no answer a film gets dark, hypnotic techno with a voice you can barely understand. The starter score was marimba and plucked strings, and is now a kick, a
   rolling bass, a drone and metal ticks. New films also get a `music-plan.json` in that sound, a section of a plan can have a `voice`, and `npm run check` warns when a brief asks for dark techno and the score plays cheerful instruments.
 - [Explain it first](docs/explain.md): what a film has to say, and how the picture says it. Every new brief begins with who asks, for what, what the product visibly does and what they have, and a table of the film's lines with what does

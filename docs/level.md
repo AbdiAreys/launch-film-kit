@@ -38,13 +38,28 @@ with this product, or what it does for them? A beautiful section that could adve
 
 Both looks are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 
-**Never add something to reach a number.** An extra message, row or card to fill a still moment is noise. Make what is there move with a
+**Never add something to reach a number.** An extra message, row or card to fill a still moment is noise, and so is a wobble. Make what is there move with a
 purpose, or shorten the hold. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
+
+## Finesse
+
+The difference between a film that somebody made by hand and a screen on which things move. Go through every shot with this list before you add anything to it.
+
+- **Whatever moves has a cause you can see, and moves like what it is.** A heavy box leans into the turn, slides, tips and settles. It never trembles. A shake, a jitter or a wobble that stands for danger, for power or for "still
+  alive" is the cheapest thing in motion design: draw what does it, the wheel that slips on the wet floor, and let the thing follow.
+- **Alive is not restless.** In a rest, what goes on is what the scene is doing: a counter still counts, a cursor is on its way, light crosses, one slow wave goes through a row. When nothing in it would move, let it be still, and make the
+  rest shorter.
+- **Draw the whole thing, or leave it out.** A box that rides on nothing, an arrow from nowhere, a robot that is only a label: the viewer asks what it is, and the story stops. Hide the words and ask somebody to name everything they see.
+- **It stands in its place.** The same light, lens and grain as the room, a tight dark shadow where it touches, its reflection when the floor is wet. A clean cut-out on a photograph is a sticker
+  ([how to do it](06-photos.md#a-thing-in-a-photograph-of-somewhere-else)).
+- **One thing is the picture.** It is large, and the rest serves it. Two panels full of small labels are a dashboard, however true each label is: keep the one number the story turns on, and make that the picture.
+- **Every move has a shape.** It gets ready, goes, arrives and settles, and what hangs on it follows a little later. When everything starts and stops together on one curve, it looks like a template.
+- **Stop on any frame and it is composed:** one clear shape, room that is meant, edges that line up, one accent. If you would not print it, the shot is not finished.
 
 ## Fast and still clear
 
 - **Fast is many changes, not short words.** A line that matters stays 1.2 s or more, and one that answers something 1.5 s. The picture changes round it.
-- **One thing leads at a time.** The rest keeps a small life of its own.
+- **One thing leads at a time.** The rest goes on with what it was doing, quietly ([finesse](#finesse)).
 - **Nothing covers the words,** at any frame: not the thing they are about, not an edge going past while they are being read.
 - **Vary the move.** Push, turn over, open, pour, grow, swap ([ways](chains.md#ways-one-thing-becomes-another)).
 - **Every boundary moves.** `npm run smooth` lists the frames where the picture jumps and the stretches where nothing moves. Fix them all. A wide front

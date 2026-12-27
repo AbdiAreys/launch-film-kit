@@ -122,7 +122,8 @@ and list those choices at the end. Spending money and publishing still need a ye
    plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
 5. **The frame holds and the parts move.** A camera move is a rare accent that goes somewhere and lands: never in and back out, no slow push, pull or drift. Fast moves are blurred. No kind of change more than twice in a film,
    unless it is the film's one rule.
-6. **A burst, then a rest, and the rest is alive.** The thing floats, sways, flickers or is weathered: nothing on screen is ever frozen.
+6. **A burst, then a rest, and the rest is alive:** something in the scene goes on. Nothing shakes, jitters or wobbles to fill the time, everything that moves has a cause you can see, and every thing is drawn whole
+   ([finesse](../../../docs/level.md#finesse)).
 7. **The look belongs to the product.** `brief.md` names it: [tech](../../../docs/tech.md) or colour, chosen from the product, never bright by habit. In both, many places,
    and one rule that holds them together from the first frame to the mark.
 

@@ -10,6 +10,8 @@ test('kinds, severities and areas', () => {
   assert.equal(areaOf('flash'), 'picture');
   assert.equal(areaOf('cut-off'), 'picture');
   assert.equal(areaOf('untrue'), 'picture');
+  assert.equal(areaOf('shaking'), 'picture');
+  assert.equal(areaOf('pasted'), 'picture');
   assert.equal(areaOf('surprise'), 'standard');
   assert.equal(areaOf('sound-late'), 'sound');
   assert.equal(areaOf('wobble'), null);

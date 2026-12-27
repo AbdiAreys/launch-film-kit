@@ -11,7 +11,7 @@ The curves are in `src/engine/motion.ts`.
 1. **Fast start, long soft stop, no bounce.** Type, windows and cameras never overshoot: we saw no headline bounce in 39 films. Keep overshoot to one small round object at the moment
    it is completed, at most 7%, gone in 5 frames.
 2. **The hardest hits have no easing.** A word jumps in size in one frame. What makes it land is the slow or still stretch before it.
-3. **A landing gets a rest, and the rest is alive.** The thing keeps its place while it is looked at, and it floats, sways or flickers there. Ten of the 22 films we timed stand completely still for over three seconds in total; on a phone those are the seconds in which people leave.
+3. **A landing gets a rest, and the rest is alive.** The thing keeps its place while it is looked at, and something in the scene goes on ([finesse](level.md#finesse)): never a shake or a wobble to fill it. Ten of the 22 films we timed stand completely still for over three seconds in total; on a phone those are the seconds in which people leave.
 
 ## Curves
 

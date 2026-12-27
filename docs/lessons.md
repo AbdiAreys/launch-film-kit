@@ -47,6 +47,11 @@ to anything.
 browser puts level text on whole pixels, so under a slow zoom each letter jumps to the next pixel at its own time. Measured:
 jumps of 0.84 px, and 0.08 px once the text was drawn under a very slight perspective. `type.tsx` now does that everywhere.
 
+**A box that shook.** An agent alone with this kit made a film about robots. A cardboard box stood on a wet floor and trembled by a pixel for six seconds, then by ten, with no robot under it. The owner stopped the film there: "whats this
+shaking box", and asked where the finesse was. The agent's plan had asked for "subtle realistic vibration", and nothing in the kit spoke against it. Four pages said that things float, sway and flicker and may never be frozen, and
+none said that a movement needs a cause. The box was also a clean cut-out laid on the photograph: "images should always look native to a frame". Rules: [finesse](level.md#finesse),
+a check that stops a fast wobble whose cause is not written beside it, [`Stand`](parts.md#a-thing-that-stands-in-a-photograph) and a check for cut-outs without it, and two words for reviewers, `shaking` and `pasted`.
+
 **A slow creep spoiled the quietest shot.** A film held one word and one chair for two seconds and grew them by 9% on the way.
 It was the only shot in it the owner disliked: never again. In the same film a cut from a row of chairs to one of them close
 up was asked to be a move. Rules: no slow push, pull or drift of the frame, ever. When the camera comes closer to the same thing, it goes there, in 12
