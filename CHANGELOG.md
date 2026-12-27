@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Plates](docs/plates.md): old engravings, charts and prints, taken apart and moved by the product. `npm run photos -- art` finds them in two open collections without a key, `Plate` cuts one into rings that turn, and prints it in the product's ink.
+  A face that was drawn before photography no longer stops `npm run check`.
+- [Show what goes wrong on the thing itself](docs/explain.md#show-what-goes-wrong-on-the-thing-itself), not on a coupon, a ticket or a red cross.
 - [Taste](docs/level.md#taste): the word and the thing are one picture, no layout comes back, everything on screen has a job. Reviewers grade it under `look`.
 - [Finesse](docs/level.md#finesse): what moves has a cause you can see, things are drawn whole and stand in their place, one thing is the picture. The pages that asked for constant small movement no longer do. `npm run check` stops a shot
   that shakes something without saying what shakes it, and reviewers in `npm run qa` can report `shaking`.

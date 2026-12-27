@@ -30,6 +30,20 @@ Then the table in `brief.md`: each line of words, and beside it what happens in 
 
 Cover the left column and give the right one to a fresh agent. It must be able to say what the product does. A line that nothing does is cut, or its picture is changed.
 
+### Show what goes wrong on the thing itself
+
+A fault is easy to act out with a prop: a coupon that is taken off twice, a ticket marked FAILED, a red cross, a receipt with the wrong sum. The viewer then has a second story to follow, and it is a small and dull one. Let the thing that is
+already on screen take the shape of the fault, and let the repair undo that shape, in one unbroken picture:
+
+| The fault | Acted out with a prop | Shown on the thing |
+| --- | --- | --- |
+| It ran twice | A coupon lands, and lands again | The one shape in the middle becomes two. The line is changed, and the two close into one |
+| It is out of order | Numbered cards in a queue | The rings of the thing no longer meet. They turn until the line across them is whole |
+| Something is missing | An empty box with a question mark | There is a hole in it, and the next thing comes through the hole |
+| It is too slow | A clock, a spinner | It turns heavily. Then the weight is gone |
+
+The words name it once, small, on the product's own control: "ran twice", then "ran once".
+
 ## 3. The order that works
 
 1. **They ask,** in the first two seconds, in plain words.

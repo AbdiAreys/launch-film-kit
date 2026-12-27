@@ -1,6 +1,7 @@
 # Photos: the material every film is made of
 
 Anything real on screen is a real photograph, found online and credited: a sky, a circuit board, a desk at 2 am, a row of servers, a street at night. Nothing is simulated in code, and nothing is generated. Unsplash and local background removal cost nothing.
+Engravings, charts and old prints are found with `photos -- art`: [plates](plates.md).
 
 Hourfold is the proof. It is a scheduling app, which has nothing to look at, and the film is the sky at each of the 24 hours, cut from 22 photographs, graded until they made one day. That gathering took longer than any shot, and it is why the film works.
 
@@ -22,7 +23,7 @@ in an advertisement or to say the words you put beside them. So the tools refuse
 - `check` fails a film with a face in `public/<id>/photos/`.
 
 The search runs on your computer and looks for faces, not people: a hand on a keyboard passes, a stranger's face does not. It misses some, such as a head turned away or tiny
-in the distance. Choose photos with nobody to recognise in them.
+in the distance. Choose photos with nobody to recognise in them. A face that was drawn before there were cameras passes, when the credit has the year.
 
 You do not need them. A person is there when their things are: the message they sent, a cursor with their name on it, the laptop still open at 2 am, the cup beside it.
 

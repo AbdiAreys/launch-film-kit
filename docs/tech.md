@@ -15,7 +15,7 @@ like a snack. Everything else in [the level](level.md) still holds: moving on fr
 3. **The real screen, filmed like an object.** So close that letters are as tall as a hand, at an angle, sharp where something happens and falling into the dark at the edges
    ([`Filmed`](../src/engine/tech.tsx)). The frame holds, and the thing in it acts: a control is dragged, a line is written, a part comes loose and becomes the next picture. One action at a time. Never the whole window, flat, in the middle.
 4. **Real objects on black.** A wafer, a lens, a connector, a cooling fan, a satellite dish: macro photographs with one hard light. Ask for the thing: "silicon wafer macro", "fiber optic
-   cable dark", "server rack blue light". They are the texture this look is otherwise short of.
+   cable dark", "server rack blue light". They are the texture this look is otherwise short of. When the product has no object at all, [old plates](plates.md) do the same work.
 5. **Small, exact type.** One neutral sans or one mono with a character of its own ([the skill](../.agents/skills/set-film-type/SKILL.md)), two sizes, medium weight, set on a grid you can feel. The big moment is one
    line across the whole frame. A phone still has to read it: [the smallest sizes](craft-motion.md#type).
 6. **One material that everything is made of.** Lamps, pixels, a line, a grid of cells. Words, pictures and numbers all turn into each other through it, and that is the film's rule

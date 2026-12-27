@@ -24,7 +24,7 @@ For a film, six files before the first frame, about 45 KB in all. Everything els
 2. [Explain it first](docs/explain.md): what the film has to say, and how a picture says it. Nothing is designed before this.
 3. [The level](docs/level.md): what a finished film does, second by second and in numbers.
 4. [Chains](docs/chains.md): the idea, and how one thing becomes the next.
-5. The look: [tech](docs/tech.md) for software, AI and hardware, or [worlds](docs/worlds.md) for the colour look.
+5. The look: [tech](docs/tech.md) for software, AI and hardware, or [worlds](docs/worlds.md) for the colour look. With nothing to photograph, [plates](docs/plates.md): old pictures, taken apart.
 6. [Parts](docs/parts.md): the moves that are ready as code.
 
 Before you show a film to anybody: [the standard](docs/standard.md) it is graded on, and [the round](docs/08-review-loop.md) that grades it.

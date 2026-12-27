@@ -146,6 +146,12 @@ cannot crop out. Never alter a person. A retouch once left a notch that showed o
 words on the left and an object on the right, and the third was full of small technical labels. The film they approved is louder than any of them, but its words and its things are one picture, and no layout returns. Rule: [Taste](level.md#taste), with one frame of each shot side by
 side before a cut is shown.
 
+**The made-up room lost the viewer in the fourth second.** A film opened on real old prints, and its owner called that part the best yet. Then came a room, a desk and a notebook from an image model, and "u lost the visual taste right after". With
+real plates to the end the same story kept them. Rule: one kind of picture from the first frame to the last, and nothing generated in between ([plates](plates.md)).
+
+**A coupon told the story.** Two films explained a double charge with a printed coupon that came back twice. The owner liked the design and wanted the coupon gone. A prop is a second story. Rule:
+[show what goes wrong on the thing itself](explain.md#show-what-goes-wrong-on-the-thing-itself).
+
 ## 3D and the 4K master
 
 **Cards clipped, but only at 4K.** An overlap hid at 1080p. A larger gap then pushed cards out of focus. Rules: render

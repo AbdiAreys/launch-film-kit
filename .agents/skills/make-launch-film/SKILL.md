@@ -21,7 +21,7 @@ Before the first frame, six files: this one, [explain it first](../../../docs/ex
 | 1. One page | [Intake](../../../docs/01-intake.md). [Brand](../../../docs/brand.md) if there is only a name and a mark. Skill `study-launch-films` for the owner's references |
 | 2. Play, then chains | [Play first](#play-first). Skill `pitch-launch-film`, when the ideas are all ordinary |
 | 3. The proof | [Worlds](../../../docs/worlds.md) for the things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
-| 4. Building | [The product's screen in code](../../../docs/ui.md), [picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
+| 4. Building | [The product's screen in code](../../../docs/ui.md), [picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), [old plates](../../../docs/plates.md) when there is nothing to photograph, skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
 | 5. Fresh eyes | [The standard](../../../docs/standard.md), skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
 | A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |

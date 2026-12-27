@@ -24,6 +24,7 @@ from faces import faces
 RAW = os.environ.get("LF_RAW_DIR") or os.path.join(os.getcwd(), "photos", "raw")
 os.makedirs(RAW, exist_ok=True)
 UA = "photo-research-script/1.0"
+DRAWN_BEFORE = 1840  # photography is younger: a face in an older work was drawn (the same number is in faces.mjs)
 
 
 def key():
@@ -70,6 +71,10 @@ def fetch(url):
 PEOPLE = re.compile(r"\b(faces?|portraits?|selfies?|headshots?|wom[ae]n|m[ae]n|girls?|boys?|guys?|lad(y|ies)|child(ren)?|kids?|bab(y|ies)|person|people|crowds?)\b", re.I)
 
 
+def drawn(p):
+    return bool(p.get("year")) and p["year"] < DRAWN_BEFORE
+
+
 def words(p):
     return f"{p.get('alt_description') or ''} {p.get('description') or ''}"
 
@@ -103,7 +108,7 @@ def listing(slug):
     for i, p in enumerate(load(slug)):
         prem = "PREMIUM" if (p.get("premium") or p.get("plus")) else ""
         alt = (p.get("alt_description") or p.get("description") or "")[:70]
-        print(f"{i:2d} {p['id']} {p['width']}x{p['height']} likes={p.get('likes')} {prem} | {p['user']['name']} | {alt}")
+        print(f"{i:2d} {p['id']} {p['width']}x{p['height']} {p.get('year') or 'likes=' + str(p.get('likes'))} {prem} | {p['user']['name']} | {alt}")
 
 
 def sheet(slug, cols=6, start=0, count=60):
@@ -126,7 +131,7 @@ def sheet(slug, cols=6, start=0, count=60):
                 print("thumb fail", p["id"], e)
                 continue
         x, y = (n % cols) * tw, (n // cols) * th
-        if faces(thumb_path):
+        if not drawn(p) and faces(thumb_path):
             d.text((x + 12, y + th // 2 - 14), f"{i}: a face, not used", fill=(150, 150, 150), font=font)
             continue
         t = Image.open(thumb_path).convert("RGB")

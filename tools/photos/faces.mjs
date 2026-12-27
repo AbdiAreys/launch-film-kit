@@ -9,6 +9,10 @@ const WORDS = /\b(faces?|portraits?|selfies?|headshots?|wom[ae]n|m[ae]n|girls?|b
 /** The word in a search that asks for a person, or null. */
 export const personWord = (query) => query.match(WORDS)?.[0] ?? null;
 
+/** A face in a work older than photography was drawn, and is nobody's likeness taken without asking. The same number is in unsplash.py. */
+export const DRAWN_BEFORE = 1840;
+export const drawn = (credit) => Number.isInteger(credit?.year) && credit.year < DRAWN_BEFORE;
+
 export const NO_FACES = 'The kit does not use faces from online photos: the licence covers the picture, not the person. Search for the thing, the place, the screen or the desk.';
 
 /** Which of these photos show a face: {checked, hits: [{file, count}]}. Answers are kept in `cache` by the photo's contents. */

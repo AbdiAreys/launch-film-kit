@@ -1,16 +1,20 @@
-// npm run photos -- search|sheet|get|cut|bw|outline|credits ...: one entry over tools/photos/*.py, run through `uv` so there is
+// npm run photos -- search|art|sheet|get|cut|bw|outline|credits ...: one entry over tools/photos/*.py, run through `uv` so there is
 // no Python to set up. Raw downloads and cut-outs live in photos/raw/ (never committed); finished photos go to
 // public/<film>/photos/. No faces: a search for people is refused, and so is a photo that shows a face.
 import fs from 'node:fs';
 import path from 'node:path';
 import {creditsPage} from '../photos/credits.mjs';
-import {NO_FACES, facesIn, personWord} from '../photos/faces.mjs';
+import {NO_FACES, drawn, facesIn, personWord} from '../photos/faces.mjs';
 import {ROOT, cli, die, filmForAssets, readJson, rel, run, which} from './lib.mjs';
 
 const USAGE = `
 npm run photos -- <command> ...
 
   search <slug> <query...> [--orientation landscape|portrait|squarish]   search Unsplash, keep the results as <slug>
+  art <slug> <query...>                                                   old plates, prints, charts and diagrams that are public
+                                                                          domain or CC0, from Wikimedia Commons and the Cleveland
+                                                                          Museum of Art. No key. Then sheet and get, as with
+                                                                          search (docs/plates.md)
   sheet <slug> [columns] [start]                                          a contact sheet of the results, to look at
   get <slug> <index> <name>                                               download result <index> (with Unsplash's required
                                                                           download ping) to photos/raw/<name>_<id>.jpg and
@@ -33,9 +37,9 @@ npm run photos -- <command> ...
                                                                           photographers' details saved by get, and
                                                                           films/<film>/credits.md, to post with the film
 
-Needs uv (https://docs.astral.sh/uv/) and, for search/sheet/get, UNSPLASH_ACCESS_KEY (50 requests an hour on a free key).
+Needs uv (https://docs.astral.sh/uv/) and, for search and its get, UNSPLASH_ACCESS_KEY (50 requests an hour on a free key).
 No faces: a search for people is refused, a result with a face is a blank on the sheet, and get and bw refuse it. The licence of
-a stock photo covers the picture, not the person in it.
+a stock photo covers the picture, not the person in it. A face that was drawn before photography existed is allowed.
 Look at every photo at full size before using it: logos and text must not be in it.
 `;
 const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}, ellipse: {type: 'string'}});
@@ -77,13 +81,19 @@ if (cmd === 'search') {
   const who = personWord(args.slice(1).join(' '));
   if (who) die(`"${who}" asks for a person. ${NO_FACES}`);
   uv(SEE, 'unsplash.py', ['search', args[0], o.orientation, ...args.slice(1)]);
+} else if (cmd === 'art') {
+  if (args.length < 2) die('Say what to look for: photos art <slug> <query...>');
+  uv(SEE, 'plates.py', ['search', ...args]);
 } else if (cmd === 'sheet') {
   if (!args[0]) die('Say which search: photos sheet <slug>');
   uv(SEE, 'unsplash.py', ['sheet', ...args]);
 } else if (cmd === 'get') {
-  needKey();
   if (args.length < 3) die('photos get <slug> <index> <name>');
-  uv(SEE, 'unsplash.py', ['get', ...args.slice(0, 3)]);
+  const found = path.join(RAW, `search_${args[0]}.json`);
+  if (!fs.existsSync(found)) die(`There is no search called ${args[0]}. Run: npm run photos -- search ${args[0]} <query...>, or art for old plates`);
+  const old = readJson(found)[Number(args[1])]?.source; // only plates.py writes a source
+  if (!old) needKey();
+  uv(SEE, old ? 'plates.py' : 'unsplash.py', ['get', ...args.slice(0, 3)]);
 } else if (cmd === 'cut') {
   const input = findInput(args[0], 'raw');
   const out = path.join(RAW, `${baseName(input)}-cut.png`);
@@ -95,7 +105,8 @@ if (cmd === 'search') {
   const input = findInput(args[0], 'any');
   const film = filmForAssets(args[1]);
   const name = baseName(input);
-  if (facesIn([input]).hits.length) die(`${name} shows a face. ${NO_FACES}`);
+  const side = fs.readdirSync(RAW).find((f) => f.startsWith(`${name}_`) && f.endsWith('.jpg.json'));
+  if (!(side && drawn(readJson(path.join(RAW, side)))) && facesIn([input]).hits.length) die(`${name} shows a face. ${NO_FACES}`);
   const out = path.join(ROOT, 'public', film, 'photos', `${name}.${o['keep-colour'] && !/\.(png|webp)$/i.test(input) ? 'jpg' : 'webp'}`);
   uv(['pillow', 'numpy'], 'finish.py', [input, out, ...(o['keep-colour'] ? ['--keep-colour'] : [])]);
   console.log(`${rel(out)}. Next: npm run photos -- credits ${film}`);
@@ -120,7 +131,9 @@ if (cmd === 'search') {
     const side = sidecars.find((s) => s.startsWith(`${m[1]}_`));
     if (side) {
       const j = readJson(path.join(RAW, side));
-      photos[m[1]] = {file: f, source: 'Unsplash', photographer: j.photographer, photographer_url: j.photographer_url, photo_url: j.photo_url, unsplash_id: j.id};
+      photos[m[1]] = j.source
+        ? {file: f, source: j.source, license: j.license, year: j.year, photographer: j.photographer, photo_url: j.photo_url}
+        : {file: f, source: 'Unsplash', photographer: j.photographer, photographer_url: j.photographer_url, photo_url: j.photo_url, unsplash_id: j.id};
     } else if (old[m[1]]?.photographer) photos[m[1]] = {...old[m[1]], file: f};
     else missing.push(m[1]);
   }

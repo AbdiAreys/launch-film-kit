@@ -8,12 +8,13 @@ objects under one light.
 
 1. **A photograph,** whenever one exists. Search for the light and the angle, not only the subject. With a cut-out
    (`tools/photos/cutout.py`) it becomes two or three planes, and lettering can stand between them.
-2. **The real product,** rebuilt large [in code](ui.md).
-3. **A photograph wrapped on a shape.** A disc of cut melon on a wedge, a painted label on a can, a tulip field on the mark.
+2. **An old plate,** when there is nothing to photograph: an engraving, a chart, a drawing of an instrument, [taken apart and moved by the product](plates.md).
+3. **The real product,** rebuilt large [in code](ui.md).
+4. **A photograph wrapped on a shape.** A disc of cut melon on a wedge, a painted label on a can, a tulip field on the mark.
    This is most of what good small 3D is.
-4. **Scanned surfaces and plants** in Blender: free and public domain at [Poly Haven](https://polyhaven.com). Grass, rock,
+5. **Scanned surfaces and plants** in Blender: free and public domain at [Poly Haven](https://polyhaven.com). Grass, rock,
    canvas, wood, a whole sky as the light. `python tools/blender/polyhaven.py <folder> <id>` downloads them.
-5. **A made material,** last. It has to survive being put beside a photograph of the real thing.
+6. **A made material,** last. It has to survive being put beside a photograph of the real thing.
 
 ## The rule for rendered 3D
 

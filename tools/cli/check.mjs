@@ -10,7 +10,7 @@ import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
 import {WORDS_TAG} from '../../src/engine/words.ts';
-import {facesIn} from '../photos/faces.mjs';
+import {drawn, facesIn} from '../photos/faces.mjs';
 import {catalog, filmFontsDir, readFilmFonts, sha} from '../fonts/store.mjs';
 import {covers, readFont} from '../fonts/woff2.mjs';
 
@@ -118,7 +118,7 @@ add(creditFindings(assets.photos, photoCredits));
 
 // faces
 const photoDir = path.join(ROOT, 'public', film, 'photos');
-const photoFiles = fs.existsSync(photoDir) ? fs.readdirSync(photoDir).filter((n) => /\.(jpe?g|png|webp)$/i.test(n)) : [];
+const photoFiles = fs.existsSync(photoDir) ? fs.readdirSync(photoDir).filter((n) => /\.(jpe?g|png|webp)$/i.test(n) && !drawn(photoCredits[n.replace(/\.[^.]+$/, '')])) : [];
 const seen = facesIn(photoFiles.map((n) => path.join(photoDir, n)), path.join(ROOT, 'out', film, 'faces.json'));
 add(faceFindings({...seen, hits: seen.hits.map((h) => ({...h, file: rel(h.file)}))}));
 
