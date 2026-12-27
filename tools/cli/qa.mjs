@@ -122,7 +122,7 @@ console.log(`Round ${n} of ${film}${o.early ? ', an early look' : ''}: ${rel(vid
 if (!round.measured) {
   const passes = (name, args) => capture(process.execPath, [path.join(ROOT, 'tools', 'cli', `${name}.mjs`), ...args], {cwd: ROOT}).status === 0;
   if (!o.early) console.log('Measuring: check, audit, bar');
-  round.measured = o.early ? {} : {check: passes('check', [film]), audit: passes('audit', [video]), bar: passes('bar', [video, film])};
+  round.measured = o.early ? {} : {check: passes('check', [film]), audit: passes('audit', [video]), bar: passes('bar', [video, '--film', film])};
   keep();
 }
 

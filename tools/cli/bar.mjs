@@ -8,24 +8,25 @@ import {LOOKS, METRICS, lively, score, summary} from '../audit/bar.mjs';
 
 const {values: o, positionals} = cli(
   `
-npm run bar -- <film id | video file> [...more] [--energy lively|calm] [--look tech|colour] [--json]
+npm run bar -- <film id | video file> [...more] [--film <film id>] [--energy lively|calm] [--look tech|colour] [--json]
 
 Scores a finished film against the studied launch films, in picture and in sound:
 movement, time standing still, frame used, colour, loudness, bass, top end, stereo width and more.
 Prints one table per film: label, value, the studied films' p25 to p75, verdict, then the fixes for failing rows.
 A film meets the bar with no "far below" and at most two "below", and, unless it is meant to be calm, with every row of the
 second table: how fast it starts, how long you wait for something new, how much colour and how many places.
-Write "**Energy:** calm" in brief.md for a quiet film. For a video file, say --energy.
-"**Look:** tech" (docs/tech.md) and "**Look:** colour" are held to different numbers. For a video file, say --look; without it, colour.
+Write "**Energy:** calm" in brief.md for a quiet film. For a video file, name its film with --film, or say --energy.
+"**Look:** tech" (docs/tech.md) and "**Look:** colour" are held to different numbers. For a video file, --film or --look; without them, colour.
 
 A film id picks its newest render in out/<film>/. A video path measures any file.
 --json prints the scores and rows as JSON instead of tables.
 
 Requires uv and ffmpeg. Exit 1 only when a film does not meet the bar, or when a tool or file is missing.
 `,
-  {json: {type: 'boolean'}, energy: {type: 'string'}, look: {type: 'string'}},
+  {json: {type: 'boolean'}, film: {type: 'string'}, energy: {type: 'string'}, look: {type: 'string'}},
 );
 
+if (o.film && !fs.existsSync(path.join(ROOT, 'films', o.film))) die(`There is no film called ${o.film} in films/.`);
 const targets = (positionals.length ? positionals : [undefined]).map((arg) => videoTarget(arg));
 
 if (!which('uv')) die('uv is not installed. Install it from https://docs.astral.sh/uv/ and run npm run doctor.');
@@ -52,7 +53,7 @@ const reports = targets.map((t, i) => {
   const got = measured[i];
   if (!got || got.error || !got.m) die(`Could not measure ${t.name}: ${got?.error || 'no output from bar.py'}.`);
   const rows = score(got.m, bar);
-  const brief = path.join(ROOT, 'films', t.name, 'brief.md');
+  const brief = path.join(ROOT, 'films', o.film ?? t.name, 'brief.md');
   const text = fs.existsSync(brief) ? fs.readFileSync(brief, 'utf8') : '';
   const said = (field) => new RegExp(`\\*\\*${field}:\\*\\*\\s*(\\w+)`, 'i').exec(text)?.[1].toLowerCase();
   const energy = o.energy ?? said('Energy') ?? 'lively';
