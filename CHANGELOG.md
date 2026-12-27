@@ -6,12 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Explain it first](docs/explain.md): what a film has to say, and how the picture says it. Every new brief begins with who asks, for what, what the product visibly does and what they have, and a table of the film's lines with what does
+  each one on screen. `npm run check` stops a film without it, and one whose lines are mostly only said. Reviewers in `npm run qa` list the same from the film, and are told how often its picture is swapped in one frame.
+- [The example, frame by frame](films/press/README.md#frame-by-frame): what each second does, why it explains, and its numbers; and [how it got there](films/press/README.md#how-it-got-there), five rough cuts and what each answer changed.
+- [Seven questions for a rough cut](docs/explain.md#6-the-rough-cut-and-seven-questions). The whole film is cut small and early, and thrown out where it does not explain, before anything is rendered large.
+- The review answers to two real verdicts (`tools/qa/verdicts.test.mjs`): the film its owner approved comes out ready, and the one they turned down does not, although both reviewers liked it better. `pace`, `feeling` and `surprise` are directions
+  now and hold no film back, and a film that does not show its product is never the better one of two.
 - `npm run qa`: a round of review by new agents of the same kind as the one that made the film. Between them they open every frame, take the sound apart slowed down, and grade the film against
   [the standard](docs/standard.md) beside its best earlier cut. Faults planted in their copies show whether they looked, and only somebody else can close a finding ([the round](docs/08-review-loop.md)).
 - [The standard](docs/standard.md): the ten things that make a launch film great. Two of them have to be, not all.
 - `npm run spark` and "Drawn by lot" in every new brief: three limits nobody chose. [Play first](.agents/skills/make-launch-film/SKILL.md#play-first) is a step in which nothing is judged.
 - [The product's screens, rebuilt in code](docs/ui.md). `npm run check` warns about a screenshot in a film, about a join that is used more than twice, and stops a film whose brief has no chain.
-- `films/dot`, a second film about the kit, made of the product's own screen.
+- `films/dot`, a second film about the kit, kept to show how a product's screen is drawn in code. It is not an example of a film: its owner found that it does not explain the product.
 - [The tech look](docs/tech.md), and `**Look:** tech` or `colour` in `brief.md`. New films start dark, with one signal colour. `npm run bar` holds each look to its own
   numbers, measured on twelve software and AI launches, and no longer pushes every film towards bright grounds.
 - The example film ends on its melon wedge turning into a chrome play mark, one move from the shot before (`films/press/blender/chrome.py`).

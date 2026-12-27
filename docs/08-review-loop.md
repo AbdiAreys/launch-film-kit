@@ -35,7 +35,8 @@ Look at every frame you pull. Check for:
 - The last frame not what the ending promises.
 - Colour not tagged BT.709. `ffprobe -show_streams` must show `color_primaries=bt709`. Untagged output reads as BT.601.
 
-Then watch a 540p copy at phone size, start to end. Watch the first five seconds again with the sound off. If a stranger could not say what the product does, fix that before anything else.
+Then watch a 540p copy at phone size, start to end. Watch the first five seconds again with the sound off. Then go through your own [table of lines](explain.md#2-every-line-is-done-while-it-is-said) with the film beside it: does the picture
+do what each line says? If not, fix that before anything else. No round will save a film that is only explained by its words.
 
 #### A jump that is meant
 
@@ -64,7 +65,7 @@ notes and memory. If yours has a kind that starts without them (in Claude Code, 
 | --- | --- | --- |
 | **One for every 24 seconds of picture** | Opens every single frame, in order, 30 to a sheet, and writes down what is damaged | Every sheet has a code on it, so we know it was opened. Two faults are planted in their copy: a picture that stops, a stray frame. Miss both, and nothing they say counts |
 | **One for the sound** | Takes all of it apart, slowed down: half-speed sound for those who hear, and two seconds to a sheet for those who do not, with every hit listed beside the picture | The same: codes, a hole and a buzz planted in it |
-| **Two for the grades** | Grade this film and another one, called A and B, on the ten lines of [the standard](standard.md) | The letters are the other way round for the second one. Only what both of them see counts |
+| **Two for the grades** | List every line of the film with what they *saw* do it, and every stretch without the product. Then grade this film and another one, called A and B, on the ten lines of [the standard](standard.md) | The letters are the other way round for the second one. Only what both of them see counts. When fewer than six in ten lines are done, or the product is gone for more than six seconds, `product` is "not yet" and the other film is the better one, whatever they thought. What they *like* is weak evidence: they preferred the film our owner turned down |
 | **A checker** | Gets each claim beside the frames it is about, without who said it | Some of the claims are ours, and false. Say yes to one, and nothing it says counts |
 
 A round on a 47-second film took eight minutes and about 1.4 million tokens here, most of it pictures; `--early` takes a third of that. So look for yourself first.
@@ -119,7 +120,7 @@ If picture timing moved, redo events and sound ([sound](07-sound.md)). Run the s
 | `EARLY LOOK` | Only graded. Change the idea now if it has to change: it costs nothing yet |
 | `STUCK` | Three cuts in a row, none better than the best one. More polish will not help. Go back to the best cut and [play](../.agents/skills/make-launch-film/SKILL.md#play-first), or ask the owner |
 | `ASK THE OWNER` | You and the reviewers disagree. Show the owner that second and ask |
-| `READY TO SHOW` | Nothing is broken, nothing on the standard is "not yet", and two things are great. It is not a promise that the owner will like it |
+| `READY TO SHOW` | Nothing is broken, none of [the lines that hold a film](standard.md#when-it-is-good-enough-to-show) is "not yet", and two things are great. It is not a promise that the owner will like it |
 
 It also says when the sound was read from pictures and not heard. Then a person listens to it before it goes anywhere.
 

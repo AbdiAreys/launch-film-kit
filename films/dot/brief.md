@@ -7,9 +7,33 @@
 **Claims allowed.** Your AI agent makes the film. It rebuilds your screens in code, finds the story, writes the music and changes what you ask it to.
 Free and open source. The address.
 
+**Parked on 26 December 2026.** The owner saw the fourth cut and said that it "fails at explaining what the product does". The fifth has new words and new music, and was never rendered. The table below says why:
+most lines are said and not done. It is kept to show how a screen is drawn in code, not how a film is made.
+
 **Look:** colour
 
 **Code on screen:** last card
+
+## What it does, and who asks
+
+Written afterwards, which was the mistake.
+
+1. **Who:** a team that has built a robot arm.
+2. **They ask, in their own words:** "Make us a launch film for our robot arm."
+3. **What the product does with it, that can be seen:** a dead screenshot is rebuilt in parts that move. Nothing is drawn, changed or asked for again.
+4. **What they have afterwards:** the opening of a film for an arm, for a deploy tool, for an approvals tool.
+
+| The line | What does it on screen | Seconds |
+| --- | --- | --- |
+| Make us a launch film for our robot arm. | It is typed, and sent | 0.5 to 2.2 |
+| Your agent reads launch film kit. | Rows with the names of files. Nobody sees a film being made | 2.6 to 3.7 |
+| Nobody likes screenshots. So we rebuild the UI. | A grey window comes apart into sliders that move | 4.4 to 8.2 |
+| Robot arms you teach by hand. | Not done: the arm holds a ball, and nobody teaches it | 10 |
+| Every deploy, on time. | Not done: trains go by | 14 to 16 |
+| Approvals, in one tap. | Not done: a wall of switches ripples, and nobody taps | 18 to 20 |
+| And writes the music. | A dot plays a keyboard | 22 to 24 |
+| You built it in one night. Give it one good day. | Not done: a night of commits as lights, then a sun | 25 to 30 |
+| Whatever you built. | Not done: parts of machines, and none of them gets a film | 30 to 35 |
 
 ## What the film shows
 

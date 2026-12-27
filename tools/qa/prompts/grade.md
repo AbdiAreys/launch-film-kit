@@ -8,7 +8,16 @@ Use only what is in this folder. Do not look for their source, a brief or any ot
 ## Before you grade
 
 See each film once from start to end, as a stranger who has never heard of the product, and write down what it did to you before you think about how it was made: what it sells, at which second you knew, where you
-wanted to stop watching, what you remember. Then go back with the standard beside you.
+wanted to stop watching, what you remember.
+
+Then, for each film, before you open the standard, two lists. They are facts, not opinions.
+
+- **`lines`:** every line of words the film says, in order, except its name, its address and the words inside a product's own screen. Beside each one what you *saw* do it, while it was there or within
+  three seconds after. "It is typed" does not do a line, and neither does a picture that only goes with the mood of it: a line about shipping is done when something ships. A request is done when it is carried
+  out later in the film. When nothing did it, leave `done` empty.
+- **`away`:** every stretch of more than four seconds with no request to the product, none of its work and none of its result on screen. A stretch that is only a mood or a metaphor counts.
+
+Now read the standard. A film that you understood only by reading it was explained by its words, not by its picture.
 
 {{standard}}
 
@@ -27,7 +36,7 @@ Be as hard as you would be on your own work, and as curious. Never mark somethin
 
 ```json
 {"told": "nothing", "better": "A, B or same", "why": "one thing on screen, with its second", "codes": {"A": ["ABC"], "B": ["ABC"]},
- "A": {"sells": "one sentence", "clear_at": 0.0, "leave_at": 0.0, "keep": {"t": 0.0, "what": ""}, "bigger": {"t": 0.0, "what": ""},
+ "A": {"sells": "one sentence", "clear_at": 0.0, "leave_at": 0.0, "lines": [{"t": 0.0, "line": "the words", "done": "what you saw do it, or empty"}], "away": [{"from": 0.0, "to": 0.0, "what": ""}], "keep": {"t": 0.0, "what": ""}, "bigger": {"t": 0.0, "what": ""},
        "grades": {"idea": {"t": 0.0, "why": "", "grade": "great, good or not yet", "lift": ""}}},
  "B": {}}
 ```

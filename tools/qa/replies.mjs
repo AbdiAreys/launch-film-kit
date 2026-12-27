@@ -138,6 +138,8 @@ export const readChecks = (text, ids) => {
 const GRADES = ['great', 'good', 'not yet', 'not heard'];
 /** More than this many `great` in one film is politeness: those after the fourth count as `good`. */
 export const MOST_GREAT = 4;
+/** The lines that stop a film while both reviewers call them `not yet`. The others say where it could go: waiting is measured by `npm run bar`, and a film can be right without a tear. */
+export const HOLDS = ['idea', 'product', 'flow', 'motion', 'native', 'look', 'sound'];
 const moment = (x) => (x && typeof x === 'object' && typeof x.what === 'string' && x.what.trim() ? {t: parseTime(x.t) ?? null, what: x.what.trim()} : null);
 
 /** What the reviewer says it was told before it began, or '' when nothing. */
@@ -152,7 +154,25 @@ export const codesIn = (text) => {
   return Object.fromEntries((Array.isArray(log) ? log : []).filter((x) => x && typeof x.sheet === 'string').map((x) => [x.sheet.split(/[\\/]/).pop(), String(x.code ?? '').toUpperCase()]));
 };
 
-/** A reviewer's grades for films A and B. */
+/** A film is explained by its picture when at least this share of its lines is done on screen, and it never leaves its product for longer than this. */
+export const DONE_SHARE = 0.6;
+export const AWAY_SECONDS = 6;
+
+/** What a reviewer saw do each line of a film, and the longest stretch without the product. `why` says what is wrong, or is ''. */
+export const shownIn = (x) => {
+  const lines = (Array.isArray(x?.lines) ? x.lines : []).filter((l) => typeof l?.line === 'string' && l.line.trim())
+    .map((l) => ({t: parseTime(l.t) ?? null, line: l.line.trim(), done: /^\W*(nothing|none|no|not done|empty|n\/a)?\W*$/i.test(String(l.done ?? '')) ? '' : String(l.done).trim()}));
+  const away = (Array.isArray(x?.away) ? x.away : []).map((a) => ({from: parseTime(a?.from), to: parseTime(a?.to), what: String(a?.what ?? '').trim()}))
+    .filter((a) => a.from !== null && a.to !== null && a.to > a.from).sort((a, b) => b.to - b.from - (a.to - a.from));
+  const said = lines.filter((l) => !l.done);
+  const why = [
+    lines.length >= 3 && lines.length - said.length < DONE_SHARE * lines.length ? `${said.length} of its ${lines.length} lines are said and nothing does them: ${said.map((l) => `"${l.line}"`).join(', ')}` : '',
+    away[0] && away[0].to - away[0].from > AWAY_SECONDS ? `${(away[0].to - away[0].from).toFixed(0)} seconds without the product, from ${away[0].from.toFixed(1)} s${away[0].what ? ` (${away[0].what})` : ''}` : '',
+  ].filter(Boolean).join('. ');
+  return {lines, said, away, why};
+};
+
+/** A reviewer's grades for films A and B. A film that is explained by its words and not by its picture is `not yet` on `product`, and never the better one beside a film that shows its product, whatever the reviewer thought of it. */
 export const readGrades = (text) => {
   const parsed = jsonIn(text);
   const problems = [];
@@ -175,10 +195,18 @@ export const readGrades = (text) => {
       if (grade === 'great' && ++greats > MOST_GREAT) grade = 'good';
       grades[line] = {grade, t: parseTime(g?.t) ?? null, why: String(g?.why ?? '').trim(), lift: String(g?.lift ?? '').trim()};
     }
-    return {sells: String(x.sells ?? '').trim(), clearAt: parseTime(x.clear_at) ?? null, leaveAt: parseTime(x.leave_at) ?? null, keep: moment(x.keep), bigger: moment(x.bigger), grades};
+    const shown = shownIn(x);
+    if (!shown.lines.length) problems.push(`film ${letter}: its lines were not listed`);
+    if (shown.why && ['great', 'good'].includes(grades.product.grade)) {
+      grades.product = {...grades.product, grade: 'not yet', why: `${shown.why}. ${grades.product.why}`.trim(), lift: grades.product.lift || 'Let the picture do what each line says, or cut the line (docs/explain.md)'};
+    }
+    return {shown, sells: String(x.sells ?? '').trim(), clearAt: parseTime(x.clear_at) ?? null, leaveAt: parseTime(x.leave_at) ?? null, keep: moment(x.keep), bigger: moment(x.bigger), grades};
   };
   const codes = Object.fromEntries(['A', 'B'].map((l) => [l, (Array.isArray(parsed.codes?.[l]) ? parsed.codes[l] : []).map((c) => String(c).toUpperCase())]));
-  return {better: ['A', 'B'].includes(parsed.better) ? parsed.better : 'same', why: String(parsed.why ?? ''), codes, A: film('A'), B: film('B'), problems};
+  const [A, B] = [film('A'), film('B')];
+  const liked = ['A', 'B'].includes(parsed.better) ? parsed.better : 'same';
+  const better = A && B && !A.shown.why !== !B.shown.why ? (A.shown.why ? 'B' : 'A') : liked;
+  return {better, liked, why: String(parsed.why ?? ''), codes, A, B, problems};
 };
 
 /** Two reviewers' grades of one film. `views` is [{film, better}] with `better` already said as this, other or same. Only what both see counts. */
@@ -188,8 +216,15 @@ export const combineGrades = (views) => {
   const all = (line, grade) => views.length > 1 && lines[line].every((g) => g.grade === grade);
   const notYet = LINES.filter((l) => all(l, 'not yet'));
   const great = LINES.filter((l) => all(l, 'great'));
+  const greatForOne = LINES.filter((l) => !great.includes(l) && !notYet.includes(l) && lines[l].some((g) => g.grade === 'great'));
   const doubts = LINES.filter((l) => !notYet.includes(l) && lines[l].some((g) => g.grade === 'not yet'));
   const said = views.map((v) => v.better);
   const better = said.includes('this') && said.includes('other') ? 'split' : said.includes('this') ? 'this' : said.includes('other') ? 'other' : 'same';
-  return {lines, notYet, great, doubts, better, keep: views.map((v) => v.film.keep).filter(Boolean), bigger: views.map((v) => v.film.bigger).filter(Boolean)};
+  return {lines, notYet, great, greatForOne, doubts, better, keep: views.map((v) => v.film.keep).filter(Boolean), bigger: views.map((v) => v.film.bigger).filter(Boolean)};
 };
+
+/** What both reviewers call `not yet`, as findings. Only the lines in HOLDS stop the film. */
+export const lineFindings = (g) => g.notYet.map((l) => {
+  const [x, y] = g.lines[l];
+  return {t: x.t ?? y?.t ?? 0, kind: l, area: 'standard', severity: HOLDS.includes(l) ? 'must' : 'should', what: [x.why, y?.why].filter(Boolean).join(' / '), fix: [x.lift, y?.lift].filter(Boolean).join(' / ')};
+});

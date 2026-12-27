@@ -26,6 +26,12 @@ the brand, and show a rough cut on the beat grid before polishing anything near 
 **A wordmark was redesigned blind.** Five rounds of glyph swaps from several sources were all rejected. A reference
 video from the owner fixed it at once. Rule: for a logo or wordmark, ask for a reference before designing.
 
+**Two clever devices, both turned down.** A sheet of paper that folds into every scene, and a dot that never leaves the screen. Both were easy to praise and both were about themselves. The film that was approved began with a person who
+made something. Rule: [what the product does](explain.md) first, the device after it.
+
+**Each new rule caused the next complaint.** After the approved film, its stretched letters came back in every film, so bold type was banned and everything looked the same; photographs were too central, so they were discouraged and only
+boxes were left. Rule: a rule says what to do instead, and the approved film still passes it. If it does not, the rule is wrong.
+
 ## Picture
 
 **Text was squeezed in the 4K master.** A web font adds itself to the page only after it loads, so a render chunk that
@@ -152,5 +158,5 @@ ask about formats before any creative work.
 **The demo was not the frame rate asked for.** A scale of 0.6667 gave a height of 720.036 and failed. Rule: match the
 demo spec the owner asks for, and write the scale as a full fraction.
 
-**Scores did not decide the film.** The owner accepted a round that a model still scored 6.0. Rule: scores find defects,
-and the owner's taste is the bar.
+**Scores did not decide the film.** The owner accepted a round that a model still scored 6.0, and turned down one that got 9.0. Later, nine reviewers out of ten preferred a film the owner had turned down. Rule: reviewers are asked what they
+*saw* a film do, second by second. What they like comes after that, and the owner's taste is the bar.

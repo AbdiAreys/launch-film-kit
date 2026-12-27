@@ -43,3 +43,22 @@ export const detectCuts = (file, duration, threshold = 0.3) => {
   if (!r.ok) return [];
   return parseShowinfoTimes(r.err).filter((t) => t > 0.02 && t < duration - 0.02);
 };
+
+/**
+ * Frames at which the picture is swapped for another one: far more changes than in the frame before and the one after, over a good part of it. A fast move spreads over
+ * several frames and is not one, which is where detectCuts goes wrong. `frames` come from decodeGray; the answer is frame numbers.
+ */
+export const swaps = (frames) => {
+  const size = frames[0]?.length ?? 0;
+  const diff = frames.slice(1).map((f, i) => {
+    let sum = 0;
+    let changed = 0;
+    for (let k = 0; k < size; k++) {
+      const x = Math.abs(f[k] - frames[i][k]);
+      sum += x;
+      if (x > 16) changed++;
+    }
+    return {mean: sum / size, share: changed / size};
+  });
+  return diff.flatMap((d, i) => (i > 0 && i < diff.length - 1 && d.mean > 14 && d.share >= 0.3 && d.mean > 2.5 * Math.max(diff[i - 1].mean, diff[i + 1].mean) ? [i + 1] : []));
+};

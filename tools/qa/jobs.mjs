@@ -11,7 +11,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {ensureDir, ffmpegOk, probe, writeText} from '../study/lib.mjs';
 import {loudness} from '../cli/media.mjs';
-import {GRAY_H, GRAY_W, decodeAudio, decodeGray, detectCuts} from '../audit/video.mjs';
+import {GRAY_H, GRAY_W, decodeAudio, decodeGray, detectCuts, swaps} from '../audit/video.mjs';
 import {audioRms, motionSeries} from '../audit/energy.mjs';
 import {frameSheets} from './frames.mjs';
 import {choosePlants, plant} from './plant.mjs';
@@ -126,7 +126,7 @@ const codesOf = (sheets) => Object.fromEntries(sheets.map((s) => [s.file, s.code
 /** The part of docs/standard.md a reviewer grades from: its ten lines and how to grade them. */
 export const standard = () => {
   const s = fs.readFileSync(path.join(REPO, 'docs', 'standard.md'), 'utf8').replace(/\r/g, '');
-  return s.slice(s.indexOf('| | Great'), s.indexOf('## When it is good enough to show')).replace(/^## /gm, '### ').trim();
+  return s.slice(s.indexOf('| | Great'), s.indexOf('## When it is good enough to show')).replace(/^## /gm, '### ').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim();
 };
 
 /** `mine` and `other` come from level(). Swapped, the same two films carry each other's letter. */
@@ -149,7 +149,9 @@ export async function gradeJob(mine, other, {swap = false, rand = Math.random} =
     fs.rmSync(tmp, {recursive: true, force: true});
     fs.rmSync(slow, {force: true});
     codes[letter] = sheets.map((s) => s.code);
-    const lines = [`### Film ${letter}`, '', `\`${letter}.mp4\`, ${film.duration.toFixed(1)} s.`, '', sheetLines(sheets, (s) => span(s.from, s.to))];
+    const cuts = swaps(decodeGray(film.file) ?? []).map((n) => n / SEEN.fps);
+    const lines = [`### Film ${letter}`, '', `\`${letter}.mp4\`, ${film.duration.toFixed(1)} s.`, '', sheetLines(sheets, (s) => span(s.from, s.to)), '',
+      `Measured: ${cuts.length ? `${cuts.length} times the picture is swapped for another one from one frame to the next, at ${cuts.map((c) => c.toFixed(1)).join(', ')} s` : 'the picture is never swapped for another one from one frame to the next'}.`];
     if (film.hasAudio) {
       const pcm = decodeAudio(film.file, 44100);
       const motion = motionSeries(decodeGray(film.file, GRAY_W, GRAY_H) ?? []);

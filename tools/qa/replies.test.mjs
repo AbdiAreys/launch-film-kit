@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import {KINDS, LINES, MOST_GREAT, SEVERITIES, areaOf, codesIn, combineGrades, jsonIn, readChecks, readFindings, readGrades, toldIn} from './replies.mjs';
+import {areaOf, codesIn, combineGrades, jsonIn, KINDS, LINES, MOST_GREAT, readChecks, readFindings, readGrades, SEVERITIES, shownIn, toldIn} from './replies.mjs';
 
 test('kinds, severities and areas', () => {
   assert.deepEqual(Object.keys(KINDS), ['picture', 'sound', 'standard']);
@@ -167,7 +167,7 @@ test('the lines a film is graded on are the ones in docs/standard.md, in the sam
 });
 
 const film = (grade, extra = {}) => ({
-  sells: 'A tool', clear_at: '0:03', leave_at: null, keep: {t: 4, what: 'the arm'}, bigger: {t: 9, what: 'the flood'},
+  sells: 'A tool', lines: [{t: 1, line: 'Ship it.', done: 'the button is pressed'}], away: [], clear_at: '0:03', leave_at: null, keep: {t: 4, what: 'the arm'}, bigger: {t: 9, what: 'the flood'},
   grades: Object.fromEntries(LINES.map((l) => [l, {grade, t: 1, why: 'seen', lift: 'more'}])), ...extra,
 });
 
@@ -193,6 +193,22 @@ test('readGrades says what is missing', () => {
   assert.ok(r.problems.includes('film B was not graded'));
   assert.ok(r.problems.includes('film A: no grade for look'));
   assert.deepEqual(readGrades('sorry').problems, ['the reply has no JSON']);
+});
+
+test('a film whose lines are only said, or that leaves its product, is not yet on product whatever its grade', () => {
+  const lines = (done, said) => [...Array(done).fill({t: 1, line: 'Done.', done: 'it happens'}), ...Array(said).fill({t: 2, line: 'Said.', done: ''})];
+  const read = (extra) => readGrades(JSON.stringify({better: 'A', A: film('good', extra), B: film('good')})).A;
+  assert.equal(read({lines: lines(6, 4)}).grades.product.grade, 'good');
+  const said = read({lines: lines(5, 4)});
+  assert.equal(said.grades.product.grade, 'not yet');
+  assert.match(said.grades.product.why, /^4 of its 9 lines are said and nothing does them/);
+  assert.equal(said.grades.flow.grade, 'good', 'and nothing else changes');
+  assert.equal(read({lines: lines(1, 1)}).grades.product.grade, 'good', 'two lines are too few to count');
+  assert.equal(read({away: [{from: 10, to: 15, what: 'a sun'}]}).grades.product.grade, 'good');
+  const away = read({away: [{from: 1, to: 2}, {from: '0:27', to: '0:40', what: 'a sun'}]});
+  assert.match(away.grades.product.why, /^13 seconds without the product, from 27\.0 s \(a sun\)/);
+  assert.equal(shownIn({lines: [{line: 'x', done: 'Nothing.'}, {line: 'y', done: 'no hand, the arm moves'}, {line: ''}, null]}).said.length, 1);
+  assert.ok(readGrades(JSON.stringify({better: 'A', A: film('good', {lines: undefined}), B: film('good')})).problems.includes('film A: its lines were not listed'));
 });
 
 test('combineGrades keeps only what both saw', () => {

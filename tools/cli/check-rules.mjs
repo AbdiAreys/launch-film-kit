@@ -77,6 +77,26 @@ export const starterFindings = (sources) => {
   return out;
 };
 
+/** The part of brief.md that says what the product does, and what in the picture does each line. */
+const explainPart = (briefText) => /^##[^\n]*\bwhat it does\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im.exec(String(briefText ?? '').replace(/\r\n/g, '\n'))?.[1] ?? '';
+/** Every line of words in the film with what does it on screen: [{line, done}]. `done` is '' when the brief leaves it empty or says "Not done". */
+export const explainRows = (briefText) =>
+  explainPart(briefText).split('\n').filter((l) => /^\s*\|/.test(l)).slice(2)
+    .map((l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim()))
+    .filter(([line]) => line)
+    .map(([line, done = '']) => ({line, done: /^not done\b/i.test(done) ? '' : done}));
+
+/** What the product does, said before anything is drawn, and shown: a film whose words explain it over pictures of something else is a mood with captions (docs/explain.md). */
+export const explainFindings = (briefText) => {
+  const part = explainPart(briefText);
+  const rows = explainRows(briefText);
+  const plain = [...part.matchAll(/^\d\.\s+\*\*[^*]+\*\*[ \t]*(.*)$/gm)].filter((m) => m[1].trim().split(/\s+/).filter(Boolean).length >= 2).length;
+  if (plain < 4 || rows.length < 3) return [f('error', 'brief.md does not say what the product does. Under "## What it does, and who asks": who, what they ask for, what the product does with it that can be seen, what they have afterwards, and at least three lines of the film with what does each of them on screen (docs/explain.md).')];
+  const said = rows.filter((r) => !r.done);
+  if (!said.length) return [];
+  return [f(said.length * 3 > rows.length ? 'error' : 'warn', `${said.length} of ${rows.length} lines are said and nothing on screen does them (${said.slice(0, 3).map((r) => `"${r.line}"`).join(', ')}${said.length > 3 ? ', ...' : ''}). Change the picture so that it does what the line says, or cut the line (docs/explain.md).`)];
+};
+
 /** The film's idea, written down as a chain before anything is drawn, with every join saying what crosses it. A film without one is a row of slides. */
 export const chainFindings = (briefText, timing) => {
   const out = [];

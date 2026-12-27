@@ -7,7 +7,7 @@ import {ROOT, capture, cli, die, pickFilm, readJson, rel, renderFor} from './lib
 import {addFindings, applyRecheck, claimFixed, emptyLedger, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
 import {checkJob, gradeJob, honest, level, lookJobs, opened} from '../qa/jobs.mjs';
 import {matchPlants, trusted} from '../qa/plant.mjs';
-import {codesIn, combineGrades, jsonIn, readChecks, readFindings, readGrades, toldIn} from '../qa/replies.mjs';
+import {codesIn, combineGrades, jsonIn, lineFindings, readChecks, readFindings, readGrades, toldIn} from '../qa/replies.mjs';
 import {DEFAULT_MODELS, createEngine, normalizeEngineName, scrub} from '../study/gemini.mjs';
 
 const {values: o, positionals} = cli(
@@ -79,8 +79,10 @@ const show = (measured) => {
     const leave = last.sells.filter((x) => x.leaveAt != null).map((x) => clock(x.leaveAt));
     if (leave.length) console.log(`  They would have scrolled on at ${leave.join(' and ')}.`);
   }
+  const unshown = (last?.sells ?? []).flatMap((x) => (x.said?.length ? [`${x.said.length} of ${x.lines}: ${x.said.map((s) => `"${s}"`).join(', ')}`] : []));
+  if (unshown.length) console.log(`  Lines that nothing on screen did:\n${unshown.map((x) => `    ${x}`).join('\n')}`);
   if (last?.grades) {
-    console.log(`\n  Great: ${list(last.great)}. Not yet: ${list(last.notYet)}. Only one of them says not yet: ${list(last.doubts)}.`);
+    console.log(`\n  Great: ${list(last.great)}. Great for one of them: ${list(last.greatForOne)}. Not yet: ${list(last.notYet)}. Only one of them says not yet: ${list(last.doubts)}.`);
     if (last.against) console.log(`  Beside ${last.against}: ${{this: 'this one is better', other: 'the other one is better', same: 'no difference', split: 'they could not agree'}[last.better]}. That one was called great for ${list(last.otherGreat)}.`);
   }
   const faults = v.next.filter((f) => f.area !== 'standard');
@@ -255,10 +257,7 @@ ledger = applyRecheck(ledger, n, Object.fromEntries(before.map((b) => [b.id, ans
 if (views.length === 2) {
   const settled = toRecheck(ledger).filter((f) => f.area === 'standard' && !g.notYet.includes(f.kind) && !g.doubts.includes(f.kind));
   ledger = applyRecheck(ledger, n, Object.fromEntries(settled.map((f) => [f.id, 'no'])));
-  proven.push(...g.notYet.map((l) => {
-    const [x, y] = g.lines[l];
-    return {t: x.t ?? y.t ?? 0, kind: l, area: 'standard', severity: 'must', what: [x.why, y.why].filter(Boolean).join(' / '), fix: [x.lift, y.lift].filter(Boolean).join(' / ')};
-  }));
+  proven.push(...lineFindings(g));
 }
 ledger = addFindings(ledger, n, proven.map(entry));
 const isBest = views.length === 2 && (!best || !round.versions || g.better === 'this');
@@ -268,8 +267,8 @@ ledger = {
     n, date: new Date().toISOString().slice(0, 10), sha, file: round.file, early: round.early, reviewers: engineName === 'agent' ? 'new agents' : models.join(', '), trusted: trust, ears, told, measured: round.measured,
     against: round.against, best: isBest,
     ...(g && {
-      better: g.better, great: g.great, notYet: g.notYet, doubts: g.doubts, otherGreat: others.length === 2 ? combineGrades(others).great : [], keep: g.keep, bigger: g.bigger,
-      sells: views.map((v) => ({what: v.film.sells, clearAt: v.film.clearAt, leaveAt: v.film.leaveAt})), grades: Object.fromEntries(Object.entries(g.lines).map(([k, v]) => [k, short(v)])),
+      better: g.better, great: g.great, greatForOne: g.greatForOne, notYet: g.notYet, doubts: g.doubts, otherGreat: others.length === 2 ? combineGrades(others).great : [], keep: g.keep, bigger: g.bigger,
+      sells: views.map((v) => ({what: v.film.sells, clearAt: v.film.clearAt, leaveAt: v.film.leaveAt, lines: v.film.shown.lines.length, said: v.film.shown.said.map((l) => l.line)})), grades: Object.fromEntries(Object.entries(g.lines).map(([k, v]) => [k, short(v)])),
     }),
   }],
 };

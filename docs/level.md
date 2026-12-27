@@ -11,7 +11,7 @@ and nothing about how yours should look. Read it before the first shot, and agai
 | When | What has happened by then |
 | --- | --- |
 | Frame 1 | Something large is already moving, in strong colour or strong light. No fade in, no logo, no empty ground |
-| Second 2 | The viewer knows what the product does, because a person has asked for something and it is being made. Works muted |
+| Second 2 | The viewer knows what the product does, because a person has asked for something and [it is being done](explain.md). Works muted |
 | Second 3 | The first thing has turned into something else |
 | Every second after | Something new: the thing acts, the ground changes, the next thing arrives. Nobody waits |
 | Every 4 to 6 seconds | A new place, unlike the one before it. In the colour look it has its own ground, light and instruments. In the tech look the grounds are few ([tech](tech.md#what-it-is-made-of)), so the place is another object, another part of the screen or another state, on one of them |
@@ -19,7 +19,7 @@ and nothing about how yours should look. Read it before the first shot, and agai
 | Before the end | The product's own part in all this, plainly: everything the viewer saw, being made |
 | Last 3 seconds | The name, what it is in about five words, where to get it. Moving until the last frame, with the last note under it. Nothing comes after |
 
-**A launch film sells one thing.** Motion is how it says it. Take any five seconds: do they show something a person gets
+**A launch film sells one thing.** Motion is how it says it. Never more than four seconds without the request, the work or its result. Take any five seconds: do they show something a person gets
 with this product, or what it does for them? A beautiful section that could advertise something else is cut, however long it took.
 
 ## In numbers
@@ -71,5 +71,5 @@ dashboard, flat and centred, is a slide. A screenshot is a slide with a shadow.
 
 ## Show it early
 
-The owner sees a rough cut with sound as soon as every shot moves, at half size, before anything is polished. Then one change at a time,
-by the time on the clock. When a section is not working, replace it. Do not repair it for a third time.
+The owner sees a rough cut with sound as soon as every shot moves, small and grainy, before anything is polished or rendered large. Then come [seven questions](explain.md#6-the-rough-cut-and-seven-questions), and the next cut, by the time on the
+clock. When a section is not working, replace it. Do not repair it for a third time.

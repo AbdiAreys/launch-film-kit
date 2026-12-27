@@ -38,6 +38,20 @@ Word for word, each with who said it. Nothing else is claimed.
 
 - 
 
+## What it does, and who asks
+
+Before any idea (`docs/explain.md`). One plain line each. If the third cannot be seen, nothing is designed yet.
+
+1. **Who:**
+2. **They ask, in their own words:**
+3. **What the product does with it, that can be seen:**
+4. **What they have afterwards:**
+
+Then every line of words in the film, and what the picture does while it is there. The picture does the thing the line says. Somebody who reads only the second column can say what the product does.
+
+| The line | What does it on screen | Seconds |
+| --- | --- | --- |
+
 ## What the film shows
 
 Six to ten specific things somebody will have with this product. Things that could be photographed, not features.

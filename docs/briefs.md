@@ -21,7 +21,7 @@ Only you change `timing.ts`, because three builders read it. A builder who needs
 
 ```
 You are building one part of a product launch film. The single source of truth is films/<id>/brief.md: read all of
-it first (the chain, the owner's rules, the budgets and the only claims allowed on screen). Then read films/<id>/timing.ts (every frame number). Read docs/ for your own part.
+it first (what the product does and what does each line on screen, the chain, the owner's rules, the budgets and the only claims allowed on screen). Then read films/<id>/timing.ts (every frame number). Read docs/ for your own part.
 
 Hard rules:
 - No AI video, and no faces: not generated, and not strangers from a photo site (docs/06-photos.md).

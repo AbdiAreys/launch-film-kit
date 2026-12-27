@@ -117,7 +117,7 @@ export const applyRecheck = (ledger, round, answers = {}) => {
   return out;
 };
 
-/** How many lines both reviewers have to call great before a film is shown. Which ones is up to the film. */
+/** How many lines have to be great before a film is shown: one for both reviewers, the rest for at least one of them. Which ones is up to the film. */
 export const GREATS = 2;
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -146,7 +146,8 @@ export const verdict = (ledger, {sha, measured} = {}) => {
   const lines = must.filter((f) => f.area === 'standard').map((f) => f.kind);
   if (faults) reasons.push(`${count(faults, 'fault')} that a stranger would notice.`);
   if (lines.length) reasons.push(`Not yet: ${lines.join(', ')}.`);
-  if ((last.great ?? []).length < GREATS) reasons.push(`${last.great?.length ? `Only ${last.great.join(', ')} is` : 'Nothing is'} great yet. A film with no faults and nothing great is forgotten.`);
+  const great = [...(last.great ?? []), ...(last.greatForOne ?? [])];
+  if (!last.great?.length || great.length < GREATS) reasons.push(`${last.great?.length ? `Only ${last.great.join(', ')} is` : 'Nothing is'} great yet. A film with no faults and nothing great is forgotten.`);
   if (last.better === 'other' && !last.best && rounds.length > 1) reasons.push('The best cut so far is still an earlier one.');
   const measures = Object.entries(measured ?? {});
   const failed = measures.filter(([, v]) => v === false).map(([k]) => k);

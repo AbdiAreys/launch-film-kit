@@ -7,10 +7,10 @@ It never says how to get over it: there are a hundred ways, and the best one is 
 | | Great | Not yet |
 | --- | --- | --- |
 | **`idea`** | You can say the film in one sentence, and only this product could have it. Everything in it comes from that sentence | A list of features. A rival could put their name on it |
-| **`product`** | By the third second a stranger knows what it does. They see it do its real job, large and clear, and want it before the name arrives | Clever, and nobody can say what it sells. The product is a word at the end |
-| **`flow`** | One thing visibly becomes the next, all the way through. Speed and direction go on across every change, so the eye never lets go. You could follow it at half the frame rate | Scenes with cuts between them, however good two or three of the changes are. Things move, stop, and move again |
+| **`product`** | You watch it work. Somebody asks, it is done before your eyes, they have it, and then again with another thing. Each line is [done by the picture](explain.md) while it is there, and you want it before the name arrives | You know what it does because you read it. The pictures do something else while the words explain it. Or nobody can say what it sells |
+| **`flow`** | One thing visibly becomes the next, all the way through, bursts included. Nothing is swapped from one frame to the next. Speed and direction go on across every change, so the eye never lets go | Scenes with cuts between them, however good two or three of the changes are. One thing that stays in place while the rest is swapped does not make a join. Things move, stop, and move again |
 | **`motion`** | The frame holds and the parts move, each for a reason: it is pushed, pulled, poured, pressed. The film has a way of moving that no other film has | Words that only fade in. One thing alive while the rest stands and waits. Everything slides up. Bounces. A camera that creeps, or that zooms in and out to get from place to place. One transition, again and again |
-| **`pace`** | It is moving on frame 1. Something new every second, bursts too quick to count, and then a rest that is meant. The rush is loud because of the hush | One speed from start to finish. Waiting. Or so fast that nothing can be read |
+| **`pace`** | It is moving on frame 1. Something new every second, bursts too quick to count, and then a rest that is meant. The rush is loud because of the hush | Waiting: a section in which people would scroll on. Or so fast that nothing can be read |
 | **`native`** | Every word, screen and picture is made of the same stuff, in the same light, standing on the same ground. The product's screen is a thing in the film and takes part in it | Pasted on: a screenshot with a shadow, a cut-out with an edge, a line of type laid over a photograph |
 | **`look`** | Stop anywhere and it is a picture somebody would hang up. Clean colours that stand apart, black that is black, letters with a reason, real things that stir something: power, pride, invention, desire | A template. Gradients, glows, glass cards, stock desks, heavy type everywhere, empty frames |
 | **`sound`** | You would play it with the picture off. Music from the first frame, one tune that grows, a hole before the biggest moment, and every touch heard in its own material, on the frame | Wallpaper under the picture. A knock for each word. Effects that belong to nothing |
@@ -29,8 +29,13 @@ It never says how to get over it: there are a hundred ways, and the best one is 
 
 ## When it is good enough to show
 
-Nothing is `not yet`, and at least two things are `great`, in the eyes of two reviewers who did not talk to each other. Which two is up to the film. Nobody remembers
-a film for having no faults, so once the faults are gone, the next cut makes the best thing in it bigger.
+Two reviewers who did not talk to each other grade it. It is ready when they do not agree on a `not yet` for `idea`, `product`, `flow`, `motion`, `native`, `look` or `sound`, and when two lines are `great`: one for both of them, and
+another for at least one. Which two is up to the film. Nobody remembers a film for having no faults, so once the faults are gone, the next cut makes the best thing in it bigger.
+
+A `not yet` for `pace`, `feeling` or `surprise` says where the film could go. It does not hold it back, because the film we were asked to make again and again has two of them. Go there only while the product is on screen: the film that
+went for the feeling first lost the product for fifteen seconds.
+
+**This page answers to people, not the other way round.** What the owner of our films approved has to pass it, and what they turned down has to fail (`tools/qa/verdicts.test.mjs`). If a new rule breaks that, the rule is wrong.
 
 ## Breaking it
 

@@ -5,15 +5,15 @@ description: Make a faceless product launch film of 20 to 75 seconds, from a pit
 
 # Make a launch film
 
-You are the director. Find one chain of things, each turning into the next, that shows what somebody will have with this
-product. Prove it moving in eight seconds. Then build it, look at it, and fix it until a stranger stops for it.
+You are the director. First say what the product does, so plainly that it can be shown. Then find one chain of things, each turning into
+the next, that shows it being done. Prove it moving in eight seconds. Then build it, look at it, and fix it until a stranger stops for it.
 
 Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe sheet and a credits list, and a native
 3840x2160 60 fps master at -14 LUFS when the owner asks for it.
 
 ## What to read, and when
 
-Before the first frame, five files: this one, [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
+Before the first frame, six files: this one, [explain it first](../../../docs/explain.md), [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
 ([tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level says what a finished film does; [the standard](../../../docs/standard.md) is what it is graded on. Open the rest when you get there:
 
 | Step | Open |
@@ -27,8 +27,8 @@ Before the first frame, five files: this one, [the level](../../../docs/level.md
 | A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
-`films/press` and `films/dot` are the finished examples: one is made of real things, the other of the product's own screen, drawn in code. Read the `timing.ts` and one shot of the one that is
-nearer to yours, to learn how it is made. Never use its things, its chain or its look: a film that resembles one that is here has failed.
+`films/press` is the example: [what it does, frame by frame](../../../films/press/README.md#frame-by-frame). Every film has to explain and move as well as it does. Read that, its `timing.ts` and one shot, to learn how it is made. Never use its
+things, its chain or its look: a film that resembles one that is here has failed. (`films/dot` is there for one reason, to show how a screen is drawn in code. As a film it did not explain its product.)
 
 ## Work inside the kit
 
@@ -57,27 +57,28 @@ not depend on the answer.
 
 Six steps. Each has one gate, and a gate is something you look at, never a form you fill in.
 
-**1. One page.** `npm run new -- <film>`, then `brief.md`: what the viewer will be able to do, the claims the owner
-confirmed, and six to ten specific things to show. Strike everything that names a part of the product or of the film.
-If the brand is only a name and a mark, make its set-up first.
+**1. Say what it does.** `npm run new -- <film>`, then `brief.md`. First [the four plain lines](../../../docs/explain.md#1-four-plain-lines-before-any-idea): who, what they ask for in their own words, what the product
+does with it that can be seen, what they have afterwards. Then the table: every line of the film, and what does it on screen while it is there. Then the claims the owner
+confirmed, and six to ten specific things to show. If the brand is only a name and a mark, make its set-up first.
 Watch two to four films the owner loves: they set the level and are never the source.
-*Gate: every thing on the list could be photographed.*
+*Gate: a fresh agent gets only the right-hand column of the table, and says what the product does.*
 
-**2. Play, then chains.** [Play first](#play-first). Then write ten chains, one line each: "A becomes B becomes C, becomes the mark", with one link that is the product's own screen and one that is quiet: the moment somebody
+**2. Play, then chains.** [Play first](#play-first). Then write ten chains that carry the table, one line each: "A becomes B becomes C, becomes the mark", with one link that is the product's own screen and one that is quiet: the moment somebody
 feels something. Write three out.
-*Gate: a fresh agent can repeat the chain and say why each link follows.*
+*Gate: a fresh agent can repeat the chain, say why each link follows, and say what the product does. A chain that is only about its own changes is thrown out, however good they are.*
 
 **3. The moving proof. This is the main gate.** Eight seconds, with music: the opening and the hardest change, in their
-final materials. No second scene before it. The changes in [parts](../../../docs/parts.md) are code you can use today.
+final materials. First at a quarter of the size, moving within minutes: stills hide a dead film. No second scene before it. The changes in [parts](../../../docs/parts.md) are code you can use today.
 *Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` says what is great in it already. Then the owner sees it, or two of them side by
 side. If it is dull, change the idea. Polish never saved one.*
 
 Then write the plan, one line for each place, and `timing.ts`.
 
-**4. Build every world, then every join.** One finished still each, then the whole film in `npm run demo` with the score,
-then the joins one at a time.
-*Gate: `npm run check -- <film> --picture` names no word that is cut off or covered, `npm run bar` says it meets the bar, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
-join and every scene playing, with the words on. Then [show it early](../../../docs/level.md#show-it-early).*
+**4. The whole film, rough, then the seven questions.** One still each, then every shot moving at low resolution in `npm run demo` with the score, in one sitting. Show it to the owner, or to a fresh agent, and ask
+[the seven questions](../../../docs/explain.md#6-the-rough-cut-and-seven-questions). Throw out what does not explain, cut it again, three to five times. This is where our example became good. Only then every world at full
+quality, and the joins one at a time.
+*Gate: every section tells something about the product, and it is seen at work once from request to result. `npm run check -- <film> --picture` names no word that is cut off or covered, `npm run bar` says it meets the bar, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
+join and every scene playing, with the words on.*
 
 **5. Fresh eyes, until it is ready.** `npm run qa -- <film>`: new agents of your own kind open every frame, take the sound apart and grade the film against [the standard](../../../docs/standard.md), without a
 word from you. Work through what they find, make the best thing bigger, render, ask again. The owner's taste beats every
@@ -112,7 +113,7 @@ and list those choices at the end. Spending money and publishing still need a ye
 
 **The picture**
 
-1. **Show what the product makes, never how it works.** No code, commands, file names, check marks or feature names on screen, unless `brief.md` says that the viewers write code.
+1. **Show the product doing its job.** Somebody asks, it is done while we watch, they have it ([explain it first](../../../docs/explain.md)). Never how it works inside: no code, commands, file names, check marks or feature names on screen, unless `brief.md` says that the viewers write code.
    Every section sells this product and no other.
 2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,

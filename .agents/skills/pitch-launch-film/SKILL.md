@@ -6,7 +6,11 @@ description: Find the idea for a launch film before anything is built. List spec
 # Find the film
 
 A competent film with an ordinary idea is the most common way to fail, and no polish fixes it later. Your first answer is the
-average film, well described. So collect real things, ban the average, write many chains, and prove one in motion.
+average film, well described. An idea that does not show the product working is the second most common, and harder to notice, because it
+can be beautiful. So say [what the product does](../../../docs/explain.md) first, collect real things, ban the average, write many chains, and prove one in motion.
+
+Start from **what somebody has at the end**, never from a device. "One sheet of paper that folds into everything" and "one dot that is always there" were both turned down here: clever, and about themselves. "I made a soda" and then the soda's
+own launch film was kept. A device may come later, when it carries that.
 
 1. **Collect.** Read what the owner gave you, in their words. Then list twenty facts with a source: what people really made,
    booked, sent or fixed with this product, the name taken literally, the mark turned and cropped, one true thing about the
@@ -16,7 +20,7 @@ average film, well described. So collect real things, ban the average, write man
 3. **Ban the obvious.** Ask an agent that has seen none of this for the launch film it would make. Strike everything on its
    list, everything an earlier film in `films/` did, and anything a rival could use without changing a word.
 4. **Write ten chains,** one line each, with [chains](../../../docs/chains.md) open. If you can, let three agents write ten
-   each under different limits: only photographs, only one object, only one colour changing.
+   each under different limits: only photographs, only one object, only one colour changing. They get the facts and not your idea. What two of them find separately is strong. One more has only seen your last film, and says what a stranger misses in it.
 5. **Pick three and write them out.** For each: what is moving on frame 1; the middle frame of every change; the picture
    people would send to a friend; how the last shot answers the first; the tune's instruments in each world; and why it
    could fail, honestly.
@@ -25,6 +29,7 @@ average film, well described. So collect real things, ban the average, write man
 
 ## Tests
 
+- **Shown:** tell only what is seen, no words. Does somebody ask, is it done, do they have it? A chain that is only about its own changes fails here.
 - **Nameless:** tell the chain without the product's name. Would anyone still know which product it is?
 - **Retold:** a stranger watches once and tells it back. The links they skip are the weak ones.
 - **Stopped:** pause on any frame. Is there a specific thing on it?

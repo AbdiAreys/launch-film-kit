@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -52,6 +52,23 @@ test('a film has a chain before it has shots, and no way of changing more than t
   assert.deepEqual(levels(chainFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'), timing)), ['error'], 'the template is not a chain');
   const whips = {shots: Object.fromEntries(['a', 'b', 'c', 'd'].map((id, i) => [id, i ? {join: {how: 'whip'}} : {}]))};
   assert.match(chainFindings(brief, whips)[0].msg, /"whip" is used 3 times \(into b, c, d\)/);
+});
+
+test('a film says what the product does, and its pictures do what its lines say', () => {
+  const four = '1. **Who:** a small team\n2. **They ask, in their own words:** "Ship it."\n3. **What the product does with it, that can be seen:** it goes live\n4. **What they have afterwards:** a live site\n';
+  const table = (...rows) => `## What it does, and who asks\n\n${four}\n| The line | What does it on screen | Seconds |\n| --- | --- | --- |\n${rows.join('\n')}\n\n## The chain\n\n| a | b | c |\n`;
+  const done = ['| Ship it. | The button is pressed | 1 |', '| It is live. | The page opens | 3 |', '| Undo. | It goes back | 5 |'];
+  assert.deepEqual(explainFindings(table(...done)), []);
+  assert.equal(explainRows(table(...done).replaceAll('\n', '\r\n')).length, 3, 'a table with Windows line ends, and only the one under its own heading');
+  assert.deepEqual(levels(explainFindings('')), ['error']);
+  assert.deepEqual(levels(explainFindings(table(...done.slice(1)))), ['error'], 'three lines at least');
+  assert.deepEqual(levels(explainFindings(table(...done).replace('a small team', ''))), ['error'], 'somebody has to ask');
+  assert.deepEqual(levels(explainFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'))), ['error'], 'the template says nothing yet');
+  assert.deepEqual(levels(explainFindings(table(...done, '| On time. | Not done: trains go by | 7 |'))), ['warn']);
+  const most = explainFindings(table(...done, '| On time. | Not done: trains go by | 7 |', '| Loved. |  | 9 |'));
+  assert.deepEqual(levels(most), ['error']);
+  assert.match(most[0].msg, /2 of 5 lines .*"On time\.", "Loved\."/);
+  for (const id of ['press', 'hourfold']) assert.deepEqual(explainFindings(fs.readFileSync(path.join(ROOT, 'films', id, 'brief.md'), 'utf8')), [], id);
 });
 
 test('the product is drawn in code, not shown as a capture', () => {
