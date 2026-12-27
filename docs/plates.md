@@ -2,7 +2,7 @@
 
 Old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control, and moved the way [Press](../films/press/README.md) moves. `**Look:** plates` in `brief.md` chooses it, and `npm run new` writes it there.
 
-**Open two pictures before you design anything:** [eleven seconds of Moons](media/moons.jpg), the example for the design ([frame by frame](../films/moons/README.md)), and [Press](media/press.jpg), the example for the movement. The owner of our films
+**Open two pictures before you design anything:** [Moons](media/moons.jpg), the example for the design ([frame by frame](../films/moons/README.md)), and [Press](media/press.jpg), the example for the movement. The owner of our films
 liked the direction of the first "much more" than nearly every other film we made for them, and the second is what they want the kit to make again and again.
 
 It is for software, AI, developer tools, robots and products for companies: things with nothing to photograph. A plate is a picture somebody engraved, printed, painted or wove long ago. Its line, its ink and its paper are real, so nothing has to be imitated, and it looks
@@ -19,7 +19,7 @@ neither like stock nor generated. For things people eat, wear, play or give, cho
 | One verb, done by a thing that was made to do it | The verb: wind, sort, thread, weigh, unlock, pour, signal |
 | [The movement of Press](#move-it-like-press) | One move that nobody has seen |
 
-Lay a frame of yours beside Moons. Moons, star maps, paper dials, an orange disc on blue: then you have copied the film and not the look.
+Lay a frame of yours beside Moons. Moons, paper dials, a red disc in the middle, a heart: then you have copied the film and not the look.
 
 ## Find the plates
 
@@ -81,19 +81,23 @@ The plates are still pictures. Everything that makes them a film is here, and Pr
 2. **Each thing is made of the last one.** The picture is cropped and is a card, the card's moon is the button, the number on the wheel is a word in the sentence. [No cut](chains.md#ways-one-thing-becomes-another), and nothing arrives from outside when it could come out of what is there.
 3. **The frame is still and the parts act.** The camera does not move at all.
 4. **Get ready, fly, stop dead on the beat.** A gentle start, most of the way in a few blurred frames, a hard stop with its sound. Not an even slide, and no bounce.
-5. **Each change is another move.** The product's verb stays the same all through; the way the picture changes does not. Moons crops, deals, opens, floods, turns, splits, closes and gathers: eight in eleven seconds, each of them once. Write yours down before you draw a shot. When one comes back, change it.
+5. **Each change is another move.** The product's verb stays the same all through; the way the picture changes does not. Moons crops, deals, floods, winds, flies past, dances, rolls, closes, splits and gathers: ten in half a minute, each of them once. Write yours down before you draw a shot. When one comes back, change it.
 6. **A hush before the largest change.** Half a second to a second in which only the paper creeps.
 7. **In every hold one part goes on,** slowly: a ring, a needle, a cursor on its way. The shape that stays is still.
 8. **The end is made of what the viewer has met.** Nothing new comes in for the name. Moons lays its pictures round it in rings, so yours does something else: one plate put back together, a sheet that folds shut, the last part falling into its place.
 
 ### A burst
 
-Four to six plates, four or five frames each, changed in place on the beat. It is the one time a film may swap its picture from one frame to the next, and it holds only when all four are true: the plates are of one kind, the shape does not move by a pixel, something goes on moving through all of
+Four to eight plates, four to nine frames each, changed in place on the beat. It is the one time a film may swap its picture from one frame to the next, and it holds only when all four are true: the plates are of one kind, the shape does not move by a pixel, something goes on moving through all of
 them (one slow turn, a cursor), and the last one stays and does something for two seconds or more. Twice in a film at most. It has [no sound of its own](craft-sound.md#what-gets-a-sound): the music carries it. [Declare](08-review-loop.md#a-jump-that-is-meant) it in `timing.ts`.
 
-### Longer than eleven seconds
+### Longer than fifteen seconds
 
-A longer film asks again. It does not hold longer. Two or three requests, each with the same steps, [asked, done, had](explain.md#3-the-order-that-works), another plate that does it and another payoff, as Press goes from a soda to a font to an app. The shape and the control stay through all of them.
+A longer film asks again. It does not hold longer. Two or three requests, each with the same steps, [asked, done, had](explain.md#3-the-order-that-works), another plate that does it and another payoff. **Pick each plate for what it once did.** In Moons "make it move more" is answered by a disc of 1893 that makes drawings dance, and "put a love song on it" by a song that was written as a circle and one that was written as a heart. The shape and the control stay through all of them, and the next request is typed while the last one is still going on.
+
+### Another mood, the same film
+
+The owner of Moons liked its first cut in orange and blue, and asked for the next one to feel more romantic with the same idea. What changed: the two inks, the kind of plate (evenings, flowers and carved lacquer for planets) and the music. What did not: the shape, the control, the order of things and the way they move. A mood is chosen in the plates and the inks. It is never a filter over them.
 
 ## What gives it away
 

@@ -8,7 +8,7 @@ Use only what is in this folder. Do not look for the film's source, its brief or
 
 1. **Every two seconds.** For each sheet write one line: what is sounding, what starts and what stops, and what the picture above it does at that moment. Read the code at its top into the same line.
 2. **Every hit.** Does something on screen cause it? Is it on the frame (up to 1 frame late is fine, and early is worse than late)? Does anything large happen on screen in silence?
-3. **Holes and noises.** The music stops for a moment and comes back as if nothing had happened: that is a hole. A hole that the picture shares, before something big, is meant. A flat block of evenly
+3. **Holes and noises.** The music stops for a moment and comes back as if nothing had happened: that is a hole. A rest that the music itself plays before something big is meant. Music that is cut, stopped or repeated because the picture did something is a hole, also when both do it on the same frame. A flat block of evenly
    spaced lines that begins and ends at once, a click at an edge, a tone nothing on screen explains: that is a noise.
 4. **The whole.** Where does it grow, where does it rest, where is the largest moment, and does the picture have its largest moment there too? Does it start with the first frame and end with a last note?
 

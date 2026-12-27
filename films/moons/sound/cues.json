@@ -1,5 +1,5 @@
 {
- "about": "No cue. The film is cut to one piece of music, and the music makes every move: it holds, drops, runs away, stops and returns where the picture does. An effect on top of any of them would be a second answer to the same question.",
+ "about": "No cue. The film is cut to one piece of music that plays from the first frame to the last without a stop. Every move of the picture starts on its beat, and the music does not break off, repeat or drop out for any of them. An effect on top would be a second answer to the same question.",
  "space": "studio",
  "bed": {
   "lufs": -15
@@ -11,10 +11,13 @@
  },
  "cues": [],
  "silent": {
-  "night.*": "six pictures changed on the beat, a hand, a line of typing and a press: the music is held behind a filter and takes one breath on the press",
-  "back.*": "the drop is the press, and the beat that comes faster is the wheel",
-  "line.*": "the music stops with the wheel, and the room it was played in is all there is while somebody reads",
-  "twice.*": "the kick is back on the second moon, goes behind the wall with the pick, and returns on the one",
-  "end.*": "the widest bars of the track, and the name is on its last long note"
+  "night.*": "eight pictures changed on the beat, a hand, a line of typing and a press: the music is heard through a door, and the door opens on the press",
+  "back.*": "the first bar with the door open is the press, and the burst and the wheel run on its beat",
+  "line.*": "the wheel stops on a beat, and the music goes on",
+  "move.*": "the rings leave on the fourth beat, and the couple is caught on the next bar and dances to the band",
+  "song.*": "the drums open up where the song is asked for, and the heart closes and beats on theirs",
+  "pink.*": "typing and the halves that open: the band plays on",
+  "twice.*": "the band of numbers, the press and the moons that close move on the beat",
+  "end.*": "the wall comes out on the first beat of a bar, and the last chord is the name alone"
  }
 }

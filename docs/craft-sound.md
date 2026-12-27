@@ -9,7 +9,7 @@ Viewers praise sound more exactly than anything else in a launch film, and they 
 
 1. **The bass is withheld, then given.** 19 of 38 films hold it back at the start, typically for about 5 seconds. Most of them take it out again later. This is the main way launch films build tension. Risers are
    not.
-2. **The biggest hit has a hole in front of it.** After a gap, a hit rises 25 to 36 dB above what came before. Inside running music it rises 3 to 17. The size comes from the hole.
+2. **The biggest hit has room in front of it, and the room is played.** After a gap, a hit rises 25 to 36 dB above what came before. Inside running music it rises 3 to 17. So the music is thin there: the drums and the bass leave for a few beats, and something rings on. It is written that way. [Nobody cuts it into a track](#one-piece-of-music-never-broken).
 3. **A dry hand in a wet world.** Clicks, keys and taps are close and dry. Echo belongs to chords, big moves and the mark.
 
 More sounds do not help. In 12 of 16 pairs we measured, the passage our breakdowns praised was quieter than the one they faulted.
@@ -56,11 +56,13 @@ Rules under all of them:
   a film whose music starts later than that, and warns when the first 2.5 s are more than 14 LU under the rest.
 - **To thin music, take out the low end and keep the top.** Open a high-pass at about 150 Hz. The "music through a wall" sound is the opposite, and models
   report it in films where the top never went away. Use it only for a thing that is being switched on, and open it in 8 to 12 frames.
-- **One full stop per film,** 0.5 to 0.7 s, for the moment that deserves it.
+- **A full stop is written, or there is none.** One in a film at most, 0.5 to 0.7 s, in music that was composed with it. [In a track, none](#one-piece-of-music-never-broken).
 - **The loudest moment is the main reveal.** In the 21 films where we placed it, it fell on the logo twice.
 - **Choose how cuts meet the beat** ([craft-edit](craft-edit.md)): every cut, or only three to six section changes.
 
 ## Gaps
+
+What a rest says when it is part of the music. This is for music you write, and not for a finished track.
 
 | Length | What it says |
 | --- | --- |
@@ -118,21 +120,24 @@ were measured, and the layers are our reading of them. The film's own material c
 | **The joke room** | One sound in a huge space while every other sound in the film is dry, then one dry click | The single surprise |
 | **Mark** | `tone` at 37 Hz with partials at 73 and 148 Hz, rise 0.1, fall 0.75, under a chord | The frame the mark turns solid |
 
-## The music makes the move
+## One piece of music, never broken
 
-The best answer to a big change of picture is the music changing with it. Then the film has one sound, and nothing in it sounds laid on top. Choose the frames first, then do this to the track or write it in `score.json`:
+**One track, played once, from the first frame to the last. The picture is cut to it.** We tried it the other way round in Moons: the music held its breath on the press, repeated a beat faster and faster with a wheel, stopped dead with it and came back. On paper every move had its sound. Its owner said "still choppy and not seamless".
 
-| The picture | The music |
-| --- | --- |
-| Something is found, asked for, got ready | Behind a wall: a low-pass that opens slowly, no kick, or a kick from the next room |
-| A press that sets everything off | A breath of nothing, 40 to 60 ms, that ends one frame after the press. Then all of it, on that frame |
-| Something runs faster and faster | One beat of the track, caught, and repeated: half, quarter, eighth. Raise it a little each time and take the floor out |
-| It stops dead | Every dry sound is cut on that frame. Leave the room it was played in, and nothing else, for as long as somebody has to read |
-| It comes back | The next chord backwards into the frame, then the beat |
-| A choice, a close look | The low-pass shuts for a beat, and opens on the answer |
-| The name | The widest bars of the track, and a last note that is over on the last frame |
+| The picture | What to do | Not this |
+| --- | --- | --- |
+| A press that sets everything off, a new world | Put it on the first beat of a bar where the track opens by itself: the drums, the bass or the voice come in | A gap before it, a stop, a drop made with an edit |
+| Something runs faster and faster | Let it run through one bar, and stop it on a beat | A beat that is caught and repeated |
+| It stops, and somebody reads | The band plays on | A cut to silence |
+| Something is found, asked for, got ready | The first bars may be heard through a door: one low-pass over the whole track that opens over seconds, and is open on the press. Once in a film | A filter that shuts and opens for every close look |
+| The name | The end of a phrase, its last chord, and the room it was played in | The music faded in the middle of a bar |
 
-A sung or spoken word may land on its picture, once: "blue" on the frame where the blue one comes out. Keep the low end in the middle and in the key of the track, and let it come and go: a film whose bass never leaves has no drop.
+- **Choose the part of the track before you time a shot.** Find a stretch that is as long as the film and opens up where the film does, and lay the grid on its bars (`npm run beats -- song.wav`). Then the drop you need is one somebody played.
+- **If the track is too long, use one stretch of it.** Joining two is a last resort: on a bar line, where the same chord and the same drums meet, and never where the picture changes too.
+- **Check that nothing breaks.** Listen with your eyes shut. If you can point at a frame where something was edited, move the picture and give the music back.
+- A silence belongs in a film whose music was written with it. Then it is in the score, and not in the mix.
+
+A sung or spoken word may land on its picture, once: "blue" on the frame where the blue one comes out. Keep the low end in the middle and in the key of the track.
 
 ## What gets a sound
 

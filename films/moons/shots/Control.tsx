@@ -2,42 +2,55 @@ import React from 'react';
 import {type Measure, useWidths} from '../../../src/engine/measure';
 import {clamp01, grid, lerp, ramp} from '../../../src/engine/motion';
 import {Caret, DISC, Say, Strip, fade, glide, land} from '../kit';
-import {BACK, C, CHANGE, NAME, PICK, SAY, TAG, X, Y} from '../theme';
+import {BACK, C, LOVE, MOVE, NAME, PICK, PINK, SAY, TAG, X, Y} from '../theme';
 import {E} from '../timing';
 
 // The kit's control from the moment the wheel stops to the name. Every line of the film after the first ask is on it: what came back, what to change, which one, and who made it.
-const EDGE = 477; // how far the words reach from the middle
+// It comes out from behind the button when somebody has something to say, and goes back in when it is sent.
+const PAD = 60; // from the end of the control to its words
+const [NARROW, WIDE, LAST] = [1056, 1440, 1290]; // for the answer, for an ask beside the button, and for the name
 const RUN: Measure[] = [{text: TAG, font: `500 48px ${SAY}`}];
 const letters = (s: string, t: number, a: number, b: number) => s.slice(0, Math.floor(clamp01((grid(t) - a + 1) / (b - a)) * s.length + 1e-6));
+/** Every ask: its words, the frames its first and last letter are typed, the frame it is sent, and the cut it asks about. */
+const ASKS = [
+  {words: MOVE, from: E['move.key.0'], to: E['move.key.8'], sent: E['move.send'] + 9, cut: 'cut 1'},
+  {words: LOVE, from: E['move.love.0'], to: E['move.love.8'], sent: E['song.roll'] + 9, cut: 'cut 2'},
+  {words: PINK, from: E['pink.key.0'], to: E['pink.key.9'], sent: E['twice.press'] + 1, cut: 'cut 3'},
+  {words: PICK, from: E['twice.pick.0'], to: E['twice.pick.6'], sent: E['end.shrink'], cut: 'cut 3'},
+];
 
 export const Control: React.FC<{t: number}> = ({t}) => {
   const widths = useWidths(RUN);
-  const {'line.say': say, 'line.walk': walk, 'line.key.0': k0, 'line.key.11': k1, 'twice.split.0': split, 'twice.press': press, 'twice.pick.0': p0, 'twice.pick.6': p1, 'end.shrink': end, 'end.name': name, 'end.tag': tag, 'end.land': done} = E;
+  const {'line.say': say, 'move.walk': walk, 'move.send': send, 'move.ask': again, 'song.roll': roll, 'pink.open': open, 'pink.part': part, 'twice.split.0': split, 'twice.press': press, 'end.shrink': end, 'end.name': name, 'end.tag': tag, 'end.land': done} = E;
   if (t < say || !widths) return null;
-  const come = ramp(t, say, say + 8, land(4));
-  const wide = ramp(t, walk, walk + 8, glide);
-  const last = ramp(t, end + 3, end + 14, glide);
-  const gone = 1 - fade(t, end, end + 4);
-  const said = fade(t, say + 3, say + 7) * (1 - fade(t, walk - 3, walk + 1));
-  const second = t >= split && t < press + 1; // while there are two, the control is about the new one
-  const ask = t < press + 1 ? letters(CHANGE, t, k0, k1) : letters(PICK, t, p0, p1);
-  const typing = (t >= walk + 4 && t < k1 + 2) || (t >= press + 1 && t < p1 + 4);
+  // out from behind the button, 0 to 1: once for the answer and the first change, once for the second, and then for good
+  const out = Math.max(ramp(t, say, say + 9, land(4)) * (1 - ramp(t, send, send + 8, glide)), ramp(t, again, again + 9, land(4)) * (1 - ramp(t, roll, roll + 8, glide)), ramp(t, open, open + 9, land(4)));
+  if (out <= 0.004) return null;
+  const last = ramp(t, end + 3, end + 16, glide);
+  const wide = t < walk ? NARROW : t < send + 9 ? lerp(NARROW, WIDE, ramp(t, walk, walk + 9, glide)) : lerp(lerp(WIDE, 1120, ramp(t, part, part + 14, glide)), LAST, last);
+  const w = lerp(225, wide, out);
+  const words = fade(out, 0.84, 0.97);
+  const said = words * fade(t, say + 4, say + 8) * (1 - fade(t, walk - 3, walk + 1));
+  const ask = ASKS.find((a) => t < a.sent) ?? ASKS[3];
+  const typing = t < ask.to + 5;
+  const two = t >= split && t < press + 1; // while there are two, the control is about the new one
+  const gone = words * (1 - fade(t, end, end + 4));
   return (
-    <Strip w={lerp(lerp(lerp(225, 1056, come), 1056, wide), 1290, last)} h={lerp(lerp(lerp(201, 177, come), 177, wide), 201, last)} shade={come}>
+    <Strip w={w} h={lerp(lerp(201, 177, out), 201, last)} shade={out}>
       {said > 0 && (
         <>
           <Say x={X - DISC - 39} y={Y + 18} size={54} from="right" opacity={said}>{BACK[0]}</Say>
           <Say x={X + DISC + 39} y={Y + 18} size={54} opacity={said}>{BACK[1]}</Say>
         </>
       )}
-      {t >= walk + 4 && gone > 0 && (
+      {t >= walk + 3 && gone > 0 && (
         <>
-          <Say x={X - EDGE} y={Y + 18} size={54} opacity={gone}>{ask}{typing && <Caret h={60} />}</Say>
-          <Say x={X + EDGE} y={Y + 18} size={54} from="right" color={second ? C.blue : C.quiet} opacity={gone * fade(t, walk + 4, walk + 8)}>{second ? 'cut 2' : 'cut 1'}</Say>
+          <Say x={X - w / 2 + PAD} y={Y + 16} size={48} opacity={gone}>{letters(ask.words, t, ask.from, ask.to)}{typing && <Caret h={54} />}</Say>
+          <Say x={X + w / 2 - PAD} y={Y + 16} size={48} from="right" color={two ? C.rose : C.quiet} opacity={gone * fade(t, walk + 3, walk + 7)}>{two ? 'cut 4' : ask.cut}</Say>
         </>
       )}
-      {t >= name && <Say x={X - 588} y={Y + 16} size={48}>{letters(NAME, t, name, name + 6)}</Say>}
-      {t >= tag && <Say x={X + 588 - widths[0]} y={Y + 16} size={48} color={C.quiet}>{letters(TAG, t, tag, done)}</Say>}
+      {t >= name && <Say x={X - LAST / 2 + PAD} y={Y + 16} size={48}>{letters(NAME, t, name, name + 12)}</Say>}
+      {t >= tag && <Say x={X + LAST / 2 - PAD - widths[0]} y={Y + 16} size={48} color={C.quiet}>{letters(TAG, t, tag, done)}</Say>}
     </Strip>
   );
 };

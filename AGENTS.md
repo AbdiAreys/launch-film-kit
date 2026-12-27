@@ -37,7 +37,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | --- | --- |
 | `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
 | `films/press/` | The example, about this kit: [what it does, frame by frame](films/press/README.md#frame-by-frame). It is the level for explaining and for movement. Learn how it is made, never reuse its look |
-| `films/moons/` | The example for the design, also about this kit: [frame by frame](films/moons/README.md#frame-by-frame). Eleven seconds of old pictures round one shape. Learn how it is made, never reuse its moons, dials or colours |
+| `films/moons/` | The example for the design, also about this kit: [frame by frame](films/moons/README.md#frame-by-frame). Half a minute of old pictures round one shape. Learn how it is made, never reuse its moons, dials, heart or colours |
 | `films/dot/` | A second film about the kit, only to see how a product's screen is drawn in code. It does not explain its product, so it is no example of a film |
 | `films/hourfold/` | An older example, for an invented product: one device on plain ground |
 | `public/<film>/` | What the film loads: `photos/`, `audio/`, `fonts/`, `captures/` (the real product, to draw its screens from); `3d/` and `textures/` only with rendered 3D |

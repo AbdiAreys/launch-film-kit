@@ -7,10 +7,10 @@ import {X, Y} from '../theme';
 import {E, T} from '../timing';
 import {Control} from './Control';
 
-// The change that was asked for, on the thing itself: the same moon in blue comes out from behind the first. One of the two is pressed, and there is one.
+// The change that was asked for, on the thing itself: the same moon in pink comes out from behind the first. One of the two is pressed, and there is one.
 const {split, reach, press, leave, one} = T.twice.events;
 export const Twice: React.FC = () => (
-  <Shutter when={[[split[0], split[0] + 13], [reach, press], [press + 1, one + 1]]} samples={16}>
+  <Shutter when={[[split[0], split[0] + 16], [reach, press], [press + 1, one + 2]]} samples={16}>
     <Scene />
   </Shutter>
 );

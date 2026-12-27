@@ -30,9 +30,9 @@ The film above is about this kit, and the kit made it, music included. The soda,
 | **[Tech](docs/tech.md)** | A real screen or machine worth filming close | Near-black or near-white, one signal colour that means something, words and photographs made of lamps |
 | **Colour**, the film above | Things people eat, wear, play or give | A strong ground for every thing in the film |
 
-[![Twelve frames of Moons: moons in old prints, a pointer boxing one of them as my app, Need a launch film on a strip with a play button, an eclipse, a paper wheel of 1540 with the clock of the film in the middle, a second moon in blue, and all the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4)
+[![Twelve frames of Moons: a red sun in an old painting, a pointer boxing a red moon as my app, Need a launch film on a strip with a play button, a white camellia with a red heart, a paper wheel of 1540 with the clock of the film in the middle, couples dancing on a disc of 1893, a song written as a circle, a song written as a heart, a second moon in pink, and the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4)
 
-[Moons](films/moons), also about this kit: [eleven seconds, with sound](docs/media/moons-720p.mp4). Every picture in it is between 110 and 490 years old and free to use.
+[Moons](films/moons), also about this kit: [half a minute, with sound](docs/media/moons-720p.mp4). Every picture in it is between 110 and 750 years old and free to use.
 
 ## Install
 

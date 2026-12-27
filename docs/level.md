@@ -15,7 +15,7 @@ and nothing about how yours should look. Read it before the first shot, and agai
 | Second 3 | The first thing has turned into something else |
 | Every second after | Something new: the thing acts, the ground changes, the next thing arrives. Nobody waits |
 | Every 4 to 6 seconds | A new place, unlike the one before it. In the colour look it has its own ground, light and instruments. With plates it is another plate, or the same one opened. In the tech look the grounds are few, so it is another object, another part of the screen or another state, on one of them |
-| Two thirds in | The biggest change in the film, after a hole in the music |
+| Two thirds in | The biggest change in the film, on the bar where the music opens up |
 | Before the end | The product's own part in all this, plainly: everything the viewer saw, being made |
 | Last 3 seconds | The name, what it is in about five words, where to get it. Moving until the last frame, with the last note under it. Nothing comes after |
 
@@ -28,13 +28,13 @@ with this product, or what it does for them? A beautiful section that could adve
 
 | | Plates | Tech | Colour | Moons (plates) | Press (colour) | Twelve tech launches, the middle one |
 | --- | --- | --- | --- | --- | --- | --- |
-| Movement in the first 1.5 s | 10 or more | 8 or more | 10 or more | 19 | 22 | 2.1 |
-| Movement, whole film | 12 or more | 8 or more | 14 or more | 21 | 27 | 8.7 |
-| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 0 s | 3.1 s | 7 s |
-| Time standing still | 10% or less | 10% or less | 10% or less | 4.5% | 0.5% | 13% |
-| Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 13 | 11 | 2.3 |
-| Strong colour, average over the film | 10% or more | 25% or less | 30% or more | 22% | 61% | 3% |
-| Dark to light over the film | 0.3 or more | 0.25 or more | 0.35 or more | 0.43 | 0.53 | 0.52 |
+| Movement in the first 1.5 s | 10 or more | 8 or more | 10 or more | 25 | 22 | 2.1 |
+| Movement, whole film | 12 or more | 8 or more | 14 or more | 17 | 27 | 8.7 |
+| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 1.7 s | 3.1 s | 7 s |
+| Time standing still | 10% or less | 10% or less | 10% or less | 6.4% | 0.5% | 13% |
+| Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 9 | 11 | 2.3 |
+| Strong colour, average over the film | 10% or more | 25% or less | 30% or more | 32% | 61% | 3% |
+| Dark to light over the film | 0.3 or more | 0.25 or more | 0.35 or more | 0.42 | 0.53 | 0.52 |
 
 All three are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 

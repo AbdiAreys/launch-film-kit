@@ -105,7 +105,7 @@ before the downbeats, crosses over in 8 ms where two bars were not neighbours, a
 and it refuses a track whose tempo is more than 1% off. It works the same on a licensed track or your own recording:
 `npm run sound -- <id> --score track:song.wav`.
 
-Listen at every join it lists. Change the map, not the film, when one sounds wrong. When the owner cuts shots, write the
+A map with one row is the best one: [the music is not broken](craft-sound.md#one-piece-of-music-never-broken) to follow the picture. Listen at every join it lists. Change the map, not the film, when one sounds wrong. When the owner cuts shots, write the
 new map: never splice a hole.
 
 ### 4. Music without a key
@@ -173,7 +173,7 @@ The film plays a FLAC. An AAC encoder adds a short silence in front, and not eve
 ### 8. Look at the arc
 
 `npm run arc -- <id>` draws loudness and the low, middle and high bands over the film's events, and lists what is flat, missing, cut off or silent by accident. `--ref film.mp4` lays your
-best reference underneath. Check that the bass leaves and returns where the plan says, and that the biggest hit has a hole in front of it.
+best reference underneath. Check that the bass leaves and returns where the plan says, and that the music is thin in front of the biggest hit.
 
 ### 9. Prove the picture moves where the events say
 

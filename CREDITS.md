@@ -66,10 +66,13 @@ All public domain or CC0. [films/moons/credits.md](films/moons/credits.md) has t
 
 | What | Whose | From |
 | --- | --- | --- |
-| Seven moons | Hokusai, Hiroshige, Totoya Hokkei, Charles François Daubigny, Martin Johnson Heade, Arthur Wesley Dow and Maurice Denis | Cleveland Museum of Art, Open Access |
-| Comet, Jupiter, eclipse, Saturn | Étienne Léopold Trouvelot, 1874 to 1881 | Wikimedia Commons |
-| The last sky | Andreas Cellarius, 1660 | Wikimedia Commons |
+| Evenings, a feast and flowers | Hokusai, Hiroshige (two), Frederic Edwin Church, Charles François Daubigny, Odilon Redon (two), and painters of Lucknow and the Pahari kingdoms whose names are not known | Cleveland Museum of Art, Open Access |
+| The camellia | Abbé Laurent Berlèse, 1839 to 1843 | Cleveland Museum of Art, Open Access |
+| Two carved dishes | Lacquer, China, 1271 to the early 1400s | Cleveland Museum of Art, Open Access |
+| The map of the sky | Andreas Cellarius, 1660 | Wikimedia Commons |
 | The paper wheels | Peter Apian, 1540, in the copy of the Metropolitan Museum of Art | Wikimedia Commons |
+| The dancing couple | Eadweard Muybridge, 1893, Library of Congress | Wikimedia Commons |
+| The songs written as a circle and as a heart | Baude Cordier, about 1400, Chantilly Codex | Wikimedia Commons |
 | The moon | Jean-Dominique Cassini, 1679 | Wikimedia Commons |
 
 They were cropped, one shape in each was printed in another ink, and the wheels were cut into rings.

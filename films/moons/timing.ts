@@ -1,39 +1,57 @@
 // The timing of this film: the one place where a frame number is written down. The shots animate from it, the mix places every sound on it (npm run sound), and the
-// checks read it (npm run check). At 150 BPM a beat is 12 frames, and every cut sits on one.
+// checks read it (npm run check). At 105.88 BPM a beat is 17 frames and a bar is 68, and every cut sits on one.
 import {type Timing, filmEvents, makeGrid} from '../../src/engine/grid.ts';
 
-export const G = makeGrid(150, 7);
-const {at} = G;
+export const G = makeGrid(1800 / 17, 13);
+const {at, beat} = G;
 const run = (n: number, from: number, step = 1) => Array.from({length: n}, (_, i) => from + i * step);
 
-const WIND = 31; // frames the wheel turns for
+const WIND = 3 * beat; // frames the wheel turns for
 /** How far the wheel has turned, 0 to 1. It starts gently, flies, and stops dead on the beat. */
 export const wound = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x ** 1.9 * (1.9 - 0.9 * x));
 /** The clock on the disc while the film is made: from 0:00 to the length of this film, in whole seconds. */
 export const clockAt = (x: number) => Math.floor(G.seconds * wound(x));
 
 const shots = {
-  // One moon through six nights by six people. Somebody picks it: that is the product. Its film is dealt out as cards, and the ask for it is typed on the control.
+  // One round thing in eight pictures by eight people. Somebody picks it: that is the product. Its film is dealt out as cards, and the ask for it is typed on the control.
   night: {
-    from: at(1), to: at(2, 3),
-    events: {print: [0, 6, 12, 15, 18, 24], drag: 27, let: 38, card: [49, 50, 52, 53, 55, 56], strip: 52, key: run(14, 59), click: 83},
+    from: at(1), to: at(3),
+    events: {print: [0, 17, 26, 34, 38, 42, 46, 51], drag: 58, let: 68, card: [79, 80, 82, 83, 85, 86], strip: 85, key: run(14, 93, 2), click: 135},
   },
-  // Play. The frame floods, a picture every four frames, and the last of them is a paper wheel. The clock of the film runs with it.
+  // Play. The frame floods, a round picture every six frames, and the last of them opens into a paper wheel. The clock of the film runs with it.
   back: {
-    from: at(2, 3), to: at(4),
-    events: {flood: 0, sky: run(5, 10, 4), bloom: 29},
+    from: at(3), to: at(4, 1),
+    events: {flood: 0, sky: run(4, 10, 6), bloom: 2 * beat},
     join: {how: 'carry', what: 'the button and everything round it: the press happens on the last frame of the shot before'},
   },
-  // It stops dead, and the clock is the play button again: cut 1 is there. Then the rings fly past, and the next thing is asked.
-  line: {from: at(4), to: at(5), events: {stop: 0, say: 2, open: 28, walk: 30, key: run(12, 34)}, join: {how: 'carry', what: 'the wheel, which has just stopped, and the disc'}},
+  // It stops dead, and the clock is the play button again: cut 1 is there.
+  line: {from: at(4, 1), to: at(5), events: {stop: 0, say: 2}, join: {how: 'carry', what: 'the wheel, which has just stopped, and the disc'}},
+  // The first change is about movement. The rings fly past, and a disc of 1893 spins up behind the button until the beat catches it: then its couple dances. The next change is typed while they do.
+  move: {
+    from: at(5), to: at(7),
+    events: {walk: 1, key: run(9, 6, 3), send: 3 * beat, lock: 4 * beat, ask: 6 * beat, love: run(9, 6 * beat + 7, 2)},
+    join: {how: 'carry', what: 'the wheel, the disc and the control, which only opens wider'},
+  },
+  // The second is about sound. The dance rolls out of the frame, and a love song written as a circle rolls in after it and is played. The other song of that book is a heart: its halves meet round the button.
+  song: {
+    from: at(7), to: at(9),
+    events: {roll: 1, dock: beat, bar: run(4, beat, beat), halves: 5 * beat, meet: 6 * beat, throb: [7 * beat, 7 * beat + 6]},
+    join: {how: 'carry', what: 'the disc and the dancing couple, which roll away together'},
+  },
+  // The third is about colour. The heart opens, and the moon that was behind the button is there with the band of numbers round it.
+  pink: {from: at(9), to: at(10), events: {open: 0, key: run(10, 6, 2), throb: [beat, beat + 6], part: 2 * beat}, join: {how: 'carry', what: 'the heart and the disc'}},
   // The second cut comes out from behind the first. One of them is pressed, and there is one.
   twice: {
-    from: at(5), to: at(6, 1),
-    events: {split: [0, 6], reach: 12, press: 24, merge: 25, pick: run(7, 27), leave: 28, one: 36},
+    from: at(10), to: at(11),
+    events: {split: [0, 9], reach: beat, press: 2 * beat, merge: 2 * beat + 1, pick: run(7, 2 * beat + 3, 3), leave: 2 * beat + 5, one: 3 * beat},
     join: {how: 'carry', what: 'the moon, its band of numbers and the control'},
   },
-  // The moon becomes the button again, and every picture of the film comes out from behind it.
-  end: {from: at(6, 1), to: at(8), events: {shrink: 0, card: run(10, 3, 1), name: 12, tag: 16, land: 24}, join: {how: 'carry', what: 'the moon, which shrinks into the button, and the control'}},
+  // The moon becomes the button again, and every picture of the film comes out from behind it. At the end they all go back in, and the moon that was picked is left behind the name.
+  end: {
+    from: at(11), to: at(14),
+    events: {shrink: 0, card: run(10, 3), name: beat, tag: 2 * beat, land: 3 * beat, home: 8 * beat, gone: 9 * beat},
+    join: {how: 'carry', what: 'the moon, which shrinks into the button, and the control'},
+  },
 } satisfies Timing['shots'];
 
 export const T = shots;
@@ -41,10 +59,11 @@ export type ShotId = keyof typeof shots;
 export const TIMING: Timing = {
   grid: G, shots,
   declared: [
-    {from: 6, to: 25, why: 'a burst: six moons by six people, changed in place on the beat round a disc that does not move'},
-    {from: 94, to: 111, why: 'a burst: five skies, four frames each, on one slow turn that the paper wheel takes over'},
+    {from: 17, to: 52, why: 'a burst: eight pictures by eight people, changed in place on the beat round a disc that does not move'},
+    {from: 146, to: 170, why: 'a burst: four round pictures, six frames each, on one slow turn that the paper wheel takes over'},
+    {from: 340, to: 409, why: 'the disc of 1893 as it was made to be seen: a drawing every two frames, each a thirteenth of a turn on, so that the couple dances in its place'},
   ],
 };
-/** Every event as a frame of the film: E['line.open'], E['night.print.3']. The things in this film live longer than one shot. */
+/** Every event as a frame of the film: E['move.send'], E['night.print.3']. The things in this film live longer than one shot. */
 export const E = filmEvents(TIMING);
 export {WIND};
