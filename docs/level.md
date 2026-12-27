@@ -1,7 +1,7 @@
 # The level: what a finished film here does
 
-There are two looks, and `brief.md` names one: [tech](tech.md), near-black or near-white with one signal colour, or `colour`, many strong grounds. This page holds for both. Where it
-asks for strong colour, a tech film reads: strong light, strong contrast, and the signal colour when it means something.
+There are three looks, and `brief.md` names one: [plates](plates.md), where a new film starts, [tech](tech.md), or `colour`, many strong grounds. This page holds for all of them. Where it
+asks for strong colour, a film in one of the first two reads: strong light, strong contrast, and the product's own ink when it means something.
 
 Every film made with this kit is held to this page, and graded on [the standard](standard.md). It says what [the example](../films/press/README.md) does, second by second and in numbers,
 and nothing about how yours should look. Read it before the first shot, and again when the film is whole.
@@ -14,7 +14,7 @@ and nothing about how yours should look. Read it before the first shot, and agai
 | Second 2 | The viewer knows what the product does, because a person has asked for something and [it is being done](explain.md). Works muted |
 | Second 3 | The first thing has turned into something else |
 | Every second after | Something new: the thing acts, the ground changes, the next thing arrives. Nobody waits |
-| Every 4 to 6 seconds | A new place, unlike the one before it. In the colour look it has its own ground, light and instruments. In the tech look the grounds are few ([tech](tech.md#what-it-is-made-of)), so the place is another object, another part of the screen or another state, on one of them |
+| Every 4 to 6 seconds | A new place, unlike the one before it. In the colour look it has its own ground, light and instruments. With plates it is another plate, or the same one opened. In the tech look the grounds are few, so it is another object, another part of the screen or another state, on one of them |
 | Two thirds in | The biggest change in the film, after a hole in the music |
 | Before the end | The product's own part in all this, plainly: everything the viewer saw, being made |
 | Last 3 seconds | The name, what it is in about five words, where to get it. Moving until the last frame, with the last note under it. Nothing comes after |
@@ -26,17 +26,17 @@ with this product, or what it does for them? A beautiful section that could adve
 
 `npm run bar -- <film>` holds a film to the column of its look. A film that is quiet on purpose says `**Energy:** calm` in its `brief.md`.
 
-| | Colour look | Tech look | The example (colour) | Twelve tech launches, the middle one |
-| --- | --- | --- | --- | --- |
-| Movement in the first 1.5 s | 10 or more | 8 or more | 22 | 2.1 |
-| Movement, whole film | 14 or more | 8 or more | 27 | 8.7 |
-| Longest wait for something new | 4 s or less | 4 s or less | 3.1 s | 7 s |
-| Time standing still | 10% or less | 10% or less | 0.5% | 13% |
-| Changes of ground in 30 s | 7 or more | 2 or more | 11 | 2.3 |
-| Strong colour, average over the film | 30% or more | 25% or less | 61% | 3% |
-| Dark to light over the film | 0.35 or more | 0.25 or more | 0.53 | 0.52 |
+| | Plates | Tech | Colour | Moons (plates) | Press (colour) | Twelve tech launches, the middle one |
+| --- | --- | --- | --- | --- | --- | --- |
+| Movement in the first 1.5 s | 10 or more | 8 or more | 10 or more | 19 | 22 | 2.1 |
+| Movement, whole film | 12 or more | 8 or more | 14 or more | 21 | 27 | 8.7 |
+| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 0 s | 3.1 s | 7 s |
+| Time standing still | 10% or less | 10% or less | 10% or less | 4.5% | 0.5% | 13% |
+| Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 13 | 11 | 2.3 |
+| Strong colour, average over the film | 10% or more | 25% or less | 30% or more | 22% | 61% | 3% |
+| Dark to light over the film | 0.3 or more | 0.25 or more | 0.35 or more | 0.43 | 0.53 | 0.52 |
 
-Both looks are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
+All three are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 
 **Never add something to reach a number.** An extra message, row or card to fill a still moment is noise, and so is a wobble. Make what is there move with a
 purpose, or shorten the hold. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
@@ -62,7 +62,7 @@ Taste is not being quiet. [The example](../films/press/README.md#frame-by-frame)
 
 - **The word and the thing are one picture.** The mountain stands in the name, the sound hole is the O, the can wears its own word. A caption on one side with an object on the other is a slide: once in a film it is a rest, every time it is a
   template. Ask of each line what it could be made of, stand behind, be cut by or be carried on.
-- **No layout comes back** unless coming back is the point. Cover the words: if two shots have the same shape, one of them is not designed yet.
+- **No layout comes back** unless coming back is the point. In [plates](plates.md) the shape and the control stay, so everything round them changes. Cover the words: if two shots have the same shape, one of them is not designed yet.
 - **Everything on screen has a job.** Corner brackets, slashes, serial numbers, a status in small capitals, the product's name on its own screen: they only look technical. Take each thing away in turn. What nobody misses stays away.
 - **Apart or together, never nearly.** Two things overlap because you meant it, or they have clear room. A full stop that brushes a ticket, or a pointer over the one digit that matters, is an accident.
 - **The pictures come from one world.** One light, one warmth, one distance. A warm hand beside a grey one is two photographs.

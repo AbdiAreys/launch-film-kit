@@ -15,8 +15,8 @@ export const C = {
   quiet: '#8B8F94',
 };
 
-/** A ground and the ink that goes on it, one pair for each place in the film. Placeholders for a tech film: dark, light and one
- * signal colour (docs/tech.md). A film with `**Look:** colour` has a strong ground for each thing instead. Take yours from your things and your brand. */
+/** A ground and the ink that goes on it, one pair for each place in the film. Placeholders: dark, light and one
+ * ink of the product. A film with `**Look:** colour` has a strong ground for each thing instead. Take yours from your things and your brand. */
 export const PAIRS: readonly (readonly [string, string])[] = [['#0D0E10', '#ECEDEE'], ['#ECEDEE', '#0D0E10'], ['#FF5A1F', '#0D0E10']];
 
 // These two are placeholders. Choose __NAME__'s own with the skill set-film-type: npm run fonts -- use __ID__ voice=<font>.

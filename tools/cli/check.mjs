@@ -104,7 +104,7 @@ const cueFile = path.join(ROOT, 'out', film, 'sound', 'cues-placed.json');
 if (fs.existsSync(cueFile)) add(cueFindings(readJson(cueFile), events));
 // a sound on every word or card of a group
 const cuesFile = path.join(dir, 'sound', 'cues.json');
-if (fs.existsSync(cuesFile)) add(staggerFindings(readJson(cuesFile), events));
+if (fs.existsSync(cuesFile)) add(staggerFindings(readJson(cuesFile), events, TIMING.declared));
 // the music on its own: does the film open on music, or on silence with a few effects over it
 const musicFile = path.join(ROOT, 'out', film, 'sound', 'music-only.wav');
 if (fs.existsSync(musicFile)) add(openingFindings({levels: momentary(musicFile, 4), lufs: loudness(musicFile)?.lufs ?? null}));

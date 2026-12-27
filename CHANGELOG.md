@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [A picture that changes has no sound of its own](docs/craft-sound.md#what-gets-a-sound). `npm run check` stops a cue that sounds on every picture of a declared burst, and a `why` no longer excuses it.
+- New films start from [plates](docs/plates.md): designed like the new example, [Moons](films/moons/README.md), eleven seconds about this kit, and moved like [Press](films/press/README.md). The page says what stays in every film of this look and what each one has to find for itself. `**Look:** plates` has its own
+  numbers in `npm run bar`. A [burst](docs/plates.md#a-burst) of pictures round a shape that does not move no longer counts against a film's `flow`.
+- [The music makes the move](docs/craft-sound.md#the-music-makes-the-move): how to hold, drop, speed up, stop and bring back the music with the picture. Moons has no effect left in it, and its words are typed the way its owner types.
 - [Plates](docs/plates.md): old engravings, charts and prints, taken apart and moved by the product. `npm run photos -- art` finds them in two open collections without a key, `Plate` cuts one into rings that turn, and prints it in the product's ink.
   A face that was drawn before photography no longer stops `npm run check`.
 - [Show what goes wrong on the thing itself](docs/explain.md#show-what-goes-wrong-on-the-thing-itself), not on a coupon, a ticket or a red cross.

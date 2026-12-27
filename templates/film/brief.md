@@ -7,7 +7,7 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 2. **Claims.** Which numbers and promises may appear on screen? Nothing else is claimed.
 3. **Brand.** Logo (SVG). Is the wordmark final? Mascot. Palette as hex. The product's own fonts, and whether there is a licence for them. Banned looks.
 4. **References.** Two to four films they love, as files. Which is the main bar? What exactly do they love in each?
-5. **Delivery.** 16:9 only, or 9:16 and 1:1 too? Length (30 to 45 s works best). Deadline. Where it will be posted.
+5. **Delivery.** 16:9 only, or 9:16 and 1:1 too? Length (30 to 45 s works best, 10 to 20 s holds one request). The web address it ends on. Deadline. Where it will be posted.
 6. **Budgets.** What each paid tool may cost.
 7. **Hard rules.** No AI video. No faces, generated or from a photo site. Real brands allowed or not. Words they hate.
 8. **The machine.** Can the GPU be used fully, and when? On mains power?
@@ -18,10 +18,11 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 
 "calm" for a quiet film on purpose. Lively films are held to numbers for pace and colour (`npm run bar`, `docs/level.md`).
 
-**Look:** tech
+**Look:** plates
 
-"tech": near-black or near-white, one signal colour, the real screen filmed close (`docs/tech.md`). For software, AI, developer tools and hardware. "colour": many strong
-grounds, for things people eat, wear, play or give. Choose from the product.
+"plates": old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control (`docs/plates.md`). Start here for software, AI, robots and products for
+companies. "tech": black or white, one signal colour, the real screen or machine filmed close (`docs/tech.md`), when that is the best thing you have. "colour": many strong grounds, for things people eat, wear, play
+or give. Choose from the product.
 
 **Music:** dark techno
 
@@ -35,7 +36,7 @@ Name that part here, and where you read the real one:
 
 **Code on screen:** no
 
-It becomes "yes" only when the people the film is for write code.
+Also for people who write code: show what it does. "last card" when the film ends on the one line that installs it.
 
 ## Claims allowed on screen
 

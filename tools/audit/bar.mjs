@@ -169,6 +169,13 @@ export const LIVELY = [
   {key: 'light_range', label: 'dark to light over the film', unit: '', min: 0.35, fix: 'Put a dark place next to a light one. Every world at one brightness reads as one long shot.'},
 ];
 
+/** What changes when brief.md says "**Look:** plates" (docs/plates.md), from the film its owner liked best (films/moons) with the same room to spare as above. */
+export const PLATES = {
+  motion: {min: 12},
+  ground_changes_30s: {min: 5, fix: 'Another plate, or the same one taken apart, each time the product does something (docs/plates.md).'},
+  colour: {min: 0.1, fix: 'Nearly grey. Stronger plates, and print the shape that matters in the ink of the product (docs/plates.md).'},
+  light_range: {min: 0.3},
+};
 /** What changes when brief.md says "**Look:** tech" (docs/tech.md), from twelve launches of software and AI: the median one has 3% strong colour. */
 export const TECH = {
   hook: {min: 8},
@@ -177,7 +184,8 @@ export const TECH = {
   colour: {min: null, max: 0.25, fix: 'Too much colour for a tech film. Near-black or near-white grounds, and one signal colour that is on only when it means something (docs/tech.md).'},
   light_range: {min: 0.25},
 };
-export const LOOKS = {colour: LIVELY, tech: LIVELY.map((row) => ({...row, ...TECH[row.key]}))};
+const look = (changes) => LIVELY.map((row) => ({...row, ...changes[row.key]}));
+export const LOOKS = {plates: look(PLATES), tech: look(TECH), colour: LIVELY};
 
 /** The rows of a look for one film: {key, label, value, need, verdict: 'ok' | 'short'}. */
 export const lively = (m = {}, look = 'colour') =>

@@ -37,7 +37,7 @@ already on screen take the shape of the fault, and let the repair undo that shap
 
 | The fault | Acted out with a prop | Shown on the thing |
 | --- | --- | --- |
-| It ran twice | A coupon lands, and lands again | The one shape in the middle becomes two. The line is changed, and the two close into one |
+| It ran twice | A coupon lands, and lands again | There are two of it, one behind the other. It is put right, and the two are one |
 | It is out of order | Numbered cards in a queue | The rings of the thing no longer meet. They turn until the line across them is whole |
 | Something is missing | An empty box with a question mark | There is a hole in it, and the next thing comes through the hole |
 | It is too slow | A clock, a spinner | It turns heavily. Then the weight is gone |
@@ -77,10 +77,10 @@ drawing change with it. The interface moves because somebody uses it.
 
 ## 5. Movement that does not break it
 
-- **Nothing is swapped from one frame to the next.** Our example has no hard cut in 2,304 frames. The film that failed has 31. Fast pictures are fine: they turn over, uncover each other or change when they are edge-on.
+- **Nothing is swapped from one frame to the next.** Our example has no hard cut in 2,304 frames. The film that failed has 31. Fast pictures are fine: they turn over, uncover each other or change when they are edge-on. The one exception is [a burst](plates.md#a-burst) round a shape that does not move.
 - **Most of the frame takes part.** In the example 28% of the picture is moving at any moment, in the other film 11%: a dot was moving, and the rest waited.
 - **Words are uncovered, pushed, filled or stretched by the thing.** They do not fly in by themselves.
-- **After every change, a short rest** of 10 to 20 frames in which the thing still turns. Then the next.
+- **After every change, [a short rest](chains.md#ways-one-thing-becomes-another)** in which the thing still turns. Then the next.
 
 ## 6. The rough cut, and seven questions
 

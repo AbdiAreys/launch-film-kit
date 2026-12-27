@@ -14,7 +14,7 @@ colours, letters and pictures. A film that uses them the way the example does is
 | [The film shows its own shots](#the-film-shows-its-own-shots) | the product makes things, and you want them all at once | `Reveal.tsx` |
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
-| [An old picture that comes apart](plates.md#take-them-apart) | a plate, a dial or a chart has to turn, open or wind back | `Plate.tsx` |
+| [An old picture that comes apart](plates.md#take-them-apart) | a dial has to turn or wind back, or a drawn arm, gate or key has to move | `Plate.tsx` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
 
 ## Letters that take the room they are given

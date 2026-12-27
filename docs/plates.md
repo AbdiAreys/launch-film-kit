@@ -1,12 +1,27 @@
-# Plates: old pictures, taken apart
+# Plates: the look a new film starts from
 
-A way to give a film a look of its own, for a product with nothing to photograph. A plate is a picture somebody engraved, printed or painted long ago. Its line, its ink and its paper are real, so nothing has to be imitated. Taken apart and
-moved by the product, it does not look like stock and it does not look generated.
+Old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control, and moved the way [Press](../films/press/README.md) moves. `**Look:** plates` in `brief.md` chooses it, and `npm run new` writes it there.
 
-It is one choice beside [photographs, scans and the product's own screen](worlds.md#choose-the-cheapest-way-that-looks-real), not a house style. The owner of our films saw one short film in two versions. In the version with a room and a desk made by an image model
-they lost interest after the third second. With real plates to the end they liked the design.
+**Open two pictures before you design anything:** [eleven seconds of Moons](media/moons.jpg), the example for the design ([frame by frame](../films/moons/README.md)), and [Press](media/press.jpg), the example for the movement. The owner of our films
+liked the direction of the first "much more" than nearly every other film we made for them, and the second is what they want the kit to make again and again.
 
-## Find them
+It is for software, AI, developer tools, robots and products for companies: things with nothing to photograph. A plate is a picture somebody engraved, printed, painted or wove long ago. Its line, its ink and its paper are real, so nothing has to be imitated, and it looks
+neither like stock nor generated. For things people eat, wear, play or give, choose `colour` ([worlds](worlds.md)). When the real screen or the real machine is the best thing you have, choose [`tech`](tech.md).
+
+## What stays, and what has to be yours
+
+| Every film in this look has | Yours alone has |
+| --- | --- |
+| Pictures made by hand, of one kind, filling the frame | Which kind: [the instrument that once did its job](#find-the-plates) |
+| One shape that stays, from the first frame to the name | Which shape, and where. It comes from the product's control, its mark or its plates: an arm, a slot, a thread, a hinge, a keyhole. Ours was a disc in the middle, so yours is not |
+| One new thing on screen: the product's control, with nearly all the words on it. One part and no window round it, half to two thirds of the frame wide, or the whole width if it is an edge or a thread | What the control is, and what happens when somebody uses it |
+| Black that is `#000000`, and two inks that mean something | Which two. The brand's come first |
+| One verb, done by a thing that was made to do it | The verb: wind, sort, thread, weigh, unlock, pour, signal |
+| [The movement of Press](#move-it-like-press) | One move that nobody has seen |
+
+Lay a frame of yours beside Moons. Moons, star maps, paper dials, an orange disc on blue: then you have copied the film and not the look.
+
+## Find the plates
 
 ```sh
 npm run photos -- art tides "tide table diagram"      # Wikimedia Commons and the Cleveland Museum of Art. Public domain and CC0 only, no key
@@ -14,56 +29,75 @@ npm run photos -- sheet tides                          # look at them
 npm run photos -- get tides 4 dial                     # then bw --keep-colour and credits, as with any photo
 ```
 
-Commons is often too busy for a moment. Run it again. Other open collections (the Metropolitan Museum, the Rijksmuseum, the Biodiversity Heritage Library, the Library of Congress) are worth a visit by hand: check the licence on the picture's own page.
+Commons is often too busy for a moment. Run it again, or open a category of the kind you want on its site: that works when the search does not. Look at how large the *thing* is inside the scan, not at the size of the scan. Other open collections (the Metropolitan Museum, the Rijksmuseum, the Biodiversity Heritage Library, the Library of Congress) are worth a visit by hand: check the licence on the picture's own page.
 
-**Ask for the instrument that once did what your product does.** Not "old technology" and not a mood.
+**Ask for the instrument that once did what your product does.** Not "old technology" and not a mood. These are starts, not answers:
 
-| The product is about | Ask for |
-| --- | --- |
-| Order, builds, dependencies | Gear trains, weaving drafts, exploded engines, railway diagrams |
-| Routes, requests, logistics | Canal and river maps, currents, harbour charts, sewing patterns |
-| Search, sorting, data | Shell, moth and seed plates, colour charts, printers' type sheets |
-| Watching, alarms | Seismograph rolls, barometer plates, semaphore and lighthouse drawings |
-| Robots, hardware | Patent drawings, joints and clockwork, ship sections, anatomy of a hand |
-| Access, secrets | Lock and key plates, seals, cipher wheels |
+| The product is about | Ask for | A shape that could stay | What it could do |
+| --- | --- | --- | --- |
+| Order, builds, dependencies | Gear trains, weaving drafts, exploded engines, railway diagrams | A thread, a coupling | Weaves, couples, comes apart |
+| Routes, requests, logistics | Canal and river maps, currents, harbour charts, sewing patterns | A channel, a gate | Fills, forks, lets through |
+| Search, sorting, data | Shell, moth and seed plates, colour charts, printers' type sheets | A pin, a drawer, one empty place in the grid | Sorts itself, lifts one out |
+| Watching, alarms | Seismograph rolls, barometer plates, semaphore and lighthouse drawings | A needle, an arm, a beam | Swings, signals, sweeps |
+| Robots, hardware | Patent drawings, joints and clockwork, ship sections, anatomy of a hand | A joint, a hinge | Bends, grips, learns |
+| Access, secrets | Lock and key plates, seals, cipher wheels | A keyhole, a bolt | Turns, slides, opens |
 
 - **Five to nine plates of one kind,** from a few hands or one book. A botanical print between two star maps is a mistake.
+- **Take the strong ones.** Colour, a bold shape, a texture you can feel. A page of fine grey lines is a texture for the ground, not a picture.
 - **Drawn faces** (a sun with a face, a wind blowing) are allowed when the work is older than photography. Portraits of people are not: nobody speaks for the product who did not agree to.
-- **Crop inside the paper's edge.** White margins, stamps, captions and library marks stay out of frame, also while the plate turns.
-- **Turn it whole and size it whole.** Never bend, stretch or warp it.
+- **Crop inside the paper's edge.** White margins, stamps, captions and library marks stay out of frame, also while the plate turns. Look at the corners of every plate at full size.
+- **Turn it whole and size it whole.** Never bend, stretch or warp it. And no room, desk or hand from an image model between them: that is where the owner of our films stopped watching.
 
 ## Put them round one thing
 
-1. **One shape keeps its place.** The disc, the bar, the slot: same middle, same size, through every plate. Each plate is laid so that its own circle or edge falls on it. That is what turns pictures from four centuries into one film.
-2. **The product is the only new thing on screen.** Its control is [drawn in code](ui.md), small and exact, across the middle of all this, from the first press to the name. The plates are layers behind it and answer to it.
-3. **Pitch black between them,** `#000000`, and nothing drawn to fill it.
-4. **One ink is the product's.** Print the shape that matters in it (`ink`). A second ink arrives only when there is a second thing to tell apart.
+1. **One shape keeps its place.** Same spot, same size, through every plate. Measure where it is in each scan and lay the scan so that it falls there ([how Moons did it](../films/moons/photos/prepare.py)). That is what turns pictures from four centuries into one film, and it is most of
+   the look.
+2. **The product is the only new thing on screen.** Its control is [drawn in code](ui.md) and stays from the first press to the name. It is born out of the picture, never laid on it. The plates are layers behind it and answer to it.
+3. **The words are on the control,** in one medium-weight sans, in the words a person would use, typed the way your owner types. No code, and no boast about the work: the owner had one line of code and "It drew 336 frames" taken out of our example. Say what came back. One word or number of yours may live in the plate itself. In Moons it is the clock on the disc, so find another.
+4. **Pitch black between them,** and nothing drawn to fill it.
+5. **One ink is the product's.** Print the shape that matters in it (`ink`). A second ink arrives only when there is a second thing to tell apart.
 
 ## Take them apart
 
-[`Plate`](../src/engine/Plate.tsx) cuts a picture into discs and rings on one centre and gives each its own turn, size and height.
+[`Plate`](../src/engine/Plate.tsx) cuts a picture into parts and moves each by itself. `rings` for what turns round one centre, `pieces` for anything with another outline: an arm, a gate, a key, a strip of a chart.
 
 ```tsx
 const back = ramp(f, E.rewind, E.stop, (t) => t ** 1.9 * (1.9 - 0.9 * t)); // starts gently, flies, stops dead on the beat
 <Plate photo={photo('dial')} cx={0.489} cy={0.592} x={960} y={540} w={1300}
   rings={[{to: 0.47, turn: 125 * (1 - back)}, {to: 0.35, turn: 215 * (1 - back), lift: 5}, {to: 0.19, turn: 330 * (1 - back), lift: 5}]} />
+// a part that is not round: cut along its own line, hung on its own joint. Where it was is a hole, so lay something under the plate
+<Plate photo={photo('plate')} x={960} y={540} w={1500} pieces={[{cut: [[0.41, 0.20], [0.72, 0.22], [0.72, 0.27], [0.41, 0.26]], at: [0.42, 0.23], turn: -40 * up, lift: 6}]} />
 ```
 
 - **Measure the centre,** in the picture's own pixels, and look at the ring after half a turn. One percent off and it wobbles.
 - **The inner one leads and the outer ones follow,** a frame or two later each. The way they turn says something: undoing goes back, so it turns back.
-- Things that are not round come apart too: bands of a chart slide, a drawing's parts leave along their own dotted lines. Cut them out like any photograph.
+- **Parts that are not round** lift at their joint, slide along their own edge or leave along the drawing's dotted line, a finger's width above the sheet (`lift`). Follow the outline closely, and lay a second copy of the plate, a plain piece of the same paper or black under the hole.
 
-## Its rhythm
+## Move it like Press
 
-- **A burst:** four or five plates, four frames each. They swap in place, on the beat, while one slow turn runs through all of them. The eye reads one movement, not five cuts.
-- **Then one plate stays** for two seconds or more and does something: it opens, winds, counts, stops.
-- **In every hold one part goes on turning,** slowly. The thing in the middle is still.
-- **At the end they all come back at once,** small, round the name. The film has earned that wall because the viewer has met each one.
+The plates are still pictures. Everything that makes them a film is here, and Press does all of it.
 
-The [ways to join](chains.md#ways-one-thing-becomes-another) and [the fault shown on the thing itself](explain.md#show-what-goes-wrong-on-the-thing-itself) hold here as anywhere.
+1. **Somebody uses the product, and the picture obeys at once.** A press, a drag, a word that is typed. Every large change on screen starts under a fingertip. If the product acts by itself, it starts at the thing that sets it off: the arrival, the alarm, the hour.
+2. **Each thing is made of the last one.** The picture is cropped and is a card, the card's moon is the button, the number on the wheel is a word in the sentence. [No cut](chains.md#ways-one-thing-becomes-another), and nothing arrives from outside when it could come out of what is there.
+3. **The frame is still and the parts act.** The camera does not move at all.
+4. **Get ready, fly, stop dead on the beat.** A gentle start, most of the way in a few blurred frames, a hard stop with its sound. Not an even slide, and no bounce.
+5. **Each change is another move.** The product's verb stays the same all through; the way the picture changes does not. Moons crops, deals, opens, floods, turns, splits, closes and gathers: eight in eleven seconds, each of them once. Write yours down before you draw a shot. When one comes back, change it.
+6. **A hush before the largest change.** Half a second to a second in which only the paper creeps.
+7. **In every hold one part goes on,** slowly: a ring, a needle, a cursor on its way. The shape that stays is still.
+8. **The end is made of what the viewer has met.** Nothing new comes in for the name. Moons lays its pictures round it in rings, so yours does something else: one plate put back together, a sheet that folds shut, the last part falling into its place.
+
+### A burst
+
+Four to six plates, four or five frames each, changed in place on the beat. It is the one time a film may swap its picture from one frame to the next, and it holds only when all four are true: the plates are of one kind, the shape does not move by a pixel, something goes on moving through all of
+them (one slow turn, a cursor), and the last one stays and does something for two seconds or more. Twice in a film at most. It has [no sound of its own](craft-sound.md#what-gets-a-sound): the music carries it. [Declare](08-review-loop.md#a-jump-that-is-meant) it in `timing.ts`.
+
+### Longer than eleven seconds
+
+A longer film asks again. It does not hold longer. Two or three requests, each with the same steps, [asked, done, had](explain.md#3-the-order-that-works), another plate that does it and another payoff, as Press goes from a soda to a font to an app. The shape and the control stay through all of them.
 
 ## What gives it away
 
 - Sepia, torn edges, film scratches, a wax seal: decoration that says "old". The plate is there because of what it does.
 - Plates sliding past behind a caption. If the product did not move it, take it out.
-- Moons, star maps and paper dials. That was the first film made this way. Yours has an instrument of its own.
+- A window, a panel or a dashboard across the plates. One control, one line on it.
+- A prop that acts out the problem. [Show it on the thing itself](explain.md#show-what-goes-wrong-on-the-thing-itself).

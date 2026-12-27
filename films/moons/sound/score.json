@@ -1,0 +1,359 @@
+{
+ "about": "Slow, heavy techno in E, felt at half its speed, and cut to the picture. It is held behind a filter while the thing is found and the ask is typed, takes one breath on the press, and drops on the frame after it. While the wheel turns the same beat comes faster and faster, and all of it stops dead with the wheel. What is left is the room. The kick is back on the moon that becomes two, ducks behind the wall while one of them is picked, and is widest on the wall of cards. There are no effects: the music makes every move.",
+ "bpm": 150,
+ "bars": 7,
+ "seed": 31,
+ "swing": 0,
+ "kick": "kick",
+ "chords": {
+  "1": "Em",
+  "2": "Em",
+  "3": "Em",
+  "4": "Em",
+  "5": "Em",
+  "6": "Em",
+  "7": "Em"
+ },
+ "voicings": {
+  "Em": "E1 : E3 G3 B3 F#4"
+ },
+ "tracks": {
+  "drone": {
+   "instrument": "cello-pad",
+   "gain": -15,
+   "velocity": 0.66,
+   "widen": 0.9,
+   "drive": 8,
+   "eq": [
+    "hp 95",
+    "bell 420 3 0.9",
+    "lp 2600"
+   ],
+   "sends": {
+    "plate": -9
+   },
+   "duck": 6,
+   "play": {
+    "1": "[@1 @3 @4]/16~",
+    "2": "[@1 @3]/12 [@1 @2 @3 @4]/4!~",
+    "3": "[@1 @2 @3 @4]/16~",
+    "5": "[@1 @3 @4]/16~",
+    "6": "[@1 @3]/4 [@1 @2 @3 @4]/12!~",
+    "7": "[@1 @2 @3 @4]/16!~"
+   }
+  },
+  "reese": {
+   "instrument": "cellos",
+   "gain": -8,
+   "velocity": 0.7,
+   "widen": 0.6,
+   "drive": 12,
+   "eq": [
+    "hp 70",
+    "bell 180 3 0.8",
+    "lp 1200"
+   ],
+   "sends": {
+    "studio": -14
+   },
+   "duck": 6,
+   "play": {
+    "2": "./12 E2/4!~",
+    "3": "E2/8! G2/4 F#2/2 G2/2",
+    "5": "E2/6! ./6 E2/4!~",
+    "6": "E2/4 E2/8!~ G2/4",
+    "7": "E2/4! G2/2 F#2/2 E2/8!~"
+   }
+  },
+  "ghost": {
+   "instrument": "piano-pad",
+   "gain": -6,
+   "velocity": 0.42,
+   "widen": 0.8,
+   "drive": 4,
+   "eq": [
+    "hp 380",
+    "lp 3400"
+   ],
+   "sends": {
+    "plate": -3,
+    "echo": -7
+   },
+   "duck": 4,
+   "play": {
+    "1": "B4/2 ./2 B4/1? ./1 F#5/2 B4/8?~",
+    "3": "F#5/8?~ ./8",
+    "5": "B4/8~ ./8",
+    "6": "./4 F#5/12~",
+    "7": "B4/8?~ ./8"
+   }
+  },
+  "metal": {
+   "instrument": "snare",
+   "gain": 0,
+   "velocity": 0.8,
+   "human": [
+    0,
+    0.03
+   ],
+   "widen": 0.5,
+   "drive": 6,
+   "eq": [
+    "hp 220",
+    "bell 1900 3 1"
+   ],
+   "sends": {
+    "plate": -7
+   },
+   "duck": 0,
+   "play": {
+    "3": "....X...........",
+    "5": "....X.......X...",
+    "6": "........X.......",
+    "7": "X.......X......."
+   }
+  },
+  "ticks": {
+   "instrument": "rim",
+   "gain": 3,
+   "pan": 0.35,
+   "velocity": 0.55,
+   "human": [
+    1,
+    0.1
+   ],
+   "widen": 0.7,
+   "drive": 5,
+   "eq": [
+    "hp 900"
+   ],
+   "sends": {
+    "echo": -9,
+    "plate": -14
+   },
+   "duck": 2,
+   "play": {
+    "1-2": [
+     "-..o..-...o..-..",
+     "..o..-..o.-....."
+    ],
+    "3": "..o..-o...o.oooo",
+    "5": "..o..-o.......o.",
+    "6-7": [
+     "..o..-o...o..-o.",
+     "..o..-o........."
+    ]
+   }
+  },
+  "bass": {
+   "instrument": "upright",
+   "gain": 3,
+   "velocity": 0.85,
+   "human": [
+    0,
+    0.03
+   ],
+   "drive": 11,
+   "eq": [
+    "hp 36",
+    "lp 420"
+   ],
+   "duck": 6,
+   "play": {
+    "2": "./12 R/4!",
+    "3": "R/8! G1/4 R/1 R/1 R/1 R/1",
+    "5": "R/8! ./4 R/4!",
+    "6": "R/4 R/8! G1/2 F#1/2",
+    "7": "R/4! G1/2 F#1/2 R/8!~"
+   }
+  },
+  "kick": {
+   "instrument": "kick",
+   "gain": 3,
+   "velocity": 0.97,
+   "human": [
+    0,
+    0.01
+   ],
+   "drive": 7,
+   "clip": 2,
+   "eq": [
+    "hp 34",
+    "low 60 3",
+    "bell 2600 2 0.8"
+   ],
+   "play": {
+    "1": "X...............",
+    "2": "............X...",
+    "3": "X...X...X.X.XXXX",
+    "5": "X...X.......X...",
+    "6": "X...X...X...X...",
+    "7": "X...X...X......."
+   }
+  },
+  "far": {
+   "instrument": "soft-kick",
+   "gain": -1,
+   "velocity": 0.9,
+   "human": [
+    0,
+    0.02
+   ],
+   "eq": [
+    "lp 150"
+   ],
+   "sends": {
+    "plate": -14
+   },
+   "play": {
+    "1": "........o...o...",
+    "2": "x...x...X......."
+   }
+  },
+  "hat": {
+   "instrument": "hat",
+   "gain": -4,
+   "pan": -0.12,
+   "velocity": 0.62,
+   "human": [
+    1,
+    0.06
+   ],
+   "widen": 0.6,
+   "sends": {
+    "studio": -18
+   },
+   "play": {
+    "1": "..o...o...o...o.",
+    "2": "-.o--.o--oo-..X-",
+    "3": "--X---X---X-oxxX",
+    "5": "--X---X-.....-X-",
+    "6": "--X---X-o-Xo--Xo",
+    "7": "o-Xo--Xo-......."
+   }
+  }
+ },
+ "rides": [
+  {
+   "track": [
+    "drone",
+    "ghost",
+    "metal",
+    "ticks",
+    "hat",
+    "reese"
+   ],
+   "what": "lowpass",
+   "points": [
+    [
+     "1:1",
+     12000
+    ],
+    [
+     "1:3",
+     5000
+    ],
+    [
+     "2:3.6",
+     11000
+    ],
+    [
+     "2:4",
+     15000
+    ],
+    [
+     "5:3",
+     15000
+    ],
+    [
+     "5:3.15",
+     420
+    ],
+    [
+     "5:3.9",
+     700
+    ],
+    [
+     "5:4",
+     15000
+    ],
+    [
+     "7:4",
+     16000
+    ]
+   ]
+  },
+  {
+   "track": [
+    "drone",
+    "hat"
+   ],
+   "what": "highpass",
+   "points": [
+    [
+     "1:1",
+     60
+    ],
+    [
+     "3:2.5",
+     60
+    ],
+    [
+     "3:4.9",
+     900
+    ],
+    [
+     "5:1",
+     60
+    ],
+    [
+     "7:4",
+     60
+    ]
+   ]
+  }
+ ],
+ "swells": [
+  {
+   "into": "2:3.9",
+   "instrument": "cello-pad",
+   "play": "[E2 B2 E3 F#4]",
+   "beats": 3,
+   "gain": -11
+  },
+  {
+   "into": "5:1",
+   "instrument": "cello-pad",
+   "play": "[E2 B2 D4 F#4]",
+   "beats": 2.2,
+   "gain": -9
+  },
+  {
+   "into": "6:2",
+   "instrument": "cymbal-swell",
+   "beats": 2,
+   "gain": -19
+  }
+ ],
+ "stops": [
+  {
+   "at": "2:3.87",
+   "until": "2:4",
+   "tail": 0.05
+  },
+  {
+   "at": "4:1",
+   "until": "4:1.9"
+  }
+ ],
+ "master": {
+  "lufs": -14.5,
+  "glue": 2,
+  "eq": [
+   "bell 300 -2 0.7",
+   "high 5000 5"
+  ],
+  "drive": 3,
+  "breathe": 4
+ }
+}

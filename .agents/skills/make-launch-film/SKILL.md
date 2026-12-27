@@ -14,21 +14,22 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 ## What to read, and when
 
 Before the first frame, six files: this one, [explain it first](../../../docs/explain.md), [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
-([tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level says what a finished film does; [the standard](../../../docs/standard.md) is what it is graded on. Open the rest when you get there:
+([plates](../../../docs/plates.md), where a new film starts; or [tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level says what a finished film does; [the standard](../../../docs/standard.md) is what it is graded on. Open the rest when you get there:
 
 | Step | Open |
 | --- | --- |
 | 1. One page | [Intake](../../../docs/01-intake.md). [Brand](../../../docs/brand.md) if there is only a name and a mark. Skill `study-launch-films` for the owner's references |
 | 2. Play, then chains | [Play first](#play-first). Skill `pitch-launch-film`, when the ideas are all ordinary |
-| 3. The proof | [Worlds](../../../docs/worlds.md) for the things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, then [the plan](../../../docs/03-treatment.md) |
-| 4. Building | [The product's screen in code](../../../docs/ui.md), [picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), [old plates](../../../docs/plates.md) when there is nothing to photograph, skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
+| 3. The proof | The page of your look again, [worlds](../../../docs/worlds.md) if there are photographed or 3D things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, and, once the proof is good, [the plan](../../../docs/03-treatment.md) |
+| 4. Building | [The product's screen in code](../../../docs/ui.md), [picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
 | 5. Fresh eyes | [The standard](../../../docs/standard.md), skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
 | A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
-`films/press` is the example: [what it does, frame by frame](../../../films/press/README.md#frame-by-frame). Every film has to explain and move as well as it does. Read that, its `timing.ts` and one shot, to learn how it is made. Never use its
-things, its chain or its look: a film that resembles one that is here has failed. (`films/dot` is there for one reason, to show how a screen is drawn in code. As a film it did not explain its product.)
+Two films are the level. Their owner approved the first, and likes the design of the second more than nearly anything else made with the kit. **`films/press` for how a film explains and moves:** [frame by frame](../../../films/press/README.md#frame-by-frame). **`films/moons` for how it is designed:** [frame by frame](../../../films/moons/README.md#frame-by-frame).
+A new film is designed like the second and moves like the first. Look at both sheets (`docs/media/press.jpg`, `docs/media/moons.jpg`), read both pages (15 KB) and the `timing.ts` of Moons, to learn how it is made. Its `kit.tsx` can wait until you build. Never use their things or their chains, and in
+the plates look [change everything the page says is yours](../../../docs/plates.md#what-stays-and-what-has-to-be-yours): a film that could be mistaken for one that is here has failed. (`films/dot` is there for one reason, to show how a screen is drawn in code. As a film it did not explain its product.)
 
 ## Work inside the kit
 
@@ -113,18 +114,18 @@ and list those choices at the end. Spending money and publishing still need a ye
 
 **The picture**
 
-1. **Show the product doing its job.** Somebody asks, it is done while we watch, they have it ([explain it first](../../../docs/explain.md)). Never how it works inside: no code, commands, file names, check marks or feature names on screen, unless `brief.md` says that the viewers write code.
+1. **Show the product doing its job.** Somebody asks, it is done while we watch, they have it ([explain it first](../../../docs/explain.md)). Never how it works inside: no code, commands, file names, check marks or feature names on screen, unless `brief.md` says "last card".
    Every section sells this product and no other.
 2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
-   and nothing pops. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
+   and nothing pops. [A burst](../../../docs/plates.md#a-burst) round a shape that does not move is the one exception. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
 4. **Real things.** Photographs, the product's real screen [rebuilt in code](../../../docs/ui.md) so that it can move, or renders with a real texture that somebody can name. Never a screenshot. 3D is a short accent, never the subject. Never a
-   plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site.
+   plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site. (A face that was drawn before photography may be part of a [plate](../../../docs/plates.md).)
 5. **The frame holds and the parts move.** A camera move is a rare accent that goes somewhere and lands: never in and back out, no slow push, pull or drift. Fast moves are blurred. No kind of change more than twice in a film,
    unless it is the film's one rule.
 6. **A burst, then a rest, and the rest is alive:** something in the scene goes on. Nothing shakes, jitters or wobbles to fill the time, everything that moves has a cause you can see, and every thing is drawn whole
    ([finesse](../../../docs/level.md#finesse)). Before you show a cut, lay one frame of each shot side by side and go through [taste](../../../docs/level.md#taste).
-7. **The look belongs to the product.** `brief.md` names it: [tech](../../../docs/tech.md) or colour, chosen from the product, never bright by habit. In both, many places,
+7. **The look belongs to the product.** `brief.md` names it: [plates](../../../docs/plates.md) unless the product asks for [tech](../../../docs/tech.md) or colour. In all three, many places,
    and one rule that holds them together from the first frame to the mark.
 
 **The words**
@@ -136,7 +137,7 @@ and list those choices at the end. Spending money and publishing still need a ye
 
 9. **One tune, played by each world's own instruments,** from the first frame ([sound in the level](../../../docs/level.md#sound)). The cut lands on the beat because the
    music was written to the timing.
-10. **What touches is heard, in its own material. Words are silent.** No sound for every card or word, no dry knocks. Leave
+10. **What touches is heard, in its own material. Words are silent.** No sound for a picture that changes, for every card or word, and no dry knocks. Leave
     a hole before the biggest moment. [Sound](../../../docs/craft-sound.md)
 11. **Clear, not boomy.** Under 120 Hz stays below a third of the energy. Most of it sits between 120 Hz and 2 kHz.
 

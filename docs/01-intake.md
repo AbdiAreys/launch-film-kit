@@ -26,9 +26,9 @@ one conversation plus a machine check. Do it first.
    What exactly do they love in each?
 5. **Delivery.** 16:9 only, or 9:16 and 1:1 as well? Ask now: dropping 9:16
    saved the first film about three hours, and asking earlier would have saved more. A vertical cut is composed on its own, never cropped from 16:9, and
-   roughly doubles the picture work. Length: 30 to 45 s works best. Deadline. Where it will be posted.
+   roughly doubles the picture work. Length: 30 to 45 s works best, and 10 to 20 s holds one request. The web address the film ends on. Deadline. Where it will be posted.
 6. **Budgets** per paid tool. Say what each step costs before you spend it.
-   **The look:** tech or colour? Software, AI, developer tools and hardware start from [tech](tech.md): dark or white, one signal colour. Do not make a serious product bright by habit.
+   **The look:** software, AI, robots and products for companies start from [plates](plates.md). [Tech](tech.md) when the real screen or machine is the best thing there is, `colour` for things people eat, wear, play or give. Show the owner Moons and Press and ask what they would change.
 7. **Hard rules.** No AI video. No faces, generated or from a photo site. Real brands allowed or not. Words they hate.
 8. **The machine.** Can you use it fully, and when? Are games or other GPU programs running? Is it on mains power?
 9. **3D.** A flat film is a complete film, and the default. Rendered 3D is worth it when it lets a real thing move in a way it otherwise
@@ -40,7 +40,7 @@ Make the film's folder with `npm run new -- <id> --name "Product"`, then fill in
 
 - `brief.md`: the answers, budgets, rules and every assumption you made. Its section **Claims allowed on screen** lists
   each claim word for word with its source. Nothing outside that list is ever shown. `films/hourfold/brief.md` is an example.
-- **Code on screen** in `brief.md`: "no" for almost every film. The one exception is the last card of something people install: the single
+- **Code on screen** in `brief.md`: "no" for almost every film, also for people who write code: show what it does. The one exception is the last card of something people install: the single
   line that gets it, whole, so that it works when it is copied. Write "last card" for that.
 - `banned.txt` (optional): words that must never appear on screen. `npm run check` reads it.
 - `brand/`, when there is anything to put in it: logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.

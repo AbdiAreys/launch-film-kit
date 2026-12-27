@@ -25,5 +25,11 @@ test('bar: a tech film may be nearly black and white, and a bright one is told s
   const [bright] = lively({...dark, colour: 0.6}, 'tech').filter((r) => r.verdict === 'short');
   assert.equal(bright.key, 'colour');
   assert.equal(bright.side, 'at most');
-  assert.ok(LOOKS.tech.every((row) => row.fix && row.label));
+  for (const rows of Object.values(LOOKS)) assert.ok(rows.every((row) => row.fix && row.label));
+});
+
+test('bar: the film its owner liked best meets the numbers of the plates look, and a grey one does not', () => {
+  const moons = {hook: 19.5, motion: 20.6, longest_wait: 0, still_share: 0.045, ground_changes_30s: 13.4, colour: 0.22, light_range: 0.43};
+  assert.ok(lively(moons, 'plates').every((r) => r.verdict === 'ok'));
+  assert.deepEqual(lively({...moons, colour: 0.04}, 'plates').filter((r) => r.verdict === 'short').map((r) => r.key), ['colour']);
 });

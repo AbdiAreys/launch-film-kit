@@ -19,10 +19,10 @@ If the owner is there, they see this page. If they asked you to run without stop
 
 ## 2. The grid
 
-- The picture runs at 30 fps, and a beat is a whole number of frames: 90 BPM is 20, 100 is 18, 112.5 is 16, 120 is 15, 150 is 12.
+- The picture runs at 30 fps, and a beat is a whole number of frames: 90 BPM is 20, 100 is 18, 112.5 is 16, 120 is 15, 1800 / 14 (128.57) is 14, 150 is 12.
   `makeGrid` refuses any other tempo.
 - Lively films sit at 120 to 150. A bar is then about two seconds, which is a good length for one thing.
-- 30 to 45 seconds is enough for most products. Length is a whole number of bars: 24 bars at 150 BPM is 38.4 s.
+- 30 to 45 seconds is enough for most products. Length is a whole number of bars, or ends on a half: 24 bars at 150 BPM is 38.4 s, 12.5 at 120 is 25 s.
 - Shots start on a beat, most of them on a bar.
 
 ## 3. timing.ts

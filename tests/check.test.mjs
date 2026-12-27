@@ -131,6 +131,10 @@ test('stagger: a sound on every word of a line is flagged, typing and explained 
   assert.deepEqual(staggerFindings({cues: [{on: 'msg.*', class: 'secondary'}]}, events), []);
   assert.deepEqual(staggerFindings({cues: [{on: ['n.*'], class: 'hero', why: 'three stones, three landings'}]}, events), []);
   assert.deepEqual(staggerFindings({cues: [{on: 'hook.land.?', class: 'hero'}]}, events).length, 1);
+  // a sound on every picture of a burst: no class and no "why" excuses it
+  const burst = [{from: 1, to: 9, why: 'five moons'}];
+  assert.deepEqual(levels(staggerFindings({cues: [{on: 'n.*', class: 'key', why: 'each is put down'}]}, events, burst)), ['error']);
+  assert.deepEqual(staggerFindings({cues: [{on: 'msg.*', class: 'secondary'}]}, events, burst), []);
   assert.deepEqual(staggerFindings(undefined, events), []);
 });
 

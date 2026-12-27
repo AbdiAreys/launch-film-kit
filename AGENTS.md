@@ -17,14 +17,14 @@ score and foley locked to the picture. This file is the map; the skills hold the
 
 ## Read these first
 
-For a film, six files before the first frame, about 45 KB in all. Everything else waits until its step.
+For a film, six files before the first frame, about 57 KB in all, and the pages of the two example films, 15 KB. Everything else waits until its step.
 
 1. [make-launch-film](.agents/skills/make-launch-film/SKILL.md): the method, its gates, room to play, and the rules. It has a table of
    [what to open at each step](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when).
 2. [Explain it first](docs/explain.md): what the film has to say, and how a picture says it. Nothing is designed before this.
 3. [The level](docs/level.md): what a finished film does, second by second and in numbers.
 4. [Chains](docs/chains.md): the idea, and how one thing becomes the next.
-5. The look: [tech](docs/tech.md) for software, AI and hardware, or [worlds](docs/worlds.md) for the colour look. With nothing to photograph, [plates](docs/plates.md): old pictures, taken apart.
+5. The look. A new film starts from [plates](docs/plates.md): designed like [Moons](docs/media/moons.jpg), moved like [Press](docs/media/press.jpg). The others are [tech](docs/tech.md), and [worlds](docs/worlds.md) for the colour look.
 6. [Parts](docs/parts.md): the moves that are ready as code.
 
 Before you show a film to anybody: [the standard](docs/standard.md) it is graded on, and [the round](docs/08-review-loop.md) that grades it.
@@ -37,6 +37,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | --- | --- |
 | `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
 | `films/press/` | The example, about this kit: [what it does, frame by frame](films/press/README.md#frame-by-frame). It is the level for explaining and for movement. Learn how it is made, never reuse its look |
+| `films/moons/` | The example for the design, also about this kit: [frame by frame](films/moons/README.md#frame-by-frame). Eleven seconds of old pictures round one shape. Learn how it is made, never reuse its moons, dials or colours |
 | `films/dot/` | A second film about the kit, only to see how a product's screen is drawn in code. It does not explain its product, so it is no example of a film |
 | `films/hourfold/` | An older example, for an invented product: one device on plain ground |
 | `public/<film>/` | What the film loads: `photos/`, `audio/`, `fonts/`, `captures/` (the real product, to draw its screens from); `3d/` and `textures/` only with rendered 3D |

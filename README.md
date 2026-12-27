@@ -17,17 +17,22 @@ The film above is about this kit, and the kit made it, music included. The soda,
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#inside-the-film">Inside the film</a> ·
-  <a href="docs/tech.md">The tech look</a> ·
+  <a href="docs/plates.md">The look</a> ·
   <a href="docs/level.md">The level</a> ·
   <a href="docs/parts.md">The parts</a>
 </p>
 
-## Two looks
+## Three looks
 
 | | For | What it is |
 | --- | --- | --- |
-| **[Tech](docs/tech.md)**, where a new film starts | Software, AI, developer tools, hardware | Near-black or near-white, one signal colour that means something, your real screen rebuilt so that it can move, words and photographs made of lamps |
+| **[Plates](docs/plates.md)**, where a new film starts | Software, AI, developer tools, robots, products for companies | Old pictures of one kind, round one shape that never leaves its place, taken apart by your product's own control |
+| **[Tech](docs/tech.md)** | A real screen or machine worth filming close | Near-black or near-white, one signal colour that means something, words and photographs made of lamps |
 | **Colour**, the film above | Things people eat, wear, play or give | A strong ground for every thing in the film |
+
+[![Twelve frames of Moons: moons in old prints, a pointer boxing one of them as my app, Need a launch film on a strip with a play button, an eclipse, a paper wheel of 1540 with the clock of the film in the middle, a second moon in blue, and all the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4)
+
+[Moons](films/moons), also about this kit: [eleven seconds, with sound](docs/media/moons-720p.mp4). Every picture in it is between 110 and 490 years old and free to use.
 
 ## Install
 
@@ -74,7 +79,7 @@ Keys are read from environment variables and never written down. Anything that s
 
 ![Six frames from the film: I made a soda, the can, letters that dance, a climbing app called Crux, a guitar that says Loud, and the score being placed under the shots](docs/media/press.jpg)
 
-It plays on your machine as soon as you have cloned it:
+It plays on your machine as soon as you have cloned it, and so does Moons:
 
 ```sh
 npm run demo -- press
@@ -109,7 +114,7 @@ A good cut says it by second two, with the sound off.
 | How good does it have to be? | [The level](docs/level.md): what a finished film does second by second, with numbers the tools check: how fast it starts, how long you wait for something new, how much colour |
 | What is the idea? | [A chain](docs/chains.md): one thing turns into the next until it is your mark. Written as one line, proved in eight moving seconds before anything else is built |
 | What if I only have a name? | [A brand set-up](docs/brand.md) first: one key picture, two or three colours, one typeface, and the mark in real places |
-| What should it look like? | [Real things in real places](docs/worlds.md): photographs, your product, textured objects somebody can name. Every film here has its own colours, letters and world |
+| What should it look like? | [Plates](docs/plates.md) to start from, or [real things in real places](docs/worlds.md): photographs, your product, textured objects somebody can name. Every film has its own colours, letters and world |
 | Where do the pictures come from? | [Real photographs](docs/06-photos.md), searched, compared, cut out, graded as a family and credited |
 | How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
 | How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and [the code for them](docs/parts.md). No bare cuts, no crossfades |
@@ -119,7 +124,7 @@ A good cut says it by second two, with the sound off.
 | How do two films not look alike? | Every new film starts with [three limits drawn by lot](tools/cli/spark.mjs) and a step in which [nothing is judged](.agents/skills/make-launch-film/SKILL.md#play-first) |
 | Can it have 3D? | [Yes](docs/worlds.md), in Blender, on your own computer, when it makes a movement possible. Never a plain-coloured shape |
 
-There is no AI video here and nobody talking to camera. There are no faces either: a stock licence does not cover the person in the picture, so the photo tools refuse them. Nothing on screen is code either: a film shows what people will have, not how it works.
+There is no AI video here and nobody talking to camera. There are no faces either: a stock licence does not cover the person in the picture, so the photo tools refuse them. Code is on screen only when the viewers write it, and then it is one line.
 
 ## See it work
 

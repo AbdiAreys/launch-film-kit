@@ -85,7 +85,7 @@ The floor of a good gap is about -40 to -49 dB, the tail of what came before. Di
 - Keep the body in the middle of the stereo field.
 - Phones cannot play 45 Hz. Put a quiet layer near 148 Hz in every hit that matters, then check it through a 150 Hz high-pass.
 
-## Fourteen sounds you can build
+## Thirteen sounds you can build
 
 `foley.py` makes all of these, with no key and no library. Put an entry in `films/<film>/sound/foley.json` and change the numbers until the sound belongs to your film. Most shapes
 were measured, and the layers are our reading of them. The film's own material comes first: if its world is paper, the click is paper.
@@ -114,12 +114,30 @@ were measured, and the layers are our reading of them. The film's own material c
 | **Heartbeat** | `tone` at 38 to 60 Hz, rise 0.012, fall 0.05, a glass tick 20 dB under, a soft octave near 90 Hz | Three messages arriving, 1.3 s apart |
 | **Power off** | A 1 ms snap, `tone` 245 to 170 Hz with glide 0.18 and fall 0.16 | The old way is switched off |
 | **Bubbles** | `felt` or `tone` on five rising notes of your key, uneven, inside 1.1 s | Items that answer one by one |
-| **Montage tick** | One dry tick near 390 Hz for every picture, 0.24 to 0.3 s apart | Ties unrelated pictures together better than one literal sound each |
 | **Typing** | `key`, about 8 a second with gaps of 70 to 215 ms, at most one per letter, last one on the last letter | The brand's own sentence, and again at the end |
 | **The joke room** | One sound in a huge space while every other sound in the film is dry, then one dry click | The single surprise |
 | **Mark** | `tone` at 37 Hz with partials at 73 and 148 Hz, rise 0.1, fall 0.75, under a chord | The frame the mark turns solid |
 
+## The music makes the move
+
+The best answer to a big change of picture is the music changing with it. Then the film has one sound, and nothing in it sounds laid on top. Choose the frames first, then do this to the track or write it in `score.json`:
+
+| The picture | The music |
+| --- | --- |
+| Something is found, asked for, got ready | Behind a wall: a low-pass that opens slowly, no kick, or a kick from the next room |
+| A press that sets everything off | A breath of nothing, 40 to 60 ms, that ends one frame after the press. Then all of it, on that frame |
+| Something runs faster and faster | One beat of the track, caught, and repeated: half, quarter, eighth. Raise it a little each time and take the floor out |
+| It stops dead | Every dry sound is cut on that frame. Leave the room it was played in, and nothing else, for as long as somebody has to read |
+| It comes back | The next chord backwards into the frame, then the beat |
+| A choice, a close look | The low-pass shuts for a beat, and opens on the answer |
+| The name | The widest bars of the track, and a last note that is over on the last frame |
+
+A sung or spoken word may land on its picture, once: "blue" on the frame where the blue one comes out. Keep the low end in the middle and in the key of the track, and let it come and go: a film whose bass never leaves has no drop.
+
 ## What gets a sound
+
+**A picture that changes has no sound of its own.** Not a tick, not a plop, not paper: cut it on the music and let the music be the sound. We put a small plop on every swap in a film whose owner liked the picture, and they called the effects "really bad". What is left is a short list: the press, soft keys, and
+one long low tone under each of the two or three largest changes. Try the film with none of them first: [Moons](../films/moons/README.md#the-sound) has no cue at all. `npm run check` stops a cue that sounds on every picture of a [burst](plates.md#a-burst).
 
 Give a sound to a change of state, a landing and a press. Leave drifts, fades, hovers and small staggers silent: one sound for a group of cards, not one each. Every sound
 in an act comes from one family of material, and the family may change when the act does.

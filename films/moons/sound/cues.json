@@ -1,0 +1,20 @@
+{
+ "about": "No cue. The film is cut to one piece of music, and the music makes every move: it holds, drops, runs away, stops and returns where the picture does. An effect on top of any of them would be a second answer to the same question.",
+ "space": "studio",
+ "bed": {
+  "lufs": -15
+ },
+ "bus": {
+  "glue": 1.2,
+  "drive": 0.5,
+  "clip": 0.5
+ },
+ "cues": [],
+ "silent": {
+  "night.*": "six pictures changed on the beat, a hand, a line of typing and a press: the music is held behind a filter and takes one breath on the press",
+  "back.*": "the drop is the press, and the beat that comes faster is the wheel",
+  "line.*": "the music stops with the wheel, and the room it was played in is all there is while somebody reads",
+  "twice.*": "the kick is back on the second moon, goes behind the wall with the pick, and returns on the one",
+  "end.*": "the widest bars of the track, and the name is on its last long note"
+ }
+}

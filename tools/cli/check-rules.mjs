@@ -139,11 +139,17 @@ export const mixFindings = ({mixSeconds, filmSeconds, lufs, peak}, fps = 30) => 
 /** cues.json against the film's events: a cue that sounds on a run of 3 or more events under 11 frames apart is a tap on
  * every word, card or count. The studied films give a group one sound, or none; only one of them measurably hits every
  * word, and there each word is its own shouted cut. Typing (class "key") and texture are exempt, and so is a cue whose
- * "why" says why the run needs it. */
-export const staggerFindings = (sheet, events) => {
+ * "why" says why the run needs it. Nothing is exempt inside a declared burst: pictures changed in place are carried by the
+ * music. We excused a plop on each of them with a "why", and the film's owner called the effects "really bad". */
+export const staggerFindings = (sheet, events, declared = []) => {
   const out = [];
   const glob = (p) => new RegExp(`^${p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^.]+').replace(/\?/g, '.')}$`);
   for (const c of sheet?.cues ?? []) {
+    for (const p of [c.on].flat()) {
+      const hits = Object.entries(events).filter(([k]) => glob(p).test(k)).map(([, v]) => v);
+      const burst = declared.find(({from, to}) => hits.filter((v) => v >= from && v <= to).length >= 3);
+      if (burst) out.push(f('error', `"${p}" plays a sound on the pictures of the burst at frames ${burst.from} to ${burst.to}. A picture that changes has no sound of its own: cut it on the music and move the cue to "silent" (docs/craft-sound.md, "What gets a sound").`));
+    }
     if (['key', 'texture'].includes(c.class) || c.why) continue;
     for (const p of [c.on].flat()) {
       const frames = Object.entries(events).filter(([k]) => glob(p).test(k)).map(([, v]) => v).sort((a, b) => a - b);

@@ -1,0 +1,150 @@
+{
+  "film": "moons",
+  "note": "Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.",
+  "photos": {
+    "moon": {
+      "file": "moon.jpg",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "year": 1679,
+      "photographer": "Jean-Dominique Cassini",
+      "title": "Carte de la Lune",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Carte_de_la_Lune,_par_Jean-Dominique_Cassini.jpg"
+    },
+    "night-daubigny": {
+      "file": "night-daubigny.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1845,
+      "photographer": "Charles François Daubigny",
+      "title": "Moonrise in the Andilly Valley",
+      "photo_url": "https://clevelandart.org/art/1920.679"
+    },
+    "night-denis": {
+      "file": "night-denis.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1894,
+      "photographer": "Maurice Denis",
+      "title": "Drying the Linen, or Moonrise at the Priory",
+      "photo_url": "https://clevelandart.org/art/2020.109"
+    },
+    "night-dow": {
+      "file": "night-dow.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1915,
+      "photographer": "Arthur Wesley Dow",
+      "title": "Moonrise",
+      "photo_url": "https://clevelandart.org/art/1999.324"
+    },
+    "night-heade": {
+      "file": "night-heade.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1868,
+      "photographer": "Martin Johnson Heade",
+      "title": "Point Judith, Rhode Island",
+      "photo_url": "https://clevelandart.org/art/1970.161"
+    },
+    "night-hiroshige": {
+      "file": "night-hiroshige.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1857,
+      "photographer": "Utagawa Hiroshige",
+      "title": "The Moon-Viewing Promontory",
+      "photo_url": "https://clevelandart.org/art/1985.320"
+    },
+    "night-hokkei": {
+      "file": "night-hokkei.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1833,
+      "photographer": "Totoya Hokkei",
+      "title": "Landscape with Ferry Boat, Geese and Full Moon",
+      "photo_url": "https://clevelandart.org/art/1930.188"
+    },
+    "night-hokusai": {
+      "file": "night-hokusai.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1836,
+      "photographer": "Katsushika Hokusai",
+      "title": "Poem by Emperor Sanjo",
+      "photo_url": "https://clevelandart.org/art/1985.326"
+    },
+    "sky-cellarius": {
+      "file": "sky-cellarius.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1660,
+      "photographer": "Andreas Cellarius",
+      "title": "Scenographia systematis Copernicani, Harmonia Macrocosmica",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg"
+    },
+    "sky-comet": {
+      "file": "sky-comet.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1881,
+      "photographer": "Étienne Léopold Trouvelot",
+      "title": "The great comet of 1881",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_The_great_comet_of_1881_-_1881.jpg"
+    },
+    "sky-eclipse": {
+      "file": "sky-eclipse.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1878,
+      "photographer": "Étienne Léopold Trouvelot",
+      "title": "Total eclipse of the sun",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_Total_eclipse_of_the_sun_-_1878.jpg"
+    },
+    "sky-jupiter": {
+      "file": "sky-jupiter.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1880,
+      "photographer": "Étienne Léopold Trouvelot",
+      "title": "Jupiter",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_Jupiter_-_1880.jpg"
+    },
+    "sky-saturn": {
+      "file": "sky-saturn.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1874,
+      "photographer": "Étienne Léopold Trouvelot",
+      "title": "The planet Saturn",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_The_planet_Saturn_-_1874.jpg"
+    },
+    "wheel-dragon": {
+      "file": "wheel-dragon.jpg",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "year": 1540,
+      "photographer": "Peter Apian",
+      "title": "Astronomicum Caesareum",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Astronomicum_Caesareum_MET_DT5529.jpg"
+    },
+    "wheel-sun": {
+      "file": "wheel-sun.jpg",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "year": 1540,
+      "photographer": "Peter Apian",
+      "title": "Astronomicum Caesareum",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Astronomicum_Caesareum_MET_DT5530.jpg"
+    },
+    "wheel-umbra": {
+      "file": "wheel-umbra.jpg",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "year": 1540,
+      "photographer": "Peter Apian",
+      "title": "Astronomicum Caesareum",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Astronomicum_Caesareum_MET_DT658.jpg"
+    }
+  }
+}

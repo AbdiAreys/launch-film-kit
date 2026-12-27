@@ -13,10 +13,10 @@ attached, so measure, and get a model or a person to listen.
 2. **Choose the music, then its source.** What the owner would play under it. No answer: dark techno with a blurred voice, never a cheerful tune ([which music](../../../docs/craft-sound.md#which-music)). A track the owner has the rights to: `npm run beats -- song.wav` finds its bars and proposes a window, and the film is built on that grid.
    ElevenLabs with a key and a budget: takes from `music-plan.json`. No key: `score.json` on the bundled CC0 recordings.
 3. **One family of effects**, made of the film's own materials. If the world is paper, a click is paper. Dry and close.
-   craft-sound has fourteen measured sounds to start from. A landing is a soft low note of the key, not a recording of the thing:
+   craft-sound has thirteen measured sounds to start from. A landing is a soft low note of the key, not a recording of the thing:
    literal knocks, slaps and hard clicks make a film feel cheap. Fix every line that says `SHARP`.
 4. **One sound for one event.** Cues name events in `timing.ts`, never frames. Leave some events silent and write down why in `cues.json`.
-   A line gets at most one sound, on the word that lands it, never one a word. The music starts on frame 1, and the last note is still ringing on the last frame. `npm run check`
+   A line gets at most one sound, on the word that lands it, never one a word. [A picture that changes gets none](../../../docs/craft-sound.md#what-gets-a-sound). The music starts on frame 1, and the last note is still ringing on the last frame. `npm run check`
    fails a film whose music starts after 0.7 s and warns on a cue that taps a run of events a few frames apart.
 5. `npm run sound -- <film>` makes, places, mixes and measures it all.
 6. `npm run arc -- <film>` draws the loudness over time against the picture and lists what is flat, missing or cut off. Compare with `--ref` and your best reference.

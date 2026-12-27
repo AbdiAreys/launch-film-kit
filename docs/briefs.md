@@ -26,7 +26,7 @@ it first (what the product does and what does each line on screen, the chain, th
 Hard rules:
 - No AI video, and no faces: not generated, and not strangers from a photo site (docs/06-photos.md).
 - No crossfades, no bare cuts. Every join is a movement, on the beat grid in timing.ts.
-- The look is the one brief.md names: docs/tech.md for tech, strong grounds for colour.
+- The look is the one brief.md names: docs/plates.md for plates, docs/tech.md for tech, strong grounds for colour. All of them move like films/press.
 - Something new every second, nothing covering the words: docs/level.md is the standard.
 - The frame holds and the parts move. No kind of change more than twice in the film, unless it is the film's one rule.
 - No real brands, logos or domains unless brief.md lists them. Invented names only.

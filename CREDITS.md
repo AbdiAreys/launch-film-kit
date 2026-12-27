@@ -60,10 +60,25 @@ photographers and Unsplash have nothing to do with them.
 The cloth, the woods and the photo studio that the chrome mirrors are from [Poly Haven](https://polyhaven.com),
 public domain (CC0).
 
+## Pictures in Moons
+
+All public domain or CC0. [films/moons/credits.md](films/moons/credits.md) has the page of each one.
+
+| What | Whose | From |
+| --- | --- | --- |
+| Seven moons | Hokusai, Hiroshige, Totoya Hokkei, Charles François Daubigny, Martin Johnson Heade, Arthur Wesley Dow and Maurice Denis | Cleveland Museum of Art, Open Access |
+| Comet, Jupiter, eclipse, Saturn | Étienne Léopold Trouvelot, 1874 to 1881 | Wikimedia Commons |
+| The last sky | Andreas Cellarius, 1660 | Wikimedia Commons |
+| The paper wheels | Peter Apian, 1540, in the copy of the Metropolitan Museum of Art | Wikimedia Commons |
+| The moon | Jean-Dominique Cassini, 1679 | Wikimedia Commons |
+
+They were cropped, one shape in each was printed in another ink, and the wheels were cut into rings.
+
 ## Fonts
 
 | Film | Fonts |
 | --- | --- |
+| Moons | Instrument Sans |
 | Press | Bricolage Grotesque, Anton, Instrument Sans; Chango on the can, Alfa Slab One on the guitar, Anybody for everything the font launch says, and Host Grotesk and Geist Mono on the last card |
 | Hourfold | Jost; Radio Canada Big, Cabin, Agbalumo, Baloo 2, Phudu and Tilt Neon for the six cities |
 
