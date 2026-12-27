@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {clamp01, ease, keyed, lerp, ramp, swell} from '../../../src/engine/motion';
-import {Dot, mixP, type P, railway, Sheet, Speak, useLetters} from '../kit';
+import {Dot, midOf, mixP, type P, railway, Sheet, Speak, useLetters, useRoom} from '../kit';
 import RUN from '../run.json';
 import {C, ELBOW, H, RAIL, SAY, W} from '../theme';
 import {T} from '../timing';
@@ -82,20 +82,23 @@ const sweep = (k: number) => lerp(k, ease.inOut(k), 0.5);
 
 type Word = {text: string; face: {family?: string; size: number; weight?: number; track?: number}; y: number};
 /** A word whose letters stand still while their weight jumps on the hit and settles. The dot goes by under them, and they lean their weight on it:
- * `near` is where it is, and `pull` how much they feel it. */
-const Hit: React.FC<{word: Word; xs: number[]; x: number; since: number; from?: number; fill?: string; near?: number; pull?: number}> = ({word, xs, x, since, from = 0, fill = C.white, near = 0, pull = 0}) => (
-  <g>
-    {[...word.text].map((c, i) => {
-      const mid = x + (xs[i] + xs[i + 1] - (word.face.track ?? 0) * word.face.size) / 2;
-      const weight = (word.face.weight ?? 500) - 0.45 * pull + from * Math.exp(-Math.max(0, since - i * 0.6) / 3) + pull * 1.45 * Math.exp(-(((mid - near) / 330) ** 2));
-      return (
-        <text key={i} x={mid} y={word.y} textAnchor="middle" style={{fontFamily: word.face.family ?? SAY, fontSize: word.face.size, fontWeight: Math.max(200, Math.min(900, weight)), fill}}>
+ * `near` is where it is, and `pull` how much they feel it. A heavy letter pushes the others along; letter `keep` stays where it is. */
+const Hit: React.FC<{word: Word; xs: number[]; x: number; since: number; keep: number; from?: number; fill?: string; near?: number; pull?: number}> = ({word, xs, x, since, keep, from = 0, fill = C.white, near = 0, pull = 0}) => {
+  const base = word.face.weight ?? 500;
+  const room = useRoom(word.text, word.face);
+  const mid = (i: number) => x + midOf(xs, i, word.face);
+  const weight = (i: number) => Math.max(200, Math.min(900, base - 0.45 * pull + from * Math.exp(-Math.max(0, since - i * 0.6) / 3) + pull * 1.45 * Math.exp(-(((mid(i) - near) / 330) ** 2))));
+  const over = room((i) => weight(i) - base, keep);
+  return (
+    <g>
+      {[...word.text].map((c, i) => (
+        <text key={i} x={mid(i) + over[i]} y={word.y} textAnchor="middle" style={{fontFamily: word.face.family ?? SAY, fontSize: word.face.size, fontWeight: weight(i), fill}}>
           {c}
         </text>
-      );
-    })}
-  </g>
-);
+      ))}
+    </g>
+  );
+};
 
 export const Table: React.FC = () => {
   const f = useCurrentFrame();
@@ -119,17 +122,17 @@ export const Table: React.FC = () => {
           <clipPath id="table-word"><rect x={0} y={0} width={Math.max(0, edge)} height={H} /></clipPath>
           <clipPath id="table-keys"><rect x={edge} y={0} width={W} height={H} /></clipPath>
         </defs>
-        {n === 0 && <Hit word={YOUR} xs={your} x={LAST[0] - (your[1] + your[2] - YOUR.face.track * YOUR.face.size) / 2} since={since % 8} from={300} />}
+        {n === 0 && <Hit word={YOUR} xs={your} x={LAST[0] - (your[1] + your[2] - YOUR.face.track * YOUR.face.size) / 2} since={since % 8} keep={1} from={300} />}
         {n === 1 && (
           <g strokeLinecap="round" strokeWidth={TRACK.thick}>
-            <Hit word={AGENT} xs={agent} x={X} since={since} from={120} near={dot[0]} pull={300 * ramp(since, 0, 4)} />
+            <Hit word={AGENT} xs={agent} x={X} since={since} keep={2} from={120} near={dot[0]} pull={300 * ramp(since, 0, 4)} />
             <path d={`M${TRACK.x0} ${TRACK.y}H${TRACK.x1}`} stroke="#5F74FF" />
             <path d={`M${TRACK.x0} ${TRACK.y}H${Math.max(TRACK.x0, dot[0])}`} stroke={C.white} />
           </g>
         )}
         {n === 2 && (
           <g>
-            <Hit word={CUTS} xs={cuts} x={X} since={since} from={120} near={dot[0]} pull={300 * ramp(since, 0, 3)} />
+            <Hit word={CUTS} xs={cuts} x={X} since={since} keep={1} from={120} near={dot[0]} pull={300 * ramp(since, 0, 3)} />
             <path d={WAY.d} fill="none" stroke={C.white} strokeWidth={26} />
             {[340, 860, 1380].map((x) => <circle key={x} cx={x} cy={TRACK.y} r={38} fill={C.green} stroke={C.white} strokeWidth={18} />)}
           </g>
@@ -151,7 +154,7 @@ export const Table: React.FC = () => {
         {n === 4 && !over && (
           <g>
             {/* left of the dot the word still stands, right of it there are keys */}
-            {f < E.swell && <g clipPath="url(#table-word)"><Hit word={BEAT} xs={beat} x={X} since={since % 6} from={320} fill={C.ink} /></g>}
+            {f < E.swell && <g clipPath="url(#table-word)"><Hit word={BEAT} xs={beat} x={X} since={since % 6} keep={3} from={320} fill={C.ink} /></g>}
             {f > E.swell - 8 && (
               <g clipPath="url(#table-keys)">
                 {Array.from({length: KEY.n}, (_, i) => <rect key={i} x={i * KEY.w - 0.5} y={0} width={KEY.w + 1} height={KEY.y} fill={world(f, i)[0]} />)}

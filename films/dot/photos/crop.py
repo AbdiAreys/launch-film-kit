@@ -7,7 +7,7 @@ import glob
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 SIZE, R = (2560, 1440), 250 * 4 / 3
 TURNS = {'engine': 650, 'fan': 700, 'stair': 560, 'lens': 610, 'vault': 455, 'ring': 694, 'hatch': 250, 'watch': 250}
@@ -22,7 +22,7 @@ ROUND = {
 }
 # an opening that is lit: how much of the photograph's own light is left round it, and how far its light reaches, in radii
 LIT = {'stair': (.42, 1.5), 'horn': (.62, .95), 'tunnel': (.8, .7), 'lens': (1, .5), 'ring': (.95, .45), 'stator': (.9, .5)}
-DEEP, DOT, HOT = (np.array(c, float) / 255 for c in ((0x8E, 0x1E, 0x02), (0xFF, 0x4B, 0x12), (0xFF, 0xC9, 0xA8)))
+DEEP, DOT, GLOW, HOT = (np.array(c, float) / 255 for c in ((0x8E, 0x1E, 0x02), (0xFF, 0x4B, 0x12), (0xFF, 0x7A, 0x3C), (0xFF, 0xC9, 0xA8)))
 
 
 def paint(a, kind, own=1, reach=.34):
@@ -39,9 +39,26 @@ def paint(a, kind, own=1, reach=.34):
     disc = light[d < R * .97]
     lo, mid, hi = np.percentile(disc, [3, 50, 98])
     if kind == 'paint':
-        t = np.where(light < mid, (light - lo) / max(mid - lo, .02) * .5, .5 + (light - mid) / max(hi - mid, .02) * .5).clip(0, 1)[..., None]
-        c = np.where(t < .5, DEEP + (DOT - DEEP) * (t * 2).clip(0, 1) ** .7, DOT + (HOT - DOT) * ((t - .5) * 2).clip(0, 1) ** 2.2 * .8)
-        return a * (1 - inside) + c * inside
+        # painted: the light on it is the light of the room. Where that comes from is read off what stands round the thing, for a dark hub shows
+        # none of it. The side that faces it is bright and the other one deep, the edge turns away, and every line and scratch of its own stays
+        ring = (d > R * 1.03) & (d < R * 1.5)
+        dx, dy = (x + .5 - W / 2) / R, (y + .5 - H / 2) / R
+        lit = np.array([(dx[ring] * (light[ring] - light[ring].mean())).mean(), (dy[ring] * (light[ring] - light[ring].mean())).mean()])
+        lit = lit / max(np.hypot(*lit), 1e-6) * .6 + np.array([-.35, -.55])            # and lamps hang above
+        lit /= np.hypot(*lit)
+        side = dx * lit[0] + dy * lit[1]
+        soft = np.asarray(Image.fromarray((light.clip(0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(R * .16)), float) / 255
+        own_light = ((soft - lo) / max(hi - lo, .12)).clip(0, 1)                        # the large shapes of its own light
+        lines = ((light + .06) / (soft + .06)).clip(.35, 2.2) ** .8                      # and what is drawn on it
+        near = (d / R).clip(0, 1)
+        shade = (.86 + .24 * own_light + .34 * side) * lines * (1 - .4 * near ** 16)
+        shine = ((light - soft - .04) * 1.5).clip(0, .55) + .1 * np.exp(-((dx - lit[0] * .55) ** 2 + (dy - lit[1] * .55) ** 2) / .09)
+        c = np.where(shade[..., None] < 1, DEEP * .5 + (DOT - DEEP * .5) * shade[..., None].clip(0, 1) ** 1.2, DOT + (GLOW - DOT) * ((shade[..., None] - 1) * 1.6).clip(0, 1))
+        c = c + (HOT - c) * shine.clip(0, .75)[..., None]
+        # what stands close to it takes some of its colour, and lies in its shadow on the far side
+        fall = np.exp(-np.maximum(d - R, 0) / R / .09)[..., None]
+        around = a * (1 - .4 * np.exp(-np.maximum(d - R, 0) / R / .05) * (.5 - .5 * side.clip(-1, 1)))[..., None] + fall * light[..., None] * (DOT - .35) * .25
+        return around * (1 - inside) + c * inside
     if kind == 'red':
         # it is red already: its own red becomes the film's, over the whole of the thing and no further, and its light and its scratches stay
         red = ((a[..., 0] - a[..., 1:].max(-1) - .16) / .12).clip(0, 1) * (a[..., 2] - a[..., 1] > -.09)

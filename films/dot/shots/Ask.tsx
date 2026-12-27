@@ -66,8 +66,8 @@ export const Work: React.FC<{f: number; out?: number}> = ({f, out = 1e6}) => (
       const size = lerp(BIG, SMALL, shut);
       const line = lerp(openLine(i), w.top + give + SHUT / 2 + 17, shut);
       // the last name goes back into the dot before its band moves on
-      const eaten = i === 3 ? ramp(f, out - 7, out - 1, ease.inOut) : 0;
-      const n = clamp01((f - w.at) / 7) * (1 - eaten);
+      const eaten = i === 3 ? ramp(f, out - 4, out, ease.in) : 0;
+      const n = clamp01((f - w.at) / (i === 3 ? 4 : 7)) * (1 - eaten);
       return (
         <g key={w.file}>
           {i > 0 && (i < 3 || f < out) && <rect x={0} y={top} width={edgeOf(i, f, out)} height={foot - top} fill={GROUNDS[i][0]} />}

@@ -80,6 +80,8 @@ const finger = (d: number, shut: number): P[] => {
 
 export const Parts: React.FC<{f: number}> = ({f}) => {
   const shut = ramp(f, NEXT + E.grip - 2, NEXT + E.grip + 3, ease.inOut);
+  // the real arm is a little slimmer at the elbow and along the forearm than what is drawn: before it is wiped in, the drawing takes its measure
+  const slim = 4.5 * ramp(f, NEXT + E.grip, NEXT + E.real + 1, ease.inOut);
   const foot = ramp(f, ROWS[0].at + LONG - 6, ROWS[0].at + LONG + 3, ease.out);
   return (
     <g>
@@ -112,7 +114,8 @@ export const Parts: React.FC<{f: number}> = ({f}) => {
         const half = (from: number, long: number, to: (typeof end)['left'], fill: string) => {
           const a = ((lerp(from, to.turn, k) + swing) * Math.PI) / 180;
           const l = lerp(long, to.long, k);
-          return <path d={link(at, [at[0] + l * Math.cos(a), at[1] + l * Math.sin(a)], lerp(thick, end.r, k), lerp(thick, to.r, k))} fill={fill} />;
+          const [near, tip] = [i === 2 ? slim : 0, i > 0 ? slim : 0];
+          return <path d={link([at[0], at[1] + near], [at[0] + l * Math.cos(a), at[1] + l * Math.sin(a) + tip], lerp(thick, end.r, k) - near, lerp(thick, to.r, k) - tip)} fill={fill} />;
         };
         return (
           <g key={r.name} transform={give}>

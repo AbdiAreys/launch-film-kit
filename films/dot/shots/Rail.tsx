@@ -181,7 +181,7 @@ export const Rail: React.FC = () => {
           const hit = f < st.at ? 0 : Math.exp(-(f - st.at) / 7);
           const go = ramp(f, E.word - 4 + i * 2, E.word + 4 + i * 2, ease.in);
           const last = i === STOPS.length - 1;
-          const text = up * (1 - (last ? ramp(f, E.word + 11, E.word + 17) : ramp(f, E.word - 1, E.word + 5)));
+          const text = up * (1 - (last ? ramp(f, E.word + 3, E.word + 9) : ramp(f, E.word - 1, E.word + 5)));
           const lit = ramp(f, st.at - (last ? 4 : 1), st.at + (last ? 0 : 3));
           const ink = `color-mix(in oklab, #fff ${35 + 65 * lit}%, #000)`;
           return up <= 0 ? null : (

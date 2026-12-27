@@ -47,6 +47,22 @@ export const useWide = (text: string, face: Face): number | null => {
   return w ? w[0] + (face.track ?? -0.03) * face.size * [...text].length : null;
 };
 
+/** A heavier letter is a wider one. How far each letter of a line moves over when some of them have `heavy` more weight than the line, so that they
+ * push each other and never run into one another. `keep` is the letter that stays where it is; without it the line stays at its left edge. */
+export const useRoom = (text: string, face: Face) => {
+  const w = useWidths([...text].flatMap((c) => [{text: c, font: css(face)}, {text: c, font: css({...face, weight: 900})}]));
+  const left = 900 - (face.weight ?? 500);
+  return (heavy: (i: number) => number, keep?: number): number[] => {
+    let sum = 0;
+    const at = [...text].map((_, i) => {
+      const grow = w ? ((w[i * 2 + 1] - w[i * 2]) * Math.min(left, heavy(i))) / left : 0;
+      sum += grow;
+      return sum - grow / 2;
+    });
+    return keep === undefined ? at : at.map((v) => v - at[keep]);
+  };
+};
+
 /** Text on its baseline, inside a <Sheet>. */
 export const Say: React.FC<{x: number; y: number; size: number; family?: string; weight?: number; track?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; o?: number; children: React.ReactNode}> = ({
   x, y, size, family = SAY, weight = 500, track = -0.03, fill = C.ink, anchor = 'start', o = 1, children,
@@ -81,14 +97,17 @@ export const midOf = (xs: number[], i: number, face: Face) => (xs[i] + xs[i + 1]
  * close again. `extra` is weight that passes through the line, by the place in the frame. */
 export const Speak: React.FC<{f: number; at: number; out?: number; text: string; x: number; y: number; face: Face; fill?: string; rate?: number; extra?: (x: number) => number}> = ({f, at, out = 1e6, text, x, y, face, fill = C.ink, rate = 0.55, extra}) => {
   const xs = useLetters(text, face);
+  const room = useRoom(extra ? text : '', face);
   if (!xs || f < at - 1 || f > out + text.length * 0.12 + 9) return null;
+  const heavy = (i: number) => extra?.(x + midOf(xs, i, face)) ?? 0;
+  const over = room(heavy);
   return (
     <g>
       {[...text].map((c, i) => {
-        const mid = x + midOf(xs, i, face);
+        const mid = x + midOf(xs, i, face) + (over[i] ?? 0);
         const t = at + 2 + i * rate;
         const o = out + i * 0.12;
-        return <Letter key={i} c={c} mid={mid} y={y} face={face} fill={fill} open={ramp(f, t, t + 8, ease.out) * (1 - ramp(f, o, o + 6, ease.in))} dot={ramp(f, at - 1 + i * 0.12, at + 2 + i * 0.12) * (1 - ramp(f, o + 5, o + 8))} extra={extra?.(mid)} />;
+        return <Letter key={i} c={c} mid={mid} y={y} face={face} fill={fill} open={ramp(f, t, t + 8, ease.out) * (1 - ramp(f, o, o + 6, ease.in))} dot={ramp(f, at - 1 + i * 0.12, at + 2 + i * 0.12) * (1 - ramp(f, o + 5, o + 8))} extra={heavy(i)} />;
       })}
     </g>
   );
