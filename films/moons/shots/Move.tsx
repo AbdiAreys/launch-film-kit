@@ -5,10 +5,9 @@ import {Band, Black, Counter, DISC, Ripple, Table, Waltz, Wheel} from '../kit';
 import {E, T} from '../timing';
 import {Control} from './Control';
 
-// "Make it move more". The rings fly past, and a disc of 1893 spins up behind the button. On the beat it is caught, a drawing at a time, and its couple dances.
-const {walk, send, lock, ask} = T.move.events;
+// "Make it move more". The rings fly past, and a disc of 1893 spins up behind the button. The beat catches it, and from then on it takes its couples one step round on every beat.
 export const Move: React.FC = () => (
-  <Shutter when={[[walk, walk + 9], [send, lock - 1], [ask, ask + 9]]} samples={16}>
+  <Shutter when={[[0, T.move.to - T.move.from]]} samples={16}>
     <Scene />
   </Shutter>
 );

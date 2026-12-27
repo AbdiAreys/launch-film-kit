@@ -28,13 +28,13 @@ with this product, or what it does for them? A beautiful section that could adve
 
 | | Plates | Tech | Colour | Moons (plates) | Press (colour) | Twelve tech launches, the middle one |
 | --- | --- | --- | --- | --- | --- | --- |
-| Movement in the first 1.5 s | 10 or more | 8 or more | 10 or more | 25 | 22 | 2.1 |
+| Movement in the first 1.5 s | 10 or more | 8 or more | 10 or more | 14 | 22 | 2.1 |
 | Movement, whole film | 12 or more | 8 or more | 14 or more | 17 | 27 | 8.7 |
-| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 1.7 s | 3.1 s | 7 s |
-| Time standing still | 10% or less | 10% or less | 10% or less | 6.4% | 0.5% | 13% |
-| Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 9 | 11 | 2.3 |
-| Strong colour, average over the film | 10% or more | 25% or less | 30% or more | 32% | 61% | 3% |
-| Dark to light over the film | 0.3 or more | 0.25 or more | 0.35 or more | 0.42 | 0.53 | 0.52 |
+| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 2 s | 3.1 s | 7 s |
+| Time standing still | 10% or less | 10% or less | 10% or less | 7% | 0.5% | 13% |
+| Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 11 | 11 | 2.3 |
+| Strong colour, average over the film | 10% or more | 25% or less | 30% or more | 30% | 61% | 3% |
+| Dark to light over the film | 0.3 or more | 0.25 or more | 0.35 or more | 0.43 | 0.53 | 0.52 |
 
 All three are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 

@@ -1,23 +1,23 @@
 {
- "about": "No cue. The film is cut to one piece of music that plays from the first frame to the last without a stop. Every move of the picture starts on its beat, and the music does not break off, repeat or drop out for any of them. An effect on top would be a second answer to the same question.",
+ "about": "No cue here, because the sounds of the picture are the drums of the music. make.py beside this file plays the whole piece: cards and paper on the frames where pictures change, one old singer as the choir and the melody, and a kick and a bass that never stop. An effect on top would be a second drummer.",
  "space": "studio",
  "bed": {
-  "lufs": -15
+  "lufs": -14
  },
  "bus": {
-  "glue": 1.2,
-  "drive": 0.5,
-  "clip": 0.5
+  "glue": 0.8,
+  "drive": 0,
+  "clip": 0
  },
  "cues": [],
  "silent": {
-  "night.*": "eight pictures changed on the beat, a hand, a line of typing and a press: the music is heard through a door, and the door opens on the press",
-  "back.*": "the first bar with the door open is the press, and the burst and the wheel run on its beat",
-  "line.*": "the wheel stops on a beat, and the music goes on",
-  "move.*": "the rings leave on the fourth beat, and the couple is caught on the next bar and dances to the band",
-  "song.*": "the drums open up where the song is asked for, and the heart closes and beats on theirs",
-  "pink.*": "typing and the halves that open: the band plays on",
-  "twice.*": "the band of numbers, the press and the moons that close move on the beat",
-  "end.*": "the wall comes out on the first beat of a bar, and the last chord is the name alone"
+  "night.*": "make.py: a card is put down for each picture, six are dealt for the strip, paper ticks under the typing, a switch for the press",
+  "back.*": "make.py: four cards for the four round pictures, and a card in the teeth of the wheel, counted from its own turning",
+  "line.*": "make.py: the wheel stops with the card and a knock of wood, on the beat",
+  "move.*": "make.py: ticks, the press, the rings fly past as air, and the paper drums open up when the couple is caught",
+  "song.*": "make.py: the disc rolls in, the needle goes down and she sings; the leap of the song is the heart closing, and its second beat follows the kick",
+  "pink.*": "make.py: ticks, her longest note as the heart opens, and the cellos come close",
+  "twice.*": "make.py: she is on the left, then on both sides, and in the middle again when one moon is left",
+  "end.*": "make.py: two rings of cards are dealt round the head and all taken back, and the last chord is home"
  }
 }

@@ -129,7 +129,6 @@ were measured, and the layers are our reading of them. The film's own material c
 | A press that sets everything off, a new world | Put it on the first beat of a bar where the track opens by itself: the drums, the bass or the voice come in | A gap before it, a stop, a drop made with an edit |
 | Something runs faster and faster | Let it run through one bar, and stop it on a beat | A beat that is caught and repeated |
 | It stops, and somebody reads | The band plays on | A cut to silence |
-| Something is found, asked for, got ready | The first bars may be heard through a door: one low-pass over the whole track that opens over seconds, and is open on the press. Once in a film | A filter that shuts and opens for every close look |
 | The name | The end of a phrase, its last chord, and the room it was played in | The music faded in the middle of a bar |
 
 - **Choose the part of the track before you time a shot.** Find a stretch that is as long as the film and opens up where the film does, and lay the grid on its bars (`npm run beats -- song.wav`). Then the drop you need is one somebody played.
@@ -139,9 +138,44 @@ were measured, and the layers are our reading of them. The film's own material c
 
 A sung or spoken word may land on its picture, once: "blue" on the frame where the blue one comes out. Keep the low end in the middle and in the key of the track.
 
+## The picture plays the drums
+
+The other half of the rule above. The music does not stop for the picture, so the picture joins the music: **what you see is what the band plays on.** This is how the present cut of [Moons](../films/moons/README.md#the-sound) is made, after its owner asked for the sound to be designed again from nothing. They have not judged it
+yet, so learn the method and keep your own ear.
+
+1. **Make one drum kit out of what is on the screen.** Moons is made of paper, so it is cards: put down, slid, flicked, riffled. Take real recordings, start each at its attack, cut it to 30 to 120 ms and take the lows out. A short dry click is a drum. Something round and pitched that drops is a plop.
+2. **The changes of picture are strokes in its pattern.** Each one falls on the frame, and the same sounds keep the groove going in between. A sound that is heard once is an effect laid on top. The same sound in a pattern is the music, and that is the whole difference.
+3. **Kick and bass from the first frame, and they never leave.** Without a beat to hear, a picture that lands on the beat lands on nothing.
+4. **Each thing that is asked for adds a layer, and nothing is taken away.** More movement opens the drums, a love song brings the singer, a colour brings the strings. The film grows, and there is no drop to edit.
+5. **Count a moving thing from the picture.** The card in the teeth of the wheel ticks where the wheel's own curve passes a tooth, so it runs when the wheel runs and stops dead with it.
+6. **Give the melody the largest picture.** The leap of an octave falls on the frame where the heart closes.
+
+The kit has the recordings (`card-*`, `sheet-*`, `page-*`, `riffle`, `place-*`, wood, stone, switches, all CC0). A sound like this is one script, [make.py](../films/moons/sound/make.py): `npm run sound` plays the film's own `sound/make.py` when it has one, and it reads every frame from `timing.ts`. Raise the drums until `sounds a second` in `npm run bar`
+is inside the studied range: in Moons they were first so far under the kick that nobody would have heard them.
+
+### An old voice
+
+An old picture is taken apart and moved by the product. A recording can be too. Moons has one singer on a disc of about 1919: her longest notes, laid on top of each other, are the choir, and single notes of hers are the melody.
+
+- **Find one** in the [National Jukebox](https://www.loc.gov/collections/national-jukebox/) or among the 78s of the [Internet Archive](https://archive.org/details/georgeblood). In the United States a recording is free 100 years after it was published, and older ones already are. Look up the song as well, the music and the words, and in the countries where the film will be seen:
+  many of them count 70 years from the death of the writer. Write what you found in `credits.md`.
+- **Take her out of the orchestra** with a separation model such as Demucs, on a machine that may do heavy work.
+- **Measure before you choose.** Pitch, tuning and loudness of every note, and the key. Then the music is written in her key, and not the other way round.
+- **Use held vowels.** Cut after the consonant, tune by a few hundredths, stretch by a quarter at most, and let one note run into the next. No word is left, which is also what a blurred voice should sound like, and words that are still protected are not used.
+- **Put everything in the same room.** One reverb for her, the keys and the cards.
+
+## The hit is on the beat
+
+The owner of Moons said "movements are not on beat" of a cut in which every move began on one. **What people see as the beat is the hit and not the start:** the frame where a picture changes, where something that flies stops, where a burst leaves. It came 5 to 14 frames after the beat.
+
+- **Write the hit into `timing.ts`, and count the start back from it.** Every landing is on a beat, a half or a quarter.
+- **Take a beat that halves.** 16 frames (112.5 BPM) gives 8, 4 and 2. 20 (90 BPM) gives 10 and 5, and 12 (150 BPM) gives 6 and 3. With an odd one, half a beat falls between two frames.
+- **What goes on turning pushes on every beat:** `pulse()` in `src/engine/motion.ts`.
+- **Do not change a drawing every second frame beside things that glide.** It reads as a fault, "an unnatural movement". Turn it smoothly, one step to a beat.
+
 ## What gets a sound
 
-**A picture that changes has no sound of its own.** Not a tick, not a plop, not paper: cut it on the music and let the music be the sound. We put a small plop on every swap in a film whose owner liked the picture, and they called the effects "really bad". What is left is a short list: the press, soft keys, and
+**A picture that changes has no effect laid on it.** Not a tick, not a plop, not a rustle on top of a track: cut it on the music and let the music be the sound, or let it be [a stroke of the music's own drums](#the-picture-plays-the-drums). We put a small plop on every swap in a film whose owner liked the picture, and they called the effects "really bad". What is left is a short list: the press, soft keys, and
 one long low tone under each of the two or three largest changes. Try the film with none of them first: [Moons](../films/moons/README.md#the-sound) has no cue at all. `npm run check` stops a cue that sounds on every picture of a [burst](plates.md#a-burst).
 
 Give a sound to a change of state, a landing and a press. Leave drifts, fades, hovers and small staggers silent: one sound for a group of cards, not one each. Every sound

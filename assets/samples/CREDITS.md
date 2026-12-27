@@ -290,6 +290,10 @@ Licence: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 | File | Source in the library | Licence |
 | --- | --- | --- |
+| `card-1.flac` | `54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-place-1.ogg` | CC0 1.0 |
+| `card-2.flac` | `54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-place-2.ogg` | CC0 1.0 |
+| `card-3.flac` | `54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-place-3.ogg` | CC0 1.0 |
+| `card-4.flac` | `54-casino-sound-effects-cards-dice-chips/kenney_casino-audio/Audio/card-place-4.ogg` | CC0 1.0 |
 | `mouse.flac` | `51-ui-sound-effects-buttons-switches-and-clicks/UI_SFX_Set/mouseclick1.wav` | CC0 1.0 |
 | `page-1.flac` | `50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookFlip2.ogg` | CC0 1.0 |
 | `page-2.flac` | `50-rpg-sound-effects/RPGsounds_Kenney/OGG/bookFlip3.ogg` | CC0 1.0 |

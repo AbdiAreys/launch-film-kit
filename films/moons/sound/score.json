@@ -1,24 +1,25 @@
 {
- "about": "Slow, warm soul in B minor for a small room: electric piano, a round bass, brushes, a rim. One piece, played once from the first frame to the last, with no stop, no repeat and no effect in it. Until the ask is sent it is heard through a door, and the door opens on the press. The drums open up where the film asks for a love song. The last bar is one chord, and the room it was played in. The picture is cut to its beat.",
- "bpm": 105.88235294117646,
- "bars": 13,
+ "about": "A slow, warm four-on-the-floor in B minor for a small red room: a kick on every beat from the first frame, a clap on two and four, electric piano, a round bass, strings that open with the first change. One piece, played once, with no stop, no repeat and no effect in it. A beat is 16 frames, so whatever lands in the picture can land on a drum. The last bar is one chord, and the room it was played in.",
+ "bpm": 112.5,
+ "bars": 14,
  "seed": 41,
- "swing": 0.2,
+ "swing": 0,
  "kick": "kick",
  "chords": {
   "1": "Bm9",
   "2": "Gmaj9",
   "3": "Em9",
-  "4": "A13",
+  "4": "F#sus F#7",
   "5": "Bm9",
   "6": "Gmaj9",
   "7": "Em9",
-  "8": "F#sus F#7",
+  "8": "A13",
   "9": "Bm9",
   "10": "Gmaj9",
   "11": "Em9",
   "12": "F#sus F#7",
-  "13": "Bm9"
+  "13": "Bm9",
+  "14": "Bm9"
  },
  "voicings": {
   "Bm9": "B1 : A3 C#4 D4 F#4",
@@ -35,13 +36,13 @@
    "pan": 0.1,
    "velocity": 0.6,
    "human": [
-    7,
-    0.07
+    3,
+    0.06
    ],
    "roll": 12,
-   "late": 8,
+   "late": 0,
    "drive": 5,
-   "duck": 2.5,
+   "duck": 4,
    "tremolo": [
     "1/8",
     0.25
@@ -57,25 +58,29 @@
     "plate": -14
    },
    "play": {
-    "1-7": [
-     "@/6~ ./1 @/3? ./2 @/4~",
-     "@/7~ @/2? ./1 @/3 ./3"
+    "1-3": [
+     "@/6~ ./2 @/3 ./1 @/4~",
+     "@/6~ ./2 @/3 ./1 @/2 ./2"
     ],
-    "8": "@/8~ @/8!~",
-    "9-11": [
-     "@/6~ ./1 @/3? ./2 @/4~",
-     "@/7~ @/2? ./1 @/3 ./3"
+    "4": "@/8~ @/8!~",
+    "5-11": [
+     "@/6~ ./2 @/3 ./1 @/4~",
+     "@/6~ ./2 @/3 ./1 @/2 ./2"
     ],
     "12": "@/8~ @/8!~",
-    "13": "@/16!~"
+    "13": [
+     "@/6~ ./2 @/3 ./1 @/4~",
+     "@/6~ ./2 @/3 ./1 @/2 ./2"
+    ],
+    "14": "@/16!~"
    }
   },
   "pad": {
    "instrument": "cello-pad",
-   "gain": -17,
+   "gain": -15,
    "velocity": 0.6,
    "widen": 0.9,
-   "duck": 3,
+   "duck": 6,
    "eq": [
     "hp 160",
     "lp 3200"
@@ -84,11 +89,11 @@
     "plate": -9
    },
    "play": {
-    "1-7": "[@1 @3]/16~",
-    "8": "[@1 @3]/8~ [@1 @3]/8~",
-    "9-11": "[@1 @3]/16~",
+    "1-3": "[@1 @3]/16~",
+    "4": "[@1 @3]/8~ [@1 @3]/8~",
+    "5-11": "[@1 @3]/16~",
     "12": "[@1 @3]/8~ [@1 @3]/8~",
-    "13": "[@1 @3]/16~"
+    "13-14": "[@1 @3]/16~"
    }
   },
   "bass": {
@@ -96,10 +101,10 @@
    "gain": -2,
    "velocity": 0.74,
    "human": [
-    4,
-    0.05
+    1,
+    0.04
    ],
-   "late": 6,
+   "late": 0,
    "drive": 8,
    "duck": 3.5,
    "eq": [
@@ -108,21 +113,21 @@
     "bell 700 1 0.8"
    ],
    "play": {
-    "1": "R/8~ ./8",
-    "2": "R/10~ ./2 R/4",
-    "3-6": [
-     "R/5!~ ./2 R/1? R+/2 ./2 5/4",
-     "R/5!~ ./3 R/3 ./1 5/2 R/2"
+    "1-3": [
+     "./2 R/2 ./2 R/2 ./2 R/2 ./2 R+/2",
+     "./2 R/2 ./2 R/2 ./2 5/2 ./2 R/2"
     ],
-    "7": "R/5!~ ./1 R/1? R+/2 ./1 R/2 5/2 R/2",
-    "8": "R/6!~ ./2 R/5!~ ./3",
-    "9-10": [
-     "R/5!~ ./1 R/1? R+/2 ./1 R/2 5/2 R/2",
-     "R/5!~ ./3 R/3 ./1 5/2 R/2"
+    "4": "./2 R/2 ./2 R/2 ./2 R/2 ./2 R/2",
+    "5-11": [
+     "R/1? ./1 R/2 ./2 R/2 ./2 R/1 R+/1 ./2 5/2",
+     "R/1? ./1 R/2 ./2 R/2 ./2 5/2 ./2 R+/2"
     ],
-    "11": "R/5!~ ./1 R/1? R+/2 ./1 R/2 5/2 R/2",
-    "12": "R/6!~ ./2 R/6!~ ./2",
-    "13": "R/16!~"
+    "12": "./2 R/2 ./2 R/2 ./2 R/2 ./2 R/2",
+    "13": [
+     "./2 R/2 ./2 R/2 ./2 R/2 ./2 R+/2",
+     "./2 R/2 ./2 R/2 ./2 5/2 ./2 R/2"
+    ],
+    "14": "R/16!~"
    }
   },
   "song": {
@@ -131,10 +136,10 @@
    "pan": -0.15,
    "velocity": 0.55,
    "human": [
-    9,
-    0.1
+    3,
+    0.08
    ],
-   "late": 12,
+   "late": 0,
    "width": 0.9,
    "eq": [
     "hp 200",
@@ -145,17 +150,18 @@
     "echo": -19
    },
    "play": {
-    "1": "./10 F#5/2 E5/2 D5/2",
-    "2": "B4/6~ ./10",
-    "4": "./8 E5/2 F#5/2 E5/4~",
-    "5": "D5/6~ ./10",
+    "2": "./8 F#5/2 E5/2 D5/4~",
+    "3": "B4/6~ ./10",
+    "5": "./8 E5/2 F#5/2 E5/4~",
+    "6": "D5/6~ ./10",
     "7": "F#5/3! G5/3 F#5/2 D5/4 B4/4~",
     "8": "C#5/3 E5/5~ ./2 G5/2 F#5/4",
     "9": "D5/6!~ ./6 A5/2 F#5/2",
     "10": "E5/3 D5/5~ ./8",
     "11": "F#5/3! G5/3 A5/2 F#5/4 D5/4~",
     "12": "E5/3 C#5/5~ A#4/4 C#5/4",
-    "13": "D5/16~"
+    "13": "D5/8~ ./2 A5/2 F#5/4",
+    "14": "D5/16~"
    }
   },
   "glass": {
@@ -172,58 +178,52 @@
    },
    "play": {
     "3": "F#5/16~",
-    "7": "[D5 F#5]/16~",
-    "9": "[C#5 A5]/16~",
+    "5": "[D5 F#5]/16~",
+    "8": "[C#5 A5]/16~",
     "11": "[D5 F#5]/16~",
-    "13": "[C#5 F#5]/16~"
+    "14": "[C#5 F#5]/16~"
    }
   },
   "kick": {
    "instrument": "soft-kick",
-   "gain": 0,
+   "gain": 1,
    "drive": 3,
-   "velocity": 0.8,
+   "velocity": 0.9,
    "human": [
-    3,
-    0.04
+    0,
+    0.02
    ],
    "sends": {
     "room": -25
    },
    "play": {
-    "3-6": [
-     "X.....-.X.......",
-     "X.....-.X.o....."
-    ],
-    "7-12": [
-     "X.....-xX.o.....",
-     "X.....-.X.o..-.."
-    ],
-    "13": "X..............."
+    "1-13": "X...X...X...X...",
+    "14": "X..............."
    }
   },
   "kick2": {
    "instrument": "kick",
-   "gain": -6,
-   "velocity": 0.7,
+   "gain": -3,
+   "velocity": 0.8,
    "human": [
-    2,
-    0.03
+    0,
+    0.02
    ],
    "play": {
-    "7-12": "X.......X......."
+    "1-13": "X...X...X...X...",
+    "14": "X..............."
    }
   },
   "rim": {
    "instrument": "rim",
-   "gain": -9,
+   "gain": -10,
    "pan": 0.15,
    "velocity": 0.62,
    "human": [
-    5,
-    0.06
+    1,
+    0.05
    ],
-   "late": 7,
+   "late": 0,
    "drive": 3,
    "widen": 0.5,
    "eq": [
@@ -233,36 +233,33 @@
     "room": -14
    },
    "play": {
-    "2": "............x...",
-    "3-12": "....x.......x..."
+    "1-13": "....x.......x..."
    }
   },
   "brushes": {
    "instrument": "brushes",
-   "gain": -11,
+   "gain": -15,
    "velocity": 0.55,
    "human": [
-    6,
-    0.1
+    2,
+    0.08
    ],
    "widen": 0.6,
    "sends": {
     "room": -17
    },
    "play": {
-    "1-2": "o.-.x.-.o.-.x.-.",
-    "3-6": "o.-.x.-oo.-.x.-.",
-    "7-12": "o---x-o-o--ox-o-"
+    "1-13": "o-..o-..o-..o-.."
    }
   },
   "hat": {
    "instrument": "hat",
-   "gain": -10,
+   "gain": -9,
    "pan": -0.3,
    "velocity": 0.55,
    "human": [
-    5,
-    0.12
+    1,
+    0.08
    ],
    "width": 0.8,
    "eq": [
@@ -273,10 +270,10 @@
     "room": -22
    },
    "play": {
-    "3-6": "o.x.o.x.o.x.o.x.",
-    "7-12": [
-     "o-x-o-x-o-x-o-xo",
-     "o-x-o-xoo-x-o-x-"
+    "1-5": "..x...x...x...x.",
+    "6-13": [
+     "..X.o.X...X.o.X.",
+     "..X.o.X.o.X.o.Xo"
     ]
    }
   },
@@ -286,11 +283,30 @@
    "pan": 0.35,
    "velocity": 0.5,
    "human": [
-    5,
-    0.12
+    2,
+    0.1
    ],
    "play": {
-    "7-12": "o-x-o-x-o-x-o-x-"
+    "6-13": "o-x-o-x-o-x-o-x-"
+   }
+  },
+  "clap": {
+   "instrument": "clap",
+   "gain": -9,
+   "velocity": 0.7,
+   "human": [
+    1,
+    0.04
+   ],
+   "widen": 0.5,
+   "eq": [
+    "hp 250"
+   ],
+   "sends": {
+    "room": -14
+   },
+   "play": {
+    "1-13": "....X.......X..."
    }
   }
  },
@@ -301,38 +317,6 @@
     "pad",
     "bass",
     "song",
-    "glass",
-    "rim",
-    "brushes"
-   ],
-   "what": "lowpass",
-   "points": [
-    [
-     "1:1",
-     900
-    ],
-    [
-     "2:3",
-     1300
-    ],
-    [
-     "2:4.9",
-     2200
-    ],
-    [
-     "3:1.1",
-     15000
-    ],
-    [
-     "13:4",
-     15000
-    ]
-   ]
-  },
-  {
-   "track": [
-    "keys",
-    "song",
     "glass"
    ],
    "what": "gain",
@@ -342,85 +326,56 @@
      0
     ],
     [
-     "12:4",
+     "13:4",
      0
     ],
     [
-     "13:1",
+     "14:1",
+     1.5
+    ],
+    [
+     "14:4.9",
      1
-    ],
-    [
-     "13:4.9",
-     0
     ]
    ]
   },
   {
-   "track": "pad",
+   "track": [
+    "pad",
+    "glass"
+   ],
    "what": "gain",
    "points": [
     [
      "1:1",
-     7
-    ],
-    [
-     "2:4",
-     6
-    ],
-    [
-     "3:1",
      0
     ],
     [
-     "12:4",
+     "5:4",
      0
     ],
     [
-     "13:1",
+     "6:1",
+     2.5
+    ],
+    [
+     "13:4",
+     2.5
+    ],
+    [
+     "14:4.9",
      3
-    ],
-    [
-     "13:4.9",
-     3
-    ]
-   ]
-  },
-  {
-   "track": "all",
-   "what": "gain",
-   "points": [
-    [
-     "1:1",
-     -2.5
-    ],
-    [
-     "2:3",
-     -2
-    ],
-    [
-     "3:1",
-     0
-    ],
-    [
-     "13:4.9",
-     0
     ]
    ]
   }
  ],
  "swells": [
   {
-   "into": "3:1",
+   "into": "6:1",
    "instrument": "cello-pad",
    "play": "[E3 B3 F#4]",
    "beats": 3,
    "gain": -15
-  },
-  {
-   "into": "7:1",
-   "instrument": "cymbal-swell",
-   "beats": 3,
-   "gain": -24
   }
  ],
  "master": {

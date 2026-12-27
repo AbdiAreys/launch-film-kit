@@ -10,7 +10,7 @@
 
 **Look:** plates
 
-**Music:** slow, warm soul, a love song. The owner asked for one
+**Music:** dark and romantic, 112.5 BPM: a kick, a rolling bass, drums of paper and an old love song. The owner asked for a love song, then for the sound to be designed from nothing
 
 **Screens:** rebuilt in code. One control, a strip of cream, and nothing else of the interface.
 
@@ -25,15 +25,15 @@
 
 | The line | What does it on screen | Seconds |
 | --- | --- | --- |
-| my app | One disc through eight pictures. A pointer drags a box round it, as you would pick a thing | 0 to 2.5 |
-| Need a launch film | Typed on the control, in front of the shots of the film, each with its time | 2.6 to 4.5 |
-| (a clock, 0:00 to 0:29) | Play. The frame floods, a flower, a sky and two carved dishes, then a paper wheel of 1540 turns and the clock on the disc runs | 4.5 to 7.4 |
-| Heres cut 1, thoughts? | The wheel has stopped dead at 0:29, the length of this film, and the clock is the play button again | 7.4 to 9.1 |
-| Make it move more | The rings fly past, and the couples on a disc of 1893 dance | 9.1 to 13.6 |
-| Put a love song on it | A song written as a circle rolls in and is played, and one written as a heart closes round the button and beats | 12.7 to 18.1 |
-| Lowkey try it in pink | The heart opens on a moon, a second one comes out from behind it, in pink, and the control says "cut 4" | 18.1 to 21.5 |
-| Nah the red one | The pointer presses the red one, and the two close into one | 21.5 to 22.7 |
-| Launch Film Kit, its free, go make one | The moon is the play button again, and the pictures of the film stand round it. They go back in, and the moon that was picked turns behind the name | 22.7 to 29.5 |
+| my app | One disc through eight pictures. A pointer drags a box round it, as you would pick a thing | 0 to 3.2 |
+| Need a launch film | Typed on the control, in front of the shots of the film, each with its time | 3.2 to 6.1 |
+| (a clock, 0:00 to 0:29) | Play. The frame floods, a flower, a sky and two carved dishes, then a paper wheel of 1540 turns and the clock on the disc runs | 6.1 to 8.5 |
+| Heres cut 1, thoughts? | The wheel has stopped dead at 0:29, the length of this film, and the clock is the play button again | 8.5 to 10.7 |
+| Make it move more | The rings fly past, and the couples on a disc of 1893 dance | 10.7 to 14.9 |
+| Put a love song on it | A song written as a circle rolls in and is played, and one written as a heart closes round the button and beats | 13.9 to 19.2 |
+| Lowkey try it in pink | The heart opens on a moon, a second one comes out from behind it, in pink, and the control says "cut 4" | 19.2 to 22.4 |
+| Nah the red one | The pointer presses the red one, and the two close into one | 22.4 to 23.5 |
+| Launch Film Kit, its free, go make one | The moon is the play button again, and the pictures of the film stand round it. They go back in, and the moon that was picked turns behind the name | 23.5 to 29.9 |
 
 ## What the film shows
 
@@ -50,5 +50,6 @@ The disc in the middle never leaves its place: a moon in eight pictures, a moon 
 - Black is `#000000`, and nothing is drawn to fill it.
 - No code, no commands, no file names. What the kit does is shown on the thing itself.
 - Each way of changing is used once.
-- One piece of music that is never broken, and no effects. The picture is cut to it.
+- One piece of music that is never broken. The things on screen are its drums, and there is no effect on top of it.
+- What is seen to hit, hits on a beat, a half or a quarter.
 - The words are typed the way the owner types to an agent: short, no apostrophes, no full stops. They say what came back, never how much work it was.

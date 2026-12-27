@@ -80,7 +80,7 @@ The plates are still pictures. Everything that makes them a film is here, and Pr
 1. **Somebody uses the product, and the picture obeys at once.** A press, a drag, a word that is typed. Every large change on screen starts under a fingertip. If the product acts by itself, it starts at the thing that sets it off: the arrival, the alarm, the hour.
 2. **Each thing is made of the last one.** The picture is cropped and is a card, the card's moon is the button, the number on the wheel is a word in the sentence. [No cut](chains.md#ways-one-thing-becomes-another), and nothing arrives from outside when it could come out of what is there.
 3. **The frame is still and the parts act.** The camera does not move at all.
-4. **Get ready, fly, stop dead on the beat.** A gentle start, most of the way in a few blurred frames, a hard stop with its sound. Not an even slide, and no bounce.
+4. **Get ready, fly, [stop dead on the beat](craft-sound.md#the-hit-is-on-the-beat).** A gentle start, most of the way in a few blurred frames, a hard stop with its sound. Not an even slide, and no bounce.
 5. **Each change is another move.** The product's verb stays the same all through; the way the picture changes does not. Moons crops, deals, floods, winds, flies past, dances, rolls, closes, splits and gathers: ten in half a minute, each of them once. Write yours down before you draw a shot. When one comes back, change it.
 6. **A hush before the largest change.** Half a second to a second in which only the paper creeps.
 7. **In every hold one part goes on,** slowly: a ring, a needle, a cursor on its way. The shape that stays is still.
@@ -89,7 +89,7 @@ The plates are still pictures. Everything that makes them a film is here, and Pr
 ### A burst
 
 Four to eight plates, four to nine frames each, changed in place on the beat. It is the one time a film may swap its picture from one frame to the next, and it holds only when all four are true: the plates are of one kind, the shape does not move by a pixel, something goes on moving through all of
-them (one slow turn, a cursor), and the last one stays and does something for two seconds or more. Twice in a film at most. It has [no sound of its own](craft-sound.md#what-gets-a-sound): the music carries it. [Declare](08-review-loop.md#a-jump-that-is-meant) it in `timing.ts`.
+them (one slow turn, a cursor), and the last one stays and does something for two seconds or more. Twice in a film at most. It has [no effect laid on it](craft-sound.md#what-gets-a-sound): the music carries it, or [its changes are the drums](craft-sound.md#the-picture-plays-the-drums). [Declare](08-review-loop.md#a-jump-that-is-meant) it in `timing.ts`.
 
 ### Longer than fifteen seconds
 

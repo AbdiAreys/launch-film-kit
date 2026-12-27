@@ -16,7 +16,7 @@ are assets that the shots read, and so are Blender sequences when the owner aske
 | File | What it gives you |
 | --- | --- |
 | `grid.ts` | `makeGrid(bpm, bars)`, `at(bar, beats)`, `timingProblems`, `filmEvents` |
-| `motion.ts` | `ease`, `ramp`, `keyed` (a camera from rest to rest), springs `sp` `snap` `settle` `pop`, `knock`, `press`, `rand`, `grid(f)` |
+| `motion.ts` | `ease`, `ramp`, `keyed` (a camera from rest to rest), springs `sp` `snap` `settle` `pop`, `knock`, `press`, `rand`, `grid(f)`, `pulse` (beats, for what goes on turning) |
 | `assets.tsx` | `assets(film)` gives `Shot3D`, `side`, `photo`, `Photo`, `Mix`; also `Missing`, `RateContext` |
 | `type.tsx` | How words arrive, from the studied films: `Line` (cut, rise, blur, mask), `Beat`, `Edit`, `Typed` with `keystrokes`, `Decode`, `arrival`; and the joins `zoomOut`/`zoomIn`, `landIn`, `whipOut`/`whipIn`, `flashed`. See [craft-motion.md](craft-motion.md#type-moves-in-the-engine) |
 | `fonts.ts` | `filmFonts`: loads the film's own font files and knows each one's weights and baseline |

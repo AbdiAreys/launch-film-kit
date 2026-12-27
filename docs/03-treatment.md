@@ -23,7 +23,7 @@ If the owner is there, they see this page. If they asked you to run without stop
   `makeGrid` refuses any other tempo.
 - Lively films sit at 120 to 150. A bar is then about two seconds, which is a good length for one thing.
 - 30 to 45 seconds is enough for most products. Length is a whole number of bars, or ends on a half: 24 bars at 150 BPM is 38.4 s, 12.5 at 120 is 25 s.
-- Shots start on a beat, most of them on a bar.
+- Shots start on a beat, most of them on a bar. Inside a shot [the hit is on the beat](craft-sound.md#the-hit-is-on-the-beat), not the start of the move, so take a beat that halves.
 
 ## 3. timing.ts
 

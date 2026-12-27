@@ -30,3 +30,8 @@
 ## Everything else
 
 Scans, music, samples, icons and logos that are not yours, one line each. This part is kept as you write it.
+
+- The voice, `sound/voice.flac`: Florence Easton, "O mio babbino caro" from Gianni Schicchi, recorded about 1919 and first issued then by Aeolian-Vocalion. Transfer of [a later pressing](https://archive.org/details/78_gianni-schicchi-o-mio-babbino-caro_florence-easton-puccini_gbia0267927b), Internet Archive. Only held vowels of it are used.
+  Free in the United States, where recordings published before 1923 are in the public domain. The music is by Giacomo Puccini, who died in 1924. The words are by Giovacchino Forzano, who died in 1970, so they are still protected where that lasts 70 years, and none of them can be heard here.
+- Two hands of cards shuffled, `sound/cards.flac`: [Playing card sounds](https://opengameart.org/content/playing-card-sounds) by BMacZero, OpenGameArt, CC0.
+- All other recordings are the kit's own CC0 samples ([credits](../../assets/samples/CREDITS.md)). The kick and the bass are made in `sound/make.py`.

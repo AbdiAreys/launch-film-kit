@@ -8,16 +8,16 @@ import {E, T} from '../timing';
 import {Control} from './Control';
 
 // The change that was asked for, on the thing itself: the same moon in pink comes out from behind the first. One of the two is pressed, and there is one.
-const {split, reach, press, leave, one} = T.twice.events;
+const {leave} = T.twice.events;
 export const Twice: React.FC = () => (
-  <Shutter when={[[split[0], split[0] + 16], [reach, press], [press + 1, one + 2]]} samples={16}>
+  <Shutter when={[[0, T.twice.to]]} samples={16}>
     <Scene />
   </Shutter>
 );
 
 const Scene: React.FC = () => {
   const t = T.twice.from + useCurrentFrame();
-  const come = ramp(t, E['twice.reach'], E['twice.press'] - 2, glide);
+  const come = ramp(t, E['twice.reach'], E['twice.press'] - 1, glide);
   const gone = ramp(t, E['twice.leave'], E['twice.leave'] + 11, go(2));
   return (
     <Black>

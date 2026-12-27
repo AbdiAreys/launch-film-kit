@@ -94,3 +94,11 @@ export const keyed = (f: number, keys: readonly (readonly [number, number, ((t: 
   }
   return keys[keys.length - 1][1];
 };
+
+/** For what goes on while nothing else happens (a wheel, a ring of cards, a hand of a clock): counts beats, and pushes on each one. `x` is how many beats ago it began; it returns as many
+ * steps, exactly on the whole ones. It is fastest on the beat and never quite stops before the next, so it dances to the music and does not tick. */
+export const pulse = (x: number) => {
+  if (x <= 0) return 0;
+  const n = Math.floor(x + 1e-6), u = Math.max(0, x - n);
+  return n + 0.3 * u + 0.7 * (1 - (1 - u) ** 3);
+};

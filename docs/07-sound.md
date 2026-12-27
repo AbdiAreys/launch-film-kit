@@ -10,12 +10,13 @@ Plan what should sound, and where nothing should, with [craft-sound](craft-sound
 A coding agent cannot hear. Measure everything, and get a model that can listen (`npm run review` uses Gemini) or the
 owner to check by ear.
 
-There are two ways to make the sound, and they share everything after the music and the effects exist:
+There are three ways to make the sound, and they share everything after the music and the effects exist:
 
 | | Music | Effects | Cost |
 | --- | --- | --- | --- |
 | **ElevenLabs** (the main path) | `music-plan.json`, takes, cut to the bars | `sfx.json`, takes, the best ones picked | credits; needs `ELEVENLABS_API_KEY` |
 | **Sampler** (no key) | `score.json` played on CC0 recordings | `foley.json`, modelled from physics and noise | nothing |
+| **The film's own script** (no key) | `make.py`, one piece in which [the picture plays the drums](craft-sound.md#the-picture-plays-the-drums) | in the same piece | nothing |
 
 The sampler is a real way to finish a film, and it is how the example film in `films/hourfold` ships. Its ceiling is lower:
 it plays what you write, so it is as good as your arrangement, and its instruments are few.
@@ -29,8 +30,8 @@ npm run sound -- <id>
 It writes the events, makes or cuts the music, makes the effects, mixes, masters, checks every cue against the picture and
 puts the result in `public/<id>/audio/mix.flac`, where the film plays it from. It needs `uv` and `ffmpeg`.
 
-- `--score elevenlabs`, `--score samples` or `--score track:<file>` picks the music. Left out, it uses ElevenLabs when the
-  key is set and the film has takes, otherwise the sampler.
+- `--score own`, `--score elevenlabs`, `--score samples` or `--score track:<file>` picks the music. Left out, it uses the film's own
+  `make.py` when there is one, ElevenLabs when the key is set and the film has takes, otherwise the sampler.
 - `--foley takes` or `--foley models` picks the effects. `--take 3` tries another music take.
 - It never spends credits. Takes are only made by the two commands below, and those ask first.
 - It ends with an error when a cue is off its frame or cannot be heard, or when a picture event has no sound and no reason
@@ -44,6 +45,7 @@ of the tool that reads it.
 | `cues.json` | which sound plays on which picture event | `mix.py` |
 | `foley.json` | the sounds to model | `foley.py` |
 | `score.json` | the arrangement for the sampler | `score.py` |
+| `make.py` | the whole sound as one script, called with `events.json` and the file to write. [Moons](../films/moons/sound/make.py) has one | `sound.mjs` |
 | `music-plan.json` | the arrangement in words, for ElevenLabs | `compose.mjs` |
 | `sfx.json` | the effect prompts, and the takes you picked | `sfx.mjs`, `foley.py` |
 | `conform.json` | which bar of a track goes under which bar of the film | `conform.py` |

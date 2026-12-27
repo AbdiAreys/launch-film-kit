@@ -1,10 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {fontFacts} from '../../src/engine/fonts';
-import {clamp01, grid, lerp, ramp} from '../../src/engine/motion';
+import {clamp01, grid, lerp, pulse, ramp} from '../../src/engine/motion';
 import {Plate} from '../../src/engine/Plate';
 import {BLUSH, C, FLOOD, H, RED, SAY, W, X, Y, photo} from './theme';
-import {E, WIND, clockAt, wound} from './timing';
+import {E, G, WIND, clockAt, wound} from './timing';
 
 // The things this film is made of. All of them take `t`, the frame of the film, because most of them live longer than one shot.
 
@@ -17,8 +17,8 @@ export const go = (p: number) => (x: number) => x ** p;
 const fade = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
 /** A press: 1 on its frame, gone two frames either side. */
 export const pressed = (t: number, at: number, width = 1.6) => Math.exp(-(((t - at) / width) ** 2));
-/** Gathers speed over `soft` frames and then keeps it: x of those frames ago. */
-export const gather = (x: number, soft: number) => (x <= 0 ? 0 : (x * x) / (x + soft));
+/** Gets going, flies, and stops dead: for everything that has to land on a beat. */
+export const strike = wound;
 
 // ---------- small things ----------
 /** Words with their first line on `y`: from the left edge x, to the right edge x, or round x. */
@@ -133,7 +133,9 @@ export const RINGS = [
 ] as const;
 export const DISC = 126; // the radius of the button from the click to the moon
 export const stopped = E['line.stop'];
-const creep = (t: number) => Math.max(0, t - stopped) * 0.055;
+/** Beats since a frame of the film, pushed on each one: everything that goes on turning turns by this. */
+export const beats = (t: number, from: number) => pulse((t - from) / G.beat);
+const creep = (t: number) => 2.5 * beats(t, stopped);
 export const Wheel: React.FC<{t: number}> = ({t}) => {
   const e = wound((t - E['back.bloom']) / WIND);
   const send = E['move.send'];
@@ -144,7 +146,7 @@ export const Wheel: React.FC<{t: number}> = ({t}) => {
         const out = E['back.bloom'] + (4 - i) * 1.1;
         const grow = ramp(t, out, out + 15, land(3));
         if (grow <= 0 || (i === 1 && t > send)) return null;
-        const away = ramp(t, send + i, send + 12 + 1.2 * i, glide);
+        const away = ramp(t, send, E['move.lock'] - 1 + (i > 2 ? 0 : i / 2), strike);
         const flies = i < 3 ? away : 0; // the outer rings fly past us, the inner two sink behind the button
         if (flies >= 1 || (i > 2 && away >= 1)) return null;
         const size = lerp((DISC * 0.9) / r, 1, grow) * (1 + (flies * flies * 2208) / r) * lerp(1, i > 2 ? (DISC * 0.9) / r : 1, away);
@@ -155,20 +157,20 @@ export const Wheel: React.FC<{t: number}> = ({t}) => {
 };
 
 /** How far the second cut stands from the first, 0 to 1. */
-export const apart = (t: number) => ramp(t, E['twice.split.0'], E['twice.split.0'] + 15, land(3)) * (1 - ramp(t, E['twice.merge'], E['twice.merge'] + 14, glide));
+export const apart = (t: number) => ramp(t, E['twice.split.0'], E['twice.split.0'] + 15, land(3)) * (1 - ramp(t, E['twice.merge'], E['twice.one'], strike));
 
 /** The ring of numbers stays when the others have flown. It turns round the dance and the song, makes room for the heart, and comes back to close round the moon. It opens when there are two of them:
- * each cut moves it on by an hour, and choosing one takes both back. */
+ * each beat moves it on, each cut by an hour, and choosing one takes both back. */
 export const Band: React.FC<{t: number}> = ({t}) => {
   const {plate, from, to, r} = RINGS[1];
   const {'move.send': send, 'song.halves': halves, 'pink.part': part, 'end.shrink': shrink, 'twice.split.0': s0, 'twice.split.1': s1, 'twice.merge': merge} = E;
   if (t <= send) return null;
-  const z = ramp(t, shrink, shrink + 11, glide);
-  const out = ramp(t, halves - 4, halves + 12, go(2));
+  const z = ramp(t, shrink - 1, shrink + 9, land(3));
+  const out = ramp(t, halves - 1, halves + 13, land(2));
   const c = ramp(t, part, part + 16, land(3));
   if (z >= 1 || (out >= 1 && c <= 0)) return null;
-  const hour = 15 * (ramp(t, s0, s0 + 7, land(3)) + ramp(t, s1, s1 + 7, land(3)) - 2 * ramp(t, merge, merge + 14, glide));
-  const drift = -creep(t) - 0.34 * gather(t - send, 20) - 60 * z * z;
+  const hour = 15 * (ramp(t, s0, s0 + 7, land(3)) + ramp(t, s1, s1 + 7, land(3)) - 2 * ramp(t, merge, E['twice.one'], strike));
+  const drift = -creep(t) - 5 * beats(t, send) - 60 * z * z;
   const size = c > 0 ? lerp(lerp(1.7, 0.655, c), 0.94, apart(t)) : 1 + 0.7 * out;
   return <Plate photo={photo(plate)} x={X} y={Y} w={r / to} rings={[{to, from, turn: drift + hour, size: size * (1 - 0.8 * z), lift: 13}]} />;
 };
@@ -176,8 +178,8 @@ export const Band: React.FC<{t: number}> = ({t}) => {
 /** The carved peonies that were in the burst, now the table the dance and the song are laid on. It comes out of the button before them and goes back in after them. */
 export const Table: React.FC<{t: number}> = ({t}) => {
   const {'move.send': send, 'move.lock': lock, 'song.halves': halves} = E;
-  const k = ramp(t, send, lock - 2, land(3)) * (1 - ramp(t, halves - 1, halves + 12, glide));
-  return k > 0 ? <Plate photo={photo('sky-peony')} x={X} y={Y} w={(722 * 2280) / 894} rings={[{to: 893 / 2280, turn: 0.3 * gather(t - send, 20), size: lerp((DISC * 0.85) / 722, 1, k)}]} /> : null;
+  const k = ramp(t, send, lock, strike) * (1 - ramp(t, halves - 1, halves + 11, land(2.5)));
+  return k > 0 ? <Plate photo={photo('sky-peony')} x={X} y={Y} w={(722 * 2280) / 894} rings={[{to: 893 / 2280, turn: 5 * beats(t, send), size: lerp((DISC * 0.85) / 722, 1, k)}]} /> : null;
 };
 
 // ---------- the dance ----------
@@ -186,15 +188,16 @@ export const WALTZ = {to: (1416 * 0.76) / 2160, r: 513, drawings: 13};
 const STEP = 360 / WALTZ.drawings;
 /** From one round thing to the next when both roll through the frame, rim against rim. */
 const GAP = 1040;
-const rolled = (t: number) => ramp(t, E['song.roll'], E['song.dock'], glide);
+const rolled = (t: number) => ramp(t, E['song.roll'] - 1, E['song.dock'], strike);
 const DEG = 180 / Math.PI;
-/** It spins up from behind the button at a drawing every two frames. On the beat it is caught: from then on every drawing is seen in the same place, and the thirteen couples dance. */
+/** It spins up from behind the button and is caught on the beat. From then on it goes on by one couple on every beat, so that whichever place you look at takes the next step of the waltz. It turns and never jumps: a drawing that is
+ * swapped for the next one every other frame stutters beside everything else in the frame. */
 export const Waltz: React.FC<{t: number}> = ({t}) => {
   const {'move.send': send, 'move.lock': lock, 'song.roll': roll} = E;
   if (t < send + 2 || t >= E['song.dock']) return null;
-  const grow = ramp(t, send + 2, lock - 1, land(3));
+  const grow = ramp(t, send + 2, lock, strike);
   const e = rolled(t);
-  const turn = t < lock ? ((t - lock) * STEP) / 2 : Math.floor((Math.min(grid(t), roll) - lock) / 2 + 1e-6) * STEP;
+  const turn = t < lock ? -240 * (1 - ramp(t, send, lock, strike)) : STEP * beats(Math.min(t, roll), lock);
   return <Plate photo={photo('waltz')} x={X - GAP * e} y={Y} w={WALTZ.r / WALTZ.to} rings={[{to: WALTZ.to, turn: turn - ((GAP * e) / WALTZ.r) * DEG, size: lerp((DISC * 0.9) / WALTZ.r, 1, grow), lift: 13}]} />;
 };
 
@@ -203,15 +206,15 @@ const SONG = 1080; // the width of its picture, and here
 /** The love song that is written as a circle. Its rings turn, and a hand reads it: the notes it has just passed are still lit. */
 export const Score: React.FC<{t: number}> = ({t}) => {
   const {'song.roll': roll, 'song.dock': dock, 'song.halves': halves} = E;
-  const away = ramp(t, halves - 3, halves + 11, glide);
-  if (t < roll || away >= 1) return null;
+  const away = ramp(t, halves - 1, halves + 11, land(2.5));
+  if (t < roll - 1 || away >= 1) return null;
   const e = rolled(t);
   const x = X + GAP * (1 - e);
   const lean = ((GAP * (1 - e)) / 516) * DEG;
-  const play = gather(t - dock, 10);
+  const play = 16 * beats(t, dock);
   const size = lerp(1, (DISC * 0.9) / 516, away);
-  const hand = -90 + (360 * Math.max(0, t - dock)) / (halves - dock);
-  const lit = fade(t, dock, dock + 6) * (1 - fade(t, halves - 6, halves));
+  const hand = -90 + 45 * pulse((t - dock) / (G.beat / 2)); // round in four beats, a push on every half
+  const lit = fade(t, dock, dock + 4) * (1 - fade(t, halves - 6, halves));
   return (
     <div style={{position: 'absolute', inset: 0, isolation: 'isolate'}}>
       <Plate photo={photo('score')} x={x} y={Y} w={SONG} rings={[
@@ -257,13 +260,13 @@ export const Heart: React.FC<{x?: number; y?: number; size?: number; open?: numb
     </>
   );
 };
-/** Two beats of a heart, the second one softer, and the same two again while the next change is typed over it. */
-export const throb = (t: number) => pressed(t, E['song.throb.0'], 2.2) + 0.6 * pressed(t, E['song.throb.1'], 2.2) + pressed(t, E['pink.throb.0'], 2.2) + 0.6 * pressed(t, E['pink.throb.1'], 2.2);
+/** A heart: a beat on every beat of the music and a softer one after it, from the moment it is whole until it opens. */
+export const throb = (t: number) => ['song.throb', 'pink.throb.0', 'pink.throb.1'].reduce((sum, at) => sum + pressed(t, E[at], 2) + 0.45 * pressed(t, E[at] + 6, 2), 0);
 export const Halves: React.FC<{t: number}> = ({t}) => {
   const {'song.halves': halves, 'song.meet': meet, 'pink.part': part} = E;
   if (t < halves || t >= part + 15) return null;
-  const far = (1 - ramp(t, halves, meet, land(3))) + ramp(t, part, part + 15, go(2.2));
-  return <Heart size={1.13 * (1 + 0.016 * throb(t))} open={1420 * far} lean={24 * Math.min(1, far)} />;
+  const far = (1 - ramp(t, halves, meet, strike)) + 1.3 * ramp(t, part - 1, part + 15, land(2));
+  return <Heart size={1.13 * (1 + 0.035 * throb(t))} open={1420 * far} lean={24 * Math.min(1, far)} />;
 };
 
 // ---------- the moon ----------
@@ -281,11 +284,11 @@ export const Moon: React.FC<{x?: number; y?: number; r: number; turn: number; pi
 /** The first cut, and the second in pink behind it. Side by side they are plainly the same moon. The one that is pressed gives a little. */
 export const Moons: React.FC<{t: number}> = ({t}) => {
   const part = E['pink.part'];
-  const z = ramp(t, E['end.shrink'], E['end.shrink'] + 11, glide);
+  const z = ramp(t, E['end.shrink'] - 1, E['end.shrink'] + 9, land(3));
   if (t < part - 1 || z >= 1) return null;
   const p = apart(t);
-  const r = lerp(lerp(lerp(DISC, 393, ramp(t, part, part + 17, glide)), 90, z), 321, p) * (1 - 0.02 * pressed(t, E['twice.press']));
-  const turn = -0.16 * (t - part);
+  const r = lerp(lerp(lerp(DISC, 393, ramp(t, part - 1, part + 14, land(3))), 90, z), 321, p) * (1 - 0.03 * pressed(t, E['twice.press']));
+  const turn = -3 * beats(t, part);
   return (
     <>
       {p > 0.002 && <Moon x={X + 267 * p} r={r} turn={turn} pink lift={13 * p} />}

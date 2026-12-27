@@ -136,9 +136,9 @@ and list those choices at the end. Spending money and publishing still need a ye
 **The sound**
 
 9. **One tune, played by each world's own instruments,** from the first frame ([sound in the level](../../../docs/level.md#sound)). The cut lands on the beat because the
-   music was written to the timing.
+   music was written to the timing, and [the hit is on the beat](../../../docs/craft-sound.md#the-hit-is-on-the-beat), not the start of the move.
 10. **What touches is heard, in its own material. Words are silent.** No sound for a picture that changes, for every card or word, and no dry knocks. The
-    music [is never broken](../../../docs/craft-sound.md#one-piece-of-music-never-broken): the picture is cut to it.
+    music [is never broken](../../../docs/craft-sound.md#one-piece-of-music-never-broken): the picture is cut to it, and [may play its drums](../../../docs/craft-sound.md#the-picture-plays-the-drums).
 11. **Clear, not boomy.** Under 120 Hz stays below a third of the energy. Most of it sits between 120 Hz and 2 kHz.
 
 **The work**

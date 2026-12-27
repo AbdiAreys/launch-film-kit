@@ -11,7 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   numbers in `npm run bar`. A [burst](docs/plates.md#a-burst) of pictures round a shape that does not move no longer counts against a film's `flow`.
 - [One piece of music, never broken](docs/craft-sound.md#one-piece-of-music-never-broken). A film gets one track from the first frame to the last, and the picture is cut to it. An earlier cut of Moons held, stuttered and stopped its music with the picture, and its owner heard it as "choppy and not seamless". The pages, the standard and the listener in
   `npm run qa` say the same now.
-- Moons is half a minute long, in cherry, wine and rose, to slow soul. Three changes are asked for, how it moves, how it sounds and how it looks, and each is answered by an old picture that was made to do it. [How a film gets longer, and how it changes its mood](docs/plates.md#longer-than-fifteen-seconds).
+- [The picture plays the drums](docs/craft-sound.md#the-picture-plays-the-drums). Moons has a new sound, made from nothing: cards and paper are its drums, one singer of about 1919 is its choir and its melody, and every change that is asked for adds a layer. `npm run sound` plays a film's own `sound/make.py` when it has one. The kit has four
+  new recordings of a card that is put down.
+- [The hit is on the beat](docs/craft-sound.md#the-hit-is-on-the-beat), not the start of the move. Moons is timed again on a beat of 16 frames, which halves, and `pulse()` pushes what goes on turning. Its dancing disc turns now, where it changed a drawing every second frame.
+- Moons is half a minute long, in cherry, wine and rose. Three changes are asked for, how it moves, how it sounds and how it looks, and each is answered by an old picture that was made to do it. [How a film gets longer, and how it changes its mood](docs/plates.md#longer-than-fifteen-seconds).
 - [Plates](docs/plates.md): old engravings, charts and prints, taken apart and moved by the product. `npm run photos -- art` finds them in two open collections without a key, `Plate` cuts one into rings that turn, and prints it in the product's ink.
   A face that was drawn before photography no longer stops `npm run check`.
 - [Show what goes wrong on the thing itself](docs/explain.md#show-what-goes-wrong-on-the-thing-itself), not on a coupon, a ticket or a red cross.
