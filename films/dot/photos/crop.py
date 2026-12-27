@@ -18,12 +18,14 @@ ROUND = {
     'fan': (.4455, .4875, .072, 'paint'), 'stair': (.501, .531, .066, 'lit'), 'disk': (.615, .469, .097, 'paint'),
     'horn': (.566, .500, .090, 'lit'), 'rear': (.501, .486, .055, 'paint'), 'brake': (.421, .547, .041, 'paint'),
     'lens': (.495, .515, .080, 'lit'), 'watch': (.5106, .598, .089, 'paint'), 'vault': (.511, .521, .112, 'paint'), 'hatch': (.514, .498, .0875, 'paint'),
-    'stator': (.496, .509, .126, 'lit'), 'gauge': (.497, .475, .125, 'paint'), 'stop': (.6752, .4365, .1165, 'paint'),
+    'stator': (.496, .509, .126, 'lit'), 'gauge': (.497, .475, .125, 'paint'), 'stop': (.6812, .4300, .1165, 'red'),
 }
+# an opening that is lit: how much of the photograph's own light is left round it, and how far its light reaches, in radii
+LIT = {'stair': (.42, 1.5), 'horn': (.62, .95), 'tunnel': (.8, .7), 'lens': (1, .5), 'ring': (.95, .45), 'stator': (.9, .5)}
 DEEP, DOT, HOT = (np.array(c, float) / 255 for c in ((0x8E, 0x1E, 0x02), (0xFF, 0x4B, 0x12), (0xFF, 0xC9, 0xA8)))
 
 
-def paint(a, kind):
+def paint(a, kind, own=1, reach=.34):
     H, W = a.shape[:2]
     if kind == 'night':
         # the sky round the sun is black, not a dark grey: what is under the haze goes, the lit cloud stays
@@ -40,12 +42,21 @@ def paint(a, kind):
         t = np.where(light < mid, (light - lo) / max(mid - lo, .02) * .5, .5 + (light - mid) / max(hi - mid, .02) * .5).clip(0, 1)[..., None]
         c = np.where(t < .5, DEEP + (DOT - DEEP) * (t * 2).clip(0, 1) ** .7, DOT + (HOT - DOT) * ((t - .5) * 2).clip(0, 1) ** 2.2 * .8)
         return a * (1 - inside) + c * inside
-    # lit: something bright behind the opening; the rim and what stands near it take the light
-    fall = np.exp(-np.maximum(d - R, 0) / (R * .34))[..., None] * (1 - inside)
+    if kind == 'red':
+        # it is red already: its own red becomes the film's, over the whole of the thing and no further, and its light and its scratches stay
+        red = ((a[..., 0] - a[..., 1:].max(-1) - .16) / .12).clip(0, 1) * (a[..., 2] - a[..., 1] > -.09)
+        red = red * np.clip((R * 1.3 - d) / 8, 0, 1)
+        t = (a[..., 0] / np.percentile(a[..., 0][d < R * .8], 60)).clip(0, 1.25)[..., None]
+        c = DOT * t ** 1.1 + (a[..., 1:].min(-1)[..., None] - .13).clip(0, 1) * .8
+        return a + (c - a) * red[..., None]
+    # lit: something bright behind the opening. It is hottest in the middle and deep at the rim, what stands round it is lit by it, by as much light
+    # as each thing gives back, and it glows in the air in front of it
+    out = np.maximum(d - R, 0) / R
+    fall = np.exp(-out / reach)[..., None]
     near = (d / R).clip(0, 1)[..., None]
-    c = DOT * (1.1 - .3 * near ** 5) + (light[..., None] - mid) * .5
-    out = a * (1 - inside) + c * inside
-    return out + fall * (light[..., None] * 1.1 + .05) * DOT * .95
+    c = DOT * (1.12 - .5 * near ** 4) + HOT * .3 * np.exp(-(near / .5) ** 2) + (light[..., None] - mid) * .8
+    around = a * (own + (1 - own) * .25 * fall) + fall * (light[..., None] * 1.25 + .04) * DOT + .16 * np.exp(-out / .3)[..., None] * DOT
+    return around * (1 - inside) + c * inside
 
 
 def cut(name, size, to):
@@ -64,7 +75,7 @@ def cut(name, size, to):
     short = max(abs(a - b) for a, b in zip(want, box)) / k
     print(f'{to}: {k:.2f} px of the photograph for one' + (f', {short:.0f} px short at an edge' if short > 1 else ''))
     a = np.asarray(im.resize(size, Image.LANCZOS, box=box), float) / 255
-    Image.fromarray((paint(a, kind).clip(0, 1) * 255).round().astype('uint8')).save(f'public/dot/photos/{to}.jpg', quality=84, optimize=True, progressive=True)
+    Image.fromarray((paint(a, kind, *LIT.get(name, ())).clip(0, 1) * 255).round().astype('uint8')).save(f'public/dot/photos/{to}.jpg', quality=84, optimize=True, progressive=True)
 
 
 if __name__ == '__main__':

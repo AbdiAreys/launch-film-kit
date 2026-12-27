@@ -29,7 +29,7 @@ const at = (f: number): readonly [number, number, number] => {
   const held = swung(q, NEXT + f);
   if (f < E.real) return [held[0], held[1], lerp(KNOB, GAP.r, ramp(f, E.roll + 5, E.roll + 12, ease.inOut))];
   if (f < E.place) return p.ball;
-  return [GAP.x, GAP.y, lerp(GAP.r, 62, ramp(f, E.line, E.line + 14, ease.inOut))];
+  return [GAP.x, GAP.y, lerp(GAP.r, 62, ramp(f, E.dark + 4, E.dark + 15, ease.inOut))];
 };
 
 export const Elbow: React.FC = () => {

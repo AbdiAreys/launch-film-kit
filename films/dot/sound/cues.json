@@ -545,12 +545,12 @@
    "play": [
     "fader",
     "thrum",
-    "station-2",
     "switch",
     "panel",
+    "station-2",
+    "pour",
     "tick",
-    "boom",
-    "blades"
+    "boom"
    ],
    "level": [
     -10,
@@ -558,13 +558,20 @@
     -9,
     -9,
     -9,
+    -10,
     -7,
-    -12,
-    -8
+    -12
    ],
    "room": -16,
    "class": "secondary",
    "why": "pressed, it plays: every place of the film for a sixteenth, with the sound it had"
+  },
+  {
+   "on": "name.plays.7",
+   "play": "blades",
+   "level": -8,
+   "room": -16,
+   "class": "secondary"
   },
   {
    "on": "name.plays.*",

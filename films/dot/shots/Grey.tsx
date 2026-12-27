@@ -84,7 +84,7 @@ const Screen: React.FC<{f: number; s: Skin; live: boolean}> = ({f, s, live}) => 
           const knob = lerp(17, r.hero ? KNOB : 40, apart);
           const text = lerp(live ? 28 : 24, r.hero ? 108 : 60, apart);
           const shown = !live || f < r.at;
-          const gone = live ? ramp(f, r.at - 5, r.at + 3, ease.in) : 0;
+          const gone = live ? ramp(f, r.at - (r.hero ? 11 : 5), r.at + (r.hero ? -4 : 3), ease.in) : 0;
           return (
             <g key={r.name}>
               {shown && <path d={`M${x0} ${yy}H${x1}`} stroke={s.line} strokeWidth={thick} strokeLinecap="round" />}
@@ -151,7 +151,7 @@ export const Grey: React.FC = () => {
           <g clipPath="url(#grey-front)">
             <rect x={-10} y={-10} width={W + 20} height={H + 20} fill={C.cobalt} />
             <Screen f={f} s={LIVE} live />
-            <Speak f={f} at={E.says} out={E.fold} text="So your agent rebuilds it, in parts that move." x={TRACK.x0 - 20} y={968} face={{family: ELBOW, size: 104, track: 0}} fill={C.white} rate={0.34} />
+            <Speak f={f} at={E.says} out={E.fold - 6} text="So your agent rebuilds it, in parts that move." x={TRACK.x0 - 20} y={968} face={{family: ELBOW, size: 104, track: 0}} fill={C.white} rate={0.26} />
             <Parts f={f} />
           </g>
         )}

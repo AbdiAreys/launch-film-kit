@@ -53,10 +53,20 @@ const knobOf = (i: number, f: number): P => {
 export const hero = (f: number): P => knobOf(2, f);
 export const PALE = '#5F74FF';
 /** The forearm gives under the dot as it runs down to the hand, and lifts it when the hand has closed: degrees round the elbow. */
-const sway = (f: number) => -6 * ramp(f, NEXT + E.roll + 1, NEXT + E.grip - 2, ease.inOut) * (1 - ramp(f, NEXT + E.grip - 1, NEXT + E.real + 1, ease.inOut));
+const sway = (f: number) => -6 * ramp(f, NEXT + E.roll + 1, NEXT + E.grip - 2, ease.inOut) * (1 - ramp(f, NEXT + E.grip - 1, NEXT + E.real, ease.inOut));
 export const swung = ([x, y]: P, f: number): P => {
   const a = (sway(f) * Math.PI) / 180;
   return [K[0] + (x - K[0]) * Math.cos(a) - (y - K[1]) * Math.sin(a), K[1] + (x - K[0]) * Math.sin(a) + (y - K[1]) * Math.cos(a)];
+};
+
+/** While the real arm is wiped in over the drawing, it already gives under the ball: the drawing gives with it, so that their edges meet. */
+const given = (i: number, f: number): string | undefined => {
+  if (f <= NEXT + E.real) return i < 2 || !sway(f) ? undefined : `rotate(${sway(f)} ${K[0]} ${K[1]})`;
+  const [a, b] = [arm(E.real), arm(f - NEXT)];
+  const by = (to: 'E' | 'W') => `translate(${b[to][0] - a[to][0]} ${b[to][1] - a[to][1]})`;
+  if (i === 1) return `rotate(${deg(b.S, b.E) - deg(a.S, a.E)} ${S[0]} ${S[1]})`;
+  if (i === 2) return `${by('E')} rotate(${deg(b.E, b.W) - deg(a.E, a.W)} ${K[0]} ${K[1]})`;
+  return i === 3 ? by('W') : undefined;
 };
 
 /** One finger of the hand, as points down from the wrist. */
@@ -81,7 +91,7 @@ export const Parts: React.FC<{f: number}> = ({f}) => {
         const kx = knobX(r, r.at);
         const at = knobOf(i, f);
         const [long0, long1] = [kx - TRACK.x0, TRACK.x1 - kx];
-        const give = i < 2 || !sway(f) ? undefined : `rotate(${sway(f)} ${K[0]} ${K[1]})`;
+        const give = given(i, f);
         const swing = 4 * knock(f, r.at + LONG - 3, 3, 9);
         if (i === 3) {
           // the wrist parts at its knob into two fingers

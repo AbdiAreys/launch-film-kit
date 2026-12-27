@@ -3,7 +3,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {clamp01, ease, grid, lerp, ramp} from '../../../src/engine/motion';
 import {zoomed} from '../../../src/engine/shapes';
 import {Dot, playSign, Sheet, Speak, useLetters, useWide} from '../kit';
-import {C, MONO, SAY, Shot3D, side} from '../theme';
+import {C, H, MONO, SAY, Shot3D, side, W} from '../theme';
 import {T} from '../timing';
 import {FIRSTBALL, One} from './All';
 import {PLACES} from './worlds';
@@ -31,6 +31,11 @@ const LINE = 'Your AI agent makes your launch film.';
 const CLONE = 'git clone https://github.com/AbdiAreys/launch-film-kit';
 const FREE = 'Free and open source.';
 
+/** The right edge of the ball, where the sign comes round. */
+const rim = (x: number, y: number, r: number) => `M${x + r * Math.cos(0.75)} ${y - r * Math.sin(0.75)}A${r} ${r} 0 0 1 ${x + r * Math.cos(0.75)} ${y + r * Math.sin(0.75)}`;
+/** The places of the film, and the colour each of them had. */
+const STRIP = ([[T.ask, C.ink], [T.elbow, C.cobalt], [T.rail, C.green], [T.nod, C.pink], [T.table, C.yellow], [T.days, C.ink], [T.all, C.wine]] as const).map(([t, c], i, all) => ({from: i === 1 ? T.grey.from : t.from, to: i === 0 ? T.grey.from : (all[i + 1]?.[0].from ?? t.to), c}));
+
 /** Pressed, the button plays the name: a pulse of weight runs from it back to the first letter. The last note does it once more, softly. */
 const letters = [...NAME].map((c, i) => ({c, i})).filter((l) => l.c !== ' ');
 const played = (f: number, i: number) => {
@@ -56,7 +61,7 @@ export const Name: React.FC = () => {
     const k = ramp(t, E.again, T.name.to - T.name.from, ease.inOut);
     return [lerp(BALL.x1, 960, k), lerp(BALL.y, 540, k), zoomed(BALL.r, 1260, k)];
   };
-  const flat = ramp(f, E.again - 4, E.again);
+  const flat = ramp(f, E.again - 10, E.again - 1, ease.inOut);
   return (
     <AbsoluteFill style={{background: place?.ground ?? C.paper}}>
       {place && <place.View t={f - E.plays[playing]} at={[now[0], now[1]]} />}
@@ -87,9 +92,26 @@ export const Name: React.FC = () => {
         {!SIDE && real > 0 && <g transform={`translate(${now[0]} ${now[1]})`}><circle r={BALL.r} fill={C.dot} /><path d={playSign(BALL.r * 0.56, 3, 0, (now[0] - BALL.x0) / BALL.r)} fill={C.white} /></g>}
       </Sheet>
       {SIDE && real > 0 && (
-        <AbsoluteFill style={{opacity: real * (1 - ramp(f, E.again, E.again + 3))}}>
+        <AbsoluteFill style={{opacity: real * (1 - ramp(f, E.again - 6, E.again + 3, ease.inOut))}}>
           <Shot3D name="ball" i={f} />
         </AbsoluteFill>
+      )}
+      {/* the play sign comes round the edge of the ball, white on a light ground: the edge stays closed */}
+      {f > E.roll - 6 && f < E.roll + 16 && (
+        <Sheet>
+          <path d={rim(now[0], now[1], BALL.r - 3)} fill="none" stroke={C.dot} strokeWidth={6} strokeLinecap="round" opacity={ramp(f, E.roll - 5, E.roll) * (1 - ramp(f, E.roll + 8, E.roll + 15))} />
+        </Sheet>
+      )}
+      {/* the film so far, as a player shows it: every place in its colour, for as long as it was on. It arrives when the film does */}
+      {f > E.line && (
+        <Sheet>
+          {STRIP.map(({from, to, c}) => {
+            const head = W * ramp(f, E.line, E.again + 2, ease.linear);
+            const [a, b] = [(W * from) / STRIP[STRIP.length - 1].to, Math.min(head, (W * to) / STRIP[STRIP.length - 1].to)];
+            const up = 44 * ramp(f, E.line, E.line + 6, ease.out);
+            return b <= a ? null : <rect key={from} x={a} y={H - up} width={b - a + 0.5} height={up} fill={c} />;
+          })}
+        </Sheet>
       )}
       {flat > 0 && (
         <Sheet style={{opacity: flat}}>

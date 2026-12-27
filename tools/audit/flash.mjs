@@ -69,23 +69,22 @@ export const detectFlashes = (frames, {fps = 30, width = 160, height = 90, area 
       pending = tr;
     }
   }
-  let maxCount = 0;
-  let badTime = null;
+  // each place in the film that flashes too fast, not only the first
+  const bad = [];
   for (let i = 0, j = 0; i < flashes.length; i++) {
     while (flashes[i].to - flashes[j].to > 1 + 1e-9) j++;
     const count = i - j + 1;
-    if (count > maxCount) maxCount = count;
-    if (count > 3 && badTime === null) badTime = flashes[i].to;
+    if (count <= 3) continue;
+    const last = bad.at(-1);
+    if (last && flashes[i].to - last.until <= 1 + 1e-9) Object.assign(last, {until: flashes[i].to, count: Math.max(last.count, count)});
+    else bad.push({time: flashes[i].to, until: flashes[i].to, count});
   }
-  const findings = [];
-  if (maxCount > 3) {
-    findings.push({
-      level: 'error',
-      time: badTime,
-      rule: 'flash',
-      msg: `${maxCount} flashes in one second (WCAG 2.3.1 allows at most three).`,
-    });
-  }
+  const findings = bad.map(({time, count}) => ({
+    level: 'error',
+    time,
+    rule: 'flash',
+    msg: `${count} flashes in one second (WCAG 2.3.1 allows at most three).`,
+  }));
   if (!findings.length && frames.length) {
     const t = turns(frames, fps, 0.02 * 255);
     const at = t.findIndex((x, i) => i >= 8 && x - t[i - 8] <= 1 + 1e-9);

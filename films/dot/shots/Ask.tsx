@@ -18,7 +18,7 @@ const CARET = 76;
 /** The dot writes on from here: the line runs away under it. */
 const HOLD = 1530;
 const BUTTON = 168;
-/** Under the line at the top the frame belongs to the files. The one the dot has just landed on takes nearly all of it, and presses the ones before
+/** Under the line at the top the frame belongs to the files, one band each. The one the dot has just landed on takes nearly all of it, and presses the ones before
  * it together to this height each. */
 const TOP = 386;
 const SHUT = 104;
@@ -42,10 +42,16 @@ export const LASTBAND = {x: 0, y: WORK[3].top, w: W, h: H - WORK[3].top + 1};
 
 const SAYS = 'Your agent reads launch film kit.';
 
+/** The right edge of band i: when the next shot opens, they leave to the left, the last one first. */
+const edgeOf = (i: number, f: number, out: number) => W * (1 - ramp(f, out + (3 - i) * 0.8, out + 7 + (3 - i) * 0.8, ease.in));
+/** The first file's colour opens from the dot over the whole frame, and the line at the top stands on it. */
+const flood = (f: number) => ramp(f, WORK[0].at - 2, WORK[0].at + 6, ease.inOut);
+
 /** The agent's work, a file on every half beat, each read in a colour of its own. The dot lands, the band springs open under it, and the others give
  * way. It is still there when the next shot opens over it. */
 export const Work: React.FC<{f: number; out?: number}> = ({f, out = 1e6}) => (
   <g style={{fontFamily: MONO, fontWeight: 400, whiteSpace: 'pre'}} fill={C.white}>
+    {f >= WORK[0].at - 2 && <rect x={0} y={lerp(openLine(0) - MARK.up, -1, flood(f))} width={edgeOf(0, f, out)} height={lerp(0, H + 2, flood(f))} fill={GROUNDS[0][0]} />}
     <Speak f={f} at={E.says} out={out} text={SAYS} x={X - 4} y={262} face={{size: 122, track: -0.035}} fill={C.white} rate={0.28} />
     {WORK.map((w, i) => {
       if (f < w.at - 2) return null;
@@ -53,19 +59,20 @@ export const Work: React.FC<{f: number; out?: number}> = ({f, out = 1e6}) => (
       const open = ramp(f, w.at - 2, w.at + 5, ease.out);
       const shut = ramp(f, next - 2, next + 5, ease.out);
       // it is a spring: every band above gives when the dot lands, and comes back
-      const give = WORK.slice(i).reduce((v, n) => v - 26 * pluck(f, n.at + 1, 2.6), 0) * (i ? 1 : 0);
+      const give = WORK.slice(i).reduce((v, n) => v - 26 * pluck(f, n.at + 1, 2.6), 0);
       const from = w.top + SHUT * 1.6;
       const top = lerp(from, w.top + give, open);
       const foot = lerp(from, H + 1, open);
-      const edge = W * (1 - ramp(f, out + (3 - i) * 0.8, out + 7 + (3 - i) * 0.8, ease.in));
       const size = lerp(BIG, SMALL, shut);
       const line = lerp(openLine(i), w.top + give + SHUT / 2 + 17, shut);
-      const n = clamp01((f - w.at) / 7);
+      // the last name goes back into the dot before its band moves on
+      const eaten = i === 3 ? ramp(f, out - 7, out - 1, ease.inOut) : 0;
+      const n = clamp01((f - w.at) / 7) * (1 - eaten);
       return (
         <g key={w.file}>
-          {(i < 3 || f < out) && <rect x={0} y={top} width={edge} height={foot - top} fill={GROUNDS[i][0]} />}
+          {i > 0 && (i < 3 || f < out) && <rect x={0} y={top} width={edgeOf(i, f, out)} height={foot - top} fill={GROUNDS[i][0]} />}
           <g opacity={i === 3 && f >= out ? 0 : 1 - ramp(f, out, out + 5, ease.in)} fill={GROUNDS[i][1]}>
-            {f >= w.at && <text x={X + 112} y={lerp(line - 122, line, shut)} style={{fontSize: lerp(56, SMALL, shut)}}>{w.did}</text>}
+            {f >= w.at && <text opacity={1 - eaten} x={X + 112} y={lerp(line - 122, line, shut)} style={{fontSize: lerp(56, SMALL, shut)}}>{w.did}</text>}
             <text x={X + 112 + 152 * Math.min(1, shut * 2.2)} y={line} style={{fontSize: size, letterSpacing: '-0.02em'}}>{w.file.slice(0, Math.ceil(n * w.file.length))}</text>
           </g>
         </g>
@@ -142,7 +149,7 @@ export const Ask: React.FC = () => {
             })}
           </g>
         )}
-        <Work f={f} />
+        <Work f={f} out={T.ask.to - T.ask.from} />
         <Dot f={f} at={at} lean={f < E.type ? 0 : 1}>
           {sign > 0 && <path d={playSign(dot[2] * 0.42 * sign, dot[2] * 0.05)} fill={C.white} />}
           {arrow > 0 && (

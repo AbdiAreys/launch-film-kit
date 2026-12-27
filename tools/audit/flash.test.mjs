@@ -27,6 +27,13 @@ test('flash: more than three opposing 10% changes in a second is an error', () =
   assert.equal(r.findings[0].rule, 'flash');
 });
 
+test('flash: every place that flashes too fast is named, not only the first', () => {
+  const strobe = Array.from({length: 45}, (_, i) => solid(Math.floor(i / 4) % 2 ? 255 : 0));
+  const r = flashes([...strobe, ...Array.from({length: 60}, () => solid(0)), ...strobe]);
+  assert.equal(r.findings.length, 2);
+  assert.ok(r.findings[1].time - r.findings[0].time > 3);
+});
+
 test('flash: three flashes in one second passes', () => {
   const frames = Array.from({length: 34}, (_, i) => solid(Math.floor(i / 5) % 2 ? 255 : 0));
   const r = flashes(frames);

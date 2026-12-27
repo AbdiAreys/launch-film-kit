@@ -20,8 +20,9 @@ const PICS: Pic[] = [
   {name: 'engine', turns: [650, 3.6]}, {name: 'lens', turns: [610, 1.5]}, {name: 'watch', turns: [250, -5]}, {name: 'fan', turns: [700, 9]}, {name: 'stator'}, {name: 'stop'}, {name: 'hatch', turns: [250, 7]}, {name: 'horn'},
   {name: 'vault', turns: [455, -4]}, {name: 'gauge'}, {name: 'ring', turns: [694, 1.2]}, {name: 'brake'}, {name: 'disk'}, {name: 'stair', turns: [560, 1.6]}, {name: 'rear'}, {name: 'tunnel'},
 ];
-/** The first twelve: a half beat each, and from the fifth on twice as fast. Light and dark, warm and cold by turns, and nearly all of them turn. */
-const FIRST = [0, 1, 2, 3, 8, 10, 12, 6, 9, 13, 11, 7];
+/** The first twelve: a half beat each, and from the fifth on twice as fast. Warm and cold by turns, but two or three light ones and then two or three
+ * dark ones: light and dark by turns at this pace flashes more than three times a second, which can hurt somebody (npm run audit counts it). */
+const FIRST = [0, 1, 2, 3, 13, 4, 5, 6, 12, 10, 11, 9];
 const FOURS = [[14, 0, 4, 5], [14, 3, 4, 5], [14, 3, 4, 15], [14, 3, 10, 15], [1, 3, 10, 15], [1, 8, 10, 15], [1, 8, 10, 0], [1, 8, 5, 0]];
 const BAND = 256;
 const band = (f: number) => BAND * ramp(f, E.line - 4, E.line + 8, ease.inOut);

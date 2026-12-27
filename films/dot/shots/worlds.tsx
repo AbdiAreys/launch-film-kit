@@ -96,10 +96,11 @@ const Engine: Place['View'] = ({t}) => {
 export const PLACES: Place[] = [
   {ink: C.white, ground: C.cobalt, View: Sliders},
   {ink: C.white, ground: C.black, View: Strings},
-  {ink: C.white, ground: C.green, View: ({t}) => <Sheet><Trains f={150 + t} /></Sheet>},
+  // the light ones stand together: light and dark by turns, four frames each, would flash more than three times in a second
   {ink: C.wine, ground: C.pink, View: Switches},
   {ink: C.ink, ground: C.yellow, View: Keys},
-  {ink: C.white, ground: C.black, View: Wall},
+  {ink: C.white, ground: C.green, View: ({t}) => <Sheet><Trains f={150 + t} /></Sheet>},
   {ink: C.white, ground: C.black, View: () => <Rising><Photo name="sun" w={W} h={H} /></Rising>},
+  {ink: C.white, ground: C.black, View: Wall},
   {ink: C.white, ground: C.black, View: Engine},
 ];
