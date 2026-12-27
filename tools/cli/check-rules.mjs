@@ -199,15 +199,24 @@ export const seeThrough = (b) => {
  * `// stands: its shadow and light are in Bench.tsx`. */
 export const pastedFindings = (sources, photos = {}, cutouts = new Set(), credits = {}) => {
   const from = (n) => credits?.[n]?.photo_url;
+  const names = (text) => [...referencedAssets([text]).photos, ...[...text.matchAll(/photos\/([\w-]+)\.(?:webp|png|jpe?g)/g)].map((m) => m[1])].filter((n) => photos[n]);
+  const says = (raw) => /(?:\/\/|\*).*\bstands:\s*\S{3,}/.test(raw);
+  const texts = Object.entries(sources ?? {}).filter(([, raw]) => !says(String(raw))).map(([file, raw]) => [file, stripComments(String(raw)).replace(/<Stand\b[^>]*?\bphoto=\{photo\([^)]*\)\}/g, ' ')]);
+  // a component that draws a cut-out brings it into every file that uses the component, through other components too
+  const parts = texts.flatMap(([, text]) => text.split(/^(?=(?:export )?(?:const|function) [A-Z])/m)).map((x) => ({name: /^(?:export )?(?:const|function) ([A-Z]\w*)/.exec(x)?.[1], x})).filter((p) => p.name);
+  const brings = new Map(parts.map((p) => [p.name, new Set(names(p.x).filter((n) => cutouts.has(n)))]));
+  const used = (text) => [...text.matchAll(/<([A-Z]\w*)/g)].flatMap((m) => [...(brings.get(m[1]) ?? [])]);
+  for (let more = true; more;) {
+    more = false;
+    for (const p of parts) for (const n of used(p.x)) if (!brings.get(p.name).has(n)) more = Boolean(brings.get(p.name).add(n));
+  }
   const out = [];
-  for (const [file, raw] of Object.entries(sources ?? {})) {
-    if (/(?:\/\/|\*).*\bstands:\s*\S{3,}/.test(String(raw))) continue;
-    const text = stripComments(String(raw)).replace(/<Stand\b[^>]*?\bphoto=\{photo\([^)]*\)\}/g, ' ');
-    const drawn = new Set([...referencedAssets([text]).photos, ...[...text.matchAll(/photos\/([\w-]+)\.(?:webp|png|jpe?g)/g)].map((m) => m[1])].filter((n) => photos[n]));
+  for (const [file, text] of texts) {
+    const drawn = new Set([...names(text), ...used(text)]);
     const whole = [...drawn].filter((n) => !cutouts.has(n));
     for (const n of [...drawn].filter((x) => cutouts.has(x))) {
       const under = whole.find((w) => !from(n) || from(w) !== from(n));
-      if (under && !whole.some((w) => from(n) && from(w) === from(n))) out.push(f('error', `${file} lays the cut-out "${n}" over the photograph "${under}", with a light of its own and no shadow. Find a photograph that has the thing in it, or draw it with <Stand> from src/engine/Stand.tsx (docs/06-photos.md#a-thing-in-a-photograph-of-somewhere-else).`));
+      if (under && !whole.some((w) => from(n) && from(w) === from(n))) out.push(f('error', `${file} draws the cut-out "${n}" as it is, in a shot that shows the photograph "${under}": on top of it, it is a sticker. Find a photograph that has the thing in it, or use <Stand> from src/engine/Stand.tsx (docs/06-photos.md#a-thing-in-a-photograph-of-somewhere-else). If the two never meet, or the film seats it itself, say how: "// stands: never over the seat".`));
     }
   }
   return out;

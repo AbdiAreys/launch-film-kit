@@ -227,11 +227,17 @@ test('native: a cut-out laid over a photograph of somewhere else is an error', (
   const bare = '<Photo name="bay" w={9} h={9} />\n<Photo\n  name="box"\n  w={9} />';
   assert.equal(at(bare).length, 1);
   assert.equal(at(bare)[0].level, 'error');
-  assert.match(at(bare)[0].msg, /"box" over the photograph "bay"/);
+  assert.match(at(bare)[0].msg, /"box" as it is, in a shot that shows the photograph "bay"/);
   assert.equal(at("<Img src={staticFile('x/photos/bay.jpg')} /><Img src={staticFile('x/photos/box.webp')} />").length, 1);
   assert.deepEqual(at('<Photo name="bay" w={9} h={9} /><Stand photo={photo(\'box\')} x={1} floor={2} w={3} />'), []);
   assert.deepEqual(at(`// stands: its shadow and light are in Bench.tsx\n${bare}`), []);
   assert.deepEqual(at('<Photo name="box" w={9} h={9} />'), [], 'alone on a plain ground');
+  const kit = 'export const Box = () => <Photo name="box" w={9} h={9} />;\nexport const Robot = () => <div><Box /></div>;\nexport const Room = () => null;';
+  const both = (shot, helpers = kit) => pastedFindings({'films/x/kit.tsx': helpers, 'films/x/shots/Bay.tsx': shot}, photos, new Set(['box', 'peak-cut']), credits);
+  assert.equal(both('const Bay = () => <><Photo name="bay" /><Robot /></>;').length, 1, 'through two components of another file');
+  assert.match(both('const Bay = () => <><Photo name="bay" /><Robot /></>;')[0].msg, /Bay\.tsx/);
+  assert.deepEqual(both('const Bay = () => <><Photo name="bay" /><Room /></>;'), []);
+  assert.deepEqual(both('const Bay = () => <><Photo name="bay" /><Robot /></>;', kit.replace('<Photo name="box" w={9} h={9} />', "<Stand photo={photo('box')} x={1} floor={2} w={3} />")), []);
   assert.deepEqual(at('<Photo name="peak" /><Photo name="peak-cut" />'), [], 'a layer of the same photograph');
 });
 
