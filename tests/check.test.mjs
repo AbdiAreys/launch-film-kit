@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, plainRenderFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, plainRenderFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -193,6 +193,16 @@ test('rendered 3D: the starter and the example film are textured', () => {
     assert.ok(Object.values(scripts).some((s) => /\bargs\(/.test(s)));
     assert.deepEqual(plainRenderFindings(scripts), [], d);
   }
+});
+
+test('music: a brief for dark techno and a score on cheerful instruments is a warning, and only then', () => {
+  const score = {tracks: {a: {instrument: 'marimba'}, b: {instrument: 'kick'}, c: {instrument: 'pizz-strings'}}};
+  const [found] = musicFindings(score, '**Music:** dark techno');
+  assert.equal(found.level, 'warn');
+  assert.match(found.msg, /marimba, pizz-strings/);
+  assert.deepEqual(musicFindings(score, '**Music:** playful'), []);
+  assert.deepEqual(musicFindings(score, 'an older brief'), []);
+  assert.deepEqual(musicFindings({tracks: {b: {instrument: 'kick'}}}, '**Music:** dark techno'), []);
 });
 
 test('imitated materials: flags imports and calls of material and weather effects from @remotion/effects', () => {

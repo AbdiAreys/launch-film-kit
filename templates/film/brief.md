@@ -23,6 +23,11 @@ Answer these before any creative work (docs/01-intake.md explains why), in one s
 "tech": near-black or near-white, one signal colour, the real screen filmed close (`docs/tech.md`). For software, AI, developer tools and hardware. "colour": many strong
 grounds, for things people eat, wear, play or give. Choose from the product.
 
+**Music:** dark techno
+
+Ask the owner what they would play under it, and write that here. Left alone it is slow, heavy, hypnotic techno with a woman's voice so blurred that the words are barely there (`docs/craft-sound.md`, "Which music").
+"playful" only when the owner asks for it, or the product is a toy or a treat.
+
 **Screens:** rebuilt in code
 
 No screenshot, recording or laptop mockup. The one part that acts is drawn again as a component, so that it can move, stretch and turn into the next thing (`docs/ui.md`).

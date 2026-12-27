@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Which music](docs/craft-sound.md#which-music). The owner is asked, and with no answer a film gets dark, hypnotic techno with a voice you can barely understand. The starter score was marimba and plucked strings, and is now a kick, a
+  rolling bass, a drone and metal ticks. New films also get a `music-plan.json` in that sound, a section of a plan can have a `voice`, and `npm run check` warns when a brief asks for dark techno and the score plays cheerful instruments.
 - [Explain it first](docs/explain.md): what a film has to say, and how the picture says it. Every new brief begins with who asks, for what, what the product visibly does and what they have, and a table of the film's lines with what does
   each one on screen. `npm run check` stops a film without it, and one whose lines are mostly only said. Reviewers in `npm run qa` list the same from the film, and are told how often its picture is swapped in one frame.
 - [The example, frame by frame](films/press/README.md#frame-by-frame): what each second does, why it explains, and its numbers; and [how it got there](films/press/README.md#how-it-got-there), five rough cuts and what each answer changed.

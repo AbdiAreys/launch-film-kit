@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {pathToFileURL} from 'node:url';
 import {ROOT} from '../tools/cli/lib.mjs';
-import {fill, newFilm, tokens} from '../tools/cli/new.mjs';
+import {fill, musicPlan, newFilm, tokens} from '../tools/cli/new.mjs';
 
 // a folder that looks like a checkout: the engine's grid maths, which every timing.ts imports
 const checkout = () => {
@@ -18,7 +18,7 @@ const checkout = () => {
 test('new: copies the starter film, fills every token, leaves none behind', () => {
   const root = checkout();
   const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 18});
-  for (const f of ['timing.ts', 'theme.ts', 'fonts.json', 'Film.tsx', 'index.ts', 'kit.tsx', 'shots/Ask.tsx', 'shots/Things.tsx', 'shots/End.tsx', 'brief.md', 'banned.txt', 'sound/score.json', 'blender/.gitkeep']) {
+  for (const f of ['timing.ts', 'theme.ts', 'fonts.json', 'Film.tsx', 'index.ts', 'kit.tsx', 'shots/Ask.tsx', 'shots/Things.tsx', 'shots/End.tsx', 'brief.md', 'banned.txt', 'sound/score.json', 'sound/music-plan.json', 'blender/.gitkeep']) {
     assert.ok(files.includes(f), `${f} is copied`);
   }
   assert.ok(!files.includes('letters.json'), 'stretched letters are an option (docs/parts.md), not where every film starts');
@@ -41,6 +41,23 @@ test('new: the starter timing is clean for other tempos and lengths', async () =
     const {TIMING} = await import(pathToFileURL(path.join(root, 'films', 'x', 'timing.ts')).href + `?${bpm}-${bars}`);
     assert.deepEqual(grid.timingProblems(TIMING), [], `${bpm} BPM, ${bars} bars`);
     assert.equal(TIMING.grid.total, grid.makeGrid(bpm, bars).total);
+  }
+});
+
+test('new: the music plan is dark techno with a blurred voice, and covers the film at any tempo and length', () => {
+  for (const [bpm, bars] of [[90, 5], [120, 8], [112.5, 12], [112.5, 21], [150, 27], [180, 13], [180, 200]]) {
+    const plan = musicPlan({title: 'X', bpm, bars});
+    let next = 1;
+    for (const s of plan.sections) {
+      const [from, to = from] = s.bars.split('-').map(Number);
+      assert.equal(from, next, `${bpm} BPM, ${bars} bars: ${s.name} follows on`);
+      assert.ok(((to - from + 1) * 240) / bpm >= 3, `${bpm} BPM, ${bars} bars: ${s.name} is 3 s or more`);
+      next = to + 1;
+    }
+    assert.equal(next - 1, bars);
+    assert.match(plan.styles.join(', '), /techno/);
+    for (const s of plan.sections) assert.equal(/voice/.test(s.styles.join(', ')), Boolean(s.voice?.length), `${s.name}: a voice is described where there are words for it`);
+    assert.ok(plan.sections[0].voice.length);
   }
 });
 

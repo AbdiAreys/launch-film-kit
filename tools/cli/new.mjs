@@ -8,6 +8,28 @@ import {asLines, briefs, draw} from './spark.mjs';
 
 const TEXT = /\.(ts|tsx|md|json|txt)$/;
 
+/** The default music in the plan's own format (docs/craft-sound.md, "Which music"): a groove, a bare break past the middle, the heaviest part last. */
+export const musicPlan = ({title, bpm, bars}) => {
+  const least = Math.max(2, Math.ceil(3 / (240 / bpm)));                       // a section is 3 seconds or more
+  const at = (from, to) => (from === to ? `${from}` : `${from}-${to}`);
+  const drums = ['thick four-on-the-floor kick', 'steady sixteenth-note analogue bass pulse', 'metallic percussion'];
+  const voice = "whispered woman's voice smeared through vocoder, delay and long reverb, words barely understandable, a texture inside the rhythm";
+  const groove = {name: 'Groove', text: 'full groove from the first beat, thick kick, sixteenth-note bass pulse, metallic percussion loop, the voice low inside the rhythm', styles: [...drums, voice], voice: ['keep it running', 'keep it running']};
+  const breakdown = {name: 'Breakdown', text: 'no kick and no bass, only the low drone and the voice, one empty beat at the end', styles: [voice], avoid: ['drums', 'bass'], voice: ['nobody noticed']};
+  const last = {name: 'Last', text: 'everything back at once with one huge hit on the first beat, the heaviest part of the track, a hard stop at the end', styles: drums};
+  const start = Math.min(Math.round(bars * 0.62), bars - 2 * least) + 1;
+  const sections = bars < least * 4 ? [{...groove, bars: at(1, bars)}]
+    : [{...groove, bars: at(1, start - 1)}, {...breakdown, bars: at(start, start + least - 1)}, {...last, bars: at(start + least, bars)}];
+  return {
+    about: `Music for ${title}, in the kit's default sound. Ask the owner first, then put two or three words of the film's own in "voice" and move the sections to the film's bars.`,
+    model: 'music_v2_5',
+    styles: [`${bpm} BPM, 4/4`, 'heavy mechanical techno', 'minor key', 'low distorted synth drone', 'dark, confident, hypnotic',
+      'clean expensive club production'],
+    avoid: ['melody', 'sung chorus', 'piano', 'marimba', 'plucked strings', 'bells', 'uplifting chords', 'hand claps'],
+    sections,
+  };
+};
+
 /** The words that fill the template's __TOKENS__. Throws an Error with a plain sentence when the choice cannot work. */
 export const tokens = ({id, name, bpm, bars}) => {
   if (!/^[a-z][a-z0-9-]{0,30}$/.test(id ?? '')) throw new Error(`"${id ?? ''}" is not a usable film name. Use lower-case letters, digits and dashes, starting with a letter (for example: northwind).`);
@@ -21,8 +43,9 @@ export const tokens = ({id, name, bpm, bars}) => {
     ID: id,
     NAME: title,
     NAME_JSON: JSON.stringify(title),
-    ABOUT_JSON: JSON.stringify(`A starter score for ${title}: marimba, plucked strings, an upright bass, claps and a shaker, in G. Written the way films/press/sound/score.json is; docs/07-sound.md explains every field. Replace it with a tune of the film's own, and give each world its own instruments.`),
-    CHORDS_JSON: JSON.stringify(Object.fromEntries(Array.from({length: bars}, (_, i) => [i + 1, i === bars - 1 ? 'G' : ['G', 'D', 'Em', 'C'][i % 4]]))),
+    ABOUT_JSON: JSON.stringify(`A starter score for ${title}: dark, in A minor, a kick on every beat, a rolling bass, a low drone and a loop of metal ticks, no melody. It is a stand-in, without the voice the default sound has. Ask the owner what they would play under the film before you write the real one (docs/craft-sound.md, "Which music"). docs/07-sound.md explains every field.`),
+    CHORDS_JSON: JSON.stringify(Object.fromEntries(Array.from({length: bars}, (_, i) => [i + 1, i === bars - 1 ? 'Am' : ['Am', 'Am', 'Am', 'F'][i % 4]]))),
+    PLAN_JSON: JSON.stringify(musicPlan({title, bpm, bars}), null, 1),
     BPM: String(bpm),
     BARS: String(bars),
     BARS_M1: String(bars - 1),
@@ -78,7 +101,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 18]
 
 Makes films/<id> from the starter film: three shots (a hook, stand-ins for your things, the end card) that share one plain card, a timing on the beat
-grid, a brief to fill in, a starter score, placeholder fonts. It renders as it is. <id> is a lower-case folder name.
+grid, a brief to fill in, a starter score and a music plan (dark techno), placeholder fonts. It renders as it is. <id> is a lower-case folder name.
 --bpm must give a whole number of frames per beat at 30 fps (90, 100, 112.5, 120, 150). Fast films sit at 120 to 150. 18 bars at 120 BPM is 36 seconds.
 `,
     {name: {type: 'string'}, bpm: {type: 'string', default: '120'}, bars: {type: 'string', default: '18'}},

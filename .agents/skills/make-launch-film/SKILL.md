@@ -39,8 +39,8 @@ Never build inside a plugin's cache.
 The starter film from `npm run new` already moves and has a tune. It is plain on purpose, one card and simple type, so it suggests no idea. All of it goes. If its
 card, colours or words are still there at the end, the film is not finished.
 
-Then send the owner **one** message: what you read about the product, the three things only they can answer (what it must
-say, two to four films they love, deadline and format), and the defaults you will use for the rest. Keep working on what does
+Then send the owner **one** message: what you read about the product, the four things only they can answer (what it must
+say, two to four films they love, what music they would play under it, deadline and format), and the defaults you will use for the rest. Keep working on what does
 not depend on the answer.
 
 ## Know what you can see and hear

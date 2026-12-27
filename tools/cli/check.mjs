@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, plainRenderFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, plainRenderFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
@@ -61,6 +61,8 @@ if (!film.startsWith('zz-')) add(starterFindings(sources));
 const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
 add(codeFindings(sources, brief));
 add(captureFindings(sources, brief));
+const scoreFile = path.join(dir, 'sound', 'score.json');
+if (fs.existsSync(scoreFile)) add(musicFindings(readJson(scoreFile), brief));
 const blenderDir = path.join(dir, 'blender');
 add(plainRenderFindings(Object.fromEntries((fs.existsSync(blenderDir) ? fs.readdirSync(blenderDir) : []).filter((n) => n.endsWith('.py')).map((n) => [`films/${film}/blender/${n}`, fs.readFileSync(path.join(blenderDir, n), 'utf8')]))));
 if (!film.startsWith('zz-')) add(explainFindings(brief));

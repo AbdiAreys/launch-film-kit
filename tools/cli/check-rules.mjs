@@ -155,6 +155,15 @@ export const staggerFindings = (sheet, events) => {
   return out;
 };
 
+/** A brief that says "**Music:** dark techno" (what a new one says) and a score played on the instruments of a toy film. An owner called two such scores too jolly
+ * (docs/craft-sound.md, "Which music"). A brief that says something else, or nothing, is left alone. */
+const JOLLY = /^(marimba|pizz-strings|plucked|chimes|vibes|mallet)$/;
+export const musicFindings = (score, briefText = '') => {
+  if (!/\*\*Music:\*\*\s*dark techno/i.test(String(briefText))) return [];
+  const found = [...new Set(Object.values(score?.tracks ?? {}).map((t) => t.instrument).filter((i) => JOLLY.test(i)))];
+  return found.length ? [f('warn', `The brief asks for dark techno and the score plays ${found.join(', ')}: that is cheerful music. Take them out, or write what the owner asked for after "**Music:**" in brief.md (docs/craft-sound.md, "Which music").`)] : [];
+};
+
 /** The music bus on its own (out/<film>/sound/music-only.wav): `levels` is its momentary loudness every 100 ms from the
  * start, `lufs` its integrated loudness. Launch films have music or a real sound from the first frame and hold back the
  * bass, not the whole score. A film that opens on silence with a few effects over it reads as unfinished. A silence on

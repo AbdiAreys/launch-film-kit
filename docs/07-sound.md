@@ -48,7 +48,7 @@ of the tool that reads it.
 | `sfx.json` | the effect prompts, and the takes you picked | `sfx.mjs`, `foley.py` |
 | `conform.json` | which bar of a track goes under which bar of the film | `conform.py` |
 
-`npm run new` gives a film a small `score.json`, `foley.json` and `cues.json`, so it has sound from the first minute.
+`npm run new` gives a film a small `score.json`, `music-plan.json`, `foley.json` and `cues.json`, so it has sound from the first minute.
 
 ## Before starting
 
@@ -70,7 +70,12 @@ the same numbers, so the sound follows the picture by construction.
 
 Write `music-plan.json`: sections in **bars**, what happens in each, styles to want and to avoid. `compose.mjs` turns bars
 into exact lengths from `timing.ts` and refuses a plan that does not cover the film. A section is 3 seconds at least, so
-two bars at 100 BPM. Always avoid "singing", "lyrics", "words" and "spoken word".
+two bars at 100 BPM. What to ask for: [which music](craft-sound.md#which-music). `npm run new` writes a plan in the default sound. Change its words to the film's own.
+
+A section with `"voice": ["still running", "still running"]` has somebody say those lines. How the voice sounds goes in `styles` ("whispered woman's voice smeared through a vocoder, words barely understandable"). A section
+without `voice` is asked for as an instrumental: there, avoid "singing", "lyrics" and "spoken word".
+
+No key, but the ElevenLabs connector or its website? Paste the prompt from [which music](craft-sound.md#which-music) with your own tempo, words and length, download the takes, and use one with `--score track:<file>`.
 
 ```bash
 node tools/sound/compose.mjs <id> --dry-run         # print the exact request, send nothing
@@ -89,7 +94,7 @@ The balance is read before and after. If it did not move, nothing was made, and 
   the key, and for every bar its loudness, low end, drums and the bars it could swap places with.
 - Choose by arrangement first (the intro, drop, breakdown and peak the plan asks for), then by warmth. Write the number
   as `"pick"` in `music-plan.json`.
-- A model sometimes sings. `node tools/sound/stems.mjs <id> 2` splits take 2 into stems and `node tools/sound/stt.mjs
+- A model sometimes sings where you asked for no voice. `node tools/sound/stems.mjs <id> 2` splits take 2 into stems and `node tools/sound/stt.mjs
   <vocal stem>` must find no words. Both spend credits, and only with `--yes`.
 
 ### 3. Cut it to the film

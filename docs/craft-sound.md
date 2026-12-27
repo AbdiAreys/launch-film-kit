@@ -14,6 +14,28 @@ Viewers praise sound more exactly than anything else in a launch film, and they 
 
 More sounds do not help. In 12 of 16 pairs we measured, the passage our breakdowns praised was quieter than the one they faulted.
 
+## Which music
+
+Ask the owner, in the first message: what would they play under this film? Write the answer in `brief.md` as `**Music:**`. Nothing dates or cheapens a film for a serious product
+like a cheerful tune nobody asked for.
+
+**With no answer, it is dark techno.** The owner of this kit turned down two scores of marimba and plucked strings as too jolly and picked this sound as the default:
+
+> Slow heavy mechanical techno, exactly 112.5 BPM, 4/4, F minor. Thick four-on-the-floor kick from the very first beat, steady sixteenth-note analogue bass pulse like a train on rails, metallic percussion loop,
+> crisp hats, a low distorted synth drone, no melody. A woman's voice, close and whispered, then smeared through a vocoder, delay and long reverb so the words can barely be made out; the voice is a texture inside
+> the rhythm, never a sung chorus. Dark, confident, hypnotic, clean expensive club production. Full groove within the first two bars, one bare breakdown past the middle with only the drone and the voice,
+> then the heaviest section last. No piano, no marimba, no plucked strings, no bells, no uplifting chords, no hand claps.
+
+- **Your tempo, not this one.** Say the film's own BPM and drop the word "slow" when it is fast. At 150 it still works.
+- **The voice says two or three words of the film's own,** so blurred that somebody has to listen twice. Give it four to six short lines. Lay the clearest one under the same line on
+  screen: a voice that breathes "nobody noticed" as those words appear is worth more than any effect.
+- **Ask for the breakdown and the last hit in words.** Half the takes run flat from end to end. Take the one with a shape, or make the shape when you cut it: no low end in the quiet scene, one empty beat before
+  the biggest moment, the biggest hit on the name.
+- **Two films must not sound the same.** Change the key, the metal, the words and the shape.
+
+**Playful music** (marimba, plucked strings, ukulele, whistling, bells, claps on two and four, a major key) is for a film whose owner asks for it, or whose world is a toy or a treat, as in `films/press`. Then
+the brief says `**Music:** playful`.
+
 ## Plan the arc
 
 | Arc | Timeline that works | Good for |
