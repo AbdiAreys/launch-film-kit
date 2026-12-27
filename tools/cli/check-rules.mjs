@@ -318,6 +318,24 @@ export const effectFindings = (sources) => {
   return out;
 };
 
+const PICTURE = /ShaderNodeTex(?:Image|Environment)|images\.load\(|\btexture\(/;
+/** Rendered shots made of nothing. `scripts` maps a film's blender/*.py to its source. A shot script calls args(); it has to load a picture itself (a
+ * scan, a photograph, the product's screen, a sky to mirror) or call a function of the film's own helpers that does. */
+export const plainRenderFindings = (scripts) => {
+  const blocks = Object.values(scripts).flatMap((s) => s.split(/^(?=def )/m).filter((x) => x.startsWith('def ')).map((x) => ({name: x.match(/^def (\w+)/)[1], body: x.slice(x.indexOf('\n')).split(/\n(?=\S)/)[0]})));
+  const calls = (code, names) => names.some((n) => new RegExp(`(?<!def )\\b${n}\\(`).test(code));
+  let loaders = [];
+  for (let more = blocks; more.length;) { // a helper that calls a helper that loads the scan counts too
+    more = blocks.filter((x) => !loaders.includes(x.name) && (PICTURE.test(x.body) || calls(x.body, loaders)));
+    loaders = [...loaders, ...more.map((x) => x.name)];
+  }
+  return Object.entries(scripts).flatMap(([file, s]) => {
+    const code = s.replace(/^\s*"""[\s\S]*?"""/, '').replace(/(^|\s)#.*$/gm, '');
+    if (!/\bargs\(/.test(code) || PICTURE.test(code) || calls(code, loaders)) return [];
+    return [f('error', `${file} renders a plain-coloured thing: no scan, photograph or screen is on it. Give it a real texture that somebody can name, or draw it flat (docs/worlds.md#the-rule-for-rendered-3d).`)];
+  });
+};
+
 /** The film's fonts. `fonts` is fonts.json's list or null, `files` {name: sha256 or null} for what is in public/<film>/fonts,
  * `voices` the voice of every other film, `common` the families every second film uses, `covered(ch)` whether any of the
  * film's fonts has a letter. */

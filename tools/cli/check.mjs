@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, plainRenderFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
@@ -19,7 +19,7 @@ const {values: o, positionals} = cli(
 npm run check -- [film] [--picture]
 
 Checks, without rendering: the timing (every cut on a beat, shots tile the film, events inside their shots), a component
-for every shot, what the product does and a chain in brief.md, screens drawn in code, every asset the film asks for, the film's fonts (files, reasons, letters), the mix (length, -14 LUFS +-0.5, true peak at or under -1 dBTP), the cue
+for every shot, what the product does and a chain in brief.md, screens drawn in code, a real texture in every rendered shot, every asset the film asks for, the film's fonts (files, reasons, letters), the mix (length, -14 LUFS +-0.5, true peak at or under -1 dBTP), the cue
 sheet against the picture events, a credit for every photo and no face in any, and films/<film>/banned.txt against the text on screen.
 
 --picture also renders small frames around every event and flags events where nothing changes, flat or half-loaded
@@ -61,6 +61,8 @@ if (!film.startsWith('zz-')) add(starterFindings(sources));
 const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
 add(codeFindings(sources, brief));
 add(captureFindings(sources, brief));
+const blenderDir = path.join(dir, 'blender');
+add(plainRenderFindings(Object.fromEntries((fs.existsSync(blenderDir) ? fs.readdirSync(blenderDir) : []).filter((n) => n.endsWith('.py')).map((n) => [`films/${film}/blender/${n}`, fs.readFileSync(path.join(blenderDir, n), 'utf8')]))));
 if (!film.startsWith('zz-')) add(explainFindings(brief));
 if (!film.startsWith('zz-')) add(chainFindings(brief, TIMING));
 

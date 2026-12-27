@@ -46,7 +46,7 @@ Report back in under 300 words: what you made (paths), what is missing or uncert
 ```
 <shared block; your folders: films/<id>/blender/, out/3d/<id>/, public/<id>/3d/>
 
-Use this builder for the short accents the plan marks as rendered: textured things that turn, open or are flown through.
+Use this builder for the short accents the plan marks as rendered: textured things that turn, open or are flown through. No plain-coloured 3D, ever (docs/worlds.md, the rule for rendered 3D).
 Build the shots marked Blender in brief.md: <shot, frames, what it shows>. Read docs/05-blender.md, then
 tools/blender/common.py. Copy tools/blender/starter/ to films/<id>/blender/, set the palette in look.py to <hex list>, and replace the object.
 Read each shot's event frames with events("<shot>") from timing.ts. Do not type frame numbers.

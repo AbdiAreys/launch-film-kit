@@ -15,11 +15,16 @@ objects under one light.
    canvas, wood, a whole sky as the light. `python tools/blender/polyhaven.py <folder> <id>` downloads them.
 5. **A made material,** last. It has to survive being put beside a photograph of the real thing.
 
-A plain-coloured 3D shape is never the answer: a glossy triangle, a clay hand, a plastic letter, a gradient blob. If there
-is no texture, no reason for it to be round and no name for it, draw it flat instead.
+## The rule for rendered 3D
 
-3D is there to make a movement possible: a thing that turns over, opens, is flown through. If the camera and the thing both
-stand still, use a photograph.
+Its owner's words, when plain blocks and extruded letters were in the first film: "renders should be textured and make sense, not plain colored 3d renders", and "id rather no 3d" than those. So a thing is rendered only when all three hold:
+
+1. **It has a texture that was not painted by hand:** a scan, a photograph wrapped on it, or the product's own screen. Never a plain-coloured shape: no glossy triangle, clay hand, plastic letter, extruded icon or gradient blob. One
+   scan on the table does not excuse a plain thing standing on it.
+2. **It makes sense:** somebody can name it and what it is made of in one second, and it is in the film because of the product. Not a xylophone because there is music.
+3. **It makes a movement possible,** one that flat shapes cannot do: it turns over, opens, is flown through, comes at you. If the camera and the thing both stand still, use a photograph.
+
+If one is missing, draw it flat. A film is whole without 3D, and most need none. `npm run check` stops a film with a rendered shot that loads no picture at all; whether it makes sense, you have to see.
 
 ## What makes a render look like a photograph
 

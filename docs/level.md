@@ -55,7 +55,7 @@ purpose, or shorten the hold. Numbers find a dull film. They do not find a bad i
 ## Depth
 
 3D is a short accent that lets something move in a way it otherwise could not: a slice that turns, a can that opens. It has a real
-texture and stands on a flat, strong colour or in a real place. It is never the subject for more than about four seconds in a row, and
+texture ([the rule](worlds.md#the-rule-for-rendered-3d)) and stands on a flat, strong colour or in a real place. It is never the subject for more than about four seconds in a row, and
 never a plain-coloured shape. If a section starts to look like an advertisement for the 3D itself, replace it.
 
 The product's own screen is [rebuilt in code](ui.md) and filmed like a thing: very close, one action, the control large enough to press with a thumb. A whole

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, openingFindings, parseBanned, plainRenderFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -172,6 +172,27 @@ test('banned words: only what is on screen, whole words, any case', () => {
 
 test('findings sort errors first', () => {
   assert.deepEqual(levels(sortFindings([{level: 'warn', msg: 'a'}, {level: 'error', msg: 'b'}, {level: 'warn', msg: 'c'}])), ['error', 'warn', 'warn']);
+});
+
+test('rendered 3D: a shot with no scan, photograph or screen on it is an error', () => {
+  const plain = 'from look import *\na = args()\n# scan(\nassign(body, satin("body", INK))\nrun(sc, "arm", a, 72)\n';
+  const look = 'def satin(n, c):\n    return Nodes(n).mat\n\n\ndef scan(n):\n    g.node("ShaderNodeTexImage")\n    return m\n\n\ndef studio(sc):\n    pass\n';
+  const at = (shot, helper = look) => plainRenderFindings({'films/x/blender/arm.py': shot, 'films/x/blender/look.py': helper});
+  assert.equal(at(plain).length, 1);
+  assert.equal(at(plain)[0].level, 'error');
+  assert.match(at(plain)[0].msg, /arm\.py renders a plain-coloured thing/);
+  assert.deepEqual(at(plain.replace('satin("body", INK)', 'scan("oak")')), []);
+  assert.deepEqual(at(plain.replace('satin("body", INK)', 'glass(texture("ui.png", draw))')), []);
+  assert.deepEqual(plainRenderFindings({}), []);
+});
+
+test('rendered 3D: the starter and the example film are textured', () => {
+  for (const d of ['tools/blender/starter', 'films/press/blender']) {
+    const names = fs.readdirSync(new URL(`../${d}/`, import.meta.url)).filter((n) => n.endsWith('.py'));
+    const scripts = Object.fromEntries(names.map((n) => [n, fs.readFileSync(new URL(`../${d}/${n}`, import.meta.url), 'utf8')]));
+    assert.ok(Object.values(scripts).some((s) => /\bargs\(/.test(s)));
+    assert.deepEqual(plainRenderFindings(scripts), [], d);
+  }
 });
 
 test('imitated materials: flags imports and calls of material and weather effects from @remotion/effects', () => {

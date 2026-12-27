@@ -8,6 +8,8 @@ Only for a film whose owner asked for rendered 3D ([05-blender](05-blender.md) h
 **The light is the work.** The owner of this kit said constant rendering made films look like videos edited in 2012, and named proper lighting as what made two others look good. One key from one side, one shadow, a dark card or a pale one so that the
 edges draw themselves. `tools/blender/starter/` is a scene lit that way: replace its object and keep its light. If the render is not clearly better lit than a photograph of the same thing, use the photograph.
 
+**[The rule](worlds.md#the-rule-for-rendered-3d) comes before every set-up below:** textured, makes sense, makes a movement possible. Where a set-up names clay, plastic or a plain body, that is what was seen in somebody else's film.
+
 Keep it few and short: one object, one or two shots. It lifts the flat film around it. It does not replace it.
 
 ## How 3D is used

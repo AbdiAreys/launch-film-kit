@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [Explain it first](docs/explain.md): what a film has to say, and how the picture says it. Every new brief begins with who asks, for what, what the product visibly does and what they have, and a table of the film's lines with what does
   each one on screen. `npm run check` stops a film without it, and one whose lines are mostly only said. Reviewers in `npm run qa` list the same from the film, and are told how often its picture is swapped in one frame.
 - [The example, frame by frame](films/press/README.md#frame-by-frame): what each second does, why it explains, and its numbers; and [how it got there](films/press/README.md#how-it-got-there), five rough cuts and what each answer changed.
+- [The rule for rendered 3D](docs/worlds.md#the-rule-for-rendered-3d): a real texture, something that makes sense, a movement flat shapes cannot do, or it is drawn flat. `npm run check` stops a film with a rendered shot that loads no
+  picture. The Blender starter was a plain-coloured slab and is now a wooden box, lined with cloth, whose lid opens, with `scan()` for free scanned surfaces.
 - [Seven questions for a rough cut](docs/explain.md#6-the-rough-cut-and-seven-questions). The whole film is cut small and early, and thrown out where it does not explain, before anything is rendered large.
 - The review answers to two real verdicts (`tools/qa/verdicts.test.mjs`): the film its owner approved comes out ready, and the one they turned down does not, although both reviewers liked it better. `pace`, `feeling` and `surprise` are directions
   now and hold no film back, and a film that does not show its product is never the better one of two.
