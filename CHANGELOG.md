@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Taste](docs/level.md#taste): the word and the thing are one picture, no layout comes back, everything on screen has a job. Reviewers grade it under `look`.
 - [Finesse](docs/level.md#finesse): what moves has a cause you can see, things are drawn whole and stand in their place, one thing is the picture. The pages that asked for constant small movement no longer do. `npm run check` stops a shot
   that shakes something without saying what shakes it, and reviewers in `npm run qa` can report `shaking`.
 - [`Stand`](docs/parts.md#a-thing-that-stands-in-a-photograph) puts a cut-out into another photograph with the light, the shadow and the wet floor of that room. `npm run check` stops a shot that lays one on top without it, and reviewers can report `pasted`.

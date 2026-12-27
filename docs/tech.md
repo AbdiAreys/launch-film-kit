@@ -58,7 +58,7 @@ const [x, y, zoom, tilt, turn, roll] = track(f, [[0, 300, 200, 5, 38, -14, 8], [
 ## What gives it away as a template
 
 A globe of dots. Particles in space. Neon on a grid floor. Purple gradients. A glowing orb. Glass cards floating. Lines joining dots on a map. Green rain of letters. A brain. Three screens in a row at an
-angle. Made-up code scrolling by. A wall of numbers counting up. If the frame would suit any other AI company, it is not finished.
+angle. Made-up code scrolling by. A wall of numbers counting up. Corner brackets, slashes and serial numbers round a picture. If the frame would suit any other AI company, it is not finished.
 
 Code stays off screen unless the people watching write it (`**Code on screen:**` in `brief.md`), and then it is one real line, large.
 

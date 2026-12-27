@@ -142,6 +142,10 @@ cannot crop out. Never alter a person. A retouch once left a notch that showed o
 
 **A striped fill read as a glitch.** Rule: use flat or softly graded fills behind cut-outs.
 
+**A caption beside a thing, again and again.** Three films were made from this kit alone. All three explained their product, and the owner's note was "need tastefulnesss yk". Laid side by side, two of them kept coming back to
+words on the left and an object on the right, and the third was full of small technical labels. The film they approved is louder than any of them, but its words and its things are one picture, and no layout returns. Rule: [Taste](level.md#taste), with one frame of each shot side by
+side before a cut is shown.
+
 ## 3D and the 4K master
 
 **Cards clipped, but only at 4K.** An overlap hid at 1080p. A larger gap then pushed cards out of focus. Rules: render

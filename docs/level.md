@@ -56,6 +56,17 @@ The difference between a film that somebody made by hand and a screen on which t
 - **Every move has a shape.** It gets ready, goes, arrives and settles, and what hangs on it follows a little later. When everything starts and stops together on one curve, it looks like a template.
 - **Stop on any frame and it is composed:** one clear shape, room that is meant, edges that line up, one accent. If you would not print it, the shot is not finished.
 
+## Taste
+
+Taste is not being quiet. [The example](../films/press/README.md#frame-by-frame) is as loud as a film gets. It is that somebody chose, in every frame. Lay one frame of each shot side by side and look at them together.
+
+- **The word and the thing are one picture.** The mountain stands in the name, the sound hole is the O, the can wears its own word. A caption on one side with an object on the other is a slide: once in a film it is a rest, every time it is a
+  template. Ask of each line what it could be made of, stand behind, be cut by or be carried on.
+- **No layout comes back** unless coming back is the point. Cover the words: if two shots have the same shape, one of them is not designed yet.
+- **Everything on screen has a job.** Corner brackets, slashes, serial numbers, a status in small capitals, the product's name on its own screen: they only look technical. Take each thing away in turn. What nobody misses stays away.
+- **Apart or together, never nearly.** Two things overlap because you meant it, or they have clear room. A full stop that brushes a ticket, or a pointer over the one digit that matters, is an accident.
+- **The pictures come from one world.** One light, one warmth, one distance. A warm hand beside a grey one is two photographs.
+
 ## Fast and still clear
 
 - **Fast is many changes, not short words.** A line that matters stays 1.2 s or more, and one that answers something 1.5 s. The picture changes round it.
