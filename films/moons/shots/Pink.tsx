@@ -1,11 +1,11 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {Shutter} from '../../../src/engine/Shutter';
-import {Band, Black, Counter, Halves, Moons} from '../kit';
+import {Band, Black, Counter, Moons, Song as Sheet} from '../kit';
 import {T} from '../timing';
 import {Control} from './Control';
 
-// "Lowkey try it in pink". The heart opens the way it closed, and the moon that was behind the button is there, with the band of numbers closing round it.
+// "Lowkey try it in pink". The heart rounds itself while the moon comes out of the button, in red, and covers it to its edge. The band of numbers closes round it.
 const {open, part} = T.pink.events;
 export const Pink: React.FC = () => (
   <Shutter when={[[open, T.pink.to]]} samples={16}>
@@ -18,8 +18,8 @@ const Scene: React.FC = () => {
   return (
     <Black>
       <Band t={t} />
+      <Sheet t={t} />
       <Moons t={t} />
-      <Halves t={t} />
       <Control t={t} />
       <Counter t={t} />
     </Black>

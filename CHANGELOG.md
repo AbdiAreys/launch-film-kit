@@ -6,8 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- [Go out on the climax](docs/level.md#go-out-on-the-climax). The last quarter of a film builds, everything is taken away for a moment, and then comes its largest picture and fullest sound, with the name in it. The owner called the end of the last cut of Moons "very anti climatic": its pictures shrank back to a small disc and the
-  music thinned out. Moons is 32 seconds now and ends on a total eclipse. Reviewers grade the end under `pace`.
+- [Go out on the climax](docs/level.md#go-out-on-the-climax). In the last quarter of a film everything it took apart comes together, whole, is taken away for a moment, and then comes its largest picture and fullest sound, with the name in it. The owner called one end of Moons "very anti climatic", because it shrank back to a
+  small disc, and the next one, which threw its pictures out past us, "a shit ending to such good motion design". Moons is 32 seconds now: its wheels close round the moon and an eclipse lights them from behind. Reviewers grade the end under `pace`.
+- [Whole things stay whole](docs/plates.md#take-them-apart). A heart, a face or a mark is never sliced in two so that its halves can meet. Another whole shape becomes it.
 - [Enterprise level, always](docs/standard.md#enterprise-level-always): the one level every film is made at, without anybody asking. A film now has to hold its own beside the kit's example, one reviewer is enough to hold it back for `idea`, `product`, `flow` or `look`, and an early look in which nobody
   sees anything great says `START AGAIN`. `npm run master` makes no master of a film that is not `READY TO SHOW`, unless its owner takes it in their own words, and `demo` and `render` say where a film stands.
 - [A picture that changes has no sound of its own](docs/craft-sound.md#what-gets-a-sound). `npm run check` stops a cue that sounds on every picture of a declared burst, and a `why` no longer excuses it.

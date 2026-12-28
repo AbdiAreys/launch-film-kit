@@ -70,6 +70,7 @@ const back = ramp(f, E.rewind, E.stop, (t) => t ** 1.9 * (1.9 - 0.9 * t)); // st
 ```
 
 - **Measure the centre,** in the picture's own pixels, and look at the ring after half a turn. One percent off and it wobbles.
+- **Whole things stay whole.** A plate comes apart along the parts it was made of: rings, arms, gates. A thing people know at a glance (a heart, a face, a figure, a mark) is never sliced in two so that its halves can meet. The owner said of a heart that did: it "does not look good and takes away from the film". Let another whole shape become it: `morph` in [`shapes.ts`](../src/engine/shapes.ts) draws a round sheet into a heart in half a second, and it is one sheet of paper on every frame between.
 - **The inner one leads and the outer ones follow,** a frame or two later each. The way they turn says something: undoing goes back, so it turns back.
 - **Parts that are not round** lift at their joint, slide along their own edge or leave along the drawing's dotted line, a finger's width above the sheet (`lift`). Follow the outline closely, and lay a second copy of the plate, a plain piece of the same paper or black under the hole.
 
@@ -81,10 +82,10 @@ The plates are still pictures. Everything that makes them a film is here, and Pr
 2. **Each thing is made of the last one.** The picture is cropped and is a card, the card's moon is the button, the number on the wheel is a word in the sentence. [No cut](chains.md#ways-one-thing-becomes-another), and nothing arrives from outside when it could come out of what is there.
 3. **The frame is still and the parts act.** The camera does not move at all.
 4. **Get ready, fly, [stop dead on the beat](craft-sound.md#the-hit-is-on-the-beat).** A gentle start, most of the way in a few blurred frames, a hard stop with its sound. Not an even slide, and no bounce.
-5. **Each change is another move.** The product's verb stays the same all through; the way the picture changes does not. Moons crops, deals, floods, winds, flies past, dances, rolls, closes, splits, gathers and breaks open: eleven in half a minute, each of them once. Write yours down before you draw a shot. When one comes back, change it.
+5. **Each change is another move.** The product's verb stays the same all through; the way the picture changes does not. Moons crops, deals, floods, winds, flies past, dances, rolls, changes its outline, splits, comes together and lights up: twelve in half a minute, each of them once. Write yours down before you draw a shot. When one comes back, change it.
 6. **A hush before the largest change.** Half a second to a second in which only the paper creeps.
 7. **In every hold one part goes on,** slowly: a ring, a needle, a cursor on its way. The shape that stays is still.
-8. **The end is the largest thing in the film, and it is made of what the viewer has met.** [Go out on the climax](level.md#go-out-on-the-climax). Moons gathers every picture round the one that was chosen, takes them all away, and lights it from behind. Yours does something else with its own plates: the whole sheet put back together at last and set going, the wall opened out to its full width, the last part falling into its place and everything it belongs to starting to run.
+8. **The end is the largest thing in the film, and it is made of what the viewer has met.** [Go out on the climax](level.md#go-out-on-the-climax). Moons puts its wheels together round the moon that was chosen, lets the day go dark, and lights them all from behind. Yours does something else with its own plates: the whole sheet put back together at last and set going, the wall opened out to its full width, the last part falling into its place and everything it belongs to starting to run.
 
 ### A burst
 

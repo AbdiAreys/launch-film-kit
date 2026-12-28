@@ -33,13 +33,13 @@ const shots = {
     events: {walk: 0, key: run(9, 4, 4), send: 3 * beat, lock: 4 * beat, ask: 6 * beat, love: run(8, 6 * beat + 4, 3)},
     join: {how: 'carry', what: 'the wheel, the disc and the control, which only opens wider'},
   },
-  // The second is about sound. The dance rolls out of the frame, and a love song written as a circle rolls in after it and is played. The other song of that book is a heart: its halves meet round the button, and it beats.
+  // The second is about sound. The dance rolls out of the frame, and a love song written as a circle rolls in after it and is played. The other song of that book is a heart: the round sheet draws itself into one, whole all the time, and it beats.
   song: {
     from: at(8), to: at(10),
-    events: {roll: 0, dock: beat, bar: run(4, beat, beat), halves: 5 * beat, meet: 6 * beat, throb: 7 * beat},
+    events: {roll: 0, dock: beat, bar: run(4, beat, beat), turn: 5 * beat, heart: 6 * beat, throb: 7 * beat},
     join: {how: 'carry', what: 'the disc and the dancing couple, which roll away together'},
   },
-  // The third is about colour. The heart opens, and the moon that was behind the button is there with the band of numbers round it.
+  // The third is about colour. The heart rounds itself into the moon, which comes out of the button in red, and the band of numbers closes round it.
   pink: {from: at(10), to: at(11), events: {open: 0, throb: [0, beat], key: run(8, 4, 3), part: 2 * beat}, join: {how: 'carry', what: 'the heart, which goes on beating, and the disc'}},
   // The second cut comes out from behind the first. One of them is pressed, and there is one.
   twice: {
@@ -47,12 +47,13 @@ const shots = {
     events: {split: [0, beat], reach: beat, press: 2 * beat, merge: 2 * beat, pick: run(7, 2 * beat + 3, 3), leave: 2 * beat + 5, one: 3 * beat},
     join: {how: 'carry', what: 'the moon, its band of numbers and the control'},
   },
-  // The control closes on the moon that was picked, and every picture of the film comes out from behind it, a ring on each beat, until the frame is full of them. They go round faster and faster and are
-  // drawn in behind the moon. For a moment there is only the moon. Then, on the first beat of the bar, their light breaks out round it: an eclipse, and the pictures stream out of it past us. The name is on the moon, and on the last chord the sun comes round its edge.
+  // The control closes on the moon that was picked, and everything the film has shown comes back to it whole, one ring on each beat: the numbers, the dance, the carved peonies, the stars. It is one machine now, and it winds itself
+  // up until the day goes dark round the moon. Then, on the first beat of the bar, it stands still and the light comes out from behind the moon, through the paper: an eclipse, with the couples dancing in front of it.
+  // The name is on the moon, and on the last chord the sun comes round its edge and the whole machine takes its last long turn.
   end: {
     from: at(12), to: at(16),
-    events: {shut: 0, card: [0, beat, 2 * beat], wind: 4 * beat, home: 7 * beat, dawn: 8 * beat, fly: run(14, 8.25 * beat, beat / 4), name: 9 * beat, tag: 10 * beat, gem: 12 * beat},
-    join: {how: 'carry', what: 'the moon that was picked, and the control, which closes on it'},
+    events: {shut: 0, ring: [beat, 2 * beat, 3 * beat], wind: 4 * beat, dark: 6 * beat, home: 7 * beat, dawn: 8 * beat, name: 9 * beat, tag: 10 * beat, gem: 12 * beat},
+    join: {how: 'carry', what: 'the moon that was picked with its band of numbers, and the control, which closes on it'},
   },
 } satisfies Timing['shots'];
 

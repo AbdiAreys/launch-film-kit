@@ -178,9 +178,9 @@ for i, m in enumerate((80, 75, 72, 68, 75, 72, 68, 63, 77, 72, 68, 65, 79, 75, 7
 T0 = E['song.dock']
 SONG = [  # from, to (frames), which vowel, where in it it starts
     (T0, 480, 'ab-a', .1), (480, 496, 'bb-a', 0), (496, 512, 'c-a', 0), (512, 542, 'ab-b', 0),
-    (E['song.meet'], 576, 'ab-top', .13), (E['pink.open'], 636, 'eb', 0),
+    (E['song.heart'], 576, 'ab-top', .13), (E['pink.open'], 636, 'eb', 0),
     (E['twice.split.0'], 656, 'c-b', 0), (E['twice.split.1'], 672, 'c-c', .1), (E['twice.press'], 688, 'ab-c', 0), (E['twice.one'], 704, 'bb-b', 0),
-    (E['end.card.0'], 736, 'c-b', 0), (736, 768, 'ab-c', 0), (768, 800, 'bb-b', 0), (800, DAWN, 'ab-a', .1),
+    (E['end.shut'], 736, 'c-b', 0), (736, 768, 'ab-c', 0), (768, 800, 'bb-b', 0), (800, DAWN, 'ab-a', .1),
     (DAWN, 868, 'ab-top', .02),
 ]
 lead = np.zeros(N + TAIL, 'f4')
@@ -252,36 +252,39 @@ def before(f, ms, frames, gain):  # a chord heard backwards that ends where the 
     s = sum(to(sung('eb-long', .4, 1.2), .5, m - 75) for m in ms); s = fade(s, .02, .3); y = fftconvolve(np.stack([s, s], 1), HALL, axes=0)[:int(frames * F)][::-1]
     y = y * (np.linspace(0, 1, len(y)) ** 1.5)[:, None]; y[-200:] *= np.linspace(1, 0, 200)[:, None]; put('air', (y / np.abs(y).max()).astype('f4'), f - frames, gain)
 SMALL, PLATE, HALL = room(.42, .9, .002, 3, .002), room(1.9, .7, .018, 4, .006), room(4.6, .45, .03, 5, .02)
-before(E['back.sky.0'], (56, 63, 68), 32, -17); before(E['song.meet'], (68, 75), 30, -21); before(E['pink.open'], (63, 70, 75), 16, -22); before(DAWN, (56, 63, 68, 75), 60, -13); before(HOME, (63, 68, 72, 75), 24, -18)
+before(E['back.sky.0'], (56, 63, 68), 32, -17); before(E['song.heart'], (68, 75), 30, -21); before(E['pink.open'], (63, 70, 75), 16, -22); before(DAWN, (56, 63, 68, 75), 60, -13); before(HOME, (63, 68, 72, 75), 24, -18)
 put('air', rush(16, 350, 5000, seed=2), E['move.send'], -20, plate=-14); put('air', rush(16, 220, 2600, seed=3), E['song.roll'], -25, plate=-14)
-x = rush(16, 300, 3800, seed=4); put('air', x, E['song.halves'], -24, small=-10); x = rush(10, 400, 4200, .3, 1.2, seed=5); put('air', x, E['pink.part'] - 4, -23, plate=-10)
+x = rush(16, 300, 3800, seed=4); put('air', x, E['song.turn'], -28, small=-12); x = rush(10, 400, 4200, .3, 1.2, seed=5); put('air', x, E['pink.part'] - 4, -23, plate=-10)
 put('air', rush(60, 220, 6500, .05, 3.2, seed=6), DAWN - 60, -13, plate=-12)
-put('paper', LOW, E['song.meet'], -9, 0, small=-6, plate=-10); put('paper', CARD[2], E['song.meet'], -12, 0, small=-6, plate=-12)
+for n in range(12): put('paper', RUB[n % 2] if n % 3 else SLIDE[n % 3], E['song.turn'] + 16 * (n / 12) ** .6, -25 + 6 * n / 12, .6 * np.sin(n * 1.3), small=-8, plate=-16)  # the sheet draws itself into a heart
+put('paper', LOW, E['song.heart'], -9, 0, small=-6, plate=-10); put('paper', CARD[2], E['song.heart'], -13, 0, small=-6, plate=-12)
 
 # the heart: the kick is its first beat, this is the second
 dub = filt(hit('deep-1', .10, 0, 30, 170), 'lowpass', 150); dub /= np.abs(dub).max()
 for f in range(E['song.throb'], E['twice.split.0'], BEAT): put('kick', dub, f + 6, -14, 0)
 
-# rings of cards, dealt round the head, one on each beat; then they go round, a card at a time and always faster, and are drawn in
-for f0 in evs('end.card'):
-    for n in range(18): put('paper', (CARD[n % 4], FLICK[n % 5], SLIDE[n % 3])[n % 3], f0 + 15 * (n / 18) ** .8, -21 + 4 * n / 18, .9 * np.sin(2 * np.pi * n / 18), small=-7, plate=-16)
-    put('paper', BRIDGE[int(.04 * SR):int(.62 * SR)] * np.linspace(1, .2, int(.62 * SR) - int(.04 * SR)).astype('f4'), f0, -21, (-.3, .3)[f0 % 32 == 16], small=-9)
-W0 = E['end.wind']; f, n = float(W0), 0
-while f < DAWN - 4:  # the roll: eighths, sixteenths, thirty-seconds, each one louder and nearer than the one before
-    x = (f - W0) / (DAWN - W0); step = 4 if x < .5 else 2 if x < .8 else 1
-    put('paper', (CARD[n % 4], FLICK[n % 5])[n % 2], f, -25 + 13 * x, .85 * np.sin(n * (.5 + x)), small=-8, plate=-18 + 6 * x); f += step; n += 1
+# the machine: a wheel comes to the moon on every beat and locks, each one larger and lower than the one before; then they are wound up. The teeth are counted from the wheels themselves, so they run as the picture runs
+TOOTH = [hit(f'wood-{i}', .02, p, 900) for i, p in ((1, 5), (2, 7), (3, 4))]; LOCK = [hit('wood-3', .09, p, 90, 3200) for p in (-3, -6, -9)]
+put('paper', LOW, E['end.shut'], -10, 0, small=-6, plate=-11); put('paper', SLAP, E['end.shut'], -13, 0, small=-6, plate=-12)
+for k, f0 in enumerate(evs('end.ring')):
+    for n in range(9): put('paper', (TOOTH[n % 3], FLICK[n % 5])[n % 2], (f0 + 10 * (n / 9) ** 1.6) if k == 0 else (f0 - 10 * (1 - n / 9) ** .6), -25 + 5 * n / 9, (.7, -.7, .8)[k] * (1 - 2 * n / 9), small=-8, plate=-16)
+    put('hands', LOCK[k], f0, -13 + k, 0, small=-6, plate=-13); put('paper', LOW, f0, -8 + k, 0, small=-6, plate=-10); put('paper', CARD[k], f0, -11, (-.3, .3, 0)[k], small=-6, plate=-12)
+W0 = E['end.wind']; run = np.linspace(0, 1, 4000); teeth = 46 * run ** 2.6 + 12 * run
+for n in range(1, 58):
+    x = float(np.interp(n, teeth, run)); put('paper', (TOOTH[n % 3], CARD[n % 4], FLICK[n % 5])[n % 3], W0 + x * (DAWN - W0), -25 + 12 * x - 9 * max(0, (x - .82) / .18), .85 * np.sin(n * .7), small=-8, plate=-18 + 6 * x)
 back = fade(load('riffle')[int(.2 * SR):int(.2 * SR) + 16 * F][::-1], .3, .004); put('paper', back / np.abs(back).max(), DAWN - 20, -14, 0, small=-9)
-# the light: everything lands at once, the pictures fly out to both sides, and the air behind them takes two bars to settle
+# the light: the whole machine stops dead at once, and the air behind it takes two bars to settle
 def burst(f0, gain, seconds, seed):
     r = np.random.default_rng(seed); m = int(seconds * 1.6 * SR); t = np.arange(m) / SR; x = r.standard_normal((m, 2)).astype('f4'); y = np.zeros((m, 2), 'f4')
     for lo, hi, k, g in ((300, 1200, .35, .7), (1200, 3800, .7, 1), (3800, 11000, 1, .8)): y += g * filt(filt(x, 'highpass', lo), 'lowpass', hi) * np.exp(-3.2 * t / (seconds * k))[:, None]
     y[:96] *= np.linspace(0, 1, 96)[:, None]; put('air', (y / np.abs(y).max()).astype('f4'), f0, gain, plate=-10, hall=-8)
 burst(DAWN, -12, 2.4, 11); burst(HOME, -15, 2.2, 12)
 for f0, g in ((DAWN, 0), (HOME, -2)): put('paper', LOW, f0, g - 6, 0, small=-5, plate=-9); put('paper', SLAP, f0, g - 9, 0, small=-5, plate=-8); put('paper', CARD[1], f0, g - 9, 0, small=-6, plate=-10)
-for n in range(15): put('paper', (SLIDE[n % 3], CARD[n % 4])[n % 2], DAWN + 1 + .75 * n, -15 - .6 * n, (-1) ** n * min(1, .3 + .06 * n), small=-9, plate=-14)
+put('hands', LOCK[2], DAWN, -9, 0, small=-5, plate=-10); put('hands', LOCK[1], HOME, -12, 0, small=-6, plate=-10)
 for f0, g in ((E['end.name'], -1), (E['end.tag'], -3)): change(f0, g, 2)
-for n in range(14):  # the pictures that go on flying past, two at a time: cards and slides, one ear and then the other, as they do in the frame
-    f0 = E[f'end.fly.{n}']; put('paper', (CARD[n % 4], SLIDE[n % 3])[n % 2], f0 + (0, 5)[n % 2], -19 - 2 * (n % 4 > 0), (-1) ** n * .75, small=-9, plate=-13)
+for k in range(1, 4):  # in the light every ring goes on by one place on the beat, and on the last chord they take one long turn that runs out
+    for n in range(5): put('paper', TOOTH[(n + k) % 3], DAWN + k * BEAT + 1.1 * n, -19 - 2.2 * n, (.6, -.6)[(n + k) % 2], small=-7, plate=-13)
+for n in range(1, 30): put('paper', (TOOTH[n % 3], FLICK[n % 5])[n % 2], HOME + 58 * (1 - (1 - n / 30) ** (1 / 2.4)), -17 - 13 * n / 30, .7 * np.sin(n * .9), small=-7, plate=-12)
 
 # the disc she is on: a little dust from the first frame to the last, and one tick each time it comes round
 n = N; dust = filt(rng.standard_normal((n, 2)).astype('f4'), 'highpass', 1800); dust = filt(dust, 'lowpass', 7000) * db(-62)

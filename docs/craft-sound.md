@@ -129,7 +129,7 @@ were measured, and the layers are our reading of them. The film's own material c
 | A press that sets everything off, a new world | Put it on the first beat of a bar where the track opens by itself: the drums, the bass or the voice come in | A gap before it, a stop, a drop made with an edit |
 | Something runs faster and faster | Let it run through one bar, and stop it on a beat | A beat that is caught and repeated |
 | It stops, and somebody reads | The band plays on | A cut to silence |
-| [The climax](level.md#go-out-on-the-climax) | A bar or two of everything at once, on the frame where the picture breaks open. Before it a roll that doubles its speed, the low end left out for one beat, and the music a step back, so that the light is a step forward | The fullest bar early, and one long chord for the end |
+| [The climax](level.md#go-out-on-the-climax) | A bar or two of everything at once, on the frame where the light comes. Before it a roll that doubles its speed, the low end left out for one beat, and the music a step back, so that the light is a step forward | The fullest bar early, and one long chord for the end |
 | The name | In the climax, and then the last chord with the room it was played in | The music faded in the middle of a bar |
 
 - **Choose the part of the track before you time a shot.** Find a stretch that is as long as the film and opens up where the film does, and lay the grid on its bars (`npm run beats -- song.wav`). Then the drop you need is one somebody played.

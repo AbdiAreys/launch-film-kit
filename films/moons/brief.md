@@ -30,10 +30,10 @@
 | (a clock, 0:00 to 0:32) | Play. The frame floods, a flower, a sky and two carved dishes, then a paper wheel of 1540 turns and the clock on the disc runs | 6.1 to 8.5 |
 | Heres cut 1, thoughts? | The wheel has stopped dead at 0:32, the length of this film, and the clock is the play button again | 8.5 to 10.7 |
 | Make it move more | The rings fly past, and the couples on a disc of 1893 dance | 10.7 to 14.9 |
-| Put a love song on it | A song written as a circle rolls in and is played, and one written as a heart closes round the button and beats | 13.9 to 19.2 |
-| Lowkey try it in pink | The heart opens on a moon, a second one comes out from behind it, in pink, and the control says "cut 4" | 19.2 to 22.4 |
+| Put a love song on it | A song written as a circle rolls in and is played, and the round sheet draws itself into a heart and beats | 13.9 to 19.2 |
+| Lowkey try it in pink | The heart rounds itself into the moon, a second one comes out from behind it, in pink, and the control says "cut 4" | 19.2 to 22.4 |
 | Nah the red one | The pointer presses the red one, and the two close into one | 22.4 to 23.5 |
-| Launch Film Kit, its free, go make one | Every picture of the film comes out from behind the moon that was picked, winds up and is drawn in behind it. Then their light breaks out round it, an eclipse, with the name on the moon | 23.5 to 32 |
+| Launch Film Kit, its free, go make one | The wheels of the film come back whole, one on each beat, and close round the moon that was picked. They wind up until the day goes dark. Then the light comes from behind the moon and through the paper, an eclipse, with the couples dancing in front of it and the name on the moon | 23.5 to 32 |
 
 ## What the film shows
 
@@ -51,6 +51,7 @@ The disc in the middle never leaves its place: a moon in eight pictures, a moon 
 - No code, no commands, no file names. What the kit does is shown on the thing itself.
 - Each way of changing is used once.
 - The end is the largest picture and the fullest sound. The owner: "I want it to go out good".
+- Nothing is cut in pieces to be put together again, and nothing is thrown out of the frame at the end. The owner on the cut that did: "the cut pieces just flying off is a shit ending to such good motion design".
 - One piece of music that is never broken. The things on screen are its drums, and there is no effect on top of it.
 - What is seen to hit, hits on a beat, a half or a quarter.
 - The words are typed the way the owner types to an agent: short, no apostrophes, no full stops. They say what came back, never how much work it was.

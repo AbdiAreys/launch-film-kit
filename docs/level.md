@@ -26,13 +26,13 @@ with this product, or what it does for them? A beautiful section that could adve
 ## Go out on the climax
 
 The last thing people see is what they keep, and what they judge the film by. The owner of Moons liked its third cut, and said of its end: "the final conclusion kind of sucks and its very anti climatic, I want it to go out good". Its picture had peaked five seconds before the end, everything
-shrank back to a small disc behind the name, the drums stopped, and nothing more happened for two seconds. Neat, and it threw the film away.
+shrank back to a small disc behind the name, the drums stopped, and nothing more happened for two seconds. Neat, and it threw the film away. The fourth cut was loud and bright, and threw its pictures out past us: "nah, the cut pieces just flying off is a shit ending to such good motion design". So an end is not a bang either. It is the same movement the film has had all along, and it arrives somewhere.
 
-1. **Build, all through the last quarter.** More of what the film is made of on every beat, nearer and faster, until the frame is full.
+1. **Put it together, all through the last quarter.** What the film took apart, sent away or left behind comes back whole, one on every beat, each to a place that was waiting for it, until the frame is full. In Moons four wheels from four shots close round the moon and turn out to be one machine. Nothing is scattered, thrown out or cut up for the end.
 2. **Take it away, for less than half a second.** One thing is left, on the plain ground, and the lowest drum is left out once. This is what makes the next frame large.
-3. **Let it break, on the first beat of a bar.** The largest change of picture, light and sound in the film, and all three on one frame. It has a cause that was on screen: in Moons the pictures went in behind the moon, so their light comes out round it.
-4. **The name is in it, and it goes on.** The name arrives a beat later on the thing that is lit, large enough to read, while the music is at its fullest. Round it the film does not stop: in Moons pictures stream past until the last chord. A burst with a still card after it is over in half a second.
-5. **One more on the last chord.** Something small and bright, and it goes on growing to the last frame while the chord rings out.
+3. **Let it break, on the first beat of a bar.** The largest change of picture, light and sound in the film, and all three on one frame. It shows what the viewer has just seen put together in a way they have not seen it, and it has a cause that was on screen: in Moons the day goes dark round the moon, so the light comes from behind it, through the paper, and the couples stand dark in front of it.
+4. **The name is in it, and it goes on.** The name arrives a beat later on the thing that is lit, large enough to read, while the music is at its fullest. Round it the film does not stop: in Moons every ring goes on by one place on the beat, and the couples take their next step. A burst with a still card after it is over in half a second.
+5. **One more on the last chord.** Something small and bright that goes on growing to the last frame, and one last long movement that runs out as the chord does.
 
 An end that shrinks, folds up, goes home or fades to a card is a goodbye. Test it with two frames: put the last one beside the best one from the middle of the film. If you would send somebody the one from the middle, the end is not finished. Then measure it: the bar of the climax is the loudest in the
 film, about 2 dB over the one before it.
@@ -44,12 +44,12 @@ film, about 2 dB over the one before it.
 | | Plates | Tech | Colour | Moons (plates) | Press (colour) | Twelve tech launches, the middle one |
 | --- | --- | --- | --- | --- | --- | --- |
 | Movement in the first 1.5 s | 10 or more | 8 or more | 10 or more | 14 | 22 | 2.1 |
-| Movement, whole film | 12 or more | 8 or more | 14 or more | 19 | 27 | 8.7 |
-| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 1.1 s | 3.1 s | 7 s |
+| Movement, whole film | 12 or more | 8 or more | 14 or more | 20 | 27 | 8.7 |
+| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 1.2 s | 3.1 s | 7 s |
 | Time standing still | 10% or less | 10% or less | 10% or less | 7% | 0.5% | 13% |
-| Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 10 | 11 | 2.3 |
-| Strong colour, average over the film | 10% or more | 25% or less | 30% or more | 34% | 61% | 3% |
-| Dark to light over the film | 0.3 or more | 0.25 or more | 0.35 or more | 0.42 | 0.53 | 0.52 |
+| Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 11 | 11 | 2.3 |
+| Strong colour, average over the film | 10% or more | 25% or less | 30% or more | 38% | 61% | 3% |
+| Dark to light over the film | 0.3 or more | 0.25 or more | 0.35 or more | 0.39 | 0.53 | 0.52 |
 
 All three are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 
