@@ -18,7 +18,7 @@ like a snack. Everything else in [the level](level.md) still holds: moving on fr
    cable dark", "server rack blue light". They are the texture this look is otherwise short of. When the product has no object at all, choose [plates](plates.md).
 5. **Small, exact type.** One neutral sans or one mono with a character of its own ([the skill](../.agents/skills/set-film-type/SKILL.md)), two sizes, medium weight, set on a grid you can feel. The big moment is one
    line across the whole frame. A phone still has to read it: [the smallest sizes](craft-motion.md#type).
-6. **One material that everything is made of.** Lamps, pixels, a line, a grid of cells. Words, pictures and numbers all turn into each other through it, and that is the film's rule
+6. **One small part that everything is made of,** drawn flat and never [a texture](level.md#art-or-flat-never-a-texture). Lamps, pixels, a line, a grid of cells. Words, pictures and numbers all turn into each other through it, and that is the film's rule
    ([chains](chains.md)).
 
 ## Parts

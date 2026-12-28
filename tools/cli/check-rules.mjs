@@ -65,6 +65,15 @@ export const codeFindings = (sources, briefText = '') => {
   return out;
 };
 
+/** A look that is a material: cloth, wood, stone. A cold film chose woven coverlets as its "old pictures" and drew its ground, its screens and its name as cloth. The line in brief.md is where
+ * that is decided, before anything is drawn. Only the paragraph that begins with "**Look:**" counts. */
+const MATERIAL = /\b(wov(?:en|e)|weav\w*|knit\w*|crochet\w*|embroider\w*|stitched|cloth|fabrics?|textiles?|wool\w*|yarn|quilt\w*|coverlets?|tapestr\w*|carpets?|lace|denim|velvet|linen|leather|wooden|wood ?grain|marbled?|granite|concrete|plaster|terrazzo|clay|moss|fur)\b/i;
+export const themeFindings = (briefText) => {
+  const look = /^\*\*Look:\*\*([\s\S]*?)(?=\n\s*\n|(?![\s\S]))/m.exec(String(briefText ?? '').replace(/\r\n/g, '\n'))?.[1] ?? '';
+  const hit = MATERIAL.exec(look);
+  return hit ? [f('error', `The look in brief.md is a material ("${hit[0]}"). A film is art or flat motion, and a texture belongs to one thing in it for a few seconds: docs/level.md, "Art or flat, never a texture".`)] : [];
+};
+
 /** What the starter film (templates/film) says and wears. A film that still shows any of it is not finished. */
 export const starterFindings = (sources) => {
   const out = [];

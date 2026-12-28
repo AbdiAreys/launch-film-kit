@@ -25,8 +25,8 @@ There is no other one ([what it means](../../docs/standard.md#enterprise-level-a
 **Look:** plates
 
 "plates": old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control (`docs/plates.md`). Start here for software, AI, robots and products for
-companies. "tech": black or white, one signal colour, the real screen or machine filmed close (`docs/tech.md`), when that is the best thing you have. "colour": many strong grounds, for things people eat, wear, play
-or give. Choose from the product.
+companies. "tech": black or white, one signal colour, the real screen or machine filmed close (`docs/tech.md`), when that is the best thing you have. "colour": flat motion on many strong, plain grounds with real things on them, the way Press is made: for things people eat, wear, play
+or give, and for anything that finds no plates of its own. Choose from the product. In all three the ground, the words and the screens are clean: a film is never made of a texture (`docs/level.md`, "Art or flat, never a texture").
 
 **Music:** dark techno
 

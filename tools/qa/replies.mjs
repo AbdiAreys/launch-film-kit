@@ -159,6 +159,8 @@ export const codesIn = (text) => {
 /** A film is explained by its picture when at least this share of its lines is done on screen, and it never leaves its product for longer than this. */
 export const DONE_SHARE = 0.6;
 export const AWAY_SECONDS = 6;
+/** A texture is an accent for this long in a whole film. Longer, and it is the theme (docs/level.md, "Art or flat, never a texture"). */
+export const TEXTURE_SECONDS = 6;
 
 /** What a reviewer saw do each line of a film, and the longest stretch without the product. `why` says what is wrong, or is ''. */
 export const shownIn = (x) => {
@@ -174,7 +176,21 @@ export const shownIn = (x) => {
   return {lines, said, away, why};
 };
 
-/** A reviewer's grades for films A and B. A film that is explained by its words and not by its picture is `not yet` on `product`, and never the better one beside a film that shows its product, whatever the reviewer thought of it. */
+/** How long the ground, the words or the product's screen look made of a material, counting a second once however many of them do. `why` says what is wrong, or is ''. */
+export const texturesIn = (x) => {
+  const list = (Array.isArray(x?.textures) ? x.textures : []).map((a) => ({from: parseTime(a?.from), to: parseTime(a?.to), what: String(a?.what ?? '').trim()}))
+    .filter((a) => a.from !== null && a.to !== null && a.to > a.from).sort((a, b) => a.from - b.from);
+  let seconds = 0;
+  let end = -1;
+  for (const a of list) {
+    seconds += Math.max(0, a.to - Math.max(a.from, end));
+    end = Math.max(end, a.to);
+  }
+  const what = [...new Set(list.map((a) => a.what).filter(Boolean))].slice(0, 4).join(', ');
+  return {list, seconds, why: seconds > TEXTURE_SECONDS ? `A texture is its theme for ${seconds.toFixed(0)} seconds${what ? ` (${what})` : ''}` : ''};
+};
+
+/** A reviewer's grades for films A and B. A film whose theme is a texture is `not yet` on `look`. A film that is explained by its words and not by its picture is `not yet` on `product`, and never the better one beside a film that shows its product, whatever the reviewer thought of it. */
 export const readGrades = (text) => {
   const parsed = jsonIn(text);
   const problems = [];
@@ -202,7 +218,12 @@ export const readGrades = (text) => {
     if (shown.why && ['great', 'good'].includes(grades.product.grade)) {
       grades.product = {...grades.product, grade: 'not yet', why: `${shown.why}. ${grades.product.why}`.trim(), lift: grades.product.lift || 'Let the picture do what each line says, or cut the line (docs/explain.md)'};
     }
-    return {shown, sells: String(x.sells ?? '').trim(), clearAt: parseTime(x.clear_at) ?? null, leaveAt: parseTime(x.leave_at) ?? null, keep: moment(x.keep), bigger: moment(x.bigger), grades};
+    if (!Array.isArray(x.textures)) problems.push(`film ${letter}: its textures were not listed`);
+    const textures = texturesIn(x);
+    if (textures.why && ['great', 'good'].includes(grades.look.grade)) {
+      grades.look = {...grades.look, grade: 'not yet', why: `${textures.why}. ${grades.look.why}`.trim(), lift: 'Choose art or flat motion for the look, and keep a texture for one thing at a time (docs/level.md)'};
+    }
+    return {shown, textures, sells: String(x.sells ?? '').trim(), clearAt: parseTime(x.clear_at) ?? null, leaveAt: parseTime(x.leave_at) ?? null, keep: moment(x.keep), bigger: moment(x.bigger), grades};
   };
   const codes = Object.fromEntries(['A', 'B'].map((l) => [l, (Array.isArray(parsed.codes?.[l]) ? parsed.codes[l] : []).map((c) => String(c).toUpperCase())]));
   const [A, B] = [film('A'), film('B')];

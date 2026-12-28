@@ -82,6 +82,20 @@ Taste is not being quiet. [The example](../films/press/README.md#frame-by-frame)
 - **Apart or together, never nearly.** Two things overlap because you meant it, or they have clear room. A full stop that brushes a ticket, or a pointer over the one digit that matters, is an accident.
 - **The pictures come from one world.** One light, one warmth, one distance. A warm hand beside a grey one is two photographs.
 
+## Art or flat, never a texture
+
+The look of a whole film is one of two things.
+
+- **Art.** Pictures that somebody drew, engraved, printed or painted, of things you can name: a moon, a ship, an engine ([plates](plates.md)). [Moons](../films/moons/README.md) is made this way.
+- **Flat motion.** Clean, plain grounds, type and shapes that move, and real things on them: photographs, the product's own screen, now and then a rendered thing. [Press](../films/press/README.md) is made this way, and it works for any product.
+
+**A texture is never the look.** Not the ground, not the words, not the product's screen, and not one material that everything is made of: no knitted, woven, wooden, stone, clay or leather film. The owner of our films about one that was woven from its first frame to its name, its screens too:
+"it should never be a textured main theme". An old coverlet, a carpet, lace or marbled paper is a texture as well, however beautiful. It is a pattern, and not a picture of anything.
+
+**A texture is an accent.** One thing at a time, for a few seconds, that really is made of it: the cut melon on the can, the chrome play button. Those are the ones that owner liked. It stands on a clean ground, or it is so close that it fills the frame, like the guitar in Press, and somebody can still name it.
+
+To test it, take the things away. If the ground, the words or the screens still have a surface you could stroke, in one section after another, the film has a texture for a theme: choose again, and do not tone it down.
+
 ## Fast and still clear
 
 - **Fast is many changes, not short words.** A line that matters stays 1.2 s or more, and one that answers something 1.5 s. The picture changes round it.

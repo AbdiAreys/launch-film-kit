@@ -10,12 +10,15 @@ Use only what is in this folder. Do not look for their source, a brief or any ot
 See each film once from start to end, as a stranger who has never heard of the product, and write down what it did to you before you think about how it was made: what it sells, at which second you knew, where you
 wanted to stop watching, what you remember.
 
-Then, for each film, before you open the standard, two lists. They are facts, not opinions.
+Then, for each film, before you open the standard, three lists. They are facts, not opinions.
 
 - **`lines`:** every line of words the film says, in order, except its name, its address and the words inside a product's own screen. Beside each one what you *saw* do it, while it was there or within
   three seconds after. "It is typed" does not do a line, and neither does a picture that only goes with the mood of it: a line about shipping is done when something ships. A request is done when it is carried
   out later in the film. When nothing did it, leave `done` empty.
 - **`away`:** every stretch of more than four seconds with no request to the product, none of its work and none of its result on screen. A stretch that is only a mood or a metaphor counts.
+- **`textures`:** every stretch in which the ground behind everything, the words, or the product's own screen look made of a material: cloth, thread, wood, stone, clay, leather, metal. Say which of the three and which material.
+  Plain colour, black, a photograph of a place and a picture of something (a moon, a ship, whatever it was printed on) are not a material. Neither is one real thing that you can name, on a clean ground or so close that it fills the frame: a guitar is a guitar. A sheet of cloth, carpet or bark with nothing to name in it is.
+  This list is counted afterwards. A short stretch is an accent and no fault, so do not mark `look` down for one.
 
 Now read the standard. A film that you understood only by reading it was explained by its words, not by its picture.
 
@@ -36,7 +39,7 @@ Be as hard as you would be on your own work, and as curious. Never mark somethin
 
 ```json
 {"told": "nothing", "better": "A, B or same", "why": "one thing on screen, with its second", "codes": {"A": ["ABC"], "B": ["ABC"]},
- "A": {"sells": "one sentence", "clear_at": 0.0, "leave_at": 0.0, "lines": [{"t": 0.0, "line": "the words", "done": "what you saw do it, or empty"}], "away": [{"from": 0.0, "to": 0.0, "what": ""}], "keep": {"t": 0.0, "what": ""}, "bigger": {"t": 0.0, "what": ""},
+ "A": {"sells": "one sentence", "clear_at": 0.0, "leave_at": 0.0, "lines": [{"t": 0.0, "line": "the words", "done": "what you saw do it, or empty"}], "away": [{"from": 0.0, "to": 0.0, "what": ""}], "textures": [{"from": 0.0, "to": 0.0, "what": "the ground: wood"}], "keep": {"t": 0.0, "what": ""}, "bigger": {"t": 0.0, "what": ""},
        "grades": {"idea": {"t": 0.0, "why": "", "grade": "great, good or not yet", "lift": ""}}},
  "B": {}}
 ```

@@ -124,7 +124,7 @@ and list those choices at the end. Spending money and publishing still need a ye
    unless it is the film's one rule.
 6. **A burst, then a rest, and the rest is alive:** something in the scene goes on. Nothing shakes, jitters or wobbles to fill the time, everything that moves has a cause you can see, and every thing is drawn whole
    ([finesse](../../../docs/level.md#finesse)). Before you show a cut, lay one frame of each shot side by side and go through [taste](../../../docs/level.md#taste).
-7. **The look belongs to the product.** `brief.md` names it: [plates](../../../docs/plates.md) unless the product asks for [tech](../../../docs/tech.md) or colour. In all three, many places,
+7. **The look belongs to the product.** `brief.md` names it: [plates](../../../docs/plates.md) unless the product asks for [tech](../../../docs/tech.md) or colour. It is [art or flat motion, never a texture](../../../docs/level.md#art-or-flat-never-a-texture): nothing knitted, woven, wooden or stone from the first frame to the last. In all three, many places,
    and one rule that holds them together from the first frame to the mark.
 
 **The words**

@@ -169,7 +169,7 @@ test('the lines a film is graded on are the ones in docs/standard.md, in the sam
 });
 
 const film = (grade, extra = {}) => ({
-  sells: 'A tool', lines: [{t: 1, line: 'Ship it.', done: 'the button is pressed'}], away: [], clear_at: '0:03', leave_at: null, keep: {t: 4, what: 'the arm'}, bigger: {t: 9, what: 'the flood'},
+  sells: 'A tool', lines: [{t: 1, line: 'Ship it.', done: 'the button is pressed'}], away: [], textures: [], clear_at: '0:03', leave_at: null, keep: {t: 4, what: 'the arm'}, bigger: {t: 9, what: 'the flood'},
   grades: Object.fromEntries(LINES.map((l) => [l, {grade, t: 1, why: 'seen', lift: 'more'}])), ...extra,
 });
 
@@ -195,6 +195,16 @@ test('readGrades says what is missing', () => {
   assert.ok(r.problems.includes('film B was not graded'));
   assert.ok(r.problems.includes('film A: no grade for look'));
   assert.deepEqual(readGrades('sorry').problems, ['the reply has no JSON']);
+});
+
+test('a film whose theme is a texture is not yet on look, and a texture as an accent is left alone', () => {
+  const read = (textures) => readGrades(JSON.stringify({better: 'A', A: film('good', {textures}), B: film('good')}));
+  assert.equal(read([{from: 3, to: 6, what: 'the ground: wood'}, {from: 20, to: 22, what: 'the ground: grass'}]).A.grades.look.grade, 'good');
+  const woven = read([{from: '0:02', to: '0:12', what: 'the screen: cloth'}, {from: 0, to: 10, what: 'the words: cloth'}]).A;
+  assert.equal(woven.grades.look.grade, 'not yet');
+  assert.match(woven.grades.look.why, /^A texture is its theme for 12 seconds \(the words: cloth, the screen: cloth\)/);
+  assert.equal(woven.grades.native.grade, 'good', 'and nothing else changes');
+  assert.ok(read(undefined).problems.includes('film A: its textures were not listed'));
 });
 
 test('a film whose lines are only said, or that leaves its product, is not yet on product whatever its grade', () => {

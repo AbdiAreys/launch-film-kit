@@ -5,8 +5,8 @@ Old pictures of one kind, round one shape that keeps its place, taken apart by t
 **Open two pictures before you design anything:** [Moons](media/moons.jpg), the example for the design ([frame by frame](../films/moons/README.md)), and [Press](media/press.jpg), the example for the movement. The owner of our films
 liked the direction of the first "much more" than nearly every other film we made for them, and the second is what they want the kit to make again and again.
 
-It is for software, AI, developer tools, robots and products for companies: things with nothing to photograph. A plate is a picture somebody engraved, printed, painted or wove long ago. Its line, its ink and its paper are real, so nothing has to be imitated, and it looks
-neither like stock nor generated. For things people eat, wear, play or give, choose `colour` ([worlds](worlds.md)). When the real screen or the real machine is the best thing you have, choose [`tech`](tech.md).
+It is for software, AI, developer tools, robots and products for companies: things with nothing to photograph. A plate is a picture of something, that somebody engraved, printed or painted long ago. Its line and its ink are real, so nothing has to be imitated, and it looks
+neither like stock nor generated. For things people eat, wear, play or give, choose `colour`: flat motion with real things on it, the way Press is made ([worlds](worlds.md)). Choose it too when you find no plates that do what the product does. When the real screen or the real machine is the best thing you have, choose [`tech`](tech.md).
 
 ## What stays, and what has to be yours
 
@@ -35,7 +35,7 @@ Commons is often too busy for a moment. Run it again, or open a category of the 
 
 | The product is about | Ask for | A shape that could stay | What it could do |
 | --- | --- | --- | --- |
-| Order, builds, dependencies | Gear trains, weaving drafts, exploded engines, railway diagrams | A thread, a coupling | Weaves, couples, comes apart |
+| Order, builds, dependencies | Gear trains, exploded engines, railway diagrams, drawings of bridges and cranes | A coupling, a rail, a hook | Couples, switches, lifts, comes apart |
 | Routes, requests, logistics | Canal and river maps, currents, harbour charts, sewing patterns | A channel, a gate | Fills, forks, lets through |
 | Search, sorting, data | Shell, moth and seed plates, colour charts, printers' type sheets | A pin, a drawer, one empty place in the grid | Sorts itself, lifts one out |
 | Watching, alarms | Seismograph rolls, barometer plates, semaphore and lighthouse drawings | A needle, an arm, a beam | Swings, signals, sweeps |
@@ -43,7 +43,8 @@ Commons is often too busy for a moment. Run it again, or open a category of the 
 | Access, secrets | Lock and key plates, seals, cipher wheels | A keyhole, a bolt | Turns, slides, opens |
 
 - **Five to nine plates of one kind,** from a few hands or one book. A botanical print between two star maps is a mistake.
-- **Take the strong ones.** Colour, a bold shape, a texture you can feel. A page of fine grey lines is a texture for the ground, not a picture.
+- **Take the strong ones.** Colour, a bold shape, and a subject you can name from across the room. A page of fine grey lines is not a picture.
+- **A plate shows something.** Cloth, a carpet, lace, marbled paper or a sheet of ornament is a pattern, and it turns the whole film into [a texture](level.md#art-or-flat-never-a-texture). So does a control or a screen that is cut out of the plate's own material: the control is drawn flat and clean, and that is why it stands out.
 - **Drawn faces** (a sun with a face, a wind blowing) are allowed when the work is older than photography. Portraits of people are not: nobody speaks for the product who did not agree to.
 - **Crop inside the paper's edge.** White margins, stamps, captions and library marks stay out of frame, also while the plate turns. Look at the corners of every plate at full size.
 - **Turn it whole and size it whole.** Never bend, stretch or warp it. And no room, desk or hand from an image model between them: that is where the owner of our films stopped watching.

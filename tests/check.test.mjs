@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -302,4 +302,12 @@ test('imitated materials: allowed print treatments, Print, comments and other pa
   assert.deepEqual(effectFindings({'films/x/shots/Ok.tsx': ok}), []);
   assert.deepEqual(effectFindings({}), []);
   assert.deepEqual(effectFindings({'a.tsx': `import {halftoneLinearGradient, linearGradientTint, gridlines} from '@remotion/effects';`}), []);
+});
+
+test('a look that is a material stops the film, and art or flat motion does not', () => {
+  assert.deepEqual(levels(themeFindings('**Look:** plates. One kind of old picture: American coverlets, woven in two dyes\n\nMore.')), ['error']);
+  assert.deepEqual(levels(themeFindings('**Look:** plates.\nThe ground is dark wood grain')), ['error']);
+  assert.deepEqual(themeFindings('**Look:** plates. Engravings of engines, and one thread that stays\n\nThe can stands on a gingham cloth for two seconds.'), []);
+  assert.deepEqual(themeFindings(''), []);
+  for (const file of ['templates/film', 'films/press', 'films/moons', 'films/hourfold', 'films/dot']) assert.deepEqual(themeFindings(fs.readFileSync(path.join(ROOT, file, 'brief.md'), 'utf8')), [], file);
 });

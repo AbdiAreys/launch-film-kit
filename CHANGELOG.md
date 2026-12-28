@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Art or flat, never a texture](docs/level.md#art-or-flat-never-a-texture). The first film made cold from this kit was woven cloth from its first frame to its name, its screens too, because the page about plates offered weaving and the standard asked for "one material". Its owner: "it should never be a textured main theme". The pages
+  no longer say so. `npm run check` stops a `**Look:**` in `brief.md` that is a material, and a reviewer in `npm run qa` lists every stretch in which the ground, the words or the product's screen look made of one: more than six seconds is `not yet` for `look`, whatever they thought of it.
+- `**Look:** colour` is described as what it is, flat motion with real things on it, and is open to every product, software too.
 - [On a cloud machine](docs/cloud.md): `bash tools/cloud/setup.sh` makes an empty Linux machine ready. The tools go through a proxy where there is one, draw with an installed Chrome when Remotion's cannot be downloaded, and
   `npm run doctor` says when the network keeps fonts and pictures out.
 - [Go out on the climax](docs/level.md#go-out-on-the-climax). In the last quarter of a film everything it took apart comes together, whole, is taken away for a moment, and then comes its largest picture and fullest sound, with the name in it. The owner called one end of Moons "very anti climatic", because it shrank back to a
