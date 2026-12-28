@@ -21,7 +21,7 @@ attached, so measure, let `npm run listen` tell you what it hears, and get a mod
    fails a film whose music starts after 0.7 s and warns on a cue that taps a run of events a few frames apart.
 5. `npm run sound -- <film>` makes, places, mixes and measures it all.
 6. `npm run arc -- <film>` draws the loudness over time against the picture and lists what is flat, missing or cut off. Compare with `--ref` and your best reference.
-7. **Listen.** `npm run listen -- <film>` says in words what the mix sounds like, without a key: which music, which mood, which instruments, and what is out of place beside professional launch films. If the words are not the ones you would have used, it is the wrong music. With a key, `npm run watch -- out/<film>/demo.mp4 "Only the sound: what feels early, late, doubled, harsh, cheap or empty? Give film times."` Then check each claim on
+7. **Listen.** `npm run listen -- <film>` says in words what the mix sounds like, without a key: which music, which mood, which instruments, and what is out of place beside professional launch films. If the words are not the ones you would have used, it is the wrong music, and the words "playful", "corporate" and "music box" mean start again. `npm run qa` grades nothing before this was done for the mix as it is. With a key, `npm run watch -- out/<film>/demo.mp4 "Only the sound: what feels early, late, doubled, harsh, cheap or empty? Give film times."` Then check each claim on
    the measurements.
 8. After any change to the picture, run it all again.
 9. **Music the owner likes stays.** Never rewrite it along with something else. If the picture outgrows it, reuse its bars, or ask first.

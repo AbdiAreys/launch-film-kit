@@ -7,6 +7,7 @@ import {ROOT, capture, cli, die, loadTiming, pickFilm, readJson, rel, renderFor}
 import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
 import {SHIPPED, proof, sourceOf} from '../qa/gate.mjs';
 import {chainFindings, explainFindings, foundFindings, inkFindings} from './check-rules.mjs';
+import {hearing} from './listen.mjs';
 import {lookedFindings, lookedFor} from './looked.mjs';
 import {inksOf} from './scan.mjs';
 import {stripeWords, stripes} from '../audit/stripes.mjs';
@@ -127,6 +128,9 @@ if (o.early) {
   const unseen = SHIPPED.includes(film) || film.startsWith('zz-') || proof(film).ok ? [] : [...lookedFindings(lookedFor(film)), ...inkFindings(inksOf(film)), ...(bars ? [{msg: bars}] : [])];
   if (unseen.length) die(`Nobody grades a film yet that came out of somebody's head. Look first, and then change what you find is ordinary:\n${unseen.map((f) => `  ${f.msg}`).join('\n')}`);
 }
+
+const unheard = SHIPPED.includes(film) || film.startsWith('zz-') ? [] : hearing(film);
+if (unheard.length) die(`The sound comes first:\n${unheard.map((f) => `  ${f.msg}`).join('\n')}`);
 
 const engineName = !o.engine || o.engine === 'agent' ? 'agent' : normalizeEngineName(o.engine);
 const models = (o.model ?? (engineName === 'antigravity' ? 'gemini-4-neon-medium,gemini-helium-medium' : DEFAULT_MODELS[engineName] ?? 'agent')).split(',');

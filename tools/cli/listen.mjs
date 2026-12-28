@@ -17,6 +17,7 @@ It holds the kind of music against "**Music:**" in the film's brief.md.
 
 It needs uv and no key. The first time it fetches about 1.2 GB of models, and after that it takes half a minute.
 It hears what a sound is like, and not whether it is good: that stays with the owner.
+npm run qa grades no film whose sound nobody has listened to since it was made.
 `;
 
 /** What stock music and toy films sound like. An owner called two such scores too jolly, and the models heard them as "playful children's piano music" (docs/craft-sound.md, "Which music"). */
@@ -35,9 +36,28 @@ export const heardFindings = (described, critique, brief = '') => {
   return out;
 };
 
-const ear = (args) => {
+const mixOf = (film, root = ROOT) => ['mix.flac', 'mix.wav', 'mix.m4a'].map((n) => path.join(root, 'public', film, 'audio', n)).find((p) => fs.existsSync(p));
+const briefOf = (film, root = ROOT) => {
+  const file = path.join(root, 'films', film, 'brief.md');
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+};
+
+/** Whether somebody has listened to the mix as it is now, and what spoke against it: what npm run qa asks before anybody grades a film. A film without a mix has nothing to listen to yet. */
+export const hearing = (film, root = ROOT) => {
+  const mix = mixOf(film, root);
+  if (!mix) return [];
+  const [said, judged] = ['heard.json', 'heard-beside.json'].map((n) => path.join(root, 'out', film, 'sound', n));
+  if (!fs.existsSync(said) || fs.statSync(said).mtimeMs < fs.statSync(mix).mtimeMs) return [{msg: `Nobody has listened to the sound as it is now. You cannot hear it, and this can: npm run listen -- ${film}`}];
+  const d = readJson(said);
+  return d.failed ? [] : heardFindings(d, fs.existsSync(judged) ? readJson(judged) : null, briefOf(film, root)).map((msg) => ({msg}));
+};
+
+const ear = (args, failed) => {
   const r = spawnSync(which('uvx') ?? 'uvx', ['--quiet', '--torch-backend', 'cpu', '--from', `earshot[listen] @ ${EARSHOT}`, 'earshot', ...args], {cwd: ROOT, encoding: 'utf8', windowsHide: true, env: {...process.env, PYTHONIOENCODING: 'utf8', HF_HUB_DISABLE_TELEMETRY: '1'}, maxBuffer: 1 << 26});
-  if (r.status !== 0) die(`The listening models did not run: ${(r.stderr || r.error?.message || '').trim().split('\n').slice(-3).join(' ')}`);
+  if (r.status === 0) return;
+  const why = (r.stderr || r.error?.message || '').trim().split('\n').slice(-3).join(' ');
+  fs.writeFileSync(failed, `${JSON.stringify({failed: why}, null, 1)}\n`); // a machine that cannot fetch the models may still have its film graded
+  die(`The listening models did not run: ${why}`);
 };
 
 const main = () => {
@@ -45,15 +65,15 @@ const main = () => {
   if (positionals.length !== 1) die('Name one film or one file: npm run listen -- press');
   const [arg] = positionals;
   const film = filmIds().includes(arg) ? arg : null;
-  const file = film ? ['mix.flac', 'mix.wav', 'mix.m4a'].map((n) => path.join(ROOT, 'public', film, 'audio', n)).find((p) => fs.existsSync(p)) : path.resolve(arg);
+  const file = film ? mixOf(film) : path.resolve(arg);
   if (!file || !fs.existsSync(file)) die(film ? `No mix for ${film} yet: npm run sound -- ${film}` : `There is no film or file named "${arg}".`);
   if (!which('uvx')) die('uv is not installed, so nothing can listen. Install: https://docs.astral.sh/uv/');
   const dir = path.join(ROOT, 'out', film ?? path.basename(file, path.extname(file)), 'sound');
   fs.mkdirSync(dir, {recursive: true});
   const [said, judged] = ['heard.json', 'heard-beside.json'].map((n) => path.join(dir, n));
   console.log(`Listening to ${rel(file)}. The first time this fetches about 1.2 GB.`);
-  ear(['describe', file, '--out', said]);
-  ear(['critique', file, '--out', judged]);
+  ear(['describe', file, '--out', said], said);
+  ear(['critique', file, '--out', judged], said);
   const d = readJson(said);
   const c = readJson(judged);
   const line = (name, kind, n = 3) => console.log(`  ${name.padEnd(12)}${heard(d, kind).slice(0, n).map((t) => `${t.term} (${t.z.toFixed(1)})`).join(', ') || 'nothing stands out'}`);
@@ -65,8 +85,7 @@ const main = () => {
   line('mix', 'production', 2);
   console.log(`  ${'things'.padEnd(12)}${(d.audioset ?? []).filter((t) => t.p >= 0.15).slice(0, 6).map((t) => `${t.label} ${Math.round(t.p * 100)}%`).join(', ')}`);
   console.log(`\nBeside ${c.profile_n} professional launch films: ${c.in_range} of ${c.scored} measurements are where theirs are.`);
-  const brief = film ? path.join(ROOT, 'films', film, 'brief.md') : '';
-  const found = heardFindings(d, c, brief && fs.existsSync(brief) ? fs.readFileSync(brief, 'utf8') : '');
+  const found = heardFindings(d, c, film ? briefOf(film) : '');
   for (const f of found) console.log(`  ! ${f}`);
   for (const a of (c.actions ?? []).filter((x) => x.weight !== 'critical' && x.weight !== 'major')) console.log(`  . ${a.action}`);
   console.log(found.length ? `\n${found.length} to change.` : '\nNothing speaks against it. Whether it is good, somebody with ears has to say.');
