@@ -199,7 +199,12 @@ if (cmd === 'search') {
   needUv();
   const film = filmForAssets(args[0]);
   const dir = path.join(ROOT, 'public', film, 'photos');
-  const files = (fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => path.join(dir, f));
+  const all = (fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
+  // the starter film's pictures are not this film's, and their colours would get into it
+  const starter = fs.readdirSync(path.join(ROOT, 'assets', 'photos', 'starter'));
+  const yours = all.filter((f) => !starter.includes(f));
+  const files = (yours.length ? yours : all).map((f) => path.join(dir, f));
+  if (yours.length && yours.length < all.length) console.log(`Left out, because they belong to the starter film: ${all.filter((f) => starter.includes(f)).join(', ')}. Delete them when nothing shows them any more.`);
   if (!files.length) die(`public/${film}/photos/ is empty. The colours come out of the pictures, so the pictures come first (docs/taste.md).`);
   const out = path.join(ROOT, 'out', film, 'inks.jpg');
   fs.mkdirSync(path.dirname(out), {recursive: true});

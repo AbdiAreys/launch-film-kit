@@ -2,7 +2,7 @@
 // Events from timing.ts, then the music, the foley, the mix, the master, and a check of every cue against the picture.
 // It never spends money: generated music and effects are made by compose.mjs and sfx.mjs, which ask first.
 import {spawnSync} from 'node:child_process';
-import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {join, relative, resolve} from 'node:path';
 import {flags} from './eleven.mjs';
 import {REPO, die, loadFilm, paths, rel} from './film.mjs';
@@ -68,10 +68,12 @@ if (a.take != null && score !== 'elevenlabs') die('--take only goes with --score
 const foley = a.foley ?? (['own', 'samples'].includes(score) ? 'models' : 'takes');
 if (!['takes', 'models'].includes(foley)) die(`--foley ${foley}: use takes or models`);
 need(sound('cues.json'), 'It says which sound plays on which event; the format is at the top of tools/sound/mix.py.');
-need(sound('foley.json'), 'It lists the sounds to model; the format is at the top of tools/sound/foley.py.');
+const own = score === 'own' && !existsSync(sound('foley.json')); // make.py plays every sound, so nothing has to be modelled
+if (!own) need(sound('foley.json'), 'It lists the sounds to model; the format is at the top of tools/sound/foley.py.');
 
 run('Events', process.execPath, ['tools/sound/events.mjs', id]);
 
+mkdirSync(p.work, {recursive: true});
 let bed = join(p.work, 'bed.wav');
 if (score === 'own') {
   need(sound('make.py'), 'It plays the whole sound of the film. films/moons/sound/make.py is one.');
@@ -96,7 +98,9 @@ if (score === 'own') {
 
 const folder = join(p.work, 'foley');
 const picks = foley === 'takes' && existsSync(sound('sfx.json')) ? ['--takes', rel(join(p.takes, 'sfx')), '--picks', rel(sound('sfx.json'))] : [];
-py('Foley', 'foley.py', [rel(sound('foley.json')), rel(folder), ...picks]);
+const models = own ? join(p.work, 'foley.json') : sound('foley.json');
+if (own) writeFileSync(models, '{"seed": 1, "sounds": {}}\n');
+py('Foley', 'foley.py', [rel(models), rel(folder), ...picks]);
 
 // 3 means the mix is made but a cue is late, buried or missing
 const status = py('Mix', 'mix.py', [id, '--bed', rel(bed)], [0, 3]);
