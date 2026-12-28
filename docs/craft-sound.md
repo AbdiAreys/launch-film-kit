@@ -33,7 +33,7 @@ like a cheerful tune nobody asked for.
   the biggest moment, the biggest hit on the name.
 - **Two films must not sound the same.** Change the key, the metal, the words and the shape.
 
-**Playful music** (marimba, plucked strings, ukulele, whistling, bells, claps on two and four, a major key) is for a film whose owner asks for it, or whose world is a toy or a treat, as in `films/press`. Then
+**Playful music** (marimba, plucked strings, ukulele, whistling, bells, claps on two and four, a major key) is for a film whose owner asks for it, as in `films/press`. Then
 the brief says `**Music:** playful`.
 
 ## Plan the arc

@@ -1,6 +1,6 @@
 # Launch Film Kit
 
-Make a product launch film on one computer: motion design in Remotion, real photographs, the real product on screen, a
+Make a launch film for software on one computer (an app, an AI agent, a developer tool, a platform; never a thing you can hold): motion design in Remotion, real photographs, the real product on screen, a
 score and foley locked to the picture. This file is the map; the skills hold the method.
 
 **Every film is made at [enterprise level](docs/standard.md#enterprise-level-always), whether or not anybody asks for it: what a company would pay a studio for.** Good enough is not finished. A film is finished when `npm run qa -- <film>` says `READY TO SHOW`, or when its owner says so. Until then it is a cut, and you

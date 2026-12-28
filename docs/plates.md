@@ -5,8 +5,8 @@ Old pictures of one kind, round one shape that keeps its place, taken apart by t
 **Open two pictures before you design anything:** [Moons](media/moons.jpg), the example for the design ([frame by frame](../films/moons/README.md)), and [Press](media/press.jpg), the example for the movement. The owner of our films
 liked the direction of the first "much more" than nearly every other film we made for them, and the second is what they want the kit to make again and again.
 
-It is for software, AI, developer tools, robots and products for companies: things with nothing to photograph. A plate is a picture of something, that somebody engraved, printed or painted long ago. Its line and its ink are real, so nothing has to be imitated, and it looks
-neither like stock nor generated. [Where taste comes from](taste.md) has the five steps that lead to a film in this look; this page says what it is. For things people eat, wear, play or give, choose `colour`: flat motion with real things on it, the way Press is made ([worlds](worlds.md)). When no plate seems to do what the product does, ask for another instrument before you choose another look. When the real screen or the real machine is the best thing you have, choose [`tech`](tech.md).
+It is for software, and software has nothing to photograph. A plate is a picture of something, that somebody engraved, printed or painted long ago. Its line and its ink are real, so nothing has to be imitated, and it looks
+neither like stock nor generated. [Where taste comes from](taste.md) has the five steps that lead to a film in this look; this page says what it is. When the people who use the product make things worth seeing, `colour` can show those: flat motion with real things on it, the way Press is made ([worlds](worlds.md)). When no plate seems to do what the product does, ask for another instrument before you choose another look. When the real screen is the best thing you have, choose [`tech`](tech.md).
 
 ## What stays, and what has to be yours
 
@@ -39,7 +39,7 @@ Commons is often too busy for a moment, and then it finds nothing at all. Wait a
 | Routes, requests, logistics | Canal and river maps, currents, harbour charts, sewing patterns | A channel, a gate | Fills, forks, lets through |
 | Search, sorting, data | Shell, moth and seed plates, colour charts, printers' type sheets | A pin, a drawer, one empty place in the grid | Sorts itself, lifts one out |
 | Watching, alarms | Seismograph rolls, barometer plates, semaphore and lighthouse drawings | A needle, an arm, a beam | Swings, signals, sweeps |
-| Robots, hardware | Patent drawings, joints and clockwork, ship sections, anatomy of a hand | A joint, a hinge | Bends, grips, learns |
+| Agents that do a job for you | Hands at work in old manuals, automata, puppets and stage machinery, dance steps drawn on a floor | A thread, a hand, a step | Follows, repeats, asks |
 | Access, secrets | Lock and key plates, seals, cipher wheels | A keyhole, a bolt | Turns, slides, opens |
 
 - **Five to nine plates of one kind,** from a few hands or one book. A botanical print between two star maps is a mistake.

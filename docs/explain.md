@@ -15,7 +15,7 @@ Write them in `brief.md`. No picture, no transition and no metaphor yet.
 3. **What does the product do with that, that can be seen?** The work itself, step by step. Not a benefit.
 4. **What do they have afterwards?** A thing you can point at.
 
-If line 3 cannot be seen, the film is not ready to be designed. Find the moment when something on the screen, in the machine or on the desk changes because of the product.
+If line 3 cannot be seen, the film is not ready to be designed. Find the moment when something on the screen or on the desk changes because of the product.
 
 ## 2. Every line is done while it is said
 
@@ -25,7 +25,7 @@ Then the table in `brief.md`: each line of words, and beside it what happens in 
 | --- | --- | --- |
 | "Make it tall." | The letters grow until they touch the top | The words arrive nicely |
 | "Your agent draws every shot." | A drawing is there, and it fills up and is the real shot | A list of file names |
-| "Robot arms you teach by hand." | A hand moves the arm, it lets go, and the arm does it again | An arm that is moving |
+| "Show it once and it does the rest." | A pointer does the job on one row, lets go, and the next forty rows do it by themselves | A list that fills up |
 | "Every deploy, on time." | One deploy leaves, passes its tests and is live, with the clock beside it | Trains going by |
 
 Cover the left column and give the right one to a fresh agent. It must be able to say what the product does. A line that nothing does is cut, or its picture is changed.

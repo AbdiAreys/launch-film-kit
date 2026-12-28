@@ -1,6 +1,6 @@
 ---
 name: make-launch-film
-description: Make a faceless product launch film of 20 to 75 seconds, from a pitch to a native 4K60 master with music and picture-synced sound. Use when someone asks for a launch video, launch film, product film, trailer, teaser or announcement video for a product, or wants an existing one re-cut. Don't use for talking heads, founder videos, presenter ads, slideshows or AI-generated video.
+description: Make a faceless launch film of 10 to 75 seconds for software (an app, an AI agent, a developer tool, a platform), from a pitch to a native 4K60 master with music and picture-synced sound. Use when someone asks for a launch video, launch film, product film, trailer, teaser or announcement video for software, or wants an existing one re-cut. Don't use for physical products, talking heads, founder videos, presenter ads, slideshows or AI-generated video.
 ---
 
 # Make a launch film

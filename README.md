@@ -10,7 +10,7 @@
   <a href="CREDITS.md">Credits</a>
 </p>
 
-**Launch Film Kit** gives a coding agent everything it needs to make a launch film for your product: motion design, real photographs, your real interface, type with a reason, a score and sound effects on the frame, and tools that tell it when something looks wrong. It runs on your own computer. You get the film **and everything it is made of, to change**.
+**Launch Film Kit** gives a coding agent everything it needs to make a launch film for your software: motion design, real photographs, your real interface, type with a reason, a score and sound effects on the frame, and tools that tell it when something looks wrong. It runs on your own computer. You get the film **and everything it is made of, to change**.
 
 The film above is about this kit, and the kit made it, music included. The soda, the font, the climbing app and the guitar do not exist.
 
@@ -26,9 +26,9 @@ The film above is about this kit, and the kit made it, music included. The soda,
 
 | | For | What it is |
 | --- | --- | --- |
-| **[Plates](docs/plates.md)**, where a new film starts | Software, AI, developer tools, robots, products for companies | Old pictures of one kind, round one shape that never leaves its place, taken apart by your product's own control |
-| **[Tech](docs/tech.md)** | A real screen or machine worth filming close | Near-black or near-white, one signal colour that means something, words and photographs made of lamps |
-| **Colour**, the film above | Things people eat, wear, play or give | A strong ground for every thing in the film |
+| **[Plates](docs/plates.md)**, where a new film starts | Apps, AI agents, developer tools, platforms: anything with nothing to photograph | Old pictures of one kind, round one shape that never leaves its place, taken apart by your product's own control |
+| **[Tech](docs/tech.md)** | A real screen that people already know, worth filming close | Near-black or near-white, one signal colour that means something, words and photographs made of lamps |
+| **Colour**, the film above | Software whose users make things you can see: a menu, a cover, a map, a poster | One large real thing at a time on a strong, plain ground |
 
 [![Twelve frames of Moons: a red sun in an old painting, a pointer boxing a red moon as my app, Need a launch film on a strip with a play button, a white camellia with a red heart, a paper wheel of 1540 with the clock of the film in the middle, couples dancing on a disc of 1893, a song written as a circle, a song written as a heart, a second moon in pink, and the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4)
 

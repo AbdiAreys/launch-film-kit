@@ -24,9 +24,9 @@ There is no other one ([what it means](../../docs/standard.md#enterprise-level-a
 
 **Look:** plates
 
-"plates": old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control (`docs/plates.md`). Start here for software, AI, robots and products for
-companies. "tech": black or white, one signal colour, the real screen or machine filmed close (`docs/tech.md`), when that is the best thing you have. "colour": flat motion, one large real thing at a time on a strong, plain ground, the way Press is made: for things people eat, wear, play
-or give, or when the owner asks for it. Choose from the product. In all three the ground, the words and the screens are clean: a film is never made of a texture (`docs/level.md`, "Art or flat, never a texture").
+"plates": old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control (`docs/plates.md`). Start here.
+"tech": black or white, one signal colour, the real screen filmed close (`docs/tech.md`), when that is the best thing you have. "colour": flat motion, one large real thing at a time on a strong, plain ground, the way Press is made: when the people who use the product
+make things worth seeing, or when the owner asks for it. Choose from the product. In all three the ground, the words and the screens are clean: a film is never made of a texture (`docs/level.md`, "Art or flat, never a texture").
 
 **Brand colours:** none given
 
@@ -35,7 +35,7 @@ Hex, and only what the owner or the product's own site says. Every other colour 
 **Music:** dark techno
 
 Ask the owner what they would play under it, and write that here. Left alone it is slow, heavy, hypnotic techno with a woman's voice so blurred that the words are barely there (`docs/craft-sound.md`, "Which music").
-"playful" only when the owner asks for it, or the product is a toy or a treat.
+"playful" only when the owner asks for it.
 
 **Screens:** rebuilt in code
 

@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The kit is for software, and only for software: apps, AI agents, developer tools, platforms. The pages no longer send an agent to a look for food, toys or machines.
+
 ### Added
 
 - A test of the design alone. Two new reviewers get twelve still frames of a film beside twelve of Moons, without names, movement or sound, and mark what nobody chose: words on bars, a cut-out with a line beside it, one heavy sans in every shot. When both call it average, the look is `not yet`. A film of coloured bars had come out `READY TO SHOW` because its look

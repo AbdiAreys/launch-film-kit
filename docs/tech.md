@@ -1,6 +1,6 @@
 # Tech: a film that looks like the product was built by people who know what they are doing
 
-`**Look:** tech` in `brief.md` chooses it. A new film starts from [plates](plates.md). Take this look instead when the best thing you have is the real screen or the real machine, and the owner wants to see it: hardware worth filming close, an interface
+`**Look:** tech` in `brief.md` chooses it. A new film starts from [plates](plates.md). Take this look instead when the best thing you have is the real screen, and the owner wants to see it: an interface
 people already know. It [moves like Press](plates.md#move-it-like-press) too.
 
 We measured twelve launches of this kind. In the middle one, strong colour fills **3%** of the picture. Bright grounds are the quickest way to make a serious product look
