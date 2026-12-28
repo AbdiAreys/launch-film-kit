@@ -99,6 +99,17 @@ The balance is read before and after. If it did not move, nothing was made, and 
 - A model sometimes sings where you asked for no voice. `node tools/sound/stems.mjs <id> 2` splits take 2 into stems and `node tools/sound/stt.mjs
   <vocal stem>` must find no words. Both spend credits, and only with `--yes`.
 
+### An effect that nobody recorded, without a key
+
+[earshot](https://github.com/Leonxlnx/earshot) makes a sound from plain words on your processor. What it makes is yours to use anywhere. It is not part of the kit: `uvx` fetches this one version when you call it, the first time in about a minute.
+
+```bash
+uvx --from git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05 earshot make "a paper sheet slides on a wooden table" --n 3 -o out/<id>/sound/takes/sfx/slide.wav
+```
+
+It says which design it took, where the hit is, and what it did not understand. Name the takes in `sfx.json`, `{"sounds": {"slide": {"pick": [1, 2, 3]}}}`, and `npm run sound -- <id> --foley takes` puts them on their frames like any other. Ask for the film's own material, for three takes of anything that plays more than once, and keep to
+[one family](../.agents/skills/score-launch-film/SKILL.md). A set of ready-made whooshes and hits is what every film has.
+
 ### 3. Cut it to the film
 
 `conform.json` maps film bars to track bars: `["2-10", 2]` lays the track's bars 2 to 10 under the film's, `["11:1-11:2",

@@ -373,7 +373,7 @@ def from_takes(name, want, takes, at=None):
     whole and its first sound is what lands on the picture: speech, a servo, a ball that rolls for a second."""
     got = []
     for t in want:
-        f = next((p for p in sorted(Path(takes).glob(f'{name}-{t}.*')) if p.suffix in ('.wav', '.mp3', '.flac')), None)
+        f = next((p for p in sorted(Path(takes).glob(f'{name}[-_]{t}.*')) if p.suffix in ('.wav', '.mp3', '.flac')), None)
         if f is None:
             return None, t
         x = decode(f, 1).reshape(-1)
@@ -387,7 +387,7 @@ def main():
     ap = argparse.ArgumentParser(description='Model a foley set from a JSON list (the format is at the top of this file)')
     ap.add_argument('list')
     ap.add_argument('out')
-    ap.add_argument('--takes', help='a folder of generated takes, named <sound>-<take>.wav')
+    ap.add_argument('--takes', help='a folder of generated takes, named <sound>-<take>.wav or <sound>_<take>.wav')
     ap.add_argument('--picks', help="the sfx.json whose 'pick' names the takes to use")
     ap.add_argument('--only', help='render only sounds matching this (a name with * for the rest)')
     a = ap.parse_args()
