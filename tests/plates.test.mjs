@@ -97,3 +97,13 @@ test('photos: a part of a picture keeps the credit of the whole, and a part that
     fs.rmSync(raw, {recursive: true, force: true});
   }
 });
+
+test('plates: what nobody wants to look at is left out, and what only sounds like it stays', {skip: !which('uv') && 'needs uv'}, () => {
+  const out = ['Muscles of the neck, tongue and jaws. Colour mezzotint', 'Surgical instruments for the ear', 'Anatomical fugitive sheet', 'The wound of a soldier', 'Adolf Hitler at the parliament', 'A slave market'];
+  const stay = ['Ear trumpet, tortoiseshell', 'The Tower of Babel', 'Study of a hand pointing', 'Skulls', 'Executive desk', 'Mussels, still life', 'Slavic costume', 'Court lady singing'];
+  const code = `import json, sys\nsys.path.insert(0, 'tools/photos')\nfrom plates import UNWANTED\nprint(json.dumps([bool(UNWANTED.search(t)) for t in json.loads(sys.argv[1])]))`;
+  const r = spawnSync('uv', ['run', '--quiet', '--with', 'pillow', '--with', 'numpy', '--with', 'opencv-python-headless', 'python', '-c', code, JSON.stringify([...out, ...stay])], {cwd: ROOT, encoding: 'utf8'});
+  assert.equal(r.status, 0, r.stderr);
+  const gone = JSON.parse(r.stdout);
+  for (const [i, t] of [...out, ...stay].entries()) assert.equal(gone[i], out.includes(t) || t === 'Skulls', t);
+});

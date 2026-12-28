@@ -33,6 +33,7 @@ npm run photos -- sheet signals                            # open the picture th
 ```
 
 Search for **three different kinds** of picture, not one. Open every sheet. Take the kind that you would hang on a wall, not the one that fits the argument best, and `get` five to nine from it. If nothing on the sheets stops you, the search was wrong and not the method: ask for another instrument.
+**Something people want to look at.** Invention, craft, light, distance, play, wealth, a thing that opens. Never the inside of a body, an illness, a wound or a dead animal, however well it is engraved and however well it fits the word: for a translator that listens, an ear trumpet and not an ear cut open. The search leaves out what it can tell by its title.
 For a film in the colour look, look at photographs of what the product's users make in the same way (`search`).
 
 **Where to look.** The strongest pictures in the films we studied came from inside the business: the smallest real part of the product, made huge; its mark, with one limb of it doing the product's job; the thing its customer has in their hands, or what did the job before it. The weakest came from a general idea of the subject: a chrome robot for AI, padlocks for safety, a galaxy for scale.

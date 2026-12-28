@@ -31,6 +31,11 @@ COMMONS = "https://commons.wikimedia.org/w/api.php?"
 CLEVELAND = "https://openaccess-api.clevelandart.org/api/artworks/?"
 MET = "https://collectionapi.metmuseum.org/public/collection/v1"
 CHICAGO = "https://api.artic.edu/api/v1/artworks/search?"
+MATCHES = 8  # Chicago fills its answer up with its famous works, whatever was asked for: those score about 5, and what has the words in it 13 and more
+# The inside of a body, illness, death and crimes. Medical books are full of strong plates of it, and nobody wants one in a film about software (docs/taste.md).
+UNWANTED = re.compile(r"""\b(anatom|dissect|autops|cadaver|corpse|surgical|surgery|surgeon|amputat|tumou?r|ulcer|lesion|disease|diagnos|patholog|leprosy|syphili|smallpox|gangren|deformit
+                      |wounds?\b|muscles?\b|intestin|viscera|larynx|pharynx|tonsil|cochlea|inner\ ear|internal\ ear|skull|skeleton|foetus|fetus|beheading|execution|crucifi|martyr
+                      |nazi|hitler|swastika|slaver|slaves?\b|lynch)""", re.I | re.X)
 WELLCOME = "https://api.wellcomecollection.org/catalogue/v2/images?"
 FREE = re.compile(r"^(public domain|cc0|pdm)", re.I)
 SMALLEST, LARGEST = 1500, 3840
@@ -162,9 +167,9 @@ def from_chicago(work):
 
 
 def chicago(query):
-    fields = "id,title,artist_title,date_end,image_id,artwork_type_title,thumbnail,is_public_domain"
+    fields = "id,title,artist_title,date_end,image_id,artwork_type_title,thumbnail,is_public_domain,_score"
     ask = {"q": query, "query[term][is_public_domain]": "true", "limit": 30, "fields": fields}
-    return [from_chicago(w) for w in asked(CHICAGO + urllib.parse.urlencode(ask))["data"]]
+    return [from_chicago(w) for w in asked(CHICAGO + urllib.parse.urlencode(ask))["data"] if w.get("_score", MATCHES) >= MATCHES]
 
 
 def from_wellcome(item):
@@ -246,7 +251,11 @@ def search(slug, query):
 
 
 def keep(slug, found):
-    """Adds to a search, the strong ones first."""
+    """Adds to a search, the strong ones first, and leaves out what nobody wants to look at."""
+    wanted = [p for p in found if not UNWANTED.search(p["description"])]
+    if len(wanted) < len(found):
+        print(f"{len(found) - len(wanted)} left out: the inside of a body, illness, death or a crime. If those were the answer, the question was too literal: ask for the thing people used, not the organ.")
+    found = wanted
     for photo, strong in zip(found, together(strength, found)):
         photo["strength"] = round(strong - 0.05 * photo.pop("place") - 1.5 * ((photo["year"] or 0) > OLD), 2) if strong is not None else -9  # what fits the words best still counts
     found.sort(key=lambda p: -p["strength"])
