@@ -116,6 +116,7 @@ A good cut says it by second two, with the sound off.
 | What if I only have a name? | [A brand set-up](docs/brand.md) first: one key picture, two or three colours, one typeface, and the mark in real places |
 | What should it look like? | [Plates](docs/plates.md) to start from, or [real things in real places](docs/worlds.md): photographs, your product, textured objects somebody can name. Every film has its own colours, letters and world |
 | Where do the pictures come from? | [Real photographs](docs/06-photos.md), searched, compared, cut out, graded as a family and credited |
+| Which move does this job? | `npm run pieces`: [192 finished moves](docs/parts.md#pieces) by Leonxlnx, searched by what they have to do, with this kit's rules on top |
 | How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
 | How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and [the code for them](docs/parts.md). No bare cuts, no crossfades |
 | Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |

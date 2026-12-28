@@ -101,6 +101,27 @@ from the [Google Fonts](https://github.com/google/fonts) repository.
 *Here:* added, and the interface file that made it a separate skill is left out.
 `src/engine/Handoff.tsx` and `src/engine/Ink.tsx` rebuild five of its effects for Remotion.
 
+## Cinetic's motion pieces
+
+`src/cinetic/` is the motion library of [Cinetic](https://github.com/Leonxlnx/cinetic) by **Leonxlnx**: 192 finished moves for Remotion with the kit under them, their demo
+reels and their pages, from `skills/cinetic` at commit `3f7836b`, under the [MIT licence](src/cinetic/LICENSE.txt). Thank you. Changed: the paths and commands in the pages, the photographs
+in the reels, and where a piece looks for a picture. `Reels.tsx`, `index.ts` and `npm run pieces` are ours.
+
+The company marks in `public/cinetic/logos/` came with it. Each is its owner's trademark; [the list](public/cinetic/logos/CREDITS.md) says where every file is from and under which licence. Show one only to
+name a product yours works with. The pieces also use [Lucide](https://github.com/lucide-icons/lucide) (ISC), [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0), [three.js](https://github.com/mrdoob/three.js) (MIT)
+and Inter, Geist, Geist Mono, Newsreader and Caveat from [Fontsource](https://fontsource.org) (SIL Open Font License 1.1), all installed with npm.
+
+The photographs in the reels, in `public/cinetic/img/`, are flat views cut out of photographs that go all the way round, from [Poly Haven](https://polyhaven.com), CC0:
+
+| Picture | By | From |
+| --- | --- | --- |
+| `house` | Jarod Guest and Greg Zaal | [Glasshouse Sunset](https://polyhaven.com/a/glasshouse_sunset) |
+| `spruce` | Andreas Mischok | [Lago Disola](https://polyhaven.com/a/lago_disola) |
+| `deck` | Dimitrios Savva and Jarod Guest | [Treetop Balcony](https://polyhaven.com/a/treetop_balcony) |
+| `lodge` | Sergej Majboroda | [Wooden Motel](https://polyhaven.com/a/wooden_motel) |
+| `reed` | Greg Zaal | [Sabie Tent](https://polyhaven.com/a/sabie_tent) |
+| `pier` | Greg Zaal | [Bell Park Pier](https://polyhaven.com/a/bell_park_pier) |
+
 ## Shader-skills formulas
 
 `src/engine/inks.tsx` adapts formulas from [shader-skills](https://github.com/gokayfem/shader-skills) by gokayfem, under

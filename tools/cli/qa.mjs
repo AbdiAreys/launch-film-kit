@@ -6,7 +6,7 @@ import path from 'node:path';
 import {ROOT, capture, cli, die, loadTiming, pickFilm, readJson, rel, renderFor} from './lib.mjs';
 import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
 import {proof, sourceOf} from '../qa/gate.mjs';
-import {chainFindings, explainFindings} from './check-rules.mjs';
+import {chainFindings, explainFindings, foundFindings} from './check-rules.mjs';
 import {checkJob, gradeJob, honest, level, lookJobs, opened} from '../qa/jobs.mjs';
 import {matchPlants, trusted} from '../qa/plant.mjs';
 import {codesIn, combineGrades, jsonIn, lineFindings, readChecks, readFindings, readGrades, toldIn} from '../qa/replies.mjs';
@@ -113,7 +113,7 @@ if (o.status) process.exit(show(ledger.rounds.at(-1)?.sha === sha ? ledger.round
 if (o.early) {
   const briefFile = path.join(ROOT, 'films', film, 'brief.md');
   const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
-  const empty = [...explainFindings(brief), ...chainFindings(brief, (await loadTiming(film)).TIMING)].filter((f) => f.level === 'error');
+  const empty = [...explainFindings(brief), ...foundFindings(brief), ...chainFindings(brief, (await loadTiming(film)).TIMING)].filter((f) => f.level === 'error');
   if (empty.length) die(`Write down what the film has to say before somebody grades it:\n${empty.map((f) => `  ${f.msg}`).join('\n')}`);
 }
 

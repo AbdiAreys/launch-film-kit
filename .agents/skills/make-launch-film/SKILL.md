@@ -20,11 +20,11 @@ Before the first frame, seven files: this one, [explain it first](../../../docs/
 | --- | --- |
 | 1. One page | [Intake](../../../docs/01-intake.md). [Brand](../../../docs/brand.md) if there is only a name and a mark. Skill `study-launch-films` for the owner's references |
 | 2. Look, play, then chains | [Taste](../../../docs/taste.md), its first three steps. [Play first](#play-first). Skill `pitch-launch-film`, when the ideas are all ordinary |
-| 3. The proof | [Taste](../../../docs/taste.md), steps 4 and 5. The page of your look again, [worlds](../../../docs/worlds.md) if there are photographed or 3D things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, and, once the proof is good, [the plan](../../../docs/03-treatment.md) |
+| 3. The proof | [Taste](../../../docs/taste.md), steps 4 and 5, and [where things stand](../../../docs/balance.md) for the frame. The page of your look again, [worlds](../../../docs/worlds.md) if there are photographed or 3D things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, and, once the proof is good, [the plan](../../../docs/03-treatment.md) |
 | 4. Building | [The product's screen in code](../../../docs/ui.md), [picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
 | 5. Fresh eyes | [The standard](../../../docs/standard.md), skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
-| A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
+| A move will not come | `npm run pieces`, [192 finished moves by their job](../../../docs/parts.md#pieces): take the move, never its look. [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
 Two films are the level. Their owner approved the first, and likes the design of the second more than nearly anything else made with the kit. **`films/press` for how a film explains and moves:** [frame by frame](../../../films/press/README.md#frame-by-frame). **`films/moons` for how it is designed:** [frame by frame](../../../films/moons/README.md#frame-by-frame).
@@ -64,7 +64,7 @@ confirmed, and six to ten specific things to show. If the brand is only a name a
 Watch two to four films the owner loves: they set the level and are never the source.
 *Gate: a fresh agent gets only the right-hand column of the table, and says what the product does.*
 
-**2. Look, play, then chains.** Before any idea, [the first three steps of taste](../../../docs/taste.md): look at three kinds of pictures and take the one you would hang on a wall, lay its shape in one place, and take the colours out of it. The look is found and never invented, and this is where every film that looked good at first sight began.
+**2. Look, play, then chains.** Before any idea, [taste](../../../docs/taste.md): write down the film that everybody would make and leave it, then the first three steps. Look at three kinds of pictures and take the one you would hang on a wall, lay its shape in one place, and take the colours out of it. The look is found and never invented, and this is where every film that looked good at first sight began.
 Then [play](#play-first), with those pictures. Then write ten chains that carry the table, one line each: "A becomes B becomes C, becomes the mark", with one link that is the product's own screen and one that is quiet: the moment somebody
 feels something. Write three out.
 *Gate: a fresh agent can repeat the chain, say why each link follows, and say what the product does. A chain that is only about its own changes is thrown out, however good they are.*

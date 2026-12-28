@@ -1,7 +1,7 @@
 # Worlds: making things that look real
 
 Every thing in the chain stands in a place, and is made of something. The place is clean, and the thing has the texture: [never the other way round](level.md#art-or-flat-never-a-texture). Flat colour behind crisp type is one good place among
-many, and it needs real things on it: a whole film of flat colour alone looks empty. Software, AI, robots and products for companies start from [plates](plates.md), and
+many, and it needs real things on it: a whole film of flat colour alone looks empty. [The ground takes part](level.md#art-or-flat-never-a-texture) in what happens on it. Software, AI, robots and products for companies start from [plates](plates.md), and
 this page is for everything beside them: the colour look, and any real thing that comes into a film.
 
 ## Choose the cheapest way that looks real

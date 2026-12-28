@@ -31,7 +31,7 @@ export const standing = (film, root = ROOT) => {
  * began as seven finished ones, in the same half hour. */
 export const PROOF = 14;
 /** The films that come with the kit: they were judged before there was a gate. */
-const SHIPPED = ['press', 'moons', 'dot', 'hourfold'];
+export const SHIPPED = ['press', 'moons', 'dot', 'hourfold'];
 /** What two new reviewers have to agree on before the rest is built: something is great, and neither the look nor the movement is `not yet`. */
 export const holds = (r) => r.trusted?.picture !== false && r.great?.length > 0 && !['look', 'motion', 'flow'].some((l) => (r.notYet ?? []).includes(l));
 

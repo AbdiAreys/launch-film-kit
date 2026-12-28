@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- What a study of 69 launch films and 66 well-liked clips found out about taste, as questions to answer and not as looks to pick from. [Taste](docs/taste.md) begins with the film that everybody would make, so that yours is not it. It asks whether a picture would be true with a rival's name on it, gives the one shape more than one job and the one colour one meaning,
+  says which feeling has which cause on screen, and has two frames compared instead of one marked. [Where things stand](docs/balance.md) is the page about placing, with its numbers. [The product's screen](docs/ui.md#five-ways-it-becomes-the-films-own) has five ways to belong to the film. `brief.md` has a line for each answer, and `npm run check` fails a film that leaves one empty.
+- `npm run pieces`: [192 finished moves](docs/parts.md#pieces) by [Leonxlnx](https://github.com/Leonxlnx/cinetic), searched by what they have to do. `show` prints when to use one and its props, `see` draws it. Pieces that break a rule of this kit are named apart, with the rule, and `npm run check` warns when a film leans on more than three.
 - [Where taste comes from](docs/taste.md): five steps, each with a command and something to look at. Two cold films were designed in words and looked cheap. The ones that looked good at first sight had taken their colours, their shape and their layout from pictures that were already good, so that is the method now.
   `npm run photos -- look` and `place` lay every picture so that one shape stands in one place, and `inks` reads the colours out of them.
 - A proof before a film. `demo` and `render` draw nothing longer than 14 seconds until `npm run qa -- <film> --early` found something great in a short one, and nothing wrong with its look, motion and flow. The refusal says what to do. The owner's own words open it too. `--early` asks for a filled-in brief first.

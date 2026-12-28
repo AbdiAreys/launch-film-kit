@@ -3,7 +3,22 @@
 The films made with this kit that looked good on the first try had one thing in common, and it was not a style. **Almost nothing in them was made up.** The colours, the shape and the layout were read off pictures that somebody better had made long ago, so only a few things were left to decide.
 The films that looked cheap were the other way round: a theme thought of in words, colours typed in as hex, a layout made from boxes, and then forty seconds of it.
 
-So taste is a way of working here, and anybody can repeat it. Five steps, in this order, each with something to look at at the end. Do them after [the four plain lines](explain.md#1-four-plain-lines-before-any-idea) and before you write a chain, a layout or a list of shots.
+So taste is a way of working here, and anybody can repeat it. First leave the average behind, then five steps, in this order, each with something to look at at the end. Do them after [the four plain lines](explain.md#1-four-plain-lines-before-any-idea) and before you write a chain, a layout or a list of shots.
+
+What this page says about good films was counted: 69 launch films, taken apart frame by frame, and 66 short clips that somebody with strong taste had saved over the years, few of them for a product. Nothing in it is a look to copy. It is what to ask of your own frame.
+
+## First, leave the average
+
+Your first idea is everybody's first idea. You have seen a million launch pages, and what comes to mind first is their average: never bad, and nobody remembers it. So write it down in `brief.md`, in one honest line: **the film that nine agents of ten would make for this product,** with its ground, its type and its first shot. Yours may share one thing with it.
+
+These give the average away. Two of them in one frame, and nobody made it:
+
+- A headline in the middle with a smaller line under it. Every place centred, every thing the same size.
+- Near-black with a glow, a grid, dust or glass.
+- Everything fades up a little, one after the other, on one curve.
+- A window with three grey lines, a chart without numbers, a name nobody has.
+- Things that float: nothing touches anything, nothing has weight.
+- A thing that was chosen because it is pretty. Nobody can say what it has to do with the product.
 
 ## 1. Look before you think
 
@@ -14,6 +29,10 @@ npm run photos -- sheet signals                            # open the picture th
 
 Search for **three different kinds** of picture, not one. Open every sheet. Take the kind that you would hang on a wall, not the one that fits the argument best, and `get` five to nine from it. If nothing on the sheets stops you, the search was wrong and not the method: ask for another instrument.
 For something people eat, wear, play or hold, look at photographs of the real thing in the same way (`search`).
+
+**Where to look.** The strongest pictures in the films we studied came from inside the business: the smallest real part of the product, made huge; its mark, with one limb of it doing the product's job; the thing its customer has in their hands, or what did the job before it. The weakest came from a general idea of the subject: a chrome robot for AI, padlocks for safety, a galaxy for scale.
+
+**The rival's test.** Put a rival's name on the picture. If it is just as true, it is decoration. Ask it again of the shape, the ground, the main move and the last frame. Of all the questions in the study it is the one that worked in every group of films.
 
 *Look at:* the sheet, once as a stranger. Which one would you click?
 
@@ -29,6 +48,9 @@ npm run photos -- place acme arm 0.52,0.41,0.30                      # the other
 
 It has to be large, a third of the height or more. When the command says that a picture ends too early, it also says how large the shape has to be, or take a wider picture. It is not in the middle unless the product puts it there.
 
+**Then give it more than one job.** It is the button, and the number's ring, and the hole that the next picture comes through, and at the end the dot in the name. Of the 29 kinds of idea we counted, this is the only one that clearly stood out: the 25 films with one shape or mark that does many jobs were marked 0.9 out of ten above the rest. (The marks came from the readers who also named the ideas, so take it as a strong hint and not as proof.)
+The same goes for a line. Say its job in one sentence (dashed is not settled yet, solid is held, thicker is more), and it keeps its thickness when it turns into something else. A hairline round every card has no job.
+
 *Look at:* two of them, one after the other. Only the picture changes. The shape does not move by a pixel.
 
 ## 3. Take the colours out of the pictures
@@ -39,18 +61,30 @@ npm run photos -- inks acme        # out/acme/inks.jpg: each picture with the co
 
 Two or three for the whole film. One light, one dark, and one that acts, usually a small strong ink that the command lists by itself. The brand's own colour may be one of them. **No colour comes from your head.** What else is colourful in a frame is in a picture.
 
+**The one that acts means one thing, and it waits.** It is on what is pressed, chosen or changed and nowhere else, it stays small or away for the first third of the film, and once it gets the whole frame. A strong colour that is everywhere from the first second has nothing left to say.
+
 *Look at:* the three beside the pictures. They look as if they were printed together.
 
 ## 4. One frame you would print
 
 One still, at full size, before anything moves: one picture fills it. The shape is in its place. The product's one control sits on it, half to two thirds of the frame wide, on something in the picture that could carry it. Six words or fewer, medium weight, 40 to 60 px. Then take away everything that nobody would miss.
 
+- **One thing is loud, and the rest is quiet.** One colour, or one shape, or one framing is held still and plain, so that something else can run hot. Frames look cheap because five things ask for attention, and hardly ever because there was too little. Calm in everything is dull, and heat in everything is a mess.
+- **Something heavy, and something that answers it.** A large quiet mass, and across from it one small thing that is sharper or brighter. [Where things stand](balance.md) has the rules, with their numbers: read it now, it is short.
+- **Words are small, or they are the picture.** On a thing, small, as if they belonged to it. Alone, as large as the frame lets them be. The size between the two is for captions, and that is what it looks like.
+- **Make two, and choose.** Asked "is this good?", every model says yes. Asked "which of these two would you keep, and what does the other one lack?", it sees. So never judge one frame alone: two versions side by side, one goes, and you say in a sentence what it lacked.
+
 *Look at:* your frame beside [Moons](media/moons.jpg), at the same size. If yours is the one that looks like a page of an app, go back to step 1. Do not add anything to rescue it.
 
 ## 5. Eight seconds from that frame
 
-Start on it, and let [every thing be made out of the last one](chains.md#ways-one-thing-becomes-another): asked, done, had. `npm run new` gives you a film of ten seconds that is built exactly this way, to see how little there is in it. Then open every frame of yours (`npm run stills -- acme every:1 --sheet 10`) and write down ten small things that are wrong. Cure them. Do it
-once more. Most of what people call taste happens here, and there is no time for it when the film is forty seconds long.
+Start on it, and let [every thing be made out of the last one](chains.md#ways-one-thing-becomes-another): asked, done, had. `npm run new` gives you a film of ten seconds that is built exactly this way, to see how little there is in it.
+
+- **Both ends of size, close together.** Within five seconds something is so near that it runs over the edges, and something is small and alone in a lot of room. A film that keeps one distance is a slide show, however well it moves.
+- **Say each move first, as you would tell an actor.** "The slip is stiff paper: the corner lifts, it bends, the rest follows, it drops flat and the edge taps." Then code that. What was touched goes first and the rest is dragged after it. Heavy starts slowly and stops late. What stands on something does not slide on it.
+- **Need a move you cannot picture?** [Look one up by its job](parts.md#pieces), watch it, and make it out of your own thing.
+
+Then open every frame of yours (`npm run stills -- acme every:1 --sheet 10`) and write down ten small things that are wrong. Cure them. Do it once more: hold the weakest second beside the best one, and mend the weakest. Most of what people call taste happens here, and there is no time for it when the film is forty seconds long.
 
 ```sh
 npm run demo -- acme
@@ -58,6 +92,23 @@ npm run qa -- acme --early         # two new reviewers. The proof holds when som
 ```
 
 **Until it holds, `demo` and `render` draw nothing longer than 14 seconds.** The same half hour buys eight seconds that somebody watches twice, or forty that nobody finishes. When it does hold, the rest of the film is made of the same pictures, shape, inks and control. Nothing new is invented after this either.
+
+## The feeling has a cause
+
+Write one word in `brief.md`: what somebody feels when the product has done its job. It is not a mood that is laid over the film with music. Each of these had the same cause in film after film, so build the cause, once, at the moment it belongs to:
+
+| To feel | Build |
+| --- | --- |
+| Relief | Many become few, in steps that can be followed. Or a long dark hold, and then light |
+| Awe | Something very large beside something very small, dark, with one light |
+| Delight | A plain, exact thing does one thing it should not be able to do. Once |
+| Wanting to touch it | One control, the size of a hand or larger, that gives way when it is pressed |
+| Tenderness | One lit thing on black, near, with nothing done to it. The rush stops for it |
+| Trust | True names, sums that agree, and nothing that boasts |
+
+And two that nobody orders. **Boredom** is equal cards, one size, a whole window of tiny text, a long still card at the end. **Distrust** is one wrong sum, one misspelt word, one number that was made up.
+
+**The trap:** eyes, silhouettes and sunsets that have nothing to do with what is sold. That is a mood reel with a product stapled to it. Find the near thing, the lone thing and the strange thing in the product's own world.
 
 ## When it looks cheap, find what was invented
 
@@ -67,6 +118,8 @@ npm run qa -- acme --early         # two new reviewers. The proof holds when som
 | Many bright flat colours that fight | The colours | 3 |
 | Every shot looks designed, and none belongs to the next | The shape, once for each shot | 2 |
 | A clever theme that has to be explained | The theme, in words | 1 |
+| Beautiful, and it could sell anything | The subject | 1: the rival's test |
+| Everything in the middle, small, with room all round | The place | 4: what answers it? |
 | Lists, tables, a dozen words at once | An explanation, instead of a picture that does it | [Explain it first](explain.md) |
 | Fine in stills, dead when it moves | The rest of the film, before the first eight seconds were good | 5 |
 

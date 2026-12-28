@@ -32,11 +32,25 @@ Somebody who uses the product every day has to recognise it. Nobody has to be ab
 - **Everything is a number.** Position, width, radius and colour come out of one object of values, and `lerp` takes each from the product's layout to the film's.
   In [Grey.tsx](../films/dot/shots/Grey.tsx) four sliders sit in a dull window, 504 pixels wide. The same four, with the same values, then fill the frame, and one of them bends into a robot's arm.
 - **Real content.** A real name, a long one that is cut, one value that is missing, sums that agree. Grey bars where words should be say that nobody made this product.
-- **Full, with one thing loud.** 12 to 30 true things in one part, and one of them very large. What is read is 26 px or more at 1080 lines, and what is only there to be true
-  may be smaller.
+- **Full, with one thing loud.** 12 to 30 true things in one part, and one of them very large. In a list one row is lit and the others are pale. What is read has [capitals of 32 px or more](balance.md#the-rules) at 1080 lines, a type size near 45. What is only there to be true
+  may be smaller, and is paler: nothing in the story hangs on it.
 - **One colour, on what acts.** The rest is ink and two paler steps. One hairline or none, one corner radius in the whole film. No glow, no glass, no card in a card.
 - **The product's own face** at its own weight, 400 to 500, loaded with `filmFonts`. Widths come from `useWidths`.
 - **The same text in two places is one constant,** in the shot that shows it first.
+
+### Five ways it becomes the film's own
+
+From the screens that looked native in 68 launch films. Take one or two, and say in `brief.md` which.
+
+| | What the film changes | What it leaves alone |
+| --- | --- | --- |
+| **One part, two to five times its size** | No window, no menu. Its neighbours are cut by the frame or lie behind it, soft | Which parts stand beside each other, and their order |
+| **Its page is the ground** | The product's white or black is the film's, so the screen has no edge. The words of the film stand on it too | The distances inside the part |
+| **The colour leaves the panel** | Everything is drained to ink and grey. On the press, the one colour goes from the control to what the control changed, and on to the next thing | The meaning: wrong stays red if the product says so |
+| **The scene's line and light are on it** | It is drawn with the film's own line, corner and stroke. Its edge is bright where the lamp is | The letters: straight, and in full contrast while they are read |
+| **The product says the line** | The film's words are typed in its field, are its empty message, or are the question at the top of the page | What a person would really type |
+
+What no good film changed: names, sums, order, and the state something is in.
 
 ## 4. How it behaves
 

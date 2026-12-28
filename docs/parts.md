@@ -16,6 +16,33 @@ colours, letters and pictures. A film that uses them the way the example does is
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [An old picture that comes apart](plates.md#take-them-apart) | a dial has to turn or wind back, or a drawn arm, gate or key has to move | `Plate.tsx` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
+| [192 finished pieces](#pieces) | you know what a move has to do, and cannot picture it | `npm run pieces` |
+
+## Pieces
+
+192 more moves, finished and searchable, by [Leonxlnx](https://github.com/Leonxlnx/cinetic): type, joins, camera, interface, app screens, objects, grounds. Look for the job, never for something to show.
+
+```sh
+npm run pieces -- --job join --on button     # what could carry this boundary
+npm run pieces -- show GrowIris              # when to use it, its props, its import
+npm run pieces -- see GrowIris WindowOpen    # draw them: a film, and 12 frames of each as one picture to open
+```
+
+**Take the move, and never its look.** Every piece is shown in plain demo clothes: a card on near-black, a line in the middle, a house at dusk. That is [the average](taste.md#first-leave-the-average). Put your own picture, your control and your inks in it, take its frames from `timing.ts`, and change it until it could only be yours. When you cannot, build the move from your own thing:
+that is often the better film. One or two pieces in a film, never two of a kind. The search says which films here already use one, and `npm run check` counts them.
+
+These came closest to how the kit's examples move, from six frames of each. They are where to begin looking:
+
+| What has to happen | Look at |
+| --- | --- |
+| The press causes it | `GrowIris`, `WindowOpen`, `ActionMorph`, `CollapsePill` |
+| The thing becomes the next picture | `DiveInto`, `ChipBloom`, `ShapeMatch`, `MorphBox`, `ClipExit` |
+| The line makes room, or changes | `PushApart`, `LetterRewrite`, `RollType`, `HingeWord` |
+| Very near, or one becomes very many | `CaretFollow`, `GiantTruck`, `PullReveal`, `FractalPull` |
+| The product works | `PickList`, `PromptAnswer`, `BoardDrag`, `SkeletonSweep` |
+
+About forty of them are named apart in the search, each with the rule of this kit that it breaks: ready-made looks and grounds, glitches, bounces, glows, plain-coloured 3D, a camera that goes in and back out. Moves made of cells or dots are one family, so one in a film is the most.
+Import a piece from its own file, never from `src/cinetic/kit`, which brings all 192. The marks in `public/cinetic/logos/` belong to their companies: show one only where your product really works with it. [All of them, by job](../src/cinetic/docs/library.md#pick-by-job).
 
 ## Letters that take the room they are given
 

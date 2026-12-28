@@ -9,17 +9,27 @@
     "node": ">=22.18"
   },
   "dependencies": {
+    "@fontsource-variable/caveat": "5.3.1",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
     "@remotion/bundler": "4.0.550",
     "@remotion/cli": "4.0.550",
     "@remotion/effects": "4.0.550",
+    "@remotion/noise": "4.0.550",
     "@remotion/renderer": "4.0.550",
+    "lucide-react": "1.77.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "remotion": "4.0.550"
+    "remotion": "4.0.550",
+    "simple-icons": "16.38.0",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@types/node": "22.10.2",
     "@types/react": "18.3.12",
+    "@types/three": "0.188.0",
     "typescript": "5.6.3"
   },
   "scripts": {
@@ -48,6 +58,7 @@
     "bar": "node tools/cli/bar.mjs",
     "sketch": "node tools/cli/sketch.mjs",
     "pick": "node tools/cli/pick.mjs",
+    "pieces": "node tools/cli/pieces.mjs",
     "spark": "node tools/cli/spark.mjs",
     "direct": "node tools/cli/direct.mjs",
     "pace": "node tools/cli/pace.mjs",

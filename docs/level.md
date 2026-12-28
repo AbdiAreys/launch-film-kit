@@ -81,6 +81,7 @@ Taste is not being quiet. [The example](../films/press/README.md#frame-by-frame)
 - **Everything on screen has a job.** Corner brackets, slashes, serial numbers, a status in small capitals, the product's name on its own screen: they only look technical. Take each thing away in turn. What nobody misses stays away.
 - **Apart or together, never nearly.** Two things overlap because you meant it, or they have clear room. A full stop that brushes a ticket, or a pointer over the one digit that matters, is an accident.
 - **The pictures come from one world.** One light, one warmth, one distance. A warm hand beside a grey one is two photographs.
+- **What is heavy has an answer.** Weak films are not crooked: they are small, in the middle, and nothing answers. [Where things stand](balance.md) has the rules.
 
 ## Art or flat, never a texture
 
@@ -91,6 +92,8 @@ The look of a whole film is one of two things.
 
 **A texture is never the look.** Not the ground, not the words, not the product's screen, and not one material that everything is made of: no knitted, woven, wooden, stone, clay or leather film. The owner of our films about one that was woven from its first frame to its name, its screens too:
 "it should never be a textured main theme". An old coverlet, a carpet, lace or marbled paper is a texture as well, however beautiful. It is a pattern, and not a picture of anything.
+
+**The ground takes part.** A ground that is only behind things could be anybody's, and one that drifts by itself is not better. It belongs to the film when it is a part of the product, or of the picture it came from, and changes because something in front of it happened: the press runs out across it, the day goes dark on it. Ask whether a rival would have to redraw it.
 
 **A texture is an accent.** One thing at a time, for a few seconds, that really is made of it: the cut melon on the can, the chrome play button. Those are the ones that owner liked. It stands on a clean ground, or it is so close that it fills the frame, like the guitar in Press, and somebody can still name it.
 

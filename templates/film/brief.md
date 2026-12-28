@@ -64,11 +64,15 @@ Then every line of words in the film, and what the picture does while it is ther
 
 ## What was found, before anything was designed
 
-`docs/taste.md`, steps 1 to 3. Nothing here is made up.
+`docs/taste.md`. One line each, filled in while you look and before you draw. Nothing here is made up.
 
-1. **Three kinds of pictures I looked at, and the one I would hang on a wall:**
-2. **The shape they share, and where it stands:**
-3. **Two or three colours, and the picture each was read off:**
+1. **The film nine agents of ten would make for this, which I leave:**
+2. **Three kinds of pictures I looked at, and the one I would hang on a wall:**
+3. **Why it would not be true with a rival's name on it:**
+4. **The shape they share, where it stands, and the jobs it does:**
+5. **Two or three colours, the picture each was read off, and what the one that acts means:**
+6. **What is loud, and what is quiet for it:**
+7. **What somebody feels at the end, and what on screen causes it:**
 
 ## What the film shows
 

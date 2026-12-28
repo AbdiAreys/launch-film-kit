@@ -106,6 +106,16 @@ export const explainFindings = (briefText) => {
   return [f(said.length * 3 > rows.length ? 'error' : 'warn', `${said.length} of ${rows.length} lines are said and nothing on screen does them (${said.slice(0, 3).map((r) => `"${r.line}"`).join(', ')}${said.length > 3 ? ', ...' : ''}). Change the picture so that it does what the line says, or cut the line (docs/explain.md).`)];
 };
 
+/** What was looked at and found before anything was designed (docs/taste.md). The first cold films had none of it: their colours, layout and theme came out of the agent's head, and it showed. */
+export const foundFindings = (briefText) => {
+  const part = /^##[^\n]*\bwhat was found\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im.exec(String(briefText ?? '').replace(/\r\n/g, '\n'))?.[1];
+  if (part === undefined) return [f('error', 'brief.md has no "## What was found, before anything was designed". Copy it from templates/film/brief.md and fill it in while you look (docs/taste.md).')];
+  const lines = [...part.matchAll(/^\d\.\s+\*\*([^*]+?):?\*\*:?[ \t]*((?:(?!^\d\.\s).*\n?)*)/gm)];
+  const empty = lines.filter((m) => m[2].trim().split(/\s+/).filter(Boolean).length < 3).map((m) => m[1].split(',')[0]);
+  if (lines.length >= 5 && !empty.length) return [];
+  return [f('error', `brief.md does not say what was found before the film was designed${empty.length ? ` (still empty: ${empty.map((e) => `"${e}"`).join(', ')})` : ''}. A look that nobody can point at was made up: do the steps of docs/taste.md, and write a line for each.`)];
+};
+
 /** The film's idea, written down as a chain before anything is drawn, with every join saying what crosses it. A film without one is a row of slides. */
 export const chainFindings = (briefText, timing) => {
   const out = [];

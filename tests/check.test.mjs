@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, foundFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
@@ -69,6 +69,19 @@ test('a film says what the product does, and its pictures do what its lines say'
   assert.deepEqual(levels(most), ['error']);
   assert.match(most[0].msg, /2 of 5 lines .*"On time\.", "Loved\."/);
   for (const id of ['press', 'hourfold']) assert.deepEqual(explainFindings(fs.readFileSync(path.join(ROOT, 'films', id, 'brief.md'), 'utf8')), [], id);
+});
+
+test('a film says what was found before it was designed', () => {
+  const heads = ['The film nine agents of ten would make for this, which I leave', 'Three kinds of pictures I looked at', "Why it would not be true with a rival's name on it", 'The shape they share', 'Two or three colours', 'What is loud', 'What somebody feels'];
+  const brief = (said) => `## What was found, before anything was designed\n\n${heads.map((h, i) => `${i + 1}. **${h}:** ${said(i)}`).join('\n')}\n\n## The chain\n\n1. **A:**\n`;
+  assert.deepEqual(foundFindings(brief(() => 'three plain words')), []);
+  assert.deepEqual(foundFindings(brief((i) => (i ? 'three plain words' : '\n   on the next line, and longer'))), [], 'an answer may begin on the line below');
+  assert.deepEqual(foundFindings(brief(() => 'three plain words').replaceAll('\n', '\r\n')), []);
+  const some = foundFindings(brief((i) => (i === 3 ? '' : 'three plain words')));
+  assert.deepEqual(levels(some), ['error']);
+  assert.match(some[0].msg, /still empty: "The shape they share"\)/);
+  assert.deepEqual(levels(foundFindings('')), ['error']);
+  assert.deepEqual(levels(foundFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'))), ['error'], 'the template has found nothing yet');
 });
 
 test('the product is drawn in code, not shown as a capture', () => {
