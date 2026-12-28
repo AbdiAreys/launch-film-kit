@@ -72,3 +72,12 @@ test('docs: every npm command exists', () => {
     for (const [, name] of read(ROOT, page).matchAll(/npm run ([a-z0-9][a-z0-9-]*)/g)) assert.ok(scripts[name], `${page} uses npm run ${name}`);
   }
 });
+
+test('docs: AGENTS.md is right about how much there is to read before the first frame', () => {
+  const part = read(ROOT, 'AGENTS.md').split('## Read these first')[1].split('Before you show')[0];
+  const files = new Set([...part.matchAll(/\]\(([\w./-]+\.md)[)#]/g)].map(([, f]) => f).filter((f) => !/tech|worlds/.test(f)));
+  const said = part.match(/about (\d+) KB in all, and the pages of the two example films, (\d+) KB/).slice(1).map(Number);
+  const size = (list) => list.reduce((n, f) => n + fs.statSync(path.join(ROOT, f)).size, 0) / 1000;
+  assert.ok(Math.abs(size([...files]) - said[0]) < 6, `the pages are ${size([...files]).toFixed(0)} KB, not ${said[0]}`);
+  assert.ok(Math.abs(size(['films/press/README.md', 'films/moons/README.md']) - said[1]) < 3, 'the pages of the two films');
+});

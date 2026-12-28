@@ -22,7 +22,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 
 ## Read these first
 
-For a film, seven files before the first frame, about 82 KB in all, and the pages of the two example films, 15 KB. Everything else waits until its step.
+For a film, seven files before the first frame, about 94 KB in all, and the pages of the two example films, 21 KB. Everything else waits until its step.
 
 1. [make-launch-film](.agents/skills/make-launch-film/SKILL.md): the method, its gates, room to play, and the rules. It has a table of
    [what to open at each step](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when).

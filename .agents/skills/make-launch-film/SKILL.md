@@ -28,7 +28,7 @@ Before the first frame, seven files: this one, [explain it first](../../../docs/
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
 Two films are the level. Their owner approved the first, and likes the design of the second more than nearly anything else made with the kit. **`films/press` for how a film explains and moves:** [frame by frame](../../../films/press/README.md#frame-by-frame). **`films/moons` for how it is designed:** [frame by frame](../../../films/moons/README.md#frame-by-frame).
-A new film is designed like the second and moves like the first. Look at both sheets (`docs/media/press.jpg`, `docs/media/moons.jpg`), read both pages (15 KB) and the `timing.ts` of Moons, to learn how it is made. Its `kit.tsx` can wait until you build. Never use their things or their chains, and in
+A new film is designed like the second and moves like the first. Look at both sheets (`docs/media/press.jpg`, `docs/media/moons.jpg`), read both pages (21 KB) and the `timing.ts` of Moons, to learn how it is made. Its `kit.tsx` can wait until you build. Never use their things or their chains, and in
 the plates look [change everything the page says is yours](../../../docs/plates.md#what-stays-and-what-has-to-be-yours): a film that could be mistaken for one that is here has failed. (`films/dot` is there for one reason, to show how a screen is drawn in code. As a film it did not explain its product.)
 
 ## Nothing comes from your head
