@@ -13,7 +13,7 @@ if (major < 22 || (major === 22 && minor < 18)) {
 const env = process.env;
 if ((env.HTTPS_PROXY || env.https_proxy) && !env.NODE_USE_ENV_PROXY && !env.NODE_TEST_CONTEXT) {
   const direct = [env.NO_PROXY || env.no_proxy, 'localhost', '127.0.0.1', '::1'].filter(Boolean).join(',');
-  const r = spawnSync(process.execPath, [...process.execArgv, ...process.argv.slice(1)], {
+  const r = spawnSync(process.execPath, [...process.execArgv, '--disable-warning=UNDICI-EHPA', ...process.argv.slice(1)], {
     stdio: 'inherit',
     windowsHide: true,
     env: {...env, NODE_USE_ENV_PROXY: '1', NO_PROXY: direct, no_proxy: direct},

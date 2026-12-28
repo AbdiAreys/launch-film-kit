@@ -202,9 +202,10 @@ export const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
 export const stamp = () => new Date().toTimeString().slice(0, 8);
 
 /** How Chrome draws. Anything drawn with WebGL needs it, and headless Chrome gives it only when asked: `angle` uses
- * the graphics card, `swangle` draws the same on the processor and is what a Linux machine without a card gets. On Linux with an
- * NVIDIA card and no screen (Google Colab) set LAUNCH_GL=angle-egl. */
-const CHROMIUM = {gl: process.env.LAUNCH_GL || (process.platform === 'linux' && !which('nvidia-smi') ? 'swangle' : 'angle')};
+ * the graphics card. On a machine without one `angle` still draws everything else, and a film with WebGL in it needs
+ * LAUNCH_GL=swangle, which takes two to three times as long for every frame. On Linux with an NVIDIA card and no screen (Google Colab)
+ * set LAUNCH_GL=angle-egl. */
+const CHROMIUM = {gl: process.env.LAUNCH_GL || 'angle'};
 
 /** Whether Remotion's own browser has been downloaded. */
 export const ownBrowser = () => {

@@ -21,8 +21,11 @@ Do not design round it in silence. Tell the owner at once, in one message, what 
 
 ## Rendering without a graphics card
 
-- Look at `npm run stills` and at one shot (`npm run demo -- <film> --from <shot> --to <shot>`) while you work. Render the whole film when there is something new to see from start to end.
-- Start every render of a whole film in the background with a log. A command in front is stopped after some minutes, and a machine with nothing to do may be paused.
+- With two processors one still took 12 to 23 seconds, `npm run check -- <film> --picture` and `npm run qa` about two minutes each, and `demo` drew 3 frames a second of a plain shot and 1 of a full one. A shot with large blurs, glows or blends over the whole frame took up to 11 seconds for every frame. Drawing more pages at once made it slower, so leave that alone.
+- Never make the film plainer because of this. Start the render, go on with something else, and look at a heavy shot with `--scale 0.5`, which takes half as long.
+- So look at `npm run stills` and at one shot (`npm run demo -- <film> --from <shot> --to <shot>`) while you work. Render the whole film when there is something new to see from start to end.
+- A film that draws with WebGL (shaders, three.js) needs `LAUNCH_GL=swangle` before the command, and every frame takes two to three times as long. Any other film is quicker without it.
+- Start everything that takes more than a minute in the background, with a log. A command in front is stopped after two minutes in some sessions.
 - The cut you show is `demo`, 720p. A 4K60 master belongs on a machine with a graphics card: [Google Colab](09-master-deliver.md#on-google-colab) or the owner's own.
 
 ## Handing it over
