@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `npm run photos -- art` also asks the Metropolitan Museum of Art and the Wellcome Collection, and puts the strong old pictures first: colour, dark beside light, a large shape. Sheets used to begin with pale pages of small grey lines, and films were made from those.
+- `npm run pieces -- "a list sorts itself"` answers a whole sentence with the nearest moves, where it used to find nothing.
 - A test of the design alone. Two new reviewers get twelve still frames of a film beside twelve of Moons, without names, movement or sound, and mark what nobody chose: words on bars, a cut-out with a line beside it, one heavy sans in every shot. When both call it average, the look is `not yet`. A film of coloured bars had come out `READY TO SHOW` because its look
   was only ever graded beside Press, which is flat colour itself. Its owner called it sloppy. The new test turns it down, and lets the two films they like through (`tools/qa/design.test.mjs`).
 - Plain bars and lines are counted (`tools/audit/stripes.mjs`). "The amount of plain rectangles and plain lines across this photo is genuinely sickening", said the owner about that film: three or more in 74% of its last cut, against 1% in Moons and 34% in Press. `npm run bar` fails above 45%, and `npm run qa` does not ask anybody to look at such a film.

@@ -69,6 +69,16 @@ export const fileOf = (piece) => {
   return fs.readdirSync(dir).map((f) => path.join(dir, f)).find((f) => made.test(fs.readFileSync(f, 'utf8')));
 };
 
+const SMALL = new Set('a an the of to in on at by for from with and or into it its itself is are be that this as one my your their our out up down'.split(' '));
+/** "a list sorts itself" is asked as list, sort. */
+const stems = (words) => [...new Set(words.join(' ').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !SMALL.has(w)).map((w) => (w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w)))];
+/** When no piece has every word: the ones with the most of them, best first. */
+export const nearPieces = (all, words, most = 8) => {
+  const asked = stems(words);
+  const score = (p) => asked.filter((w) => `${p.name} ${p.summary} ${p.use} ${p.subject.join(' ')} ${p.purpose.join(' ')}`.toLowerCase().includes(w)).length;
+  return all.map((p) => [score(p), p]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, most).map(([, p]) => p);
+};
+
 export const findPieces = (all, {category, purpose, subject, mood, words = []}) =>
   all.filter(
     (p) =>
@@ -178,7 +188,12 @@ Look for the job, not for a name. Take the move and never its look: one or two f
   }
 
   for (const [flag, value, known] of [['job', o.job, PURPOSES], ['mood', o.mood, MOODS], ['kind', o.kind, Object.keys(FOLDERS)]]) if (value && !known.includes(value)) die(`--${flag} is one of: ${known.join(', ')}.`);
-  const found = findPieces(all, {category: o.kind, purpose: o.job, subject: o.on, mood: o.mood, words: positionals});
+  const asked = {category: o.kind, purpose: o.job, subject: o.on, mood: o.mood};
+  let found = findPieces(all, {...asked, words: positionals});
+  if (!found.length && positionals.length) {
+    found = nearPieces(findPieces(all, asked).filter((p) => !leftOut(p)), positionals);
+    if (found.length) console.log('No piece has all of these words. The nearest, best first:\n');
+  }
   if (!found.length) die('No piece does that. Use fewer words, or build the move: that is often the better film.');
   const used = usedIn(found.map((p) => p.name));
   const line = (p) => `${p.name.padEnd(18)} ${p.category.padEnd(7)} ${String(p.frames).padStart(3)} f  ${p.summary}${used.get(p.name).size ? ` [used in ${[...used.get(p.name)].join(', ')}]` : ''}`;

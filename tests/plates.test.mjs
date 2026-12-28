@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {ROOT, which} from '../tools/cli/lib.mjs';
@@ -40,6 +41,23 @@ print(json.dumps({'old': [old['id'], old['year'], old['user']['name'], old['sour
   assert.deepEqual(JSON.parse(r.stdout), {
     old: ['c0000000007', 1540, 'Peter Apian', 'Wikimedia Commons'], free: [true, false, false, false], size: [false, false, true], year: [1540, 2012, null, null], museum: [1699, null, null],
   });
+});
+
+test('plates: a strong picture stands before a page of small grey lines', {skip: !which('uv') && 'needs uv'}, () => {
+  const code = `
+import os, sys
+sys.path.insert(0, 'tools/photos')
+from PIL import Image, ImageDraw
+from plates import RAW, strength
+os.makedirs(os.path.join(RAW, 'thumbs'), exist_ok=True)
+lines = Image.new('RGB', (400, 300), (236, 230, 214)); d = ImageDraw.Draw(lines)
+[d.line((0, y, 400, y), fill=(120, 116, 108)) for y in range(4, 300, 9)]
+bold = Image.new('RGB', (400, 300), (24, 40, 66)); ImageDraw.Draw(bold).ellipse((90, 40, 310, 260), fill=(214, 92, 40))
+for name, im in (('lines', lines), ('bold', bold)): im.save(os.path.join(RAW, 'thumbs', name + '.jpg'))
+a, b = strength({'id': 'bold'}), strength({'id': 'lines'})
+print(a > b + 1)`;
+  const r = spawnSync('uv', ['run', '--quiet', '--with', 'pillow', '--with', 'opencv-python-headless', '--with', 'numpy', 'python', '-c', code], {cwd: ROOT, encoding: 'utf8', env: {...process.env, LF_RAW_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'plates-'))}});
+  assert.equal(r.stdout.trim(), 'True', r.stderr);
 });
 
 test('place: the shape of every picture lands on the same spot at the same size', () => {

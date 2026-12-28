@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import {ROOT} from '../tools/cli/lib.mjs';
-import {fileOf, findPieces, leftOut, loadPieces, pieceFindings} from '../tools/cli/pieces.mjs';
+import {fileOf, findPieces, leftOut, loadPieces, nearPieces, pieceFindings} from '../tools/cli/pieces.mjs';
 
 const all = await loadPieces();
 
@@ -18,6 +18,9 @@ test('pieces: found by their job, their subject, their mood and by words', () =>
   assert.ok(calm.some((p) => p.name === 'DiveInto') && calm.every((p) => p.purpose.includes('join') && p.mood.includes('calm')));
   assert.ok(findPieces(all, {words: ['camera', 'dives']}).some((p) => p.name === 'DiveInto'));
   assert.equal(findPieces(all, {words: ['no such thing']}).length, 0);
+  // an agent asks in a sentence, and an empty answer sends it back to its own head
+  assert.ok(nearPieces(all, ['a dot becomes the search caret']).slice(0, 3).some((p) => p.name === 'DotCaret'));
+  assert.equal(nearPieces(all, ['zebra']).length, 0);
 });
 
 test('pieces: one or two in a film, and none that breaks a rule of this kit', () => {

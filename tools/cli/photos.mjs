@@ -15,9 +15,10 @@ npm run photos -- <command> ...
 
   search <slug> <query...> [--orientation landscape|portrait|squarish]   search Unsplash, keep the results as <slug>
   art <slug> <query...>                                                   old plates, prints, charts and diagrams that are public
-                                                                          domain or CC0, from Wikimedia Commons and the Cleveland
-                                                                          Museum of Art. No key. Then sheet and get, as with
-                                                                          search (docs/plates.md)
+                                                                          domain or CC0, from Wikimedia Commons, the Met, the Cleveland
+                                                                          Museum of Art and the Wellcome Collection, the strong
+                                                                          ones first. No key. Then sheet and get, as with search
+                                                                          (docs/plates.md)
   sheet <slug> [columns] [start]                                          a contact sheet of the results, to look at
   get <slug> <index> <name>                                               download result <index> (with Unsplash's required
                                                                           download ping) to photos/raw/<name>_<id>.jpg and

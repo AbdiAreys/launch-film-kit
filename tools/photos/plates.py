@@ -3,25 +3,35 @@
 Usage:
   python plates.py search <slug> <query...>
   python plates.py get <slug> <index> <outname>
-Looks in Wikimedia Commons and the open collection of the Cleveland Museum of Art, and keeps only what they list as public domain or CC0 and is
-at least 1500 px wide or high. The results have the shape unsplash.py gives them, so `unsplash.py sheet` shows them. A drawn face is allowed when
+Looks in Wikimedia Commons, the Metropolitan Museum of Art, the Cleveland Museum of Art and the Wellcome Collection (instruments, anatomy, diagrams), and
+keeps only what they list as public domain or CC0 and is at least 1500 px wide or high. The new results are sorted so that the strong pictures, with
+colour, darkness and a large shape, stand before pages of small grey lines. What is younger than 1930 stands at the back. The results have the shape unsplash.py gives them, so `unsplash.py sheet` shows them. A drawn face is allowed when
 the work is older than photography (DRAWN_BEFORE in unsplash.py).
 """
 import html
+import io
 import json
 import os
 import re
 import sys
 import time
 import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+from PIL import Image
 
 from faces import faces
-from unsplash import RAW, drawn, fetch, listing, load
+from unsplash import RAW, UA, drawn, fetch, listing, load
 
 COMMONS = "https://commons.wikimedia.org/w/api.php?"
 CLEVELAND = "https://openaccess-api.clevelandart.org/api/artworks/?"
+MET = "https://collectionapi.metmuseum.org/public/collection/v1"
+WELLCOME = "https://api.wellcomecollection.org/catalogue/v2/images?"
 FREE = re.compile(r"^(public domain|cc0|pdm)", re.I)
 SMALLEST, LARGEST = 1500, 3840
+OLD = 1930  # Commons also has yesterday's press photographs. They go to the back and not out, because an old book scanned last year gives that year too
 
 
 def plain(text):
@@ -91,18 +101,104 @@ def cleveland(query):
     return [from_cleveland(w) for w in data.get("data", [])]
 
 
+def asked(url):
+    return json.loads(fetch(url).decode("utf-8"))
+
+
+def together(work, items):
+    """The same question for many things at once. One that fails is left out."""
+    def one(item):
+        try:
+            return work(item)
+        except (OSError, ValueError, KeyError):
+            return None
+    with ThreadPoolExecutor(8) as pool:
+        return list(pool.map(one, items))
+
+
+def size_of(url):
+    """Width and height from the first part of a JPEG, without fetching the rest."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-131071"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return Image.open(io.BytesIO(r.read(131072))).size
+
+
+def from_met(number):
+    work = asked(f"{MET}/objects/{number}")
+    if not work.get("isPublicDomain") or not work.get("primaryImage"):
+        return None
+    big = urllib.parse.quote(work["primaryImage"], safe=":/%")
+    w, h = size_of(big)
+    if max(w, h) < SMALLEST:
+        return None
+    return {
+        "id": f"t{number:010d}", "source": "The Metropolitan Museum of Art", "license": "CC0", "year": work.get("objectEndDate") or None, "width": w, "height": h,
+        "description": f"{work.get('title') or ''}, {work.get('classification') or work.get('objectName') or ''}",
+        "user": {"name": (work.get("artistDisplayName") or "Unknown maker")[:80]},
+        "urls": {"small": urllib.parse.quote(work["primaryImageSmall"], safe=":/%"), "raw": big}, "links": {"html": work["objectURL"]},
+    }
+
+
+def met(query):
+    found = asked(f"{MET}.1/search?" + urllib.parse.urlencode({"hasImages": "true", "isPublicDomain": "true", "q": query, "limit": 30}))
+    return together(from_met, (found.get("objectIDs") or [])[:30])
+
+
+def from_wellcome(item):
+    place, work = item["thumbnail"], item["source"]
+    base = place["url"].removesuffix("/info.json")
+    info = asked(place["url"])
+    w, h = info["width"], info["height"]
+    if place["license"]["id"] not in ("pdm", "cc-0") or max(w, h) < SMALLEST:
+        return None
+    return {
+        "id": f"w{item['id']}", "source": "Wellcome Collection", "license": place["license"]["label"], "year": year(work["title"]), "width": w, "height": h,
+        "description": plain(work["title"]), "user": {"name": "Unknown maker"},
+        "urls": {"small": f"{base}/full/500,/0/default.jpg", "raw": f"{base}/full/{min(w, LARGEST)},/0/default.jpg"},
+        "links": {"html": f"https://wellcomecollection.org/works/{work['id']}"},
+    }
+
+
+def wellcome(query):
+    return together(from_wellcome, asked(WELLCOME + urllib.parse.urlencode({"query": query, "locations.license": "pdm,cc-0", "pageSize": 30}))["results"])
+
+
+def strength(photo):
+    """How far a picture carries from across the room: its colour, its darks beside its lights, and how large its shapes are. Bare paper counts against it."""
+    path = os.path.join(RAW, "thumbs", f"{photo['id']}.jpg")
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        data = fetch(photo["urls"]["small"])
+        Image.open(io.BytesIO(data)).load()  # an empty or broken answer must not be kept
+        open(path, "wb").write(data)
+    a = np.asarray(Image.open(path).convert("RGB").resize((96, 96)), dtype=float)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    rg, yb = r - g, (r + g) / 2 - b
+    colour = np.hypot(rg.std(), yb.std()) + 0.3 * np.hypot(rg.mean(), yb.mean())
+    light = a.mean(axis=2)
+    large = light.reshape(12, 8, 12, 8).mean(axis=(1, 3)).std()  # what is left of the contrast when the fine lines have run together
+    paper = ((light > 185) & (a.max(axis=2) - a.min(axis=2) < 55)).mean()
+    return float(colour / 45 + large / 45 - paper)
+
+
 def search(slug, query):
     found, failed = [], 0
-    for name, source in (("Wikimedia Commons", commons), ("Cleveland Museum of Art", cleveland)):
+    sources = (("Wikimedia Commons", commons), ("The Metropolitan Museum of Art", met), ("Cleveland Museum of Art", cleveland), ("Wellcome Collection", wellcome))
+    for name, source in sources:
         try:
             got = [e for e in source(query) if e]
             print(f"{name}: {len(got)}")
+            for place, photo in enumerate(got):
+                photo["place"] = place
             found += got
         except (OSError, RuntimeError, ValueError) as e:
             failed += 1
             print(f"{name} did not answer ({e}). Run this again later for its pictures.")
-    if failed == 2:
+    if failed == len(sources):
         sys.exit(1)
+    for photo, strong in zip(found, together(strength, found)):
+        photo["strength"] = round(strong - 0.05 * photo.pop("place") - 1.5 * ((photo["year"] or 0) > OLD), 2) if strong is not None else -9  # what fits the words best still counts
+    found.sort(key=lambda p: -p["strength"])
     path = os.path.join(RAW, f"search_{slug}.json")
     old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
     seen = {p["id"] for p in old}
