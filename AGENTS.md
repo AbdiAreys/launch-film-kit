@@ -67,7 +67,7 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 | Learn | `study` `watch` |
 | Find the idea | `spark` `direct` `sketch` `pick` |
 | Build | `studio` `stills` `photos` `fonts` `pieces` `beats` `sound` `demo`, and with rendered 3D `textures` `3d` |
-| Judge | `qa` (new agents look at every frame, take the sound apart and grade the film), `check` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
+| Judge | `qa` (new agents look at every frame, take the sound apart and grade the film), `listen` (what the sound is like, in words, for an agent that cannot hear), `check` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
 | Finish | `render` `master` |
 | The kit itself | `assets` (what each film has in `public/`) `typecheck`, and `npm test` |
 

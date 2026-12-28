@@ -17,7 +17,7 @@ Do not design round it in silence. Tell the owner at once, in one message, what 
 
 - Claude Code on the web: the environment's **Network access**, set to **Full**. Or **Limited** with these domains added: `cdn.jsdelivr.net`, `data.jsdelivr.com`, `api.fontsource.org`, `commons.wikimedia.org`, `upload.wikimedia.org`,
   `openaccess-api.clevelandart.org`, `openaccess-cdn.clevelandart.org`, `collectionapi.metmuseum.org`, `images.metmuseum.org`, `api.artic.edu`, `www.artic.edu`,
-  `api.wellcomecollection.org`, `iiif.wellcomecollection.org`, `api.unsplash.com`, `images.unsplash.com` and the product's site.
+  `api.wellcomecollection.org`, `iiif.wellcomecollection.org`, `api.unsplash.com`, `images.unsplash.com` `huggingface.co` and `download.pytorch.org` (for `npm run listen`), and the product's site.
 - Keys (`UNSPLASH_ACCESS_KEY`, `ELEVENLABS_API_KEY`) go into the environment's settings, never into a file here. A film needs none of them.
 
 ## Rendering without a graphics card

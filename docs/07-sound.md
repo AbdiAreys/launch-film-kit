@@ -185,6 +185,8 @@ The film plays a FLAC. An AAC encoder adds a short silence in front, and not eve
 
 ### 8. Look at the arc
 
+`npm run listen -- <id>` is a pair of ears for an agent that has none. Two open models on this computer say what the sound is like ("techno music, futuristic, gears, a person breathing" for Moons, "playful children's piano music, a music box" for the kind of score an owner called too jolly), hold it against `**Music:**` in the brief, and compare the mix with professional launch films. It hears what it is, and not whether it is good.
+
 `npm run arc -- <id>` draws loudness and the low, middle and high bands over the film's events, and lists what is flat, missing, cut off or silent by accident. `--ref film.mp4` lays your
 best reference underneath. Check that the bass leaves and returns where the plan says, and that the music is thin in front of the biggest hit.
 

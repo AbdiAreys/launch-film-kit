@@ -45,6 +45,7 @@
     "sound": "node tools/cli/sound.mjs",
     "beats": "node tools/cli/beats.mjs",
     "arc": "node tools/cli/arc.mjs",
+    "listen": "node tools/cli/listen.mjs",
     "study": "node tools/cli/study.mjs",
     "qa": "node tools/cli/qa.mjs",
     "review": "node tools/cli/review.mjs",

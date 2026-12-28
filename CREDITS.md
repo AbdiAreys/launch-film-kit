@@ -101,6 +101,10 @@ from the [Google Fonts](https://github.com/google/fonts) repository.
 *Here:* added, and the interface file that made it a separate skill is left out.
 `src/engine/Handoff.tsx` and `src/engine/Ink.tsx` rebuild five of its effects for Remotion.
 
+## Listening and effects
+
+`npm run listen` calls [earshot](https://github.com/Leonxlnx/earshot) by **Leonxlnx** (MIT), in one fixed version that uv fetches when it is used. Nothing of it is in this repository. Its models come from their own authors: CLAP (`laion/larger_clap_general`, Apache-2.0) and AST (`MIT/ast-finetuned-audioset-10-10-0.4593`, BSD-3-Clause).
+
 ## Cinetic's motion pieces
 
 `src/cinetic/` is the motion library of [Cinetic](https://github.com/Leonxlnx/cinetic) by **Leonxlnx**: 192 finished moves for Remotion with the kit under them, their demo

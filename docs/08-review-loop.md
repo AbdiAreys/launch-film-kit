@@ -22,6 +22,7 @@ npm run check -- <id> --picture                  # rules, assets, sync, flat or 
 npm run audit -- <id>                            # what a viewer trips over: small or brief type, glitches, strobing, loudness
 npm run bar -- <id>                              # picture and sound against the studied films; below the bar is not finished
 npm run arc -- <id>                              # the sound over time: where it is flat, missing or cut off
+npm run listen -- <id>                           # what it sounds like, in words, beside professional launch films
 npm run motion -- <id>                           # movement as stills: paths, speed, overshoot
 npm run stills -- <id> every:15 --sheet 8        # a frame every half second, as one sheet
 npm run stills -- <id> title:0,15,30 --scale 1   # full size around the cuts you doubt, by shot name
