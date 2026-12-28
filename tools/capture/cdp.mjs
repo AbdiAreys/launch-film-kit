@@ -1,10 +1,11 @@
 // A small Chrome DevTools Protocol client over Node's built-in WebSocket. It starts the headless browser that
-// Remotion already ships, always with a fresh temporary profile, and removes the profile when it closes.
+// the films are drawn with, always with a fresh temporary profile, and removes the profile when it closes.
 import {spawn, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {ensureBrowser} from '@remotion/renderer';
+import {browserOptions} from '../cli/lib.mjs';
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -200,8 +201,11 @@ const waitForEndpoint = (proc, timeout = 30000) =>
     proc.once('error', onError);
   });
 
+// a cloud machine may reach the internet only through one
+const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+
 const browserArgs = (profileDir, width, height, scale, headless) => [
-  ...(headless ? ['--headless=old'] : []),
+  ...(headless ? [`--headless=${headless}`] : []),
   // This browser opens pages from the internet, so the sandbox stays on. Chrome refuses to start with it only as
   // root on Linux (a container), which is the one place it is turned off.
   ...(process.platform === 'linux' && process.getuid?.() === 0 ? ['--no-sandbox', '--disable-setuid-sandbox'] : []),
@@ -218,7 +222,7 @@ const browserArgs = (profileDir, width, height, scale, headless) => [
   '--disable-hang-monitor',
   '--no-first-run',
   '--no-default-browser-check',
-  '--no-proxy-server',
+  proxy ? `--proxy-server=${proxy}` : '--no-proxy-server',
   '--mute-audio',
   '--hide-scrollbars',
   '--force-color-profile=srgb',
@@ -239,15 +243,16 @@ const browserArgs = (profileDir, width, height, scale, headless) => [
  * `close()` is idempotent and always deletes the profile.
  */
 export const launchBrowser = async ({width = 1600, height = 900, scale = 1, headless = true} = {}) => {
+  const {browserExecutable = null, chromeMode = 'headless-shell'} = browserOptions();
   let status;
   try {
-    status = await ensureBrowser({chromeMode: 'headless-shell', logLevel: 'error'});
+    status = await ensureBrowser({browserExecutable, chromeMode, logLevel: 'error'});
   } catch (e) {
     throw new Error(`Remotion's browser is not ready: ${String(e.message).split('\n')[0]}`);
   }
   if (!status?.path || status.type === 'no-browser') throw new Error("Remotion's browser is not installed. Run: npm run doctor");
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-capture-'));
-  const proc = spawn(status.path, browserArgs(profileDir, width, height, scale, headless), {stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true});
+  const proc = spawn(status.path, browserArgs(profileDir, width, height, scale, headless && (browserExecutable ? 'new' : 'old')), {stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true});
   let client = null;
   let closed = false;
   const cleanup = async () => {

@@ -202,9 +202,22 @@ export const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
 export const stamp = () => new Date().toTimeString().slice(0, 8);
 
 /** How Chrome draws. Anything drawn with WebGL needs it, and headless Chrome gives it only when asked: `angle` uses
- * the graphics card. On a machine without one set LAUNCH_GL=swiftshader; it is slower and draws the same. On Linux with an NVIDIA card
- * and no screen (Google Colab) set LAUNCH_GL=angle-egl. */
-export const CHROMIUM = {gl: process.env.LAUNCH_GL || 'angle'};
+ * the graphics card, `swangle` draws the same on the processor and is what a Linux machine without a card gets. On Linux with an
+ * NVIDIA card and no screen (Google Colab) set LAUNCH_GL=angle-egl. */
+const CHROMIUM = {gl: process.env.LAUNCH_GL || (process.platform === 'linux' && !which('nvidia-smi') ? 'swangle' : 'angle')};
+
+/** Whether Remotion's own browser has been downloaded. */
+export const ownBrowser = () => {
+  const dir = path.join(ROOT, 'node_modules', '.remotion', 'chrome-headless-shell');
+  return fs.existsSync(dir) && fs.readdirSync(dir).some((v) => fs.existsSync(path.join(dir, v, 'VERSION')));
+};
+
+/** What every render passes to Remotion: how to draw, and which browser. Remotion's own when it is there; else a Chrome this
+ * machine already has, for a network that does not let Remotion's through; else nothing, and Remotion downloads its own. */
+export const browserOptions = () => {
+  const chrome = ownBrowser() ? null : [process.env.CHROME_PATH, which('google-chrome'), which('chromium')].find((p) => p && fs.existsSync(p));
+  return {chromiumOptions: CHROMIUM, ...(chrome ? {browserExecutable: chrome, chromeMode: 'chrome-for-testing'} : {})};
+};
 
 /** How long one frame may take. Remotion gives up after 30 s, which a heavy frame on a busy machine can pass. */
 export const FRAME_TIMEOUT = 180_000;

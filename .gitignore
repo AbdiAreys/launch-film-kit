@@ -16,3 +16,5 @@ public/zz-*/
 public/*/3d/*-4k60/
 public/*/3d/*-4k60.json
 public/press/textures/
+# Music and effects made with ElevenLabs never belong in a commit
+public/dot/audio/

@@ -2,7 +2,7 @@
 // and screens.
 import fs from 'node:fs';
 import path from 'node:path';
-import {CHROMIUM, ROOT, cli, needDeps, pickFilm, rel} from './lib.mjs';
+import {ROOT, browserOptions, cli, needDeps, pickFilm, rel} from './lib.mjs';
 import {bundleFilm} from './remotion.mjs';
 
 const {positionals} = cli(`
@@ -15,7 +15,7 @@ const {film} = pickFilm(positionals);
 needDeps();
 const {getCompositions, openBrowser, renderStill} = await import('@remotion/renderer');
 const serveUrl = await bundleFilm(film);
-const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
+const browser = await openBrowser('chrome', browserOptions());
 const prefix = `${film}-still-`;
 const stills = (await getCompositions(serveUrl, {puppeteerInstance: browser})).filter((c) => c.id.startsWith(prefix));
 const dir = path.join(ROOT, 'public', film, 'textures');

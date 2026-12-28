@@ -8,6 +8,8 @@ say so when you send it.
 
 ## Start here
 
+On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/setup.sh` before anything else, then read [On a cloud machine](docs/cloud.md).
+
 | You were asked to | Follow |
 | --- | --- |
 | Make, finish or re-cut a launch film | [make-launch-film](.agents/skills/make-launch-film/SKILL.md), the director. It calls the others |

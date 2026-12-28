@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {CHROMIUM, FRAME_TIMEOUT, ROOT, capture, cli, die, fmtSeconds, loadTiming, mb, pickFilm, rel, run, stamp, which} from './lib.mjs';
+import {FRAME_TIMEOUT, ROOT, browserOptions, capture, cli, die, fmtSeconds, loadTiming, mb, pickFilm, rel, run, stamp, which} from './lib.mjs';
 import {duration, hasAudio, loudness, rawFrame, videoInfo} from './media.mjs';
 import {estimateSeconds, fingerprint, phoneKbps, planChunks, resumePlan} from './master-plan.mjs';
 import {meanAbsDiff} from './qc-metrics.mjs';
@@ -61,7 +61,7 @@ fs.mkdirSync(parts, {recursive: true});
 await loadTiming(film); // fails early with a plain message when the film has no timing
 const serveUrl = await bundleFilm(film, path.join(work, 'bundle')); // a fresh bundle every run: never a stale one
 const {openBrowser, renderStill} = await import('@remotion/renderer');
-const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
+const browser = await openBrowser('chrome', browserOptions());
 const composition = await pickComposition(serveUrl, fps === 60 ? `${film}-60` : film, browser);
 const total = o.frames ? Math.min(+o.frames, composition.durationInFrames) : composition.durationInFrames;
 const concurrency = o.concurrency ? +o.concurrency : null;

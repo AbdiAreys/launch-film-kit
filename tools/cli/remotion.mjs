@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {CHROMIUM, FRAME_TIMEOUT, ROOT, filmIds, needDeps, stamp} from './lib.mjs';
+import {FRAME_TIMEOUT, ROOT, browserOptions, filmIds, needDeps, stamp} from './lib.mjs';
 import {scan} from './scan.mjs';
 
 /** The film a composition belongs to: `acme`, `acme-60` and `acme-still-card` are all acme's. Undefined when there is none. */
@@ -36,7 +36,7 @@ export const bundleFilm = async (film, outDir) => {
 export const pickComposition = async (serveUrl, id, browser, inputProps = {}) => {
   const {selectComposition} = await import('@remotion/renderer');
   try {
-    return await selectComposition({serveUrl, id, inputProps, puppeteerInstance: browser});
+    return await selectComposition({serveUrl, id, inputProps, puppeteerInstance: browser, ...browserOptions()});
   } catch (e) {
     if (!/Could not find composition/.test(e.message)) throw e;
     throw new Error(`Remotion has no composition "${id}". The films are: ${filmIds().join(', ')}; each also has <film>-60.`);
@@ -80,7 +80,7 @@ export const renderVideo = async ({serveUrl, composition, out, scale = 1, crf = 
     concurrency,
     frameRange: range,
     puppeteerInstance: browser,
-    chromiumOptions: CHROMIUM,
+    ...browserOptions(),
     timeoutInMilliseconds: FRAME_TIMEOUT,
     onProgress: ({renderedFrames}) => {
       const k = Math.floor(renderedFrames / composition.fps);

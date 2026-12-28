@@ -31,7 +31,7 @@
 
 ## Everything else
 
-- Music: ten pieces made with ElevenLabs Music for this film, one for each world it passes through, cut together by `sound/bed.py`. The dot's own tune is written in `run.json` and played by `sound/run.py`.
+- Music: ten pieces made with ElevenLabs Music for this film, one for each world it passes through, cut together by `sound/bed.py`. The finished mix is not in the repository, because ElevenLabs music does not belong in a commit, so this film is silent in a copy of it. The dot's own tune is written in `run.json` and played by `sound/run.py`.
 - The piano that plays it: Steinway B from the [Versilian Community Sample Library](https://github.com/sgossner/VCSL), CC0.
 - Sound effects: made with ElevenLabs from the words in `sound/sfx.json`; the others are modelled by the kit from `sound/foley.json`.
 - The robot arm and the button are modelled and rendered for this film in Blender: `blender/arm.py`, `blender/ball.py`.

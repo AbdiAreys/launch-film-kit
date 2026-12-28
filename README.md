@@ -52,7 +52,7 @@ npm run doctor
 | Agent | How it starts |
 | --- | --- |
 | **Codex, ChatGPT** | Finds the skills in the folder by itself. With GPT-6.3 Astra it also watches and hears video you attach |
-| **Claude Code** | Reads [CLAUDE.md](CLAUDE.md) in the folder, or install the plugin below |
+| **Claude Code** | Reads [CLAUDE.md](CLAUDE.md) in the folder, or install the plugin below. On the web, pick this repository and set the environment's network access to Full: [on a cloud machine](docs/cloud.md) |
 | **Gemini** | Finds the skills through Antigravity. In the API it watches video with sound |
 | **Any other** | Reads [AGENTS.md](AGENTS.md) |
 

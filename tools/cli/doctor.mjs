@@ -2,13 +2,13 @@
 // every film needs is missing; the rest only limits one step.
 import fs from 'node:fs';
 import os from 'node:os';
-import {ROOT, blenderOk, capture, cli, depsInstalled, findBlender, which} from './lib.mjs';
+import {ROOT, blenderOk, browserOptions, capture, cli, depsInstalled, findBlender, ownBrowser, remotionCli, which} from './lib.mjs';
 import {pickEngine} from '../study/gemini.mjs';
 
 cli(`
 npm run doctor
 
-Checks Node, ffmpeg, the installed packages, Remotion's browser and free disk (all needed), then the tools some
+Checks Node, ffmpeg, the installed packages, the browser that draws the film and free disk (all needed), then the network and the tools some
 steps need (uv, Blender for rendered 3D, a GPU) and which services have a key (shown only as "set" or "not set"; no
 value is ever printed).
 Exits 1 only when a needed thing is missing.
@@ -35,15 +35,17 @@ row(depsInstalled() ? 'ok' : 'missing', 'Packages', depsInstalled() ? 'installed
 
 if (depsInstalled()) {
   try {
-    const {ensureBrowser, openBrowser} = await import('@remotion/renderer');
-    await ensureBrowser();
-    const b = await openBrowser('chrome');
+    const {openBrowser} = await import('@remotion/renderer');
+    // in a process of its own: after a download that failed, Remotion opens no browser at all in the same one
+    if (!ownBrowser()) capture(process.execPath, [remotionCli(), 'browser', 'ensure'], {cwd: ROOT});
+    const options = browserOptions();
+    const b = await openBrowser('chrome', options);
     await b.close({silent: true});
-    row('ok', "Remotion's browser", 'starts', '');
+    row('ok', 'Browser', `${options.browserExecutable ?? "Remotion's own"} starts`, '');
   } catch (e) {
-    row('missing', "Remotion's browser", 'does not start', `Nothing can be rendered. ${String(e.message).split('\n')[0]}`);
+    row('missing', 'Browser', 'does not start', `Nothing can be rendered. On a bare Linux machine run: bash tools/cloud/setup.sh. ${String(e.message).split('\n')[0]}`);
   }
-} else row('missing', "Remotion's browser", 'not tried', 'Install the packages first.');
+} else row('missing', 'Browser', 'not tried', 'Install the packages first.');
 
 const blender = findBlender();
 const getBlender = 'Only for films with rendered 3D, which go in when the owner asks. Install 4.2 or newer (free) from https://www.blender.org/download/ or set BLENDER to its path.';
@@ -58,6 +60,11 @@ try {
 }
 
 // ---- needed for some steps
+const sites = {fonts: 'https://cdn.jsdelivr.net/', 'old pictures': 'https://commons.wikimedia.org/', photographs: 'https://api.unsplash.com/'};
+const reached = await Promise.all(Object.values(sites).map((url) => fetch(url, {method: 'HEAD', signal: AbortSignal.timeout(6000)}).then(() => true, () => false)));
+const blocked = Object.keys(sites).filter((_, i) => !reached[i]);
+row(blocked.length ? 'warn' : 'ok', 'Network', blocked.length ? `cannot reach the ${blocked.join(', ')}` : 'reaches the fonts and pictures', 'The film is left with what is already in the kit. On a cloud machine its owner can open the network: docs/cloud.md.');
+
 const uv = which('uv');
 row(uv ? 'ok' : 'warn', 'uv', uv ? capture(uv, ['--version']).out.trim().split(' ')[1] : 'not found', 'Without uv: no score (npm run sound), no photo tools. Install: https://docs.astral.sh/uv/');
 

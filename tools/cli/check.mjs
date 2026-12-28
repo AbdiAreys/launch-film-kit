@@ -4,7 +4,7 @@
 // then a verdict. Exit 1 when there is an error; warnings alone exit 0.
 import fs from 'node:fs';
 import path from 'node:path';
-import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
+import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
 import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
@@ -137,7 +137,7 @@ if (o.picture) {
   const {bundleFilm, pickComposition} = await import('./remotion.mjs');
   const {openBrowser, renderStill} = await import('@remotion/renderer');
   const serveUrl = await bundleFilm(film);
-  const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
+  const browser = await openBrowser('chrome', browserOptions());
   const composition = await pickComposition(serveUrl, film, browser);
   const tmp = path.join(ROOT, 'out', film, 'check');
   fs.mkdirSync(tmp, {recursive: true});

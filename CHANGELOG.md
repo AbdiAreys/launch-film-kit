@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [On a cloud machine](docs/cloud.md): `bash tools/cloud/setup.sh` makes an empty Linux machine ready. The tools go through a proxy where there is one, draw with an installed Chrome when Remotion's cannot be downloaded, and draw on the processor
+  when there is no graphics card. `npm run doctor` says when the network keeps fonts and pictures out.
 - [Go out on the climax](docs/level.md#go-out-on-the-climax). In the last quarter of a film everything it took apart comes together, whole, is taken away for a moment, and then comes its largest picture and fullest sound, with the name in it. The owner called one end of Moons "very anti climatic", because it shrank back to a
   small disc, and the next one, which threw its pictures out past us, "a shit ending to such good motion design". Moons is 32 seconds now: its wheels close round the moon and an eclipse lights them from behind. Reviewers grade the end under `pace`.
 - [Whole things stay whole](docs/plates.md#take-them-apart). A heart, a face or a mark is never sliced in two so that its halves can meet. Another whole shape becomes it.
