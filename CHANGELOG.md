@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `npm run photos -- kinds` and `kind`: whole drawers of one kind of picture, sorted by people (the categories of Wikimedia Commons). An agent alone with this kit wrote this for itself, because words brought it a mixed heap.
 - `npm run photos -- art` also asks the Metropolitan Museum of Art and the Wellcome Collection, and puts the strong old pictures first: colour, dark beside light, a large shape. Sheets used to begin with pale pages of small grey lines, and films were made from those.
 - `npm run pieces -- "a list sorts itself"` answers a whole sentence with the nearest moves, where it used to find nothing.
 - A test of the design alone. Two new reviewers get twelve still frames of a film beside twelve of Moons, without names, movement or sound, and mark what nobody chose: words on bars, a cut-out with a line beside it, one heavy sans in every shot. When both call it average, the look is `not yet`. A film of coloured bars had come out `READY TO SHOW` because its look

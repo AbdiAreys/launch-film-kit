@@ -25,11 +25,13 @@ Lay a frame of yours beside Moons. Moons, paper dials, a red disc in the middle,
 
 ```sh
 npm run photos -- art tides "tide table diagram"      # Commons, the Met, Cleveland and Wellcome. Public domain and CC0 only, no key. The strong ones stand first
+npm run photos -- kinds "tide tables"                  # or a whole drawer of one kind: people have sorted Commons by hand
+npm run photos -- kind tides "Tide tables"
 npm run photos -- sheet tides                          # look at them
 npm run photos -- get tides 4 dial                     # then bw --keep-colour and credits, as with any photo
 ```
 
-Commons is often too busy for a moment, and then it finds nothing at all. Wait a minute and run it again, or open a category of the kind you want on its site: that works when the search does not. Look at how large the *thing* is inside the scan, not at the size of the scan. Other open collections (the Metropolitan Museum, the Rijksmuseum, the Biodiversity Heritage Library, the Library of Congress) are worth a visit by hand: check the licence on the picture's own page.
+Commons is often too busy for a moment, and then it finds nothing at all. Wait a minute and run it again. **When words bring a mixed heap, take a drawer:** five plates of one kind lie together in a category, and `kinds` names the drawers next to it. Look at how large the *thing* is inside the scan, not at the size of the scan. Other open collections (the Rijksmuseum, the Biodiversity Heritage Library, the Library of Congress) are worth a visit by hand: check the licence on the picture's own page.
 
 **Ask for the instrument that once did what your product does.** Not "old technology" and not a mood. These are starts, not answers:
 

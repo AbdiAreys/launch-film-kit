@@ -27,6 +27,7 @@ These give the average away. Two of them in one frame, and nobody made it:
 
 ```sh
 npm run photos -- art signals "railway signal diagram"     # the instrument that once did the product's job (docs/plates.md has more to ask for)
+npm run photos -- kinds "railway signals"                  # whole drawers of one kind, sorted by hand. Then: kind signals "<one of them>"
 npm run photos -- sheet signals                            # open the picture this makes, and look
 ```
 

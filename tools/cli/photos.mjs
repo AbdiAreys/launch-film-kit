@@ -19,6 +19,9 @@ npm run photos -- <command> ...
                                                                           Museum of Art and the Wellcome Collection, the strong
                                                                           ones first. No key. Then sheet and get, as with search
                                                                           (docs/plates.md)
+  kinds <words...>                                                        drawers of one kind on Wikimedia Commons (its categories),
+                                                                          with how much is in each: "hand shadows", "volvelles"
+  kind <slug> <category>                                                  what is in one of them, the strong ones first
   sheet <slug> [columns] [start]                                          a contact sheet of the results, to look at
   get <slug> <index> <name>                                               download result <index> (with Unsplash's required
                                                                           download ping) to photos/raw/<name>_<id>.jpg and
@@ -110,6 +113,12 @@ if (cmd === 'search') {
 } else if (cmd === 'art') {
   if (args.length < 2) die('Say what to look for: photos art <slug> <query...>');
   uv(SEE, 'plates.py', ['search', ...args]);
+} else if (cmd === 'kinds') {
+  if (!args[0]) die('Say what kind of thing: photos kinds <words...>');
+  uv(SEE, 'plates.py', ['kinds', ...args]);
+} else if (cmd === 'kind') {
+  if (args.length < 2) die('Say which category: photos kind <slug> <category>');
+  uv(SEE, 'plates.py', ['kind', ...args]);
 } else if (cmd === 'sheet') {
   if (!args[0]) die('Say which search: photos sheet <slug>');
   uv(SEE, 'unsplash.py', ['sheet', ...args]);

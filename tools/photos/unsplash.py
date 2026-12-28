@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -69,9 +70,17 @@ def api(url):
 
 
 def fetch(url):
+    """Open collections ask a busy visitor to wait (429, 503). Wait as long as they say, up to a minute, three times."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return r.read()
+    for wait in (5, 15, 40, 0):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or not wait:
+                raise
+            asked = e.headers.get("Retry-After") or ""
+            time.sleep(min(60, max(wait, int(asked) if asked.isdigit() else 0)))
 
 
 PEOPLE = re.compile(r"\b(faces?|portraits?|selfies?|headshots?|wom[ae]n|m[ae]n|girls?|boys?|guys?|lad(y|ies)|child(ren)?|kids?|bab(y|ies)|person|people|crowds?)\b", re.I)

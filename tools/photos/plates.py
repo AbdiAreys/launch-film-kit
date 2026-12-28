@@ -2,6 +2,8 @@
 
 Usage:
   python plates.py search <slug> <query...>
+  python plates.py kinds <words...>              collections of one kind on Wikimedia Commons (its categories), with the number of files in each
+  python plates.py kind <slug> <category>        what is in one of them
   python plates.py get <slug> <index> <outname>
 Looks in Wikimedia Commons, the Metropolitan Museum of Art, the Cleveland Museum of Art and the Wellcome Collection (instruments, anatomy, diagrams), and
 keeps only what they list as public domain or CC0 and is at least 1500 px wide or high. The new results are sorted so that the strong pictures, with
@@ -45,13 +47,14 @@ def year(text):
 
 
 def ask_commons(**params):
-    url = COMMONS + urllib.parse.urlencode({
-        "action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
-        "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ObjectName", **params})
+    if "list" not in params and "prop" not in params:
+        params = {"prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ObjectName", **params}
+    url = COMMONS + urllib.parse.urlencode({"action": "query", "format": "json", **params})
     for wait in (4, 12, 0):  # its search is often too busy for a moment
         data = json.loads(fetch(url).decode("utf-8"))
         if "error" not in data:
-            return list(data.get("query", {}).get("pages", {}).values())
+            found = data.get("query", {})
+            return found.get(params["list"], []) if "list" in params else list(found.get("pages", {}).values())
         if "busy" not in data["error"].get("code", "") or not wait:
             raise RuntimeError(data["error"].get("info", "no answer"))
         time.sleep(wait)
@@ -181,6 +184,28 @@ def strength(photo):
     return float(colour / 45 + large / 45 - paper)
 
 
+def kinds(words):
+    """People have sorted Commons by hand. A category is a drawer of one kind, which is what a film needs, and its word search is poor."""
+    pages = ask_commons(generator="search", gsrnamespace=14, gsrlimit=25, gsrsearch=words, prop="categoryinfo")
+    rows = [(p["title"].removeprefix("Category:"), p.get("categoryinfo", {})) for p in sorted(pages, key=lambda p: p.get("index", 0))]
+    for name, info in rows:
+        if info.get("files") or info.get("subcats"):
+            print(f"{info.get('files', 0):5d} files {info.get('subcats', 0):3d} kinds inside | {name}")
+    if not rows:
+        print("No category has these words. Try the plain name of the thing, in English: \"manicules\", \"shadow play\", \"volvelles\".")
+
+
+def kind(slug, name):
+    name = name.removeprefix("Category:")
+    inside = [c["title"].removeprefix("Category:") for c in ask_commons(list="categorymembers", cmtitle=f"Category:{name}", cmtype="subcat", cmlimit=50)]
+    pages = ask_commons(generator="categorymembers", gcmtitle=f"Category:{name}", gcmtype="file", gcmlimit=50, iiurlwidth=500)
+    got = [e for e in map(from_commons, pages) if e]
+    print(f"{name}: {len(got)} of its first {len(pages)} files are free and large enough")
+    if inside:
+        print("Kinds inside it: " + " | ".join(inside))
+    keep(slug, [{**e, "place": 0} for e in got])
+
+
 def search(slug, query):
     found, failed = [], 0
     sources = (("Wikimedia Commons", commons), ("The Metropolitan Museum of Art", met), ("Cleveland Museum of Art", cleveland), ("Wellcome Collection", wellcome))
@@ -196,6 +221,11 @@ def search(slug, query):
             print(f"{name} did not answer ({e}). Run this again later for its pictures.")
     if failed == len(sources):
         sys.exit(1)
+    keep(slug, found)
+
+
+def keep(slug, found):
+    """Adds to a search, the strong ones first."""
     for photo, strong in zip(found, together(strength, found)):
         photo["strength"] = round(strong - 0.05 * photo.pop("place") - 1.5 * ((photo["year"] or 0) > OLD), 2) if strong is not None else -9  # what fits the words best still counts
     found.sort(key=lambda p: -p["strength"])
@@ -222,8 +252,19 @@ def get(slug, index, outname):
     print(json.dumps(meta, indent=1))
 
 
-if __name__ == "__main__":
+def main():
     if sys.argv[1] == "search":
         search(sys.argv[2], " ".join(sys.argv[3:]))
+    elif sys.argv[1] == "kinds":
+        kinds(" ".join(sys.argv[2:]))
+    elif sys.argv[1] == "kind":
+        kind(sys.argv[2], " ".join(sys.argv[3:]))
     elif sys.argv[1] == "get":
         get(sys.argv[2], sys.argv[3], sys.argv[4])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except OSError as e:
+        sys.exit(f"The collection did not answer ({e}). It is often busy for a minute or two. Do something else and ask again.")
