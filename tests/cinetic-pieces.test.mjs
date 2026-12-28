@@ -32,8 +32,11 @@ test('pieces: one or two in a film, and none that breaks a rule of this kit', ()
   assert.ok(out.every((p) => /\w/.test(leftOut(p))) && out.length > 30 && out.length < 60, `${out.length} left out`);
   // every name in the lists is a piece: a wrong one would never be found
   const text = fs.readFileSync(path.join(ROOT, 'tools', 'cli', 'pieces.mjs'), 'utf8');
-  const lists = text.slice(text.indexOf('const LEAVE = {'), text.indexOf('/** Why this kit leaves'));
+  const lists = text.slice(text.indexOf('const LEAVE = {'), text.indexOf('/** Pieces whose camera'));
   for (const [, n] of lists.matchAll(/'([A-Z][A-Za-z0-9]+)'/g)) assert.ok(all.some((p) => p.name === n), `${n} is not a piece`);
+  // the prop that stops a camera's creep is one the piece really has
+  const lands = text.slice(text.indexOf('const LANDS = {'), text.indexOf('/** Why this kit leaves'));
+  for (const [, n, prop] of lands.matchAll(/([A-Z][A-Za-z0-9]+): '([a-z]+)=/g)) assert.match(fs.readFileSync(fileOf(all.find((p) => p.name === n)), 'utf8'), new RegExp(`\\b${prop}\\?:`), `${n} has no ${prop}`);
 });
 
 test('pieces: no film brings in all of them at once, and the author is credited', () => {

@@ -38,7 +38,8 @@ These came closest to how the kit's examples move, from six frames of each. They
 | The press causes it | `GrowIris`, `WindowOpen`, `ActionMorph`, `CollapsePill` |
 | The thing becomes the next picture | `DiveInto`, `ChipBloom`, `ShapeMatch`, `MorphBox`, `ClipExit` |
 | The line makes room, or changes | `PushApart`, `LetterRewrite`, `RollType`, `HingeWord` |
-| Very near, or one becomes very many | `CaretFollow`, `GiantTruck`, `PullReveal`, `FractalPull` |
+| Many pictures stand in one place | `SlotSwap`, `InlineChip` |
+| Very near, or one becomes very many | `CaretFollow`, `GiantTruck`, `FractalPull`. These move the camera, so [one in a film](../.agents/skills/make-launch-film/SKILL.md#rules) |
 | The product works | `PickList`, `PromptAnswer`, `BoardDrag`, `SkeletonSweep` |
 
 About forty of them are named apart in the search, each with the rule of this kit that it breaks: ready-made looks and grounds, glitches, bounces, glows, plain-coloured 3D, a camera that goes in and back out. Moves made of cells or dots are one family, so one in a film is the most.

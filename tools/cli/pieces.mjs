@@ -27,6 +27,8 @@ const LEAVE = {
 };
 /** Moves made of cells, squares or dots. One film here had twenty of them, and its owner counted. */
 const CELLS = ['BlockBurst', 'PixelStair', 'PixelIris', 'DotReveal', 'StepTear', 'TileFlood', 'Interleave', 'DotScreen', 'DotDive', 'DotWord', 'TileWord', 'LightWord', 'EatSquares', 'PixelatePortrait', 'PixelMark', 'BlockPrint'];
+/** Pieces whose camera keeps creeping when the move is over, and the prop that makes it land (SKILL.md, rule 5). */
+const LANDS = {PullReveal: 'settle={0}', PullTilt: 'drift={0}', DepthField: 'drift={0}', RackFocus: 'push={0}', GiantTruck: 'drift={0}'};
 /** Why this kit leaves a piece out, or ''. */
 export const leftOut = (piece) => LEAVE_KIND[piece.category] ?? Object.keys(LEAVE).find((why) => LEAVE[why].includes(piece.name)) ?? '';
 
@@ -138,7 +140,7 @@ Look for the job, not for a name. Take the move and never its look: one or two f
     const p = named(rest[0]);
     const file = fileOf(p);
     const films = [...usedIn([p.name]).get(p.name)];
-    console.log(`${p.name}: ${p.summary}\n\nWhen     ${p.use}${p.caution ? `\nCareful  ${p.caution}` : ''}${leftOut(p) ? `\nNot here ${leftOut(p)}` : ''}${CELLS.includes(p.name) ? '\nNot here more than one move made of cells or dots in a film' : ''}\nLength   about ${p.frames} frames at 30 a second${films.length ? `\nUsed in  ${films.join(', ')}: take another, or change it until nobody would know` : ''}\nFile     ${rel(file)}`);
+    console.log(`${p.name}: ${p.summary}\n\nWhen     ${p.use}${p.caution ? `\nCareful  ${p.caution}` : ''}${leftOut(p) ? `\nNot here ${leftOut(p)}` : ''}${CELLS.includes(p.name) ? '\nNot here more than one move made of cells or dots in a film' : ''}${LANDS[p.name] ? `\nHere     ${LANDS[p.name]}: a camera goes somewhere and lands, and does not creep on (SKILL.md, rule 5)` : ''}\nLength   about ${p.frames} frames at 30 a second${films.length ? `\nUsed in  ${films.join(', ')}: take another, or change it until nobody would know` : ''}\nFile     ${rel(file)}`);
     console.log(`Import   import {${p.name}} from '../../${rel(file).replace(/\.tsx?$/, '')}';   (from films/<film>/)\n`);
     const props = await propsOf(p.name, file);
     for (const q of props) console.log(`  ${q.needed ? 'needs' : '     '}  ${q.name.padEnd(16)} ${q.type}`);
