@@ -37,7 +37,7 @@ What comes to your mind first is the average of everything you have read, and it
 
 | What the film needs | Where it comes from | What stops you if it did not |
 | --- | --- | --- |
-| Its pictures | `npm run photos -- art` (museums, no key) or `search` (photographs), then `sheet`. Three different kinds, every sheet opened. [What to ask for](../../../docs/plates.md#find-the-plates) | `qa --early` counts the sheets |
+| Its pictures | `npm run photos -- art` (five museums, no key), `kinds` (whole drawers of one kind) or `search` (photographs), then `sheet`. Three different kinds, every sheet opened. [What to ask for](../../../docs/plates.md#find-the-plates) | `qa --early` counts the sheets |
 | The shape that stays | In those pictures: `photos -- look` and `place` | Two reviewers, on the design |
 | Its colours | `npm run photos -- inks`: read off the pictures. Or the brand's own, written in `brief.md` | `check` holds every colour in `theme.ts` against them |
 | How things move | `npm run pieces -- --job join`, then `see` four or more, and open the pictures it makes ([how to use one](../../../docs/parts.md#pieces)). Then [parts](../../../docs/parts.md), and your own | `qa --early` counts the pieces |
