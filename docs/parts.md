@@ -20,7 +20,7 @@ colours, letters and pictures. A film that uses them the way the example does is
 
 ## Pieces
 
-192 more moves, finished and searchable, by [Leonxlnx](https://github.com/Leonxlnx/cinetic): type, joins, camera, interface, app screens, objects, grounds. Look for the job, never for something to show.
+192 more moves, finished and searchable, by [Leonxlnx](https://github.com/Leonxlnx/cinetic): type, joins, camera, interface, app screens, objects, grounds. Look for the job, never for something to show. Watch four or more before you design a move of your own: `npm run qa -- <film> --early` asks for it.
 
 ```sh
 npm run pieces -- --job join --on button     # what could carry this boundary

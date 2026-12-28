@@ -6,7 +6,7 @@ from that. Then you ask again.
 
 Read [the standard](standard.md) before the first round. Two things have to be great, not everything. So a round is not only a list of faults: it also says what to protect and what to make far bigger.
 
-The first round is a small one, `--early`, and it grades [the proof](taste.md#5-eight-seconds-from-that-frame). Until two reviewers find something great in it, and neither its look, its motion nor its flow is `not yet`, no longer film is rendered.
+The first round is a small one, `--early`, and it grades [the proof](taste.md#5-eight-seconds-from-that-frame). Until two reviewers find something great in it, and neither its look, its motion nor its flow is `not yet`, no longer film is rendered. Before it starts it asks what you [looked at](../.agents/skills/make-launch-film/SKILL.md#nothing-comes-from-your-head): a film that nobody looked anything up for is not graded.
 
 ## What you need before starting
 
@@ -55,7 +55,7 @@ picture that stands still. All of them together may cover 15% of the film. Above
 ### 2. Ask somebody who knows nothing
 
 ```bash
-npm run qa -- <id> --early       # a first proof or a rough cut: only the grades. Is the idea worth building?
+npm run qa -- <id> --early       # a first proof or a rough cut: only the design and the grades. Is the idea worth building?
 npm run qa -- <id>               # a whole round
 ```
 
@@ -68,6 +68,7 @@ notes and memory. If yours has a kind that starts without them (in Claude Code, 
 | **One for every 24 seconds of picture** | Opens every single frame, in order, 30 to a sheet, and writes down what is damaged | Every sheet has a code on it, so we know it was opened. Two faults are planted in their copy: a picture that stops, a stray frame. Miss both, and nothing they say counts |
 | **One for the sound** | Takes all of it apart, slowed down: half-speed sound for those who hear, and two seconds to a sheet for those who do not, with every hit listed beside the picture | The same: codes, a hole and a buzz planted in it |
 | **Two for the grades** | List every line of the film with what they *saw* do it, and every stretch without the product. Then grade this film and another one, called A and B, on the ten lines of [the standard](standard.md) | The letters are the other way round for the second one. Only what both of them see counts, except for `idea`, `product`, `flow` and `look`, where one `not yet` is enough to hold a film. When fewer than six in ten lines are done, or the product is gone for more than six seconds, `product` is "not yet" and the other film is the better one, whatever they thought. What they *like* is weak evidence: they preferred the film our owner turned down |
+| **Two for the design** | Get twelve still frames of this film and twelve of [Moons](media/moons.jpg), without names, movement or sound. For each frame they say how it is laid out, what fills it, and which marks of [the average](taste.md#first-leave-the-average) it carries. Then which design they would pay for, and what the weaker one lacks | A code on each sheet, and the letters are the other way round for the second one. The look is `not yet` when both say that most would have made it like this, when both put it a class below, or when more than seven of the twelve frames carry a mark for both. We tried it on films an owner had judged: the two they like passed, and the one they called sloppy did not, in its first cut and in its fourth, which the old round had let through |
 | **A checker** | Gets each claim beside the frames it is about, without who said it | Some of the claims are ours, and false. Say yes to one, and nothing it says counts |
 
 A round on a 47-second film took eight minutes and about 1.4 million tokens here, most of it pictures; `--early` takes a third of that. So look for yourself first.

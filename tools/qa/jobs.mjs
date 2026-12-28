@@ -2,6 +2,7 @@
 //   look    every frame of one stretch of the film, in order. Some of the copies have faults planted in them
 //   listen  all of its sound, slowed down and drawn, two seconds to a sheet
 //   grade   two films with neutral names against docs/standard.md, asked twice with the names swapped
+//   design  twelve still moments of two films, for nothing but what they look like, asked twice with the names swapped
 //   check   every claim beside the frames it is about, mixed with claims we know are false or true
 // A folder is out/qa/<random>/ and holds only what the reviewer may know. The answers we hold back go to the caller, who
 // keeps them somewhere else: a film's name, its round and the key never lie beside its task.
@@ -13,9 +14,10 @@ import {ensureDir, ffmpegOk, probe, writeText} from '../study/lib.mjs';
 import {loudness} from '../cli/media.mjs';
 import {GRAY_H, GRAY_W, decodeAudio, decodeGray, detectCuts, swaps} from '../audit/video.mjs';
 import {audioRms, motionSeries} from '../audit/energy.mjs';
-import {frameSheets} from './frames.mjs';
+import {frameSheets, makeCode} from './frames.mjs';
+import {slateBoxes} from '../study/slate.mjs';
 import {choosePlants, plant} from './plant.mjs';
-import {LINES} from './replies.mjs';
+import {LINES, TELLS} from './replies.mjs';
 import {findHits, hitsText, secondsTable, slowSound, soundSheets} from './sound.mjs';
 
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -166,6 +168,27 @@ export async function gradeJob(mine, other, {swap = false, rand = Math.random} =
   const proof = 'Fill in `codes` with the code of every sheet you opened, in order. Then this JSON and nothing after it. Times are seconds of the film.';
   writeText(path.join(dir, 'task.md'), fill('grade', {how: how.join('\n\n'), standard: standard(), lines: LINES.map((l) => `\`${l}\``).join(', '), proof}));
   return {role: 'grade', dir, media: media(dir), key: {A: swap ? 'other' : 'this', B: swap ? 'this' : 'other', codes}};
+}
+
+/** Moments of a film that are laid beside each other to judge its design: enough to see a layout come back. */
+const MOMENTS = 12;
+
+/** Only what two films look like. Graded with movement and a story, a film of coloured bars with words on them was `good` for its look three times, and its owner called it sloppy. */
+export async function designJob(mine, other, {swap = false, rand = Math.random} = {}) {
+  const dir = newCase();
+  const codes = {};
+  const [w, h, head] = [640, 360, 56];
+  for (const [i, film] of (swap ? [other, mine] : [mine, other]).entries()) {
+    const letter = 'AB'[i];
+    codes[letter] = makeCode(3, rand);
+    const vf = `fps=${(MOMENTS / film.duration).toFixed(6)},scale=${w}:${h},pad=${w + 6}:${h + 6}:3:3:0x404040,tile=3x${MOMENTS / 3},pad=iw:ih+${head}:0:${head}:black`;
+    const plain = path.join(dir, `.${letter}.png`);
+    await ffmpegOk(['-y', '-i', film.file, '-map_metadata', '-1', '-an', '-vf', vf, '-frames:v', '1', '-update', '1', plain], 'moments');
+    await ffmpegOk(['-y', '-i', plain, '-vf', slateBoxes(codes[letter], (w + 6) * 3, head), '-frames:v', '1', '-update', '1', '-q:v', '2', path.join(dir, `${letter}.jpg`)], 'moments');
+    fs.rmSync(plain, {force: true});
+  }
+  writeText(path.join(dir, 'task.md'), fill('design', {how: '`A.jpg` and `B.jpg`: twelve frames each, at even distances from the first second to the last, three across. Open both at full size.', tells: Object.entries(TELLS).map(([k, v]) => `  - \`${k}\`: ${v}`).join('\n')}));
+  return {role: 'design', dir, media: media(dir), key: {A: swap ? 'other' : 'this', B: swap ? 'this' : 'other', codes}};
 }
 
 /** Ready-made claims that are true of a planted copy and false of a clean one. */

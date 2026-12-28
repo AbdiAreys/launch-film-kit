@@ -5,17 +5,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, capture, cli, die, loadTiming, pickFilm, readJson, rel, renderFor} from './lib.mjs';
 import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
-import {proof, sourceOf} from '../qa/gate.mjs';
-import {chainFindings, explainFindings, foundFindings} from './check-rules.mjs';
-import {checkJob, gradeJob, honest, level, lookJobs, opened} from '../qa/jobs.mjs';
+import {SHIPPED, proof, sourceOf} from '../qa/gate.mjs';
+import {chainFindings, explainFindings, foundFindings, inkFindings} from './check-rules.mjs';
+import {lookedFindings, lookedFor} from './looked.mjs';
+import {inksOf} from './scan.mjs';
+import {stripeWords, stripes} from '../audit/stripes.mjs';
+import {checkJob, designJob, gradeJob, honest, level, lookJobs, opened} from '../qa/jobs.mjs';
 import {matchPlants, trusted} from '../qa/plant.mjs';
-import {codesIn, combineGrades, jsonIn, lineFindings, readChecks, readFindings, readGrades, toldIn} from '../qa/replies.mjs';
+import {codesIn, combineDesign, combineGrades, jsonIn, lineFindings, readChecks, readDesign, readFindings, readGrades, toldIn} from '../qa/replies.mjs';
 import {DEFAULT_MODELS, createEngine, normalizeEngineName, scrub} from '../study/gemini.mjs';
 
 const {values: o, positionals} = cli(
   `
 npm run qa -- <film>                              one round: look, listen, grade, check, verdict
-npm run qa -- <film> --early                      only the grades, for the first proof. Until it holds, no film longer than 14 seconds can be rendered (docs/taste.md)
+npm run qa -- <film> --early                      only the design and the grades, for the first proof. Until it holds, no film longer than 14 seconds can be rendered (docs/taste.md)
 npm run qa -- <film> --status                     where the film stands; asks nobody
 npm run qa -- <film> --fixed 3,5 "what changed"   you think these are cured. Only the next round can close them
 npm run qa -- <film> --refuse 4 "why"             you disagree. If the next reviewers see it too, the owner decides
@@ -87,6 +90,11 @@ const show = (measured) => {
     const p = proof(film);
     console.log(p.ok ? '\n  THE PROOF HOLDS. The rest of the film can be built, in the same way.' : `\n  THE PROOF DOES NOT HOLD, so nothing longer is rendered yet. ${p.why} Go back to the step of docs/taste.md that this comes from, and do not polish.`);
   }
+  if (last?.design) {
+    const d = last.design;
+    console.log(`\n  The design, from twelve still frames beside ${film === 'moons' ? 'Press' : 'Moons'}: ${d.ok ? 'somebody chose this.' : `AVERAGE. ${d.reasons.join(', and ')}.`}${d.marked.length ? ` Frames with a mark of the average: ${d.marked.join(', ')} of 12.` : ''}`);
+    for (const l of d.lacks) console.log(`    What it lacks: ${l}`);
+  }
   if (last?.grades) {
     console.log(`\n  Great: ${list(last.great)}. Great for one of them: ${list(last.greatForOne)}. Not yet: ${list(last.notYet)}. Only one of them says not yet: ${list(last.doubts)}.`);
     if (last.against) console.log(`  Beside ${last.against}: ${{this: 'this one is better', other: 'the other one is better', same: 'no difference', split: 'they could not agree'}[last.better]}. That one was called great for ${list(last.otherGreat)}.`);
@@ -115,6 +123,9 @@ if (o.early) {
   const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
   const empty = [...explainFindings(brief), ...foundFindings(brief), ...chainFindings(brief, (await loadTiming(film)).TIMING)].filter((f) => f.level === 'error');
   if (empty.length) die(`Write down what the film has to say before somebody grades it:\n${empty.map((f) => `  ${f.msg}`).join('\n')}`);
+  const bars = proof(film).ok ? '' : stripeWords(stripes(video));
+  const unseen = SHIPPED.includes(film) || film.startsWith('zz-') || proof(film).ok ? [] : [...lookedFindings(lookedFor(film)), ...inkFindings(inksOf(film)), ...(bars ? [{msg: bars}] : [])];
+  if (unseen.length) die(`Nobody grades a film yet that came out of somebody's head. Look first, and then change what you find is ordinary:\n${unseen.map((f) => `  ${f.msg}`).join('\n')}`);
 }
 
 const engineName = !o.engine || o.engine === 'agent' ? 'agent' : normalizeEngineName(o.engine);
@@ -152,14 +163,19 @@ const example = path.join(ROOT, 'docs', 'media', 'press-720p.mp4');
 const bestHolds = best && heldUp(ledger.rounds.slice(0, ledger.rounds.indexOf(best) + 1)) && fs.existsSync(bestCut);
 const other = path.resolve(o.against ?? (bestHolds ? bestCut : example));
 if (!fs.existsSync(other)) die(`There is no film at ${rel(other)} to grade this one beside. Pass --against <file>.`);
+// The look has an example of its own, always the same one: what a film looks like is not settled by beating your own last cut.
+const looks = film === 'moons' ? example : path.join(ROOT, 'docs', 'media', 'moons-720p.mp4');
 
-if (!round.jobs['grade-1']) {
+if (!round.jobs['design-1']) {
   console.log('Making the folders for the reviewers (a minute or two)');
   const flatOther = path.join(dir, 'other.mp4');
   const theirs = other === bestCut ? {...mine, ...readJson(path.join(base, `round-${best.n}`, 'round.json')).mine, file: bestCut} : await level(other, flatOther);
   const jobs = o.early ? {} : await lookJobs(mine, dir);
   jobs['grade-1'] = await gradeJob(mine, theirs, {swap: false});
   jobs['grade-2'] = await gradeJob(mine, theirs, {swap: true});
+  const flatLooks = await level(looks, path.join(dir, 'looks.mp4'));
+  jobs['design-1'] = await designJob(mine, flatLooks, {swap: true});
+  jobs['design-2'] = await designJob(mine, flatLooks, {swap: false});
   round.jobs = jobs;
   round.against = other === example ? EXAMPLE : other === bestCut ? `the best cut so far (round ${best.n})` : rel(other);
   round.versions = other === bestCut;
@@ -205,7 +221,7 @@ Give each its line and not a word more: what you add is what it will find.\n`);
 // 1. Everybody who goes through the film works at the same time.
 const names = Object.keys(round.jobs).filter((x) => x !== 'check');
 const texts = {};
-for (const [i, name] of names.entries()) texts[name] = await reply(name, name === 'grade-2' ? 1 : name.startsWith('grade') ? 0 : i);
+for (const [i, name] of names.entries()) texts[name] = await reply(name, /^(grade|design)-/.test(name) ? Number(name.at(-1)) - 1 : i);
 stopIfWaiting();
 // how many, and not what: this file is committed, and what an agent was told may be private
 const told = names.filter((x) => toldIn(texts[x])).length;
@@ -213,7 +229,7 @@ const told = names.filter((x) => toldIn(texts[x])).length;
 const claims = [];
 const trust = {picture: true, sound: null};
 let ears = null;
-for (const name of names.filter((x) => !x.startsWith('grade'))) {
+for (const name of names.filter((x) => !/^(grade|design)-/.test(x))) {
   const {key, role} = round.jobs[name];
   const got = readFindings(texts[name], {duration: mine.duration});
   const match = matchPlants(key.plants, got.findings);
@@ -264,8 +280,26 @@ for (const name of ['grade-1', 'grade-2']) {
   views.push({film: got[me], better: got.better === 'same' ? 'same' : got.better === me ? 'this' : 'other'});
   if (got[it]) others.push({film: got[it], better: 'same'});
 }
+// What it looks like, from still frames alone. Both have to agree before it counts, and then no good grade for the look stands against it.
+const seen = [];
+for (const name of ['design-1', 'design-2']) {
+  const {key} = round.jobs[name];
+  const got = readDesign(texts[name]);
+  const [me, it] = key.A === 'this' ? ['A', 'B'] : ['B', 'A'];
+  if (!got[me] || !opened([key.codes.A, key.codes.B], [got.codes.A, got.codes.B]).ok) {
+    console.log(`  ${name}: did not open both sheets${got.problems.length ? `; ${got.problems[0]}` : ''}. What it says does not count.`);
+    continue;
+  }
+  // they were told letters, and the maker does not know them
+  const named = (s) => s.replace(new RegExp(`\\b${me}(?= (?:lacks|has|is|needs|mostly|goes|does)\\b|'s\\b)`, 'g'), 'this film').replace(new RegExp(`\\b${it}(?= (?:lacks|has|is|needs|mostly|goes|does)\\b|'s\\b)`, 'g'), 'the other one');
+  seen.push({film: got[me], better: got.better === 'same' ? 'same' : got.better === me ? 'this' : 'other', gap: got.gap, lacks: named(got.lacks)});
+}
+const design = seen.length === 2 ? combineDesign(seen) : null;
+if (design && !design.ok) {
+  for (const [i, v] of views.entries()) v.film.grades.look = {grade: 'not yet', t: v.film.grades.look.t, why: i ? v.film.grades.look.why : `The design is average: ${design.reasons.join(', and ')}. ${v.film.grades.look.why}`.trim(), lift: design.lacks[i] ?? v.film.grades.look.lift};
+}
 const g = views.length ? combineGrades(views) : null;
-if (views.length < 2) trust.picture = false;
+if (views.length < 2 || !design) trust.picture = false;
 const short = (l) => l.map((x) => ({grade: x.grade, t: x.t, why: x.why}));
 
 // 4. Into the ledger.
@@ -283,6 +317,7 @@ ledger = {
   rounds: [...ledger.rounds, {
     n, date: new Date().toISOString().slice(0, 10), sha, source: round.source, file: round.file, early: round.early, reviewers: engineName === 'agent' ? 'new agents' : models.join(', '), trusted: trust, ears, told, measured: round.measured,
     against: round.against, best: isBest,
+    ...(design && {design: {ok: design.ok, reasons: design.reasons, marked: design.marked, lacks: design.lacks, better: design.better}}),
     ...(g && {
       better: g.better, great: g.great, greatForOne: g.greatForOne, notYet: g.notYet, doubts: g.doubts, otherGreat: others.length === 2 ? combineGrades(others).great : [], keep: g.keep, bigger: g.bigger,
       sells: views.map((v) => ({what: v.film.sells, clearAt: v.film.clearAt, leaveAt: v.film.leaveAt, lines: v.film.shown.lines.length, said: v.film.shown.said.map((l) => l.line)})), grades: Object.fromEntries(Object.entries(g.lines).map(([k, v]) => [k, short(v)])),

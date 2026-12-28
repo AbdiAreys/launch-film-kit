@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -55,10 +56,15 @@ def api(url):
         "Accept-Version": "v1",
         "User-Agent": UA,
     })
-    with urllib.request.urlopen(req, timeout=60) as r:
-        rem = r.headers.get("X-Ratelimit-Remaining")
-        data = json.loads(r.read().decode("utf-8"))
-    print(f"[ratelimit remaining: {rem}]")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            rem = r.headers.get("X-Ratelimit-Remaining")
+            data = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            sys.exit("Unsplash gives a free key 50 requests an hour, and this hour's are used up. Go on with old pictures, which need no key (npm run photos -- art <name> \"...\"), and come back later.")
+        raise
+    print(f"[Unsplash requests left this hour: {rem}]")
     return data
 
 
@@ -126,7 +132,9 @@ def sheet(slug, cols=6, start=0, count=60):
         os.makedirs(os.path.dirname(thumb_path), exist_ok=True)
         if not os.path.exists(thumb_path):
             try:
-                open(thumb_path, "wb").write(fetch(p["urls"]["small"]))
+                small = fetch(p["urls"]["small"])
+                Image.open(io.BytesIO(small)).load()  # an empty or broken answer must not be kept
+                open(thumb_path, "wb").write(small)
             except Exception as e:
                 print("thumb fail", p["id"], e)
                 continue

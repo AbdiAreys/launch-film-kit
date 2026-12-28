@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, foundFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, foundFindings, inkFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
+import {looked, lookedFindings, lookedFor} from '../tools/cli/looked.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
 
 const timing = {grid: {total: 144}, shots: {hook: {from: 0, to: 72, events: {}}, stack: {from: 72, to: 144, events: {}}}};
@@ -323,4 +325,33 @@ test('a look that is a material stops the film, and art or flat motion does not'
   assert.deepEqual(themeFindings('**Look:** plates. Engravings of engines, and one thread that stays\n\nThe can stands on a gingham cloth for two seconds.'), []);
   assert.deepEqual(themeFindings(''), []);
   for (const file of ['templates/film', 'films/press', 'films/moons', 'films/hourfold', 'films/dot']) assert.deepEqual(themeFindings(fs.readFileSync(path.join(ROOT, file, 'brief.md'), 'utf8')), [], file);
+});
+
+test('colours: a theme is held against its own pictures, the brand, and the films that came with the kit', () => {
+  const inks = {a: ['#E34A50', '#FBD764', '#000000'], b: ['#F1E3CF']};
+  assert.deepEqual(inkFindings({theme: "a: '#E34A50', b: '#F0E2CE', c: '#FFFFFF', // #00FF00\n", inks}), inkFindings({theme: "x: '#E34A50'", inks}));
+  assert.match(inkFindings({theme: "a: '#2C4CF0', b: '#92CDFB', c: '#0D5B43'", inks})[0].msg, /3 of the 3 colours in theme\.ts are in none/);
+  assert.deepEqual(inkFindings({theme: "a: '#2C4CF0', b: '#92CDFB', c: '#0D5B43'", inks, brief: '**Brand colours:** #2C4CF0 #92CDFB #0D5B43\n'}), []);
+  assert.match(inkFindings({theme: "a: '#2C4CF0'", inks: null})[0].msg, /Nobody has read the colours/);
+  assert.deepEqual(inkFindings({theme: "a: '#000000', b: '#F2F2F2'", inks: null}), []);
+  assert.match(inkFindings({theme: "a: '#FF5A1F'", inks, others: {press: "x: '#FF5A1F'"}}).map((f) => f.msg).join(' '), /is a colour of films\/press/);
+});
+
+test('looked: what was opened since the film began is counted, and nothing else', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'looked-'));
+  try {
+    assert.equal(lookedFindings(lookedFor('acme', root)).length, 3);
+    looked('pictures', 'old', root);
+    looked('new', 'acme', root);
+    for (const x of ['moths', 'locks', 'locks']) looked('pictures', x, root);
+    looked('pieces', ['A', 'B', 'C', 'D'], root);
+    looked('fonts', ['voice=x'], root);
+    const left = lookedFindings(lookedFor('acme', root));
+    assert.equal(left.length, 1);
+    assert.match(left[0].msg, /opened 2 sheets of pictures \(moths, locks\)/);
+    looked('pictures', 'maps', root);
+    assert.deepEqual(lookedFindings(lookedFor('acme', root)), []);
+  } finally {
+    fs.rmSync(root, {recursive: true, force: true});
+  }
 });

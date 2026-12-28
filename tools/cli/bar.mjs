@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, capture, cli, die, readJson, rel, videoTarget, which} from './lib.mjs';
 import {LOOKS, METRICS, lively, score, summary} from '../audit/bar.mjs';
+import {stripeWords, stripes} from '../audit/stripes.mjs';
 
 const {values: o, positionals} = cli(
   `
@@ -13,6 +14,7 @@ npm run bar -- <film id | video file> [...more] [--film <film id>] [--energy liv
 Scores a finished film against the studied launch films, in picture and in sound:
 movement, time standing still, frame used, colour, loudness, bass, top end, stereo width and more.
 Prints one table per film: label, value, the studied films' p25 to p75, verdict, then the fixes for failing rows.
+It also counts plain bars and lines: a film with three or more of them in most of its frames is a set of boxes, and does not pass.
 A film meets the bar with no "far below" and at most two "below", and, unless it is meant to be calm, with every row of the
 second table: how fast it starts, how long you wait for something new, how much colour and how many places.
 Write "**Energy:** calm" in brief.md for a quiet film. For a video file, name its film with --film, or say --energy.
@@ -61,6 +63,7 @@ const reports = targets.map((t, i) => {
   if (!LOOKS[look]) die(`"${look}" is not a look. Write ${Object.keys(LOOKS).join(', ')}.`);
   const pace = energy === 'calm' ? [] : lively(got.m, look);
   const sum = summary(rows);
+  const bars = stripes(t.file);
   return {
     name: t.name,
     file: t.file === ROOT || t.file.startsWith(ROOT + path.sep) ? rel(t.file) : t.file,
@@ -69,7 +72,8 @@ const reports = targets.map((t, i) => {
     energy,
     look,
     lively: pace,
-    summary: {...sum, meets: sum.meets && pace.every((p) => p.verdict === 'ok')},
+    stripes: bars,
+    summary: {...sum, meets: sum.meets && pace.every((p) => p.verdict === 'ok') && !stripeWords(bars)},
   };
 });
 
@@ -120,11 +124,13 @@ const printFilm = (rep) => {
     }
     for (const p of short) console.log(`  fix: ${p.label}: ${LOOKS[rep.look].find((l) => l.key === p.key).fix}`);
   }
+  if (rep.stripes) console.log(`\n  plain bars and lines: three or more in ${Math.round(rep.stripes.many * 100)}% of the frames  ${stripeWords(rep.stripes) ? 'too many' : 'ok'}`);
+  if (stripeWords(rep.stripes)) console.log(`  fix: ${stripeWords(rep.stripes)}`);
   console.log(rep.summary.meets ? 'Meets the bar.' : `Below the bar on ${rep.summary.failing} of ${rep.rows.length}${rep.lively.length ? `, short of a lively film on ${short.length} of ${rep.lively.length}` : ''}.`);
 };
 
 if (o.json) {
-  const data = reports.map(({name, file, metrics, rows, energy, look, lively: pace, summary: sum}) => ({name, file, metrics, rows, energy, look, lively: pace, summary: sum}));
+  const data = reports.map(({name, file, metrics, rows, energy, look, lively: pace, stripes: bars, summary: sum}) => ({name, file, metrics, rows, energy, look, lively: pace, stripes: bars, summary: sum}));
   console.log(JSON.stringify(data.length === 1 ? data[0] : data, null, 2));
 } else {
   reports.forEach((rep, i) => {

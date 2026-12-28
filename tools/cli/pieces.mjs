@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {ROOT, capture, cli, die, needDeps, rel} from './lib.mjs';
+import {looked} from './looked.mjs';
 
 const HOME = path.join(ROOT, 'src', 'cinetic');
 const LIBRARY = path.join(HOME, 'kit', 'library');
@@ -167,6 +168,7 @@ Look for the job, not for a name. Take the move and never its look: one or two f
         const strip = out.replace(/mp4$/, 'jpg');
         const n = p.reel.to - p.reel.from + 1;
         const r = capture('ffmpeg', ['-v', 'error', '-y', '-i', out, '-vf', `select='not(mod(n,${Math.max(1, Math.floor(n / 12))}))',scale=480:-2,tile=4x3:padding=4`, '-frames:v', '1', '-q:v', '3', strip]);
+        looked('pieces', p.name);
         console.log(`${rel(out)}${r.status === 0 ? `\n${rel(strip)}` : ''}`);
       }
     } finally {

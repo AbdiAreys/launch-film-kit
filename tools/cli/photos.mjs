@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {creditsPage} from '../photos/credits.mjs';
 import {NO_FACES, drawn, facesIn, personWord} from '../photos/faces.mjs';
+import {hexes} from '../photos/colour.mjs';
 import {layOf} from '../photos/place.mjs';
+import {looked} from './looked.mjs';
 import {ROOT, capture, cli, die, filmForAssets, readJson, rel, run, which} from './lib.mjs';
 
 const USAGE = `
@@ -110,6 +112,7 @@ if (cmd === 'search') {
 } else if (cmd === 'sheet') {
   if (!args[0]) die('Say which search: photos sheet <slug>');
   uv(SEE, 'unsplash.py', ['sheet', ...args]);
+  looked('pictures', args[0]);
 } else if (cmd === 'get') {
   if (args.length < 3) die('photos get <slug> <index> <name>');
   const found = path.join(RAW, `search_${args[0]}.json`);
@@ -172,7 +175,11 @@ if (cmd === 'search') {
   if (!files.length) die(`public/${film}/photos/ is empty. The colours come out of the pictures, so the pictures come first (docs/taste.md).`);
   const out = path.join(ROOT, 'out', film, 'inks.jpg');
   fs.mkdirSync(path.dirname(out), {recursive: true});
-  if (run('uv', place('inks', out, ...files)) !== 0) process.exit(1);
+  const read = capture('uv', place('inks', out, ...files));
+  if (!read.ok) die(read.err.trim() || 'The colours could not be read.');
+  console.log(read.out.trim());
+  const pictures = Object.fromEntries(read.out.split('\n').map((l) => [l.split(':')[0].trim(), hexes(l)]).filter(([, c]) => c.length));
+  if (fs.existsSync(path.join(ROOT, 'films', film))) fs.writeFileSync(path.join(ROOT, 'films', film, 'inks.json'), `${JSON.stringify({about: 'The colours that are in this film\'s pictures. npm run check holds theme.ts against them. Written by npm run photos -- inks.', pictures}, null, 1)}\n`);
   console.log(`${rel(out)}: take two or three of these for the whole film, and none from anywhere else but the brand.`);
 } else if (cmd === 'outline') {
   const film = filmForAssets(args[0]);

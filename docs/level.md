@@ -77,6 +77,7 @@ Taste is not being quiet. [The example](../films/press/README.md#frame-by-frame)
 
 - **The word and the thing are one picture.** The mountain stands in the name, the sound hole is the O, the can wears its own word. A caption on one side with an object on the other is a slide: once in a film it is a rest, every time it is a
   template. Ask of each line what it could be made of, stand behind, be cut by or be carried on.
+- **No frame is built from rectangles.** Bars, rows, panels and lines across the picture are what is left when nobody designed it, and [an owner said so](taste.md#first-leave-the-average) in the strongest words we have heard. The edges in a frame come from the things in it: a wing, a hull, a letter, a hand's width of light. A band is there when it really is one, a road or a river. `npm run bar` counts them.
 - **No layout comes back** unless coming back is the point. In [plates](plates.md) the shape and the control stay, so everything round them changes. Cover the words: if two shots have the same shape, one of them is not designed yet.
 - **Everything on screen has a job.** Corner brackets, slashes, serial numbers, a status in small capitals, the product's name on its own screen: they only look technical. Take each thing away in turn. What nobody misses stays away.
 - **Apart or together, never nearly.** Two things overlap because you meant it, or they have clear room. A full stop that brushes a ticket, or a pointer over the one digit that matters, is an accident.

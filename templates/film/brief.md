@@ -28,6 +28,10 @@ There is no other one ([what it means](../../docs/standard.md#enterprise-level-a
 companies. "tech": black or white, one signal colour, the real screen or machine filmed close (`docs/tech.md`), when that is the best thing you have. "colour": flat motion, one large real thing at a time on a strong, plain ground, the way Press is made: for things people eat, wear, play
 or give, or when the owner asks for it. Choose from the product. In all three the ground, the words and the screens are clean: a film is never made of a texture (`docs/level.md`, "Art or flat, never a texture").
 
+**Brand colours:** none given
+
+Hex, and only what the owner or the product's own site says. Every other colour in `theme.ts` has to be in the film's pictures (`npm run photos -- inks`), and `npm run check` holds it to that.
+
 **Music:** dark techno
 
 Ask the owner what they would play under it, and write that here. Left alone it is slow, heavy, hypnotic techno with a woman's voice so blurred that the words are barely there (`docs/craft-sound.md`, "Which music").

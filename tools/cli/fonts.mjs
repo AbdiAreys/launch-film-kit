@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {letterFindings} from './check-rules.mjs';
 import {ROOT, capture, cli, die, filmForAssets, filmIds, readJson, rel, which} from './lib.mjs';
+import {looked} from './looked.mjs';
 import {fromBrand, partners, rank, spread} from '../fonts/pick.mjs';
 import {catalog, filmFontsDir, filmFontsFile, findFamily, getFont, ownFont, packageFile, parseChoice, readFilmFonts, sha} from '../fonts/store.mjs';
 
@@ -93,6 +94,7 @@ const sheet = async () => {
     accent: o.accent ?? o.ink,
     out,
   });
+  looked('fonts', sets);
   console.log(`${rel(out)}: ${sets.length} set${sets.length === 1 ? '' : 's'}. Look at it at full size, then: npm run fonts -- use ${film} <your choice>`);
 };
 

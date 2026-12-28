@@ -24,12 +24,30 @@ Before the first frame, seven files: this one, [explain it first](../../../docs/
 | 4. Building | [The product's screen in code](../../../docs/ui.md), [picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
 | 5. Fresh eyes | [The standard](../../../docs/standard.md), skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
-| A move will not come | `npm run pieces`, [192 finished moves by their job](../../../docs/parts.md#pieces): take the move, never its look. [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
+| A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
 Two films are the level. Their owner approved the first, and likes the design of the second more than nearly anything else made with the kit. **`films/press` for how a film explains and moves:** [frame by frame](../../../films/press/README.md#frame-by-frame). **`films/moons` for how it is designed:** [frame by frame](../../../films/moons/README.md#frame-by-frame).
 A new film is designed like the second and moves like the first. Look at both sheets (`docs/media/press.jpg`, `docs/media/moons.jpg`), read both pages (15 KB) and the `timing.ts` of Moons, to learn how it is made. Its `kit.tsx` can wait until you build. Never use their things or their chains, and in
 the plates look [change everything the page says is yours](../../../docs/plates.md#what-stays-and-what-has-to-be-yours): a film that could be mistaken for one that is here has failed. (`films/dot` is there for one reason, to show how a screen is drawn in code. As a film it did not explain its product.)
+
+## Nothing comes from your head
+
+What comes to your mind first is the average of everything you have read, and it looks like it. So each of these is looked up, opened and chosen from before you design with it. The commands keep a list of what you opened. `npm run qa -- <film> --early` asks for that list before anybody grades the film, and without a proof that holds nothing long can be rendered.
+
+| What the film needs | Where it comes from | What stops you if it did not |
+| --- | --- | --- |
+| Its pictures | `npm run photos -- art` (museums, no key) or `search` (photographs), then `sheet`. Three different kinds, every sheet opened. [What to ask for](../../../docs/plates.md#find-the-plates) | `qa --early` counts the sheets |
+| The shape that stays | In those pictures: `photos -- look` and `place` | Two reviewers, on the design |
+| Its colours | `npm run photos -- inks`: read off the pictures. Or the brand's own, written in `brief.md` | `check` holds every colour in `theme.ts` against them |
+| How things move | `npm run pieces -- --job join`, then `see` four or more, and open the pictures it makes ([how to use one](../../../docs/parts.md#pieces)). Then [parts](../../../docs/parts.md), and your own | `qa --early` counts the pieces |
+| Its letters | `npm run fonts -- suggest`, then `sheet` with the film's own words ([set-film-type](../set-film-type/SKILL.md)) | `qa --early` asks for the sheet |
+| Its screens | The product's real one, `npm run capture`, drawn again in code ([how](../../../docs/ui.md)) | `check` |
+| Its sound | [score-launch-film](../score-launch-film/SKILL.md): real recordings are in `assets/samples` | `check`, and a reviewer who takes it apart |
+| Its layout | The pictures again: where the shape stands in them is where it stands in the frame. Never bars, rows or panels | `qa` counts plain bars and lines, and does not start on a film that is made of them |
+| How good it has to be | `docs/media/moons.jpg` for the design, `docs/media/press.jpg` for the movement. Your frame beside theirs, at the same size | Two reviewers get twelve still frames of yours beside twelve of Moons. If both say most would have made it like this, the look is `not yet`, and no other grade makes up for it |
+
+You may find a better source than these. Then say in `brief.md` where you looked. What you may not do is skip the looking.
 
 ## Work inside the kit
 
@@ -70,8 +88,8 @@ feels something. Write three out.
 *Gate: a fresh agent can repeat the chain, say why each link follows, and say what the product does. A chain that is only about its own changes is thrown out, however good they are.*
 
 **3. The moving proof. This is the main gate.** [One frame you would print, then eight seconds from it](../../../docs/taste.md#4-one-frame-you-would-print). Two of them, from two chains that have nothing in common, and one is thrown away. Eight seconds each, with music: the opening and the hardest change, in their
-final materials. First at a quarter of the size, moving within minutes: stills hide a dead film. No second scene before it. The changes in [parts](../../../docs/parts.md) are code you can use today.
-*Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` says `THE PROOF HOLDS`: until it does, `demo` and `render` refuse anything longer than 14 seconds. `START AGAIN` means that: another idea, not more polish. Then the owner sees both, side by side.*
+final materials. First at a quarter of the size, moving within minutes: stills hide a dead film. No second scene before it. Before you design a move, watch four that somebody else finished (`npm run pieces -- see`).
+*Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` says `THE PROOF HOLDS`: two reviewers for the design, two for the film. Until it does, `demo` and `render` refuse anything longer than 14 seconds. `START AGAIN` means that: another idea, not more polish. Then the owner sees both, side by side.*
 
 Then write the plan, one line for each place, and `timing.ts`.
 
@@ -126,7 +144,7 @@ and list those choices at the end. Spending money and publishing still need a ye
 6. **A burst, then a rest, and the rest is alive:** something in the scene goes on. Nothing shakes, jitters or wobbles to fill the time, everything that moves has a cause you can see, and every thing is drawn whole
    ([finesse](../../../docs/level.md#finesse)). Before you show a cut, lay one frame of each shot side by side and go through [taste](../../../docs/level.md#taste).
 7. **The look belongs to the product.** `brief.md` names it: [plates](../../../docs/plates.md) unless the product asks for [tech](../../../docs/tech.md) or colour. It is [art or flat motion, never a texture](../../../docs/level.md#art-or-flat-never-a-texture): nothing knitted, woven, wooden or stone from the first frame to the last. In all three, many places,
-   and one rule that holds them together from the first frame to the mark.
+   and one rule that holds them together from the first frame to the mark. **No plain rectangles and no plain lines as a layout:** a picture fills the frame, or one real thing does ([taste in the level](../../../docs/level.md#taste)).
 
 **The words**
 

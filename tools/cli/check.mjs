@@ -5,11 +5,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, foundFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, foundFindings, inkFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {loadPieces, pieceFindings} from './pieces.mjs';
 import {crowdFindings, pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
-import {scan} from './scan.mjs';
+import {inksOf, scan} from './scan.mjs';
 import {SHIPPED} from '../qa/gate.mjs';
 import {WORDS_TAG} from '../../src/engine/words.ts';
 import {drawn, facesIn} from '../photos/faces.mjs';
@@ -72,7 +72,10 @@ add(plainRenderFindings(Object.fromEntries((fs.existsSync(blenderDir) ? fs.readd
 add(themeFindings(brief));
 if (!film.startsWith('zz-')) add(explainFindings(brief));
 if (!film.startsWith('zz-')) add(chainFindings(brief, TIMING));
-if (!film.startsWith('zz-') && !SHIPPED.includes(film)) add(foundFindings(brief));
+if (!film.startsWith('zz-') && !SHIPPED.includes(film)) {
+  add(foundFindings(brief));
+  add(inkFindings(inksOf(film)));
+}
 
 // the fonts
 const fonts = readFilmFonts(film)?.fonts ?? null;

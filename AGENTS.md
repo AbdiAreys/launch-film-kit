@@ -35,6 +35,8 @@ For a film, seven files before the first frame, about 82 KB in all, and the page
 
 Before you show a film to anybody: [the standard](docs/standard.md) it is graded on, and [the round](docs/08-review-loop.md) that grades it.
 
+**[Nothing comes from your head](.agents/skills/make-launch-film/SKILL.md#nothing-comes-from-your-head).** Pictures, shape, colours, moves, letters and the level each have a place to look and a command that opens it. The commands count what was opened, and a film for which nobody looked is not graded, so it cannot be rendered long either.
+
 Each rule has one home and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
 
 ## Files

@@ -1,6 +1,8 @@
 // The rules behind `npm run check` that need no rendering. Each one takes plain data and returns findings
 // ({level: 'error' | 'warn', msg}), so each can be tested on a small fixture. check.mjs gathers the data and prints.
 
+import {apart, grey, hexes} from '../photos/colour.mjs';
+
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const f = (level, msg) => ({level, msg});
 
@@ -114,6 +116,25 @@ export const foundFindings = (briefText) => {
   const empty = lines.filter((m) => m[2].trim().split(/\s+/).filter(Boolean).length < 3).map((m) => m[1].split(',')[0]);
   if (lines.length >= 5 && !empty.length) return [];
   return [f('error', `brief.md does not say what was found before the film was designed${empty.length ? ` (still empty: ${empty.map((e) => `"${e}"`).join(', ')})` : ''}. A look that nobody can point at was made up: do the steps of docs/taste.md, and write a line for each.`)];
+};
+
+/** As far from an ink in the film's own pictures as a colour may be, and still be that ink in another light. */
+const SAME_INK = 16;
+/** The colours of theme.ts, held against the ones that were read out of the film's pictures (films/<film>/inks.json), the owner's own, and the colours of the films that came with the kit.
+ * Measured on two films: of the one that was liked, 3 of 14 colours were in none of its pictures. Of the one that was called sloppy, 17 of 20, and its orange was the orange of films/press. */
+export const inkFindings = ({theme, inks, brief = '', others = {}}) => {
+  const own = hexes(/^\*\*Brand colours:\*\*(.*)$/im.exec(brief)?.[1]);
+  const mine = hexes(String(theme ?? '').replace(/^\s*\/\/.*$/gm, '')).filter((c) => !grey(c) && !own.some((b) => apart(b, c) <= SAME_INK));
+  const found = Object.values(inks ?? {}).flat();
+  const out = [];
+  for (const [film, text] of Object.entries(others)) {
+    const taken = mine.filter((c) => !found.some((i) => apart(i, c) < 2.5) && hexes(text).some((b) => !grey(b) && apart(b, c) < 2.5));
+    if (taken.length) out.push(f('error', `${taken.join(' and ')} in theme.ts ${taken.length === 1 ? 'is a colour' : 'are colours'} of films/${film}. An example shows how a film is made and is never where its colours come from: npm run photos -- inks.`));
+  }
+  if (!inks) return mine.length ? [...out, f('error', 'Nobody has read the colours out of this film\'s pictures: npm run photos -- inks <film>, open the sheet, and take two or three from it (docs/taste.md, step 3).')] : out;
+  const made = mine.map((c) => ({c, near: Math.min(...found.map((i) => apart(i, c)))})).filter((x) => x.near > SAME_INK).sort((a, b) => b.near - a.near);
+  if (made.length > Math.max(1, Math.floor(mine.length / 3))) out.push(f('error', `${made.length} of the ${mine.length} colours in theme.ts are in none of this film's pictures: ${made.map((x) => x.c).join(', ')}. A colour that was made up is what makes a film look like a template. Take them from out/<film>/inks.jpg, or, when the owner gave them, write them after "**Brand colours:**" in brief.md.`));
+  return out;
 };
 
 /** The film's idea, written down as a chain before anything is drawn, with every join saying what crosses it. A film without one is a row of slides. */

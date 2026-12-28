@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {SHIPPED} from '../qa/gate.mjs';
 import {ROOT, cli, readJson} from './lib.mjs';
 
 const PUB = path.join(ROOT, 'public');
@@ -87,3 +88,10 @@ Every command that renders does this first, so run it only to see the list.
     console.log(`${id}: 3D ${seqs.join(', ') || 'none yet'} | photos ${Object.keys(f.photos).length} | mix ${f.mix ? 'yes' : 'none yet'}`);
   }
 }
+
+/** What inkFindings needs to know about a film: its theme, the colours that were read out of its pictures, its brief, and the themes of the films that came with the kit. */
+export const inksOf = (film, root = ROOT) => {
+  const text = (...at) => (fs.existsSync(path.join(root, 'films', ...at)) ? fs.readFileSync(path.join(root, 'films', ...at), 'utf8') : '');
+  const inks = text(film, 'inks.json');
+  return {theme: text(film, 'theme.ts'), inks: inks ? JSON.parse(inks).pictures : null, brief: text(film, 'brief.md'), others: Object.fromEntries(SHIPPED.map((id) => [id, text(id, 'theme.ts')]))};
+};

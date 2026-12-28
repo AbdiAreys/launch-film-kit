@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ROOT, cli, die, readJson, rel} from './lib.mjs';
+import {looked} from './looked.mjs';
 import {asLines, briefs, draw} from './spark.mjs';
 
 const TEXT = /\.(ts|tsx|md|json|txt)$/;
@@ -118,6 +119,7 @@ to. Everything in it is replaced. <id> is a lower-case folder name. A new film i
   if (!positionals[0]) die('Name the film: npm run new -- <id> --name "Product"');
   try {
     const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars)});
+    looked('new', positionals[0]);
     console.log(`films/${positionals[0]}: ${files.length} files.\nNext: npm run studio, then fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}. Its pictures and fonts are placeholders: yours come from the steps in docs/taste.md.`);
   } catch (e) {
     die(e.message);

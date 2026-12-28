@@ -4,6 +4,19 @@ import {parseTime} from '../study/lib.mjs';
 /** The ten lines of docs/standard.md, which a film is graded on. A test holds the two together. */
 export const LINES = ['idea', 'product', 'flow', 'motion', 'pace', 'native', 'look', 'sound', 'feeling', 'surprise'];
 
+/** What gives away a frame that nobody chose. A reviewer who sees only still frames marks them (tools/qa/prompts/design.md); docs/taste.md is how not to get them. */
+export const TELLS = {
+  bars: 'words on plain coloured bars, panels or cards, and the bars are the layout',
+  beside: 'a cut-out or an object on a plain ground with words beside it, like a slide',
+  table: 'a list, a table or a dashboard with small labels',
+  'one-voice': 'one heavy sans, one size, one left edge, as in the frame before',
+  centred: 'a line in the middle with a smaller line under it',
+  glow: 'near-black with a glow, a grid, dust, glass or a gradient',
+  lost: 'small things in the middle of a frame that is otherwise empty, and nothing answers them',
+  pasted: 'things from different worlds put on top of each other: another light, another grain, a hard edge',
+  decoration: 'marks, lines or labels that only look technical or pretty, and that nobody would miss',
+};
+
 export const KINDS = {
   picture: ['covered', 'cut-off', 'unreadable', 'misspelt', 'frozen', 'flash', 'jump', 'shaking', 'pasted', 'broken', 'untrue'],
   sound: ['sound-missing', 'sound-wrong', 'sound-late', 'sound-loud'],
@@ -251,3 +264,40 @@ export const lineFindings = (g) => [...g.notYet, ...(g.doubts ?? []).filter((l) 
   const [x, y] = g.lines[l].filter((v) => v.grade === 'not yet');
   return {t: x.t ?? y?.t ?? 0, kind: l, area: 'standard', severity: HOLDS.includes(l) ? 'must' : 'should', what: [x.why, y?.why].filter(Boolean).join(' / '), fix: [x.lift, y?.lift].filter(Boolean).join(' / ')};
 });
+
+/** A reply to tools/qa/prompts/design.md: what two films look like, frame by frame, from still pictures alone. */
+export const readDesign = (text) => {
+  const parsed = jsonIn(text);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {better: 'same', gap: 'none', lacks: '', codes: {A: '', B: ''}, A: null, B: null, problems: [noJson]};
+  const problems = [];
+  const film = (letter) => {
+    const x = parsed[letter];
+    if (!x || !Array.isArray(x.frames) || !x.frames.length) {
+      problems.push(`the frames of ${letter} were not listed`);
+      return null;
+    }
+    const frames = x.frames.map((f, i) => ({n: Number(f?.n) || i + 1, layout: String(f?.layout ?? '').trim(), fills: String(f?.fills ?? '').trim(), tells: (Array.isArray(f?.tells) ? f.tells : []).map((t) => String(t).trim().toLowerCase()).filter((t) => t in TELLS)}));
+    return {average: /^y/i.test(String(x.average ?? '')), why: String(x.why ?? '').trim(), frames};
+  };
+  const codes = Object.fromEntries(['A', 'B'].map((l) => [l, String(parsed.codes?.[l] ?? '').toUpperCase()]));
+  return {better: ['A', 'B'].includes(parsed.better) ? parsed.better : 'same', gap: ['some', 'class'].includes(parsed.gap) ? parsed.gap : 'none', lacks: String(parsed.lacks ?? '').trim(), codes, A: film('A'), B: film('B'), problems};
+};
+
+/** As large a part of the frames as may carry a mark of the average, when both reviewers see it in the same frame. The two films their owner likes had it in 4 and 5 of twelve, the one called sloppy in 9. */
+const AVERAGE_FRAMES = 7 / 12;
+/**
+ * Two reviewers on the look of one film. `views` is [{film, better, gap, lacks}], `better` said as this, other or same. It is designed unless both say that it is what most would have made, or that it is
+ * a class below, or most of its frames carry a mark of the average for both of them. A film may lose against the example and still be designed.
+ */
+export const combineDesign = (views) => {
+  const [a, b] = views.map((v) => v.film);
+  const marked = (b?.frames ?? []).filter((f) => f.tells.length && a.frames.some((g) => g.n === f.n && g.tells.length)).map((f) => f.n);
+  const count = {};
+  for (const f of [...a.frames, ...(b?.frames ?? [])]) for (const t of f.tells) count[t] = (count[t] ?? 0) + 1;
+  const most = Object.entries(count).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([t]) => TELLS[t]);
+  const reasons = [];
+  if (views.length > 1 && views.every((v) => v.film.average)) reasons.push('both say most designers, or most programs, would have made it like this');
+  if (views.length > 1 && views.every((v) => v.better === 'other' && v.gap === 'class')) reasons.push('both say it is a class below the example');
+  if (marked.length > a.frames.length * AVERAGE_FRAMES) reasons.push(`${marked.length} of ${a.frames.length} frames carry a mark of the average, most often: ${most.join('; ')}`);
+  return {ok: !reasons.length, reasons, marked, most, lacks: views.filter((v) => v.better !== 'this').map((v) => v.lacks).filter(Boolean), better: views.map((v) => v.better)};
+};

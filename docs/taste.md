@@ -18,6 +18,9 @@ These give the average away. Two of them in one frame, and nobody made it:
 - Everything fades up a little, one after the other, on one curve.
 - A window with three grey lines, a chart without numbers, a name nobody has.
 - Things that float: nothing touches anything, nothing has weight.
+- **Plain rectangles and plain lines.** Words on coloured bars, panels or cards, and the bars are the layout. An owner about twelve frames of such a film: "the amount of plain rectangles and plain lines across this photo is genuinely sickening, this is horrible work". So they are counted: `npm run qa` does not start on a film with three or more of them in most of its frames.
+- A cut-out on a plain ground with words beside it, like a slide.
+- One heavy sans, one size, one left edge, in one shot after the other.
 - A thing that was chosen because it is pretty. Nobody can say what it has to do with the product.
 
 ## 1. Look before you think
@@ -82,14 +85,17 @@ Start on it, and let [every thing be made out of the last one](chains.md#ways-on
 
 - **Both ends of size, close together.** Within five seconds something is so near that it runs over the edges, and something is small and alone in a lot of room. A film that keeps one distance is a slide show, however well it moves.
 - **Say each move first, as you would tell an actor.** "The slip is stiff paper: the corner lifts, it bends, the rest follows, it drops flat and the edge taps." Then code that. What was touched goes first and the rest is dragged after it. Heavy starts slowly and stops late. What stands on something does not slide on it.
-- **Need a move you cannot picture?** [Look one up by its job](parts.md#pieces), watch it, and make it out of your own thing.
+- **Watch four finished moves before you design one:** `npm run pieces -- --job join`, then `see` them and open the pictures ([how](parts.md#pieces)). You know what a good one does in frame three only after you have seen it. Then make yours out of your own thing.
 
 Then open every frame of yours (`npm run stills -- acme every:1 --sheet 10`) and write down ten small things that are wrong. Cure them. Do it once more: hold the weakest second beside the best one, and mend the weakest. Most of what people call taste happens here, and there is no time for it when the film is forty seconds long.
 
 ```sh
 npm run demo -- acme
-npm run qa -- acme --early         # two new reviewers. The proof holds when something is great, and look, motion and flow are not `not yet`
+npm run qa -- acme --early         # four new reviewers. The proof holds when something is great, and look, motion and flow are not `not yet`
 ```
+
+Two of the four see no movement and hear nothing. They get twelve still frames of yours beside twelve of [Moons](media/moons.jpg), and say for each frame what fills it and which [marks of the average](#first-leave-the-average) it has. **When both say that most would have made it like this, or most frames carry such a mark for both, the look is `not yet`,** whatever else is good.
+You do not have to beat Moons. You have to be able to hang beside it. The command also asks what you looked at: three kinds of pictures, four moves, one sheet of letters, and colours that are in your pictures. It counts what was opened, not what the brief says.
 
 **Until it holds, `demo` and `render` draw nothing longer than 14 seconds.** The same half hour buys eight seconds that somebody watches twice, or forty that nobody finishes. When it does hold, the rest of the film is made of the same pictures, shape, inks and control. Nothing new is invented after this either.
 
@@ -114,7 +120,7 @@ And two that nobody orders. **Boredom** is equal cards, one size, a whole window
 
 | What you see | What was made up | Go back to |
 | --- | --- | --- |
-| Coloured bars, cards or panels, with words on them | The layout | 4: one picture fills the frame, and it is the layout |
+| Coloured bars, cards or panels, with words on them. Lines that only divide | The layout | 4: one picture fills the frame, and it is the layout. Other colours for the bars change nothing |
 | Many bright flat colours that fight | The colours | 3 |
 | Every shot looks designed, and none belongs to the next | The shape, once for each shot | 2 |
 | A clever theme that has to be explained | The theme, in words | 1 |
