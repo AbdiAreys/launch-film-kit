@@ -22,15 +22,16 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 
 ## Read these first
 
-For a film, six files before the first frame, about 57 KB in all, and the pages of the two example films, 15 KB. Everything else waits until its step.
+For a film, seven files before the first frame, about 63 KB in all, and the pages of the two example films, 15 KB. Everything else waits until its step.
 
 1. [make-launch-film](.agents/skills/make-launch-film/SKILL.md): the method, its gates, room to play, and the rules. It has a table of
    [what to open at each step](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when).
 2. [Explain it first](docs/explain.md): what the film has to say, and how a picture says it. Nothing is designed before this.
-3. [The level](docs/level.md): what a finished film does, second by second and in numbers.
-4. [Chains](docs/chains.md): the idea, and how one thing becomes the next.
-5. The look, which is [art or flat motion and never a texture](docs/level.md#art-or-flat-never-a-texture). A new film starts from [plates](docs/plates.md): designed like [Moons](docs/media/moons.jpg), moved like [Press](docs/media/press.jpg). The others are [tech](docs/tech.md), and [worlds](docs/worlds.md) for the colour look.
-6. [Parts](docs/parts.md): the moves that are ready as code.
+3. [Where taste comes from](docs/taste.md): find the look, never invent it. Five steps with a command behind each, and no film longer than 14 seconds is drawn before they came to something.
+4. [The level](docs/level.md): what a finished film does, second by second and in numbers.
+5. [Chains](docs/chains.md): the idea, and how one thing becomes the next.
+6. The look, which is [art or flat motion and never a texture](docs/level.md#art-or-flat-never-a-texture). A new film starts from [plates](docs/plates.md): designed like [Moons](docs/media/moons.jpg), moved like [Press](docs/media/press.jpg). The others are [tech](docs/tech.md), and [worlds](docs/worlds.md) for the colour look.
+7. [Parts](docs/parts.md): the moves that are ready as code.
 
 Before you show a film to anybody: [the standard](docs/standard.md) it is graded on, and [the round](docs/08-review-loop.md) that grades it.
 

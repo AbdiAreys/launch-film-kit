@@ -25,8 +25,8 @@ There is no other one ([what it means](../../docs/standard.md#enterprise-level-a
 **Look:** plates
 
 "plates": old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control (`docs/plates.md`). Start here for software, AI, robots and products for
-companies. "tech": black or white, one signal colour, the real screen or machine filmed close (`docs/tech.md`), when that is the best thing you have. "colour": flat motion on many strong, plain grounds with real things on them, the way Press is made: for things people eat, wear, play
-or give, and for anything that finds no plates of its own. Choose from the product. In all three the ground, the words and the screens are clean: a film is never made of a texture (`docs/level.md`, "Art or flat, never a texture").
+companies. "tech": black or white, one signal colour, the real screen or machine filmed close (`docs/tech.md`), when that is the best thing you have. "colour": flat motion, one large real thing at a time on a strong, plain ground, the way Press is made: for things people eat, wear, play
+or give, or when the owner asks for it. Choose from the product. In all three the ground, the words and the screens are clean: a film is never made of a texture (`docs/level.md`, "Art or flat, never a texture").
 
 **Music:** dark techno
 
@@ -61,6 +61,14 @@ Then every line of words in the film, and what the picture does while it is ther
 
 | The line | What does it on screen | Seconds |
 | --- | --- | --- |
+
+## What was found, before anything was designed
+
+`docs/taste.md`, steps 1 to 3. Nothing here is made up.
+
+1. **Three kinds of pictures I looked at, and the one I would hang on a wall:**
+2. **The shape they share, and where it stands:**
+3. **Two or three colours, and the picture each was read off:**
 
 ## What the film shows
 

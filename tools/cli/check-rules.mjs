@@ -79,9 +79,9 @@ export const starterFindings = (sources) => {
   const out = [];
   for (const [file, source] of Object.entries(sources ?? {})) {
     const text = String(source);
-    const left = ['a real thing goes here', 'and here it does something', "'What do', 'they get'", "'Say', 'it'", 'yourproduct.com', "'What', 'it', 'is,'"].filter((s) => text.includes(s));
+    const left = ['Ask for it here', 'What it is, in five words', 'plate-barrels', 'plate-globe', 'plate-sky', 'balloon-globe', 'balloon-lyon', 'balloon-stripes'].filter((s) => text.includes(s));
     if (left.length) out.push(f('error', `${file} still shows the starter film (${left[0]}). Put the film's own thing there.`));
-    if (text.includes("[['#0D0E10', '#ECEDEE'], ['#ECEDEE', '#0D0E10'], ['#FF5A1F', '#0D0E10']")) out.push(f('error', `${file} still has the starter film's colours in PAIRS. Take them from the things in the film and from the brand.`));
+    if (['#F5E8D3', '#1D1921', '#E58E5A'].every((c) => text.includes(c))) out.push(f('error', `${file} still has the starter film's colours. Take yours out of your own pictures: npm run photos -- inks (docs/taste.md).`));
   }
   return out;
 };

@@ -3,9 +3,10 @@
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import {ROOT, capture, cli, die, pickFilm, readJson, rel, renderFor} from './lib.mjs';
+import {ROOT, capture, cli, die, loadTiming, pickFilm, readJson, rel, renderFor} from './lib.mjs';
 import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
-import {sourceOf} from '../qa/gate.mjs';
+import {proof, sourceOf} from '../qa/gate.mjs';
+import {chainFindings, explainFindings} from './check-rules.mjs';
 import {checkJob, gradeJob, honest, level, lookJobs, opened} from '../qa/jobs.mjs';
 import {matchPlants, trusted} from '../qa/plant.mjs';
 import {codesIn, combineGrades, jsonIn, lineFindings, readChecks, readFindings, readGrades, toldIn} from '../qa/replies.mjs';
@@ -14,7 +15,7 @@ import {DEFAULT_MODELS, createEngine, normalizeEngineName, scrub} from '../study
 const {values: o, positionals} = cli(
   `
 npm run qa -- <film>                              one round: look, listen, grade, check, verdict
-npm run qa -- <film> --early                      only the grades: for a first proof or a rough cut, before anybody hunts for faults
+npm run qa -- <film> --early                      only the grades, for the first proof. Until it holds, no film longer than 14 seconds can be rendered (docs/taste.md)
 npm run qa -- <film> --status                     where the film stands; asks nobody
 npm run qa -- <film> --fixed 3,5 "what changed"   you think these are cured. Only the next round can close them
 npm run qa -- <film> --refuse 4 "why"             you disagree. If the next reviewers see it too, the owner decides
@@ -82,6 +83,10 @@ const show = (measured) => {
   }
   const unshown = (last?.sells ?? []).flatMap((x) => (x.said?.length ? [`${x.said.length} of ${x.lines}: ${x.said.map((s) => `"${s}"`).join(', ')}`] : []));
   if (unshown.length) console.log(`  Lines that nothing on screen did:\n${unshown.map((x) => `    ${x}`).join('\n')}`);
+  if (last?.early) {
+    const p = proof(film);
+    console.log(p.ok ? '\n  THE PROOF HOLDS. The rest of the film can be built, in the same way.' : `\n  THE PROOF DOES NOT HOLD, so nothing longer is rendered yet. ${p.why} Go back to the step of docs/taste.md that this comes from, and do not polish.`);
+  }
   if (last?.grades) {
     console.log(`\n  Great: ${list(last.great)}. Great for one of them: ${list(last.greatForOne)}. Not yet: ${list(last.notYet)}. Only one of them says not yet: ${list(last.doubts)}.`);
     if (last.against) console.log(`  Beside ${last.against}: ${{this: 'this one is better', other: 'the other one is better', same: 'no difference', split: 'they could not agree'}[last.better]}. That one was called great for ${list(last.otherGreat)}.`);
@@ -103,6 +108,14 @@ const show = (measured) => {
 if (o.status) process.exit(show(ledger.rounds.at(-1)?.sha === sha ? ledger.rounds.at(-1).measured : {check: null, audit: null, bar: null}));
 
 // ---- the round
+
+// a proof of what? A brief that is written after the film explains nothing: two cold films were made first and argued for later
+if (o.early) {
+  const briefFile = path.join(ROOT, 'films', film, 'brief.md');
+  const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
+  const empty = [...explainFindings(brief), ...chainFindings(brief, (await loadTiming(film)).TIMING)].filter((f) => f.level === 'error');
+  if (empty.length) die(`Write down what the film has to say before somebody grades it:\n${empty.map((f) => `  ${f.msg}`).join('\n')}`);
+}
 
 const engineName = !o.engine || o.engine === 'agent' ? 'agent' : normalizeEngineName(o.engine);
 const models = (o.model ?? (engineName === 'antigravity' ? 'gemini-4-neon-medium,gemini-helium-medium' : DEFAULT_MODELS[engineName] ?? 'agent')).split(',');

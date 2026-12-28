@@ -7,7 +7,7 @@ import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
 import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
-import {pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
+import {crowdFindings, pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {scan} from './scan.mjs';
 import {WORDS_TAG} from '../../src/engine/words.ts';
 import {drawn, facesIn} from '../photos/faces.mjs';
@@ -180,7 +180,9 @@ if (o.picture) {
     }),
   );
   if (reads.size < every.length) add([{level: 'warn', msg: `${every.length - reads.size} frames did not answer where their words are.`}]);
-  add(wordFindings(every.filter((n) => reads.has(n)).map((n) => ({f: n, words: reads.get(n)}))));
+  const read = every.filter((n) => reads.has(n)).map((n) => ({f: n, words: reads.get(n)}));
+  add(wordFindings(read));
+  add(crowdFindings(read));
   await browser.close({silent: true});
   fs.rmSync(tmp, {recursive: true, force: true});
   if ([...bytes.values()].some((b) => !b)) add([{level: 'error', msg: 'ffmpeg could not read some rendered frames, so the picture checks did not run.'}]);

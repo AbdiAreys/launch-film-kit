@@ -3,20 +3,26 @@
 // every cut sits on a beat: makeGrid says so when the BPM does not allow it.
 import {makeGrid, type Timing} from '../../src/engine/grid.ts';
 
+// A new film is as long as its proof. It gets more bars when the proof holds (docs/taste.md), and no sooner.
 export const G = makeGrid(__BPM__, __BARS__);
-const {at} = G;
+const {at, beat} = G;
 
 const shots = {
-  // 1. The hook: three lines, one a beat, the first on frame 0. Something specific is moving before anybody can scroll.
-  ask: {from: at(1), to: at(3), events: {land: [0, G.beat, 2 * G.beat]}},
-  // 2. The middle: one thing a bar. A list of events can be built, so it grows with the film. When you know your things, give each a shot
-  // of its own. Every shot after the first says how it is joined (`join`, explained in src/engine/grid.ts): `carry` names the
-  // thing that visibly crosses.
-  things: {from: at(3), to: at(G.bars - 1), events: {step: Array.from({length: G.bars - 4}, (_, i) => i * G.bar)}, join: {how: 'carry', what: 'the card stands where it was, and crosses to be the first thing'}},
-  // 3. The card becomes the mark, then the name, what it is, and where to get it. The last shot ends exactly on the last frame of the film.
-  end: {from: at(G.bars - 1), to: at(G.bars + 1), events: {land: G.beat, line: G.bar, url: G.bar + G.beat}, join: {how: 'carry', what: 'the card, which shrinks into the mark'}},
+  // 1. One shape, three pictures of it, changed in place on the beat. The pointer goes through all of them, so there is always something on its way.
+  find: {from: at(1), to: at(2), events: {plate: [0, beat, 2 * beat]}},
+  // 2. It is picked, the control comes out of it, and somebody asks. The press is on the last beat.
+  ask: {from: at(2), to: at(3), events: {pick: 0, type: 8, press: 3 * beat}, join: {how: 'carry', what: 'the picture, which goes on'}},
+  // 3. It is done, while we watch: one thing on every beat, and each one arrives where it will stay.
+  done: {from: at(3), to: at(G.bars - 1), events: {up: [beat, 2 * beat, 3 * beat]}, join: {how: 'carry', what: 'the picture, which goes on'}},
+  // 4. The name, on the thing that was there from the start. Everything round it goes on, by one step a beat, to the last frame.
+  end: {from: at(G.bars - 1), to: at(G.bars + 1), events: {name: 0, line: beat}, join: {how: 'carry', what: 'the picture, which goes on'}},
 } satisfies Timing['shots'];
 
 export const T = shots;
 export type ShotId = keyof typeof shots;
-export const TIMING: Timing = {grid: G, shots};
+export const TIMING: Timing = {
+  grid: G,
+  shots,
+  // the pictures of the burst are changed in place, round a shape that stands still: it is meant, and `npm run smooth` prints it with the reason
+  declared: shots.find.events.plate.slice(1).map((f) => ({from: f - 1, to: f + 1, why: 'a burst: the picture changes in place and the balloon does not move'})),
+};

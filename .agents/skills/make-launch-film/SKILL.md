@@ -13,14 +13,14 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 
 ## What to read, and when
 
-Before the first frame, six files: this one, [explain it first](../../../docs/explain.md), [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
+Before the first frame, seven files: this one, [explain it first](../../../docs/explain.md), [where taste comes from](../../../docs/taste.md), [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
 ([plates](../../../docs/plates.md), where a new film starts; or [tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level says what a finished film does; [the standard](../../../docs/standard.md) is what it is graded on. Open the rest when you get there:
 
 | Step | Open |
 | --- | --- |
 | 1. One page | [Intake](../../../docs/01-intake.md). [Brand](../../../docs/brand.md) if there is only a name and a mark. Skill `study-launch-films` for the owner's references |
-| 2. Play, then chains | [Play first](#play-first). Skill `pitch-launch-film`, when the ideas are all ordinary |
-| 3. The proof | The page of your look again, [worlds](../../../docs/worlds.md) if there are photographed or 3D things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, and, once the proof is good, [the plan](../../../docs/03-treatment.md) |
+| 2. Look, play, then chains | [Taste](../../../docs/taste.md), its first three steps. [Play first](#play-first). Skill `pitch-launch-film`, when the ideas are all ordinary |
+| 3. The proof | [Taste](../../../docs/taste.md), steps 4 and 5. The page of your look again, [worlds](../../../docs/worlds.md) if there are photographed or 3D things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, and, once the proof is good, [the plan](../../../docs/03-treatment.md) |
 | 4. Building | [The product's screen in code](../../../docs/ui.md), [picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
 | 5. Fresh eyes | [The standard](../../../docs/standard.md), skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
 | 6. Delivery | [Delivery](../../../docs/09-master-deliver.md) |
@@ -37,8 +37,8 @@ The commands, engine and fonts are beside this skill. If the folder you are in h
 `https://github.com/AbdiAreys/launch-film-kit` next to the product, run `npm install` there, and make the film in that copy.
 Never build inside a plugin's cache.
 
-The starter film from `npm run new` already moves and has a tune. It is plain on purpose, one card and simple type, so it suggests no idea. All of it goes. If its
-card, colours or words are still there at the end, the film is not finished.
+The starter film from `npm run new` is ten seconds long, moves and has a tune. It was made by [the five steps](../../../docs/taste.md) from three old prints of balloons, so it shows what they come to. Learn how little is in it, and then replace all of it: `npm run check` fails a film that still
+has its pictures, colours or words. A new film is as long as its proof, and gets more bars in `timing.ts` when the proof holds.
 
 Then send the owner **one** message: what you read about the product, the four things only they can answer (what it must
 say, two to four films they love, what music they would play under it, deadline and format), and the defaults you will use for the rest. Keep working on what does
@@ -64,13 +64,14 @@ confirmed, and six to ten specific things to show. If the brand is only a name a
 Watch two to four films the owner loves: they set the level and are never the source.
 *Gate: a fresh agent gets only the right-hand column of the table, and says what the product does.*
 
-**2. Play, then chains.** [Play first](#play-first). Then write ten chains that carry the table, one line each: "A becomes B becomes C, becomes the mark", with one link that is the product's own screen and one that is quiet: the moment somebody
+**2. Look, play, then chains.** Before any idea, [the first three steps of taste](../../../docs/taste.md): look at three kinds of pictures and take the one you would hang on a wall, lay its shape in one place, and take the colours out of it. The look is found and never invented, and this is where every film that looked good at first sight began.
+Then [play](#play-first), with those pictures. Then write ten chains that carry the table, one line each: "A becomes B becomes C, becomes the mark", with one link that is the product's own screen and one that is quiet: the moment somebody
 feels something. Write three out.
 *Gate: a fresh agent can repeat the chain, say why each link follows, and say what the product does. A chain that is only about its own changes is thrown out, however good they are.*
 
-**3. The moving proof. This is the main gate.** Two of them, from two chains that have nothing in common, and one is thrown away. Eight seconds each, with music: the opening and the hardest change, in their
+**3. The moving proof. This is the main gate.** [One frame you would print, then eight seconds from it](../../../docs/taste.md#4-one-frame-you-would-print). Two of them, from two chains that have nothing in common, and one is thrown away. Eight seconds each, with music: the opening and the hardest change, in their
 final materials. First at a quarter of the size, moving within minutes: stills hide a dead film. No second scene before it. The changes in [parts](../../../docs/parts.md) are code you can use today.
-*Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` names something great in it. `START AGAIN` means that: another idea, not more polish. Then the owner sees both, side by side.*
+*Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` says `THE PROOF HOLDS`: until it does, `demo` and `render` refuse anything longer than 14 seconds. `START AGAIN` means that: another idea, not more polish. Then the owner sees both, side by side.*
 
 Then write the plan, one line for each place, and `timing.ts`.
 

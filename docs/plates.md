@@ -6,7 +6,7 @@ Old pictures of one kind, round one shape that keeps its place, taken apart by t
 liked the direction of the first "much more" than nearly every other film we made for them, and the second is what they want the kit to make again and again.
 
 It is for software, AI, developer tools, robots and products for companies: things with nothing to photograph. A plate is a picture of something, that somebody engraved, printed or painted long ago. Its line and its ink are real, so nothing has to be imitated, and it looks
-neither like stock nor generated. For things people eat, wear, play or give, choose `colour`: flat motion with real things on it, the way Press is made ([worlds](worlds.md)). Choose it too when you find no plates that do what the product does. When the real screen or the real machine is the best thing you have, choose [`tech`](tech.md).
+neither like stock nor generated. [Where taste comes from](taste.md) has the five steps that lead to a film in this look; this page says what it is. For things people eat, wear, play or give, choose `colour`: flat motion with real things on it, the way Press is made ([worlds](worlds.md)). When no plate seems to do what the product does, ask for another instrument before you choose another look. When the real screen or the real machine is the best thing you have, choose [`tech`](tech.md).
 
 ## What stays, and what has to be yours
 
@@ -29,7 +29,7 @@ npm run photos -- sheet tides                          # look at them
 npm run photos -- get tides 4 dial                     # then bw --keep-colour and credits, as with any photo
 ```
 
-Commons is often too busy for a moment. Run it again, or open a category of the kind you want on its site: that works when the search does not. Look at how large the *thing* is inside the scan, not at the size of the scan. Other open collections (the Metropolitan Museum, the Rijksmuseum, the Biodiversity Heritage Library, the Library of Congress) are worth a visit by hand: check the licence on the picture's own page.
+Commons is often too busy for a moment, and then it finds nothing at all. Wait a minute and run it again, or open a category of the kind you want on its site: that works when the search does not. Look at how large the *thing* is inside the scan, not at the size of the scan. Other open collections (the Metropolitan Museum, the Rijksmuseum, the Biodiversity Heritage Library, the Library of Congress) are worth a visit by hand: check the licence on the picture's own page.
 
 **Ask for the instrument that once did what your product does.** Not "old technology" and not a mood. These are starts, not answers:
 
@@ -51,7 +51,7 @@ Commons is often too busy for a moment. Run it again, or open a category of the 
 
 ## Put them round one thing
 
-1. **One shape keeps its place.** Same spot, same size, through every plate. Measure where it is in each scan and lay the scan so that it falls there ([how Moons did it](../films/moons/photos/prepare.py)). That is what turns pictures from four centuries into one film, and it is most of
+1. **One shape keeps its place.** Same spot, same size, through every plate. `npm run photos -- look` and `place` measure where it is in each scan and lay the scan so that it falls there ([how](taste.md#2-one-shape-one-place-one-size)). That is what turns pictures from four centuries into one film, and it is most of
    the look.
 2. **The product is the only new thing on screen.** Its control is [drawn in code](ui.md) and stays from the first press to the name. It is born out of the picture, never laid on it. The plates are layers behind it and answer to it.
 3. **The words are on the control,** in one medium-weight sans, in the words a person would use, typed the way your owner types. No code, and no boast about the work: the owner had one line of code and "It drew 336 frames" taken out of our example. Say what came back. One word or number of yours may live in the plate itself. In Moons it is the clock on the disc, so find another.

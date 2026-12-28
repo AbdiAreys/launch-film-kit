@@ -1,11 +1,12 @@
-// npm run photos -- search|art|sheet|get|cut|bw|outline|credits ...: one entry over tools/photos/*.py, run through `uv` so there is
+// npm run photos -- search|art|sheet|get|look|place|inks|cut|bw|outline|credits ...: one entry over tools/photos/*.py, run through `uv` so there is
 // no Python to set up. Raw downloads and cut-outs live in photos/raw/ (never committed); finished photos go to
 // public/<film>/photos/. No faces: a search for people is refused, and so is a photo that shows a face.
 import fs from 'node:fs';
 import path from 'node:path';
 import {creditsPage} from '../photos/credits.mjs';
 import {NO_FACES, drawn, facesIn, personWord} from '../photos/faces.mjs';
-import {ROOT, cli, die, filmForAssets, readJson, rel, run, which} from './lib.mjs';
+import {layOf} from '../photos/place.mjs';
+import {ROOT, capture, cli, die, filmForAssets, readJson, rel, run, which} from './lib.mjs';
 
 const USAGE = `
 npm run photos -- <command> ...
@@ -30,6 +31,17 @@ npm run photos -- <command> ...
                                                                           colours alone: a cut-out stays a .webp with alpha,
                                                                           a whole photo becomes a plain .jpg. When <name> has
                                                                           a cut-out, that is the one used
+  look <name|file>                                                        the picture with a grid over it, to read the centre
+                                                                          and the radius of its shape from
+  place <film> <name|file> cx,cy,r [--at x,y,r]                           lays the picture so that its own shape stands where
+                                                                          the film's shape stands: a 1920x1080 frame in
+                                                                          public/<film>/photos/. cx, cy, r are shares, read
+                                                                          off the grid (r: of the width). --at is the place in
+                                                                          the frame, in pixels. It is kept in
+                                                                          films/<film>/shape.json, and a new one lays every
+                                                                          picture again (docs/taste.md)
+  inks <film>                                                             the film's pictures beside each other, and the
+                                                                          colours that are in them -> out/<film>/inks.jpg
   outline <film> <photo|file> [points]                                    the outline of a cut-out as points, for a drawing or a
                                                                           letter that turns into the thing in the picture
                                                                           -> films/<film>/<photo>.outline.json (docs/parts.md)
@@ -42,7 +54,7 @@ No faces: a search for people is refused, a result with a face is a blank on the
 a stock photo covers the picture, not the person in it. A face that was drawn before photography existed is allowed.
 Look at every photo at full size before using it: logos and text must not be in it.
 `;
-const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}, ellipse: {type: 'string'}});
+const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, at: {type: 'string'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}, ellipse: {type: 'string'}});
 const [cmd, ...args] = positionals;
 if (!cmd) {
   console.log(USAGE.trim());
@@ -75,6 +87,17 @@ const findInput = (arg, kind) => {
 };
 const baseName = (file) => path.basename(file).replace(/\.[^.]+$/, '').replace(/-cut$/, '').replace(/_[A-Za-z0-9_-]{11}$/, '');
 
+/** A photograph with a face in it is not used; one that was drawn before photography is. */
+const refuseFaces = (input, name) => {
+  const side = fs.readdirSync(RAW).find((f) => f.startsWith(`${name}_`) && f.endsWith('.jpg.json'));
+  if (!(side && drawn(readJson(path.join(RAW, side)))) && facesIn([input]).hits.length) die(`${name} shows a face. ${NO_FACES}`);
+};
+const three = (text, what) => {
+  const n = String(text ?? '').split(',').map(Number);
+  return n.length === 3 && n.every(Number.isFinite) ? n : die(`${what} is three numbers with commas between them, not "${text ?? ''}".`);
+};
+const place = (...a) => ['run', '--quiet', '--with', 'pillow', 'python', path.join(py, 'place.py'), ...a];
+
 if (cmd === 'search') {
   needKey();
   if (args.length < 2) die('Say what to search for: photos search <slug> <query...>');
@@ -105,11 +128,52 @@ if (cmd === 'search') {
   const input = findInput(args[0], 'any');
   const film = filmForAssets(args[1]);
   const name = baseName(input);
-  const side = fs.readdirSync(RAW).find((f) => f.startsWith(`${name}_`) && f.endsWith('.jpg.json'));
-  if (!(side && drawn(readJson(path.join(RAW, side)))) && facesIn([input]).hits.length) die(`${name} shows a face. ${NO_FACES}`);
+  refuseFaces(input, name);
   const out = path.join(ROOT, 'public', film, 'photos', `${name}.${o['keep-colour'] && !/\.(png|webp)$/i.test(input) ? 'jpg' : 'webp'}`);
   uv(['pillow', 'numpy'], 'finish.py', [input, out, ...(o['keep-colour'] ? ['--keep-colour'] : [])]);
   console.log(`${rel(out)}. Next: npm run photos -- credits ${film}`);
+} else if (cmd === 'look') {
+  const input = findInput(args[0], 'any');
+  const out = path.join(RAW, `look_${baseName(input)}.jpg`);
+  if (run('uv', place('look', input, out)) !== 0) process.exit(1);
+  console.log(`${rel(out)}: read the centre and the radius of the shape off the grid, as shares. Then: npm run photos -- place <film> ${args[0]} cx,cy,r`);
+} else if (cmd === 'place') {
+  needUv();
+  const film = filmForAssets(args[0]);
+  const input = findInput(args[1], 'raw');
+  const name = baseName(input);
+  refuseFaces(input, name);
+  const file = path.join(ROOT, 'films', film, 'shape.json');
+  const kept = fs.existsSync(file) ? readJson(file) : {at: null, pictures: {}};
+  const at = o.at ? three(o.at, '--at') : kept.at ?? die('Say where the shape stands in this film, once: --at x,y,r in pixels of a 1920x1080 frame, for example --at 960,540,420.');
+  const moved = kept.at && String(at) !== String(kept.at);
+  const pictures = {...kept.pictures, [name]: {from: rel(input), shape: three(args[2], 'The shape')}};
+  const dir = path.join(ROOT, 'public', film, 'photos');
+  fs.mkdirSync(dir, {recursive: true});
+  const todo = Object.entries(pictures).filter(([n]) => moved || n === name).map(([n, p]) => {
+    const from = path.resolve(ROOT, p.from);
+    if (!fs.existsSync(from)) die(`The scan of ${n} is gone from photos/raw/, so it cannot be laid again. Get it once more.`);
+    const [w, h] = capture('uv', place('size', from)).out.trim().split(' ').map(Number);
+    const {box, problem, scale} = layOf({w, h}, p.shape, at);
+    if (problem) die(`${n}: ${problem}`);
+    return {n, from, box, scale};
+  });
+  for (const {n, from, box, scale} of todo) {
+    if (run('uv', place('place', from, path.join(dir, `${n}.jpg`), box.join(','))) !== 0) process.exit(1);
+    console.log(`${rel(path.join(dir, `${n}.jpg`))}${scale > 1.35 ? `: the scan is small, and drawn ${scale.toFixed(1)} times its size. Look at it at full size` : ''}`);
+  }
+  if (fs.existsSync(path.dirname(file))) fs.writeFileSync(file, `${JSON.stringify({about: 'Where the one shape of this film stands (x, y, radius in the frame), and where it is in each scan. Written by npm run photos -- place.', at, pictures}, null, 1)}\n`);
+  console.log(`Next: npm run photos -- inks ${film}, and look at them beside each other. The shape may not move by a pixel.`);
+} else if (cmd === 'inks') {
+  needUv();
+  const film = filmForAssets(args[0]);
+  const dir = path.join(ROOT, 'public', film, 'photos');
+  const files = (fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => path.join(dir, f));
+  if (!files.length) die(`public/${film}/photos/ is empty. The colours come out of the pictures, so the pictures come first (docs/taste.md).`);
+  const out = path.join(ROOT, 'out', film, 'inks.jpg');
+  fs.mkdirSync(path.dirname(out), {recursive: true});
+  if (run('uv', place('inks', out, ...files)) !== 0) process.exit(1);
+  console.log(`${rel(out)}: take two or three of these for the whole film, and none from anywhere else but the brand.`);
 } else if (cmd === 'outline') {
   const film = filmForAssets(args[0]);
   if (!args[1]) die('Say which photo: photos outline <film> <photo>');

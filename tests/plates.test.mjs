@@ -7,6 +7,7 @@ import test from 'node:test';
 import {ROOT, which} from '../tools/cli/lib.mjs';
 import {creditsPage} from '../tools/photos/credits.mjs';
 import {DRAWN_BEFORE, drawn} from '../tools/photos/faces.mjs';
+import {FRAME, layOf} from '../tools/photos/place.mjs';
 
 test('plates: a drawn face passes only with a year from before photography', () => {
   assert.ok(drawn({year: 1540}));
@@ -39,4 +40,25 @@ print(json.dumps({'old': [old['id'], old['year'], old['user']['name'], old['sour
   assert.deepEqual(JSON.parse(r.stdout), {
     old: ['c0000000007', 1540, 'Peter Apian', 'Wikimedia Commons'], free: [true, false, false, false], size: [false, false, true], year: [1540, 2012, null, null], museum: [1699, null, null],
   });
+});
+
+test('place: the shape of every picture lands on the same spot at the same size', () => {
+  const at = [1180, 540, 430];
+  for (const [size, shape] of [[{w: 4000, h: 3000}, [0.47, 0.5, 0.15]], [{w: 6000, h: 2800}, [0.6, 0.45, 0.09]]]) {
+    const {box: [l, t, r, b], problem} = layOf(size, shape, at);
+    assert.equal(problem, undefined);
+    const k = FRAME.w / (r - l);
+    assert.ok(Math.abs(k - FRAME.h / (b - t)) < 1e-6, 'the picture is not stretched');
+    const found = [(shape[0] * size.w - l) * k, (shape[1] * size.h - t) * k, shape[2] * size.w * k];
+    found.forEach((v, i) => assert.ok(Math.abs(v - at[i]) < 0.01, `${found}`));
+  }
+});
+
+test('place: a picture that ends too early is refused, with the radius that would fill the frame', () => {
+  const size = {w: 2000, h: 2200};
+  const shape = [0.5, 0.4, 0.25];
+  const {problem, need} = layOf(size, shape, [960, 540, 200]);
+  assert.match(problem, /missing: left \d+ px, top \d+ px, right \d+ px/);
+  assert.ok(layOf(size, shape, [960, 540, need]).box, 'and that radius does');
+  assert.ok(layOf(size, shape, [960, 540, need - 3]).problem, 'and a smaller one does not');
 });

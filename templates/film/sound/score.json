@@ -13,7 +13,7 @@
   "bass": {"instrument": "upright", "gain": -1, "velocity": 0.78, "human": [1, 0.04], "drive": 9, "eq": ["hp 40", "lp 700"], "duck": 4,
    "play": {"3-__BARS_M1__": ["./1 R/1? R/1 R/1? ./1 R/1? R/1! R/1? ./1 R/1? R/1 R/1? ./1 R/1? R/1! R+/1", "./1 R/1? R/1 R/1? ./1 R/1? R/1! R/1? ./1 R/1? R/1 R+/1 ./1 R/1? R/1! R/1?"], "__BARS__": "R/16!~"}},
   "kick": {"instrument": "kick", "gain": 0, "velocity": 0.95, "human": [0, 0.02], "drive": 5, "clip": 2, "eq": ["hp 34", "low 60 2", "bell 2600 3 0.8"],
-   "play": {"3-__BARS_M1__": "X...X...X...X...", "__BARS__": "X..............."}},
+   "play": {"1-__BARS_M1__": "X...X...X...X...", "__BARS__": "X..............."}},
   "hat": {"instrument": "hat", "gain": -12, "pan": -0.12, "velocity": 0.7, "human": [1, 0.06], "widen": 0.4, "sends": {"studio": -20},
    "play": {"1-2": "..x...x...x...x.", "3-__BARS_M1__": ["-.X--.X--.X--.X-", "-.X--.X--.X--.Xo"]}}
  },

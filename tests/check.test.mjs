@@ -78,7 +78,7 @@ test('the product is drawn in code, not shown as a capture', () => {
 });
 
 test('the starter film may not be left in a finished one', () => {
-  const starter = Object.fromEntries(['theme.ts', 'shots/Ask.tsx', 'shots/Things.tsx', 'shots/End.tsx'].map((p) => [p, fs.readFileSync(path.join(ROOT, 'templates', 'film', p), 'utf8')]));
+  const starter = Object.fromEntries(['theme.ts', 'kit.tsx', 'shots/Ask.tsx', 'shots/End.tsx'].map((p) => [p, fs.readFileSync(path.join(ROOT, 'templates', 'film', p), 'utf8')]));
   const found = starterFindings(starter);
   for (const p of Object.keys(starter)) assert.ok(found.some((x) => x.level === 'error' && x.msg.startsWith(p)), `${p} is found`);
   assert.deepEqual(starterFindings({'a.tsx': `<Line words={['Say', 'less.']} />`}), []);

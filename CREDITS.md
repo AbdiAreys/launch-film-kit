@@ -85,6 +85,8 @@ They were cropped, one shape in each was printed in another ink, and the wheels 
 | Press | Bricolage Grotesque, Anton, Instrument Sans; Chango on the can, Alfa Slab One on the guitar, Anybody for everything the font launch says, and Host Grotesk and Geist Mono on the last card |
 | Hourfold | Jost; Radio Canada Big, Cabin, Agbalumo, Baloo 2, Phudu and Tilt Neon for the six cities |
 
+The starter film's pictures in `assets/photos/starter/` are in the public domain, from Wikimedia Commons, and `credits.json` there has a link for each: a balloon filled from barrels (1799), the balloon of the Montgolfier brothers (1786), the balloon of Lyon (1784) and a poster, Le Ballon (1883).
+
 Starter fonts in `assets/fonts/starter/`: Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,
 Gabarito and IBM Plex Mono.
 

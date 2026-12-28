@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {estimateSeconds, fingerprint, phoneKbps, planChunks, resumePlan} from '../tools/cli/master-plan.mjs';
-import {lumaStd, maxTileDiff, meanAbsDiff, pictureFindings, pictureFrames, saturation, wordFindings} from '../tools/cli/qc-metrics.mjs';
+import {crowdFindings, lumaStd, maxTileDiff, meanAbsDiff, pictureFindings, pictureFrames, saturation, wordFindings} from '../tools/cli/qc-metrics.mjs';
 
 test('planChunks: whole film in order, last chunk shorter, no gaps', () => {
   const c = planChunks(3024, 1000);
@@ -116,4 +116,13 @@ test('wordFindings: a fault that stays is named once; one that passes, moves or 
   assert.deepEqual(wordFindings(film((i) => [line('passing', 0, i > 1 ? [cut] : [])])), []);
   assert.deepEqual(wordFindings(film((i) => [line('moving', i * 90, [cut])])), []);
   assert.deepEqual(wordFindings(film(() => [line('Your', 0, [cut]), line('Your', 2, [cut])])), []);
+});
+
+test('crowdFindings: a film that is a page to read is named, and one long line is not', () => {
+  const film = (counts) => counts.map((n, i) => ({f: i * 10, words: n ? [{text: Array(n).fill('word').join(' ')}] : []}));
+  assert.deepEqual(crowdFindings(film([0, 2, 4, 24, 4, 2, 0])), []);
+  assert.deepEqual(crowdFindings([]), []);
+  const [one] = crowdFindings(film([4, 19, 19, 40, 19]));
+  assert.equal(one.level, 'warn');
+  assert.match(one.msg, /19 words or more on screen at once \(40 at frame 30\)/);
 });

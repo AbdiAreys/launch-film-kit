@@ -73,7 +73,7 @@ The difference between a film that somebody made by hand and a screen on which t
 
 ## Taste
 
-Taste is not being quiet. [The example](../films/press/README.md#frame-by-frame) is as loud as a film gets. It is that somebody chose, in every frame. Lay one frame of each shot side by side and look at them together.
+Taste is not being quiet. [The example](../films/press/README.md#frame-by-frame) is as loud as a film gets. It is that somebody chose, in every frame. Lay one frame of each shot side by side and look at them together. This is the list to judge a frame by; [how to get to one](taste.md) is five steps that begin before the first idea.
 
 - **The word and the thing are one picture.** The mountain stands in the name, the sound hole is the O, the can wears its own word. A caption on one side with an object on the other is a slide: once in a film it is a rest, every time it is a
   template. Ask of each line what it could be made of, stand behind, be cut by or be carried on.
@@ -87,7 +87,7 @@ Taste is not being quiet. [The example](../films/press/README.md#frame-by-frame)
 The look of a whole film is one of two things.
 
 - **Art.** Pictures that somebody drew, engraved, printed or painted, of things you can name: a moon, a ship, an engine ([plates](plates.md)). [Moons](../films/moons/README.md) is made this way.
-- **Flat motion.** Clean, plain grounds, type and shapes that move, and real things on them: photographs, the product's own screen, now and then a rendered thing. [Press](../films/press/README.md) is made this way, and it works for any product.
+- **Flat motion.** One clean, plain ground at a time, with one large real thing on it that acts: a photograph, the product's own screen, now and then a rendered thing. [Press](../films/press/README.md) is made this way. It works for any product, and it needs the real things: coloured bars with words on them are a slide, however well they move.
 
 **A texture is never the look.** Not the ground, not the words, not the product's screen, and not one material that everything is made of: no knitted, woven, wooden, stone, clay or leather film. The owner of our films about one that was woven from its first frame to its name, its screens too:
 "it should never be a textured main theme". An old coverlet, a carpet, lace or marbled paper is a texture as well, however beautiful. It is a pattern, and not a picture of anything.

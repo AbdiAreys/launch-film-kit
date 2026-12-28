@@ -8,16 +8,12 @@ export const NAME = __NAME_JSON__;
 export const W = 1920;
 export const H = 1080;
 
+/** Three colours, and all of them were read off the pictures (npm run photos -- inks __ID__). There is no fourth: what else is colourful in a frame is in a picture. */
 export const C = {
-  paper: '#ECEDEE',
-  ink: '#0D0E10',
-  accent: '#FF5A1F',
-  quiet: '#8B8F94',
+  cloud: '#F5E8D3', // the light edge of the clouds: the control, and the name
+  net: '#1D1921', // the net of the balloon: what is written on the control
+  dusk: '#E58E5A', // the light under the clouds: what acts, and nothing else
 };
-
-/** A ground and the ink that goes on it, one pair for each place in the film. Placeholders: dark, light and one
- * ink of the product. A film with `**Look:** colour` has a strong ground for each thing instead. Take yours from your things and your brand. */
-export const PAIRS: readonly (readonly [string, string])[] = [['#0D0E10', '#ECEDEE'], ['#ECEDEE', '#0D0E10'], ['#FF5A1F', '#0D0E10']];
 
 // These two are placeholders. Choose __NAME__'s own with the skill set-film-type: npm run fonts -- use __ID__ voice=<font>.
 // A font of any other name in fonts.json is here as F.<name>.

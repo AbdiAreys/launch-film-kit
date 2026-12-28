@@ -1,37 +1,35 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {ease, lerp, ramp} from '../../../src/engine/motion';
+import {lerp, ramp} from '../../../src/engine/motion';
 import {Shutter} from '../../../src/engine/Shutter';
-import {Line} from '../../../src/engine/type';
-import {BIG, Card, Ground, float, pairOf, say, sideOf} from '../kit';
-import {G, T} from '../timing';
+import {Typed, keystrokes} from '../../../src/engine/type';
+import {BAR, Company, Control, Pointer, World, X, land, say, strike} from '../kit';
+import {T} from '../timing';
 
-// The hook. A line a beat, and the card drops to stand beside each one; then it grows, ready for the next shot. This is where the
-// first real thing goes: moving on frame 1, with the line that says what somebody gets.
-const LINES = ['What do', 'they get', 'today?'];
-const {land} = T.ask.events;
-const GROW = G.bar;
-const TURN = G.bar + 2 * G.beat;
+// It is picked. The picture opens out, and what was only a balloon has a control hanging in its ropes. Somebody types what they want, in their words, and presses.
+export const ASK = 'Ask for it here';
+const {pick, type, press} = T.ask.events;
+const KEYS = keystrokes(ASK, type, 22);
 
 export const Ask: React.FC = () => (
-  <Shutter when={[[0, 8], ...land.slice(1).map((l) => [l - 5, l + 5] as const), [GROW - 4, GROW + 12], [TURN - 4, TURN + 10]]}>
+  <Shutter when={[[pick, pick + 16], [press - 10, press + 2]]} samples={14}>
     <Scene />
   </Shutter>
 );
 
 const Scene: React.FC = () => {
   const f = useCurrentFrame();
-  const [ground, ink] = pairOf(-1);
-  const row = (i: number) => 270 + i * 270;
-  // from above the frame to the first line, then one line down on each beat
-  const small = lerp(-60, row(0), ramp(f, -2, 8, ease.out)) + land.slice(1).reduce((y, l) => y + 270 * ramp(f, l - 5, l + 5, ease.inOut), 0);
-  const big = ramp(f, GROW - 4, GROW + 12, ease.inOut);
+  const open = ramp(f, pick + 3, pick + 15, land);
+  const go = ramp(f, KEYS[KEYS.length - 7], press, strike); // the hand sets off while the last word is still being typed, so nothing waits
+  const down = Math.exp(-(((f - press) / 1.6) ** 2));
   return (
-    <Ground color={ground}>
-      {LINES.map((text, i) => (
-        <Line key={text} words={text.split(' ')} at={land[i]} stagger={0} style={say(200, {weight: 700, color: ink})} x={110} y={row(i) + 70} align="left" enter={{how: i ? 'mask' : 'cut'}} leave={{at: T.ask.to - T.ask.from - 8, how: 'mask', frames: 7}} />
-      ))}
-      <Card x={sideOf(-1)} y={lerp(small, float(f), big)} size={lerp(230, BIG, big)} turn={ramp(f, TURN - 4, TURN + 10, ease.inOut)} color={ink} ink={ground} />
-    </Ground>
+    <World t={T.ask.from + f}>
+      {/* the first of them is on its way before the shot is over */}
+      <Company t={T.ask.from + f} />
+      <Control open={open} press={down}>
+        <Typed text={ASK} keys={KEYS} style={say(50)} x={46} y={BAR.h / 2 + 17} done={press} />
+      </Control>
+      <Pointer x={lerp(X + 40, X + BAR.w / 2 - 60, go)} y={lerp(560, BAR.y + 6, go)} press={Math.max(down, Math.exp(-((f / 1.6) ** 2)))} />
+    </World>
   );
 };

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {ownerTakes, sourceOf, standing, standingLine} from './gate.mjs';
+import {ownerTakes, proof, sourceOf, standing, standingLine} from './gate.mjs';
 import {EXAMPLE, emptyLedger} from './ledger.mjs';
 
 const kit = () => {
@@ -50,4 +50,20 @@ test("the owner's words are kept as they said them", () => {
   const {root} = kit();
   ownerTakes('f', 'send it, I love it', root);
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'films/f/qa.json'), 'utf8')).owner[0].words, 'send it, I love it');
+});
+
+test('nothing long is rendered before a short proof held', () => {
+  const {root, review, w} = kit();
+  assert.equal(proof('f', root).ok, false, 'nobody has seen it');
+  assert.equal(proof('press', root).ok, true, 'the films of the kit');
+  review({early: true, great: ['idea'], notYet: ['product']});
+  assert.equal(proof('f', root).ok, true);
+  w('films/f/Film.tsx', 'the rest of the film');
+  assert.equal(proof('f', root).ok, true, 'building on is what it was for');
+  for (const extra of [{great: []}, {notYet: ['look']}, {notYet: ['motion']}, {notYet: ['flow']}, {trusted: {picture: false}}]) {
+    review({early: true, ...extra});
+    assert.equal(proof('f', root).ok, false, JSON.stringify(extra));
+  }
+  ownerTakes('f', 'yes, go on', root);
+  assert.equal(proof('f', root).ok, true, 'the owner is above every review');
 });

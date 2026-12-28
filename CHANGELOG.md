@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- [Where taste comes from](docs/taste.md): five steps, each with a command and something to look at. Two cold films were designed in words and looked cheap. The ones that looked good at first sight had taken their colours, their shape and their layout from pictures that were already good, so that is the method now.
+  `npm run photos -- look` and `place` lay every picture so that one shape stands in one place, and `inks` reads the colours out of them.
+- A proof before a film. `demo` and `render` draw nothing longer than 14 seconds until `npm run qa -- <film> --early` found something great in a short one, and nothing wrong with its look, motion and flow. The refusal says what to do. The owner's own words open it too. `--early` asks for a filled-in brief first.
+- A new starter film, ten seconds from three old prints of balloons, made by the five steps. The one before it was heavy type beside a card, and films that were made from it looked like that. `npm run check` fails a film that still has its pictures.
+- `npm run check -- <film> --picture` counts the words that are on screen at once, and warns when half of the film has more than ten.
 - [Art or flat, never a texture](docs/level.md#art-or-flat-never-a-texture). The first film made cold from this kit was woven cloth from its first frame to its name, its screens too, because the page about plates offered weaving and the standard asked for "one material". Its owner: "it should never be a textured main theme". The pages
   no longer say so. `npm run check` stops a `**Look:**` in `brief.md` that is a material, and a reviewer in `npm run qa` lists every stretch in which the ground, the words or the product's screen look made of one: more than six seconds is `not yet` for `look`, whatever they thought of it.
 - `**Look:** colour` is described as what it is, flat motion with real things on it, and is open to every product, software too.

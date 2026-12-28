@@ -6,6 +6,8 @@ from that. Then you ask again.
 
 Read [the standard](standard.md) before the first round. Two things have to be great, not everything. So a round is not only a list of faults: it also says what to protect and what to make far bigger.
 
+The first round is a small one, `--early`, and it grades [the proof](taste.md#5-eight-seconds-from-that-frame). Until two reviewers find something great in it, and neither its look, its motion nor its flow is `not yet`, no longer film is rendered.
+
 ## What you need before starting
 
 - A render of the film: `npm run demo -- <id>` for a first look, or `npm run render -- <id>`.
