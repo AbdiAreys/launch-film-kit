@@ -21,7 +21,7 @@ const F = filmFonts('__ID__', fonts);
 
 /** Everything said out loud. */
 export const SAY = F.voice;
-/** What a machine wrote: a timecode, a file name. */
+/** What a machine wrote: a file name, a command, an amount. */
 export const MONO = F.detail;
 export const SAY_TRACK = -0.02;
 

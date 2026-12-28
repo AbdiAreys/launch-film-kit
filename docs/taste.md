@@ -19,6 +19,7 @@ These give the average away. Two of them in one frame, and nobody made it:
 - A window with three grey lines, a chart without numbers, a name nobody has.
 - Things that float: nothing touches anything, nothing has weight.
 - **Plain rectangles and plain lines.** Words on coloured bars, panels or cards, and the bars are the layout. An owner about twelve frames of such a film: "the amount of plain rectangles and plain lines across this photo is genuinely sickening, this is horrible work". So they are counted: `npm run qa` does not start on a film with three or more of them in most of its frames.
+- Page furniture: "01 / 05", a timecode, REC, brackets in the corners, a progress bar, small capitals over a headline. Nobody would miss it. `npm run check` finds the words, and a reviewer finds the rest.
 - A cut-out on a plain ground with words beside it, like a slide.
 - One heavy sans, one size, one left edge, in one shot after the other.
 - A thing that was chosen because it is pretty. Nobody can say what it has to do with the product.

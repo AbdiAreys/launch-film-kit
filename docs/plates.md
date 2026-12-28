@@ -24,7 +24,7 @@ Lay a frame of yours beside Moons. Moons, paper dials, a red disc in the middle,
 ## Find the plates
 
 ```sh
-npm run photos -- art tides "tide table diagram"      # Commons, the Met, Cleveland and Wellcome. Public domain and CC0 only, no key. The strong ones stand first
+npm run photos -- art tides "tide table diagram"      # Commons, the Met, Chicago, Cleveland and Wellcome. Public domain and CC0 only, no key. The strong ones stand first
 npm run photos -- kinds "tide tables"                  # or a whole drawer of one kind: people have sorted Commons by hand
 npm run photos -- kind tides "Tide tables"
 npm run photos -- sheet tides                          # look at them

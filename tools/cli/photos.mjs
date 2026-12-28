@@ -15,9 +15,9 @@ npm run photos -- <command> ...
 
   search <slug> <query...> [--orientation landscape|portrait|squarish]   search Unsplash, keep the results as <slug>
   art <slug> <query...>                                                   old plates, prints, charts and diagrams that are public
-                                                                          domain or CC0, from Wikimedia Commons, the Met, the Cleveland
-                                                                          Museum of Art and the Wellcome Collection, the strong
-                                                                          ones first. No key. Then sheet and get, as with search
+                                                                          domain or CC0, from Wikimedia Commons, the Met, the Art
+                                                                          Institute of Chicago, the Cleveland Museum of Art and the
+                                                                          Wellcome Collection, the strong ones first. No key. Then sheet and get, as with search
                                                                           (docs/plates.md)
   kinds <words...>                                                        drawers of one kind on Wikimedia Commons (its categories),
                                                                           with how much is in each: "hand shadows", "volvelles"

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, foundFindings, inkFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {looked, lookedFindings, lookedFor} from '../tools/cli/looked.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
@@ -211,6 +211,16 @@ test('rendered 3D: the starter and the example film are textured', () => {
     const scripts = Object.fromEntries(names.map((n) => [n, fs.readFileSync(new URL(`../${d}/${n}`, import.meta.url), 'utf8')]));
     assert.ok(Object.values(scripts).some((s) => /\bargs\(/.test(s)));
     assert.deepEqual(plainRenderFindings(scripts), [], d);
+  }
+});
+
+test('furniture: counters, timecodes and camera labels are not design, unless the product really shows them', () => {
+  const at = (source) => furnitureFindings({'films/x/shots/Box.tsx': source}).length;
+  for (const bad of ["<Label>01 / 05</Label>", "text='00:12:07'", "<i>REC</i>", "const t = 'FIG. 3';", "<b>SCROLL</b>"]) assert.equal(at(bad), 1, bad);
+  for (const fine of ["const k = 138 / 830;", "<b>46 refunds</b>", "<b>12:30</b>", "<p>Record the call live</p>", "const r = '16 / 9';", "// real: its run list numbers the steps\n<b>02 / 46</b>"]) assert.equal(at(fine), 0, fine);
+  for (const d of ['films/press', 'films/moons', 'films/dot', 'films/hourfold']) {
+    const names = fs.readdirSync(new URL(`../${d}`, import.meta.url), {recursive: true}).filter((n) => /\.tsx$/.test(n));
+    assert.deepEqual(furnitureFindings(Object.fromEntries(names.map((n) => [n, fs.readFileSync(new URL(`../${d}/${n.replaceAll('\\', '/')}`, import.meta.url), 'utf8')]))), [], d);
   }
 });
 

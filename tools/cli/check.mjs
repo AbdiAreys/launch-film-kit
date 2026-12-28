@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, foundFindings, inkFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {loadPieces, pieceFindings} from './pieces.mjs';
 import {crowdFindings, pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
@@ -64,6 +64,7 @@ const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : ''
 add(codeFindings(sources, brief));
 add(captureFindings(sources, brief));
 add(shakeFindings(sources));
+add(furnitureFindings(sources));
 if (Object.values(sources).some((s) => s.includes('cinetic/'))) add(pieceFindings(sources, await loadPieces()));
 const scoreFile = path.join(dir, 'sound', 'score.json');
 if (fs.existsSync(scoreFile)) add(musicFindings(readJson(scoreFile), brief));

@@ -231,6 +231,26 @@ export const shakeFindings = (sources) => {
   return out;
 };
 
+/** Page furniture: a counter, a timecode, REC, a figure number. It says nothing, and it is the first thing that gives a generated film away (docs/taste.md). A screen of the product may
+ * really have one: say so beside it or on the line above, `// real: the run list numbers its steps`. */
+const FURNITURE = [[/(?<![\d/])0\d ?\/ ?\d{2}(?![\d/])/, 'a counter'], [/\b\d{2}:\d{2}:\d{2}(?::\d{2})?\b/, 'a timecode'], [/^\W*(?:REC|LIVE|SCROLL|PLAY|STANDBY)\W*$/, 'a camera label'], [/^\W*(?:FIG|Fig|PLATE|SECTION|CHAPTER|NO|No)\.? ?\d+\W*$/, 'a figure number']];
+export const furnitureFindings = (sources) => {
+  const out = [];
+  for (const [file, raw] of Object.entries(sources ?? {})) {
+    if (!/\.tsx$/.test(file)) continue;
+    const lines = String(raw ?? '').split(/\r?\n/);
+    const real = (line) => /(?:\/\/|\*).*\breal:\s*\S{3,}/.test(line ?? '');
+    lines.forEach((line, i) => {
+      if (real(line) || real(lines[i - 1])) return;
+      for (const text of screenText(line)) {
+        const hit = FURNITURE.find(([re]) => re.test(text));
+        if (hit) out.push(f('error', `${file}:${i + 1} puts ${hit[1]} on screen ("${text.trim().slice(0, 40)}"). Nobody would miss it, and it is the loudest mark of a generated film: take it out (docs/taste.md, "First, leave the average").`));
+      }
+    });
+  }
+  return out;
+};
+
 /** Whether a .webp or .png has see-through parts, from its first bytes. */
 export const seeThrough = (b) => {
   const at = (i, s) => b.length > i + s.length && String.fromCharCode(...b.subarray(i, i + s.length)) === s;
@@ -338,7 +358,7 @@ export const screenText = (source) => {
   const out = [];
   for (const m of code.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) out.push(m[1] ?? m[2] ?? m[3]);
   for (const m of code.matchAll(/>([^<>{}]+)</g)) out.push(m[1]);
-  return out.filter((t) => /[A-Za-z]/.test(t));
+  return out.filter((t) => /[A-Za-z]|\d ?[/:] ?\d/.test(t));
 };
 
 /** Only the text between tags and in `lines`, `text` or `children`: what is certainly drawn, not every string. */

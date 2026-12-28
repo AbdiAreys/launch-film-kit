@@ -10,8 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `check` fails a film with page furniture on screen: counters like "01 / 05", timecodes, REC, figure numbers. The reviewers of the design count the kind that has no words, such as corner brackets.
 - `npm run photos -- kinds` and `kind`: whole drawers of one kind of picture, sorted by people (the categories of Wikimedia Commons). An agent alone with this kit wrote this for itself, because words brought it a mixed heap.
-- `npm run photos -- art` also asks the Metropolitan Museum of Art and the Wellcome Collection, and puts the strong old pictures first: colour, dark beside light, a large shape. Sheets used to begin with pale pages of small grey lines, and films were made from those.
+- `npm run photos -- art` also asks the Metropolitan Museum of Art, the Art Institute of Chicago and the Wellcome Collection, and puts the strong old pictures first: colour, dark beside light, a large shape. Sheets used to begin with pale pages of small grey lines, and films were made from those.
 - `npm run pieces -- "a list sorts itself"` answers a whole sentence with the nearest moves, where it used to find nothing.
 - A test of the design alone. Two new reviewers get twelve still frames of a film beside twelve of Moons, without names, movement or sound, and mark what nobody chose: words on bars, a cut-out with a line beside it, one heavy sans in every shot. When both call it average, the look is `not yet`. A film of coloured bars had come out `READY TO SHOW` because its look
   was only ever graded beside Press, which is flat colour itself. Its owner called it sloppy. The new test turns it down, and lets the two films they like through (`tools/qa/design.test.mjs`).

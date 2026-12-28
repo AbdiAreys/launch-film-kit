@@ -16,6 +16,8 @@ Go through your stretch three times.
 
 For anything you doubt, open that frame at full size: `{{closer}}`.
 
+Two places hide the most. The middle of a change, where the old words and the new ones lie over each other for a few frames. And a screen of the product, where a status says one thing and the number beside it another, or rows that should stand evenly do not.
+
 Damage counts however short it is, and whether or not it could be meant. Say what is there, not what you think they wanted. Do not say what you like, and make nothing up: a stretch may be clean.
 
 ## Kinds

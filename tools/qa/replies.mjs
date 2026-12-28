@@ -14,6 +14,7 @@ export const TELLS = {
   glow: 'near-black with a glow, a grid, dust, glass or a gradient',
   lost: 'small things in the middle of a frame that is otherwise empty, and nothing answers them',
   pasted: 'things from different worlds put on top of each other: another light, another grain, a hard edge',
+  furniture: 'page numbers, counters like 01 / 05, timecodes, corner brackets, progress bars, small capitals over a headline',
   decoration: 'marks, lines or labels that only look technical or pretty, and that nobody would miss',
 };
 

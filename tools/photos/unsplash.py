@@ -71,7 +71,7 @@ def api(url):
 
 def fetch(url):
     """Open collections ask a busy visitor to wait (429, 503). Wait as long as they say, up to a minute, three times."""
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, **({"AIC-User-Agent": UA} if ".artic.edu" in url else {})})  # Chicago asks for its own
     for wait in (5, 15, 40, 0):
         try:
             with urllib.request.urlopen(req, timeout=180) as r:

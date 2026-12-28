@@ -5,8 +5,8 @@ Usage:
   python plates.py kinds <words...>              collections of one kind on Wikimedia Commons (its categories), with the number of files in each
   python plates.py kind <slug> <category>        what is in one of them
   python plates.py get <slug> <index> <outname>
-Looks in Wikimedia Commons, the Metropolitan Museum of Art, the Cleveland Museum of Art and the Wellcome Collection (instruments, anatomy, diagrams), and
-keeps only what they list as public domain or CC0 and is at least 1500 px wide or high. The new results are sorted so that the strong pictures, with
+Looks in Wikimedia Commons, the Metropolitan Museum of Art, the Art Institute of Chicago, the Cleveland Museum of Art and the Wellcome Collection
+(instruments, anatomy, diagrams), and keeps only what they list as public domain or CC0 and is at least 1500 px wide or high. The new results are sorted so that the strong pictures, with
 colour, darkness and a large shape, stand before pages of small grey lines. What is younger than 1930 stands at the back. The results have the shape unsplash.py gives them, so `unsplash.py sheet` shows them. A drawn face is allowed when
 the work is older than photography (DRAWN_BEFORE in unsplash.py).
 """
@@ -30,6 +30,7 @@ from unsplash import RAW, UA, drawn, fetch, listing, load
 COMMONS = "https://commons.wikimedia.org/w/api.php?"
 CLEVELAND = "https://openaccess-api.clevelandart.org/api/artworks/?"
 MET = "https://collectionapi.metmuseum.org/public/collection/v1"
+CHICAGO = "https://api.artic.edu/api/v1/artworks/search?"
 WELLCOME = "https://api.wellcomecollection.org/catalogue/v2/images?"
 FREE = re.compile(r"^(public domain|cc0|pdm)", re.I)
 SMALLEST, LARGEST = 1500, 3840
@@ -147,6 +148,25 @@ def met(query):
     return together(from_met, (found.get("objectIDs") or [])[:30])
 
 
+def from_chicago(work):
+    size = work.get("thumbnail") or {}
+    w, h = size.get("width") or 0, size.get("height") or 0
+    if not work.get("is_public_domain") or not work.get("image_id") or max(w, h) < SMALLEST:
+        return None
+    base = f"https://www.artic.edu/iiif/2/{work['image_id']}/full"
+    return {
+        "id": f"a{work['id']:010d}", "source": "Art Institute of Chicago", "license": "CC0", "year": work.get("date_end"), "width": w, "height": h,
+        "description": f"{work.get('title') or ''}, {work.get('artwork_type_title') or ''}", "user": {"name": (work.get("artist_title") or "Unknown maker")[:80]},
+        "urls": {"small": f"{base}/400,/0/default.jpg", "raw": f"{base}/{min(w, 3000)},/0/default.jpg"}, "links": {"html": f"https://www.artic.edu/artworks/{work['id']}"},
+    }
+
+
+def chicago(query):
+    fields = "id,title,artist_title,date_end,image_id,artwork_type_title,thumbnail,is_public_domain"
+    ask = {"q": query, "query[term][is_public_domain]": "true", "limit": 30, "fields": fields}
+    return [from_chicago(w) for w in asked(CHICAGO + urllib.parse.urlencode(ask))["data"]]
+
+
 def from_wellcome(item):
     place, work = item["thumbnail"], item["source"]
     base = place["url"].removesuffix("/info.json")
@@ -208,7 +228,8 @@ def kind(slug, name):
 
 def search(slug, query):
     found, failed = [], 0
-    sources = (("Wikimedia Commons", commons), ("The Metropolitan Museum of Art", met), ("Cleveland Museum of Art", cleveland), ("Wellcome Collection", wellcome))
+    sources = (("Wikimedia Commons", commons), ("The Metropolitan Museum of Art", met), ("Art Institute of Chicago", chicago),
+               ("Cleveland Museum of Art", cleveland), ("Wellcome Collection", wellcome))
     for name, source in sources:
         try:
             got = [e for e in source(query) if e]
