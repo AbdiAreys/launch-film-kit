@@ -80,3 +80,20 @@ test('place: a picture that ends too early is refused, with the radius that woul
   assert.ok(layOf(size, shape, [960, 540, need]).box, 'and that radius does');
   assert.ok(layOf(size, shape, [960, 540, need - 3]).problem, 'and a smaller one does not');
 });
+
+test('photos: a part of a picture keeps the credit of the whole, and a part that is no part is refused', {skip: !which('uv') && 'needs uv'}, () => {
+  const raw = fs.mkdtempSync(path.join(os.tmpdir(), 'crop-'));
+  const photos = (...a) => spawnSync(process.execPath, ['tools/cli/photos.mjs', ...a], {cwd: ROOT, encoding: 'utf8', env: {...process.env, LF_RAW_DIR: raw}});
+  try {
+    const made = spawnSync('uv', ['run', '--quiet', '--with', 'pillow', 'python', '-c', "import sys; from PIL import Image; Image.new('RGB', (400, 200), (90, 20, 20)).save(sys.argv[1])", path.join(raw, 'hands_c0123456789.jpg')], {encoding: 'utf8'});
+    assert.equal(made.status, 0, made.stderr);
+    fs.writeFileSync(path.join(raw, 'hands_c0123456789.jpg.json'), JSON.stringify({photographer: 'Somebody', year: 1700}));
+    const good = photos('crop', 'hands', '0.25,0,0.75,0.5', 'left-hand');
+    assert.equal(good.status, 0, good.stderr);
+    assert.match(good.stdout, /200x100/);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(raw, 'left-hand_c0123456789.jpg.json'), 'utf8')).photographer, 'Somebody');
+    for (const [part, name] of [['0.7,0,0.2,1', 'x'], ['0,0,1', 'x'], ['0,0,1200,900', 'x'], ['0,0,1,1', '']]) assert.equal(photos('crop', 'hands', part, name).status, 1, part);
+  } finally {
+    fs.rmSync(raw, {recursive: true, force: true});
+  }
+});

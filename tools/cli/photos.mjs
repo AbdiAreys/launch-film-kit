@@ -26,8 +26,12 @@ npm run photos -- <command> ...
   get <slug> <index> <name>                                               download result <index> (with Unsplash's required
                                                                           download ping) to photos/raw/<name>_<id>.jpg and
                                                                           save the photographer's details beside it
-  cut <name|file> [--ellipse cx,cy,rx,ry[,turn]]                          remove the background (rembg, birefnet-general)
-                                                                          -> photos/raw/<name>-cut.png.
+  crop <name|file> x0,y0,x1,y1 <new name>                                 one part of a large picture as a picture of its own,
+                                                                          at full size: a hand out of a sheet of studies. The
+                                                                          numbers are shares, read off look. It keeps the credit
+  cut <name|file...> [--ellipse cx,cy,rx,ry[,turn]]                       remove the background (rembg, birefnet-general)
+                                                                          -> photos/raw/<name>-cut.png, and one sheet of them
+                                                                          all on cream, black and red: look at the edges.
                                                                           The first use downloads a model of about 1 GB.
                                                                           --ellipse cuts a round thing by its shape, no
                                                                           model: a plate, a cup from above (0.5,0.5,0.3,0.4
@@ -131,12 +135,26 @@ if (cmd === 'search') {
   if (!old) needKey();
   uv(SEE, old ? 'plates.py' : 'unsplash.py', ['get', ...args.slice(0, 3)]);
 } else if (cmd === 'cut') {
-  const input = findInput(args[0], 'raw');
-  const out = path.join(RAW, `${baseName(input)}-cut.png`);
-  if (o.ellipse) uv(['pillow'], 'shape.py', [input, out, o.ellipse]);
+  const pairs = (args.length ? args : [undefined]).map((a) => findInput(a, 'raw')).map((input) => [input, path.join(RAW, `${baseName(input)}-cut.png`)]);
+  if (o.ellipse) for (const [input, out] of pairs) uv(['pillow'], 'shape.py', [input, out, o.ellipse]);
   // rembg wants Python 3.12 or older for its numba dependency; uv fetches it if needed. The model downloads on first use.
-  else uv(['rembg[cpu]', 'pillow', 'numpy'], 'cutout.py', ['birefnet-general', input, out], '3.12');
-  console.log(`cut-out: ${rel(out)}. Look at its edges on your dark and light grounds before using it.`);
+  else uv(['rembg[cpu]', 'pillow', 'numpy'], 'cutout.py', ['birefnet-general', ...pairs.flat()], '3.12');
+  const sheet = path.join(RAW, 'look_cuts.jpg');
+  if (run('uv', place('grounds', sheet, ...pairs.map(([, out]) => out))) !== 0) process.exit(1);
+  console.log(`${pairs.map(([, out]) => rel(out)).join(', ')}. Look at ${rel(sheet)}: the edges on light, on black and on a strong colour. A drawing in outline comes out with holes, so cut that one along its line (docs/06-photos.md).`);
+} else if (cmd === 'crop') {
+  needUv();
+  const input = findInput(args[0], 'raw');
+  const part = String(args[1] ?? '').split(',').map(Number);
+  if (part.length !== 4 || !part.every((n) => n >= 0 && n <= 1) || part[0] >= part[2] || part[1] >= part[3]) die(`The part is four shares, left, top, right and bottom, for example 0.05,0.26,0.66,0.9, not "${args[1] ?? ''}". Read them off: npm run photos -- look ${args[0]}`);
+  if (!/^[a-z0-9][a-z0-9-]*$/i.test(args[2] ?? '')) die('Give the part a name of its own: photos crop <name> x0,y0,x1,y1 <new name>');
+  // the same number at the end as the picture it comes from, and the same details beside it, so that credits finds who made it
+  const out = path.join(RAW, `${args[2]}_${path.basename(input).match(/_([A-Za-z0-9_-]{11})\.[^.]+$/)?.[1] ?? 'croppedpart'}.jpg`);
+  const cropped = capture('uv', place('crop', input, out, part.join(',')));
+  if (!cropped.ok) die(cropped.err.trim() || 'The part could not be cropped.');
+  if (fs.existsSync(`${input}.json`)) fs.copyFileSync(`${input}.json`, `${out}.json`);
+  const [w, h] = cropped.out.trim().split(' ').map(Number);
+  console.log(`${rel(out)}: ${w}x${h}.${Math.max(w, h) < 1000 ? ' That is small: it can only stand small in the frame, or you need a larger scan.' : ''} Now cut, bw or place ${args[2]} like any other picture.`);
 } else if (cmd === 'bw') {
   const input = findInput(args[0], 'any');
   const film = filmForAssets(args[1]);

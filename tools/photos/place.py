@@ -7,6 +7,8 @@
   place.py look <in> <out>                    the picture with a grid of tenths over it, to read a centre and a radius from
   place.py size <in>                          its width and height
   place.py place <in> <out> l,t,r,b           that part of it, as a 1920x1080 frame
+  place.py crop <in> <out> l,t,r,b            that part of it, given in shares, at its full size
+  place.py grounds <out> <cut-out...>         every cut-out on cream, on black and on red, to look at its edges
   place.py inks <out> <picture...>            the pictures beside each other with the colours that are in them, printed as hex too
 """
 import sys
@@ -60,6 +62,33 @@ elif cmd == "look":
 elif cmd == "place":
     box = tuple(float(v) for v in args[2].split(","))
     read(args[0]).resize((1920, 1080), Image.LANCZOS, box=box).save(args[1], quality=84, optimize=True, progressive=True)
+elif cmd == "crop":
+    im = read(args[0])
+    l, t, r, b = (float(v) for v in args[2].split(","))
+    im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
+    im.save(args[1], quality=94)
+    print(*im.size)
+elif cmd == "grounds":
+    out, files = args[0], args[1:]
+    h = max(260, min(520, 2000 // len(files)))
+    rows = []
+    for file in files:
+        im = Image.open(file).convert("RGBA")
+        im = im.resize((max(1, round(im.width * h / im.height)), h), Image.LANCZOS)
+        im.thumbnail((640, h), Image.LANCZOS)
+        row = Image.new("RGB", (im.width * 3, im.height))
+        for i, ground in enumerate(((235, 220, 190), (0, 0, 0), (200, 70, 50))):
+            cell = Image.new("RGBA", im.size, (*ground, 255))
+            cell.alpha_composite(im)
+            row.paste(cell.convert("RGB"), (i * im.width, 0))
+        ImageDraw.Draw(row).text((8, 6), Path(file).stem.removesuffix("-cut"), fill=(0, 0, 0), font=words(18))
+        rows.append(row)
+    sheet = Image.new("RGB", (max(r.width for r in rows), sum(r.height for r in rows)), (60, 60, 60))
+    y = 0
+    for r in rows:
+        sheet.paste(r, (0, y))
+        y += r.height
+    sheet.save(out, quality=90)
 elif cmd == "inks":
     out, files = args[0], args[1:]
     cols = min(3, len(files))

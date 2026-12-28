@@ -51,15 +51,18 @@ All photo work goes through one command, `npm run photos -- <step>`. `npm run ph
 4. **Finish places and objects** with `bw <name> <id> --keep-colour`. A whole photo becomes a plain colour JPEG in
    `public/<id>/photos/`; a cut-out keeps its colours and its alpha. `scan` finds anything in that folder, and a shot reads it with
    `<Photo name="rack" .../>`, the file name without its extension.
-5. **Cut out things** with `cut <name>` (model `birefnet-general`).
+5. **Take the part you need** with `crop <name> x0,y0,x1,y1 <new name>`: one hand out of a sheet of studies, one instrument out of a page. It keeps the credit of the picture it comes from.
+   Read the numbers off `look <name>`.
+6. **Cut out things** with `cut <name> [<name> ...]` (model `birefnet-general`). Name all of them at once: the model loads once, and you get one sheet of every cut on cream, black and red.
+   A drawing in outline comes out with holes where the paper shows inside the line. Take another drawing, one that is shaded all over, or fill the inside of its outline yourself.
    A dial, a cup or a lens seen from above is cut with `cut <name> --ellipse cx,cy,rx,ry`: the models keep what is on a plate and throw the plate away.
    The model is MIT licensed. After rembg it removes the old background's colour from the edge pixels, so no halo shows on a dark or a
    light ground.
-6. **Check every cut-out's edge.** `uv run tools/photos/edgecheck.py <cutout.png> <out.jpg> <dark hex> <light hex>` composites
+7. **Check every cut-out's edge.** `uv run tools/photos/edgecheck.py <cutout.png> <out.jpg> <dark hex> <light hex>` composites
    it on your film's two grounds and zooms the edges. Pass your palette, not the defaults, and look at every one: a dark thing on a light
    ground shows halos that a dark ground hides.
-7. **Make black and white** with `bw <name> <id>`: a clean WebP with alpha. Only the colour changes.
-8. **Write the credits.** `npm run photos -- credits <id>` writes `public/<id>/photos/credits.json`, and `npm run check` fails
+8. **Make black and white** with `bw <name> <id>`: a clean WebP with alpha. Only the colour changes.
+9. **Write the credits.** `npm run photos -- credits <id>` writes `public/<id>/photos/credits.json`, and `npm run check` fails
    on a photo that is not in it. It also writes `films/<id>/credits.md`, for when the film is posted.
 
 ## Scan every photo for brand marks
