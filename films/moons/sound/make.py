@@ -89,7 +89,7 @@ def line(points, n=N + TAIL):
     """Automation: [(frame, value), ...], a straight line between them."""
     a, b = zip(*points); return np.interp(np.arange(n) / F, a, b).astype('f4')
 
-# ---------------------------------------------------------------- harmony: F minor, and at the last chord it comes home to A flat
+# ---------------------------------------------------------------- harmony: F minor, until the light breaks out: that is A flat, and the last chord is A flat again, by way of D flat and E flat
 CHORDS = [  # frame, bass, cellos, choir, keys
     (0, 29, (41, 48), (56, 60, 63, 67), (56, 60, 63, 67)),
     (320, 37, (44, 53), (56, 60, 63, 65), (53, 56, 60, 63)),
@@ -100,10 +100,13 @@ CHORDS = [  # frame, bass, cellos, choir, keys
     (704, 29, (41, 53, 60), (56, 60, 63, 67), (56, 60, 63, 67)),
     (768, 37, (44, 53, 60), (56, 60, 63, 65), (53, 56, 60, 63)),
     (800, 39, (46, 53, 61), (56, 58, 61, 65), (53, 56, 58, 61)),
-    (832, 32, (44, 51, 56, 60), (56, 60, 63, 67, 70), (56, 60, 63, 67)),
+    (832, 32, (44, 51, 56, 60), (60, 63, 68, 72, 75), (56, 60, 63, 67)),
+    (864, 37, (44, 53, 56, 60), (61, 65, 68, 72, 75), (56, 60, 61, 65)),
+    (880, 39, (46, 51, 58, 61), (61, 63, 67, 70, 75), (55, 58, 61, 63)),
+    (896, 32, (44, 51, 56, 63), (60, 63, 68, 72, 75), (56, 60, 63, 67)),
 ]
 chord = lambda f: [c for c in CHORDS if c[0] <= f][-1]
-HOME = E['end.gone']
+DRAWN, DAWN, HOME = E['end.home'], E['end.dawn'], E['end.gem']  # everything is drawn in; the light breaks out; the last chord
 
 # ---------------------------------------------------------------- kick: a sine that falls onto F, with the edge of a card on it
 def kick(length=.30, tail=.16, seconds=.9):
@@ -111,9 +114,10 @@ def kick(length=.30, tail=.16, seconds=.9):
     body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.where(t < length * .35, 1, np.exp(-(t - length * .35) / tail)); body = np.tanh(2.0 * body) / np.tanh(2.0)
     body[:20] *= np.linspace(0, 1, 20); edge = hit('card-2', .012, 0, 1500, 9000); body[:len(edge)] += edge * .16
     return body.astype('f4')
-K = kick(); KICKS = list(range(0, HOME, BEAT))
-for f in KICKS: put('kick', K, f, -7.5, small=-26)
+K = kick(); KICKS = [f for f in range(0, HOME, BEAT) if f != DRAWN]  # one beat is left out, just before the light: the only one in the film
+for f in KICKS: put('kick', K, f, -7.5 if f < DAWN else -5.5, small=-26)
 last = fade(kick(.8, .5, 2.6), 0, .8); put('kick', last, HOME, -6.5, small=-20, hall=-16)
+put('kick', fade(kick(.5, .3, 1.4), 0, .5), DAWN, -10, hall=-14)
 duck = np.ones(N + TAIL, 'f4')
 for f in KICKS + [HOME]:
     i = f * F; t = np.arange(int(.5 * SR)) / SR; g = 1 - np.exp(-np.maximum(t - .02, 0) / .11); duck[i:i + len(g)] = np.minimum(duck[i:i + len(g)], g)
@@ -121,7 +125,7 @@ h = np.hanning(480); duck = np.convolve(np.r_[duck[240:], np.ones(240, 'f4')], h
 ducked = lambda depth: (1 - depth * (1 - duck))[:, None]
 
 # ---------------------------------------------------------------- bass: it rolls between the kicks, and opens a little at every change
-OPEN = line([(0, .16), (184, .22), (192, .42), (320, .48), (384, .72), (448, .55), (576, .75), (640, .62), (704, .95), (816, .95), (832, .4)])
+OPEN = line([(0, .16), (184, .22), (192, .42), (320, .48), (384, .72), (448, .55), (576, .75), (640, .62), (704, .8), (768, .9), (816, 1), (832, 1), (895, 1), (896, .4)])
 def note(m, seconds, bright):
     t = np.arange(int((seconds + .06) * SR)) / SR; y = np.zeros(len(t))
     for h in range(1, 15):
@@ -130,9 +134,9 @@ def note(m, seconds, bright):
 for bar in range(HOME // BAR):
     for s in range(16):
         f = bar * BAR + s * BEAT // 4
-        if s % 4 == 0 or (f < 192 and s % 4 != 2): continue
+        if s % 4 == 0 or (f < 192 and s % 4 != 2) or DRAWN + 8 <= f < DAWN: continue
         c = chord(f); up = 12 if (bar % 2 == 1 and s == 14 and f >= 384) else 0
-        put('bass', note(c[1] + up + (12 if c[1] < 32 and s % 4 == 3 and f >= 384 else 0), .10 if f >= 192 else .2, float(OPEN[f * F])), f, -13 + (0, -4, 0, -2)[s % 4])
+        put('bass', note(c[1] + up + (12 if c[1] < 32 and s % 4 == 3 and f >= 384 else 0), .10 if f >= 192 else .2, float(OPEN[f * F])), f, (-13 if f < DAWN else -10.5) + (0, -4, 0, -2)[s % 4])
 put('bass', note(32, 2.6, .3) * np.exp(-np.arange(int(2.66 * SR)) / SR / 1.1).astype('f4'), HOME, -12)
 
 # ---------------------------------------------------------------- choir: her longest notes, laid on top of each other
@@ -167,22 +171,26 @@ keys((44, 56, 60, 63, 67, 72), 2.2, -19, HOME, -4)
 for i, m in enumerate((68, 72, 67, 75, 68, 72, 67, 63, 65, 68)):  # the hand goes round the written song, and plays it
     keys((m + 0,), .3, -26, evs('song.bar')[0] + i * 8, -3)
 
+for i, m in enumerate((80, 75, 72, 68, 75, 72, 68, 63, 77, 72, 68, 65, 79, 75, 70, 67)):  # and in the light it runs down from the top, four to a beat of the picture
+    for q, g in ((0, 0), (2, -5)): keys((m,), .16, -25 + g, DAWN + i * 4 + q, -3)
+
 # ---------------------------------------------------------------- her song: every note lands where something lands
 T0 = E['song.dock']
 SONG = [  # from, to (frames), which vowel, where in it it starts
     (T0, 480, 'ab-a', .1), (480, 496, 'bb-a', 0), (496, 512, 'c-a', 0), (512, 542, 'ab-b', 0),
     (E['song.meet'], 576, 'ab-top', .13), (E['pink.open'], 636, 'eb', 0),
     (E['twice.split.0'], 656, 'c-b', 0), (E['twice.split.1'], 672, 'c-c', .1), (E['twice.press'], 688, 'ab-c', 0), (E['twice.one'], 704, 'bb-b', 0),
-    (E['end.card.0'], 736, 'c-b', 0), (736, 790, 'ab-d', 0),
+    (E['end.card.0'], 736, 'c-b', 0), (736, 768, 'ab-c', 0), (768, 800, 'bb-b', 0), (800, DAWN, 'ab-a', .1),
+    (DAWN, 868, 'ab-top', .02),
 ]
 lead = np.zeros(N + TAIL, 'f4')
 for a, b, k, off in SONG:
     need = (b - a) / 30 + .07; x = sung(k, off); have = len(x) / SR
     x = x[:int(need * 1.18 * SR)] if have > need * 1.18 else x
     x = fade(to(x, need), .045, .09 if b % 16 == 0 else .3); i = int(a * F - .022 * SR); lead[i:i + len(x)] += x
-x = sung('end'); cut = int(1.52 * SR)  # the last three notes: F and G as everything goes home, and the long one on the last chord
-up = to(x[int(.42 * SR):cut], (HOME - 800) / 30); hold = x[cut:cut + int(2.9 * SR)]; j = int(.05 * SR); i = 800 * F
-lead[i:i + len(up)] += fade(up, .08, .05); i = HOME * F - j; lead[i:i + len(hold)] += fade(hold, .05, 1.2)
+x = sung('end'); cut = int(1.52 * SR)  # the last three notes of the song: F and G, and the long one on the last chord
+up = to(x[int(.42 * SR):cut], (HOME - 864) / 30); hold = x[cut:cut + int(2.9 * SR)]; j = int(.05 * SR); i = 864 * F
+lead[i:i + len(up)] += fade(up, .09, .05); i = HOME * F - j; lead[i:i + len(hold)] += fade(hold, .05, 1.2)
 lead = filt(np.tanh(lead * 2.2) / 2.2, 'highpass', 210)
 far = line([(0, 1), (T0, 1), (528, .75), (544, .12), (660, .0), (FRAMES, 0)])  # out of the horn first, then she is in the room
 horn = filt(filt(lead, 'highpass', 520), 'lowpass', 2500) * 1.5; near = lead + .35 * filt(np.tanh(filt(lead, 'highpass', 1500) * 9), 'highpass', 3500) * .22
@@ -191,6 +199,9 @@ second = np.roll(to(lead[620 * F:720 * F], 100 / 30, -.09), int(.017 * SR)); two
 put('voice', np.stack([v * (1 - .15 * w), v * (1 - .85 * w)], 1), 0, -9.5, plate=-9, hall=-7)
 put('voice', np.stack([two * 0, two * w], 1), 0, -9.5, plate=-9, hall=-7)
 body = to(lead[570 * F:N + SR], len(lead[570 * F:N + SR]) / SR, -12); put('voice', filt(body, 'lowpass', 1800), 570, -19, plate=-10, hall=-8)
+# where the light is, she is a choir of herself: an octave under the leap, and the third over the last note
+for k, a, b, n, p in (('ab-long', DAWN, 866, 68, -.6), ('eb-long', DAWN, 866, 75, .6), ('ab-long', HOME, FRAMES + 30, 72, -.55), ('eb-long', HOME, FRAMES + 30, 75, .55)):
+    x = to(sung(k, .1), (b - a) / 30 + .5, n - dict(SRC)[k]); put('voice', fade(filt(x, 'highpass', 300), .03, .6), a - .6, -17.5, p, plate=-6, hall=-3)
 for n, p in ((1, -.7), (2, .7), (3, -.4)): put('voice', filt(filt(v, 'lowpass', 2200), 'highpass', 400), n * 12, -21.5 - 4.5 * n, p, hall=-4)
 
 # ---------------------------------------------------------------- paper: the drum kit
@@ -213,7 +224,7 @@ def groove(a, b, back, hat, sixteenth):
         if sixteenth is not None: put('paper', RUB[s % 2], f, sixteenth - (0, 5, 2, 6)[s % 4] + rng.uniform(-1, 1), -.35 + .1 * (s % 3), small=-14)
         if sixteenth is not None and s in (7, 13): put('paper', CARD[(s + f // 64) % 4], f, back - 9, (.5, -.5)[s % 2], small=-6)
 groove(64, 192, -60, -22, None); groove(192, 320, -17, -20, None); groove(320, 384, -16.5, -19.5, -29); groove(384, 448, -14.5, -17.5, -23)
-groove(448, 576, -17.5, -20.5, -27); groove(576, 704, -16, -18.5, -25); groove(704, 816, -14, -17, -22)
+groove(448, 576, -17.5, -20.5, -27); groove(576, 704, -16, -18.5, -25); groove(704, 768, -14, -17, -22); groove(768, DRAWN, -13, -16, -20); groove(DAWN, HOME, -11.5, -14.5, -19)
 
 # what the hand does
 for f, g in ((E['night.click'], 0), (E['move.send'], 0), (E['song.roll'], -2), (E['pink.part'], -1), (E['twice.press'], 1)): put('hands', PRESS, f, g - 17, 0, small=-8)
@@ -241,22 +252,36 @@ def before(f, ms, frames, gain):  # a chord heard backwards that ends where the 
     s = sum(to(sung('eb-long', .4, 1.2), .5, m - 75) for m in ms); s = fade(s, .02, .3); y = fftconvolve(np.stack([s, s], 1), HALL, axes=0)[:int(frames * F)][::-1]
     y = y * (np.linspace(0, 1, len(y)) ** 1.5)[:, None]; y[-200:] *= np.linspace(1, 0, 200)[:, None]; put('air', (y / np.abs(y).max()).astype('f4'), f - frames, gain)
 SMALL, PLATE, HALL = room(.42, .9, .002, 3, .002), room(1.9, .7, .018, 4, .006), room(4.6, .45, .03, 5, .02)
-before(E['back.sky.0'], (56, 63, 68), 32, -17); before(E['song.meet'], (68, 75), 30, -21); before(E['pink.open'], (63, 70, 75), 16, -22); before(HOME, (56, 63, 67, 72), 40, -17)
+before(E['back.sky.0'], (56, 63, 68), 32, -17); before(E['song.meet'], (68, 75), 30, -21); before(E['pink.open'], (63, 70, 75), 16, -22); before(DAWN, (56, 63, 68, 75), 60, -13); before(HOME, (63, 68, 72, 75), 24, -18)
 put('air', rush(16, 350, 5000, seed=2), E['move.send'], -20, plate=-14); put('air', rush(16, 220, 2600, seed=3), E['song.roll'], -25, plate=-14)
 x = rush(16, 300, 3800, seed=4); put('air', x, E['song.halves'], -24, small=-10); x = rush(10, 400, 4200, .3, 1.2, seed=5); put('air', x, E['pink.part'] - 4, -23, plate=-10)
-put('air', rush(16, 300, 4500, seed=6), HOME - 16, -21, plate=-12)
+put('air', rush(60, 220, 6500, .05, 3.2, seed=6), DAWN - 60, -13, plate=-12)
 put('paper', LOW, E['song.meet'], -9, 0, small=-6, plate=-10); put('paper', CARD[2], E['song.meet'], -12, 0, small=-6, plate=-12)
 
 # the heart: the kick is its first beat, this is the second
 dub = filt(hit('deep-1', .10, 0, 30, 170), 'lowpass', 150); dub /= np.abs(dub).max()
 for f in range(E['song.throb'], E['twice.split.0'], BEAT): put('kick', dub, f + 6, -14, 0)
 
-# rings of cards, dealt round the head; and all of them taken back
+# rings of cards, dealt round the head, one on each beat; then they go round, a card at a time and always faster, and are drawn in
 for f0 in evs('end.card'):
     for n in range(18): put('paper', (CARD[n % 4], FLICK[n % 5], SLIDE[n % 3])[n % 3], f0 + 15 * (n / 18) ** .8, -21 + 4 * n / 18, .9 * np.sin(2 * np.pi * n / 18), small=-7, plate=-16)
     put('paper', BRIDGE[int(.04 * SR):int(.62 * SR)] * np.linspace(1, .2, int(.62 * SR) - int(.04 * SR)).astype('f4'), f0, -21, (-.3, .3)[f0 % 32 == 16], small=-9)
-back = fade(load('riffle')[int(.2 * SR):int(.2 * SR) + 16 * F][::-1], .3, .004); put('paper', back / np.abs(back).max(), HOME - 16, -19, 0, small=-9)
-change(E['end.land'], 1, 2)
+W0 = E['end.wind']; f, n = float(W0), 0
+while f < DAWN - 4:  # the roll: eighths, sixteenths, thirty-seconds, each one louder and nearer than the one before
+    x = (f - W0) / (DAWN - W0); step = 4 if x < .5 else 2 if x < .8 else 1
+    put('paper', (CARD[n % 4], FLICK[n % 5])[n % 2], f, -25 + 13 * x, .85 * np.sin(n * (.5 + x)), small=-8, plate=-18 + 6 * x); f += step; n += 1
+back = fade(load('riffle')[int(.2 * SR):int(.2 * SR) + 16 * F][::-1], .3, .004); put('paper', back / np.abs(back).max(), DAWN - 20, -14, 0, small=-9)
+# the light: everything lands at once, the pictures fly out to both sides, and the air behind them takes two bars to settle
+def burst(f0, gain, seconds, seed):
+    r = np.random.default_rng(seed); m = int(seconds * 1.6 * SR); t = np.arange(m) / SR; x = r.standard_normal((m, 2)).astype('f4'); y = np.zeros((m, 2), 'f4')
+    for lo, hi, k, g in ((300, 1200, .35, .7), (1200, 3800, .7, 1), (3800, 11000, 1, .8)): y += g * filt(filt(x, 'highpass', lo), 'lowpass', hi) * np.exp(-3.2 * t / (seconds * k))[:, None]
+    y[:96] *= np.linspace(0, 1, 96)[:, None]; put('air', (y / np.abs(y).max()).astype('f4'), f0, gain, plate=-10, hall=-8)
+burst(DAWN, -12, 2.4, 11); burst(HOME, -15, 2.2, 12)
+for f0, g in ((DAWN, 0), (HOME, -2)): put('paper', LOW, f0, g - 6, 0, small=-5, plate=-9); put('paper', SLAP, f0, g - 9, 0, small=-5, plate=-8); put('paper', CARD[1], f0, g - 9, 0, small=-6, plate=-10)
+for n in range(15): put('paper', (SLIDE[n % 3], CARD[n % 4])[n % 2], DAWN + 1 + .75 * n, -15 - .6 * n, (-1) ** n * min(1, .3 + .06 * n), small=-9, plate=-14)
+for f0, g in ((E['end.name'], -1), (E['end.tag'], -3)): change(f0, g, 2)
+for n in range(14):  # the pictures that go on flying past, two at a time: cards and slides, one ear and then the other, as they do in the frame
+    f0 = E[f'end.fly.{n}']; put('paper', (CARD[n % 4], SLIDE[n % 3])[n % 2], f0 + (0, 5)[n % 2], -19 - 2 * (n % 4 > 0), (-1) ** n * .75, small=-9, plate=-13)
 
 # the disc she is on: a little dust from the first frame to the last, and one tick each time it comes round
 n = N; dust = filt(rng.standard_normal((n, 2)).astype('f4'), 'highpass', 1800); dust = filt(dust, 'lowpass', 7000) * db(-62)
@@ -267,7 +292,7 @@ needle = filt(hit('deep-2', .05, 5, 60, 900), 'lowpass', 700); put('hands', need
 
 # ---------------------------------------------------------------- the desk
 wet = {k: fftconvolve(SEND[k], ir, axes=0)[:N + TAIL].astype('f4') for k, ir in (('small', SMALL), ('plate', PLATE), ('hall', HALL))}
-move = {'choir': line([(0, .9), (184, 1.0), (192, 1.1), (448, .9), (464, .62), (576, .85), (608, 1.1), (704, 1.1), (832, 1.35)]), 'cello': line([(0, 0), (192, .35), (384, .5), (464, .55), (576, .8), (608, 1.3), (704, 1.3), (832, 1.5)])}
+move = {'choir': line([(0, .9), (184, 1.0), (192, 1.1), (448, .9), (464, .62), (576, .85), (608, 1.1), (704, 1.0), (768, 1.1), (828, 1.45), (832, 1.75), (HOME + 16, 1.75), (FRAMES, .8)]), 'cello': line([(0, 0), (192, .35), (384, .5), (464, .55), (576, .8), (608, 1.3), (704, 1.2), (828, 1.6), (832, 1.9), (HOME + 16, 1.9), (FRAMES, .9)])}
 tone = line([(0, 0), (192, .35), (384, .6), (448, .45), (608, .8), (704, 1), (FRAMES, 1)])
 c = BUS['choir']; BUS['choir'] = filt(c, 'lowpass', 1100) * (1 - tone)[:, None] + filt(c, 'lowpass', 4200) * tone[:, None]
 for k, m in move.items(): BUS[k] = BUS[k] * m[:, None]
@@ -282,7 +307,9 @@ for k in wet: wet[k] = wet[k] * db(5.5)
 parts = {**BUS, **{f'wet {k}': v for k, v in wet.items()}}
 mix = sum(parts.values())
 low = filt(mix, 'lowpass', 120); side = (low[:, 0] - low[:, 1]) / 2; mix[:, 0] -= side; mix[:, 1] += side  # the lowest notes in the middle
-mix = Pedalboard([Compressor(-17, 1.7, 30, 180), LowShelfFilter(62, -3.5), PeakFilter(280, -1.5, .8), PeakFilter(3200, 2.5, .6), HighShelfFilter(7500, 2.0)])(mix[:N].astype('f4'), SR)
+ride = db(line([(0, 0), (700, 0), (704, -.6), (DRAWN, -.6), (DAWN - 2, -2.2), (DAWN - .4, -2.2), (DAWN, 2), (HOME, 2), (FRAMES, 1)], N))[:, None]  # it steps back before the light, so that the light is a step forward
+thin = line([(0, 0), (DRAWN, 0), (DAWN - 2, 1), (DAWN - .4, 1), (DAWN, 0), (FRAMES, 0)], N)[:, None]; mix = mix[:N] * (1 - thin) + filt(mix[:N], 'highpass', 330) * thin
+mix = Pedalboard([Compressor(-17, 1.7, 30, 180), LowShelfFilter(62, -3.5), PeakFilter(280, -1.5, .8), PeakFilter(3200, 2.5, .6), HighShelfFilter(7500, 2.0)])(mix.astype('f4'), SR) * ride
 mix = np.tanh(mix * 1.15) / 1.15
 end = np.ones(N, 'f4'); k = int(.5 * SR); end[-k:] = np.cos(np.linspace(0, np.pi / 2, k)) ** 1.5; mix *= end[:, None]
 mix = Pedalboard([Limiter(-2.2, 90)])((mix * db(0)).astype('f4'), SR)

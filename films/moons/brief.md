@@ -27,21 +27,21 @@
 | --- | --- | --- |
 | my app | One disc through eight pictures. A pointer drags a box round it, as you would pick a thing | 0 to 3.2 |
 | Need a launch film | Typed on the control, in front of the shots of the film, each with its time | 3.2 to 6.1 |
-| (a clock, 0:00 to 0:29) | Play. The frame floods, a flower, a sky and two carved dishes, then a paper wheel of 1540 turns and the clock on the disc runs | 6.1 to 8.5 |
-| Heres cut 1, thoughts? | The wheel has stopped dead at 0:29, the length of this film, and the clock is the play button again | 8.5 to 10.7 |
+| (a clock, 0:00 to 0:32) | Play. The frame floods, a flower, a sky and two carved dishes, then a paper wheel of 1540 turns and the clock on the disc runs | 6.1 to 8.5 |
+| Heres cut 1, thoughts? | The wheel has stopped dead at 0:32, the length of this film, and the clock is the play button again | 8.5 to 10.7 |
 | Make it move more | The rings fly past, and the couples on a disc of 1893 dance | 10.7 to 14.9 |
 | Put a love song on it | A song written as a circle rolls in and is played, and one written as a heart closes round the button and beats | 13.9 to 19.2 |
 | Lowkey try it in pink | The heart opens on a moon, a second one comes out from behind it, in pink, and the control says "cut 4" | 19.2 to 22.4 |
 | Nah the red one | The pointer presses the red one, and the two close into one | 22.4 to 23.5 |
-| Launch Film Kit, its free, go make one | The moon is the play button again, and the pictures of the film stand round it. They go back in, and the moon that was picked turns behind the name | 23.5 to 29.9 |
+| Launch Film Kit, its free, go make one | Every picture of the film comes out from behind the moon that was picked, winds up and is drawn in behind it. Then their light breaks out round it, an eclipse, with the name on the moon | 23.5 to 32 |
 
 ## What the film shows
 
-Nine prints and paintings of evenings and flowers, one map of the sky, one camellia, two carved dishes, three paper wheels, a disc that makes a couple dance, two love songs written as a circle and a heart, one engraved moon, and one control. They are all real pictures. No real brand is shown.
+Nine prints and paintings of evenings and flowers, one map of the sky, one camellia, two carved dishes, three paper wheels, a disc that makes a couple dance, two love songs written as a circle and a heart, one engraved moon, one painted eclipse, and one control. They are all real pictures. No real brand is shown.
 
 ## The chain
 
-The disc in the middle never leaves its place: a moon in eight pictures, a moon in a crop, the play button, the heart of a flower, the middle of a wheel, a clock, the play button in a sentence, the middle of a dance, of a song, of a heart, the moon itself, two moons, one moon, the play button, and the moon behind it.
+The disc in the middle never leaves its place: a moon in eight pictures, a moon in a crop, the play button, the heart of a flower, the middle of a wheel, a clock, the play button in a sentence, the middle of a dance, of a song, of a heart, the moon itself, two moons, one moon, and the moon in front of the sun.
 
 ## Rules for this film
 
@@ -50,6 +50,7 @@ The disc in the middle never leaves its place: a moon in eight pictures, a moon 
 - Black is `#000000`, and nothing is drawn to fill it.
 - No code, no commands, no file names. What the kit does is shown on the thing itself.
 - Each way of changing is used once.
+- The end is the largest picture and the fullest sound. The owner: "I want it to go out good".
 - One piece of music that is never broken. The things on screen are its drums, and there is no effect on top of it.
 - What is seen to hit, hits on a beat, a half or a quarter.
 - The words are typed the way the owner types to an agent: short, no apostrophes, no full stops. They say what came back, never how much work it was.

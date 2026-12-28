@@ -15,12 +15,27 @@ and nothing about how yours should look. Read it before the first shot, and agai
 | Second 3 | The first thing has turned into something else |
 | Every second after | Something new: the thing acts, the ground changes, the next thing arrives. Nobody waits |
 | Every 4 to 6 seconds | A new place, unlike the one before it. In the colour look it has its own ground, light and instruments. With plates it is another plate, or the same one opened. In the tech look the grounds are few, so it is another object, another part of the screen or another state, on one of them |
-| Two thirds in | The biggest change in the film, on the bar where the music opens up |
+| Two thirds in | The biggest change so far, on the bar where the music opens up |
 | Before the end | The product's own part in all this, plainly: everything the viewer saw, being made |
-| Last 3 seconds | The name, what it is in about five words, where to get it. Moving until the last frame, with the last note under it. Nothing comes after |
+| The last quarter | It builds, and [the climax](#go-out-on-the-climax) is the largest picture and the fullest sound in the film |
+| Last 3 seconds | The name, what it is in about five words, where to get it. It stands inside the climax and not after it. Moving until the last frame, with the last note under it. Nothing comes after |
 
 **A launch film sells one thing.** Motion is how it says it. Never more than four seconds without the request, the work or its result. Take any five seconds: do they show something a person gets
 with this product, or what it does for them? A beautiful section that could advertise something else is cut, however long it took.
+
+## Go out on the climax
+
+The last thing people see is what they keep, and what they judge the film by. The owner of Moons liked its third cut, and said of its end: "the final conclusion kind of sucks and its very anti climatic, I want it to go out good". Its picture had peaked five seconds before the end, everything
+shrank back to a small disc behind the name, the drums stopped, and nothing more happened for two seconds. Neat, and it threw the film away.
+
+1. **Build, all through the last quarter.** More of what the film is made of on every beat, nearer and faster, until the frame is full.
+2. **Take it away, for less than half a second.** One thing is left, on the plain ground, and the lowest drum is left out once. This is what makes the next frame large.
+3. **Let it break, on the first beat of a bar.** The largest change of picture, light and sound in the film, and all three on one frame. It has a cause that was on screen: in Moons the pictures went in behind the moon, so their light comes out round it.
+4. **The name is in it, and it goes on.** The name arrives a beat later on the thing that is lit, large enough to read, while the music is at its fullest. Round it the film does not stop: in Moons pictures stream past until the last chord. A burst with a still card after it is over in half a second.
+5. **One more on the last chord.** Something small and bright, and it goes on growing to the last frame while the chord rings out.
+
+An end that shrinks, folds up, goes home or fades to a card is a goodbye. Test it with two frames: put the last one beside the best one from the middle of the film. If you would send somebody the one from the middle, the end is not finished. Then measure it: the bar of the climax is the loudest in the
+film, about 2 dB over the one before it.
 
 ## In numbers
 
@@ -29,12 +44,12 @@ with this product, or what it does for them? A beautiful section that could adve
 | | Plates | Tech | Colour | Moons (plates) | Press (colour) | Twelve tech launches, the middle one |
 | --- | --- | --- | --- | --- | --- | --- |
 | Movement in the first 1.5 s | 10 or more | 8 or more | 10 or more | 14 | 22 | 2.1 |
-| Movement, whole film | 12 or more | 8 or more | 14 or more | 17 | 27 | 8.7 |
-| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 2 s | 3.1 s | 7 s |
+| Movement, whole film | 12 or more | 8 or more | 14 or more | 19 | 27 | 8.7 |
+| Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 1.1 s | 3.1 s | 7 s |
 | Time standing still | 10% or less | 10% or less | 10% or less | 7% | 0.5% | 13% |
-| Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 11 | 11 | 2.3 |
-| Strong colour, average over the film | 10% or more | 25% or less | 30% or more | 30% | 61% | 3% |
-| Dark to light over the film | 0.3 or more | 0.25 or more | 0.35 or more | 0.43 | 0.53 | 0.52 |
+| Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 10 | 11 | 2.3 |
+| Strong colour, average over the film | 10% or more | 25% or less | 30% or more | 34% | 61% | 3% |
+| Dark to light over the film | 0.3 or more | 0.25 or more | 0.35 or more | 0.42 | 0.53 | 0.52 |
 
 All three are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 

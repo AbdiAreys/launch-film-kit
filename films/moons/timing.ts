@@ -3,7 +3,7 @@
 // thing that flies stops dead on it, and a thing that bursts out leaves on it.
 import {type Timing, filmEvents, makeGrid} from '../../src/engine/grid.ts';
 
-export const G = makeGrid(112.5, 14);
+export const G = makeGrid(112.5, 15);
 const {at, beat} = G;
 const run = (n: number, from: number, step = 1) => Array.from({length: n}, (_, i) => from + i * step);
 
@@ -47,11 +47,12 @@ const shots = {
     events: {split: [0, beat], reach: beat, press: 2 * beat, merge: 2 * beat, pick: run(7, 2 * beat + 3, 3), leave: 2 * beat + 5, one: 3 * beat},
     join: {how: 'carry', what: 'the moon, its band of numbers and the control'},
   },
-  // The moon becomes the button again, and every picture of the film comes out from behind it, a ring on one beat and a ring on the next. At the end they all go back in, and on the last chord the moon that was picked is left behind the name.
+  // The control closes on the moon that was picked, and every picture of the film comes out from behind it, a ring on each beat, until the frame is full of them. They go round faster and faster and are
+  // drawn in behind the moon. For a moment there is only the moon. Then, on the first beat of the bar, their light breaks out round it: an eclipse, and the pictures stream out of it past us. The name is on the moon, and on the last chord the sun comes round its edge.
   end: {
-    from: at(12), to: at(15),
-    events: {shrink: 0, card: [0, beat], name: beat, tag: 2 * beat, land: 3 * beat, home: 7 * beat, gone: 8 * beat},
-    join: {how: 'carry', what: 'the moon, which shrinks into the button, and the control'},
+    from: at(12), to: at(16),
+    events: {shut: 0, card: [0, beat, 2 * beat], wind: 4 * beat, home: 7 * beat, dawn: 8 * beat, fly: run(14, 8.25 * beat, beat / 4), name: 9 * beat, tag: 10 * beat, gem: 12 * beat},
+    join: {how: 'carry', what: 'the moon that was picked, and the control, which closes on it'},
   },
 } satisfies Timing['shots'];
 

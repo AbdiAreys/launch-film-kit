@@ -2,6 +2,9 @@
 
 ## Photographs
 
+- corona: Howard Russell Butler, [photo](https://commons.wikimedia.org/wiki/File:Howard_Russell_Butler_-_Solar_Eclipse,_Lompoc_1923_-_PP351_-_Princeton_University_Art_Museum.jpg), Wikimedia Commons, Public domain, 1923
+- diamond: Howard Russell Butler, [photo](https://commons.wikimedia.org/wiki/File:Howard_Russell_Butler_-_Solar_Eclipse,_Lompoc_1923_-_PP351_-_Princeton_University_Art_Museum.jpg), Wikimedia Commons, Public domain, 1923
+- eclipse: Howard Russell Butler, [photo](https://commons.wikimedia.org/wiki/File:Howard_Russell_Butler_-_Solar_Eclipse,_Lompoc_1923_-_PP351_-_Princeton_University_Art_Museum.jpg), Wikimedia Commons, Public domain, 1923
 - heart: Baude Cordier, [photo](https://commons.wikimedia.org/wiki/File:Baude_cordier_-_chantilly.jpg), Wikimedia Commons, Public domain, 1400
 - moon: Jean-Dominique Cassini, [photo](https://commons.wikimedia.org/wiki/File:Carte_de_la_Lune,_par_Jean-Dominique_Cassini.jpg), Wikimedia Commons, CC0, 1679
 - night-dusk: Charles François Daubigny, [photo](https://clevelandart.org/art/1964.289), Cleveland Museum of Art, CC0, 1866

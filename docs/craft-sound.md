@@ -129,7 +129,8 @@ were measured, and the layers are our reading of them. The film's own material c
 | A press that sets everything off, a new world | Put it on the first beat of a bar where the track opens by itself: the drums, the bass or the voice come in | A gap before it, a stop, a drop made with an edit |
 | Something runs faster and faster | Let it run through one bar, and stop it on a beat | A beat that is caught and repeated |
 | It stops, and somebody reads | The band plays on | A cut to silence |
-| The name | The end of a phrase, its last chord, and the room it was played in | The music faded in the middle of a bar |
+| [The climax](level.md#go-out-on-the-climax) | A bar or two of everything at once, on the frame where the picture breaks open. Before it a roll that doubles its speed, the low end left out for one beat, and the music a step back, so that the light is a step forward | The fullest bar early, and one long chord for the end |
+| The name | In the climax, and then the last chord with the room it was played in | The music faded in the middle of a bar |
 
 - **Choose the part of the track before you time a shot.** Find a stretch that is as long as the film and opens up where the film does, and lay the grid on its bars (`npm run beats -- song.wav`). Then the drop you need is one somebody played.
 - **If the track is too long, use one stretch of it.** Joining two is a last resort: on a bar line, where the same chord and the same drums meet, and never where the picture changes too.
@@ -211,7 +212,7 @@ Stop the voice when the product starts to act, and let the interface answer.
 
 ## Endings
 
-A chord as the name appears, 2 to 5 s of fade, then 0.3 s or more of true silence. Or an exact loop. Write down which. Do not cut a sound off on the last frame.
+The last chord comes after [the climax](level.md#go-out-on-the-climax) and never instead of it. Then 2 to 5 s of fade, then 0.3 s or more of true silence. Or an exact loop. Write down which. Do not cut a sound off on the last frame.
 
 ## Checks
 

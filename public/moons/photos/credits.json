@@ -2,6 +2,33 @@
   "film": "moons",
   "note": "Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.",
   "photos": {
+    "corona": {
+      "file": "corona.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1923,
+      "photographer": "Howard Russell Butler",
+      "title": "Solar Eclipse, Lompoc 1923",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Howard_Russell_Butler_-_Solar_Eclipse,_Lompoc_1923_-_PP351_-_Princeton_University_Art_Museum.jpg"
+    },
+    "diamond": {
+      "file": "diamond.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1923,
+      "photographer": "Howard Russell Butler",
+      "title": "Solar Eclipse, Lompoc 1923",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Howard_Russell_Butler_-_Solar_Eclipse,_Lompoc_1923_-_PP351_-_Princeton_University_Art_Museum.jpg"
+    },
+    "eclipse": {
+      "file": "eclipse.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1923,
+      "photographer": "Howard Russell Butler",
+      "title": "Solar Eclipse, Lompoc 1923",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Howard_Russell_Butler_-_Solar_Eclipse,_Lompoc_1923_-_PP351_-_Princeton_University_Art_Museum.jpg"
+    },
     "heart": {
       "file": "heart.jpg",
       "source": "Wikimedia Commons",

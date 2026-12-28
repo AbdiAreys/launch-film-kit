@@ -128,3 +128,56 @@ for name, x, y, s, w, h in (('score', 1206, 561, 1.8, 1080, 1080), ('heart', 460
 n = 1600
 g = lay(scan('cassini.jpg'), 1938, 1242, (n / 2 - 4) / 1005, n, n, cv2.BORDER_REPLICATE).mean(2)
 save('moon', np.repeat(np.clip((g - 0.42) / 0.38, 0, 1)[..., None], 3, 2), 90)
+
+# ---- the end: a total eclipse, painted in 1923 by somebody who stood under it. The moon of this film goes on the dark one of the painting. Its blue night is printed in this film's wine, line and
+# grain kept, and its light is taken apart, so that it can break out: the sky, the rays round the limb, which turn against each other, and the diamond, which waits for the last chord
+LIMB = 324
+S = LIMB / 209.26
+im = scan('butler.jpg')
+
+
+def wine(p):
+    """From black through wine to warm white, by how light the paint is. The pink flames at the limb stay pink."""
+    tone = (p @ F([0.114, 0.587, 0.299]))[..., None]
+    k = np.clip((tone - 0.13) / 0.87, 0, 1) ** 1.12
+    night, dusk, day = F([0.02, 0, 0.045]), F([0.33, 0.13, 0.4]), F([0.86, 0.93, 1])
+    a, b = np.clip(k / 0.42, 0, 1), np.clip((k - 0.42) / 0.5, 0, 1)
+    out = 0.8 * ((night + (dusk - night) * a) * (1 - b) + day * b) + 0.2 * np.clip(p - tone + k, 0, 1) * F([0.8, 0.75, 1])
+    out[..., 2:] += 1.2 * np.clip(p - tone, 0, 1)[..., 2:]
+    return out
+
+
+p = lay(im, 648.1, 1227.5, S, 2000, 1126, cv2.BORDER_REPLICATE)
+y, x = np.mgrid[0:1126, 0:2000].astype(F)
+turned = cv2.warpAffine(p, cv2.getRotationMatrix2D((1000, 563), -31, 1), (2000, 1126), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+k = (1 - soft(62, 118, np.hypot(x - 1257, y - 331)))[..., None]  # where the diamond was painted, the light beside it
+p = p * (1 - k) + turned * k
+shine = np.clip(cv2.GaussianBlur(p.mean(2), (0, 0), 3) - 0.3, 0, 1)[..., None] * 0.75  # paint cannot shine, so the lightest of it is lifted
+save('eclipse', wine(np.clip(p * 1.12 + shine * F([0.93, 0.97, 1]), 0, 1)), 92)
+
+n = 2400
+q = lay(im, 648.1, 1227.5, S, n, n, cv2.BORDER_REPLICATE).mean(2)
+polar = cv2.warpPolar(q, (n // 2, 4096), (n / 2, n / 2), n / 2, cv2.WARP_POLAR_LINEAR | cv2.INTER_CUBIC)
+wide = np.vstack([polar[-400:], polar, polar[:400]])  # the circle goes on over its seam
+rays = cv2.GaussianBlur(wide, (31, 1), 0) - cv2.GaussianBlur(wide, (0, 0), sigmaX=1, sigmaY=70)
+rays = cv2.GaussianBlur(rays, (0, 0), sigmaX=14, sigmaY=1.6)[400:-400]
+a, r = np.arange(4096) * 360 / 4096, np.arange(n // 2, dtype=F)
+rays = np.where((np.abs((a + 42 + 180) % 360 - 180) < 26)[:, None], np.roll(rays, 1400, 0), rays)
+rays = np.clip(rays * 11, 0, 1) * soft(LIMB - 12, LIMB + 4, r) * np.exp(-np.maximum(r - LIMB, 0) / 210) * (1 - soft(900, 1180, r))
+rays = cv2.warpPolar(rays.astype(F), (n, n), (n / 2, n / 2), n / 2, cv2.WARP_POLAR_LINEAR | cv2.WARP_INVERSE_MAP | cv2.INTER_CUBIC)
+save('corona', np.clip(rays, 0, 1)[..., None] * F([0.76, 0.78, 1]), 88)
+
+n = 1500  # the diamond: a white point, a little of its own paint, and the painting's rays drawn in to it, sharper than they are in the sky
+r = away(n, n)
+gem = np.clip(lay(im, 814, 1077, S * 1.2, n, n).mean(2) - 0.5, 0, 1) * 1.5 * (1 - soft(60, 150, r))
+y, x = np.mgrid[0:n, 0:n].astype(F)
+star = np.zeros((n, n), F)
+for turn, flip, reach, gain in ((0, 1, 260, 3.2), (0.9, -1, 150, 2.4)):
+    c, d = np.cos(F(turn)), np.sin(F(turn))
+    u, v = flip * ((x - n / 2) * c - (y - n / 2) * d), (x - n / 2) * d + (y - n / 2) * c
+    out = (LIMB + 0.5 * r) / np.maximum(r, 1)
+    star += gain * np.clip(cv2.remap(rays, 1200 + u * out, 1200 + v * out, cv2.INTER_LINEAR) * np.exp(0.5 * r / 210) - 0.16, 0, 1) ** 1.3 * np.exp(-r / reach)
+star *= 1 - soft(520, 745, r)
+heart = np.exp(-((r / 30) ** 2)) * 1.8 + np.exp(-r / 46) * 0.7 + np.exp(-r / 170) * 0.16
+light = 1 - (1 - np.clip(gem, 0, 1)) * (1 - np.clip(star, 0, 1)) * (1 - np.clip(heart * (1 - soft(420, 745, r)), 0, 1))
+save('diamond', light[..., None] * F([0.86, 0.93, 1]), 90)

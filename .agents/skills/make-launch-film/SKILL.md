@@ -115,7 +115,7 @@ and list those choices at the end. Spending money and publishing still need a ye
 
 1. **Show the product doing its job.** Somebody asks, it is done while we watch, they have it ([explain it first](../../../docs/explain.md)). Never how it works inside: no code, commands, file names, check marks or feature names on screen, unless `brief.md` says "last card".
    Every section sells this product and no other.
-2. **Start inside something happening, never let them wait, and end on the brand.** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
+2. **Start inside something happening, never let them wait, and end on the brand, inside [the largest moment of the film](../../../docs/level.md#go-out-on-the-climax).** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
    and nothing pops. [A burst](../../../docs/plates.md#a-burst) round a shape that does not move is the one exception. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
 4. **Real things.** Photographs, the product's real screen [rebuilt in code](../../../docs/ui.md) so that it can move, or renders with a real texture that somebody can name. Never a screenshot. 3D is a short accent, never the subject. Never a

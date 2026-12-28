@@ -72,9 +72,9 @@ export const Pointer: React.FC<{x: number; y: number; press?: number}> = ({x, y,
 };
 
 /** The product's control: one strip of cream through the middle of everything. The words on it are its children. */
-export const Strip: React.FC<{w: number; h: number; shade?: number; children?: React.ReactNode}> = ({w, h, shade = 1, children}) => (
+export const Strip: React.FC<{w: number; h: number; round?: number; shade?: number; children?: React.ReactNode}> = ({w, h, round = 60, shade = 1, children}) => (
   <>
-    <div style={{position: 'absolute', left: X - w / 2, top: Y - h / 2, width: w, height: h, borderRadius: Math.min(60, h / 2), background: C.cream, boxShadow: `6px 33px 70px rgba(0,0,0,${0.62 * shade}), inset 0 0 0 2px rgba(255,255,255,0.5)`}} />
+    <div style={{position: 'absolute', left: X - w / 2, top: Y - h / 2, width: w, height: h, borderRadius: Math.min(round, h / 2), background: C.cream, boxShadow: `6px 33px 70px rgba(0,0,0,${0.62 * shade}), inset 0 0 0 2px rgba(255,255,255,0.5)`}} />
     {children}
   </>
 );
@@ -163,9 +163,9 @@ export const apart = (t: number) => ramp(t, E['twice.split.0'], E['twice.split.0
  * each beat moves it on, each cut by an hour, and choosing one takes both back. */
 export const Band: React.FC<{t: number}> = ({t}) => {
   const {plate, from, to, r} = RINGS[1];
-  const {'move.send': send, 'song.halves': halves, 'pink.part': part, 'end.shrink': shrink, 'twice.split.0': s0, 'twice.split.1': s1, 'twice.merge': merge} = E;
+  const {'move.send': send, 'song.halves': halves, 'pink.part': part, 'end.shut': shut, 'twice.split.0': s0, 'twice.split.1': s1, 'twice.merge': merge} = E;
   if (t <= send) return null;
-  const z = ramp(t, shrink - 1, shrink + 9, land(3));
+  const z = ramp(t, shut - 1, shut + 9, land(3));
   const out = ramp(t, halves - 1, halves + 13, land(2));
   const c = ramp(t, part, part + 16, land(3));
   if (z >= 1 || (out >= 1 && c <= 0)) return null;
@@ -281,18 +281,29 @@ export const Moon: React.FC<{x?: number; y?: number; r: number; turn: number; pi
     <Disc x={x} y={y} r={r + 0.5} color={pink ? LIMB.pink : LIMB.red} />
   </>
 );
+/** The moon at the end, as a share of what it was: it makes room for the pictures, beats while they go round, holds its breath while they are drawn in, and stands in its own light. There it never quite stops growing. */
+const size = (t: number) => {
+  const {'end.shut': shut, 'end.home': home, 'end.dawn': dawn, 'end.gem': gem} = E;
+  if (t < shut - 1) return 1;
+  const near = (((t + G.beat / 2) % G.beat) + G.beat) % G.beat - G.beat / 2; // frames to the nearest beat
+  const beat = t > shut + G.beat / 2 && t < home + G.beat / 2 ? 0.035 * pressed(near, 0, 2.4) : 0;
+  const lit = lerp(RIM, RIM + 30, ramp(t, dawn, gem + 4 * G.beat, land(1.6)));
+  return lerp(lerp(lerp(393, 300, ramp(t, shut - 1, shut + 9, land(3))) * (1 + beat), 262, ramp(t, home, dawn - 1, glide)), lit, ramp(t, dawn - 1, dawn + 6, land(3))) / 393;
+};
+/** The radius of the moon that was picked, for what stands round it. */
+export const limb = (t: number) => 393 * size(t);
+
 /** The first cut, and the second in pink behind it. Side by side they are plainly the same moon. The one that is pressed gives a little. */
 export const Moons: React.FC<{t: number}> = ({t}) => {
   const part = E['pink.part'];
-  const z = ramp(t, E['end.shrink'] - 1, E['end.shrink'] + 9, land(3));
-  if (t < part - 1 || z >= 1) return null;
+  if (t < part - 1) return null;
   const p = apart(t);
-  const r = lerp(lerp(lerp(DISC, 393, ramp(t, part - 1, part + 14, land(3))), 90, z), 321, p) * (1 - 0.03 * pressed(t, E['twice.press']));
+  const r = lerp(lerp(DISC, 393, ramp(t, part - 1, part + 14, land(3))), 321, p) * (1 - 0.03 * pressed(t, E['twice.press'])) * size(t);
   const turn = -3 * beats(t, part);
   return (
     <>
       {p > 0.002 && <Moon x={X + 267 * p} r={r} turn={turn} pink lift={13 * p} />}
-      <Moon x={X - 267 * p} r={r} turn={turn} lift={13 * Math.min(1, 4 * p)} />
+      <Moon x={X - 267 * p} r={r} turn={turn} lift={13 * Math.max(Math.min(1, 4 * p), ramp(t, E['end.shut'], E['end.shut'] + 9) * (t < E['end.dawn'] ? 1 : 0))} />
     </>
   );
 };
@@ -316,6 +327,61 @@ export const Counter: React.FC<{t: number}> = ({t}) => {
       )}
       <Icon r={0.92 * r} opacity={fade(play, 0.5, 1)} />
     </>
+  );
+};
+
+// ---------- the light ----------
+/** The radius of the dark moon in the painting of the eclipse, as it was prepared for this film: the moon that was picked covers it exactly. */
+export const RIM = 324;
+/** A picture of light on the middle of the frame, or at x, y: it only ever adds. */
+const Shine: React.FC<{name: string; x?: number; y?: number; size: number; turn?: number; flip?: boolean; opacity: number}> = ({name, x = X, y = Y, size: k, turn = 0, flip, opacity}) => {
+  const p = photo(name);
+  if (!p?.width || !p.height || opacity <= 0) return null;
+  return <Img src={staticFile(p.file)} style={{position: 'absolute', left: x - p.width / 2, top: y - p.height / 2, width: p.width, height: p.height, maxWidth: 'none', opacity, mixBlendMode: 'screen', transform: `rotate(${turn}deg) scale(${flip ? -k : k}, ${k})`}} />;
+};
+/** A wave of light that runs out through the painted sky from the edge of the moon, one for every beat. It lights the paint and lays nothing over it. */
+const Wave: React.FC<{age: number; from: number; strong: number}> = ({age, from, strong}) => {
+  const [r, a] = [from + 40 + 58 * age, strong * (1 - age / 20) ** 1.4];
+  return age < 0 || age >= 20 ? null : <div style={{position: 'absolute', inset: 0, mixBlendMode: 'color-dodge', background: `radial-gradient(circle at ${X}px ${Y}px, transparent ${Math.max(0, r - 300)}px, rgba(178,140,158,${0.6 * a}) ${r - 110}px, rgba(178,140,158,${a}) ${r}px, rgba(178,140,158,${0.45 * a}) ${r + 80}px, transparent ${r + 210}px)`}} />;
+};
+/** The eclipse: the painter's sky opens from the edge of the moon outwards, and the rays that were in it go round it in two directions, leap on every beat and reach further all the time. */
+export const Corona: React.FC<{t: number}> = ({t}) => {
+  const {'end.dawn': dawn, 'end.gem': gem} = E;
+  if (t < dawn) return null;
+  const p = photo('eclipse');
+  if (!p?.width || !p.height) return null;
+  const k = limb(t) / RIM;
+  const open = lerp(300, 1500, ramp(t, dawn - 2, dawn + 10, land(2)));
+  const hit = (at: number, long: number) => (t < at ? 0 : Math.exp(-(t - at) / long)); // light goes on at once and dies away
+  const beat = Math.min(gem, dawn + G.beat * Math.floor((t - dawn) / G.beat)); // the last beat there was: after the last chord there are none
+  const leap = 0.2 * hit(beat, 6);
+  const flare = 0.55 * hit(dawn, 9) + 0.5 * hit(gem, 11);
+  const on = t - dawn;
+  const late = Math.max(0, t - gem); // it goes on growing while the last chord rings
+  return (
+    <div style={{position: 'absolute', inset: 0, isolation: 'isolate', background: C.black}}>
+      <div style={{position: 'absolute', inset: 0, maskImage: `radial-gradient(circle at ${X}px ${Y}px, #000 ${open - 230}px, transparent ${open}px)`}}>
+        <Img src={staticFile(p.file)} style={{position: 'absolute', left: X - p.width / 2, top: Y - p.height / 2, width: p.width, height: p.height, maxWidth: 'none', transform: `scale(${k})`, filter: `brightness(${1 + 0.9 * flare + 0.7 * leap + 0.32 * ramp(t, gem, G.total, (x) => x)})`}} />
+        <Shine name="corona" size={k * (1 + 0.0014 * on + 0.0016 * late + 0.5 * leap + 0.16 * flare)} turn={0.3 * on} opacity={Math.min(1, 0.72 + flare + leap)} />
+        <Shine name="corona" flip size={k * (1.12 + 0.0032 * on + 0.0034 * late + leap + 0.3 * flare)} turn={-0.42 * on} opacity={Math.min(1, 0.5 + flare + 1.6 * leap)} />
+        {[beat, beat - G.beat].filter((at) => at >= dawn).map((at) => <Wave key={at} age={t - at} from={limb(t)} strong={at === dawn || at === gem ? 0.8 : 0.5} />)}
+      </div>
+    </div>
+  );
+};
+/** The sun, as it comes round the edge of the moon on the last chord. */
+export const Gem: React.FC<{t: number}> = ({t}) => {
+  const {'end.gem': gem} = E;
+  if (t < gem - 1) return null;
+  const on = t - gem;
+  const k = limb(t) / RIM;
+  const [flash, grow] = [Math.exp(-Math.max(0, on) / 7), ramp(t, gem - 1, gem + 4, land(2))];
+  const [x, y] = [X + 240 * k, Y - 218 * k];
+  return (
+    <div style={{position: 'absolute', inset: 0, mixBlendMode: 'screen', isolation: 'isolate'}}>
+      <Shine name="diamond" x={x} y={y} size={k * grow * (0.8 + 0.013 * on + 0.8 * flash)} turn={0.25 * on} opacity={1} />
+      <Shine name="diamond" x={x} y={y} size={k * grow * (0.55 + 0.014 * on + 1.2 * flash)} turn={40 - 0.35 * on} opacity={0.85} />
+    </div>
   );
 };
 
