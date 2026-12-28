@@ -26,7 +26,7 @@ with this product, or what it does for them? A beautiful section that could adve
 ## Go out on the climax
 
 The last thing people see is what they keep, and what they judge the film by. The owner of Moons liked its third cut, and said of its end: "the final conclusion kind of sucks and its very anti climatic, I want it to go out good". Its picture had peaked five seconds before the end, everything
-shrank back to a small disc behind the name, the drums stopped, and nothing more happened for two seconds. Neat, and it threw the film away. The fourth cut was loud and bright, and threw its pictures out past us: "nah, the cut pieces just flying off is a shit ending to such good motion design". So an end is not a bang either. It is the same movement the film has had all along, and it arrives somewhere.
+shrank back to a small disc behind the name, the drums stopped, and nothing more happened for two seconds. Neat, and it threw the film away. The fourth cut was loud and bright, and threw its pictures out past us: the owner would not have "the cut pieces just flying off" as the end of "such good motion design". So an end is not a bang either. It is the same movement the film has had all along, and it arrives somewhere.
 
 1. **Put it together, all through the last quarter.** What the film took apart, sent away or left behind comes back whole, one on every beat, each to a place that was waiting for it, until the frame is full. In Moons four wheels from four shots close round the moon and turn out to be one machine. Nothing is scattered, thrown out or cut up for the end.
 2. **Take it away, for less than half a second.** One thing is left, on the plain ground, and the lowest drum is left out once. This is what makes the next frame large.

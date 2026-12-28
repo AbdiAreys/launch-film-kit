@@ -51,7 +51,7 @@ The disc in the middle never leaves its place: a moon in eight pictures, a moon 
 - No code, no commands, no file names. What the kit does is shown on the thing itself.
 - Each way of changing is used once.
 - The end is the largest picture and the fullest sound. The owner: "I want it to go out good".
-- Nothing is cut in pieces to be put together again, and nothing is thrown out of the frame at the end. The owner on the cut that did: "the cut pieces just flying off is a shit ending to such good motion design".
+- Nothing is cut in pieces to be put together again, and nothing is thrown out of the frame at the end. The owner turned down the cut that did, for "the cut pieces just flying off".
 - One piece of music that is never broken. The things on screen are its drums, and there is no effect on top of it.
 - What is seen to hit, hits on a beat, a half or a quarter.
 - The words are typed the way the owner types to an agent: short, no apostrophes, no full stops. They say what came back, never how much work it was.
