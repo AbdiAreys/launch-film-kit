@@ -13,6 +13,14 @@ The curves are in `src/engine/motion.ts`.
 2. **The hardest hits have no easing.** A word jumps in size in one frame. What makes it land is the slow or still stretch before it.
 3. **A landing gets a rest, and the rest is alive.** The thing keeps its place while it is looked at, and something in the scene goes on ([finesse](level.md#finesse)): never a shake or a wobble to fill it. Ten of the 22 films we timed stand completely still for over three seconds in total; on a phone those are the seconds in which people leave.
 
+## Before you polish a move
+
+1. **Take away first.** Every move has to say what it is for. That it is already there is no reason. What is left gets better by itself.
+2. **One thing leads.** Give each moving thing in a shot a part: it leads, it follows, or it is still. A box arrives or the things in it do, never both. The same delay between all of them is a metronome: let the gaps shrink or grow.
+3. **The larger a thing is and the farther it goes, the longer it takes.** A full frame that moves as fast as a label weighs nothing.
+4. **A thing enters already moving and leaves speeding up.** It comes from too large or from outside, and never grows out of nothing. This is about the parts, and no reason to let the camera creep.
+5. **Smooth can still be dull.** From one part of the film to the next, change at least two of these: how near we are, the speed, the curve, how much is in the frame, the ground.
+
 ## Curves
 
 Tracked frame by frame on the films and fitted.
