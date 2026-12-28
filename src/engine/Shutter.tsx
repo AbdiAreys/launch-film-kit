@@ -11,14 +11,20 @@ import {AbsoluteFill, Freeze, useCurrentFrame} from 'remotion';
 export const Shutter: React.FC<{when: readonly (readonly [number, number])[]; samples?: number; open?: number; children: React.ReactNode}> = ({when, samples = 24, open = 0.5, children}) => {
   const f = useCurrentFrame();
   if (!when.some(([a, b]) => f >= a && f <= b)) return <>{children}</>;
+  return <AbsoluteFill><Mean from={0} count={samples} at={(i) => f + (open * (i + 0.5)) / samples}>{children}</Mean></AbsoluteFill>;
+};
+
+/** The average of `count` moments, half against half and each half the same way. One layer on another, 24 deep, rounds a flat colour a little darker each time,
+ *  and where a moving thing's box ends that shows as an edge. In halves it is five roundings, not 24. */
+const Mean: React.FC<{from: number; count: number; at: (i: number) => number; children: React.ReactNode}> = ({from, count, at, children}) => {
+  if (count === 1) return <Freeze frame={at(from)}>{children}</Freeze>;
+  const under = Math.ceil(count / 2);
   return (
-    <AbsoluteFill>
-      {Array.from({length: samples}, (_, i) => (
-        // each layer covers 1/(i+1) of what is under it, so all of them end up with an equal share
-        <AbsoluteFill key={i} style={{opacity: 1 / (i + 1)}}>
-          <Freeze frame={f + (open * (i + 0.5)) / samples}>{children}</Freeze>
-        </AbsoluteFill>
-      ))}
-    </AbsoluteFill>
+    <>
+      <Mean from={from} count={under} at={at}>{children}</Mean>
+      <AbsoluteFill style={{opacity: (count - under) / count}}>
+        <Mean from={from + under} count={count - under} at={at}>{children}</Mean>
+      </AbsoluteFill>
+    </>
   );
 };

@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `check` fails a film with page furniture on screen: counters like "01 / 05", timecodes, REC, figure numbers. The reviewers of the design count the kind that has no words, such as corner brackets.
 - A film whose sound is all in its own `make.py` no longer needs a `foley.json`, and `npm run photos -- inks` leaves out the pictures of the starter film.
 - The search for old pictures leaves out the inside of bodies, illness and death, and no longer takes the famous works that one museum adds to every answer.
+- Motion blur (`Shutter`) keeps a flat colour exactly as it is. It used to land a few steps darker, in a block round whatever moved.
 - `npm run photos -- crop` takes one part out of a large picture and keeps its credit, and `cut` takes many pictures at once and shows every edge on light, black and a strong colour.
 - `npm run listen -- <film>`: ears for an agent that has none. Open models on your own computer say in words what the sound is like, hold it against the brief, and compare the mix with professional launch films. No key. `npm run qa` grades no film whose sound nobody has listened to.
 - Effects from plain words without a key: [how to call earshot](docs/07-sound.md#an-effect-that-nobody-recorded-without-a-key) for a sound that is not among the samples.
