@@ -37,6 +37,29 @@ shrank back to a small disc behind the name, the drums stopped, and nothing more
 An end that shrinks, folds up, goes home or fades to a card is a goodbye. Test it with two frames: put the last one beside the best one from the middle of the film. If you would send somebody the one from the middle, the end is not finished. Then measure it: the bar of the climax is the loudest in the
 film, about 2 dB over the one before it.
 
+## Overload the eye
+
+An owner watched a cold film made with this kit. Its pictures were right: hands out of old drawings, round one black shadow. Their answer: "the film lacks visual complexity, not enough movement", and "these films need insanely overstimulating kinetic motion design". It had kept one layout for ten of its thirteen seconds, and moved one
+thing while the rest waited. A beautiful picture that waits is a poster. **Where another line in this kit asks for less, this one wins.**
+
+1. **Five things move at once, in every frame outside the hush.** Each by itself: its own way, its own speed, its own cause. Two of them are large, a quarter of the frame or more. A whole picture that slides, turns or grows is one thing, however large it is.
+2. **They go against each other.** One across and one back, one round, one down, one towards us. Something passes in front, close, blurred and faster than the rest; something goes on far behind.
+3. **No layout stands longer than two seconds.** One picture, then a wall of forty, then a strip so close that you see the paper, then the same wall from the side. Cover the words and lay the frame at second 2 beside the one at second 4: if they have one shape, the second is not designed yet.
+4. **Everything has a clock of its own, and all of them are on the beat.** The wheel goes on with every beat, the row with every half, the big one with every bar. So something always lands, and it never looks like one machine ([`clock`](parts.md#a-crowd-on-the-beat)).
+5. **One press sets off a crowd.** What was touched goes first, its neighbours a frame later, the far corner a third of a second after it ([`wave`](parts.md#a-crowd-on-the-beat)). A press that changes only the button is wasted.
+6. **The next move begins before the last one has landed.** At no frame does everything stand.
+7. **One hush in the film, up to a second,** right before the largest change. It is the only place where the frame may nearly stop, and it is why the rest is loud.
+
+**Where five things come from.** Never from more captions, rows, cards or bars. Take the picture apart: [the arm, the wheel and the leaf move alone](plates.md#take-them-apart). Make it many: thirty hands for one, and each does its own bit of the job. Let the next picture come through a hole in this one while both go on. Let the control be a thing with parts:
+its letters roll, its edge gives way, what it does runs out of it across the frame.
+
+**What holds it together.** The more that moves, the stricter everything else: one kind of picture, two inks, one shape that keeps its place, one line of words at a time. That line stands still and uncovered while it is read, and the storm is round it. That is the difference between overwhelming and messy.
+
+**What it is not.** A camera that goes in and out, a shake or a wobble, a ground that drifts, one move six times, or a picture that flashes on and off (`npm run audit` counts flashes, because they can hurt people).
+
+`npm run bar` measures it, and `npm run qa -- <film> --early` grades no proof that is short of it. Of the eleven films we measured for this, the three that owner likes best for their movement keep 53 to 64% of the picture moving at once, in about five directions. None of the other eight reaches 45% or four. One of those eight they like
+too, for how clearly it shows its product: a screen on plain ground, and the reason why `tech` is held to less.
+
 ## In numbers
 
 `npm run bar -- <film>` holds a film to the column of its look. A film that is quiet on purpose says `**Energy:** calm` in its `brief.md`.
@@ -44,7 +67,9 @@ film, about 2 dB over the one before it.
 | | Plates | Tech | Colour | Moons (plates) | Press (colour) | Twelve tech launches, the middle one |
 | --- | --- | --- | --- | --- | --- | --- |
 | Movement in the first 1.5 s | 10 or more | 8 or more | 10 or more | 14 | 22 | 2.1 |
-| Movement, whole film | 12 or more | 8 or more | 14 or more | 20 | 27 | 8.7 |
+| Movement, whole film | 18 or more | 12 or more | 18 or more | 20 | 27 | 8.7 |
+| Share of the picture that moves at once | 50% or more | 35% or more | 50% or more | 64% | 54% | |
+| Directions at once, of eight | 4.5 or more | 3 or more | 4.5 or more | 4.7 | 5.1 | |
 | Longest wait for something new | 4 s or less | 4 s or less | 4 s or less | 1.2 s | 3.1 s | 7 s |
 | Time standing still | 10% or less | 10% or less | 10% or less | 7% | 0.5% | 13% |
 | Changes of ground in 30 s | 5 or more | 2 or more | 7 or more | 11 | 11 | 2.3 |
@@ -53,8 +78,8 @@ film, about 2 dB over the one before it.
 
 All three are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 
-**Never add something to reach a number.** An extra message, row or card to fill a still moment is noise, and so is a wobble. Make what is there move with a
-purpose, or shorten the hold. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
+**Never add something to reach a number.** An extra message, row or card to fill a still moment is noise, and so is a wobble. Take what is there apart, make it many and set all of it going
+([how](#overload-the-eye)), or shorten the hold. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
 
 ## Finesse
 
@@ -62,12 +87,12 @@ The difference between a film that somebody made by hand and a screen on which t
 
 - **Whatever moves has a cause you can see, and moves like what it is.** A heavy box leans into the turn, slides, tips and settles. It never trembles. A shake, a jitter or a wobble that stands for danger, for power or for "still
   alive" is the cheapest thing in motion design: draw what does it, the wheel that slips on the wet floor, and let the thing follow.
-- **Alive is not restless.** In a rest, what goes on is what the scene is doing: a counter still counts, a cursor is on its way, light crosses, one slow wave goes through a row. When nothing in it would move, let it be still, and make the
-  rest shorter.
+- **Full is not nervous.** What goes on is what the scene is doing: a counter counts, wheels turn, a cursor is on its way, a wave goes through a wall of pictures. Many things, each with a job. When nothing in a scene would move, it is the wrong scene: put
+  something there that works.
 - **Draw the whole thing, or leave it out.** A box that rides on nothing, an arrow from nowhere, a robot that is only a label: the viewer asks what it is, and the story stops. Hide the words and ask somebody to name everything they see.
 - **It stands in its place.** The same light, lens and grain as the room, a tight dark shadow where it touches, its reflection when the floor is wet. A clean cut-out on a photograph is a sticker
   ([how to do it](06-photos.md#a-thing-in-a-photograph-of-somewhere-else)).
-- **One thing is the picture.** It is large, and the rest serves it. Two panels full of small labels are a dashboard, however true each label is: keep the one number the story turns on, and make that the picture.
+- **One thing is the picture.** It is large, and the crowd round it moves because of it. Two panels full of small labels are a dashboard, however true each label is: keep the one number the story turns on, and make that the picture.
 - **Every move has a shape.** It gets ready, goes, arrives and settles, and what hangs on it follows a little later. When everything starts and stops together on one curve, it looks like a template.
 - **Stop on any frame and it is composed:** one clear shape, room that is meant, edges that line up, one accent. If you would not print it, the shot is not finished.
 
@@ -103,7 +128,7 @@ To test it, take the things away. If the ground, the words or the screens still 
 ## Fast and still clear
 
 - **Fast is many changes, not short words.** A line that matters stays 1.2 s or more, and one that answers something 1.5 s. The picture changes round it.
-- **One thing leads at a time.** The rest goes on with what it was doing, quietly ([finesse](#finesse)).
+- **One thing leads at a time, and the rest does not wait for it.** The eye follows what is largest, sharpest or in the ink that acts. Everything else goes on at full speed round it ([overload the eye](#overload-the-eye)).
 - **Nothing covers the words,** at any frame: not the thing they are about, not an edge going past while they are being read.
 - **Vary the move.** Push, turn over, open, pour, grow, swap ([ways](chains.md#ways-one-thing-becomes-another)).
 - **Every boundary moves.** `npm run smooth` lists the frames where the picture jumps and the stretches where nothing moves. Fix them all. A wide front

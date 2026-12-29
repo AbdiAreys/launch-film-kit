@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {loadPieces, pieceFindings} from './pieces.mjs';
 import {crowdFindings, pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
@@ -75,6 +75,7 @@ if (!film.startsWith('zz-')) add(explainFindings(brief));
 if (!film.startsWith('zz-')) add(chainFindings(brief, TIMING));
 if (!film.startsWith('zz-') && !SHIPPED.includes(film)) {
   add(foundFindings(brief));
+  add(movesFindings(brief, TIMING.grid.total / 30));
   add(inkFindings(inksOf(film)));
 }
 

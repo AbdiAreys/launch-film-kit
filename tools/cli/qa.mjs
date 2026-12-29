@@ -6,10 +6,11 @@ import path from 'node:path';
 import {ROOT, capture, cli, die, loadTiming, pickFilm, readJson, rel, renderFor} from './lib.mjs';
 import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
 import {SHIPPED, proof, sourceOf} from '../qa/gate.mjs';
-import {chainFindings, explainFindings, foundFindings, inkFindings} from './check-rules.mjs';
+import {chainFindings, explainFindings, foundFindings, inkFindings, movesFindings} from './check-rules.mjs';
 import {hearing} from './listen.mjs';
 import {lookedFindings, lookedFor} from './looked.mjs';
 import {inksOf} from './scan.mjs';
+import {MOVES} from '../audit/bar.mjs';
 import {stripeWords, stripes} from '../audit/stripes.mjs';
 import {checkJob, designJob, gradeJob, honest, level, lookJobs, opened} from '../qa/jobs.mjs';
 import {matchPlants, trusted} from '../qa/plant.mjs';
@@ -124,6 +125,15 @@ if (o.early) {
   const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
   const empty = [...explainFindings(brief), ...foundFindings(brief), ...chainFindings(brief, (await loadTiming(film)).TIMING)].filter((f) => f.level === 'error');
   if (empty.length) die(`Write down what the film has to say before somebody grades it:\n${empty.map((f) => `  ${f.msg}`).join('\n')}`);
+  // The pictures were right and nothing moved: that proof went on to be graded, because only finished films were measured.
+  if (!SHIPPED.includes(film) && !film.startsWith('zz-') && !proof(film).ok) {
+    const r = capture(process.execPath, [path.join(ROOT, 'tools', 'cli', 'bar.mjs'), video, '--film', film, '--json'], {cwd: ROOT});
+    const at = r.out.indexOf('{');
+    if (at < 0) die(`npm run bar could not measure ${rel(video)}: ${String(r.err || r.out).trim().split('\n').pop()}`);
+    const short = JSON.parse(r.out.slice(at)).lively.filter((row) => MOVES.includes(row.key) && row.verdict === 'short');
+    const plan = movesFindings(brief, (await loadTiming(film)).TIMING.grid.total / 30);
+    if (short.length || plan.length) die(`Too little moves, so nobody grades this yet (docs/level.md, "Overload the eye"). npm run bar -- ${film} says what to do about each:\n${[...short.map((s) => `  ${s.label}: ${s.value}, and it takes ${s.side} ${s.need}`), ...plan.map((p) => `  ${p.msg}`)].join('\n')}`);
+  }
   const bars = proof(film).ok ? '' : stripeWords(stripes(video));
   const unseen = SHIPPED.includes(film) || film.startsWith('zz-') || proof(film).ok ? [] : [...lookedFindings(lookedFor(film)), ...inkFindings(inksOf(film)), ...(bars ? [{msg: bars}] : [])];
   if (unseen.length) die(`Nobody grades a film yet that came out of somebody's head. Look first, and then change what you find is ordinary:\n${unseen.map((f) => `  ${f.msg}`).join('\n')}`);

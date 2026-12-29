@@ -102,3 +102,16 @@ export const pulse = (x: number) => {
   const n = Math.floor(x + 1e-6), u = Math.max(0, x - n);
   return n + 0.3 * u + 0.7 * (1 - (1 - u) ** 3);
 };
+
+/** A clock of its own for one thing in a crowd: steps like `pulse`, one every `every` beats, `late` beats after the others. Give the wheel 1, the row 0.5, the big one 4, and a second wheel -1 so that it
+ * goes the other way: something lands on every half beat, and nothing looks like one machine. `beat` is frames to a beat, as in timing.ts. */
+export const clock = (f: number, beat: number, every = 1, late = 0) => {
+  const n = pulse((f / beat - late) / Math.abs(every));
+  return every < 0 ? -n : n;
+};
+
+/** One press goes through a crowd. 0 to 1 for the part that is `far` pixels from what was touched: the nearest starts on `at`, the one at `reach` starts `spread` frames later, and each takes `take` frames. */
+export const wave = (f: number, at: number, far: number, {reach = 1400, spread = 10, take = 14, e = ease.travel as (t: number) => number} = {}) => {
+  const start = at + spread * clamp01(far / reach);
+  return ramp(f, start, start + take, e);
+};

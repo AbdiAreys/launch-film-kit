@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {looked, lookedFindings, lookedFor} from '../tools/cli/looked.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
@@ -364,4 +364,19 @@ test('looked: what was opened since the film began is counted, and nothing else'
   } finally {
     fs.rmSync(root, {recursive: true, force: true});
   }
+});
+
+test('check: what moves at once is planned, five things to a row, and no layout stands', () => {
+  const plan = (rows) => `## What moves at once\n\n| Seconds | What moves, and which way | How the frame is laid out |\n| --- | --- | --- |\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n\n## Rules\n`;
+  const five = 'the wheel turns, the wall runs left, a hand falls, the letters roll, a sheet passes the lens';
+  const good = [['0-2', five, 'one hand fills it'], ['2-4', five, 'a wall of forty'], ['4-6', 'hush', 'one finger'], ['6-8', five, 'a strip across']];
+  assert.deepEqual(movesFindings(plan(good), 8), []);
+  assert.deepEqual(movesFindings(plan(good).replaceAll('\n', '\r\n'), 8), []);
+  assert.match(movesFindings(plan(good), 30)[0].msg, /4 rows, and this film needs 10/);
+  assert.match(movesFindings(plan([...good, ['8-10', 'the hand, the wall', 'a row']]), 8)[0].msg, /1 of 5 rows .* fewer than five things \(8-10\)/);
+  assert.match(movesFindings(plan([...good, ['8-10', five, 'A strip across']]), 8)[0].msg, /keeps its layout .*\(8-10\)/);
+  assert.match(movesFindings(plan([...good, ['8-10', 'a second hush', 'dark']]), 8)[0].msg, /2 rows with a hush/);
+  assert.deepEqual(levels(movesFindings('')), ['error']);
+  assert.deepEqual(levels(movesFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'))), ['error'], 'the template has planned nothing yet');
+  assert.deepEqual(movesFindings('**Energy:** calm'), [], 'a quiet film on purpose');
 });

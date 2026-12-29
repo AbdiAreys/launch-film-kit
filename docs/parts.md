@@ -12,6 +12,7 @@ colours, letters and pictures. A film that uses them the way the example does is
 | [A front that makes it real](#a-front-that-makes-it-real) | the flat version becomes the photograph or the product | `Reveal.tsx` |
 | [Letters as windows](#letters-as-windows) | one word has to carry a moving picture | `stretch.ts` |
 | [The film shows its own shots](#the-film-shows-its-own-shots) | the product makes things, and you want them all at once | `Reveal.tsx` |
+| [A crowd on the beat](#a-crowd-on-the-beat) | always: it is how [five things move at once](level.md#overload-the-eye) | `motion.ts` |
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [An old picture that comes apart](plates.md#take-them-apart) | a dial has to turn or wind back, or a drawn arm, gate or key has to move | `Plate.tsx` |
@@ -147,6 +148,30 @@ outline where it touches, and its reflection when the floor is wet. `lift` and `
 `<Live Shot={Outage} at={40 + f} w={592} />` is a whole shot, small, playing. When the product makes things, end on all of
 them at work: a row of cards where each is drawn, then filmed, then scored. It is the strongest proof there is, because
 the viewer has just seen each one full size. Show the parts moving, never a wall of still pictures. Pick frames with one clear thing in them.
+
+## A crowd on the beat
+
+Two helpers turn one picture into a frame full of movement. `clock(f, beat, every, late)` gives a thing its own clock: how many steps it has taken, one every `every` beats, backwards when `every` is negative. `wave(f, at, far)` lets one press run through a crowd: the nearest part
+goes first, and the far corner a third of a second later.
+
+```tsx
+// forty hands in a wall. The press at TIP turns every one of them over, from the finger outwards; the rows go against each other all the time
+{HANDS.map((h, i) => {
+  const row = Math.floor(i / 8);
+  const x = wrap((i % 8) * 260 + 260 * clock(f, beat, row % 2 ? -1 : 0.5, row / 4), 8 * 260) - 130;   // half the rows go left on the beat, the others right on the half
+  const y = row * 230 - 40;
+  const over = wave(f, E.press, Math.hypot(x - TIP[0], y - TIP[1]));
+  return <Hand key={i} src={over < 0.5 ? h.front : h.back} style={{left: x, top: y, scale: `${Math.abs(1 - 2 * over)} 1`}} />;
+})}
+<Wheel turn={15 * clock(f, beat, 1)} /> <Wheel turn={-30 * clock(f, beat, 2)} />       {/* two rings, against each other */}
+<Near x={lerp(2300, -900, ramp(f, E.press - 4, E.press + 10, ease.inOut))} />         {/* one thing right past the lens */}
+```
+
+- `wrap` is `((v % m) + m) % m`. Every row needs one picture more than fits, so that nothing pops at the edge.
+- Mix the clocks: 0.5, 1, 2 and 4 beats, and at least one that goes backwards. All of them on 1 is a marching band.
+- Put [an open shutter](#an-open-shutter) round it. Forty things that step without blur are forty stutters.
+- The shape that keeps its place and the line that is being read are not part of the crowd.
+- Load one picture and draw it forty times, or four pictures ten times each. Forty large files make every frame slow.
 
 ## Played like strings
 

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {ease, keyed, ramp} from '../src/engine/motion.ts';
+import {clock, ease, keyed, ramp, wave} from '../src/engine/motion.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -46,4 +46,26 @@ test('ramp refuses frames that are not numbers or run backwards, and says which'
   assert.throws(() => ramp(5, undefined, 10), /ramp\(5, undefined, 10\)/);
   assert.throws(() => ramp(5, 10, 10), /second frame after its first.*ramp\(5, 10, 10\)/);
   assert.throws(() => ramp(5, 10, 4), /starts at 10 and ends at 4/);
+});
+
+test('clock: each thing steps on its own beat, and one can go backwards', () => {
+  const beat = 16;
+  assert.equal(clock(0, beat), 0);
+  assert.equal(clock(64, beat, 1), 4);
+  assert.equal(clock(64, beat, 0.5), 8);
+  assert.equal(clock(64, beat, 4), 1);
+  assert.equal(clock(64, beat, -2), -2);
+  assert.equal(clock(24, beat, 1, 0.5), 1, 'half a beat after the others');
+  for (let f = 1; f < 200; f++) assert.ok(clock(f, beat, 0.5) >= clock(f - 1, beat, 0.5) && clock(f, beat, -1) <= clock(f - 1, beat, -1), `it never turns round (frame ${f})`);
+  let still = 0;
+  for (let f = 17; f < 200; f++) if (clock(f, beat) === clock(f - 1, beat)) still++;
+  assert.equal(still, 0, 'it never stands');
+});
+
+test('wave: a press reaches the near part first and the far one within a third of a second', () => {
+  assert.equal(wave(10, 10, 0), 0);
+  assert.ok(wave(14, 10, 0) > wave(14, 10, 700) && wave(14, 10, 700) >= wave(14, 10, 1400));
+  assert.equal(wave(24, 10, 0), 1);
+  assert.equal(wave(34, 10, 99999), 1, 'nothing is left behind');
+  assert.equal(wave(19, 10, 1400), 0);
 });

@@ -48,8 +48,7 @@ says that two shots share a colour or a position, nothing is moving and it is a 
 - **The change happens on a hit in the music,** and is over in 4 to 12 frames. The way in is longer than the change.
 - **Look at the middle frame of every join, large.** This is where a film shows whether it was made by hand.
 - **Then rest, alive.** After a change the new thing keeps its place long enough to be looked at: 10 to 20 frames, and
-  [longer](level.md#fast-and-still-clear) when there is something to read. Something in the scene goes on: a count, a light, the weather, a slow sway of
-  a thing that would sway. That is the scene moving, not the camera, and never [a shake or a wobble](level.md#finesse) to fill the time. Two changes in a row without a rest are one blur.
+  [longer](level.md#fast-and-still-clear) when there is something to read. Round it the scene goes on, [five things at once](level.md#overload-the-eye): that is the scene moving, not the camera, and never [a shake or a wobble](level.md#finesse) to fill the time. Two changes in a row without a rest are one blur.
 - **Nothing pops.** A turn of more than about 20 degrees a frame strobes, and a colour that fills the frame at once is a hard
   cut. Slow it down until each frame can be read as a step from the last. A new colour runs out across the ground; a new
   material comes up as the thing turns.

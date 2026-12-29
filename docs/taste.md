@@ -75,7 +75,7 @@ Two or three for the whole film. One light, one dark, and one that acts, usually
 
 One still, at full size, before anything moves: one picture fills it. The shape is in its place. The product's one control sits on it, half to two thirds of the frame wide, on something in the picture that could carry it. Six words or fewer, medium weight, 40 to 60 px. Then take away everything that nobody would miss.
 
-- **One thing is loud, and the rest is quiet.** One colour, or one shape, or one framing is held still and plain, so that something else can run hot. Frames look cheap because five things ask for attention, and hardly ever because there was too little. Calm in everything is dull, and heat in everything is a mess.
+- **One thing is loud, and the rest is quiet.** This is about colour, size and framing, and never about movement: there [everything goes](level.md#overload-the-eye). One colour, or one shape, or one framing is held still and plain, so that something else can run hot. Frames look cheap because five things ask for attention, and hardly ever because there was too little. Calm in everything is dull, and heat in everything is a mess.
 - **Something heavy, and something that answers it.** A large quiet mass, and across from it one small thing that is sharper or brighter. [Where things stand](balance.md) has the rules, with their numbers: read it now, it is short.
 - **Words are small, or they are the picture.** On a thing, small, as if they belonged to it. Alone, as large as the frame lets them be. The size between the two is for captions, and that is what it looks like.
 - **Make two, and choose.** Asked "is this good?", every model says yes. Asked "which of these two would you keep, and what does the other one lack?", it sees. So never judge one frame alone: two versions side by side, one goes, and you say in a sentence what it lacked.
@@ -84,8 +84,9 @@ One still, at full size, before anything moves: one picture fills it. The shape 
 
 ## 5. Eight seconds from that frame
 
-Start on it, and let [every thing be made out of the last one](chains.md#ways-one-thing-becomes-another): asked, done, had. `npm run new` gives you a film of ten seconds that is built exactly this way, to see how little there is in it.
+Start on it, and let [every thing be made out of the last one](chains.md#ways-one-thing-becomes-another): asked, done, had. `npm run new` gives you a film of ten seconds that is built exactly this way, to see how one thing comes out of another. It has one crowd in it, and yours needs more.
 
+- **Fill it with movement before you polish anything.** Five things at once, against each other, a new layout every two seconds: [overload the eye](level.md#overload-the-eye). Write the table "What moves at once" in `brief.md` first, then draw. A proof that is short of it is not graded.
 - **Both ends of size, close together.** Within five seconds something is so near that it runs over the edges, and something is small and alone in a lot of room. A film that keeps one distance is a slide show, however well it moves.
 - **Say each move first, as you would tell an actor.** "The slip is stiff paper: the corner lifts, it bends, the rest follows, it drops flat and the edge taps." Then code that. What was touched goes first and the rest is dragged after it. Heavy starts slowly and stops late. What stands on something does not slide on it.
 - **Watch four finished moves before you design one:** `npm run pieces -- --job join`, then `see` them and open the pictures ([how](parts.md#pieces)). You know what a good one does in frame three only after you have seen it. Then make yours out of your own thing.

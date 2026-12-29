@@ -55,7 +55,7 @@ The commands, engine and fonts are beside this skill. If the folder you are in h
 `https://github.com/AbdiAreys/launch-film-kit` next to the product, run `npm install` there, and make the film in that copy.
 Never build inside a plugin's cache.
 
-The starter film from `npm run new` is ten seconds long, moves and has a tune. It was made by [the five steps](../../../docs/taste.md) from three old prints of balloons, so it shows what they come to. Learn how little is in it, and then replace all of it: `npm run check` fails a film that still
+The starter film from `npm run new` is ten seconds long, moves and has a tune. It was made by [the five steps](../../../docs/taste.md) from three old prints of balloons, so it shows what they come to. Learn how one thing comes out of another in it, then replace all of it and [set far more going](../../../docs/level.md#overload-the-eye): `npm run check` fails a film that still
 has its pictures, colours or words. A new film is as long as its proof, and gets more bars in `timing.ts` when the proof holds.
 
 Then send the owner **one** message: what you read about the product, the four things only they can answer (what it must
@@ -88,7 +88,7 @@ feels something. Write three out.
 *Gate: a fresh agent can repeat the chain, say why each link follows, and say what the product does. A chain that is only about its own changes is thrown out, however good they are.*
 
 **3. The moving proof. This is the main gate.** [One frame you would print, then eight seconds from it](../../../docs/taste.md#4-one-frame-you-would-print). Two of them, from two chains that have nothing in common, and one is thrown away. Eight seconds each, with music: the opening and the hardest change, in their
-final materials. First at a quarter of the size, moving within minutes: stills hide a dead film. No second scene before it. Before you design a move, watch four that somebody else finished (`npm run pieces -- see`).
+final materials. First at a quarter of the size, moving within minutes: stills hide a dead film. [Overload the eye](../../../docs/level.md#overload-the-eye): five things at once and a new layout every two seconds, planned in `brief.md` before the first shot. No second scene before it. Before you design a move, watch four that somebody else finished (`npm run pieces -- see`).
 *Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` says `THE PROOF HOLDS`: two reviewers for the design, two for the film. Until it does, `demo` and `render` refuse anything longer than 14 seconds. `START AGAIN` means that: another idea, not more polish. Then the owner sees both, side by side.*
 
 Then write the plan, one line for each place, and `timing.ts`.
@@ -141,7 +141,7 @@ and list those choices at the end. Spending money and publishing still need a ye
    plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site. (A face that was drawn before photography may be part of a [plate](../../../docs/plates.md).)
 5. **The frame holds and the parts move.** A camera move is a rare accent that goes somewhere and lands: never in and back out, no slow push, pull or drift. Fast moves are blurred. No kind of change more than twice in a film,
    unless it is the film's one rule.
-6. **A burst, then a rest, and the rest is alive:** something in the scene goes on. Nothing shakes, jitters or wobbles to fill the time, everything that moves has a cause you can see, and every thing is drawn whole
+6. **[Overload the eye](../../../docs/level.md#overload-the-eye).** Five things move at once, against each other, each on its own clock, and no layout stands longer than two seconds. One hush in the film, right before its largest change. Nothing shakes, jitters or wobbles to fill the time, everything that moves has a cause you can see, and every thing is drawn whole
    ([finesse](../../../docs/level.md#finesse)). Before you show a cut, lay one frame of each shot side by side and go through [taste](../../../docs/level.md#taste).
 7. **The look belongs to the product.** `brief.md` names it: [plates](../../../docs/plates.md) unless the product asks for [tech](../../../docs/tech.md) or colour. It is [art or flat motion, never a texture](../../../docs/level.md#art-or-flat-never-a-texture): nothing knitted, woven, wooden or stone from the first frame to the last. In all three, many places,
    and one rule that holds them together from the first frame to the mark. **No plain rectangles and no plain lines as a layout:** a picture fills the frame, or one real thing does ([taste in the level](../../../docs/level.md#taste)).

@@ -161,7 +161,9 @@ export const score = (m = {}, bar = {}) => {
  * numbers with room to spare, checked against fast films other people made. brief.md says "**Energy:** calm" to leave them out. */
 export const LIVELY = [
   {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 10, fix: 'Start in the middle of something happening, large, on frame 1. No fade in, no empty ground, no slow title.'},
-  {key: 'motion', label: 'movement', unit: '', min: 14, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift.'},
+  {key: 'motion', label: 'movement', unit: '', min: 18, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift.'},
+  {key: 'at_once', label: 'of the picture moves at once', unit: '%', min: 0.5, fix: 'Most of the frame waits while one thing moves. Five things at once, two of them large, each on its own clock (docs/level.md, "Overload the eye"). Take apart what is there: never add captions, bars or a drifting ground.'},
+  {key: 'ways', label: 'directions at once', unit: '', min: 4.5, fix: 'Everything goes the same way, or one large picture does all the moving. Send the parts against each other: across, round, down, towards us (docs/level.md, "Overload the eye").'},
   {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 4, fix: 'Somewhere the picture is nearly the same a second later, for this long. Let the thing do something there, or leave sooner.'},
   {key: 'still_share', label: 'time standing still', unit: '%', max: STILL_MAX, fix: 'Find the still stretches with npm run smooth. Make what is there move with a purpose, or shorten the hold. Never add things to fill it.'},
   {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 7, fix: 'Give each thing a place and a colour of its own, and change the place when the thing changes.'},
@@ -169,9 +171,12 @@ export const LIVELY = [
   {key: 'light_range', label: 'dark to light over the film', unit: '', min: 0.35, fix: 'Put a dark place next to a light one. Every world at one brightness reads as one long shot.'},
 ];
 
+/** The rows that say whether a film moves enough. A proof is held to them before anybody grades it: the owner's word on a cold film with good pictures was that it
+ * "lacks visual complexity, not enough movement", and nothing had stopped it, because only finished films were measured. */
+export const MOVES = ['hook', 'motion', 'at_once', 'ways', 'longest_wait', 'still_share'];
+
 /** What changes when brief.md says "**Look:** plates" (docs/plates.md), from the film its owner liked best (films/moons) with the same room to spare as above. */
 export const PLATES = {
-  motion: {min: 12},
   ground_changes_30s: {min: 5, fix: 'Another plate, or the same one taken apart, each time the product does something (docs/plates.md).'},
   colour: {min: 0.1, fix: 'Nearly grey. Stronger plates, and print the shape that matters in the ink of the product (docs/plates.md).'},
   light_range: {min: 0.3},
@@ -179,7 +184,9 @@ export const PLATES = {
 /** What changes when brief.md says "**Look:** tech" (docs/tech.md), from twelve launches of software and AI: the median one has 3% strong colour. */
 export const TECH = {
   hook: {min: 8},
-  motion: {min: 8},
+  motion: {min: 12},
+  at_once: {min: 0.35},
+  ways: {min: 3},
   ground_changes_30s: {min: 2, fix: 'Dark, light, and once the signal colour: change the ground when the state changes.'},
   colour: {min: null, max: 0.25, fix: 'Too much colour for a tech film. Near-black or near-white grounds, and one signal colour that is on only when it means something (docs/tech.md).'},
   light_range: {min: 0.25},

@@ -97,3 +97,10 @@ Before any shot is drawn. Ten, one line each: A becomes B becomes C, becomes the
 change (`docs/chains.md`). One link is the product's own screen, and one is quiet: the moment somebody feels something.
 
 (fill in)
+
+## What moves at once
+
+Before any shot is drawn (`docs/level.md`, "Overload the eye"). One row for every two seconds of the film. Five things or more in each, separated by commas, every one with its own way to go. The layout is never the same twice in a row. The hush is the one row that may say "hush".
+
+| Seconds | What moves, and which way | How the frame is laid out |
+| --- | --- | --- |

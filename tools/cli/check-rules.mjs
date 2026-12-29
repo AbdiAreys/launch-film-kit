@@ -137,6 +137,26 @@ export const inkFindings = ({theme, inks, brief = '', others = {}}) => {
   return out;
 };
 
+/** What moves at once, planned before a shot is drawn (docs/level.md, "Overload the eye"): five things in every row, and never the same layout twice in a row.
+ * A cold film with good pictures kept one layout for ten of its thirteen seconds, because its brief planned pictures and changes, and nobody had asked what moves. */
+export const movesFindings = (briefText, seconds = 0) => {
+  const text = String(briefText ?? '').replace(/\r\n/g, '\n');
+  if (/^\*\*Energy:\*\*\s*calm/im.test(text)) return [];
+  const part = /^##[^\n]*\bmoves at once\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im.exec(text)?.[1] ?? '';
+  const rows = part.split('\n').filter((l) => /^\s*\|/.test(l)).slice(2)
+    .map((l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim())).filter((r) => r[1]);
+  const need = Math.max(3, Math.ceil(seconds / 3));
+  if (rows.length < need) return [f('error', `brief.md does not say what moves at once: ${rows.length} rows, and this film needs ${need} or more. Under "## What moves at once", a row for every two seconds with five things in it, and how the frame is laid out (docs/level.md, "Overload the eye").`)];
+  const out = [];
+  const hush = rows.filter((r) => /\bhush\b/i.test(r[1])).length;
+  if (hush > 1) out.push(f('error', `"What moves at once" in brief.md has ${hush} rows with a hush. One in a film, right before its largest change.`));
+  const thin = rows.filter((r) => !/\bhush\b/i.test(r[1]) && r[1].split(/[,;]|<br\s*\/?>/).filter((x) => x.trim()).length < 5);
+  if (thin.length) out.push(f('error', `${thin.length} of ${rows.length} rows of "What moves at once" in brief.md name fewer than five things (${thin.slice(0, 3).map((r) => r[0] || '?').join(', ')}). Take what is there apart, or make it many, and give each its own way to go.`));
+  const same = rows.filter((r, i) => i && (r[2] ?? '').toLowerCase() === (rows[i - 1][2] ?? '').toLowerCase());
+  if (same.length) out.push(f('error', `"What moves at once" in brief.md keeps its layout from one row to the next (${same.slice(0, 3).map((r) => r[0] || '?').join(', ')}). No layout stands longer than two seconds.`));
+  return out;
+};
+
 /** The film's idea, written down as a chain before anything is drawn, with every join saying what crosses it. A film without one is a row of slides. */
 export const chainFindings = (briefText, timing) => {
   const out = [];

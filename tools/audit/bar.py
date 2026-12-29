@@ -1,17 +1,18 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy>=1.26", "scipy>=1.11"]
+# dependencies = ["numpy>=1.26", "scipy>=1.11", "opencv-python-headless>=4.9"]
 # ///
 """Measure a finished film on the things that separate a strong launch film from a weak one, picture and sound.
 
 Run by tools/cli/bar.mjs (npm run bar). One JSON object per file on stdout: {"file": ..., "m": {metric: value}}.
-The picture is read at 10 fps, 256 x 144; the sound at 48 kHz stereo.
+The picture is read at 10 fps, 256 x 144, and at 15 fps, 320 x 180, for what moves at once; the sound at 48 kHz stereo.
 """
 import json
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
+import cv2
 import numpy as np
 from scipy import ndimage, signal
 
@@ -70,6 +71,43 @@ def picture(path):
     }
 
 
+def at_once(path):
+    """How full of movement a moment is: the share of the picture that moves from one frame to the next, and in how many
+    directions, of eight, it goes. A whole picture that slides, turns or grows is one movement, however large it is, so
+    neither a spinning ground nor a camera that zooms looks like a crowd."""
+    w, h, c = 320, 180, 10
+    vf = f"fps=15,scale={w}:{h}:force_original_aspect_ratio=decrease:flags=area,pad={w}:{h}:-1:-1"
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", vf, "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
+    n = len(raw) // (w * h * 3)
+    if n < 2:
+        return {}
+    v = np.frombuffer(raw[: n * w * h * 3], np.uint8).reshape(n, h, w, 3)
+    cells = lambda a: a.reshape(h // c, c, w // c, c).mean((1, 3))
+    ys, xs = np.mgrid[0 : h // c, 0 : w // c].astype(np.float32) * c + c / 2
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+    grey = [cv2.cvtColor(f, cv2.COLOR_RGB2GRAY) for f in v]
+    share, ways = [], []
+    for i in range(1, n):
+        moves = cells(np.abs(v[i].astype(np.int16) - v[i - 1]).max(2).astype(np.float32)) > 3
+        flow = dis.calc(grey[i - 1], grey[i], None)
+        fx, fy = cells(flow[..., 0]), cells(flow[..., 1])
+        eighth = ((np.arctan2(fy, fx) + np.pi) / (np.pi / 4)).astype(int) % 8
+        count = lambda m: int((np.bincount(eighth[m], minlength=8) >= 5).sum())
+        goes = moves & (np.hypot(fx, fy) > 0.6)
+        k = count(goes)
+        if k > 1:
+            a = np.stack([xs[goes], ys[goes]], 1)
+            cv2.setRNGSeed(0)
+            _, same = cv2.estimateAffinePartial2D(a, a + np.stack([fx[goes], fy[goes]], 1).astype(np.float32), ransacReprojThreshold=0.7)
+            if same is not None:
+                rest = goes.copy()
+                rest[goes] = same.ravel() == 0
+                k = 1 + count(rest)
+        share.append(moves.mean())
+        ways.append(k)
+    return {"at_once": round(float(np.mean(share)), 3), "ways": round(float(np.mean(ways)), 1)}
+
+
 def flat_share(path):
     """Share of the frame where nothing at all happens: 8 px squares, at 480 x 272, whose brightness stays within 3 of 255.
     Light, photographs, paper, paint and depth all break it up. Flat colour with boxes on it does not."""
@@ -116,7 +154,7 @@ def sound(path):
 
 def one(path):
     try:
-        return {"file": path, "m": {**picture(path), "flat_share": flat_share(path), **sound(path)}}
+        return {"file": path, "m": {**picture(path), **at_once(path), "flat_share": flat_share(path), **sound(path)}}
     except Exception as e:  # one bad file must not stop a batch
         return {"file": path, "error": str(e)}
 
