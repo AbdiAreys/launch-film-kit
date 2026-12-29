@@ -64,5 +64,6 @@ Not from your head: from the product. Open the real one (`npm run capture`), loo
 - Boxes. Cards, bars, panels and pills with words in them, moved well, are still a slide. `npm run bar` counts them.
 - A crowd that only decorates: dots, particles, a grid of squares. Name one of them. If it is not a job, a file or a person, it is confetti.
 - Everything the same size, evenly spaced, in the middle.
+- Round photographs at the end, because Press has them. An orange is the free morning only when a word or an act on the screen says so. If the reason stands in the brief alone, the end stands on the product.
 - Movement laid over the film. If you stop the control and the crowd goes on as before, nothing caused it.
 - The product only in the last shot.

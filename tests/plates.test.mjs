@@ -107,3 +107,21 @@ test('plates: what nobody wants to look at is left out, and what only sounds lik
   const gone = JSON.parse(r.stdout);
   for (const [i, t] of [...out, ...stay].entries()) assert.equal(gone[i], out.includes(t) || t === 'Skulls', t);
 });
+
+test('plates: a busy collection is not an empty answer', {skip: !which('uv') && 'needs uv'}, () => {
+  const raw = fs.mkdtempSync(path.join(os.tmpdir(), 'plates-'));
+  const code = `
+import sys
+sys.path.insert(0, 'tools/photos')
+import plates
+def busy(q): raise RuntimeError('Search is currently too busy')
+plates.commons = busy
+for n in ('met', 'chicago', 'cleveland', 'wellcome'): setattr(plates, n, lambda q: [])
+plates.search('sisyphus', 'sisyphus')
+`;
+  const r = spawnSync('uv', ['run', '--quiet', '--with', 'pillow', '--with', 'opencv-python-headless', '--with', 'numpy', 'python', '-c', code], {cwd: ROOT, encoding: 'utf8', env: {...process.env, LF_RAW_DIR: raw}});
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /This is not a no: 1 of 5 collections did not answer/);
+  assert.deepEqual(fs.readdirSync(raw), []);
+  fs.rmSync(raw, {recursive: true, force: true});
+});

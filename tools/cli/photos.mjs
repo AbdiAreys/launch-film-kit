@@ -137,8 +137,8 @@ if (cmd === 'search') {
 } else if (cmd === 'cut') {
   const pairs = (args.length ? args : [undefined]).map((a) => findInput(a, 'raw')).map((input) => [input, path.join(RAW, `${baseName(input)}-cut.png`)]);
   if (o.ellipse) for (const [input, out] of pairs) uv(['pillow'], 'shape.py', [input, out, o.ellipse]);
-  // rembg wants Python 3.12 or older for its numba dependency; uv fetches it if needed. The model downloads on first use.
-  else uv(['rembg[cpu]', 'pillow', 'numpy'], 'cutout.py', ['birefnet-general', ...pairs.flat()], '3.12');
+  // rembg stands on numba, which wants Python 3.12 or older and a numpy that still has row_stack; uv fetches both. The model downloads on first use.
+  else uv(['rembg[cpu]', 'pillow', 'numpy<2.5'], 'cutout.py', ['birefnet-general', ...pairs.flat()], '3.12');
   const sheet = path.join(RAW, 'look_cuts.jpg');
   if (run('uv', place('grounds', sheet, ...pairs.map(([, out]) => out))) !== 0) process.exit(1);
   console.log(`${pairs.map(([, out]) => rel(out)).join(', ')}. Look at ${rel(sheet)}: the edges on light, on black and on a strong colour. A drawing in outline comes out with holes, so cut that one along its line (docs/06-photos.md).`);

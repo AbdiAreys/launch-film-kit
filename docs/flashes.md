@@ -41,16 +41,17 @@ It is not a flash when the picture shows the word again: a clock on "fast", a lo
 | **connect**, across, link | One system and another | The bridge between two provinces | Hokusai, [The Suspension Bridge](https://commons.wikimedia.org/wiki/File:The_Suspension_Bridge_on_the_Border_of_Hida_and_Etch%C5%AB_Provinces_%28Hietsu_no_sakai_tsuribashi%29,_from_the_series_Remarkable_Views_of_Bridges_in_Various_Provinces_%28Shokoku_meiky%C5%8D_kiran%29_MET_DP141245.jpg), about 1830 |
 | **run**, race, first | A run | Four horses, and none of them on the ground | Géricault, [The Derby at Epsom](https://commons.wikimedia.org/wiki/File:G%C3%A9ricault_-_Course_de_Chevaux,_dit_traditionnellement_Le_derby_de_1821_%C3%A0_Epsom,_MI_708.jpg), 1821 |
 
-These are starts, and the first one everybody thinks of is worth a second look. Go through your own lines instead and ask of each word who else ever did that: a god, a saint, a ship, a storm. `npm run photos -- art icarus "fall of icarus painting"` finds the picture, and `get` keeps its licence and its year. Take the one with a large, plain subject that somebody names in half a second, and never [what nobody wants to look at](taste.md#1-look-before-you-think).
+These are starts, and the first one everybody thinks of is worth a second look. Go through your own lines instead and ask of each word who else ever did that: a god, a saint, a ship, a storm. Nearly every figure from a story has a drawer of its own: `npm run photos -- kinds icarus` names the drawers and `kind icarus Icarus` opens one. `art icarus "fall of icarus painting"` asks five museums by word, which finds less. `get` keeps its licence and its year. Take the one with a large, plain subject that somebody names in half a second, and never [what nobody wants to look at](taste.md#1-look-before-you-think).
 
 ## How it is done
 
 1. **A sequence round it, and one beat for it.** 10 to 24 frames. The film is at full speed before it and after it. A lone picture gets 12 frames or more. A few on one word get 3 to 6 each, changed in place, equally bright, and the last one stays longest.
 2. **The word does not move.** It keeps its place, its size and its font through all of it, on top of the picture, readable before the picture comes and after it has gone. Its ink may turn from light to dark.
 3. **One thing in the picture is one thing of the product's.** The sun is the button. The globe is the ring, the arrow is the cursor, the bridge is the line. The same place and the same size, to the pixel, so the eye never leaves it. This is what makes it one film, and not a slide that got in.
-4. **It opens out of that thing, and closes back onto it,** three frames each. No crossfade, no white frame, no zoom, and nothing is bent or tinted.
-5. **It has no sound of its own.** It lies on a beat, and the music carries it.
-6. **Once or twice in thirty seconds,** three seconds apart at least, never two on one idea. All of them together are an eighth of the film at the most. More than three changes between light and dark in one second can hurt people, and `npm run audit` stops that.
+4. **It is known in half a second.** The whole of that thing is in the frame, and enough of whoever acts on it: a stone and the man under it, not a shoulder and a dark corner. It is lighter than what is round it. If the crop has to cut one of them off to put the thing in its place, take another picture of the same story. Show one still for half a second to somebody who has not read the brief, and ask what it was.
+5. **It opens out of that thing, and closes back onto it,** three frames each. No crossfade, no white frame, no zoom, and nothing is bent or tinted.
+6. **It has no sound of its own.** It lies on a beat, and the music carries it.
+7. **Once or twice in thirty seconds,** three seconds apart at least, never two on one idea. All of them together are an eighth of the film at the most. More than three changes between light and dark in one second can hurt people, and `npm run audit` stops that.
 
 ```ts
 // timing.ts: when, on which word, and which picture in public/<film>/photos/

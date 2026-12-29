@@ -245,8 +245,8 @@ def search(slug, query):
         except (OSError, RuntimeError, ValueError) as e:
             failed += 1
             print(f"{name} did not answer ({e}). Run this again later for its pictures.")
-    if failed == len(sources):
-        sys.exit(1)
+    if failed and not found:
+        sys.exit(f"This is not a no: {failed} of {len(sources)} collections did not answer, and the others had nothing. Run it again in a minute, or open a drawer: photos kinds {query}")
     keep(slug, found)
 
 

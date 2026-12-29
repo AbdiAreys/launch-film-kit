@@ -50,6 +50,7 @@ const paints = (el: Element, x: number, y: number) => {
 export const readWords = (root: ParentNode = document): Word[] => {
   const out: Word[] = [];
   for (const el of root.querySelectorAll('*')) {
+    if (el.closest('[data-echo]')) continue; // Shutter draws a frame many times over itself, and nobody reads it more than once
     const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent?.trim());
     if (!own.length || /^(STYLE|SCRIPT|NOSCRIPT|TITLE)$/i.test(el.tagName)) continue;
     const style = getComputedStyle(el);

@@ -4,13 +4,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Changed
-
-- **A new film stands on its product.** The look it starts from is [kinetic](docs/kinetic.md): the one part of the product that acts, taken to its smallest whole piece and made many, moved like Press. Plates, a whole film of old pictures, is now the exception. The owner of Moons said it is "impractical if the entire film is around it".
-- **Old pictures are [flashes](docs/flashes.md):** half a second, on a word that means something else too. Reaching for the top is Icarus, live by sunrise is Aurora. The page has 26 of them with their pictures, all free to use. `flashes` in `timing.ts` says when, `Flash` lays the picture so that its sun is the product's button, and `npm run check` stops one that is too long, too close to the next, without a
-  second meaning in `brief.md`, or anywhere else in the film.
-- The kit is for software, and only for software: apps, AI agents, developer tools, platforms. The pages no longer send an agent to a look for food, toys or machines.
-
 ### Added
 
 - What the studies had found and no page said. `check` fails a palette of cream, black and one warm accent unless the brand brings it, a line in the brief whose picture only appears, and a plan that never says what leads or how full each second is: it swings by five or more, and is fullest in the last third. A reviewer of the design marks the cream page with the italic serif.
@@ -123,6 +116,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **A new film stands on its product.** The look it starts from is [kinetic](docs/kinetic.md): the one part of the product that acts, taken to its smallest whole piece and made many, moved like Press. Plates, a whole film of old pictures, is now the exception. The owner of Moons said it is "impractical if the entire film is around it".
+- **Old pictures are [flashes](docs/flashes.md):** half a second, on a word that means something else too. Reaching for the top is Icarus, live by sunrise is Aurora. The page has 26 of them with their pictures, all free to use. `flashes` in `timing.ts` says when, `Flash` lays the picture so that its sun is the product's button, and `npm run check` stops one that is too long, too close to the next, without a
+  second meaning in `brief.md`, or anywhere else in the film.
+- The kit is for software, and only for software: apps, AI agents, developer tools, platforms. The pages no longer send an agent to a look for food, toys or machines.
 - One limit for time standing still, 10%, in `npm run bar` and the docs. The numbers of both looks are in [one table](docs/level.md#in-numbers), and the smallest sizes of
   type in [another](docs/craft-motion.md#type).
 - The Colab guide says how to read the log, bring back one file and check that it arrived whole.
@@ -143,6 +140,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `npm run photos -- cut` works again. The newest numpy took away a function its cutter calls, so it stopped before the first picture.
+- `npm run check -- <film> --picture` counts a word in motion blur once, not once for every copy the blur draws.
+- A search for old pictures that found nothing because the collections were busy says so, and no longer looks like an answer.
 - Rendering a film loads the fonts of that film only, so a font missing from another film no longer stops it.
 - `ramp` says which numbers it was given when they are not real frames or run backwards.
 - `npm run smooth` names the right shot in a 60 fps master.

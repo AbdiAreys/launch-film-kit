@@ -15,14 +15,15 @@ export const Shutter: React.FC<{when: readonly (readonly [number, number])[]; sa
 };
 
 /** The average of `count` moments, half against half and each half the same way. One layer on another, 24 deep, rounds a flat colour a little darker each time,
- *  and where a moving thing's box ends that shows as an edge. In halves it is five roundings, not 24. */
+ *  and where a moving thing's box ends that shows as an edge. In halves it is five roundings, not 24.
+ *  `data-echo` says which copies are only blur: words.ts reads the first one and leaves out the rest. */
 const Mean: React.FC<{from: number; count: number; at: (i: number) => number; children: React.ReactNode}> = ({from, count, at, children}) => {
   if (count === 1) return <Freeze frame={at(from)}>{children}</Freeze>;
   const under = Math.ceil(count / 2);
   return (
     <>
       <Mean from={from} count={under} at={at}>{children}</Mean>
-      <AbsoluteFill style={{opacity: (count - under) / count}}>
+      <AbsoluteFill data-echo style={{opacity: (count - under) / count}}>
         <Mean from={from + under} count={count - under} at={at}>{children}</Mean>
       </AbsoluteFill>
     </>
