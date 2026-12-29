@@ -223,6 +223,15 @@ test('a film whose lines are only said, or that leaves its product, is not yet o
   assert.ok(readGrades(JSON.stringify({better: 'A', A: film('good', {lines: undefined}), B: film('good')})).problems.includes('film A: its lines were not listed'));
 });
 
+test('words that were read wrong are kept with what they were meant to say, and move no grade', () => {
+  const read = (misread) => readGrades(JSON.stringify({better: 'A', A: film('good', {misread}), B: film('good')}));
+  const one = read([{t: '0:10', reads: 'done in 6 minutes 46', means: '46 done in 6 minutes'}, {t: 3}, null]);
+  assert.deepEqual(one.problems, []);
+  assert.deepEqual(one.A.misread, [{t: 10, reads: 'done in 6 minutes 46', means: '46 done in 6 minutes'}]);
+  assert.equal(one.A.grades.product.grade, 'good');
+  assert.deepEqual(read(undefined).A.misread, []);
+});
+
 test('combineGrades keeps only what both saw', () => {
   const a = readGrades(JSON.stringify({better: 'A', A: film('good', {grades: {idea: 'great', flow: 'not yet', look: 'not yet', sound: 'not heard'}}), B: film('good')})).A;
   const b = readGrades(JSON.stringify({better: 'A', A: film('good', {grades: {idea: 'great', flow: 'not yet', look: 'great', sound: 'good'}}), B: film('good')})).A;

@@ -88,6 +88,8 @@ const show = (measured) => {
   }
   const unshown = (last?.sells ?? []).flatMap((x) => (x.said?.length ? [`${x.said.length} of ${x.lines}: ${x.said.map((s) => `"${s}"`).join(', ')}`] : []));
   if (unshown.length) console.log(`  Lines that nothing on screen did:\n${unshown.map((x) => `    ${x}`).join('\n')}`);
+  const misread = (last?.sells ?? []).flatMap((x) => x.misread ?? []);
+  if (misread.length) console.log(`  Words that somebody read wrong or missed. Change where they stand, or how long:\n${misread.map((m) => `    ${m.t == null ? '' : `${clock(m.t)}  `}"${m.reads}"${m.means ? `, meant as "${m.means}"` : ''}`).join('\n')}`);
   if (last?.early) {
     const p = proof(film);
     console.log(p.ok ? '\n  THE PROOF HOLDS. The rest of the film can be built, in the same way.' : `\n  THE PROOF DOES NOT HOLD, so nothing longer is rendered yet. ${p.why} Go back to the step of docs/taste.md that this comes from, and do not polish.`);
@@ -334,7 +336,7 @@ ledger = {
     ...(design && {design: {ok: design.ok, reasons: design.reasons, marked: design.marked, lacks: design.lacks, better: design.better}}),
     ...(g && {
       better: g.better, great: g.great, greatForOne: g.greatForOne, notYet: g.notYet, doubts: g.doubts, otherGreat: others.length === 2 ? combineGrades(others).great : [], keep: g.keep, bigger: g.bigger,
-      sells: views.map((v) => ({what: v.film.sells, clearAt: v.film.clearAt, leaveAt: v.film.leaveAt, lines: v.film.shown.lines.length, said: v.film.shown.said.map((l) => l.line)})), grades: Object.fromEntries(Object.entries(g.lines).map(([k, v]) => [k, short(v)])),
+      sells: views.map((v) => ({what: v.film.sells, clearAt: v.film.clearAt, leaveAt: v.film.leaveAt, lines: v.film.shown.lines.length, said: v.film.shown.said.map((l) => l.line), misread: v.film.misread})), grades: Object.fromEntries(Object.entries(g.lines).map(([k, v]) => [k, short(v)])),
     }),
   }],
 };

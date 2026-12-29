@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- The reviewers write down where the words can be read wrong or missed, such as a line that ends in one number above another one, and `npm run qa` lists it as work for the next cut.
 - What the studies had found and no page said. `check` fails a palette of cream, black and one warm accent unless the brand brings it, a line in the brief whose picture only appears, and a plan that never says what leads or how full each second is: it swings by five or more, and is fullest in the last third. A reviewer of the design marks the cream page with the italic serif.
   [Kinetic](docs/kinetic.md), [chains](docs/chains.md), [motion](docs/craft-motion.md) and [the product's screen](docs/ui.md) have the numbers: how a thing changes its shape into the next place, how a screen builds itself, how few things start or stop dead, how a lap halves.
 - `check` fails a film with page furniture on screen: counters like "01 / 05", timecodes, REC, figure numbers. The reviewers of the design count the kind that has no words, such as corner brackets.

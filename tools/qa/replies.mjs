@@ -191,6 +191,9 @@ export const shownIn = (x) => {
   return {lines, said, away, why};
 };
 
+/** Where a reviewer read the words wrong or missed them. It moves no grade: it is work for the next cut. */
+export const misreadIn = (x) => (Array.isArray(x?.misread) ? x.misread : []).map((m) => ({t: parseTime(m?.t) ?? null, reads: String(m?.reads ?? '').trim(), means: String(m?.means ?? '').trim()})).filter((m) => m.reads || m.means);
+
 /** How long the ground, the words or the product's screen look made of a material, counting a second once however many of them do. `why` says what is wrong, or is ''. */
 export const texturesIn = (x) => {
   const list = (Array.isArray(x?.textures) ? x.textures : []).map((a) => ({from: parseTime(a?.from), to: parseTime(a?.to), what: String(a?.what ?? '').trim()}))
@@ -238,7 +241,7 @@ export const readGrades = (text) => {
     if (textures.why && ['great', 'good'].includes(grades.look.grade)) {
       grades.look = {...grades.look, grade: 'not yet', why: `${textures.why}. ${grades.look.why}`.trim(), lift: 'Choose art or flat motion for the look, and keep a texture for one thing at a time (docs/level.md)'};
     }
-    return {shown, textures, sells: String(x.sells ?? '').trim(), clearAt: parseTime(x.clear_at) ?? null, leaveAt: parseTime(x.leave_at) ?? null, keep: moment(x.keep), bigger: moment(x.bigger), grades};
+    return {shown, textures, misread: misreadIn(x), sells: String(x.sells ?? '').trim(), clearAt: parseTime(x.clear_at) ?? null, leaveAt: parseTime(x.leave_at) ?? null, keep: moment(x.keep), bigger: moment(x.bigger), grades};
   };
   const codes = Object.fromEntries(['A', 'B'].map((l) => [l, (Array.isArray(parsed.codes?.[l]) ? parsed.codes[l] : []).map((c) => String(c).toUpperCase())]));
   const [A, B] = [film('A'), film('B')];
