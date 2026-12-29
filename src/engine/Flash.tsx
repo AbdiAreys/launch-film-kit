@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useVideoConfig} from 'remotion';
 import type {PhotoFile} from './assets';
 import type {FlashTiming} from './grid';
 import {grid, ramp} from './motion';
@@ -16,6 +16,7 @@ export type Seen = {photo: PhotoFile | null; cx: number; cy: number; r: number};
  *
  * With more than one picture in `show` they are changed in place, and the last one stays longest. */
 export const Flash: React.FC<{t: number; on: FlashTiming; x: number; y: number; r: number; show: readonly Seen[]; open?: number; back?: string}> = ({t, on, x, y, r, show, open = 3, back = '#000'}) => {
+  const {width: W, height: H} = useVideoConfig();
   if (t < on.from || t >= on.to || !show.length) return null;
   // the last one gets twice the time of the others
   const each = (on.to - on.from) / (show.length + (show.length > 1 ? 1 : 0));
@@ -24,7 +25,9 @@ export const Flash: React.FC<{t: number; on: FlashTiming; x: number; y: number; 
   const w = r / own;
   const h = (w * photo.height) / photo.width;
   const p = Math.min(ramp(t, on.from - 1, on.from + open, (u) => u ** 0.8), 1 - ramp(t, on.to - open, on.to, (u) => u ** 1.6));
-  const hole = r + p * 2300; // 2,300 px from any point in the frame is outside it
+  // it grows by the same factor in every frame, or the first one would already cover the picture and nobody would see it open
+  const far = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 2;
+  const hole = r * (far / r) ** p;
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: back, clipPath: p < 1 ? `circle(${hole}px at ${x}px ${y}px)` : undefined}}>
       <Img src={staticFile(photo.file)} style={{position: 'absolute', left: x - cx * w, top: y - cy * h, width: w, height: h, maxWidth: 'none'}} />
