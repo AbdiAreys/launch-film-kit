@@ -6,10 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **A new film stands on its product.** The look it starts from is [kinetic](docs/kinetic.md): the one part of the product that acts, taken to its smallest whole piece and made many, moved like Press. Plates, a whole film of old pictures, is now the exception. The owner of Moons said it is "impractical if the entire film is around it".
+- **Old pictures are [flashes](docs/flashes.md):** half a second, on a word that means something else too. Reaching for the top is Icarus, live by sunrise is Aurora. The page has 26 of them with their pictures, all free to use. `flashes` in `timing.ts` says when, `Flash` lays the picture so that its sun is the product's button, and `npm run check` stops one that is too long, too close to the next, without a
+  second meaning in `brief.md`, or anywhere else in the film.
 - The kit is for software, and only for software: apps, AI agents, developer tools, platforms. The pages no longer send an agent to a look for food, toys or machines.
 
 ### Added
 
+- What the studies had found and no page said. `check` fails a palette of cream, black and one warm accent unless the brand brings it, a line in the brief whose picture only appears, and a plan that never says what leads or how full each second is: it swings by five or more, and is fullest in the last third. A reviewer of the design marks the cream page with the italic serif.
+  [Kinetic](docs/kinetic.md), [chains](docs/chains.md), [motion](docs/craft-motion.md) and [the product's screen](docs/ui.md) have the numbers: how a thing changes its shape into the next place, how a screen builds itself, how few things start or stop dead, how a lap halves.
 - `check` fails a film with page furniture on screen: counters like "01 / 05", timecodes, REC, figure numbers. The reviewers of the design count the kind that has no words, such as corner brackets.
 - A film whose sound is all in its own `make.py` no longer needs a `foley.json`, and `npm run photos -- inks` leaves out the pictures of the starter film.
 - The search for old pictures leaves out the inside of bodies, illness and death, and no longer takes the famous works that one museum adds to every answer.
@@ -33,7 +38,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [Where taste comes from](docs/taste.md): five steps, each with a command and something to look at. Two cold films were designed in words and looked cheap. The ones that looked good at first sight had taken their colours, their shape and their layout from pictures that were already good, so that is the method now.
   `npm run photos -- look` and `place` lay every picture so that one shape stands in one place, and `inks` reads the colours out of them.
 - A proof before a film. `demo` and `render` draw nothing longer than 14 seconds until `npm run qa -- <film> --early` found something great in a short one, and nothing wrong with its look, motion and flow. The refusal says what to do. The owner's own words open it too. `--early` asks for a filled-in brief first.
-- A new starter film, ten seconds from three old prints of balloons, made by the five steps. The one before it was heavy type beside a card, and films that were made from it looked like that. `npm run check` fails a film that still has its pictures.
+- A new starter film, ten seconds: a send button made many, with one flash in it. It meets every number for movement that a new film is held to. `npm run check` fails a film that still has its picture, colours or words.
 - `npm run check -- <film> --picture` counts the words that are on screen at once, and warns when half of the film has more than ten.
 - [Art or flat, never a texture](docs/level.md#art-or-flat-never-a-texture). The first film made cold from this kit was woven cloth from its first frame to its name, its screens too, because the page about plates offered weaving and the standard asked for "one material". Its owner: "it should never be a textured main theme". The pages
   no longer say so. `npm run check` stops a `**Look:**` in `brief.md` that is a material, and a reviewer in `npm run qa` lists every stretch in which the ground, the words or the product's screen look made of one: more than six seconds is `not yet` for `look`, whatever they thought of it.
@@ -46,8 +51,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - [Enterprise level, always](docs/standard.md#enterprise-level-always): the one level every film is made at, without anybody asking. A film now has to hold its own beside the kit's example, one reviewer is enough to hold it back for `idea`, `product`, `flow` or `look`, and an early look in which nobody
   sees anything great says `START AGAIN`. `npm run master` makes no master of a film that is not `READY TO SHOW`, unless its owner takes it in their own words, and `demo` and `render` say where a film stands.
 - [A picture that changes has no sound of its own](docs/craft-sound.md#what-gets-a-sound). `npm run check` stops a cue that sounds on every picture of a declared burst, and a `why` no longer excuses it.
-- New films start from [plates](docs/plates.md): designed like the new example, [Moons](films/moons/README.md), a film about this kit, and moved like [Press](films/press/README.md). The page says what stays in every film of this look and what each one has to find for itself. `**Look:** plates` has its own
-  numbers in `npm run bar`. A [burst](docs/plates.md#a-burst) of pictures round a shape that does not move no longer counts against a film's `flow`.
+- [Plates](docs/plates.md), a whole film of old pictures, with its own numbers in `npm run bar`: the look of the new example, [Moons](films/moons/README.md), a film about this kit. A [burst](docs/plates.md#a-burst) of pictures round a shape that does not move no longer counts against a film's `flow`.
 - [One piece of music, never broken](docs/craft-sound.md#one-piece-of-music-never-broken). A film gets one track from the first frame to the last, and the picture is cut to it. An earlier cut of Moons held, stuttered and stopped its music with the picture, and its owner heard it as "choppy and not seamless". The pages, the standard and the listener in
   `npm run qa` say the same now.
 - [The picture plays the drums](docs/craft-sound.md#the-picture-plays-the-drums). Moons has a new sound, made from nothing: cards and paper are its drums, one singer of about 1919 is its choir and its melody, and every change that is asked for adds a layer. `npm run sound` plays a film's own `sound/make.py` when it has one. The kit has four

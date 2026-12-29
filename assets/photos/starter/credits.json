@@ -1,59 +1,14 @@
 {
-  "note": "The pictures of the starter film, all in the public domain, from Wikimedia Commons. Laid and cut out for this kit.",
+  "note": "The picture of the starter film's flash (docs/flashes.md).",
   "photos": {
-    "balloon-globe": {
-      "file": "balloon-globe.webp",
-      "source": "Wikimedia Commons",
-      "license": "Public domain",
-      "year": 1786,
-      "photographer": "Unknown engraver",
-      "title": "The balloon of the Montgolfier brothers, 1783",
-      "photo_url": "https://commons.wikimedia.org/wiki/File:1783_balloonj.jpg"
-    },
-    "balloon-lyon": {
-      "file": "balloon-lyon.webp",
-      "source": "Wikimedia Commons",
-      "license": "Public domain",
-      "year": 1784,
-      "photographer": "Unknown engraver",
-      "title": "The balloon that went up at Lyon in January 1784",
-      "photo_url": "https://commons.wikimedia.org/wiki/File:A%C3%ABrostat_enlev%C3%A9_%C3%A0_Lyon_le_10_(sic_19)_janvier_1784_Par_M._Montgolfier_l%27ain%C3%A9,_M._Pilatre_de_Rozier,_le_Prince_Charles_fils_du_P.ce_de_Ligne_les_c.tes_de_Laurencin,_de_Dampierre,_de_la_Porte_%26c._-_estampe_-_btv1b8509190v.jpg"
-    },
-    "balloon-stripes": {
-      "file": "balloon-stripes.webp",
-      "source": "Wikimedia Commons",
-      "license": "Public domain",
-      "year": 1799,
-      "photographer": "Unknown engraver",
-      "title": "Inflated balloon with filling apparatus attached to barrels of gas",
-      "photo_url": "https://commons.wikimedia.org/wiki/File:Inflated_balloon_with_filling_apparatus_attached_to_barrels_of_gas_LCCN2002736260.tif"
-    },
-    "plate-barrels": {
-      "file": "plate-barrels.jpg",
-      "source": "Wikimedia Commons",
-      "license": "Public domain",
-      "year": 1799,
-      "photographer": "Unknown engraver",
-      "title": "Inflated balloon with filling apparatus attached to barrels of gas",
-      "photo_url": "https://commons.wikimedia.org/wiki/File:Inflated_balloon_with_filling_apparatus_attached_to_barrels_of_gas_LCCN2002736260.tif"
-    },
-    "plate-globe": {
-      "file": "plate-globe.jpg",
-      "source": "Wikimedia Commons",
-      "license": "Public domain",
-      "year": 1786,
-      "photographer": "Unknown engraver",
-      "title": "The balloon of the Montgolfier brothers, 1783",
-      "photo_url": "https://commons.wikimedia.org/wiki/File:1783_balloonj.jpg"
-    },
-    "plate-sky": {
-      "file": "plate-sky.jpg",
-      "source": "Wikimedia Commons",
-      "license": "Public domain",
-      "year": 1883,
-      "photographer": "Unknown lithographer",
-      "title": "Le Ballon, poster",
-      "photo_url": "https://commons.wikimedia.org/wiki/File:LeBallonPoster_balloon_only.jpg"
+    "flash-aurora": {
+      "file": "flash-aurora.jpg",
+      "source": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "year": 1769,
+      "photographer": "Giovanni Battista Tiepolo",
+      "title": "The Chariot of Aurora",
+      "photo_url": "https://www.metmuseum.org/art/collection/search/438026"
     }
   }
 }

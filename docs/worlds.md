@@ -1,14 +1,14 @@
 # Worlds: making things that look real
 
 Every thing in the chain stands in a place, and is made of something. The place is clean, and the thing has the texture: [never the other way round](level.md#art-or-flat-never-a-texture). Flat colour behind crisp type is one good place among
-many, and it needs real things on it: a whole film of flat colour alone looks empty. [The ground takes part](level.md#art-or-flat-never-a-texture) in what happens on it. A new film starts from [plates](plates.md), and
-this page is for everything beside them: the colour look, and any real thing that comes into a film.
+many, and it needs real things on it: a whole film of flat colour alone looks empty. [The ground takes part](level.md#art-or-flat-never-a-texture) in what happens on it. A new film starts from [kinetic](kinetic.md), and
+this page is for any real thing that comes into it.
 
 ## Choose the cheapest way that looks real
 
 1. **A photograph,** whenever one exists. Search for the light and the angle, not only the subject. With a cut-out
    (`tools/photos/cutout.py`) it becomes two or three planes, and lettering can stand between them.
-2. **An old plate,** when there is nothing to photograph: an engraving, a chart, a drawing of an instrument, [taken apart and moved by the product](plates.md).
+2. **An old picture,** for half a second, on a word that [means something else too](flashes.md).
 3. **The real product,** rebuilt large [in code](ui.md).
 4. **A photograph wrapped on a shape.** A disc of cut melon on a wedge, a painted label on a can, a tulip field on the mark.
    This is most of what good small 3D is.

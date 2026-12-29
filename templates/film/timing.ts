@@ -8,14 +8,14 @@ export const G = makeGrid(__BPM__, __BARS__);
 const {at, beat} = G;
 
 const shots = {
-  // 1. One shape, three pictures of it, changed in place on the beat. The pointer goes through all of them, so there is always something on its way.
-  find: {from: at(1), to: at(2), events: {plate: [0, beat, 2 * beat]}},
-  // 2. It is picked, the control comes out of it, and somebody asks. The press is on the last beat.
-  ask: {from: at(2), to: at(3), events: {pick: 0, type: 8, press: 3 * beat}, join: {how: 'carry', what: 'the picture, which goes on'}},
-  // 3. It is done, while we watch: one thing on every beat, and each one arrives where it will stay.
-  done: {from: at(3), to: at(G.bars - 1), events: {up: [beat, 2 * beat, 3 * beat]}, join: {how: 'carry', what: 'the picture, which goes on'}},
-  // 4. The name, on the thing that was there from the start. Everything round it goes on, by one step a beat, to the last frame.
-  end: {from: at(G.bars - 1), to: at(G.bars + 1), events: {name: 0, line: beat}, join: {how: 'carry', what: 'the picture, which goes on'}},
+  // 1. All the jobs at once, each with a clock of its own: rows against rows, and half way through they are rings.
+  many: {from: at(1), to: at(2), events: {ring: 2 * beat}},
+  // 2. One of them is picked. Somebody says when they want it, and presses. What the word means is there for half a second.
+  ask: {from: at(2), to: at(3), events: {pick: 0, type: 5, press: 3 * beat}, join: {how: 'carry', what: 'the picked job, and all the others round it'}},
+  // 3. It goes out from there through all of them, while we watch. Every bar they stand in another way.
+  done: {from: at(3), to: at(G.bars), events: {rise: 0}, join: {how: 'carry', what: 'the picked job, which is the ground now'}},
+  // 4. All of them come round the name, and go on by one place a beat to the last frame.
+  end: {from: at(G.bars), to: at(G.bars + 1), events: {name: 0, line: beat}, join: {how: 'carry', what: 'the jobs, which come round the name'}},
 } satisfies Timing['shots'];
 
 export const T = shots;
@@ -23,6 +23,6 @@ export type ShotId = keyof typeof shots;
 export const TIMING: Timing = {
   grid: G,
   shots,
-  // the pictures of the burst are changed in place, round a shape that stands still: it is meant, and `npm run smooth` prints it with the reason
-  declared: shots.find.events.plate.slice(1).map((f) => ({from: f - 1, to: f + 1, why: 'a burst: the picture changes in place and the balloon does not move'})),
+  // the one old picture in the film: a beat long, on the word that means it (docs/flashes.md)
+  flashes: [{from: shots.ask.from + shots.ask.events.press, to: shots.ask.to, word: 'sunrise', photo: 'flash-aurora'}],
 };

@@ -15,6 +15,7 @@ colours, letters and pictures. A film that uses them the way the example does is
 | [A crowd on the beat](#a-crowd-on-the-beat) | always: it is how [five things move at once](level.md#overload-the-eye) | `motion.ts` |
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
 | [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
+| [An old picture for half a second](flashes.md#how-it-is-done) | a word of the film means something else too | `Flash.tsx` |
 | [An old picture that comes apart](plates.md#take-them-apart) | a dial has to turn or wind back, or a drawn arm, gate or key has to move | `Plate.tsx` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
 | [192 finished pieces](#pieces) | you know what a move has to do, and cannot picture it | `npm run pieces` |

@@ -93,13 +93,13 @@ export const newFilm = ({root, kit = ROOT, rand = Math.random, ...choice}) => {
   for (const f of Object.values(readJson(path.join(to, 'fonts.json')).fonts)) {
     for (const name of [...f.files.map((x) => x.file), `${f.id}-LICENSE.txt`]) fs.copyFileSync(path.join(starter, name), path.join(fonts, name));
   }
-  // and so do the pictures the starter film is made of, with their credits
-  const plates = path.join(kit, 'assets', 'photos', 'starter');
+  // and so does the picture of the starter film's flash, with its credit
+  const pictures = path.join(kit, 'assets', 'photos', 'starter');
   const photos = path.join(root, 'public', t.ID, 'photos');
   fs.mkdirSync(photos, {recursive: true});
-  for (const f of fs.readdirSync(plates)) {
-    if (f === 'credits.json') fs.writeFileSync(path.join(photos, f), `${JSON.stringify({film: t.ID, ...readJson(path.join(plates, f))}, null, 2)}\n`);
-    else fs.copyFileSync(path.join(plates, f), path.join(photos, f));
+  for (const f of fs.readdirSync(pictures)) {
+    if (f === 'credits.json') fs.writeFileSync(path.join(photos, f), `${JSON.stringify({film: t.ID, ...readJson(path.join(pictures, f))}, null, 2)}\n`);
+    else fs.copyFileSync(path.join(pictures, f), path.join(photos, f));
   }
   return written.sort();
 };
@@ -109,8 +109,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     `
 npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 5]
 
-Makes films/<id> from the starter film: ten seconds in which one shape goes through three old pictures, somebody asks for something and it is done, with a timing on
-the beat grid, a brief to fill in, a starter score and a music plan (dark techno), placeholder fonts. It renders as it is, and shows what the steps in docs/taste.md come
+Makes films/<id> from the starter film: ten seconds in which a product's button is made many, somebody asks for something and it is done, with one old picture for
+half a second (docs/flashes.md), a timing on the beat grid, a brief to fill in, a starter score and a music plan (dark techno), placeholder fonts. It renders as it is, and shows what the steps in docs/taste.md come
 to. Everything in it is replaced. <id> is a lower-case folder name. A new film is as long as its proof: write more bars into its timing.ts when the proof holds.
 --bpm must give a whole number of frames per beat at 30 fps (90, 100, 112.5, 120, 150). Fast films sit at 120 to 150.
 `,

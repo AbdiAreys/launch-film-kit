@@ -75,7 +75,7 @@ test('docs: every npm command exists', () => {
 
 test('docs: AGENTS.md is right about how much there is to read before the first frame', () => {
   const part = read(ROOT, 'AGENTS.md').split('## Read these first')[1].split('Before you show')[0];
-  const files = new Set([...part.matchAll(/\]\(([\w./-]+\.md)[)#]/g)].map(([, f]) => f).filter((f) => !/tech|worlds/.test(f)));
+  const files = new Set([...part.matchAll(/\]\(([\w./-]+\.md)[)#]/g)].map(([, f]) => f).filter((f) => !/tech|worlds|plates|flashes/.test(f)));
   const said = part.match(/about (\d+) KB in all, and the pages of the two example films, (\d+) KB/).slice(1).map(Number);
   const size = (list) => list.reduce((n, f) => n + fs.statSync(path.join(ROOT, f)).size, 0) / 1000;
   assert.ok(Math.abs(size([...files]) - said[0]) < 6, `the pages are ${size([...files]).toFixed(0)} KB, not ${said[0]}`);

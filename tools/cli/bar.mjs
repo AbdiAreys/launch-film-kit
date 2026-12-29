@@ -9,7 +9,7 @@ import {stripeWords, stripes} from '../audit/stripes.mjs';
 
 const {values: o, positionals} = cli(
   `
-npm run bar -- <film id | video file> [...more] [--film <film id>] [--energy lively|calm] [--look plates|tech|colour] [--json]
+npm run bar -- <film id | video file> [...more] [--film <film id>] [--energy lively|calm] [--look kinetic|tech|plates|colour] [--json]
 
 Scores a finished film against the studied launch films, in picture and in sound:
 movement, time standing still, frame used, colour, loudness, bass, top end, stereo width and more.
@@ -18,7 +18,7 @@ It also counts plain bars and lines: a film with three or more of them in most o
 A film meets the bar with no "far below" and at most two "below", and, unless it is meant to be calm, with every row of the
 second table: how fast it starts, how long you wait for something new, how much colour and how many places.
 Write "**Energy:** calm" in brief.md for a quiet film. For a video file, name its film with --film, or say --energy.
-"**Look:**" in brief.md is plates (docs/plates.md), tech (docs/tech.md) or colour, and each is held to its own numbers. For a video file, --film or --look; without them, colour.
+"**Look:**" in brief.md is kinetic (docs/kinetic.md), tech (docs/tech.md), plates (docs/plates.md) or colour, and each is held to its own numbers. For a video file, --film or --look; without them, colour.
 
 A film id picks its newest render in out/<film>/. A video path measures any file.
 --json prints the scores and rows as JSON instead of tables.

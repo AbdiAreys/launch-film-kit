@@ -18,8 +18,9 @@ The curves are in `src/engine/motion.ts`.
 1. **Take away first.** Every move has to say what it is for. That it is already there is no reason. What is left gets better by itself.
 2. **One thing leads.** Give each moving thing in a shot a part: it leads, it follows, or it is still. A box arrives or the things in it do, never both. The same delay between all of them is a metronome: let the gaps shrink or grow.
 3. **The larger a thing is and the farther it goes, the longer it takes.** A full frame that moves as fast as a label weighs nothing.
-4. **A thing enters already moving and leaves speeding up.** It comes from too large or from outside, and never grows out of nothing. This is about the parts, and no reason to let the camera creep.
+4. **A thing enters already moving and leaves speeding up.** It comes from too large, from outside or out of another thing, and never grows out of nothing. So no shot begins or ends at rest: what goes out over the last frame comes in over the first one in the same direction and at the same speed. This is about the parts, and no reason to let the camera creep.
 5. **Smooth can still be dull.** From one part of the film to the next, change at least two of these: how near we are, the speed, the curve, how much is in the frame, the ground.
+6. **Few hard edges.** In the films that felt fluid, at most four things in ten seconds started from nothing in one frame, and at most three stopped dead. Everything else was under way when we saw it. `npm run smooth` lists yours: keep the ones that are on a hit of the music.
 
 ## Curves
 

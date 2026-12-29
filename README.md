@@ -75,8 +75,8 @@ An agent left alone makes the same film every time: coloured bars, a heavy sans,
 
 | Left alone, an agent | Here it has to | What stops it |
 | --- | --- | --- |
-| Lays words on coloured bars | [Fill the frame with one picture](docs/taste.md#first-leave-the-average) and put the words on the thing that acts | `npm run bar` counts plain bars and lines in every part of the film, and turns it down when they are most of it |
-| Makes up its colours | Read them out of the film's own pictures | `npm run check` holds the theme against them |
+| Lays words on coloured bars | [Take your product's control to its smallest piece](docs/kinetic.md#one-thing-made-many), and set forty of them going | `npm run bar` counts plain bars and lines in every part of the film, and turns it down when they are most of it |
+| Makes up its colours | Take them from your brand, or read them out of the film's own pictures | `npm run check` holds the theme against them |
 | Takes the font it always takes | [Compare your real words](.agents/skills/set-film-type/SKILL.md) in fonts that were chosen for a reason | Nobody grades a film for which nobody looked |
 | Fades and slides everything | Find the move that does the job, in [192 finished ones](docs/parts.md#pieces) and [nine ways one thing becomes another](docs/chains.md#ways-one-thing-becomes-another) | The same |
 | Pastes a screenshot on a laptop | [Rebuild the one part of your interface that acts](docs/ui.md), large, in code | `npm run check` |
@@ -89,13 +89,13 @@ There is no AI video here, nobody talking to camera and no faces. Code is on scr
 
 | | |
 | --- | --- |
-| [![Twelve frames of Moons: a red sun in an old painting, a pointer boxing a red moon as my app, Need a launch film on a strip with a play button, a white camellia with a red heart, a paper wheel of 1540 with the clock of the film in the middle, couples dancing on a disc of 1893, a song written as a circle, a song written as a heart, a second moon in pink, and the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4) | **[Moons](films/moons)**, the example for the design. One shape that never leaves its place, in pictures between 110 and 750 years old, all free to use. [Watch](docs/media/moons-720p.mp4) |
-| [![Press, a film about this kit: a wedge of melon becomes a can of soda, a font shouts its own words, a letter grows into a mountain, a guitar pick is the play button](docs/media/press.webp)](docs/media/press-720p.mp4) | **[Press](films/press)**, the example for the movement. Four products that do not exist, each growing out of the one before it. [Watch](docs/media/press-720p.mp4) |
+| [![Twelve frames of Moons: a red sun in an old painting, a pointer boxing a red moon as my app, Need a launch film on a strip with a play button, a white camellia with a red heart, a paper wheel of 1540 with the clock of the film in the middle, couples dancing on a disc of 1893, a song written as a circle, a song written as a heart, a second moon in pink, and the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4) | **[Moons](films/moons)**, about this kit itself. One shape that never leaves its place, in pictures between 110 and 750 years old, all free to use. [Watch](docs/media/moons-720p.mp4) |
+| [![Press, a film about this kit: a wedge of melon becomes a can of soda, a font shouts its own words, a letter grows into a mountain, a guitar pick is the play button](docs/media/press.webp)](docs/media/press-720p.mp4) | **[Press](films/press)**, the one a new film is measured by. Four products that do not exist, each growing out of the one before it. [Watch](docs/media/press-720p.mp4) |
 | [![Hourfold: a row of skies that is one day, turning until everybody is awake](docs/media/hourfold.jpg)](docs/media/hourfold-720p.mp4) | **[Hourfold](films/hourfold)**, a quiet one, for a scheduling app that does not exist: the sky at each of the 24 hours. [Watch](docs/media/hourfold-720p.mp4) |
 
 The kit made all three, music included. Each has a page that follows it second by second, and each plays on your machine as soon as you have cloned it: `npm run demo -- press`.
 
-**A new film starts in the look called [plates](docs/plates.md)**: designed like Moons, moved like Press. The other two are [tech](docs/tech.md), for a real screen worth filming close, and [colour](docs/worlds.md), one large real thing at a time on a strong, plain ground.
+**A new film starts in the look called [kinetic](docs/kinetic.md)**: the one part of your product that acts, made many, and everything it touches moves, the way Press does. The other is [tech](docs/tech.md), for a real screen worth filming close. Old paintings come in as [flashes](docs/flashes.md): somebody reaches for the top, and for half a second that is Icarus.
 
 ## Work on it yourself
 

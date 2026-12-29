@@ -14,12 +14,12 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 ## What to read, and when
 
 Before the first frame, seven files: this one, [explain it first](../../../docs/explain.md), [where taste comes from](../../../docs/taste.md), [the level](../../../docs/level.md), [chains](../../../docs/chains.md), the page of your look
-([plates](../../../docs/plates.md), where a new film starts; or [tech](../../../docs/tech.md), or [worlds](../../../docs/worlds.md) for the colour look) and [parts](../../../docs/parts.md). The level says what a finished film does; [the standard](../../../docs/standard.md) is what it is graded on. Open the rest when you get there:
+([kinetic](../../../docs/kinetic.md), where a new film starts, or [tech](../../../docs/tech.md)) and [parts](../../../docs/parts.md). The level says what a finished film does; [the standard](../../../docs/standard.md) is what it is graded on. Open the rest when you get there:
 
 | Step | Open |
 | --- | --- |
 | 1. One page | [Intake](../../../docs/01-intake.md). [Brand](../../../docs/brand.md) if there is only a name and a mark. Skill `study-launch-films` for the owner's references |
-| 2. Look, play, then chains | [Taste](../../../docs/taste.md), its first three steps. [Play first](#play-first). Skill `pitch-launch-film`, when the ideas are all ordinary |
+| 2. Look, play, then chains | [Taste](../../../docs/taste.md), its first three steps. [Flashes](../../../docs/flashes.md), when a word of the film means something else too. [Play first](#play-first). Skill `pitch-launch-film`, when the ideas are all ordinary |
 | 3. The proof | [Taste](../../../docs/taste.md), steps 4 and 5, and [where things stand](../../../docs/balance.md) for the frame. The page of your look again, [worlds](../../../docs/worlds.md) if there are photographed or 3D things, [motion](../../../docs/craft-motion.md) for the moves and the sizes of type, and, once the proof is good, [the plan](../../../docs/03-treatment.md) |
 | 4. Building | [The product's screen in code](../../../docs/ui.md), [picture](../../../docs/04-picture-remotion.md), [photographs](../../../docs/06-photos.md), skill `set-film-type`, skill `score-launch-film`. [Blender](../../../docs/05-blender.md) only with rendered 3D |
 | 5. Fresh eyes | [The standard](../../../docs/standard.md), skill `review-launch-film`, and [the rounds](../../../docs/08-review-loop.md) |
@@ -27,9 +27,9 @@ Before the first frame, seven files: this one, [explain it first](../../../docs/
 | A move will not come | [Craft](../../../docs/craft.md) and its pages. [Cinetic](cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../../../docs/lessons.md): what went wrong on the films behind this kit |
 
-Two films are the level. Their owner approved the first, and likes the design of the second more than nearly anything else made with the kit. **`films/press` for how a film explains and moves:** [frame by frame](../../../films/press/README.md#frame-by-frame). **`films/moons` for how it is designed:** [frame by frame](../../../films/moons/README.md#frame-by-frame).
-A new film is designed like the second and moves like the first. Look at both sheets (`docs/media/press.jpg`, `docs/media/moons.jpg`), read both pages (21 KB) and the `timing.ts` of Moons, to learn how it is made. Its `kit.tsx` can wait until you build. Never use their things or their chains, and in
-the plates look [change everything the page says is yours](../../../docs/plates.md#what-stays-and-what-has-to-be-yours): a film that could be mistaken for one that is here has failed. (`films/dot` is there for one reason, to show how a screen is drawn in code. As a film it did not explain its product.)
+Two films are the level. **`films/press` for how a film explains and moves:** [frame by frame](../../../films/press/README.md#frame-by-frame). It is what a new film is measured by, and its owner approved it. **`films/moons` for how carefully a frame is made:** [frame by frame](../../../films/moons/README.md#frame-by-frame). It stands on old pictures because it is a film about this kit,
+and a film for a product does not: there an old picture is [half a second long](../../../docs/flashes.md). Look at both sheets (`docs/media/press.jpg`, `docs/media/moons.jpg`), read both pages (21 KB) and the `timing.ts` of Press, to learn how it is made. Never use their things or their chains: a film that could be mistaken for one that is here has failed.
+(`films/dot` is there for one reason, to show how a screen is drawn in code. As a film it did not explain its product.)
 
 ## Nothing comes from your head
 
@@ -37,15 +37,15 @@ What comes to your mind first is the average of everything you have read, and it
 
 | What the film needs | Where it comes from | What stops you if it did not |
 | --- | --- | --- |
-| Its pictures | `npm run photos -- art` (five museums, no key), `kinds` (whole drawers of one kind) or `search` (photographs), then `sheet`. Three different kinds, every sheet opened. [What to ask for](../../../docs/plates.md#find-the-plates) | `qa --early` counts the sheets |
-| The shape that stays | In those pictures: `photos -- look` and `place` | Two reviewers, on the design |
-| Its colours | `npm run photos -- inks`: read off the pictures. Or the brand's own, written in `brief.md` | `check` holds every colour in `theme.ts` against them |
+| Its things | The product: the one part that acts, and what it works on, from the real one (`npm run capture`). Then what somebody has with it: `npm run photos -- search` (photographs), `art` (five museums, no key) or `kinds` (whole drawers of one kind), then `sheet`. Three different kinds, every sheet opened | `qa --early` counts the sheets |
+| The shape that stays | In the product's control, its mark or its pictures: `photos -- look` and `place` measure it | Two reviewers, on the design |
+| Its colours | The brand's own, written in `brief.md`. Or `npm run photos -- inks`: read off the pictures | `check` holds every colour in `theme.ts` against them, and stops the three that everybody has |
 | How things move | `npm run pieces -- --job join`, then `see` four or more, and open the pictures it makes ([how to use one](../../../docs/parts.md#pieces)). Then [parts](../../../docs/parts.md), and your own | `qa --early` counts the pieces |
 | Its letters | `npm run fonts -- suggest`, then `sheet` with the film's own words ([set-film-type](../set-film-type/SKILL.md)) | `qa --early` asks for the sheet |
 | Its screens | The product's real one, `npm run capture`, drawn again in code ([how](../../../docs/ui.md)) | `check` |
 | Its sound | [score-launch-film](../score-launch-film/SKILL.md): real recordings are in `assets/samples` | `check`, and a reviewer who takes it apart |
-| Its layout | The pictures again: where the shape stands in them is where it stands in the frame. Never bars, rows or panels | `qa` counts plain bars and lines, and does not start on a film that is made of them |
-| How good it has to be | `docs/media/moons.jpg` for the design, `docs/media/press.jpg` for the movement. Your frame beside theirs, at the same size | Two reviewers get twelve still frames of yours beside twelve of Moons. If both say most would have made it like this, the look is `not yet`, and no other grade makes up for it |
+| Its layout | [How the crowd stands](../../../docs/kinetic.md#ways-a-crowd-can-stand), another one every two seconds, and one real thing that fills the frame. Never bars, rows or panels | `qa` counts plain bars and lines, and does not start on a film that is made of them |
+| How good it has to be | `docs/media/press.jpg` for the movement, `docs/media/moons.jpg` for the care in a frame. Your frame beside theirs, at the same size | Two reviewers get twelve still frames of yours beside twelve of Moons. If both say most would have made it like this, the look is `not yet`, and no other grade makes up for it |
 
 You may find a better source than these. Then say in `brief.md` where you looked. What you may not do is skip the looking.
 
@@ -55,8 +55,8 @@ The commands, engine and fonts are beside this skill. If the folder you are in h
 `https://github.com/AbdiAreys/launch-film-kit` next to the product, run `npm install` there, and make the film in that copy.
 Never build inside a plugin's cache.
 
-The starter film from `npm run new` is ten seconds long, moves and has a tune. It was made by [the five steps](../../../docs/taste.md) from three old prints of balloons, so it shows what they come to. Learn how one thing comes out of another in it, then replace all of it and [set far more going](../../../docs/level.md#overload-the-eye): `npm run check` fails a film that still
-has its pictures, colours or words. A new film is as long as its proof, and gets more bars in `timing.ts` when the proof holds.
+The starter film from `npm run new` is ten seconds long, moves and has a tune. It is one idea, [the product's button made many](../../../docs/kinetic.md#one-thing-made-many), with one [flash](../../../docs/flashes.md) in it, and it is [as full of movement](../../../docs/level.md#overload-the-eye) as yours has to be. Learn how one thing comes out of another in it, then replace all of it: `npm run check` fails a film that still
+has its picture, colours or words. A new film is as long as its proof, and gets more bars in `timing.ts` when the proof holds.
 
 Then send the owner **one** message: what you read about the product, the four things only they can answer (what it must
 say, two to four films they love, what music they would play under it, deadline and format), and the defaults you will use for the rest. Keep working on what does
@@ -82,7 +82,7 @@ confirmed, and six to ten specific things to show. If the brand is only a name a
 Watch two to four films the owner loves: they set the level and are never the source.
 *Gate: a fresh agent gets only the right-hand column of the table, and says what the product does.*
 
-**2. Look, play, then chains.** Before any idea, [taste](../../../docs/taste.md): write down the film that everybody would make and leave it, then the first three steps. Look at three kinds of pictures and take the one you would hang on a wall, lay its shape in one place, and take the colours out of it. The look is found and never invented, and this is where every film that looked good at first sight began.
+**2. Look, play, then chains.** Before any idea, [taste](../../../docs/taste.md): write down the film that everybody would make and leave it, then the first three steps. Look at the product's own control until you know its smallest whole piece, look at three kinds of pictures of what somebody has with it, and ask of every word in the film what else it means. The look is found and never invented, and this is where every film that looked good at first sight began.
 Then [play](#play-first), with those pictures. Then write ten chains that carry the table, one line each: "A becomes B becomes C, becomes the mark", with one link that is the product's own screen and one that is quiet: the moment somebody
 feels something. Write three out.
 *Gate: a fresh agent can repeat the chain, say why each link follows, and say what the product does. A chain that is only about its own changes is thrown out, however good they are.*
@@ -136,14 +136,14 @@ and list those choices at the end. Spending money and publishing still need a ye
    Every section sells this product and no other.
 2. **Start inside something happening, never let them wait, and end on the brand, inside [the largest moment of the film](../../../docs/level.md#go-out-on-the-climax).** [The level](../../../docs/level.md#second-by-second) says what has happened by when.
 3. **Every boundary is designed.** One thing visibly becomes, opens, hides or carries the next. No bare cuts, no crossfades,
-   and nothing pops. [A burst](../../../docs/plates.md#a-burst) round a shape that does not move is the one exception. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
+   and nothing pops. There are two exceptions: [a flash](../../../docs/flashes.md), and [a burst](../../../docs/plates.md#a-burst) round a shape that does not move. [Chains](../../../docs/chains.md#ways-one-thing-becomes-another) has the ways.
 4. **Real things.** Photographs, the product's real screen [rebuilt in code](../../../docs/ui.md) so that it can move, or renders with a real texture that somebody can name. Never a screenshot. 3D is a short accent, never the subject. Never a
-   plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site. (A face that was drawn before photography may be part of a [plate](../../../docs/plates.md).)
+   plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site. (A face that was drawn before photography may be in a [flash](../../../docs/flashes.md).)
 5. **The frame holds and the parts move.** A camera move is a rare accent that goes somewhere and lands: never in and back out, no slow push, pull or drift. Fast moves are blurred. No kind of change more than twice in a film,
    unless it is the film's one rule.
 6. **[Overload the eye](../../../docs/level.md#overload-the-eye).** Five things move at once, against each other, each on its own clock, and no layout stands longer than two seconds. One hush in the film, right before its largest change. Nothing shakes, jitters or wobbles to fill the time, everything that moves has a cause you can see, and every thing is drawn whole
    ([finesse](../../../docs/level.md#finesse)). Before you show a cut, lay one frame of each shot side by side and go through [taste](../../../docs/level.md#taste).
-7. **The look belongs to the product.** `brief.md` names it: [plates](../../../docs/plates.md) unless the product asks for [tech](../../../docs/tech.md) or colour. It is [art or flat motion, never a texture](../../../docs/level.md#art-or-flat-never-a-texture): nothing knitted, woven, wooden or stone from the first frame to the last. In all three, many places,
+7. **The look belongs to the product.** `brief.md` names it: [kinetic](../../../docs/kinetic.md), unless the real screen is the best thing there is, and then [tech](../../../docs/tech.md). Old pictures come in as [flashes](../../../docs/flashes.md), half a second on a word that means it, and never as the film. It is [art or flat motion, never a texture](../../../docs/level.md#art-or-flat-never-a-texture): nothing knitted, woven, wooden or stone from the first frame to the last. In both, many places,
    and one rule that holds them together from the first frame to the mark. **No plain rectangles and no plain lines as a layout:** a picture fills the frame, or one real thing does ([taste in the level](../../../docs/level.md#taste)).
 
 **The words**

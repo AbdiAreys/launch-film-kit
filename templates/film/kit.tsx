@@ -1,85 +1,117 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {grid, lerp, pulse, ramp} from '../../src/engine/motion';
+import {AbsoluteFill, interpolateColors} from 'remotion';
+import {clock, lerp, ramp, wave} from '../../src/engine/motion';
 import type {TypeStyle} from '../../src/engine/type';
-import {C, H, SAY, SAY_TRACK, W, photo} from './theme';
+import {C, H, SAY, SAY_TRACK, W} from './theme';
 import {G, T} from './timing';
 
-// The things of this film. All of them take `t`, the frame of the film, because they live longer than one shot. The pictures, the balloon and the sky are stand-ins, made the way
-// docs/taste.md says. Make yours the same way, from what your product does, and nothing here is left.
+// The things of this film: the product's one round button, as many times as there are jobs. All of them take `t`, the frame of the film, because they live longer than one shot.
+// The jobs, the places and the words are stand-ins. Make yours from the one part of your product that acts, the way docs/kinetic.md says, and nothing here is left.
 
 /** Gets going, flies, and stops dead: for everything that has to land on a beat. */
 export const strike = (x: number) => x ** 1.9 * (1.9 - 0.9 * x);
 /** Leaves fast and settles in its place. */
 export const land = (x: number) => 1 - (1 - x) ** 4;
 
-/** The words, small and of a medium weight. They are on a thing, and never beside one. */
-export const say = (size: number, o: Partial<TypeStyle> = {}): TypeStyle => ({family: SAY, size, weight: 500, tracking: SAY_TRACK, color: C.net, ...o});
+export const say = (size: number, o: Partial<TypeStyle> = {}): TypeStyle => ({family: SAY, size, weight: 500, tracking: SAY_TRACK, color: C.cloud, ...o});
 
-const X = W / 2;
-/** Where the shape stands: the middle of the balloon, and half its width. The same in all the pictures of the burst (npm run photos -- place). Once, when it is picked, it makes room. */
-const SHAPE = {y: H / 2, r: 515};
-const ROOM = {y: 450, r: 412};
-/** The balloon in the sky picture, in the picture's own pixels. It is the one picture that is larger than the frame, because it opens out. */
-const SKY = {x: 1126, y: 548, r: 462};
-const BURST = ['plate-barrels', 'plate-globe', 'plate-sky'];
+/** The button that somebody presses: where it is born, where it stands while they ask, and that is where the sun stands in the picture of the flash. */
+export const HOME = {x: W / 2, y: H / 2, r: 240};
+export const SUN = {x: 785, y: 330, r: 179};
+export const PRESS = T.ask.from + T.ask.events.press;
 
-const Whole: React.FC<{name: string; style: React.CSSProperties}> = ({name, style}) => {
-  const p = photo(name);
-  return p ? <Img src={staticFile(p.file)} style={{position: 'absolute', maxWidth: 'none', ...style}} /> : null;
+type Place = {x: number; y: number; r: number};
+const MANY = 41;
+const loop = (v: number, n: number) => ((v % n) + n) % n;
+const beats = (t: number, every: number, late = 0) => clock(t, G.beat, every, late);
+
+/** Lanes of large and small ones, each going its own way: `at` is where the lane is, `n` how many are in it, `every` its clock. A lane is as long as what is in it, so nobody is seen to jump back. */
+type Lane = {at: number; r: number; n: number; every: number};
+const lanes = (across: boolean, list: readonly Lane[]) => (t: number, i: number): Place => {
+  let k = 0;
+  while (i >= list[k].n) i -= list[k++].n;
+  const {at, r, n, every} = list[k];
+  const on = loop((i + 0.5 * beats(t, every)) * 2.3 * r, 2.3 * r * n) - 1.2 * r;
+  return across ? {x: on, y: at, r} : {x: at, y: on, r};
 };
-
-/** The picture that fills the frame, whichever it is now. */
-export const World: React.FC<{t: number; children?: React.ReactNode}> = ({t, children}) => {
-  const name = BURST[T.find.events.plate.filter((p) => grid(t) >= p).length - 1];
-  const open = 0.86 * ramp(t, T.ask.from, T.ask.from + 14, strike) + 0.14 * ramp(t, T.ask.from + 10, T.ask.from + T.ask.events.press, (x) => x); // most of the way at once, and the rest while somebody types
-  const k = lerp(SHAPE.r, ROOM.r, open) / SKY.r;
-  const p = photo(name);
-  return (
-    <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      {name === 'plate-sky' ? <Whole name={name} style={{left: X - SKY.x * k, top: lerp(SHAPE.y, ROOM.y, open) - SKY.y * k, width: (p?.width ?? 0) * k}} /> : <Whole name={name} style={{left: 0, top: 0, width: W}} />}
-      {children}
-    </AbsoluteFill>
-  );
+/** Rings round a point, one against the next. The last one is near us, and larger than the frame. */
+const rings = (at: {x: number; y: number}, list: readonly Lane[]) => (t: number, i: number): Place => {
+  let k = 0;
+  while (i >= list[k].n) i -= list[k++].n;
+  const a = ((i + 0.5 * beats(t, list[k].every)) / list[k].n) * 2 * Math.PI;
+  return {x: at.x + list[k].at * Math.cos(a), y: at.y + list[k].at * Math.sin(a), r: list[k].r};
 };
+const ROUND = [{at: 420, r: 94, n: 12, every: 1}, {at: 690, r: 104, n: 19, every: -0.5}, {at: 1080, r: 230, n: 10, every: 1}];
 
-/** Whoever comes when it is asked for: each from below the frame, each to a place that was waiting for it, on a beat of its own. */
-const COMPANY = [
-  {name: 'balloon-globe', x: 268, y: 440, w: 430},
-  {name: 'balloon-lyon', x: 1668, y: 318, w: 350},
-  {name: 'balloon-stripes', x: 1492, y: 862, w: 262},
-] as const;
-export const Company: React.FC<{t: number}> = ({t}) => (
-  <>
-    {COMPANY.map(({name, x, y, w}, i) => {
-      const at = T.done.from + T.done.events.up[i];
-      const p = photo(name);
-      const h = p?.width && p.height ? (w * p.height) / p.width : w;
-      const up = ramp(t, at - 1.8 * G.beat, at, strike);
-      // in the air nothing is quite still: all of them climb a little on every beat, and lean into it
-      const beats = pulse((t - at) / G.beat);
-      return up > 0 && <Whole key={name} name={name} style={{left: x - w / 2, top: lerp(H + 40, y - h / 2, up) - 12 * beats, width: w, transform: `rotate(${2.6 * Math.sin(beats * 0.8 + i * 2) * up}deg)`, transformOrigin: '50% 30%'}} />;
+/** The ways they stand. None holds longer than two seconds, and in each of them neighbours go against each other. The change runs out from (x, y): the nearest goes first. */
+const WAYS: {at: number; x: number; y: number; way: (t: number, i: number) => Place}[] = [
+  {at: 0, x: 0, y: 0, way: lanes(true, [{at: 70, r: 96, n: 10, every: 1}, {at: 390, r: 204, n: 6, every: -1}, {at: 684, r: 70, n: 18, every: 0.5}, {at: 936, r: 162, n: 7, every: -0.5}])},
+  {at: T.many.from + T.many.events.ring, ...HOME, way: rings(HOME, ROUND)},
+  {at: T.ask.from, ...HOME, way: lanes(true, [{at: 64, r: 60, n: 19, every: -0.5}, {at: 690, r: 138, n: 9, every: 1}, {at: 958, r: 104, n: 13, every: -0.5}])},
+  ...Array.from({length: Math.round((T.done.to - T.done.from) / G.bar)}, (_, n) => ({
+    at: T.done.from + n * G.bar + (n ? 0 : 5),
+    ...SUN,
+    way: n % 2
+      ? lanes(false, [{at: 130, r: 200, n: 5, every: 1}, {at: 466, r: 112, n: 8, every: -0.5}, {at: 790, r: 184, n: 5, every: -1}, {at: 1086, r: 90, n: 10, every: 0.5}, {at: 1404, r: 200, n: 5, every: 1}, {at: 1742, r: 112, n: 8, every: -0.5}])
+      : rings(SUN, [{at: 330, r: 82, n: 11, every: 1}, {at: 640, r: 150, n: 12, every: -1}, {at: 1130, r: 178, n: 18, every: 1}]),
+  })),
+  {at: T.end.from, ...HOME, way: rings(HOME, ROUND)},
+];
+const LEAD = 9; // a change starts before its beat, so that the crowd lands on it
+
+/** What they wear. The next coat runs out from the button with the ground. */
+const COATS = [
+  {at: 0, ...HOME, disc: C.cloud, mark: C.night},
+  {at: T.ask.from, ...HOME, disc: C.night, mark: C.sea},
+  {at: T.done.from, ...SUN, disc: C.cloud, mark: C.night},
+];
+
+/** All the jobs, on one drawing. Each arrow goes round by its own clock until the press reaches it. From then on it points up. */
+export const Jobs: React.FC<{t: number}> = ({t}) => (
+  <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+    {Array.from({length: MANY}, (_, i) => {
+      let p = WAYS[0].way(t, i);
+      for (const {at, x, y, way} of WAYS.slice(1)) {
+        const go = wave(t, at - LEAD, Math.hypot(p.x - x, p.y - y), {spread: 7, take: 15, e: strike});
+        if (go <= 0) continue;
+        const q = way(t, i);
+        p = {x: lerp(p.x, q.x, go), y: lerp(p.y, q.y, go), r: lerp(p.r, q.r, go)};
+      }
+      let {disc, mark} = COATS[0];
+      for (const c of COATS.slice(1)) {
+        const on = wave(t, c.at, Math.hypot(p.x - c.x, p.y - c.y), {spread: 11, take: 3});
+        if (on > 0) [disc, mark] = [interpolateColors(on, [0, 1], [disc, c.disc]), interpolateColors(on, [0, 1], [mark, c.mark])];
+      }
+      const done = wave(t, T.done.from, Math.hypot(p.x - SUN.x, p.y - SUN.y), {spread: 22, take: 12, e: land});
+      const turn = 90 * beats(t, i % 3 ? (i % 2 ? 1 : -2) : -1, (i % 4) / 4);
+      return (
+        <g key={i} transform={`translate(${p.x} ${p.y}) scale(${(p.r / 100) * (1 + 0.14 * Math.sin(Math.PI * done))})`}>
+          <circle r={100} fill={disc} />
+          <Arrow turn={lerp(turn, 360 * Math.round(turn / 360), done)} ink={mark} />
+        </g>
+      );
     })}
-  </>
-);
-
-/** The product's control, and the only new thing in the picture. It hangs in the balloon's own ropes, so it has a place there. `open` 0..1. */
-export const BAR = {w: 940, h: 128, y: 918};
-export const Control: React.FC<{open: number; press: number; children?: React.ReactNode}> = ({open, press, children}) =>
-  open > 0 ? (
-    <div style={{position: 'absolute', left: X - (BAR.w * open) / 2, top: BAR.y - BAR.h / 2, width: BAR.w * open, height: BAR.h, borderRadius: 22, background: C.cloud, overflow: 'hidden', boxShadow: '0 16px 26px rgba(29,25,33,0.45)'}}>
-      <div style={{position: 'absolute', left: (BAR.w * open) / 2 - BAR.w / 2, top: 0, width: BAR.w, height: BAR.h}}>
-        {children}
-        <div style={{position: 'absolute', right: 20, top: 20, width: 88, height: 88, borderRadius: 14, background: C.dusk, transform: `scale(${1 - 0.1 * press})`}}>
-          <svg viewBox="-44 -44 88 88" width={88} height={88}><path d="M0 19V-19M-16 -3L0 -19L16 -3" fill="none" stroke={C.net} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </div>
-      </div>
-    </div>
-  ) : null;
-
-export const Pointer: React.FC<{x: number; y: number; press?: number}> = ({x, y, press = 0}) => (
-  <svg width={66} height={78} viewBox="0 0 44 52" style={{position: 'absolute', left: x - 9, top: y - 6, transform: `scale(${1 - 0.14 * press})`, transformOrigin: '9px 6px', overflow: 'visible'}}>
-    <path d="M6 4 L6 36 L14 29 L19.5 41.5 L25.5 39 L20 27 L31 27 Z" fill={C.net} stroke={C.cloud} strokeWidth={5} strokeLinejoin="round" style={{paintOrder: 'stroke'}} />
   </svg>
 );
-export {BURST, X};
+
+const Arrow: React.FC<{turn?: number; ink: string}> = ({turn = 0, ink}) => (
+  <path transform={`rotate(${turn})`} d="M0 46V-46M-34 -12L0 -46L34 -12" fill="none" stroke={ink} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />
+);
+
+/** The one that is picked. */
+export const Button: React.FC<Place & {press?: number; turn?: number; bare?: boolean}> = ({x, y, r, press = 0, turn = 0, bare}) => (
+  <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+    <g transform={`translate(${x} ${y}) scale(${(r / 100) * (1 - 0.12 * press)})`}><circle r={100} fill={C.sun} />{!bare && <Arrow turn={turn} ink={C.night} />}</g>
+  </svg>
+);
+
+/** The ground runs out of the button, and is the next colour from then on. */
+const GROUNDS = [{at: T.ask.from, ...HOME, color: C.sea}, {at: T.done.from, ...SUN, color: C.sun}, {at: T.end.from, ...HOME, color: C.sea}];
+export const Ground: React.FC<{t: number; children?: React.ReactNode}> = ({t, children}) => (
+  <AbsoluteFill style={{background: C.night, overflow: 'hidden'}}>
+    <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+      {GROUNDS.map(({at, x, y, r, color}) => t > at - 1 && <circle key={at} cx={x} cy={y} r={r + 2000 * ramp(t, at - 1, at + 11, (u) => u ** 1.5)} fill={color} />)}
+    </svg>
+    {children}
+  </AbsoluteFill>
+);

@@ -22,11 +22,11 @@ There is no other one ([what it means](../../docs/standard.md#enterprise-level-a
 
 "calm" for a quiet film on purpose. Lively films are held to numbers for pace and colour (`npm run bar`, `docs/level.md`).
 
-**Look:** plates
+**Look:** kinetic
 
-"plates": old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control (`docs/plates.md`). Start here.
-"tech": black or white, one signal colour, the real screen filmed close (`docs/tech.md`), when that is the best thing you have. "colour": flat motion, one large real thing at a time on a strong, plain ground, the way Press is made: when the people who use the product
-make things worth seeing, or when the owner asks for it. Choose from the product. In all three the ground, the words and the screens are clean: a film is never made of a texture (`docs/level.md`, "Art or flat, never a texture").
+"kinetic": the product's one control and the things it works on, made many, on two or three plain grounds, and everything moves (`docs/kinetic.md`). Start here.
+"tech": black or white, one signal colour, the real screen filmed close (`docs/tech.md`), when that is the best thing you have. "colour" is kinetic on many strong grounds, the way Press is made.
+Old pictures come in as flashes, half a second each (`docs/flashes.md`). A whole film of them ("plates") is for a product that is about such pictures, or for an owner who asks: say which. The ground, the words and the screens are clean: a film is never made of a texture (`docs/level.md`, "Art or flat, never a texture").
 
 **Brand colours:** none given
 
@@ -71,12 +71,19 @@ Then every line of words in the film, and what the picture does while it is ther
 `docs/taste.md`. One line each, filled in while you look and before you draw. Nothing here is made up.
 
 1. **The film nine agents of ten would make for this, which I leave:**
-2. **Three kinds of pictures I looked at, and the one I would hang on a wall:**
+2. **The smallest whole piece of the product's control, and three kinds of pictures I looked at:**
 3. **Why it would not be true with a rival's name on it:**
-4. **The shape they share, where it stands, and the jobs it does:**
-5. **Two or three colours, the picture each was read off, and what the one that acts means:**
+4. **The shape that stays, where it stands, and the jobs it does:**
+5. **Two or three colours, where each comes from (the brand, or a picture), and what the one that acts means:**
 6. **What is loud, and what is quiet for it:**
 7. **What somebody feels at the end, and what on screen causes it:**
+
+## Words that mean something else too
+
+Go through the lines of the film. Which word has another meaning that a painter once painted (`docs/flashes.md`)? One or two, half a second each, and written into `flashes` in `timing.ts`. None is an answer too: then leave the table empty and take the flash out.
+
+| The word on screen | What it means in the film, and what else it is | The picture: what, by whom, when | Which thing in it stands on which thing of the product's | Seconds |
+| --- | --- | --- | --- | --- |
 
 ## What the film shows
 
@@ -100,7 +107,7 @@ change (`docs/chains.md`). One link is the product's own screen, and one is quie
 
 ## What moves at once
 
-Before any shot is drawn (`docs/level.md`, "Overload the eye"). One row for every two seconds of the film. Five things or more in each, separated by commas, every one with its own way to go. The layout is never the same twice in a row. The hush is the one row that may say "hush".
+Before any shot is drawn (`docs/level.md`, "Overload the eye"). One row for every two seconds of the film. Five things or more in each, separated by commas, every one with its own way to go. The layout is never the same twice in a row. The hush is the one row that may say "hush". One thing leads in each row, and the rest goes on round it. Say how full it is from 0 to 10: it swings, and it is highest near the end.
 
-| Seconds | What moves, and which way | How the frame is laid out |
-| --- | --- | --- |
+| Seconds | What moves, and which way | How the frame is laid out | What leads | How full |
+| --- | --- | --- | --- | --- |

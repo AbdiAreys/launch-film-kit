@@ -39,6 +39,8 @@ guitar string; the pick that plays it is the play button again. Learn how it is 
 | **Turn over** | The back of A is B. The change is hidden in the four frames when it is edge-on | Cheap |
 | **Too close** | A comes at the lens until only its surface is there. Fall away from the surface and it is on B | Two shots, one material |
 | **The place changes** | The subject stands still, the camera circles, and behind it day is night or summer is winter | One long shot |
+| **It changes shape** | The button, the card or the chart pulls its outline out, in 8 to 15 frames, until it is the frame, the panel or the word the next section happens in. What was in it leaves first, what comes is there when it stands. The good films about software do this three times or more in 25 seconds | Cheap |
+| **The same thing, elsewhere** | One small mark stays dead in the middle for three to six seconds, and round it the whole world is another one on every bar | Cheap, once in a film |
 | **A front** | A new material eats across the old one along a ragged edge that follows the old one's cracks | A shader |
 
 Every boundary in the film gets one of these or a move of its own. In `timing.ts` the join is

@@ -34,6 +34,14 @@ test('bar: the film its owner liked best meets the numbers of the plates look, a
   assert.deepEqual(lively({...moons, colour: 0.04}, 'plates').filter((r) => r.verdict === 'short').map((r) => r.key), ['colour']);
 });
 
+test('bar: the kinetic look, where a new film starts, lets Press and Moons through and asks for the same movement', () => {
+  const moons = {hook: 19.5, motion: 20.6, at_once: 0.64, ways: 4.7, longest_wait: 0, still_share: 0.045, ground_changes_30s: 13.4, colour: 0.22, light_range: 0.43};
+  for (const film of [good, moons]) assert.deepEqual(lively(film, 'kinetic').filter((r) => r.verdict === 'short'), []);
+  const grounds = {...good, ground_changes_30s: 5, colour: 0.12, light_range: 0.3};
+  assert.deepEqual(lively(grounds, 'kinetic').filter((r) => r.verdict === 'short'), [], 'two or three grounds are enough');
+  assert.equal(lively(grounds, 'colour').filter((r) => r.verdict === 'short').length, 3);
+});
+
 test('bar: good pictures that wait are short of movement, in every look', () => {
   // the third cut of a cold film, of which the owner said: "the film lacks visual complexity, not enough movement"
   const waits = {hook: 12, motion: 8.6, at_once: 0.31, ways: 3.3, longest_wait: 2, still_share: 0.156, ground_changes_30s: 12, colour: 0.4, light_range: 0.5};

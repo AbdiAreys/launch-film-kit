@@ -1,33 +1,28 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {lerp, ramp} from '../../../src/engine/motion';
 import {Shutter} from '../../../src/engine/Shutter';
 import {Unit} from '../../../src/engine/type';
-import {BAR, Company, Control, Pointer, World, X, say, strike} from '../kit';
+import {Ground, Jobs, SUN, say, strike} from '../kit';
+import {ramp} from '../../../src/engine/motion';
+import {C} from '../theme';
 import {T} from '../timing';
 import {ASK} from './Ask';
 
-// The press is answered at once: the control folds away, and what was asked for comes up out of the ground of the frame, one on every beat, each to its own place. The two pictures of the
-// burst are in it, so what was a list of pictures turns out to be the answer.
-const LENGTH = T.done.to - T.done.from;
-
+// The button is the ground now, and the press goes through all of them: every arrow it reaches stops turning and points up. Then they stand in columns, so near that they run over the edges.
 export const Done: React.FC = () => (
-  <Shutter when={[[0, T.done.events.up[2] + 1]]} samples={14}>
+  <Shutter when={[[0, T.done.to - T.done.from]]} samples={12}>
     <Scene />
   </Shutter>
 );
 
 const Scene: React.FC = () => {
   const f = useCurrentFrame();
-  const away = ramp(f, 1, 11, strike);
-  const off = ramp(f, 2, Math.min(24, LENGTH), strike);
+  const t = T.done.from + f;
+  const off = ramp(f, -3, 8, strike);
   return (
-    <World t={T.done.from + f}>
-      <Company t={T.done.from + f} />
-      <Control open={1 - away} press={0}>
-        <Unit x={46} y={BAR.h / 2 + 17} style={say(50)} a={{y: 0, opacity: 1, blur: 0}}>{ASK}</Unit>
-      </Control>
-      <Pointer x={lerp(X + BAR.w / 2 - 60, 1990, off)} y={lerp(BAR.y + 6, 1010, off)} />
-    </World>
+    <Ground t={t}>
+      <Jobs t={t} />
+      {off < 1 && <Unit x={SUN.x + SUN.r + 44 + 1100 * off} y={SUN.y + 40} style={say(116, {color: C.night})} a={{y: 0, opacity: 1, blur: 0}}>{ASK}</Unit>}
+    </Ground>
   );
 };

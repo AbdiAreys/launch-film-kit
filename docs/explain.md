@@ -77,7 +77,7 @@ drawing change with it. The interface moves because somebody uses it.
 
 ## 5. Movement that does not break it
 
-- **Nothing is swapped from one frame to the next.** Our example has no hard cut in 2,304 frames. The film that failed has 31. Fast pictures are fine: they turn over, uncover each other or change when they are edge-on. The one exception is [a burst](plates.md#a-burst) round a shape that does not move.
+- **Nothing is swapped from one frame to the next.** Our example has no hard cut in 2,304 frames. The film that failed has 31. Fast pictures are fine: they turn over, uncover each other or change when they are edge-on. The exceptions are [a flash](flashes.md) and [a burst](plates.md#a-burst) round a shape that does not move.
 - **Most of the frame takes part.** In the example 28% of the picture is moving at any moment, in the other film 11%: a dot was moving, and the rest waited.
 - **Words are uncovered, pushed, filled or stretched by the thing.** They do not fly in by themselves.
 - **After every change, [a short rest](chains.md#ways-one-thing-becomes-another)** in which the thing still turns. Then the next.

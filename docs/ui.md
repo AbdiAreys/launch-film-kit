@@ -56,7 +56,9 @@ What no good film changed: names, sums, order, and the state something is in.
 
 | | Frames at 30 a second |
 | --- | --- |
-| Rows arrive | 8 to 10 each, one 1.5 to 2 after the other |
+| Rows arrive | 8 to 10 each, and the gaps between them shrink: 4, 3, 2, 1, 1. Equal gaps are a metronome |
+| A screen builds itself | In 3 to 5 steps where it stands, 18 to 33 altogether: its outline, its large parts, its words, the one thing that is alive |
+| A value changes | Only the figures that change roll or scramble, 4 to 8. The rest of the line does not stir |
 | A press | Down 2, back 6. What it causes begins one frame after it is down |
 | A number runs to its value | About 8, its last digit last |
 | Rows change places | 12 to 14, together |

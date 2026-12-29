@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, flashFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {looked, lookedFindings, lookedFor} from '../tools/cli/looked.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
@@ -93,7 +93,7 @@ test('the product is drawn in code, not shown as a capture', () => {
 });
 
 test('the starter film may not be left in a finished one', () => {
-  const starter = Object.fromEntries(['theme.ts', 'kit.tsx', 'shots/Ask.tsx', 'shots/End.tsx'].map((p) => [p, fs.readFileSync(path.join(ROOT, 'templates', 'film', p), 'utf8')]));
+  const starter = Object.fromEntries(['theme.ts', 'timing.ts', 'shots/Ask.tsx', 'shots/End.tsx'].map((p) => [p, fs.readFileSync(path.join(ROOT, 'templates', 'film', p), 'utf8')]));
   const found = starterFindings(starter);
   for (const p of Object.keys(starter)) assert.ok(found.some((x) => x.level === 'error' && x.msg.startsWith(p)), `${p} is found`);
   assert.deepEqual(starterFindings({'a.tsx': `<Line words={['Say', 'less.']} />`}), []);
@@ -314,6 +314,7 @@ test('imitated materials: flags imports and calls of material and weather effect
 });
 
 test('imitated materials: allowed print treatments, Print, comments and other packages pass', () => {
+  assert.deepEqual(effectFindings({'a.tsx': `import {clock, wave} from '../../src/engine/motion';\nwave(t, 0, 10, {spread: 7});`}), [], 'the crowd of the engine is no water');
   const ok = `// paper and filmBurn in a comment are not imports
   import {Print} from '../../src/engine/print';
   import {halftone} from '@remotion/effects/halftone';
@@ -347,6 +348,36 @@ test('colours: a theme is held against its own pictures, the brand, and the film
   assert.match(inkFindings({theme: "a: '#FF5A1F'", inks, others: {press: "x: '#FF5A1F'"}}).map((f) => f.msg).join(' '), /is a colour of films\/press/);
 });
 
+test('colours: cream, black and one warm accent is what everybody has', () => {
+  const inks = {a: ['#F6EFE2', '#E8622C', '#101010', '#2C6CF0']};
+  const said = (theme, brief) => inkFindings({theme, inks, brief}).map((x) => x.msg).join(' ');
+  assert.match(said("a: '#F6EFE2', b: '#111111', c: '#E8622C'"), /cream, black or one warm accent \(#E8622C\)/);
+  assert.match(said("a: '#FFFFFF', b: '#000000', c: '#E8622C'"), /cream, black or one warm accent/);
+  assert.equal(said("a: '#F6EFE2', b: '#111111', c: '#E8622C'", '**Brand colours:** #E8622C\n'), '', 'unless it is the brand');
+  assert.equal(said("a: '#F6EFE2', b: '#111111', c: '#E8622C', d: '#2C6CF0'"), '', 'a real colour beside them');
+  assert.equal(said("a: '#F6EFE2', b: '#111111', c: '#2C6CF0'"), '');
+});
+
+test('explain: a picture that is only there is a label', () => {
+  const brief = (done) => `## What it does, and who asks\n\n1. **Who:** a small team\n2. **They ask:** ship it today\n3. **What it does:** merges the branches\n4. **Afterwards:** one release\n\n| The line | What does it on screen | Seconds |\n| --- | --- | --- |\n| Ship it | The branches close into one | 1 |\n| Today | ${done} | 2 |\n| Done | The light goes green and runs down the line | 3 |\n`;
+  for (const x of ['The logo appears', 'A screenshot is shown', 'the product name fades in.', 'Our dashboard is on screen']) assert.match(explainFindings(brief(x))[0]?.msg ?? '', /only there/, x);
+  for (const x of ['The logo opens and the branches run out of it', 'A row appears and pushes the others down', 'Three cans in turn arrive as line drawings']) assert.deepEqual(explainFindings(brief(x)), [], x);
+});
+
+test('flash: an old picture is there for half a second, on a word that means it, and nowhere else', () => {
+  const table = '## Words that mean something else too\n\n| The word | What else it is | The picture | Which thing | Seconds |\n| --- | --- | --- | --- | --- |\n| "reach" | the target, and Icarus on his way up | Icarus, by Joos de Momper, 1635 | the sun is the button | 6 |\n';
+  const credits = {icarus: {year: '1635'}, ship: {year: 1880}, poster: {year: 2019}};
+  const flashes = [{from: 100, to: 115, word: 'reach', photo: 'icarus'}];
+  const run = (o = {}) => flashFindings({brief: `**Look:** kinetic\n\n${table}`, flashes, credits, sources: {'shots/A.tsx': "const A = 'Reach for it'; photo('icarus')", 'timing.ts': "word: 'reach'"}, ...o}).map((x) => x.msg);
+  assert.deepEqual(run(), []);
+  assert.match(run({brief: '**Look:** kinetic\n'})[0], /does not say what else "reach" means/);
+  assert.match(run({sources: {'timing.ts': "word: 'reach'"}})[0], /nowhere in the film/);
+  assert.match(run({credits: {}})[0], /credits\.json/);
+  const wall = {'shots/A.tsx': "'Reach'; photo('icarus'); photo('ship'); photo('poster')"};
+  assert.match(run({sources: wall})[0], /The old picture "ship" is part of the film and not a flash/);
+  assert.deepEqual(run({sources: wall, brief: `**Look:** plates, the product is an archive\n\n${table}`}), []);
+});
+
 test('looked: what was opened since the film began is counted, and nothing else', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'looked-'));
   try {
@@ -367,15 +398,21 @@ test('looked: what was opened since the film began is counted, and nothing else'
 });
 
 test('check: what moves at once is planned, five things to a row, and no layout stands', () => {
-  const plan = (rows) => `## What moves at once\n\n| Seconds | What moves, and which way | How the frame is laid out |\n| --- | --- | --- |\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n\n## Rules\n`;
+  const plan = (rows) => `## What moves at once\n\n| Seconds | What moves, and which way | How the frame is laid out | What leads | How full |\n| --- | --- | --- | --- | --- |\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n\n## Rules\n`;
   const five = 'the wheel turns, the wall runs left, a hand falls, the letters roll, a sheet passes the lens';
-  const good = [['0-2', five, 'one hand fills it'], ['2-4', five, 'a wall of forty'], ['4-6', 'hush', 'one finger'], ['6-8', five, 'a strip across']];
+  const good = [['0-2', five, 'one hand fills it', 'the hand', '6'], ['2-4', five, 'a wall of forty', 'the wall', '8'], ['4-6', 'hush', 'one finger', 'the finger', '1'], ['6-8', five, 'a strip across', 'the strip', '9']];
   assert.deepEqual(movesFindings(plan(good), 8), []);
   assert.deepEqual(movesFindings(plan(good).replaceAll('\n', '\r\n'), 8), []);
   assert.match(movesFindings(plan(good), 30)[0].msg, /4 rows, and this film needs 10/);
-  assert.match(movesFindings(plan([...good, ['8-10', 'the hand, the wall', 'a row']]), 8)[0].msg, /1 of 5 rows .* fewer than five things \(8-10\)/);
-  assert.match(movesFindings(plan([...good, ['8-10', five, 'A strip across']]), 8)[0].msg, /keeps its layout .*\(8-10\)/);
-  assert.match(movesFindings(plan([...good, ['8-10', 'a second hush', 'dark']]), 8)[0].msg, /2 rows with a hush/);
+  assert.match(movesFindings(plan([...good, ['8-10', 'the hand, the wall', 'a row', 'the hand', '10']]), 8)[0].msg, /1 of 5 rows .* fewer than five things \(8-10\)/);
+  assert.match(movesFindings(plan([...good, ['8-10', five, 'A strip across', 'the strip', '10']]), 8)[0].msg, /keeps its layout .*\(8-10\)/);
+  assert.match(movesFindings(plan([...good, ['8-10', 'a second hush', 'dark', 'a dot', '10']]), 8)[0].msg, /2 rows with a hush/);
+  const fuller = (...n) => movesFindings(plan(n.map((x, i) => [`${i}`, five, `layout ${i}`, 'the hand', x])), 8).map((x) => x.msg);
+  assert.deepEqual(fuller(3, 7, 2, 6, 9), []);
+  assert.match(fuller(6, 7, 8, 9)[0], /as full at one end/);
+  assert.match(fuller(3, 9, 2, 6, 5, 4)[0], /fullest before its last third/);
+  assert.match(fuller(3, 6, 6, 6, 9)[0], /three rows in a row/);
+  assert.match(fuller(3, '', 6, 9)[0], /1 of 4 rows .* do not say what leads/);
   assert.deepEqual(levels(movesFindings('')), ['error']);
   assert.deepEqual(levels(movesFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'))), ['error'], 'the template has planned nothing yet');
   assert.deepEqual(movesFindings('**Energy:** calm'), [], 'a quiet film on purpose');

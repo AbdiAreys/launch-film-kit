@@ -1,6 +1,6 @@
 # Where taste comes from: find it, never invent it
 
-The films made with this kit that looked good on the first try had one thing in common, and it was not a style. **Almost nothing in them was made up.** The colours, the shape and the layout were read off pictures that somebody better had made long ago, so only a few things were left to decide.
+The films made with this kit that looked good on the first try had one thing in common, and it was not a style. **Almost nothing in them was made up.** The colours, the shape and the layout were read off something that was already good, a product's own control or a picture by somebody better, so only a few things were left to decide.
 The films that looked cheap were the other way round: a theme thought of in words, colours typed in as hex, a layout made from boxes, and then forty seconds of it.
 
 So taste is a way of working here, and anybody can repeat it. First leave the average behind, then five steps, in this order, each with something to look at at the end. Do them after [the four plain lines](explain.md#1-four-plain-lines-before-any-idea) and before you write a chain, a layout or a list of shots.
@@ -15,6 +15,7 @@ These give the average away. Two of them in one frame, and nobody made it:
 
 - A headline in the middle with a smaller line under it. Every place centred, every thing the same size.
 - Near-black with a glow, a grid, dust or glass.
+- The other default, which looks like taste and is on every second page now: a cream ground, black, one warm orange or red, an italic serif for the clever word, small spaced capitals in a typewriter face, pills. `npm run check` stops those colours unless they are the brand's.
 - Everything fades up a little, one after the other, on one curve.
 - A window with three grey lines, a chart without numbers, a name nobody has.
 - Things that float: nothing touches anything, nothing has weight.
@@ -26,15 +27,20 @@ These give the average away. Two of them in one frame, and nobody made it:
 
 ## 1. Look before you think
 
+Three things to look at, in this order. Each of them is there before you have an idea.
+
+1. **The product.** Open the real one (`npm run capture -- look <url> --film acme`) and go close to the one part that acts, as if it lay on a table. What is its smallest whole piece, the thing you could have forty of? [That piece is most of the film](kinetic.md#one-thing-made-many).
+2. **What somebody has with it.** The poster, the map, the song, the clean desk at five o'clock. Photographs of those, large and real.
+3. **The words.** Go through every line the film will say and ask what else each word has meant to people. Reaching for the top is also Icarus. One of them, at most two, gets [half a second of an old picture](flashes.md).
+
 ```sh
-npm run photos -- art signals "railway signal diagram"     # the instrument that once did the product's job (docs/plates.md has more to ask for)
-npm run photos -- kinds "railway signals"                  # whole drawers of one kind, sorted by hand. Then: kind signals "<one of them>"
-npm run photos -- sheet signals                            # open the picture this makes, and look
+npm run photos -- search posters "printed poster drying rack"   # what somebody has: photographs
+npm run photos -- art icarus "fall of icarus painting"          # what a word means as well: five museums
+npm run photos -- sheet icarus                                  # open the picture this makes, and look
 ```
 
-Search for **three different kinds** of picture, not one. Open every sheet. Take the kind that you would hang on a wall, not the one that fits the argument best, and `get` five to nine from it. If nothing on the sheets stops you, the search was wrong and not the method: ask for another instrument.
+Search for **three different kinds** of picture, not one. Open every sheet. Take what you would hang on a wall, not what fits the argument best. If nothing on the sheets stops you, the search was wrong and not the method: ask for another thing.
 **Something people want to look at.** Invention, craft, light, distance, play, wealth, a thing that opens. Never the inside of a body, an illness, a wound or a dead animal, however well it is engraved and however well it fits the word: for a translator that listens, an ear trumpet and not an ear cut open. The search leaves out what it can tell by its title.
-For a film in the colour look, look at photographs of what the product's users make in the same way (`search`).
 
 **Where to look.** The strongest pictures in the films we studied came from inside the business: the smallest real part of the product, made huge; its mark, with one limb of it doing the product's job; the thing its customer has in their hands, or what did the job before it. The weakest came from a general idea of the subject: a chrome robot for AI, padlocks for safety, a galaxy for scale.
 
@@ -44,7 +50,7 @@ For a film in the colour look, look at photographs of what the product's users m
 
 ## 2. One shape, one place, one size
 
-The pictures already share a shape: a disc, an arm, a balloon, an arch. Find it, and lay every picture so that it stands in the same place at the same size.
+The product has a shape: the disc of a send button, the arm of a slider, the notch in a tab. Find it. It keeps its place and its size while everything round it changes, and every picture is laid so that the same shape in it (the sun, the wheel, the globe) stands exactly there.
 
 ```sh
 npm run photos -- look lamp                                          # a grid over the picture: read the centre and the radius off it
@@ -73,18 +79,18 @@ Two or three for the whole film. One light, one dark, and one that acts, usually
 
 ## 4. One frame you would print
 
-One still, at full size, before anything moves: one picture fills it. The shape is in its place. The product's one control sits on it, half to two thirds of the frame wide, on something in the picture that could carry it. Six words or fewer, medium weight, 40 to 60 px. Then take away everything that nobody would miss.
+One still, at full size, before anything moves: the frame is full, and one thing in it is the largest by far. The shape is in its place, and it is the product's control or the thing it has just made. Six words or fewer, medium weight, 40 to 60 px. Then take away everything that nobody would miss.
 
 - **One thing is loud, and the rest is quiet.** This is about colour, size and framing, and never about movement: there [everything goes](level.md#overload-the-eye). One colour, or one shape, or one framing is held still and plain, so that something else can run hot. Frames look cheap because five things ask for attention, and hardly ever because there was too little. Calm in everything is dull, and heat in everything is a mess.
 - **Something heavy, and something that answers it.** A large quiet mass, and across from it one small thing that is sharper or brighter. [Where things stand](balance.md) has the rules, with their numbers: read it now, it is short.
 - **Words are small, or they are the picture.** On a thing, small, as if they belonged to it. Alone, as large as the frame lets them be. The size between the two is for captions, and that is what it looks like.
 - **Make two, and choose.** Asked "is this good?", every model says yes. Asked "which of these two would you keep, and what does the other one lack?", it sees. So never judge one frame alone: two versions side by side, one goes, and you say in a sentence what it lacked.
 
-*Look at:* your frame beside [Moons](media/moons.jpg), at the same size. If yours is the one that looks like a page of an app, go back to step 1. Do not add anything to rescue it.
+*Look at:* your frame beside [Moons](media/moons.jpg), at the same size. If yours is the one that looks like a page of an app, or like a pattern of equal pieces, go back to step 1. Do not add anything to rescue it.
 
 ## 5. Eight seconds from that frame
 
-Start on it, and let [every thing be made out of the last one](chains.md#ways-one-thing-becomes-another): asked, done, had. `npm run new` gives you a film of ten seconds that is built exactly this way, to see how one thing comes out of another. It has one crowd in it, and yours needs more.
+Start on it, and let [every thing be made out of the last one](chains.md#ways-one-thing-becomes-another): asked, done, had. `npm run new` gives you a film of ten seconds that is built exactly this way, to see how one thing comes out of another. It is one idea from its first frame to its last, and it meets the numbers that yours is held to.
 
 - **Fill it with movement before you polish anything.** Five things at once, against each other, a new layout every two seconds: [overload the eye](level.md#overload-the-eye). Write the table "What moves at once" in `brief.md` first, then draw. A proof that is short of it is not graded.
 - **Both ends of size, close together.** Within five seconds something is so near that it runs over the edges, and something is small and alone in a lot of room. A film that keeps one distance is a slide show, however well it moves.

@@ -8,11 +8,12 @@ export const NAME = __NAME_JSON__;
 export const W = 1920;
 export const H = 1080;
 
-/** Three colours, and all of them were read off the pictures (npm run photos -- inks __ID__). There is no fourth: what else is colourful in a frame is in a picture. */
+/** Read off the picture of the flash (npm run photos -- inks __ID__), so the film and the picture are one world. The one that acts is on what is pressed, and then on everything it did. */
 export const C = {
-  cloud: '#F5E8D3', // the light edge of the clouds: the control, and the name
-  net: '#1D1921', // the net of the balloon: what is written on the control
-  dusk: '#E58E5A', // the light under the clouds: what acts, and nothing else
+  night: '#000000',
+  sea: '#1B6F7A', // the blue cloth in the painting: where somebody asks
+  cloud: '#F6E3C0', // its clouds: what waits
+  sun: '#F2A81D', // the light behind her: what acts
 };
 
 // These two are placeholders. Choose __NAME__'s own with the skill set-film-type: npm run fonts -- use __ID__ voice=<font>.

@@ -3,11 +3,11 @@
  "bed": {"lufs": -16},
  "cues": [
   {"on": "ask.press", "play": "press", "level": -12, "class": "hero", "room": -16},
-  {"on": "done.up.*", "play": "rise", "level": [-15, -13], "pan": [-0.5, 0.5], "class": "hero", "room": -12},
+  {"on": "done.rise", "play": "rise", "level": -14, "class": "hero", "room": -12},
   {"on": "end.name", "play": "landing", "level": -8, "class": "hero", "room": -12}
  ],
  "silent": {
-  "find.plate.*": "a picture that changes has no sound of its own: the kick is on the same beat",
+  "many.ring": "the kick is on the same beat",
   "ask.pick": "the music carries it",
   "ask.type": "typing is quiet",
   "end.line": "the name is still ringing"

@@ -1,12 +1,14 @@
-# Plates: the look a new film starts from
+# Plates: a whole film of old pictures
 
-Old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control, and moved the way [Press](../films/press/README.md) moves. `**Look:** plates` in `brief.md` chooses it, and `npm run new` writes it there.
+**This is the exception.** A film about a product stands on the product ([kinetic](kinetic.md)), and an old picture in it is [half a second long](flashes.md). The owner of the example below, about using this look for a product: "impractical if the entire film is around it". It worked for Moons because Moons is about this kit. Choose it only when old pictures are what the product is about (an archive, a museum, a tool for scans, prints or maps), or when the owner asks for it, and write which of the two it is after `**Look:** plates`.
+
+Old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control, and moved the way [Press](../films/press/README.md) moves. `**Look:** plates` in `brief.md` chooses it.
 
 **Open two pictures before you design anything:** [Moons](media/moons.jpg), the example for the design ([frame by frame](../films/moons/README.md)), and [Press](media/press.jpg), the example for the movement. The owner of our films
 liked the direction of the first "much more" than nearly every other film we made for them, and the second is what they want the kit to make again and again.
 
-It is for software, and software has nothing to photograph. A plate is a picture of something, that somebody engraved, printed or painted long ago. Its line and its ink are real, so nothing has to be imitated, and it looks
-neither like stock nor generated. [Where taste comes from](taste.md) has the five steps that lead to a film in this look; this page says what it is. When the people who use the product make things worth seeing, `colour` can show those: flat motion with real things on it, the way Press is made ([worlds](worlds.md)). When no plate seems to do what the product does, ask for another instrument before you choose another look. When the real screen is the best thing you have, choose [`tech`](tech.md).
+A plate is a picture of something, that somebody engraved, printed or painted long ago. Its line and its ink are real, so nothing has to be imitated, and it looks
+neither like stock nor generated. [Where taste comes from](taste.md) has the five steps that lead to a film in this look; this page says what it is.
 
 ## What stays, and what has to be yours
 
@@ -92,7 +94,7 @@ The plates are still pictures. Everything that makes them a film is here, and Pr
 
 ### A burst
 
-Four to eight plates, four to nine frames each, changed in place on the beat. It is the one time a film may swap its picture from one frame to the next, and it holds only when all four are true: the plates are of one kind, the shape does not move by a pixel, something goes on moving through all of
+Four to eight plates, four to nine frames each, changed in place on the beat. Beside [a flash](flashes.md) it is the one time a film may swap its picture from one frame to the next, and it holds only when all four are true: the plates are of one kind, the shape does not move by a pixel, something goes on moving through all of
 them (one slow turn, a cursor), and the last one stays and does something for two seconds or more. Twice in a film at most. It has [no effect laid on it](craft-sound.md#what-gets-a-sound): the music carries it, or [its changes are the drums](craft-sound.md#the-picture-plays-the-drums). [Declare](08-review-loop.md#a-jump-that-is-meant) it in `timing.ts`.
 
 ### Longer than fifteen seconds

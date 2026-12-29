@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, flashFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {loadPieces, pieceFindings} from './pieces.mjs';
 import {crowdFindings, pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
@@ -125,6 +125,7 @@ const photoCredits = fs.existsSync(creditsFile) ? readJson(creditsFile).photos :
 const cutouts = new Set(Object.entries(assets.photos).filter(([, p]) => /\.(?:webp|png)$/i.test(p.file) && seeThrough(fs.readFileSync(path.join(ROOT, 'public', p.file)))).map(([n]) => n));
 add(pastedFindings(sources, assets.photos, cutouts, photoCredits));
 add(creditFindings(assets.photos, photoCredits));
+if (!film.startsWith('zz-') && !SHIPPED.includes(film)) add(flashFindings({brief, flashes: TIMING.flashes, sources, credits: photoCredits}));
 
 // faces
 const photoDir = path.join(ROOT, 'public', film, 'photos');

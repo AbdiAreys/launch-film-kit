@@ -63,7 +63,37 @@ export const bareCuts = (t: Timing): string[] =>
  * as a cut to `npm run smooth` and as an unreadable line to `npm run audit`. Both still print it, with "declared: <why>". */
 export type Declared = {from: number; to: number; why: string};
 
-export type Timing = {grid: Grid; shots: Record<string, ShotTiming>; declared?: readonly Declared[]};
+/** An old picture that is there for about half a second, on one word that means something else too (docs/flashes.md): film frames [from, to), the word as it stands on screen, and the
+ * picture's name in public/<film>/photos/, or several in the order they are shown. Flash.tsx draws it. */
+export type FlashTiming = {from: number; to: number; word: string; photo: string | readonly string[]};
+
+export type Timing = {grid: Grid; shots: Record<string, ShotTiming>; declared?: readonly Declared[]; flashes?: readonly FlashTiming[]};
+
+/** About half a second: 10 to 24 frames for the whole flash, 3 or more for each picture in it. All of a film's flashes together are an eighth of it at the most, with 3 seconds between two of them. */
+export const FLASH = {least: 10, most: 24, each: 3, share: 1 / 8, apart: 3 * FPS};
+
+/** What is wrong with a film's `flashes`, in words. */
+export const flashProblems = (t: Timing): string[] => {
+  const out: string[] = [];
+  const list = [...(t.flashes ?? [])].sort((a, b) => a.from - b.from);
+  let all = 0;
+  list.forEach(({from, to, word, photo}, i) => {
+    const name = `the flash on "${word}"`;
+    const n = typeof photo === 'string' ? 1 : photo.length;
+    if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to <= from || to > t.grid.total) return void out.push(`${name} is not a stretch of the film (0 to ${t.grid.total}, whole frames, the first before the last)`);
+    if (!word?.trim() || !n) out.push(`${name} needs the word it is on and the picture it shows`);
+    if (to - from < FLASH.least || to - from > FLASH.most) out.push(`${name} is ${to - from} frames long. A flash is about half a second: ${FLASH.least} to ${FLASH.most} frames`);
+    if (n > 1 && (to - from) / n < FLASH.each) out.push(`${name} shows ${n} pictures in ${to - from} frames. Nobody sees one that is there for less than ${FLASH.each}`);
+    if (i && from - list[i - 1].to < FLASH.apart) out.push(`${name} comes ${((from - list[i - 1].to) / FPS).toFixed(1)} s after the one before it. Leave ${FLASH.apart / FPS} s or more, or it is a slide show of old pictures`);
+    all += to - from;
+  });
+  // a proof of ten seconds may have one of any length
+  if (list.length > 1 && all / t.grid.total > FLASH.share) out.push(`the flashes are ${((100 * all) / t.grid.total).toFixed(0)}% of the film. An eighth is the most: the film is about the product`);
+  return out;
+};
+
+/** The flash that film frame `f` is in. */
+export const flashAt = (t: Timing, f: number): FlashTiming | undefined => t.flashes?.find((x) => f >= x.from && f < x.to);
 
 /** The share of a film that `declared` may cover. More than this and it hides the film instead of explaining a moment. */
 export const DECLARED_MAX = 0.15;
@@ -86,9 +116,12 @@ export const declaredProblems = (t: Timing): string[] => {
   return out;
 };
 
-/** The reason declared for film frames [from, to), when one declared stretch holds all of them. */
-export const declaredAt = (t: Timing, from: number, to = from + 1): string | undefined =>
-  declaredProblems(t).length ? undefined : t.declared?.find((d) => d.from <= from && d.to >= to)?.why;
+/** The reason declared for film frames [from, to), when one declared stretch holds all of them. A flash is meant without being declared. */
+export const declaredAt = (t: Timing, from: number, to = from + 1): string | undefined => {
+  if (declaredProblems(t).length) return undefined;
+  const flash = flashProblems(t).length ? undefined : t.flashes?.find((x) => x.from - 1 <= from && x.to + 1 >= to);
+  return t.declared?.find((d) => d.from <= from && d.to >= to)?.why ?? (flash && `a flash on "${flash.word}"`);
+};
 
 /** Every event as a film frame: `ask.keys` with three entries becomes `ask.keys.0`, `ask.keys.1`, `ask.keys.2`. */
 export const filmEvents = (t: Timing): Record<string, number> => {
@@ -103,7 +136,7 @@ export const filmEvents = (t: Timing): Record<string, number> => {
 };
 
 /** Problems with a film's timing, in words. Empty means every cut is on a beat, the shots tile the film with no gap or
- * overlap, every event falls inside its shot, and `declared` keeps to its limits. */
+ * overlap, every event falls inside its shot, and `declared` and `flashes` keep to their limits. */
 export const timingProblems = (t: Timing): string[] => {
   const out: string[] = [];
   const list = Object.entries(t.shots).sort((a, b) => a[1].from - b[1].from);
@@ -120,5 +153,5 @@ export const timingProblems = (t: Timing): string[] => {
     end = s.to;
   }
   if (end !== t.grid.total) out.push(`the shots end at frame ${end}, the film at ${t.grid.total}`);
-  return [...out, ...declaredProblems(t)];
+  return [...out, ...declaredProblems(t), ...flashProblems(t)];
 };

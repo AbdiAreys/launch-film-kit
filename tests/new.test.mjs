@@ -18,7 +18,7 @@ const checkout = () => {
 test('new: copies the starter film, fills every token, leaves none behind', () => {
   const root = checkout();
   const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 18});
-  for (const f of ['timing.ts', 'theme.ts', 'fonts.json', 'Film.tsx', 'index.ts', 'kit.tsx', 'shots/Find.tsx', 'shots/Ask.tsx', 'shots/Done.tsx', 'shots/End.tsx', 'brief.md', 'banned.txt', 'sound/score.json', 'sound/music-plan.json', 'blender/.gitkeep']) {
+  for (const f of ['timing.ts', 'theme.ts', 'fonts.json', 'Film.tsx', 'index.ts', 'kit.tsx', 'shots/Many.tsx', 'shots/Ask.tsx', 'shots/Done.tsx', 'shots/End.tsx', 'brief.md', 'banned.txt', 'sound/score.json', 'sound/music-plan.json', 'blender/.gitkeep']) {
     assert.ok(files.includes(f), `${f} is copied`);
   }
   assert.ok(!files.includes('letters.json'), 'stretched letters are an option (docs/parts.md), not where every film starts');
@@ -34,11 +34,11 @@ test('new: copies the starter film, fills every token, leaves none behind', () =
   const pictures = path.join(root, 'public', 'northwind', 'photos');
   const {film, photos} = JSON.parse(fs.readFileSync(path.join(pictures, 'credits.json'), 'utf8'));
   assert.equal(film, 'northwind');
-  const kit = fs.readFileSync(path.join(root, 'films', 'northwind', 'kit.tsx'), 'utf8');
+  const shots = ['timing.ts', 'shots/Ask.tsx'].map((p) => fs.readFileSync(path.join(root, 'films', 'northwind', p), 'utf8'));
   for (const [name, x] of Object.entries(photos)) {
     assert.ok(fs.existsSync(path.join(pictures, x.file)), `${x.file} comes with the film`);
     assert.ok(x.photo_url && x.license && x.year, `${name} is credited`);
-    assert.ok(kit.includes(`'${name}'`), `${name} is used`);
+    assert.ok(shots.every((s) => s.includes(`'${name}'`)), `${name} is used, and timing.ts says when`);
   }
 });
 
