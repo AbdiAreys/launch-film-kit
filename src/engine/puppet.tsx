@@ -10,7 +10,7 @@
 //   const body = photo([1344, 756], bends(look(552, 226, 60, 20, 8), jaw({at: [455, 376], up: -31, low: 15, shut: 0.4, reach: 390}), breath(60, 470, 330, 0.03)), {k: 1.5, x: -200, y: -27});
 //
 // Bends work in pixels of the photograph, one after the other. Read the places off `npm run photos -- look <photo>`. Never bend a whole picture out of its shape: bend the part that
-// moves in life, as far as it moves in life, and leave everything round it where it was. One WebGL context draws them all.
+// moves in life, as far as it moves in life, and leave everything round it where it was. A part that comes off is a cut-out of its own on a mesh of its own: dragged away, it would smear what it is joined to. One WebGL context draws them all.
 import React, {useLayoutEffect, useRef, useState} from 'react';
 import {cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 import {clamp01, lerp} from './motion';

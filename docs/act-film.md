@@ -32,7 +32,7 @@ Say what one can see. This is the hero of Chameleon, word for word. The dog and 
 
 > Studio photograph, extreme close side profile of a panther chameleon facing right, jaws open and its long thick wet pink tongue shooting out across the whole picture to the right edge, every scale and bead of the green and turquoise skin visible, turret eye. Its head and body enter from the left edge, cut off by it, and fill 85 percent of the height. Background: a perfectly flat, seamless, saturated hot orange studio wall, one single flat colour. One hard studio light from the upper left, a crisp dark shadow on the wall to the lower right. High-end advertising photograph, razor sharp. No text, no branch, no people, nothing else.
 
-**What will close later is photographed open.** Nobody can invent the inside of a mouth. Take three different things before you choose, and open each at full size. If it is dull, change the thing and not the words.
+**What will close later is photographed open.** Nobody can invent the inside of a mouth. **What will come off is a photograph of its own:** the branch that falls, the leaf, the lid. Ask for it alone, and for the body once more without it. Take three different things before you choose, and open each at full size. If it is dull, change the thing and not the words.
 
 Then everything else with `--like` the hero, so that it is the same animal in the same light. For another state of the same picture, "Edit the reference picture. Keep exactly the same animal, the same pose, the same position and size in the frame, the same outline, the same camera, light and shadow. Change only this: ...". Two such pictures lie exactly on each other, so one can turn into the other scale by scale (`turn` in the engine). `npm run photos -- cut` takes a thing off its ground.
 
@@ -45,7 +45,7 @@ The heart of both films, and most of what makes them clear:
 | Share of the film | What happens |
 | --- | --- |
 | First third | The act, three times. It is under way on frame 0 |
-| Middle | The product does it. The frame turns into its real screen, small, with three of them in it. **One control, a hand, and the act goes through the whole screen.** Then the second thing the product does, if there is one |
+| Middle | The product does it. The frame turns into its real screen, small, with three of them in it. It is drawn whole ([step 4](../.agents/skills/make-launch-film/SKILL.md#4-the-product-as-if-it-had-to-ship)), and the thing is the largest part of it: no empty panel, no empty half of a page. **One control, a hand, and the act goes through the whole screen.** Then the second thing the product does, if there is one |
 | Last fifth | The name. The thing says it, carries it, or turns into it |
 
 ## 4. Words that live with it
@@ -80,7 +80,7 @@ const mouth = put(at, bend([628, 392]));                              // so the 
 
 `npm run photos -- look <photo>` shows it with a grid, to read the places off. The first layer is its shadow: the same mesh, moved the way the light falls, in a darker tone of the ground.
 
-- **It moves as it does in life, and only that far.** Learn how: a rooster gathers itself, throws its head up, holds the cry while the comb trembles with it, and lets go. A chameleon's eye arrives before its head does.
+- **It moves as it does in life, and only that far.** A bend is for a part that stays joined to the rest. Drag it further and the skin round it smears into stripes. Learn how it moves: a rooster gathers itself, throws its head up, holds the cry while the comb trembles with it, and lets go. A chameleon's eye arrives before its head does.
 - **Every part has a clock of its own.** Eye, jaw, throat, skin, word and ground never start on one frame. The eye goes first.
 - **Cause before effect.** The tongue touches the word, then the word bends, then it is gone.
 - Fast in, a long tail, and the next move begins in that tail. When nothing happens it breathes, looks and blinks.
