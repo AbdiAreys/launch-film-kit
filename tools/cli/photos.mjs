@@ -1,12 +1,14 @@
-// npm run photos -- search|art|sheet|get|look|place|inks|cut|bw|outline|credits ...: one entry over tools/photos/*.py, run through `uv` so there is
+// npm run photos -- search|art|sheet|get|shoot|look|place|inks|cut|bw|outline|credits ...: one entry over tools/photos/*.py, run through `uv` so there is
 // no Python to set up. Raw downloads and cut-outs live in photos/raw/ (never committed); finished photos go to
 // public/<film>/photos/. No faces: a search for people is refused, and so is a photo that shows a face.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {creditsPage} from '../photos/credits.mjs';
 import {NO_FACES, drawn, facesIn, personWord} from '../photos/faces.mjs';
 import {hexes} from '../photos/colour.mjs';
 import {layOf} from '../photos/place.mjs';
+import {brief, studios} from '../photos/shoot.mjs';
 import {looked} from './looked.mjs';
 import {ROOT, capture, cli, die, filmForAssets, readJson, rel, run, which} from './lib.mjs';
 
@@ -26,6 +28,13 @@ npm run photos -- <command> ...
   get <slug> <index> <name>                                               download result <index> (with Unsplash's required
                                                                           download ping) to photos/raw/<name>_<id>.jpg and
                                                                           save the photographer's details beside it
+  shoot <name> "<what the picture shows>"                                 one photograph from an image model, about a minute, to
+        [--like <name|file>[,<name|file>]] [--ar 16:9]                    photos/raw/. --like shows the model earlier pictures, so
+        [--with antigravity|codex]                                        the same thing comes back in the same light. How to ask
+                                                                          for one: docs/act-film.md. It uses the Antigravity or
+                                                                          Codex program on this computer and its own plan. When
+                                                                          you can make pictures yourself, do that, and save them
+                                                                          as photos/raw/<name>_own.jpg
   crop <name|file> x0,y0,x1,y1 <new name>                                 one part of a large picture as a picture of its own,
                                                                           at full size: a hand out of a sheet of studies. The
                                                                           numbers are shares, read off look. It keeps the credit
@@ -64,7 +73,7 @@ No faces: a search for people is refused, a result with a face is a blank on the
 a stock photo covers the picture, not the person in it. A face that was drawn before photography existed is allowed.
 Look at every photo at full size before using it: logos and text must not be in it.
 `;
-const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, at: {type: 'string'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}, ellipse: {type: 'string'}});
+const {values: o, positionals} = cli(USAGE, {orientation: {type: 'string', default: 'any'}, at: {type: 'string'}, 'keep-colour': {type: 'boolean'}, object: {type: 'boolean'}, ellipse: {type: 'string'}, like: {type: 'string'}, ar: {type: 'string', default: '16:9'}, with: {type: 'string'}});
 const [cmd, ...args] = positionals;
 if (!cmd) {
   console.log(USAGE.trim());
@@ -95,7 +104,7 @@ const findInput = (arg, kind) => {
   if (!names.length) return die(kind === 'cut' ? `There is no ${arg}-cut.png in photos/raw/. Run: npm run photos -- cut ${arg}` : `There is no download called ${arg} in photos/raw/. Run: npm run photos -- get <slug> <index> ${arg}`);
   return path.join(RAW, names.map((n) => [n, fs.statSync(path.join(RAW, n)).mtimeMs]).sort((a, b) => b[1] - a[1])[0][0]);
 };
-const baseName = (file) => path.basename(file).replace(/\.[^.]+$/, '').replace(/-cut$/, '').replace(/_[A-Za-z0-9_-]{11}$/, '');
+const baseName = (file) => path.basename(file).replace(/\.[^.]+$/, '').replace(/-cut$/, '').replace(/_(?:[A-Za-z0-9_-]{11}|shot|own)$/, '');
 
 /** A photograph with a face in it is not used; one that was drawn before photography is. */
 const refuseFaces = (input, name) => {
@@ -221,6 +230,23 @@ if (cmd === 'search') {
   const input = own ?? findInput(args[1], 'cut');
   const out = path.join(ROOT, 'films', film, `${baseName(input)}.outline.json`);
   uv(['opencv-python-headless', 'numpy'], 'outline.py', [input, out, ...(args[2] ? [args[2]] : [])]);
+} else if (cmd === 'shoot') {
+  const [name, prompt] = args;
+  if (!/^[a-z][\w-]*$/i.test(name ?? '') || !prompt) die('Say what it is called and what it shows: npm run photos -- shoot hero "A green chameleon, its mouth wide open, ..."');
+  const like = (o.like ?? '').split(',').filter(Boolean).map((f) => path.resolve(findInput(f, 'raw')));
+  const found = Object.entries(studios).filter(([n]) => !o.with || n === o.with).map(([n, s]) => ({n, ...s, at: which(s.program)})).find((s) => s.at);
+  if (!found) die('There is no image model on this computer that this command knows (Antigravity, Codex). Make the picture with a tool of your own, or ask the person to, and save it as photos/raw/' + name + '_own.jpg. Or take a free photograph: npm run photos -- search.');
+  const id = `${name.replace(/-/g, '_')}_${Date.now().toString(36)}`;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'shoot-'));
+  console.log(`Asking ${found.n} for one picture. It takes a minute or two.`);
+  const {file, said} = found.run({at: found.at, text: brief({prompt, ar: o.ar, like, id}), like, dir, since: Date.now() - 1000, id});
+  if (!file) die(`No picture came back from ${found.n}: ${said.trim().slice(-500) || 'it said nothing'}`);
+  fs.mkdirSync(RAW, {recursive: true});
+  const out = path.join(RAW, `${name}_shot.jpg`);
+  if (/\.jpe?g$/i.test(file)) fs.copyFileSync(file, out);
+  else if (!capture('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-i', file, '-q:v', '2', out]).ok) die(`${file} could not be turned into a jpg.`);
+  fs.writeFileSync(`${out}.json`, `${JSON.stringify({source: 'Made for this film with an image model', license: 'own', photographer: `made for this film with ${found.n}`, prompt, ...(like.length ? {like: like.map((f) => path.basename(f))} : {})}, null, 1)}\n`);
+  console.log(`${rel(out)}. Look at it at full size: is it worth looking at with no words on it?`);
 } else if (cmd === 'credits') {
   const film = filmForAssets(args[0]);
   const dir = path.join(ROOT, 'public', film, 'photos');

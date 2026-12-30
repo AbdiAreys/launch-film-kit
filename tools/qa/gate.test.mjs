@@ -77,6 +77,10 @@ test('a product film goes on when its twelve stills are there, and no reviewer o
   for (let i = 0; i < 11; i++) w(`out/f/stills/${String(i * 30).padStart(5, '0')}.jpg`, 'x');
   assert.equal(proof('f', root).ok, false, 'eleven are not twelve');
   w('out/f/stills/00400.jpg', 'x');
+  assert.equal(proof('f', root).ok, false, 'nobody has written what stays when one picture becomes the next');
+  assert.match(proof('f', root).why, /becomes the next/);
+  const row = '| `press` | a wall of phones | one phone | the window |\n';
+  w('films/f/brief.md', `**Look:** product\n\n**The one case:** row 8,214,067 of the table\n\n## How one picture becomes the next\n\n| At | There | Stays | Becomes |\n| --- | --- | --- | --- |\n${row.repeat(5)}`);
   assert.equal(proof('f', root).ok, true);
   w('films/f/brief.md', '**Look:** kinetic\n');
   assert.equal(proof('f', root).ok, false, 'the other kind is graded');

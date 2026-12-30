@@ -22,6 +22,8 @@ The product does not exist, so these are its rules, and every number in the film
 
 ## What it does, in six lines
 
+**The one case:** checkout v48, "Pay in one tap", whose one line of code fails for people without a saved card. 400 of them saw it.
+
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
 | 4,000,000 people use your app | Eight places to stay fill the frame one after the other, and then the last one is one phone of thousands on a road | 0 to 2 |
@@ -31,6 +33,24 @@ The product does not exist, so these are its rules, and every number in the film
 | 40,000 people get it first | One apricot lane goes slowly between fast ones. Then one phone on it fails, the graph beside it jumps, and one second later both are as before | 13 to 18.5 |
 | 400 people saw it. Not 4,000,000. | 400 phones shrink until they are one dot of ten thousand. The fixed version goes out, and apricot spreads from that dot over all the others | 18.5 to 23.5 |
 | One percent first. | The apricot is the lane again, with traffic on both sides and the mark in the middle | 23.5 to 26.5 |
+
+## How one picture becomes the next
+
+`flow` in the film moves what stays. The frames are in [timing.ts](timing.ts).
+
+| At | What is there | What of it stays | What it becomes |
+| --- | --- | --- | --- |
+| `road` | The last of eight photographs, as large as the frame | That photograph | The screen of one phone among thousands |
+| `jam` | The change that was shipped, and a road that turns red | Nothing: a cut, because everything stops | "One bug." with the traffic standing on both sides |
+| `wide` | Two lanes on each side of the words | Nothing: a cut, because now the whole crowd is seen | The road, twenty lanes wide |
+| `lane` | The jam | One lane, pulled out in apricot | The ground on which the name is painted |
+| `window` | The name on the lane | The lane, which drives on | The road that brings the window |
+| `near` | The whole window | The window, larger and to the right | The place of the words, on its left |
+| `slow` | The ground under the words | That ground | One slow lane between fast ones |
+| `watch` | The slow lane | One of its phones | The phone beside its numbers |
+| `few` | That phone | The phone | One of 400 |
+| `far` | A wall of phones | The wall | One dot in a picture made of ten thousand |
+| `end` | The field of dots, all apricot, with the mark in it | The apricot and the mark | The lane again, with traffic on both sides |
 
 ## The world of the customer
 

@@ -14,6 +14,7 @@ npm run fonts -- sheet <film> "voice=<font> worker=<font> detail=<font>" "voice=
 npm run fonts -- use <film> <name>=<font> [<name>=<font> ...] [--why "..."]
 npm run fonts -- drop <film> <name>
 npm run fonts -- stretch <film> "<everything these letters say>" [--font anybody] [--why "..."]
+npm run fonts -- outlines <film> "<everything these letters say>" [--of voice]
 npm run fonts -- fetch [film]
 npm run fonts -- list [film]
 
@@ -31,6 +32,8 @@ use       Downloads the fonts, puts them in public/<film>/fonts with their licen
 stretch   Letters that take any room they are given, for src/engine/stretch.ts: writes films/<film>/letters.json from a free font
           with a width and a weight axis, and its licence. Only what is needed: give it every word the letters will say. Needs uv.
           When the font is not one of the film's own, --why says why the big letters are a different design.
+outlines  Letters as shapes, for src/engine/letters.ts: a word that comes out of a mouth, is pulled along or turns into another word. Writes
+          films/<film>/outlines.json from a font the film already uses (--of is its name in fonts.json). Needs uv.
 fetch     Puts back font files that are missing, and checks every file is the one the film was made with.
 `,
   {
@@ -48,6 +51,7 @@ fetch     Puts back font files that are missing, and checks every file is the on
     why: {type: 'string'},
     family: {type: 'string'},
     font: {type: 'string', default: 'anybody'},
+    of: {type: 'string', default: 'voice'},
   },
 );
 const [what, ...args] = positionals;
@@ -183,6 +187,21 @@ const stretch = async () => {
   lettersNote(film);
 };
 
+const outlines = () => {
+  const [id, ...words] = args;
+  const film = theFilm(id);
+  const text = words.join(' ');
+  if (!text) die('Say which letters: npm run fonts -- outlines <film> "Oui Sim Yes"');
+  const font = readFilmFonts(film)?.fonts?.[o.of];
+  if (!font) die(`films/${film}/fonts.json has no font called "${o.of}". Choose it first: npm run fonts -- use ${film} ${o.of}=<font>`);
+  const uv = which('uv');
+  if (!uv) die('uv is needed for this. Install it from https://docs.astral.sh/uv/ and run this again.');
+  const out = path.join(ROOT, 'films', film, 'outlines.json');
+  const r = capture(uv, ['run', '--quiet', '--no-project', '--with', 'fonttools', '--with', 'brotli', 'python', '-B', path.join(ROOT, 'tools', 'fonts', 'outlines.py'), out, text, ...font.files.map((f) => path.join(filmFontsDir(film), f.file))], {cwd: ROOT});
+  if (!r.ok) die((r.err || r.out || '').trim().split(/\r?\n/).pop());
+  console.log(`${rel(out)}: ${font.family}, ${r.out.trim()}. How to use it: src/engine/letters.ts.`);
+};
+
 const fetchAll = async () => {
   const films = args[0] ? [theFilm(args[0])] : filmIds().filter((f) => readFilmFonts(f));
   for (const film of films) {
@@ -214,8 +233,8 @@ const list = () => {
   for (const [name, f] of Object.entries(readFilmFonts(film)?.fonts ?? {})) console.log(`${name}: ${f.family} (${f.kind}), ${weights(f)}\n  ${f.why ?? 'no reason written'}`);
 };
 
-const run = {suggest, sheet, use, drop, stretch, fetch: fetchAll, list}[what];
-if (!run) die(`Say what to do: suggest, sheet, use, drop, stretch, fetch or list. Run it with --help to see each one.`);
+const run = {suggest, sheet, use, drop, stretch, outlines, fetch: fetchAll, list}[what];
+if (!run) die(`Say what to do: suggest, sheet, use, drop, stretch, outlines, fetch or list. Run it with --help to see each one.`);
 try {
   await run();
 } catch (e) {

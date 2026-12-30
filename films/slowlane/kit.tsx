@@ -10,7 +10,7 @@ export const C = {card: '#FFFCFA', phone: '#0C0C0C', rim: 'transparent', road: '
 const F = filmFonts('slowlane', fonts);
 export const SANS = F.voice;
 export const MONO = F.code;
-export const {Photo} = assets('slowlane');
+export const {Photo, Mix} = assets('slowlane');
 
 export const abs = (left: number, top: number, width?: number, height?: number): React.CSSProperties => ({position: 'absolute', left, top, width, height});
 

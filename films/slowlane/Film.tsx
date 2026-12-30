@@ -4,7 +4,7 @@ import {Shutter} from '../../src/engine/Shutter';
 import {go} from '../../src/engine/flow';
 import {clamp01, ease, lerp, press, ramp, rand} from '../../src/engine/motion';
 import {Cursor, Say, quiet} from '../../src/engine/product';
-import {C, H, Mark, PH, PW, Phone, Photo, STAYS, W, abs, type, type Stay} from './kit';
+import {C, H, Mark, Mix, PH, PW, Phone, Photo, STAYS, W, abs, type, type Stay} from './kit';
 import {CAR, CARH, LANE, Paint, Road, cars, drive, speed} from './road';
 import {Diff, Feed, Graph, Main, Screen, Ship, Stop, Tick, WH, WW} from './screen';
 import {DOTS} from './dots';
@@ -377,5 +377,6 @@ const Scene: React.FC = () => {
 export const Film: React.FC = () => (
   <AbsoluteFill style={{background: C.road}}>
     <Shutter samples={20} open={0.35} when={[[E.road - 1, E.road + 7], [E.mark - 3, E.mark + 4], [E.window - 2, E.window + 3], [E.lean - 1, E.lean + 7], [E.near - 3, E.near + 4], [E.slow - 5, E.slow + 5], [E.watch - 3, E.watch + 5], [E.few - 3, E.few + 4]]}><AbsoluteFill style={{background: C.road}}><Scene /></AbsoluteFill></Shutter>
+    <Mix />
   </AbsoluteFill>
 );

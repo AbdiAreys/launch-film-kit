@@ -1,0 +1,150 @@
+{
+  "film": "bygone",
+  "note": "Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.",
+  "photos": {
+    "g01": {
+      "file": "g01.jpg",
+      "source": "Unsplash",
+      "photographer": "Stéphane Monnet",
+      "photographer_url": "https://unsplash.com/@smonnet",
+      "photo_url": "https://unsplash.com/photos/an-orange-rotary-dial-telephone-on-a-blue-background-RJeKDohKu9M",
+      "unsplash_id": "RJeKDohKu9M"
+    },
+    "g02": {
+      "file": "g02.jpg",
+      "source": "Unsplash",
+      "photographer": "Diogo Brandao",
+      "photographer_url": "https://unsplash.com/@dbrandaof",
+      "photo_url": "https://unsplash.com/photos/teal-rotary-telephone-cUXK9-kQfy4",
+      "unsplash_id": "cUXK9-kQfy4"
+    },
+    "g03": {
+      "file": "g03.jpg",
+      "source": "Unsplash",
+      "photographer": "Nik",
+      "photographer_url": "https://unsplash.com/@helloimnik",
+      "photo_url": "https://unsplash.com/photos/white-rotary-phone-on-pink-table-4V9Wwn-m3BM",
+      "unsplash_id": "4V9Wwn-m3BM"
+    },
+    "g04": {
+      "file": "g04.jpg",
+      "source": "Unsplash",
+      "photographer": "Yucel M",
+      "photographer_url": "https://unsplash.com/@ymoran",
+      "photo_url": "https://unsplash.com/photos/an-old-fashioned-telephone-on-a-red-wall-kJhrjOLryAk",
+      "unsplash_id": "kJhrjOLryAk"
+    },
+    "g05": {
+      "file": "g05.jpg",
+      "source": "Unsplash",
+      "photographer": "Giorgio Trovato",
+      "photographer_url": "https://unsplash.com/@giorgiotrovato",
+      "photo_url": "https://unsplash.com/photos/white-volkswagen-beetle-coupe-scale-model-p0OlRAAYXLY",
+      "unsplash_id": "p0OlRAAYXLY"
+    },
+    "g06": {
+      "file": "g06.jpg",
+      "source": "Unsplash",
+      "photographer": "Alex Gruber",
+      "photographer_url": "https://unsplash.com/@alex_gruber",
+      "photo_url": "https://unsplash.com/photos/yellow-teapot-on-teal-surface-SECxY_Rkd-g",
+      "unsplash_id": "SECxY_Rkd-g"
+    },
+    "g07": {
+      "file": "g07.jpg",
+      "source": "Unsplash",
+      "photographer": "Anastasiya D",
+      "photographer_url": "https://unsplash.com/@vasilechak",
+      "photo_url": "https://unsplash.com/photos/a-black-and-silver-speaker-on-a-yellow-wall-6wCdau4FxDY",
+      "unsplash_id": "6wCdau4FxDY"
+    },
+    "g08": {
+      "file": "g08.jpg",
+      "source": "Unsplash",
+      "photographer": "engin akyurt",
+      "photographer_url": "https://unsplash.com/@enginakyurt",
+      "photo_url": "https://unsplash.com/photos/brown-wooden-rocking-chair-with-white-background-bbbKzTmY2Gg",
+      "unsplash_id": "bbbKzTmY2Gg"
+    },
+    "g09": {
+      "file": "g09.jpg",
+      "source": "Unsplash",
+      "photographer": "Bryony Elena",
+      "photographer_url": "https://unsplash.com/@b_elena",
+      "photo_url": "https://unsplash.com/photos/green-and-silver-table-lamp-iJBGra9s66o",
+      "unsplash_id": "iJBGra9s66o"
+    },
+    "g10": {
+      "file": "g10.jpg",
+      "source": "Unsplash",
+      "photographer": "Rebecca R",
+      "photographer_url": "https://unsplash.com/@rainporches",
+      "photo_url": "https://unsplash.com/photos/a-black-lamp-on-a-table-in-a-room-NtFE0piBGF4",
+      "unsplash_id": "NtFE0piBGF4"
+    },
+    "g11": {
+      "file": "g11.jpg",
+      "source": "Unsplash",
+      "photographer": "Gayatri Pandkar",
+      "photographer_url": "https://unsplash.com/@gayatripandkar",
+      "photo_url": "https://unsplash.com/photos/an-old-radio-sitting-on-top-of-a-wooden-table-Q1KJomEl70c",
+      "unsplash_id": "Q1KJomEl70c"
+    },
+    "g12": {
+      "file": "g12.jpg",
+      "source": "Unsplash",
+      "photographer": "Lukas Juhas",
+      "photographer_url": "https://unsplash.com/@lukasjuhas",
+      "photo_url": "https://unsplash.com/photos/brown-wooden-framed-beige-padded-chair-WcEowyGAItU",
+      "unsplash_id": "WcEowyGAItU"
+    },
+    "g13": {
+      "file": "g13.jpg",
+      "source": "Unsplash",
+      "photographer": "lesha tuman",
+      "photographer_url": "https://unsplash.com/@leshatuman",
+      "photo_url": "https://unsplash.com/photos/a-vintage-green-armchair-with-wooden-legs-on-floor-KaMupNSSQJI",
+      "unsplash_id": "KaMupNSSQJI"
+    },
+    "g14": {
+      "file": "g14.jpg",
+      "source": "Unsplash",
+      "photographer": "Sonia Dauer",
+      "photographer_url": "https://unsplash.com/@stereosonya",
+      "photo_url": "https://unsplash.com/photos/a-pair-of-wooden-chairs-with-pink-and-green-upholstered-seats-lsyt5Zzoh8g",
+      "unsplash_id": "lsyt5Zzoh8g"
+    },
+    "g15": {
+      "file": "g15.jpg",
+      "source": "Unsplash",
+      "photographer": "Baptiste Riethmann",
+      "photographer_url": "https://unsplash.com/@du_sable_et_du_vent",
+      "photo_url": "https://unsplash.com/photos/vintage-green-typewriter-with-blank-paper-jOQj5RQVmvg",
+      "unsplash_id": "jOQj5RQVmvg"
+    },
+    "g16": {
+      "file": "g16.jpg",
+      "source": "Unsplash",
+      "photographer": "Vayun Sharma",
+      "photographer_url": "https://unsplash.com/@vayun",
+      "photo_url": "https://unsplash.com/photos/a-green-alarm-clock-sitting-on-top-of-a-table-4kgCmW5OEcg",
+      "unsplash_id": "4kgCmW5OEcg"
+    },
+    "g17": {
+      "file": "g17.jpg",
+      "source": "Unsplash",
+      "photographer": "Ajeet Mestry",
+      "photographer_url": "https://unsplash.com/@ajeetmestry",
+      "photo_url": "https://unsplash.com/photos/turned-off-black-television-UBhpOIHnazM",
+      "unsplash_id": "UBhpOIHnazM"
+    },
+    "g18": {
+      "file": "g18.jpg",
+      "source": "Unsplash",
+      "photographer": "Paolo Chiabrando",
+      "photographer_url": "https://unsplash.com/@chiabra",
+      "photo_url": "https://unsplash.com/photos/blue-and-white-plastic-container-qVgOxgXfPsQ",
+      "unsplash_id": "qVgOxgXfPsQ"
+    }
+  }
+}

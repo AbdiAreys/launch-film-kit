@@ -6,7 +6,7 @@ import path from 'node:path';
 import {ROOT, capture, cli, die, loadTiming, pickFilm, readJson, rel, renderFor} from './lib.mjs';
 import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
 import {SHIPPED, proof, sourceOf} from '../qa/gate.mjs';
-import {chainFindings, explainFindings, foundFindings, inkFindings, lookOf, movesFindings} from './check-rules.mjs';
+import {chainFindings, explainFindings, foundFindings, inkFindings, lookOf, movesFindings, stageFindings} from './check-rules.mjs';
 import {hearing} from './listen.mjs';
 import {lookedFindings, lookedFor} from './looked.mjs';
 import {inksOf} from './scan.mjs';
@@ -128,7 +128,8 @@ const product = lookOf(briefText) === 'product';
 // a proof of what? A brief that is written after the film explains nothing: two cold films were made first and argued for later
 if (o.early) {
   const brief = briefText;
-  const empty = [...explainFindings(brief), ...(product ? [] : [...foundFindings(brief), ...chainFindings(brief, (await loadTiming(film)).TIMING)])].filter((f) => f.level === 'error');
+  const {TIMING} = await loadTiming(film);
+  const empty = [...explainFindings(brief), ...(product ? stageFindings(brief, TIMING) : [...foundFindings(brief), ...chainFindings(brief, TIMING)])].filter((f) => f.level === 'error');
   if (empty.length) die(`Write down what the film has to say before somebody grades it:\n${empty.map((f) => `  ${f.msg}`).join('\n')}`);
   // The pictures were right and nothing moved: that proof went on to be graded, because only finished films were measured.
   if (!product && !SHIPPED.includes(film) && !film.startsWith('zz-') && !proof(film).ok) {

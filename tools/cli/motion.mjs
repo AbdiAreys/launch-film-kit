@@ -24,6 +24,9 @@ Window (with none, a film picks 8 windows with the most movement change plus eve
   --event NAME      an event from films/<film>/timing.ts, for example hook.land.2
 Window flags can be repeated to make several sheets in one call.
 
+  --changes         every frame of every change in the whole film, large, 20 on a sheet: for the rounds of make-launch-film.
+                    Small sheets hide half a word. Look at all of them, or give them to a new agent
+
 Options:
   --fps N           frames per second to sample and label (default: the video's own rate)
   --out DIR         output directory (default out/motion/<name>)
@@ -40,6 +43,7 @@ const {values: o, positionals} = cli(usage, {
   fps: {type: 'string'},
   out: {type: 'string'},
   max: {type: 'string'},
+  changes: {type: 'boolean'},
 });
 
 if (!which('ffmpeg') || !which('ffprobe')) die('ffmpeg and ffprobe are needed. Install ffmpeg, then run npm run doctor.');
@@ -52,6 +56,15 @@ const info = videoInfo(video);
 if (!info || !(info.width > 0) || !(info.height > 0) || !(info.fps > 0)) die(`Could not read ${rel(video)} with ffprobe.`);
 const sourceFrames = info.frames > 0 ? info.frames : Math.round((duration(video) ?? 0) * info.fps);
 if (!(sourceFrames > 0)) die(`${rel(video)} has no video frames.`);
+if (o.changes) {
+  const dir = path.resolve(o.out ?? path.join(ROOT, 'out', 'motion', name));
+  const r = capture('uv', ['run', '--quiet', path.join(ROOT, 'tools', 'motion', 'changes.py'), video, '--out', dir, '--fps', String(info.fps)], {cwd: ROOT});
+  if (!r.ok) die(`tools/motion/changes.py could not lay out the film. ${String(r.err || r.out).trim().split(/\r?\n/).pop()}`);
+  const got = JSON.parse(r.out.trim().split(/\r?\n/).pop());
+  for (const s of got.sheets) console.log(`${rel(path.join(dir, s.file))}  frames ${s.from} to ${s.to}`);
+  console.log(`${got.shown} of ${got.frames} frames, ${got.changes.length} stretches in which something large moves, ${got.cuts.length} hard cut${got.cuts.length === 1 ? '' : 's'}${got.cuts.length ? ` (${got.cuts.join(', ')})` : ''}.`);
+  process.exit(0);
+}
 const workFps = o.fps !== undefined ? Number(o.fps) : info.fps;
 if (!(Number.isFinite(workFps) && workFps > 0 && workFps <= 240)) die('--fps must be a number above 0, for example 30.');
 const totalFrames = Math.max(1, Math.round(sourceFrames * workFps / info.fps));

@@ -84,7 +84,7 @@ export const starterFindings = (sources) => {
   const out = [];
   for (const [file, source] of Object.entries(sources ?? {})) {
     const text = String(source);
-    const left = ['Live by sunrise', 'What it is, in five words', 'flash-aurora'].filter((s) => text.includes(s));
+    const left = ['Live by sunrise', 'What it is, in five words', 'flash-aurora', 'const CROWD = Array.from({length: 35}, (_, i): Required<Box> => ({x: -75'].filter((s) => text.includes(s));
     if (left.length) out.push(f('error', `${file} still shows the starter film (${left[0]}). Put the film's own thing there.`));
     if (['#1B6F7A', '#F6E3C0', '#F2A81D'].every((c) => text.includes(c))) out.push(f('error', `${file} still has the starter film's colours. Yours come from the product, or from your own pictures: npm run photos -- inks (docs/taste.md).`));
   }
@@ -141,6 +141,25 @@ export const explainFindings = (briefText) => {
   const said = rows.filter((r) => !r.done);
   if (!said.length) return [];
   return [f(said.length * 3 > rows.length ? 'error' : 'warn', `${said.length} of ${rows.length} lines are said and nothing on screen does them (${said.slice(0, 3).map((r) => `"${r.line}"`).join(', ')}${said.length > 3 ? ', ...' : ''}). Change the picture so that it does what the line says, or cut the line (docs/explain.md).`)];
+};
+
+/** The most hard cuts a film about a product plans. The three it was learned from have three, none and none. */
+const PLANNED_CUTS = 3;
+/** One case that the whole film follows, and for every large change what stays on screen while it happens. Films whose brief had neither came out with a good idea and stiff movement: each scene
+ * was swapped for the next (docs/three-films.md). What the case is, and what stays, is the film's own business. */
+export const stageFindings = (briefText, timing) => {
+  const out = [];
+  const text = String(briefText ?? '');
+  const one = /^\*\*The one case:\*\*[ \t]*(.*)$/im.exec(text)?.[1] ?? '';
+  if (says(one) < 4) out.push(f('error', 'brief.md names no case. After "**The one case:**" goes the one thing with a name and a number that the whole film follows, from the trouble to the end (make-launch-film, step 1).'));
+  const rows = tableRows(text, 'becomes the next').filter((r) => r.some(Boolean));
+  if (rows.length < 5) return [...out, f('error', `brief.md does not say how one picture becomes the next: ${rows.length} of at least 5 changes. Under "## How one picture becomes the next": the event, what is there, what of it stays, what it becomes (make-launch-film, step 6).`)];
+  const known = new Set(Object.values(timing?.shots ?? {}).flatMap((s) => Object.keys(s.events ?? {})));
+  const strange = !timing ? [] : rows.map((r) => r[0].replace(/`/g, '').replace(/^\w+\./, '')).filter((n) => !known.has(n));
+  if (strange.length) out.push(f('error', `${strange.length === 1 ? 'A change happens' : `${strange.length} changes happen`} on an event that is not in timing.ts: ${strange.slice(0, 4).join(', ')}. The first column is the name of the event.`));
+  const swaps = rows.filter((r) => !r[2] || /^(?:nothing|none|no\b|-)/i.test(r[2]));
+  if (swaps.length > PLANNED_CUTS) out.push(f('error', `In ${swaps.length} of ${rows.length} changes nothing stays: that is a film of slides. Three hard cuts at most. In the others one thing is there before, during and after, and the eye follows it (make-launch-film, step 6).`));
+  return out;
 };
 
 /** What was looked at and found before anything was designed (docs/taste.md). The first cold films had none of it: their colours, layout and theme came out of the agent's head, and it showed. */

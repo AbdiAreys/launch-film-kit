@@ -15,19 +15,20 @@ Launch films for software (an app, an AI agent, a developer tool, a platform; ne
 
 On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/setup.sh` first, then read [On a cloud machine](docs/cloud.md).
 
-## Four things that always hold
+## Five things that always hold
 
 1. **[What a company would pay a studio for](docs/standard.md#enterprise-level-always), whether or not anybody asks for it.** A film is finished when the person who asked for it says so. Until then it is a cut, and you say so when you send it.
 2. **Show it early.** Twelve stills before anything moves, then rough cuts. The person's words beat every number and every reviewer.
 3. **Each rule has one home,** and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
-4. **Two kinds of film, two sets of rules.** A product film is calm and quick by turns. A film made of pictures moves everywhere at once. `**Look:**` in `brief.md` says which one it is, and `check`, `bar` and `qa` measure it by its own rules.
+4. **Eight things hold in a product film, and the rest is free** ([which](.agents/skills/make-launch-film/SKILL.md#what-holds-and-what-is-yours)). Hold them, then surprise.
+5. **Two kinds of film, two sets of rules.** A product film is calm and quick by turns. A film made of pictures moves everywhere at once. `**Look:**` in `brief.md` says which one it is, and `check`, `bar` and `qa` measure it by its own rules.
 
 ## Files
 
 | Path | What is there |
 | --- | --- |
 | `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
-| `films/slowlane/` | **The example of a product film**, for an invented product: [how it is built](films/slowlane/README.md). Take over how it is made, never its look |
+| `films/slowlane/`, `films/bygone/` | **The examples of a product film**, for invented products: [how they and a third one were built](docs/three-films.md), and [Slowlane](films/slowlane/README.md) and [Bygone](films/bygone/README.md) frame by frame. Take over how they are made, never their look |
 | `films/press/` | The example of a film made of pictures, about this kit: [what it does, frame by frame](films/press/README.md#frame-by-frame). Learn how it is made, never reuse its look |
 | `films/moons/` | Another one, made of old pictures: [frame by frame](films/moons/README.md#frame-by-frame) |
 | `films/dot/` | A second film about the kit, only to see how a product's screen is drawn in code. It does not explain its product, so it is no example of a film |
@@ -64,7 +65,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 - Load fonts with `filmFonts`, never from a web address. Measure text with `useWidths`, which waits for them; never guess
   a width.
 - Every photo, font, sample and 3D asset that is not yours gets a line: a film's in `films/<film>/credits.md`, the kit's own in `CREDITS.md`.
-- A new rule or check has to let the example of its kind pass: `films/slowlane` or `films/press`. If it fails, the rule is wrong (`tools/qa/verdicts.test.mjs`).
+- A new rule or check has to let the example of its kind pass: `films/slowlane`, `films/bygone` or `films/press`. If it fails, the rule is wrong (`tools/qa/verdicts.test.mjs`).
 - Before the kit itself is called better, make three proofs for three products that have nothing in common, and lay twelve frames of each side by side. If they look like one film in three colours, the kit has a look of its own, and that is a fault.
 - The bar only goes up. Never write a verdict, an answer of a reviewer or a word of the owner yourself.
 - A check that fails is about the film, so change the film. Never add movement, words or a comment only to get past a check or a number, and never change a check while you make a film. If one is wrong, say so in your report.

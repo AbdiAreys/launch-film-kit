@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, flashFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, flashFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, stageFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {looked, lookedFindings, lookedFor} from '../tools/cli/looked.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
@@ -428,4 +428,18 @@ test('check: a product film is told in six lines, each with the picture that pro
   assert.match(explainFindings(brief(3))[0].msg, /six lines/);
   assert.deepEqual(levels(explainFindings(`${brief(5)}| The name | the logo appears | 1 |\n`)), ['error'], 'a picture that is only there is a label');
   assert.deepEqual(levels(explainFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'))), ['error'], 'the starter says nothing yet');
+});
+
+test('check: a product film follows one case, and something stays on screen in its large changes', () => {
+  const timing = {shots: {main: {events: {wall: 30, name: 60, window: 90, press: 120, back: 150, all: 180, end: 210}}}};
+  const row = (at, stays = 'one phone') => `| \`${at}\` | a wall of phones | ${stays} | the window |`;
+  const brief = (rows, one = 'row 8,214,067 of the orders table') => `**Look:** product\n\n**The one case:** ${one}\n\n## How one picture becomes the next\n\n| At | What is there | What of it stays | What it becomes |\n| --- | --- | --- | --- |\n${rows.join('\n')}\n`;
+  const six = ['wall', 'name', 'window', 'press', 'all', 'end'];
+  assert.deepEqual(stageFindings(brief(six.map((e) => row(e))), timing), []);
+  assert.deepEqual(stageFindings(brief(six.map((e, i) => row(e, i < 3 ? 'Nothing: a cut, because it breaks' : 'the bar'))), timing), [], 'three cuts are allowed');
+  assert.match(stageFindings(brief(six.map((e, i) => row(e, i < 4 ? 'Nothing: a cut' : 'the bar'))), timing)[0].msg, /film of slides/);
+  assert.match(stageFindings(brief(six.map((e) => row(e)), ''), timing)[0].msg, /names no case/);
+  assert.match(stageFindings(brief([row('wall')]), timing)[0].msg, /1 of at least 5/);
+  assert.match(stageFindings(brief([...six.map((e) => row(e)), row('morph')]), timing)[0].msg, /not in timing\.ts: morph/);
+  assert.equal(stageFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'), timing).length, 2, 'the starter has no case and no table yet');
 });

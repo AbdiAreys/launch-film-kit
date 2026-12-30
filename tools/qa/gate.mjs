@@ -2,7 +2,7 @@
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import {lookOf} from '../cli/check-rules.mjs';
+import {lookOf, stageFindings} from '../cli/check-rules.mjs';
 import {ROOT, die, readJson, renderFor} from '../cli/lib.mjs';
 import {fingerprint} from '../cli/master-plan.mjs';
 import {emptyLedger, stateLine, verdict} from './ledger.mjs';
@@ -32,7 +32,7 @@ export const standing = (film, root = ROOT) => {
  * began as seven finished ones, in the same half hour. */
 export const PROOF = 14;
 /** The films that come with the kit: they were judged before there was a gate. */
-export const SHIPPED = ['slowlane', 'press', 'moons', 'dot', 'hourfold'];
+export const SHIPPED = ['slowlane', 'bygone', 'press', 'moons', 'dot', 'hourfold'];
 /** A film about a product ("**Look:** product") proves itself in twelve stills, not in a graded cut: the person who asked for it looks at them before anything moves. */
 const isProduct = (film, root) => {
   const brief = path.join(root, 'films', film, 'brief.md');
@@ -51,7 +51,11 @@ export const proof = (film, root = ROOT) => {
   const {rounds, owner} = ledgerOf(film, root);
   if (owner.length) return {ok: true, why: 'The owner has seen it.'};
   if (rounds.some(holds)) return {ok: true, why: 'Its proof holds.'};
-  if (isProduct(film, root)) return stills(film, root) ? {ok: true, why: 'Its twelve stills are there.'} : {ok: false, why: 'There is no sheet of twelve stills of it yet.'};
+  if (isProduct(film, root)) {
+    if (!stills(film, root)) return {ok: false, why: 'There is no sheet of twelve stills of it yet.'};
+    const plan = stageFindings(fs.readFileSync(path.join(root, 'films', film, 'brief.md'), 'utf8'));
+    return plan.length ? {ok: false, plan: true, why: plan.map((x) => x.msg).join(' ')} : {ok: true, why: 'Its twelve stills are there, and its brief says what stays in every change.'};
+  }
   const last = rounds.at(-1);
   if (!last) return {ok: false, why: 'Nobody but you has seen a proof of it.'};
   if (last.trusted?.picture === false) return {ok: false, why: 'The last reviewers did not look at everything, so what they said does not count.'};
@@ -63,6 +67,7 @@ export const proof = (film, root = ROOT) => {
 export const needProof = (film, seconds, root = ROOT) => {
   const p = proof(film, root);
   if (p.ok || seconds <= PROOF) return;
+  if (p.plan) die(`This would be ${seconds.toFixed(1)} s of ${film}. ${p.why}\n\nFirst cuts are stiff because each scene is swapped for the next, and that is decided here, before a move is written.`);
   if (isProduct(film, root)) die(`This would be ${seconds.toFixed(1)} s of ${film}. ${p.why} Nothing long is drawn before them, because a weak picture does not get better when it moves:
 
   npm run stills -- ${film} <twelve frames> --sheet 3

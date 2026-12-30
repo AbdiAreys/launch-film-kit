@@ -7,102 +7,106 @@ description: Make a launch film of 10 to 75 seconds for software (an app, an AI 
 
 You make the film a good software company would pay a studio for and put at the top of its page. This page is the whole method. Go down the steps in order, and open another page only where a step names it.
 
-It comes from films that such companies paid for, measured frame by frame. Agents get one thing wrong: **the words are calm, and the picture round them is full, quick and always at work.**
+Three films were made this way, for three products, and the person they were made for liked the idea of each: [Slowlane](../../../films/slowlane/README.md), [Bygone](../../../films/bygone/README.md) and Twinbase. [How they were built, and what was wrong with their first cuts](../../../docs/three-films.md) is the one page to read before you begin. Take over how they are made, never how they look.
 
-## What those films do
+## What holds, and what is yours
 
-| | They do | Agents do |
-| --- | --- | --- |
-| Frame | Full, to its edges and past them. Only the place where the words stand is empty | One card in the middle of nothing |
-| Picture | One idea of its own, taken from what the product does, that everything is made of | Another layout for every line |
-| Ground | One quiet ground with a tint of the film's own photographs in it, or pure black. Now and then a whole frame of photograph, or of the accent | Plain grey, or a new loud colour in every shot |
-| Words | One normal sans, medium weight, 6 to 15% of the height, one line, two to six words. They stand still | Giant heavy letters that stretch, slide and wobble |
-| Colour | One accent, taken from a photograph in the film. It means one thing: ours, new, on. Loud colour fills a few percent of the picture | Four accents, or whole frames of a loud one |
-| The product | The real screen, whole, with true names, numbers and photographs in it. Then so near that one control fills the frame | A box with a label on it |
-| Content | The work of the people who use the product, inside the product | Icons, dots, arrows |
-| Change | One thing travels, grows or closes up until it is the next one. A hard cut about once in seven seconds | One scene swapped for the next, a wipe, a fade |
-| Rhythm | Everything at once for a third of a second, then a rest. Four to seven rests in ten seconds, half a second or more each | Everything moves all the time, or nothing does |
+These eight hold in every film. Each has its step below.
 
-A rest is not a frozen picture. **The words rest, and the product goes on under them:** a graph runs on, people in a crowd scroll, a number counts, a list fills, a thumb tries again.
+1. **One case.** The film follows one thing with a name and a number, from the trouble to the end.
+2. **One picture** that everything is made of, taken from what the product does.
+3. **The customer's world is real:** photographs, names, places, prices.
+4. **The product is drawn whole,** in code, as if it had to ship. Then one control, near.
+5. **One stage.** Things become the next thing. At most three hard cuts in the film.
+6. **Calm words.** One sans at medium weight, two to six words, standing still.
+7. **Pause anywhere, and it is a whole picture.**
+8. **Three rounds** on the first whole cut, each with a list of faults.
 
-Calm words are easy, and then the film is **too plain**. What it lacks is step 3.
+**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes, the music. Nobody may lay your film beside one of the three and think the same hand made both. Strike what they used: phones on a road, code lines that become photographs, a table that parts in two, a black ground with furniture and one bright accent.
 
-The example is [Slowlane](../../../films/slowlane/README.md). Open [its sheet](../../../docs/media/slowlane.jpg), then `Film.tsx`. Take over how it is built, never how it looks.
+You may break one of the eight for a better idea. Say which, and why, in `brief.md`.
 
 ## 0. Begin
 
-`npm run new -- <film> --name "Product"` makes the folder, `brief.md` and an empty film. If there is no `films/` here, clone `https://github.com/AbdiAreys/launch-film-kit` beside the product, run `npm install`, and work in that copy.
+`npm run new -- <film> --name "Product"` makes the folder, `brief.md` and a small moving starter. If there is no `films/` here, clone `https://github.com/AbdiAreys/launch-film-kit` beside the product, run `npm install`, and work in that copy.
 
 Read what the product says about itself, and look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you take for granted, and go on.
 
-## 1. Say it in six lines
+## 1. One case, in six lines
 
-Write the story in `brief.md` as six lines somebody could retell: what goes wrong today, the name, what you do with the product, what it does by itself, what you have at the end. For each line write **the one picture that proves it without words.** "Only one percent gets it" is a hundred phones, and one of them is new. If a line has no such picture, change the line. Claim nothing the person did not confirm.
+Do not tell the product, tell **one case** of it: the two-second wait that somebody in Oslo still needs, row 8,214,067 that broke, the 400 people who saw the bug. Everything on screen belongs to that case, and its numbers agree from the first frame to the last.
 
-## 2. Make the world of the customer
+Write it in `brief.md` as six lines somebody could retell. Beside each line goes **the one picture that proves it without words.** "Only one percent gets it" is a hundred phones, and one of them is new. If a line has no such picture, change the line. Claim nothing the person did not confirm.
 
-Show whose work the product is about: their company, their app, eighteen real entries with names, places and prices, and free photographs good enough to want. This is where the colour of the film comes from. `npm run photos -- search <slug> <words>`, `sheet`, `get`. Never lorem, never "Item 1", never a grey bar for a line of text. Code only for people who write it: true lines, readable, few.
+The films run 26 to 28 seconds, and this order carried all three. Move the borders, leave no part out:
 
-## 3. Find the picture everything is made of
+| Seconds | Part |
+| --- | --- |
+| 0 to 6 | The customer's world at work, as large as the frame. Then the case goes wrong in it |
+| 6 to 8 | The name. It comes out of the picture |
+| 8 to 12 | The product, whole. Then its one control, and a hand presses it |
+| 12 to 20 | What it does by itself, step by step, with the numbers of the case |
+| 20 to 24 | The whole crowd again, and changed. The largest frame of the film |
+| 24 to 27 | The end: the film's own picture, the mark, the name, one short line |
 
-Take the verb of the product and draw it as a place, so large and with so many things in it that it runs off all four edges. Slowlane lets one percent go first, so its film is a road: every lane is full of phones, a bug is a traffic jam, and the product opens one lane of its own. Then use nothing else. The ground, the crowd, the joins between shots, the mark and the last frame are all that picture, near or far.
+## 2. The world of the customer
 
-It is right when one frame without words says what kind of thing happens, when it holds things people want to look at, and when the next product cannot use it. Card grids, logo walls and dots with lines are everybody's.
+Whose work is it? Their company, their app, eighteen real entries, and free photographs good enough to want. The colour of the film comes from here. `npm run photos -- search <slug> <words>`, `sheet`, `get`. Never lorem, never "Item 1", never a grey bar for a line of text. Code only for people who write it.
 
-## 4. Draw the product as if it had to ship
+## 3. The picture everything is made of
 
-No screenshot and no recording: they cannot move and do not belong to the film. Draw the whole window in code, from the real one if there is one ([how](../../../docs/ui.md)): navigation, title, who did it and when, the numbers, the one control that matters. Three sizes of type, one spacing unit, hairlines, corners that agree with each other, nothing smaller than 20 pixels. Make the control a part of its own, so it can stand alone.
+Take the verb of the product and draw it as a place, with so many things in it that it runs off all four edges. Slowlane lets one percent go first, so its film is a road, and the product is a lane of its own. Bygone says why a line is there, so every line of code opens into the thing it was written for. Twinbase copies, so one row becomes two, and the two are the sign. Then use nothing else: the ground, the crowd, the changes, the mark and the last frame are that picture, near or far.
 
-Look at it beside a real product you admire. If it looks like a wireframe, it is not finished. The accent belongs to the thing you press.
+It is right when a frame without words says what kind of thing happens, and when the next product cannot use it. Card grids, logo walls and dots with lines are everybody's.
 
-One typeface, chosen with the film's own words: `npm run fonts -- suggest`, `sheet`, `use` ([set-film-type](../set-film-type/SKILL.md)). If there is no logo, the name gets a mark that comes out of the film: a shape that something in the story can turn into.
+## 4. The product, as if it had to ship
+
+No screenshot and no recording: they cannot move and do not belong to the film. Draw the whole window in code, from the real one if there is one ([how](../../../docs/ui.md)): navigation, title, who did it and when, the numbers, the one control that matters. Three sizes of type, one spacing unit, hairlines, corners that agree, nothing under 20 pixels. The control is a part of its own, so that it can stand alone.
+
+One ground with a tint of the photographs in it, or pure black. One ink. **One accent, and it means one thing:** ours, new, on. One typeface, chosen with the film's own words: `npm run fonts -- suggest`, `sheet`, `use` ([set-film-type](../set-film-type/SKILL.md)). No logo? The mark is a shape that something in the story turns into.
 
 ## 5. Twelve stills, before anything moves
 
-`npm run stills -- <film> <twelve frames> --sheet 3`. They should read as one brand and as twelve different pictures: one photograph as large as the frame, a line of words with a thing between them, a crowd, the name, the window, one control very near, a big thing beside its numbers, the crowd again and changed, the end.
-
-At least nine of the twelve are full to the edges. Make every still again that you would not put on the company's website.
+`npm run stills -- <film> <twelve frames> --sheet 3`. One brand, twelve different pictures, two for each part of the table. At least nine are full to the edges, and only the place where the words stand is empty. One card in the middle of nothing is the usual fault, and "too plain" is what people say of it. Make every still again that you would not put on the company's website.
 
 **Show this sheet to the person, and wait for the answer if there is somebody to answer.**
 
-## 6. Move it
+## 6. The whole movement, in plain blocks
 
-The parts are in `src/engine/product.tsx`: `Say`, `Count`, `Cursor`, `Graph`, `own` (a crowd in which everybody has a clock). `src/engine/motion.ts` has the easings.
+First cuts are stiff because each scene is swapped for the next. So write the table in `brief.md`, seven to twelve rows, before you write a move: **what is there, what of it stays, what it becomes.** The bar with the line is the pill, the pill is the logo. If nothing stays, it is a cut: three at most, each where the story breaks.
 
-- 30 frames a second, 120 beats a minute, 15 frames a beat. Changes land on beats. Every frame number is in `timing.ts`.
-- **Burst, then rest.** A change takes 6 to 14 frames, quick at once and soft at the end. Then nothing new comes for at least 12 frames, and for 20 to 40 where there is something to read.
-- **In a rest, the thing the line is about keeps working.** It does what it would really be doing, away from the words. Never a drift, a wobble, a pulse or a slow zoom.
-- **Letters stand still.** Words are simply there, one after another on their final place, three frames apart. To change a sentence, change only the word that differs.
-- **A hand causes it.** A cursor or a thumb arrives, presses, and the next thing happens because of that.
-- **One stage.** Do not write a list of scenes that replace each other: that is stiff. First write down for every change what stays and what it becomes: the bar with the line is the logo, the logo is the corner of the window, the marked sentence is the answer. `flow` in `src/engine/flow.ts` moves a thing on without stopping it, and its neighbours follow a frame or three later.
-- **Pause anywhere, and it is a whole picture.** No word cut through by an edge that cannot be seen, no page, card or window that stands there empty, not even for two frames. Words travel whole with the thing they stand on, or come and go as whole words. What opens has its content in it.
-- **Far, then four times as near,** in 8 to 14 frames, and never twice in the same way. No view stays longer than a second and a half.
-- **Crowds change in a wave** that starts at the cause and is over in 12 to 24 frames. Each one changes in a single frame.
-- Numbers take big steps first, then small ones.
-- **The biggest frame comes just before the end, and the end grows out of it.** The film's own picture, the mark, the name, one short line, for two seconds.
+Then build one component that draws the whole film. Each thing is on it from the frame it appears until it has become something else. Put plain blocks there first, right in size and colour, and run all of it: `npm run demo -- <film>`. Can the eye follow one thing through each change? Only then put the real parts on.
 
-`npm run demo -- <film>` after every section. Keep each cut.
+- 30 frames a second, 120 beats a minute, 15 frames a beat. Every number is in `timing.ts`, named after what somebody sees.
+- `flow` and `flowBox` ([flow.ts](../../../src/engine/flow.ts)) move everything. The frame of a key is where the move is fastest: put it on a beat. The next move begins before the last has settled. Neighbours follow the touched one, 1 to 3 frames apart.
+- **Burst, then rest.** A change takes 6 to 14 frames. Then nothing new for 12, or for 20 to 40 where there is something to read. Four or five rests in ten seconds.
+- **In a rest the product goes on:** a graph runs, a number counts, a thumb tries again. Never a drift, a wobble, a pulse or a slow zoom.
+- **A hand causes it.** It arrives, presses, and the next thing happens because of that. Crowds change in a wave from there, each one in a single frame, all in 12 to 24.
+- **Words are whole.** They come word by word, three frames apart, on their final place (`Say`), and leave as whole words. No edge travels through a word, a tile or a page, unless a solid thing you can see lies over it. What opens has its content in it.
+- The camera stands and things move. Nothing bounces, bends or stretches. Pictures are cropped.
 
-## 7. Give it one piece of music
+## 7. One piece of music
 
-Skill [score-launch-film](../score-launch-film/SKILL.md). One piece from the first frame to the last that never stops or jumps for the picture. What a hand touches is heard, very softly. Words, cuts and pictures that change make no sound.
+Skill [score-launch-film](../score-launch-film/SKILL.md). One piece from the first frame to the last that never stops or jumps for the picture. What a hand touches is heard, softly.
 
-## 8. Check it
+## 8. Three rounds
 
-- `npm run bar -- <film>` counts calm frames, rests, hard cuts and how much moves at once. It knows when a film is nervous, dead, stiff or too plain, and not when it is good.
-- `npm run check -- <film>` finds what is broken: a missing credit, a cut off the beat, a mix that is too loud.
-- Look at **every** frame of every change, large: half letters, a number that is wrong for three frames, something that happens before its cause.
-- Tell the film back without its words. What you cannot tell is missing. Then build the weakest two seconds again.
-- `npm run qa -- <film>` gives it to new agents who open every frame. They find faults well. Whether it is good, only the person can say. Until then it is a cut, and you call it one.
+A first whole cut is a draft, however good the idea is. For each round:
 
-Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
+1. `npm run motion -- <film> --changes` lays out **every frame of every change**, large. Look at all of them, or give the sheets and points 1 to 7 to a new agent, which sees more than the one who drew it.
+2. Look for: half a word, an empty card, a thing that jumps, something before its cause, a hand on a word, a sentence that says the opposite when half of it is gone.
+3. Write **at most four faults** in `brief.md` under the cut: the frames, what is wrong, what will be there instead. Mend those and nothing else. Keep every cut.
+4. `npm run bar -- <film>` says whether it is nervous, dead, stiff or plain. `npm run check -- <film>` finds what is broken. Neither knows whether it is good.
+
+Then tell the film back without its words. What you cannot tell is missing.
+
+Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Until then it is a cut, and you call it one. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
 
 ## Always
 
 - Say what you can perceive. Most models see stills and hear nothing. Never describe motion or sound you have not seen, heard or measured.
 - Ask before money and before publishing. Every paid step has `--dry-run`. No key in a file, a log or a commit.
 - Every photograph, font and sample that is not yours gets a line in `credits.md`. No AI video, no recognisable people.
-- You may break a rule for a better idea. Say which and why.
 
 ## The other kind of film
 

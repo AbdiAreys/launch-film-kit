@@ -1,4 +1,4 @@
-// npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 10] [--picture]: copies templates/film (a film about a product) or templates/picture (one made of pictures) to films/<id> and
+// npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 14] [--picture]: copies templates/film (a film about a product) or templates/picture (one made of pictures) to films/<id> and
 // fills in the name, the tempo and the length. The copy is a bare film that renders at once; everything in it is meant to be replaced.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -108,10 +108,10 @@ export const newFilm = ({root, kit = ROOT, rand = Math.random, picture = false, 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values: o, positionals} = cli(
     `
-npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 10] [--picture]
+npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 14] [--picture]
 
-Makes films/<id>: a brief to fill in, a timing on the beat grid, a starter score and a music plan, a placeholder font, and a film that says only the name.
-Draw your own in it, step by step as in the skill make-launch-film. <id> is a lower-case folder name. 10 bars at 120 BPM are 20 seconds.
+Makes films/<id>: a brief to fill in, a timing on the beat grid, a starter score and a music plan, a placeholder font, and a film of plain blocks that become each other on one stage.
+Draw your own in it, step by step as in the skill make-launch-film. <id> is a lower-case folder name. 14 bars at 120 BPM are 28 seconds.
 
 --picture makes the other kind, a film that stands on pictures (docs/picture-film.md): ten seconds in which a product's button is made many, somebody asks for
 something and it is done, with one old picture for half a second. Everything in it is replaced.
@@ -122,7 +122,7 @@ something and it is done, with one old picture for half a second. Everything in 
   );
   if (!positionals[0]) die('Name the film: npm run new -- <id> --name "Product"');
   try {
-    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars ?? (o.picture ? 5 : 10)), picture: o.picture});
+    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars ?? (o.picture ? 5 : 14)), picture: o.picture});
     looked('new', positionals[0]);
     console.log(`films/${positionals[0]}: ${files.length} files.\nNext: ${o.picture ? 'docs/picture-film.md' : 'step 1 in .agents/skills/make-launch-film/SKILL.md'}, and fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}.`);
   } catch (e) {
