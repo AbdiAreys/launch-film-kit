@@ -15,7 +15,7 @@ from pedalboard import Compressor, HighShelfFilter, Limiter, Pedalboard, time_st
 from pyloudnorm import Meter
 
 HERE = Path(__file__).parent; KIT = HERE.parents[2] / 'assets' / 'samples'
-film = json.loads(Path(sys.argv[1]).read_text(encoding='utf8')); E, FRAMES = film['events'], film['frames']
+film = json.loads(Path(sys.argv[1]).read_text(encoding='utf8')); E, FRAMES = {k.split('.', 1)[-1]: f for k, f in film['events'].items()}, film['frames']
 SR = 48000; F = SR // 30; N, TAIL = FRAMES * F, 3 * SR; M = N + TAIL
 rng = np.random.default_rng(7); db = lambda x: 10 ** (x / 20); hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 filt = lambda x, kind, f, o=2: sosfilt(butter(o, f, kind, fs=SR, output='sos'), x, axis=0).astype('f4')

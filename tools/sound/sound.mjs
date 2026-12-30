@@ -75,7 +75,7 @@ if (!track && !['own', 'elevenlabs', 'samples'].includes(score)) die(`--score ${
 if (a.take != null && score !== 'elevenlabs') die('--take only goes with --score elevenlabs');
 const foley = a.foley ?? (['own', 'samples'].includes(score) ? 'models' : 'takes');
 if (!['takes', 'models'].includes(foley)) die(`--foley ${foley}: use takes or models`);
-if (!plan) need(sound('cues.json'), 'It says which sound plays on which event; the format is at the top of tools/sound/mix.py.');
+if (!plan && !existsSync(sound('cues.json'))) die(`No ${rel(sound('sfx-plan.json'))}. It lists every effect with its reason (.agents/skills/launch-sfx/SKILL.md). A film with no effects at all has {"cues": [], "silent": {"main.*": "why"}}.`);
 const own = !plan && score === 'own' && !existsSync(sound('foley.json')); // make.py plays every sound, so nothing has to be modelled
 if (!own && !plan) need(sound('foley.json'), 'It lists the sounds to model; the format is at the top of tools/sound/foley.py.');
 

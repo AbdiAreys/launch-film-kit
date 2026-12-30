@@ -49,7 +49,7 @@ m = placed['masters']['mix']
 d.text((PAD, 14), f"{film['film']}: {m['lufs']:.1f} LUFS, true peak {m['true_peak']:.1f} dBTP, {len(cues)} effects", fill=INK, font=font)
 for y0, y1, x, color, label in ((50, 250, mix, WAVE, 'the mix, with the bars'), (262, 420, fx, FX, 'the effects alone')):
     d.rectangle([PAD, y0, W - PAD, y1], fill=PANEL)
-    for b in range(film['bars'] + 1):
+    for b in range(int(film['bars']) + 1):  # a film may end inside a bar
         d.line([(px(b * film['bar_frames'] / fps), y0), (px(b * film['bar_frames'] / fps), y1)], fill=DIM)
     wave(x, (PAD, y0, W - PAD, y1), color)
     d.text((PAD + 8, y0 + 6), label, fill=INK, font=small)
