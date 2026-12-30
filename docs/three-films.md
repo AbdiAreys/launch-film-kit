@@ -35,7 +35,7 @@ The quotes are the owner's. The rest was found by a second pair of eyes.
 
 ## How the rounds went
 
-Slowlane took thirteen cuts, Bygone ten, Twinbase nine. The first whole cut had the idea. The next one or two were built again on one stage. Then came three or four rounds that were all alike: the film was drawn, somebody who had not made it looked at every change large, wrote down two to four faults with their frames and what should be there instead, and only those were mended.
+Slowlane took thirteen cuts, Bygone eleven, Twinbase ten. The first whole cut had the idea. The next one or two were built again on one stage. Then came three or four rounds that were all alike: the film was drawn, somebody who had not made it looked at every change large, wrote down two to four faults with their frames and what should be there instead, and only those were mended.
 
 Two things made that work. The list was short, so nothing good was broken on the way. And each fault said what will be there instead, because "smoother" is no instruction.
 
@@ -48,6 +48,6 @@ In ten seconds of film, measured on their last cuts (`npm run bar`):
 | | Slowlane | Bygone | Twinbase | Studied films, the middle one |
 | --- | --- | --- | --- | --- |
 | Hard cuts | 1.1 | 0 | 0 | 1.4 |
-| Rests | 4.2 | 4.6 | 4.6 | |
+| Rests | 4.2 | 5.0 | 4.3 | |
 | Frames in which nearly nothing moves | 29% | 28% | 26% | |
 | The name comes at | 6.5 s | 7.7 s | 8.0 s | |

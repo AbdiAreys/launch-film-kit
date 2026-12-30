@@ -383,8 +383,8 @@ const Answer: Part = ({f}) => {
 const answer = (f: number): Box => flowBox(f, [[0, {x: 960 - 360 * Z, y: 540 + 14 * Z, w: 1361, h: 60 * Z}], [E.answer - 1, {x: 76, y: 186, w: 1764, h: 174}], [E.again + 1, {x: 312, y: 298, w: 1270, h: 174}], [E.del2 + 5, WARN]], 0.382);
 const WhiteAgain: React.FC<{f: number; under: boolean}> = ({f, under}) => {
   if (f < E.answer - 2 || f >= HAND || under !== f < E.again - 7) return null;
-  const o = answer(f);
-  const p = go(f, E.answer + 9);
+  // it comes in from above, whole: behind the answer half of its words would be covered
+  const p = go(f, E.answer + 8, 0.396);
   const b = flowBox(f, [[0, {x: 76, y: 56, w: 860, h: 120}], [E.again, L]]);
   // it begins to go, letter by letter, and it is held
   const w = b.w - 420 * (go(f, E.del2 + 2, 0.536) - go(f, E.del2 + 9, 0.449));
@@ -392,7 +392,7 @@ const WhiteAgain: React.FC<{f: number; under: boolean}> = ({f, under}) => {
   const pad = flow(f, [[0, 36], [E.again, L.pad]]);
   const deleting = f > E.del2 - 3 && f < E.del2 + 24;
   return (
-    <div style={{...abs(lerp(o.x + 10, b.x, p), lerp(o.y + 20, b.y, p), w, b.h), background: C.ink, borderRadius: round(b.h), overflow: 'hidden'}}>
+    <div style={{...abs(b.x, b.y - 190 * (1 - p), w, b.h), background: C.ink, borderRadius: round(b.h), overflow: 'hidden'}}>
       <div style={{...abs(pad, 0, 1500, b.h), ...mid}}><Letters size={size} n={deleting ? lettersIn(w - TAIL, size, pad) : 17} caret={deleting && f % 16 < 12} /></div>
     </div>
   );

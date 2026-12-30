@@ -44,9 +44,10 @@ One table of places for everything that lives longer than one scene: that is the
 
 ### Smooth
 
-Two of three films were called "too jagged", and the third was not. Measured side by side, these four made the difference:
+Two of three films were called "too jagged", and the third was not. Measured side by side, these made the difference:
 
-- **What belongs together moves together.** A shop with 32 things in it is one sheet that is lifted, and one thing on it goes its own way. Thirty-two things that each fly to their own place, one after the other, are torn paper on every frame in between.
+- **What belongs together moves together.** A shop with 32 things in it is one sheet that is lifted, and one thing on it goes its own way. Thirty-two things that each fly to their own place, one after the other, are torn paper on every frame in between. A wall, a table, a page of rows: one lateness for all of it, and that is none.
+- **What opens out of something is that thing at first, and nothing else.** A photograph in a window opens into a wall of photographs around it. Its words begin at no size at its edge, and are always as large as the room beside it lets them be. So none of them is ever cut through.
 - **Quickness 0.34 for something large, 0.38 for the rest, and never above 0.42 over a long way.** At its fastest a thing goes 0.27 times that number of its way in one frame.
 - **Place what moves with `abs` from `flow.ts`, never with `left` and `top`.** Those are rounded to whole pixels, so a slow thing goes, waits, and goes again. `src/Root.tsx` turns every film by a twenty-fifth of a degree for the same reason: words that stand exactly level snap from line to line.
 - **Send 60 frames a second:** `npm run demo -- <film> --60`. The steps are half as large. The one with 30 is for you and for the tools.

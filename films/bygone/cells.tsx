@@ -56,13 +56,12 @@ type Look = {
   /** how large its mark "Paid" is; without it the words say what they say */ paid?: number;
   /** what comes out from behind the picture, over the words under it */ behind?: React.ReactNode;
   /** the picture itself is covered: only what came from behind it is left */ covered?: boolean;
-  /** 0 to 1: the whole of it turns into its line at once, with all its words */ turn?: number;
   /** 0 to 1: how much more light it has while it is out */ glow?: number;
   /** a bar that has the corners of a card */ corner?: number;
 };
 /** An edge that comes to its end in time, and does not creep over the last ten pixels. */
 export const edge = (v: number) => Math.min(1, v * 1.05);
-const Cell: React.FC<Look> = ({n, b, k, s: s0 = 0, cover, text, first = 0, cap = 0, dim = 0, lit = 0, t, fade = 1, paid, behind, covered, turn = 0, glow = 0, corner}) => {
+const Cell: React.FC<Look> = ({n, b, k, s: s0 = 0, cover, text, first = 0, cap = 0, dim = 0, lit = 0, t, fade = 1, paid, behind, covered, glow = 0, corner}) => {
   if (covered) return <>{behind}</>;
   if (b.y > 1090 || b.y + b.h + 62 < -10 || b.x > 1930 || b.x + b.w < -10) return null;
   const open = edge(s0);
@@ -82,8 +81,6 @@ const Cell: React.FC<Look> = ({n, b, k, s: s0 = 0, cover, text, first = 0, cap =
           <div style={{...abs(b.x - from, 0, b.w, b.h), filter: dim > 0.01 ? `grayscale(${light}) brightness(${lerp(1, lerp(lerp(0.34, 0.7, glow), 0.44, lit), dim)})` : undefined}}><Goods n={n} t={t} w={b.w} h={b.h} tall={SALES[n].ph > SALES[n].w * 1.5} /></div>
         </div>
       )}
-      {turn > 0 && s === 0 && <div style={{...abs(b.x, b.y, b.w, b.h), background: cover, opacity: turn, borderRadius: `${r[0]}px ${r[1]}px ${r[1]}px ${r[0]}px`}} />}
-      {turn > 0 && s === 0 && text && <div style={abs(b.x, b.y, 1700, b.h)}>{text(1e6)}</div>}
     </>
   );
 };
@@ -154,7 +151,7 @@ export const PhoneAgain: React.FC<{f: number}> = ({f}) => {
   const out = E.dark - 3 + after(cx(T), cy(T), 380, 385, 180, 11);
   const dim = ramp(f, out, out + 4);
   const b = phoneBox(f);
-  return <Cell n={PHONE} b={b} k={flow(f, [[0, 1], [E.wall, 0], [E.back, 1]])} s={f > E.line1 + 1 ? 1 : 0} turn={f === E.line1 + 1 ? 0.62 : 0} glow={go(f, E.back - 5)} cover={C.ink} text={line214(b.h)}
+  return <Cell n={PHONE} b={b} k={flow(f, [[0, 1], [E.wall, 0], [E.back, 1]])} s={f > E.line1 ? 1 : 0} glow={go(f, E.back - 5)} cover={C.ink} text={line214(b.h)}
     cap={flow(f, [[0, 0], [E.wall + 6, 1], [E.back - 5, 0]])} dim={dim} lit={dim < 1 ? 0 : tries(f, PHONE)} t={people(f, out, PHONE)} />;
 };
 
