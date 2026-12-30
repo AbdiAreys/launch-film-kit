@@ -5,7 +5,7 @@
 """Measure a finished film on the things that separate a strong launch film from a weak one, picture and sound.
 
 Run by tools/cli/bar.mjs (npm run bar). One JSON object per file on stdout: {"file": ..., "m": {metric: value}}.
-The picture is read at 10 fps, 256 x 144, at 15 fps, 320 x 180, for what moves at once, and at 30 fps, 160 x 90, for how often it rests; the sound at 48 kHz stereo.
+The picture is read at 10 fps, 256 x 144, at 15 fps, 320 x 180, for what moves at once, at 30 fps, 160 x 90, for how often it rests, and at 3 fps, 800 x 450, for how long it stays with one picture; the sound at 48 kHz stereo.
 """
 import json
 import subprocess
@@ -145,6 +145,37 @@ def changes(v, seconds):
     return {"cuts_10s": round(hard / max(seconds, 0.1) * 10, 1), "travel_share": round(float(travels / max(1, travels + hard)), 2)}
 
 
+def one_picture(path):
+    """The longest time, in all, that a film shows one and the same photograph, in seconds, also when it leaves it and comes back. Pictures are told apart by their texture, so another ground,
+    another colour, a move, a turn or a little more size does not make a new one. Another photograph does. Three looks a second."""
+    w, h, fps = 800, 450, 3
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={fps},scale={w}:{h}", "-pix_fmt", "gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    n = len(raw) // (w * h)
+    sift, near = cv2.SIFT_create(700, contrastThreshold=0.03), cv2.BFMatcher()
+    seen, times = [], []
+    for f in np.frombuffer(raw[: n * w * h], np.uint8).reshape(n, h, w):
+        points, marks = sift.detectAndCompute(f, None)
+        if marks is None or len(marks) < 20:
+            continue
+        at = np.array([p.pt for p in points], np.float32)
+        best, which = 0.08, None
+        for k, (at0, marks0) in enumerate(seen):
+            good = [m[0] for m in near.knnMatch(marks, marks0, k=2) if len(m) == 2 and m[0].distance < 0.75 * m[1].distance]
+            if len(good) < 8:
+                continue
+            cv2.setRNGSeed(0)
+            _, same = cv2.estimateAffinePartial2D(at[[m.queryIdx for m in good]], at0[[m.trainIdx for m in good]], ransacReprojThreshold=5)
+            share = 0 if same is None else same.sum() / max(20, min(len(marks), len(marks0)))
+            if share > best:
+                best, which = share, k
+        if which is None:
+            seen.append((at, marks))
+            times.append(1)
+        else:
+            times[which] += 1
+    return {"one_picture": round(max(times, default=0) / fps, 1)}
+
+
 def flat_share(path):
     """Share of the frame where nothing at all happens: 8 px squares, at 480 x 272, whose brightness stays within 3 of 255.
     Light, photographs, paper, paint and depth all break it up. Flat colour with boxes on it does not."""
@@ -209,7 +240,10 @@ def sound(path):
 
 def one(path):
     try:
-        return {"file": path, "m": {**picture(path), **at_once(path), **calm(path), "flat_share": flat_share(path), "hollow": hollow(path), **sound(path)}}
+        with ThreadPoolExecutor(1) as beside:  # the slowest of them, so it runs beside the others
+            same = beside.submit(one_picture, path)
+            m = {**picture(path), **at_once(path), **calm(path), "flat_share": flat_share(path), "hollow": hollow(path), **sound(path)}
+            return {"file": path, "m": {**m, **same.result()}}
     except Exception as e:  # one bad file must not stop a batch
         return {"file": path, "error": str(e)}
 

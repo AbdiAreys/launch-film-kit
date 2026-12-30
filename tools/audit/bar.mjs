@@ -211,7 +211,8 @@ export const PRODUCT = [
   {key: 'at_once', label: 'part of the picture that moves at once', unit: '%', min: 0.12, fix: 'Too plain: calm words with nothing round them. Give the frame the one picture that everything is made of, and let it work to all four edges.'},
 ];
 /** "**Look:** act": one real thing acts out what the product does (docs/act-film.md). Measured on the four cuts of films/chameleon and films/rooster, two of which their owner called "fire" at first sight.
- * Both keep one thing on stage, fill the frame with it, change the ground with it, and never cut. Chameleon rests four times in ten seconds and Rooster never, and their owner wanted them "just without the constant motion". */
+ * Both keep one thing on stage, fill the frame with it, change the ground with it, and never cut. Chameleon rests four times in ten seconds and Rooster never, and their owner wanted them "just without the constant motion".
+ * one_picture is from the act films that were judged: 1.7 to 3.7 s in the ones that were liked, 5 in the calmer cut of Rooster, 5.7 in one whose movement was "poorly executed", 7 in one that was "too stagnant" and met every other row. */
 export const ACT = [
   {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 8, fix: 'Begin inside the act: the mouth is open and the word is on its way on frame 0.'},
   {key: 'motion', label: 'movement', unit: '', min: 10, fix: 'The thing hardly acts. It moves in its own parts, as far as they go in life, and what it does happens to the words. Never sway or bend the whole picture to reach this number, it smears: if the thing has no parts that move, it is the wrong thing (docs/act-film.md, step 1).'},
@@ -220,6 +221,7 @@ export const ACT = [
   {key: 'colour', label: 'strong colour', unit: '%', min: 0.4, fix: 'One flat, loud colour behind it, taken from the thing or hard against it.'},
   {key: 'rests_10s', label: 'rests in ten seconds', unit: '', min: 2, fix: 'It never stops. After each act nothing new comes for half a second or more, and the thing only breathes and looks (docs/act-film.md, step 6).'},
   {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 2, fix: 'Ten seconds have no room for a wait longer than this. A rest is half a second to a second and a half.'},
+  {key: 'one_picture', label: 'longest time with one and the same picture', unit: 's', max: 5, fix: 'It is stagnant: one photograph for this long in all, also where it comes back. Another ground, another word or a lost arm does not make it new. Give the next part another photograph of the thing: its other side, the whole of it, its skin from near, others of its kind (docs/act-film.md, step 2). Never answer this with more movement.'},
   {key: 'cuts_10s', label: 'hard cuts in ten seconds', unit: '', max: 1, fix: 'It is cut together. The thing stays on stage, and an edge of this picture becomes an edge of the next.'},
   {key: 'still_share', label: 'time in which nothing at all moves', unit: '%', max: 0.1, fix: 'It is a photograph again. Alive means: it breathes, it looks somewhere, it blinks.'},
 ];

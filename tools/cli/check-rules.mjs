@@ -146,6 +146,23 @@ export const explainFindings = (briefText) => {
   return [f(said.length * 3 > rows.length ? 'error' : 'warn', `${said.length} of ${rows.length} lines are said and nothing on screen does them (${said.slice(0, 3).map((r) => `"${r.line}"`).join(', ')}${said.length > 3 ? ', ...' : ''}). Change the picture so that it does what the line says, or cut the line (docs/pictures/explain.md).`)];
 };
 
+/** How many pictures of its one thing an act film plans, and how long one of them may stay, in seconds. The two that were called "fire" have four, and none for longer than 3.7 (5 in the later, longer
+ * Rooster). One that showed a starfish from above for most of its 16 seconds was "too stagnant", and only its arms, its words and its ground had changed (docs/act-film.md, step 2). */
+export const VIEWS = 4;
+export const ONE_PICTURE = 5;
+const viewFindings = (text) => {
+  const rows = tableRows(text, 'seen of it').filter((r) => r.some(Boolean));
+  const full = rows.filter((r) => says(r[1]) && says(r[2]));
+  if (full.length < VIEWS) return [f('error', `brief.md plans ${full.length} of at least ${VIEWS} pictures of the thing. Under "## What is seen of it": the seconds, the picture, from where and how large, what it does there. A film with one picture is stagnant, however much its ground and words change (docs/act-film.md, step 2).`)];
+  const out = [];
+  const plain = (r) => `${r[1]} ${r[2]}`.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const twice = full.filter((r, i) => full.findIndex((o) => plain(o) === plain(r)) !== i);
+  if (twice.length) out.push(f('error', `brief.md plans the same picture twice: "${twice[0][1]}". Show another side of the thing, its skin from near, the whole of it, or others of its kind (docs/act-film.md, step 2).`));
+  const long = full.filter((r) => { const [a, b] = [...r[0].matchAll(/\d+(?:\.\d+)?/g)].map(Number); return b - a > ONE_PICTURE; });
+  if (long.length) out.push(f('error', `"${long[0][1]}" stays from ${long[0][0]}. No picture of the thing stays longer than ${ONE_PICTURE} seconds: bring the next one (docs/act-film.md, step 2).`));
+  return out;
+};
+
 /** The most hard cuts a film about a product plans. The three it was learned from have three, none and none. */
 const PLANNED_CUTS = 3;
 /** One case that the whole film follows, and for every large change what stays on screen while it happens. Films whose brief had neither came out with a good idea and stiff movement: each scene
@@ -159,6 +176,7 @@ export const stageFindings = (briefText, timing) => {
     if (says(line('The act')) < 4) out.push(f('error', 'brief.md names no act. After "**The act:**" goes what the product does, as one verb, and the real thing that does it with its own body (docs/act-film.md, step 1).'));
     const things = line('Eight things').split(/[,;]/).filter((x) => x.trim()).length;
     if (things < 8) out.push(f('error', `brief.md has ${things} of eight things. After "**Eight things:**" go eight that could act it out, from eight corners of life, with commas between them. The first three are everybody's (docs/act-film.md, step 1).`));
+    out.push(...viewFindings(text));
   } else if (says(line('The one case')) < 4) out.push(f('error', 'brief.md names no case. After "**The one case:**" goes the one thing with a name and a number that the whole film follows, from the trouble to the end (make-launch-film, step 1).'));
   const rows = tableRows(text, 'becomes the next').filter((r) => r.some(Boolean));
   const least = act ? 4 : 5;

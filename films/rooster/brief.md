@@ -32,6 +32,15 @@ The product does not exist, so these are its rules.
 | More red! Louder! Bigger! | Three birds in a call cry in their own languages, and half a second later the line is pushed out by one in English | 6.9 to 10.5 |
 | TONGUES | The last bird fills the frame and calls the name | 10.5 to 14 |
 
+## What is seen of it
+
+| Seconds | The picture | From where, and how large | What it does there |
+| --- | --- | --- | --- |
+| 0 to 5 | Its head | From the side, cut off by the left and the lower edge | Throws itself up and crows, three times |
+| 5 to 7 | The spikes of its comb | So near that nothing else is there | Rise and fall like a voice, and push the words up |
+| 7 to 10 | Three birds in a call | A red one, a black one and a white one, each in its tile | Cry one after the other |
+| 10 to 14 | The white bird | From the other side, as high as the frame | Calls the name |
+
 ## How one picture becomes the next
 
 There is no cut. The frames are in [timing.ts](timing.ts).

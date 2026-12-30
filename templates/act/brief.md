@@ -39,6 +39,13 @@ The verb, and the one of the eight that does it with its own body.
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
 
+## What is seen of it
+
+At least four pictures, each on screen for five seconds at most, and no two alike. Another ground, word or colour is the same picture ([step 2](../../docs/act-film.md#2-its-photographs)).
+
+| Seconds | The picture | From where, and how large | What it does there |
+| --- | --- | --- | --- |
+
 ## How one picture becomes the next
 
 Four to ten changes, written before anything moves. "At" is the name of the event in `timing.ts`. If nothing stays, write `Nothing: a cut, because ...`. One of those at most.
