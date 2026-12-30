@@ -72,7 +72,7 @@ const p = pose(f, ways, TEMPER.shy, [with_it]);                                 
 - **Personality is in what it does,** never in how much it moves: it stops short, comes back to the same picture, goes away without a word, is glad once. Two of these are a character.
 - **It waits by lying still.** A hand that floats is a screen saver.
 - **Few ways, and long ones.** Five places in two seconds is a fly.
-- **It never lies on a word** that is being read, and two of them never cross. Send one round, or bring the picture in from the other side.
+- **It never lies on a word** that is being read, and two of them never cross. Where they wait, they stand in the order of the places they go to next, from left to right. If two still have to cross, give them each other's picture.
 - **It leaves over an edge,** and is out of the frame before it comes in from another one.
 
 [Sayso](../films/sayso/Film.tsx) is made of four of them.

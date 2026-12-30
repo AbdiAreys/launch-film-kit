@@ -46,7 +46,7 @@ def sample(name, seconds, hp=0, lp=0):
     return (x / np.abs(x).max()).astype('f4')
 
 # the harmony: G minor, and B flat from the moment somebody decides
-CHORDS = [(0, 31, (58, 62, 65, 69)), (E['dune'], 27, (58, 62, 65, 67)), (E['pool'], 31, (58, 62, 65, 69)), (E['rush'], 24, (58, 62, 63, 67)), (E['let'], 27, (58, 62, 65, 67)), (E['nobody'], 24, (58, 60, 63, 67)),
+CHORDS = [(0, 31, (58, 62, 65, 69)), (E['third'], 27, (58, 62, 65, 67)), (E['pool'], 31, (58, 62, 65, 69)), (E['rush'], 24, (58, 62, 63, 67)), (E['let'], 27, (58, 62, 65, 67)), (E['nobody'], 24, (58, 60, 63, 67)),
           (E['grab'], 26, (57, 60, 65, 67)), (E['flood'], 34, (58, 62, 65, 72)), (E['near'], 27, (58, 62, 67, 70)), (E['pick'], 29, (57, 60, 65, 72)), (E['go'], 34, (58, 62, 65, 72)), (E['close'], 27, (58, 62, 67, 70)), (E['line'], 29, (57, 60, 65, 72)), (E['last'], 34, (58, 62, 65, 74))]
 chord = lambda f: [c for c in CHORDS if c[0] <= f + 1][-1]
 END = E['last']
@@ -92,14 +92,14 @@ for bar in range(END // 60):
         x = stab(chord(f)[2], .13, float(OPEN[int(f * F)]))
         for n in range(4): put('stab', x if n == 0 else filt(x, 'lowpass', 2400 * .7 ** n), f + 11.25 * n, -17 - 5.5 * n, (0, -.7, .7, -.4)[n], wet=-7)
 # one note for each time somebody drags a picture in: the same four, a little higher every time, so the fight is a tune
-for i, (k, m) in enumerate((('sea', 70), ('town', 62), ('dune', 72), ('terrace', 69), ('pool', 62), ('snow', 74), ('again', 77))): put('stab', stab((m,), .22, .55), E[k], -15, (-.5, .5)[i % 2], wet=-4)
+for i, (k, m) in enumerate((('sea', 70), ('town', 62), ('third', 72), ('fourth', 69), ('pool', 62), ('snow', 74), ('again', 77))): put('stab', stab((m,), .22, .55), E[k], -15, (-.5, .5)[i % 2], wet=-4)
 for f, g in ((E['let'], -14), (E['flood'], -10), (E['go'], -12), (END, -9)): put('stab', stab(chord(f)[2], .7, .85 if f > E['let'] else .4), f, g, 0, wet=-2)
 
 # voice: her long vowels an octave and more down, no word left in them
 VOICE = sf.read(HERE.parents[1] / 'moons' / 'sound' / 'voice.flac', dtype='f4')[0]; CUT = {'ab': (22.57, 4.1, 68), 'eb': (12.27, 5.5, 75)}
 def sing(k, m, seconds):
     s, n, root = CUT[k]; x = VOICE[int((s + .2) * SR):int((s + n - .1) * SR)]; return time_stretch(x[None], SR, len(x) / SR / seconds, m - root, preserve_formants=False, transient_mode='smooth')[0]
-for a, b, k, m, g in ((E['dune'], E['rush'], 'ab', 58, -21), (E['let'], E['grab'], 'eb', 62, -18), (E['flood'], E['pick'], 'ab', 62, -17), (E['go'], E['close'] + 10, 'eb', 65, -16), (END, FRAMES + 20, 'eb', 65, -15), (END, FRAMES + 20, 'ab', 70, -19)):
+for a, b, k, m, g in ((E['third'], E['rush'], 'ab', 58, -21), (E['let'], E['grab'], 'eb', 62, -18), (E['flood'], E['pick'], 'ab', 62, -17), (E['go'], E['close'] + 10, 'eb', 65, -16), (END, FRAMES + 20, 'eb', 65, -15), (END, FRAMES + 20, 'ab', 70, -19)):
     x = fade(filt(filt(sing(k, m, (b - a) / 30 + .5), 'highpass', 170), 'lowpass', 2600), .25, .6)
     for p, d in ((-.6, 0), (.6, .6)): put('voice', x, a - 2 + d, g, p, wet=1)
 

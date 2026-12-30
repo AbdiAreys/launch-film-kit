@@ -36,7 +36,7 @@ The product does not exist, so these are its rules.
 | This one. No. This one. | Each of them presses another picture, and it is there, as large as the frame. No press stands for long | 0 to 7 |
 | Everybody has a favourite. Nobody decides. | Six small pictures and one button. Three hands come near the button, and none presses it | 7 to 10 |
 | ____ decides. | The hand that fought hardest takes "Nobody" out of the sentence and puts "Ines" there. The frame takes her colour | 10 to 12 |
-| Still mine. | She goes near. Each picture is as large as a window, with its owner on it and what they think. The row goes past her in one long glide, comes to rest at the sea, and she presses | 12 to 17 |
+| Or mine? That green! Still mine. | She goes near. Each picture is as large as a window, with its owner on it and what they think. The row goes past her in one long glide, comes to rest at the sea, and she presses | 12 to 17 |
 | Go somewhere. | The picture is the site, and all of them jump | 17 to 19 |
 | One question. One name. | The picture closes into the last letter of the name | 19 to 22 |
 
@@ -73,4 +73,5 @@ What would make somebody think that another film came from this kit: a row of pi
 - 1: 19 seconds. Three drafts came before it: cursors lay on words, two of them vanished in the middle of the frame, all of them floated while they waited, and tags opened empty.
   Still short: `bar` finds it nervous, because in the first six seconds a picture comes every half second and there is hardly a rest.
 - 2: nearer pictures, a beat for every line, and hands that wait. "too jagged", and "the cursor movements are not smooth either".
-- 3: Host Grotesk. Nobody drags anything: they press, and the picture is there. Every hand goes in one soft curve and lies still when it waits, and none crosses another one. The large pictures go past in one glide, where they used to stop and start. The owner has not seen it yet.
+- 3: Host Grotesk. Nobody drags anything: they press, and the picture is there. Every hand goes in one soft curve and lies still when it waits, and none crosses another one. The large pictures go past in one glide, where they used to stop and start. It was sent to the owner, who has not said anything about it.
+- 4: in cut 3 hands still ran into each other, three times, because each waited on the wrong side of its own picture. Kit has the dunes now and Olu the terraces, so all four stand in the order of their pictures. Kit looks in from below, and makes room when Bo comes for the name. The owner has not seen it yet.

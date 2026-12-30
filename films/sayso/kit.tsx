@@ -23,7 +23,7 @@ export type Who = 'ines' | 'bo' | 'olu' | 'kit';
 export const PEOPLE: Record<Who, {name: string; color: string; on: string; temper: Temper; note?: string}> = {
   ines: {name: 'Ines', color: '#F2452B', on: '#FFFFFF', temper: TEMPER.eager},
   bo: {name: 'Bo', color: '#2342E6', on: '#FFFFFF', temper: TEMPER.heavy, note: 'Still mine.'},
-  olu: {name: 'Olu', color: '#0B7A4A', on: '#FFFFFF', temper: TEMPER.dreamy, note: 'That light!'},
+  olu: {name: 'Olu', color: '#0B7A4A', on: '#FFFFFF', temper: TEMPER.dreamy, note: 'That green!'},
   kit: {name: 'Kit', color: '#FFC61A', on: '#10151C', temper: TEMPER.shy, note: 'Or mine?'},
 };
 

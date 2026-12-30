@@ -21,17 +21,17 @@ const DARK = '#04332F';
 const PRESSES: Press[] = [
   {pic: 'sea', at: E.sea, said: {put: [100, 60], size: 230, ink: DARK}},
   {pic: 'town', at: E.town, grows: true, said: {put: [1066, 34], size: 128, ink: C.white}},
-  {pic: 'dune', at: E.dune, grows: true, said: {put: [100, 44], size: 215, ink: '#0C2A52'}},
-  {pic: 'terrace', at: E.terrace, said: {put: [440, 290], size: 280, ink: C.white}},
+  {pic: 'terrace', at: E.third, grows: true, said: {put: [348, 290], size: 215, ink: C.white}},
+  {pic: 'dune', at: E.fourth, said: {put: [900, 36], size: 270, ink: '#0C2A52'}},
   {pic: 'loungers', at: E.pool, said: {put: [330, 270], size: 320, ink: '#06242C'}},
   {pic: 'snow', at: E.snow, said: {put: [150, 10], size: 310, ink: C.white}},
   {pic: 'sea', at: E.again, said: {put: [100, 60], size: 230, ink: DARK}},
-  {pic: 'loungers', at: E.rush}, {pic: 'terrace', at: E.rush + 6}, {pic: 'snow', at: E.rush + 12}, {pic: 'sea', at: E.rush + 18},
+  {pic: 'loungers', at: E.rush}, {pic: 'dune', at: E.rush + 6}, {pic: 'snow', at: E.rush + 12}, {pic: 'sea', at: E.rush + 18},
 ];
 const pressed = (f: number) => PRESSES.filter((p) => f >= p.at).length - 1;
 const grown = (p: Press, f: number): Required<Box> => (p.grows ? flowBox(f, [[0, thumb(PICS.indexOf(p.pic))], [p.at + 6, FULL]], 0.36, 0, 1.12) : {...FULL, r: 0});
 /** The white ring round the small picture that is chosen. It slides while there is time, and jumps when there is none. */
-const ringAt = (f: number) => (f < E.terrace ? flow(f, [[0, 0], [E.town + 4, 1], [E.dune + 4, 2]], 0.42) : PICS.indexOf(PRESSES[pressed(f)].pic));
+const ringAt = (f: number) => (f < E.fourth ? flow(f, [[0, 0], [E.town + 4, 1], [E.third + 4, 3]], 0.42) : PICS.indexOf(PRESSES[pressed(f)].pic));
 
 const CARD = {w: 272, h: 350, gap: 22, y: 366};
 const card = (i: number): Box => ({x: 89 + i * (CARD.w + CARD.gap), y: CARD.y, w: CARD.w, h: CARD.h, r: 30});
@@ -67,7 +67,7 @@ const NAMED = [398, 837];
 /** The sea: as large as the frame, a card, the site, and the picture in the last letter. Ines carries it there, by this place in it. */
 const sea = (f: number, m: Wide) => f < E.close - 14 ? mix(inRow(0, f, FULL), FULL, go(f, E.open, 0.34)) : flowBox(f, [[0, FULL], [E.close, hole(m)]], 0.34);
 const CARRY = [0.33, 0.7];
-/** Everybody else stands on the picture they want, and goes with it. */
+/** Everybody else stands on the picture they want, and goes with it. While they wait below, they stand in the order of their pictures: so nobody has to go through anybody. */
 const ON = [186, 215];
 const stand = (i: number): Hold => ({from: E.near + 12, to: E.open - 1, at: (f) => { const b = nearCard(i, f); return [b.x + ON[0], b.y + ON[1]]; }});
 const by = (i: number, as: Way[3] = {}): Way[] => [[E.near - 1, nearCard(i, 0).x + ON[0], NEAR.y + ON[1], {w: 0.26, ...as}], [E.look + 12, Math.min(2080, nearCard(i, E.pick).x + ON[0]), NEAR.y + ON[1]]];
@@ -96,17 +96,17 @@ const WAYS: Record<Who, (m: Wide) => {ways: Way[]; holds: Hold[]; taps: number[]
   }); },
   // never straight. Olu looks at everything
   olu: () => ({
-    ways: [[0, 2060, 240], [E.dune - 22, ...TIP(2), {bow: 0.16}], [E.dune + 24, 1500, 330], [E.snow - 16, ...TIP(5)], [E.let + 10, 1650, 800, {bow: 0}],
-      [E.nobody + 20, 1470, 880], [E.out, 1620, 790], ...by(2, {bow: -0.1}), [E.go + 4, 1660, 500], [E.close + 14, 1660, 200, {bow: 0}]],
-    holds: [stand(2)],
-    taps: [E.dune, E.snow, E.rush + 12],
-  }),
-  // would rather not: it stops halfway, and does it after all
-  kit: () => ({
-    ways: [[0, 2100, 960], [E.hint - 20, TIP(3)[0] + 420, 700], [E.hint + 2, TIP(3)[0] + 330, 740], [E.terrace - 11, ...TIP(3)], [E.let + 12, 540, 850],
-      [E.nobody - 8, 716, 846, {w: 0.28}], [E.nobody + 22, 580, 880, {w: 0.3}], [E.out, 690, 890, {w: 0.28}], ...by(3), [E.go + 8, 1490, 780], [E.close + 15, 1040, 905, {bow: 0.06}]],
+    ways: [[0, 2060, 240], [E.third - 22, ...TIP(3), {bow: 0.16}], [E.third + 24, 1640, 560], [E.snow - 16, ...TIP(5)], [E.let + 10, 1650, 800, {bow: 0}],
+      [E.nobody + 20, 1470, 880], [E.out, 1620, 790], ...by(3, {bow: -0.1}), [E.go + 4, 1660, 500], [E.close + 14, 1660, 200, {bow: 0}]],
     holds: [stand(3)],
-    taps: [E.terrace, E.rush + 6],
+    taps: [E.third, E.snow, E.rush + 12],
+  }),
+  // would rather not: it looks in from below, draws back, and does it after all. It makes room when Bo comes for the name
+  kit: () => ({
+    ways: [[0, 600, 1240], [E.hint - 20, 650, 868], [E.hint + 2, 596, 888], [E.fourth - 11, ...TIP(2)], [E.let + 8, 540, 850],
+      [E.nobody - 8, 716, 846, {w: 0.28}], [E.nobody + 22, 560, 880, {w: 0.3}], [E.out, 694, 902, {w: 0.28}], [E.name + 9, 556, 902], ...by(2, {bow: 0.35}), [E.go + 8, 1490, 780], [E.close + 15, 1040, 905, {bow: 0.06}]],
+    holds: [stand(2)],
+    taps: [E.fourth, E.rush + 6],
   }),
 };
 /** The word "Nobody", after somebody has taken it. */
@@ -226,7 +226,7 @@ export const Film: React.FC = () => {
   if (!m) return <AbsoluteFill style={{background: C.ground}} />;
   const from = chipAt(m);
   const flood = floodOf(f);
-  const button = {...BUTTON, y: flow(f, [[0, 1140], [E.all + 4, BUTTON.y], [E.flood + 6, 1140]], 0.36)};
+  const button = {...BUTTON, y: flow(f, [[0, 1140], [E.all + 10, BUTTON.y], [E.flood + 6, 1140]], 0.36)};
   const people: Who[] = ['olu', 'kit', 'bo', 'ines'];
   return (
     <AbsoluteFill style={{background: C.ground, overflow: 'hidden'}}>

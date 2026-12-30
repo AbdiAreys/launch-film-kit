@@ -5,7 +5,7 @@ export const G = makeGrid(120, 11.25);
 export const E = {
   // which picture opens the site? Four people press on four different ones. Three have three beats each, three have one,
   // and then all four press at once
-  sea: 0, town: 45, dune: 90, hint: 109, terrace: 135, pool: 150, snow: 165, again: 180, rush: 187, let: 210,
+  sea: 0, town: 45, third: 90, hint: 109, fourth: 135, pool: 150, snow: 165, again: 180, rush: 187, let: 210,
   // six small pictures, one sentence, one button, and nobody presses it
   all: 220, nobody: 255,
   // Bo takes the word "Nobody" out of the sentence, and puts a name there
