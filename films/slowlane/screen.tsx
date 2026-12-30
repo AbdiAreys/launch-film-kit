@@ -21,10 +21,12 @@ export const STOPS = [
 /** The one control of the product: how many people have the new version. `at` counts stops: 0 nobody, 1 the first is full, 4 everybody. */
 export const Stop: React.FC<{i: number; at: number; w: number; h?: number; hot?: boolean; big?: number}> = ({i, at, w, h = 124, hot, big = 40}) => {
   const fill = clamp01(at - i);
-  const on = fill > 0.3;
+  // The stop lights up whole: an edge that travels through its words would cut them on a paused frame.
+  const lit = clamp01((fill - 0.1) / 0.3);
+  const on = lit > 0.4;
   return (
     <div style={{position: 'relative', width: w, height: h, borderRadius: 18, background: C.cell, overflow: 'hidden', boxShadow: hot && !on ? `inset 0 0 0 3px ${C.ink}` : undefined}}>
-      <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${fill * 100}%`, background: C.lane}} />
+      <div style={{position: 'absolute', inset: 0, background: C.lane, opacity: lit}} />
       <div style={{...abs(22, h * 0.15), ...type(big, on || hot ? C.ink : C.soft, 600)}}>{STOPS[i].pct}</div>
       <div style={{...abs(22, h * 0.15 + big * 1.350), ...type(big * 0.5, on || hot ? C.ink : C.soft, 400)}}>{STOPS[i].who}</div>
       {fill >= 1 && <div style={{position: 'absolute', right: 18, top: 22}}><Tick size={big * 0.7} /></div>}
