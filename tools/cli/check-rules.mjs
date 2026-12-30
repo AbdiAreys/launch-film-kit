@@ -73,11 +73,13 @@ const MATERIAL = /\b(wov(?:en|e)|weav\w*|knit\w*|crochet\w*|embroider\w*|stitche
 export const themeFindings = (briefText) => {
   const look = /^\*\*Look:\*\*([\s\S]*?)(?=\n\s*\n|(?![\s\S]))/m.exec(String(briefText ?? '').replace(/\r\n/g, '\n'))?.[1] ?? '';
   const hit = MATERIAL.exec(look);
-  return hit ? [f('error', `The look in brief.md is a material ("${hit[0]}"). A film is art or flat motion, and a texture belongs to one thing in it for a few seconds: docs/level.md, "Art or flat, never a texture".`)] : [];
+  return hit ? [f('error', `The look in brief.md is a material ("${hit[0]}"). A film is art or flat motion, and a texture belongs to one thing in it for a few seconds: docs/pictures/level.md, "Art or flat, never a texture".`)] : [];
 };
 
-/** The look brief.md names: 'product' for the product's own screens on a quiet ground, where a new film starts. The others are films made of pictures (docs/picture-film.md). */
+/** The look brief.md names: 'product' for the product's own screens on a quiet ground, where a new film starts. The others are films made of pictures (docs/pictures/README.md). */
 export const lookOf = (briefText) => /^\*\*Look:\*\*\s*(\w+)/im.exec(String(briefText ?? ''))?.[1]?.toLowerCase() ?? '';
+/** The two kinds the method is about: 'product', the product's own screen, and 'act', one real thing that acts out what the product does (docs/act-film.md). Both are one stage with a plan of what stays, and have few rules. */
+export const staged = (briefText) => ['product', 'act'].includes(lookOf(briefText));
 
 /** What the starter films (templates/) say and wear. A film that still shows any of it is not finished. */
 export const starterFindings = (sources) => {
@@ -86,7 +88,7 @@ export const starterFindings = (sources) => {
     const text = String(source);
     const left = ['Live by sunrise', 'What it is, in five words', 'flash-aurora', 'const CROWD = Array.from({length: 35}, (_, i): Required<Box> => ({x: -75'].filter((s) => text.includes(s));
     if (left.length) out.push(f('error', `${file} still shows the starter film (${left[0]}). Put the film's own thing there.`));
-    if (['#1B6F7A', '#F6E3C0', '#F2A81D'].every((c) => text.includes(c))) out.push(f('error', `${file} still has the starter film's colours. Yours come from the product, or from your own pictures: npm run photos -- inks (docs/taste.md).`));
+    if (['#1B6F7A', '#F6E3C0', '#F2A81D'].every((c) => text.includes(c))) out.push(f('error', `${file} still has the starter film's colours. Yours come from the product, or from your own pictures: npm run photos -- inks (docs/pictures/taste.md).`));
   }
   return out;
 };
@@ -97,7 +99,7 @@ const tableRows = (briefText, title) => {
 };
 const says = (cell) => String(cell ?? '').split(/\s+/).filter(Boolean).length;
 
-/** Old pictures in a film about a product: there for half a second, on a word that means something else too (docs/flashes.md). Their owner said of whole films made of them that they are
+/** Old pictures in a film about a product: there for half a second, on a word that means something else too (docs/pictures/flashes.md). Their owner said of whole films made of them that they are
  * "impractical if the entire film is around it". `credits` is what public/<film>/photos/credits.json says; a picture is old when the work is from before 1930. */
 export const flashFindings = ({brief = '', flashes = [], sources = {}, credits = {}}) => {
   const out = [];
@@ -106,14 +108,14 @@ export const flashFindings = ({brief = '', flashes = [], sources = {}, credits =
   const shown = new Set();
   for (const {word = '', photo} of flashes) {
     [photo].flat().forEach((n) => shown.add(n));
-    if (!spoken.includes(word.toLowerCase())) out.push(f('error', `The flash on "${word}" is on a word that is nowhere in the film. The word is on screen, and the picture is what else it means (docs/flashes.md).`));
+    if (!spoken.includes(word.toLowerCase())) out.push(f('error', `The flash on "${word}" is on a word that is nowhere in the film. The word is on screen, and the picture is what else it means (docs/pictures/flashes.md).`));
     const row = rows.find((r) => r[0]?.toLowerCase().replace(/["*]/g, '').includes(word.toLowerCase()));
-    if (!row || says(row[1]) < 3 || says(row[2]) < 3) out.push(f('error', `brief.md does not say what else "${word}" means. Under "## Words that mean something else too": the word, its second meaning, and the picture of it with who made it and when. A picture that only illustrates the word is a stock photo (docs/flashes.md).`));
+    if (!row || says(row[1]) < 3 || says(row[2]) < 3) out.push(f('error', `brief.md does not say what else "${word}" means. Under "## Words that mean something else too": the word, its second meaning, and the picture of it with who made it and when. A picture that only illustrates the word is a stock photo (docs/pictures/flashes.md).`));
     for (const n of [photo].flat()) if (!credits[n]) out.push(f('error', `The flash on "${word}" shows "${n}", and nothing in the film's credits.json has that name.`));
   }
   if (lookOf(brief) === 'plates') return out;
   const used = Object.entries(credits).filter(([n, c]) => Number(c?.year) < 1930 && !shown.has(n) && new RegExp(`['"\`]${n}['"\`]`).test(spoken)).map(([n]) => n);
-  if (used.length) out.push(f('error', `${used.length === 1 ? `The old picture "${used[0]}" is` : `${used.length} old pictures (${used.slice(0, 3).join(', ')}) are`} part of the film and not a flash. This film is about a product: an old picture is there for half a second, on a word that means it, and is written into \`flashes\` in timing.ts (docs/flashes.md).`));
+  if (used.length) out.push(f('error', `${used.length === 1 ? `The old picture "${used[0]}" is` : `${used.length} old pictures (${used.slice(0, 3).join(', ')}) are`} part of the film and not a flash. This film is about a product: an old picture is there for half a second, on a word that means it, and is written into \`flashes\` in timing.ts (docs/pictures/flashes.md).`));
   return out;
 };
 
@@ -129,18 +131,19 @@ export const explainRows = (briefText) =>
 /** A picture that does nothing: "the logo appears", "a screenshot is shown". Anything after it that says what happens next saves it. */
 const ONLY_THERE = /^(?:(?:the|a|an|its|our)\s+)?(?:[\w'-]+\s+){0,4}(?:appears?|fades? in|slides? in|pops? up|(?:is|are) (?:shown|there|visible|on screen|displayed))(?:\s+on screen)?[.!]?$/i;
 
-/** What the product does, said before anything is drawn, and shown: a film whose words explain it over pictures of something else is a mood with captions (docs/explain.md). */
+/** What the product does, said before anything is drawn, and shown: a film whose words explain it over pictures of something else is a mood with captions (docs/pictures/explain.md). */
 export const explainFindings = (briefText) => {
   const part = explainPart(briefText);
   const rows = explainRows(briefText);
   if (lookOf(briefText) === 'product' && rows.length < 5) return [f('error', `brief.md does not tell the film. Under "## What it does, in six lines": what goes wrong today, the name, what you do with the product, what it does by itself, what you have at the end, each with the one picture that proves it without words. It has ${rows.length} of them.`)];
+  if (lookOf(briefText) === 'act' && rows.length < 3) return [f('error', `brief.md does not tell the film. Under "## What it does": the act, what the product does, and the name, each with the one picture that proves it without words. It has ${rows.length} of them (docs/act-film.md).`)];
   const plain = [...part.matchAll(/^\d\.\s+\*\*[^*]+\*\*[ \t]*(.*)$/gm)].filter((m) => m[1].trim().split(/\s+/).filter(Boolean).length >= 2).length;
-  if (lookOf(briefText) !== 'product' && (plain < 4 || rows.length < 3)) return [f('error', 'brief.md does not say what the product does. Under "## What it does, and who asks": who, what they ask for, what the product does with it that can be seen, what they have afterwards, and at least three lines of the film with what does each of them on screen (docs/explain.md).')];
+  if (!staged(briefText) && (plain < 4 || rows.length < 3)) return [f('error', 'brief.md does not say what the product does. Under "## What it does, and who asks": who, what they ask for, what the product does with it that can be seen, what they have afterwards, and at least three lines of the film with what does each of them on screen (docs/pictures/explain.md).')];
   const label = rows.filter((r) => ONLY_THERE.test(r.done));
-  if (label.length) return [f('error', `${label.length} of ${rows.length} lines have a picture that is only there (${label.slice(0, 3).map((r) => `"${r.line}": ${r.done}`).join('; ')}). Write what it does to something: it opens, fills, sorts, sends, turns into. What only appears is a label (docs/explain.md).`)];
+  if (label.length) return [f('error', `${label.length} of ${rows.length} lines have a picture that is only there (${label.slice(0, 3).map((r) => `"${r.line}": ${r.done}`).join('; ')}). Write what it does to something: it opens, fills, sorts, sends, turns into. What only appears is a label (docs/pictures/explain.md).`)];
   const said = rows.filter((r) => !r.done);
   if (!said.length) return [];
-  return [f(said.length * 3 > rows.length ? 'error' : 'warn', `${said.length} of ${rows.length} lines are said and nothing on screen does them (${said.slice(0, 3).map((r) => `"${r.line}"`).join(', ')}${said.length > 3 ? ', ...' : ''}). Change the picture so that it does what the line says, or cut the line (docs/explain.md).`)];
+  return [f(said.length * 3 > rows.length ? 'error' : 'warn', `${said.length} of ${rows.length} lines are said and nothing on screen does them (${said.slice(0, 3).map((r) => `"${r.line}"`).join(', ')}${said.length > 3 ? ', ...' : ''}). Change the picture so that it does what the line says, or cut the line (docs/pictures/explain.md).`)];
 };
 
 /** The most hard cuts a film about a product plans. The three it was learned from have three, none and none. */
@@ -150,26 +153,33 @@ const PLANNED_CUTS = 3;
 export const stageFindings = (briefText, timing) => {
   const out = [];
   const text = String(briefText ?? '');
-  const one = /^\*\*The one case:\*\*[ \t]*(.*)$/im.exec(text)?.[1] ?? '';
-  if (says(one) < 4) out.push(f('error', 'brief.md names no case. After "**The one case:**" goes the one thing with a name and a number that the whole film follows, from the trouble to the end (make-launch-film, step 1).'));
+  const act = lookOf(text) === 'act';
+  const line = (name) => new RegExp(`^\\*\\*${name}:\\*\\*[ \\t]*(.*)$`, 'im').exec(text)?.[1] ?? '';
+  if (act) {
+    if (says(line('The act')) < 4) out.push(f('error', 'brief.md names no act. After "**The act:**" goes what the product does, as one verb, and the real thing that does it with its own body (docs/act-film.md, step 1).'));
+    const things = line('Eight things').split(/[,;]/).filter((x) => x.trim()).length;
+    if (things < 8) out.push(f('error', `brief.md has ${things} of eight things. After "**Eight things:**" go eight that could act it out, from eight corners of life, with commas between them. The first three are everybody's (docs/act-film.md, step 1).`));
+  } else if (says(line('The one case')) < 4) out.push(f('error', 'brief.md names no case. After "**The one case:**" goes the one thing with a name and a number that the whole film follows, from the trouble to the end (make-launch-film, step 1).'));
   const rows = tableRows(text, 'becomes the next').filter((r) => r.some(Boolean));
-  if (rows.length < 5) return [...out, f('error', `brief.md does not say how one picture becomes the next: ${rows.length} of at least 5 changes. Under "## How one picture becomes the next": the event, what is there, what of it stays, what it becomes (make-launch-film, step 6).`)];
+  const least = act ? 4 : 5;
+  if (rows.length < least) return [...out, f('error', `brief.md does not say how one picture becomes the next: ${rows.length} of at least ${least} changes. Under "## How one picture becomes the next": the event, what is there, what of it stays, what it becomes (make-launch-film, step 6).`)];
   const known = new Set(Object.values(timing?.shots ?? {}).flatMap((s) => Object.keys(s.events ?? {})));
   const strange = !timing ? [] : rows.map((r) => r[0].replace(/`/g, '').replace(/^\w+\./, '')).filter((n) => !known.has(n));
   if (strange.length) out.push(f('error', `${strange.length === 1 ? 'A change happens' : `${strange.length} changes happen`} on an event that is not in timing.ts: ${strange.slice(0, 4).join(', ')}. The first column is the name of the event.`));
   const swaps = rows.filter((r) => !r[2] || /^(?:nothing|none|no\b|-)/i.test(r[2]));
-  if (swaps.length > PLANNED_CUTS) out.push(f('error', `In ${swaps.length} of ${rows.length} changes nothing stays: that is a film of slides. Three hard cuts at most. In the others one thing is there before, during and after, and the eye follows it (make-launch-film, step 6).`));
+  const cuts = act ? 1 : PLANNED_CUTS;
+  if (swaps.length > cuts) out.push(f('error', `In ${swaps.length} of ${rows.length} changes nothing stays: that is a film of slides. ${act ? 'One hard cut' : 'Three hard cuts'} at most. In the others one thing is there before, during and after, and the eye follows it (make-launch-film, step 6).`));
   return out;
 };
 
-/** What was looked at and found before anything was designed (docs/taste.md). The first cold films had none of it: their colours, layout and theme came out of the agent's head, and it showed. */
+/** What was looked at and found before anything was designed (docs/pictures/taste.md). The first cold films had none of it: their colours, layout and theme came out of the agent's head, and it showed. */
 export const foundFindings = (briefText) => {
   const part = /^##[^\n]*\bwhat was found\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im.exec(String(briefText ?? '').replace(/\r\n/g, '\n'))?.[1];
-  if (part === undefined) return [f('error', 'brief.md has no "## What was found, before anything was designed". Copy it from templates/picture/brief.md and fill it in while you look (docs/taste.md).')];
+  if (part === undefined) return [f('error', 'brief.md has no "## What was found, before anything was designed". Copy it from templates/picture/brief.md and fill it in while you look (docs/pictures/taste.md).')];
   const lines = [...part.matchAll(/^\d\.\s+\*\*([^*]+?):?\*\*:?[ \t]*((?:(?!^\d\.\s).*\n?)*)/gm)];
   const empty = lines.filter((m) => m[2].trim().split(/\s+/).filter(Boolean).length < 3).map((m) => m[1].split(',')[0]);
   if (lines.length >= 5 && !empty.length) return [];
-  return [f('error', `brief.md does not say what was found before the film was designed${empty.length ? ` (still empty: ${empty.map((e) => `"${e}"`).join(', ')})` : ''}. A look that nobody can point at was made up: do the steps of docs/taste.md, and write a line for each.`)];
+  return [f('error', `brief.md does not say what was found before the film was designed${empty.length ? ` (still empty: ${empty.map((e) => `"${e}"`).join(', ')})` : ''}. A look that nobody can point at was made up: do the steps of docs/pictures/taste.md, and write a line for each.`)];
 };
 
 /** As far from an ink in the film's own pictures as a colour may be, and still be that ink in another light. */
@@ -194,18 +204,18 @@ export const inkFindings = ({theme, inks, brief = '', others = {}}) => {
   const found = Object.values(inks ?? {}).flat();
   const out = [];
   const [paper, dark, warm, rest] = ['paper', 'dark', 'warm', 'other'].map((k) => plain.filter((c) => inkKind(c) === k));
-  if (paper.length && dark.length && warm.length && !rest.length && !warm.some((c) => own.some((b) => apart(b, c) <= SAME_INK))) out.push(f('error', `Every colour in theme.ts is cream, black or one warm accent (${warm.join(', ')}). That is what every second launch page looks like now, and no brand asked for it here. Take the one that acts from the brand, or a ground that is a real colour from a picture (docs/taste.md, "First, leave the average").`));
+  if (paper.length && dark.length && warm.length && !rest.length && !warm.some((c) => own.some((b) => apart(b, c) <= SAME_INK))) out.push(f('error', `Every colour in theme.ts is cream, black or one warm accent (${warm.join(', ')}). That is what every second launch page looks like now, and no brand asked for it here. Take the one that acts from the brand, or a ground that is a real colour from a picture (docs/pictures/taste.md, "First, leave the average").`));
   for (const [film, text] of Object.entries(others)) {
     const taken = mine.filter((c) => !found.some((i) => apart(i, c) < 2.5) && hexes(text).some((b) => !grey(b) && apart(b, c) < 2.5));
     if (taken.length) out.push(f('error', `${taken.join(' and ')} in theme.ts ${taken.length === 1 ? 'is a colour' : 'are colours'} of films/${film}. An example shows how a film is made and is never where its colours come from: npm run photos -- inks.`));
   }
-  if (!inks) return mine.length ? [...out, f('error', 'Nobody has read the colours out of this film\'s pictures: npm run photos -- inks <film>, open the sheet, and take two or three from it (docs/taste.md, step 3).')] : out;
+  if (!inks) return mine.length ? [...out, f('error', 'Nobody has read the colours out of this film\'s pictures: npm run photos -- inks <film>, open the sheet, and take two or three from it (docs/pictures/taste.md, step 3).')] : out;
   const made = mine.map((c) => ({c, near: Math.min(...found.map((i) => apart(i, c)))})).filter((x) => x.near > SAME_INK).sort((a, b) => b.near - a.near);
   if (made.length > Math.max(1, Math.floor(mine.length / 3))) out.push(f('error', `${made.length} of the ${mine.length} colours in theme.ts are in none of this film's pictures: ${made.map((x) => x.c).join(', ')}. A colour that was made up is what makes a film look like a template. Take them from out/<film>/inks.jpg, or, when the owner gave them, write them after "**Brand colours:**" in brief.md.`));
   return out;
 };
 
-/** What moves at once, planned before a shot is drawn (docs/level.md, "Overload the eye"): five things in every row, and never the same layout twice in a row.
+/** What moves at once, planned before a shot is drawn (docs/pictures/level.md, "Overload the eye"): five things in every row, and never the same layout twice in a row.
  * A cold film with good pictures kept one layout for ten of its thirteen seconds, because its brief planned pictures and changes, and nobody had asked what moves. */
 export const movesFindings = (briefText, seconds = 0) => {
   const text = String(briefText ?? '').replace(/\r\n/g, '\n');
@@ -214,7 +224,7 @@ export const movesFindings = (briefText, seconds = 0) => {
   const rows = part.split('\n').filter((l) => /^\s*\|/.test(l)).slice(2)
     .map((l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim())).filter((r) => r[1]);
   const need = Math.max(3, Math.ceil(seconds / 3));
-  if (rows.length < need) return [f('error', `brief.md does not say what moves at once: ${rows.length} rows, and this film needs ${need} or more. Under "## What moves at once", a row for every two seconds with five things in it, and how the frame is laid out (docs/level.md, "Overload the eye").`)];
+  if (rows.length < need) return [f('error', `brief.md does not say what moves at once: ${rows.length} rows, and this film needs ${need} or more. Under "## What moves at once", a row for every two seconds with five things in it, and how the frame is laid out (docs/pictures/level.md, "Overload the eye").`)];
   const out = [];
   const hush = rows.filter((r) => /\bhush\b/i.test(r[1])).length;
   if (hush > 1) out.push(f('error', `"What moves at once" in brief.md has ${hush} rows with a hush. One in a film, right before its largest change.`));
@@ -227,8 +237,8 @@ export const movesFindings = (briefText, seconds = 0) => {
   else {
     const top = Math.max(...full);
     const late = full.lastIndexOf(top) >= Math.floor((rows.length * 2) / 3) || rows.length < 4;
-    if (top - Math.min(...full) < 5) out.push(f('error', `"What moves at once" in brief.md is as full at one end as at the other (${full.join(', ')}). It swings by five or more: a nearly empty second makes the full one after it (docs/kinetic.md, "Between empty and too much").`));
-    if (!late) out.push(f('error', `"What moves at once" in brief.md is fullest before its last third (${full.join(', ')}). A film goes out on its largest moment (docs/level.md, "Go out on the climax").`));
+    if (top - Math.min(...full) < 5) out.push(f('error', `"What moves at once" in brief.md is as full at one end as at the other (${full.join(', ')}). It swings by five or more: a nearly empty second makes the full one after it (docs/pictures/kinetic.md, "Between empty and too much").`));
+    if (!late) out.push(f('error', `"What moves at once" in brief.md is fullest before its last third (${full.join(', ')}). A film goes out on its largest moment (docs/pictures/level.md, "Go out on the climax").`));
     const flat = rows.filter((_, i) => i > 1 && full[i] === full[i - 1] && full[i] === full[i - 2]);
     if (flat.length) out.push(f('error', `"What moves at once" in brief.md is equally full for three rows in a row (up to ${flat[0][0] || '?'}). That is a pattern, however fast it is.`));
   }
@@ -241,7 +251,7 @@ export const chainFindings = (briefText, timing) => {
   const out = [];
   const part = /^##[^\n]*\bchain\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im.exec(String(briefText ?? ''))?.[1] ?? '';
   const said = part.replace(/<!--[\s\S]*?-->/g, ' ').replace(/^Before any shot is drawn\.[\s\S]*?somebody feels something\.\s*/m, ' ').replace(/\(fill in\)/gi, ' ').trim();
-  if (said.split(/\s+/).filter(Boolean).length < 20) out.push(f('error', 'brief.md has no chain. Write what turns into what, from the first frame to the mark, under "## The chain" before you draw a shot (docs/chains.md).'));
+  if (said.split(/\s+/).filter(Boolean).length < 20) out.push(f('error', 'brief.md has no chain. Write what turns into what, from the first frame to the mark, under "## The chain" before you draw a shot (docs/pictures/chains.md).'));
   // the ready-made joins: one of them everywhere is a template
   const names = Object.keys(timing?.shots ?? {});
   const ways = new Map();
@@ -249,7 +259,7 @@ export const chainFindings = (briefText, timing) => {
     const how = timing.shots[id].join?.how;
     if (how && how !== 'carry') ways.set(how, [...(ways.get(how) ?? []), id]);
   }
-  for (const [how, ids] of ways) if (ids.length > 2) out.push(f('warn', `The join "${how}" is used ${ids.length} times (into ${ids.join(', ')}). Twice is the most for one way of changing: let the thing itself turn into the next one (docs/chains.md).`));
+  for (const [how, ids] of ways) if (ids.length > 2) out.push(f('warn', `The join "${how}" is used ${ids.length} times (into ${ids.join(', ')}). Twice is the most for one way of changing: let the thing itself turn into the next one (docs/pictures/chains.md).`));
   return out;
 };
 
@@ -310,7 +320,7 @@ export const musicFindings = (score, briefText = '') => {
 };
 
 /** Something that shakes. A sine of the frame number that swings faster than once in eight frames is a tremble: the cheapest way to say danger, or to keep a still
- * thing busy (docs/level.md, "Finesse"). Two kinds are left alone: a ring that dies away (Math.exp or pluck on the same line), and one with its cause
+ * thing busy (docs/pictures/level.md, "Finesse"). Two kinds are left alone: a ring that dies away (Math.exp or pluck on the same line), and one with its cause
  * written beside it or on the line above: `// shakes: the drum under it`. */
 const SHAKE = /Math\.(?:sin|cos)\(\s*\(*\s*(?:f|frame)\b(?:\s*[-+]\s*[\w.]+\s*\))?\s*([*/])\s*(\d*\.?\d+)(?!\s*\*\s*Math\.PI|[\w.])/g;
 export const shakeFindings = (sources) => {
@@ -325,12 +335,12 @@ export const shakeFindings = (sources) => {
       const fast = [...code.matchAll(SHAKE)].some(([, op, n]) => (op === '*' ? Number(n) : 1 / Number(n)) > (2 * Math.PI) / 8);
       if (fast) hits.push(i + 1);
     });
-    if (hits.length) out.push(f('error', `${file}:${hits.join(', ')} shakes something. Draw what does it and let the thing follow (lean, slide, tip, settle), or hold it still (docs/level.md#finesse). If the viewer sees what shakes it, say so on the line above: "// shakes: the drum under it".`));
+    if (hits.length) out.push(f('error', `${file}:${hits.join(', ')} shakes something. Draw what does it and let the thing follow (lean, slide, tip, settle), or hold it still (docs/pictures/level.md#finesse). If the viewer sees what shakes it, say so on the line above: "// shakes: the drum under it".`));
   }
   return out;
 };
 
-/** Page furniture: a counter, a timecode, REC, a figure number. It says nothing, and it is the first thing that gives a generated film away (docs/taste.md). A screen of the product may
+/** Page furniture: a counter, a timecode, REC, a figure number. It says nothing, and it is the first thing that gives a generated film away (docs/pictures/taste.md). A screen of the product may
  * really have one: say so beside it or on the line above, `// real: the run list numbers its steps`. */
 const FURNITURE = [[/(?<![\d/])0\d ?\/ ?\d{2}(?![\d/])/, 'a counter'], [/\b\d{2}:\d{2}:\d{2}(?::\d{2})?\b/, 'a timecode'], [/^\W*(?:REC|LIVE|SCROLL|PLAY|STANDBY)\W*$/, 'a camera label'], [/^\W*(?:FIG|Fig|PLATE|SECTION|CHAPTER|NO|No)\.? ?\d+\W*$/, 'a figure number']];
 export const furnitureFindings = (sources) => {
@@ -343,7 +353,7 @@ export const furnitureFindings = (sources) => {
       if (real(line) || real(lines[i - 1])) return;
       for (const text of screenText(line)) {
         const hit = FURNITURE.find(([re]) => re.test(text));
-        if (hit) out.push(f('error', `${file}:${i + 1} puts ${hit[1]} on screen ("${text.trim().slice(0, 40)}"). Nobody would miss it, and it is the loudest mark of a generated film: take it out (docs/taste.md, "First, leave the average").`));
+        if (hit) out.push(f('error', `${file}:${i + 1} puts ${hit[1]} on screen ("${text.trim().slice(0, 40)}"). Nobody would miss it, and it is the loudest mark of a generated film: take it out (docs/pictures/taste.md, "First, leave the average").`));
       }
     });
   }
@@ -437,11 +447,11 @@ export const faceFindings = ({checked, hits}) => [
   ...hits.map((h) => f('error', `${h.file} shows ${h.count === 1 ? 'a face' : `${h.count} faces`}. The kit does not use faces from online photos: choose one without (docs/06-photos.md).`)),
 ];
 
-/** Every photo in public/<film>/photos/ needs a photographer and a link. */
+/** Every photo in public/<film>/photos/ needs a photographer and a link. One that was made for the film (`license: 'own'`) says so, and has no link. */
 export const creditFindings = (photos, credits) =>
   Object.keys(photos)
     .sort()
-    .filter((n) => !credits?.[n]?.photographer || !credits?.[n]?.photo_url)
+    .filter((n) => !credits?.[n]?.photographer || !(credits[n].photo_url || credits[n].license === 'own'))
     .map((n) => f('error', `Photo "${n}" has no credit. Add it to public/<film>/photos/credits.json (npm run photos -- credits does it for photos downloaded with get).`));
 
 /** The words banned.txt lists (one per line, # for comments). */
@@ -452,12 +462,14 @@ export const parseBanned = (text) =>
     .filter(Boolean);
 
 /** The text a viewer can read in a .tsx file: string literals and JSX text, not identifiers, imports or comments. */
+/** Strings that are code: a shader, a colour, a CSS function. Nobody reads them on screen. */
+const CODE = /^\s*(?:#version\b|#[0-9a-f]{3,8}\s*$|(?:inset|path|url|rgba?|hsla?|color-mix|drop-shadow|blur|brightness|(?:translate|scale|rotate|skew)[XYZ]?|matrix|perspective|polygon|circle|ellipse|cubic-bezier|(?:linear|radial|conic)-gradient)\()/i;
 export const screenText = (source) => {
   const code = stripComments(source).replace(/^\s*import .*$/gm, '');
   const out = [];
-  for (const m of code.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) out.push(m[1] ?? m[2] ?? m[3]);
-  for (const m of code.matchAll(/>([^<>{}]+)</g)) out.push(m[1]);
-  return out.filter((t) => /[A-Za-z]|\d ?[/:] ?\d/.test(t));
+  for (const m of code.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) out.push(m[1] ?? m[2] ?? m[3].replace(/\$\{[^}]*\}/g, ' '));
+  for (const m of code.matchAll(/>([^<>{}]+)</g)) if (!/^=|&&|\|\||[;=]|\([^)]*$/.test(m[1])) out.push(m[1]); // `f >= a && f < b` is no text
+  return out.filter((t) => /[A-Za-z]|\d ?[/:] ?\d/.test(t) && !CODE.test(t));
 };
 
 /** Only the text between tags and in `lines`, `text` or `children`: what is certainly drawn, not every string. */
@@ -590,12 +602,13 @@ export const fontFindings = ({film, fonts, files, sources, voices = {}, common =
     if (/^placeholder/i.test(font.why ?? '')) out.push(f('warn', `${name} is still the starter film's ${font.family}. Choose one that belongs to this product: npm run fonts -- suggest <words>.`));
     else if (!font.why && common.includes(font.family)) out.push(f('error', `${font.family} is on every second product. If it is right for this one, say why: npm run fonts -- use ${film} ${name}=${font.id ?? '<font>'} --why "...".`));
     else if (!font.why) out.push(f('warn', `No reason is written for ${font.family} (${name}). Say what it has to do with the product: npm run fonts -- use ${film} ${name}=${font.id ?? '<font>'} --why "...".`));
-    if (font.kind === 'own') out.push(f('warn', `${font.family} (${name}) is a font you have a licence for. Most licences do not let you pass the file on: keep it out of a public repository.`));
-    if (!new RegExp(`\\.${esc(name)}\\b`).test(code)) out.push(f('warn', `${font.family} (${name}) is in fonts.json and nothing uses it. Use it, or: npm run fonts -- drop ${film} ${name}.`));
+    if (font.kind === 'own' && !/^(OFL|Apache|MIT|CC0)/i.test(font.license ?? '')) out.push(f('warn', `${font.family} (${name}) is a font you have a licence for. Most licences do not let you pass the file on: keep it out of a public repository.`));
+    if (!font.drawn && !new RegExp(`\\.${esc(name)}\\b`).test(code)) out.push(f('warn', `${font.family} (${name}) is in fonts.json and nothing uses it. Use it, or: npm run fonts -- drop ${film} ${name}.`));
   }
   const same = Object.keys(voices).filter((id) => id !== film && fonts.voice && voices[id] === fonts.voice.family);
   if (same.length) out.push(f('warn', `${same.join(' and ')} already speak${same.length > 1 ? '' : 's'} in ${fonts.voice.family}. Two films with one voice look like one brand.`));
-  const missing = [...new Set(Object.values(sources).flatMap(screenText).join(''))].filter((ch) => /[\p{L}\p{N}\p{P}\p{S}]/u.test(ch) && !covered(ch));
+  // a film whose letters are all shapes has no font file, and the browser draws none of its words
+  const missing = Object.values(fonts).every((x) => x.drawn && !x.files.length) ? [] : [...new Set(Object.values(sources).flatMap(screenText).join(''))].filter((ch) => /[\p{L}\p{N}\p{P}\p{S}]/u.test(ch) && !covered(ch));
   if (missing.length) out.push(f('warn', `None of the film's fonts has ${missing.slice(0, 8).join(' ')}, so the browser draws ${missing.length > 1 ? 'them' : 'it'} in a font nobody chose.`));
   return out;
 };

@@ -2,7 +2,7 @@
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import {lookOf, stageFindings} from '../cli/check-rules.mjs';
+import {staged, stageFindings} from '../cli/check-rules.mjs';
 import {ROOT, die, readJson, renderFor} from '../cli/lib.mjs';
 import {fingerprint} from '../cli/master-plan.mjs';
 import {emptyLedger, stateLine, verdict} from './ledger.mjs';
@@ -32,11 +32,11 @@ export const standing = (film, root = ROOT) => {
  * began as seven finished ones, in the same half hour. */
 export const PROOF = 14;
 /** The films that come with the kit: they were judged before there was a gate. */
-export const SHIPPED = ['slowlane', 'bygone', 'press', 'moons', 'dot', 'hourfold'];
-/** A film about a product ("**Look:** product") proves itself in twelve stills, not in a graded cut: the person who asked for it looks at them before anything moves. */
+export const SHIPPED = ['slowlane', 'bygone', 'chameleon', 'rooster', 'press', 'moons', 'dot', 'hourfold'];
+/** A screen film or an act film ("**Look:** product" or "act") proves itself in twelve stills, not in a graded cut: the person who asked for it looks at them before anything moves. */
 const isProduct = (film, root) => {
   const brief = path.join(root, 'films', film, 'brief.md');
-  return fs.existsSync(brief) && lookOf(fs.readFileSync(brief, 'utf8')) === 'product';
+  return fs.existsSync(brief) && staged(fs.readFileSync(brief, 'utf8'));
 };
 const stills = (film, root) => {
   const dir = path.join(root, 'out', film, 'stills');
@@ -75,7 +75,7 @@ export const needProof = (film, seconds, root = ROOT) => {
 Look at each at full size, make every one again that you would not put on the company's website, and show the sheet to the person who asked for the film.`);
   die(`This would be ${seconds.toFixed(1)} s of ${film}. ${p.why} Nothing longer than ${PROOF} s is drawn until a short proof is good: the same half hour buys seven finished seconds or forty rough ones.
 
-  1. The pictures first, then one shape, its colours, one frame, eight seconds: docs/taste.md, step by step.
+  1. The pictures first, then one shape, its colours, one frame, eight seconds: docs/pictures/taste.md, step by step.
   2. npm run demo -- ${film} --from <shot> --to <shot>      ${PROOF} s or less
   3. npm run qa -- ${film} --early                          two new reviewers. Something in it is great, and look, motion and flow hold
 

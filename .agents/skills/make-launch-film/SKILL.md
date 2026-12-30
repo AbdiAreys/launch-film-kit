@@ -5,13 +5,25 @@ description: Make a launch film of 10 to 75 seconds for software (an app, an AI 
 
 # Make a launch film
 
-You make the film a good software company would pay a studio for and put at the top of its page. This page is the whole method. Go down the steps in order, and open another page only where a step names it.
+You make the film a good software company would pay a studio for. Go down the steps in order, and open another page only where a step names it.
 
-Three films were made this way, for three products, and the person they were made for liked the idea of each: [Slowlane](../../../films/slowlane/README.md), [Bygone](../../../films/bygone/README.md) and Twinbase. [How they were built, and what was wrong with their first cuts](../../../docs/three-films.md) is the one page to read before you begin. Take over how they are made, never how they look.
+## First: which film
+
+| | Screen film | Act film |
+| --- | --- | --- |
+| Stands on | The product's screen, and the world of the people who use it | One real thing that acts out what the product does, with its own body |
+| Take it when | The product is a place where work happens | What it does is one verb: say again, split, carry, undo |
+| Length | 20 to 30 seconds | 10 to 20 seconds |
+| Look at these | [Slowlane](../../../docs/media/slowlane.jpg), [Bygone](../../../docs/media/bygone.jpg) | [Chameleon](../../../docs/media/chameleon.jpg), [Rooster](../../../docs/media/rooster.jpg) |
+| Method | This page | [An act film](../../../docs/act-film.md), then steps 7, 8 and "Always" here |
+
+Open the two sheets of your kind now: that is the level. Take over how they are made, never how they look. In doubt, make a screen film.
+
+[How the screen films were built, and what was wrong with their first cuts](../../../docs/three-films.md) is the one page to read before you begin one.
 
 ## What holds, and what is yours
 
-These eight hold in every film. Each has its step below.
+These eight hold in every screen film. Each has its step below.
 
 1. **One case.** The film follows one thing with a name and a number, from the trouble to the end.
 2. **One picture** that everything is made of, taken from what the product does.
@@ -22,15 +34,15 @@ These eight hold in every film. Each has its step below.
 7. **Pause anywhere, and it is a whole picture.**
 8. **Three rounds** on the first whole cut, each with a list of faults.
 
-**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes, the music. Nobody may lay your film beside one of the three and think the same hand made both. Strike what they used: phones on a road, code lines that become photographs, a table that parts in two, a black ground with furniture and one bright accent.
+**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes, the music. Nobody may lay your film beside an example and think the same hand made both. Strike what they used: phones on a road, code lines that become photographs, a table that parts in two, a black ground with furniture and one bright accent.
 
 You may break one of the eight for a better idea. Say which, and why, in `brief.md`.
 
 ## 0. Begin
 
-`npm run new -- <film> --name "Product"` makes the folder, `brief.md` and a small moving starter. If there is no `films/` here, clone `https://github.com/AbdiAreys/launch-film-kit` beside the product, run `npm install`, and work in that copy.
+`npm run new -- <film> --name "Product"` makes the folder, `brief.md` and a small moving starter. No `films/` here? Clone `https://github.com/AbdiAreys/launch-film-kit` beside the product, run `npm install`, and work there.
 
-Read what the product says about itself, and look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you take for granted, and go on.
+Read what the product says about itself, and look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you take for granted, and which of the two films you make, and go on.
 
 ## 1. One case, in six lines
 
@@ -38,7 +50,7 @@ Do not tell the product, tell **one case** of it: the two-second wait that someb
 
 Write it in `brief.md` as six lines somebody could retell. Beside each line goes **the one picture that proves it without words.** "Only one percent gets it" is a hundred phones, and one of them is new. If a line has no such picture, change the line. Claim nothing the person did not confirm.
 
-The films run 26 to 28 seconds, and this order carried all three. Move the borders, leave no part out:
+This order carried every screen film here. Move the borders, leave no part out:
 
 | Seconds | Part |
 | --- | --- |
@@ -51,13 +63,13 @@ The films run 26 to 28 seconds, and this order carried all three. Move the borde
 
 ## 2. The world of the customer
 
-Whose work is it? Their company, their app, eighteen real entries, and free photographs good enough to want. The colour of the film comes from here. `npm run photos -- search <slug> <words>`, `sheet`, `get`. Never lorem, never "Item 1", never a grey bar for a line of text. Code only for people who write it.
+Whose work is it? Their company, their app, eighteen real entries, and free photographs good enough to want. The colour of the film comes from here. `npm run photos -- search <slug> <words>`, `sheet`, `get`. Never lorem, never a grey bar for a line of text. Code only for people who write it.
 
 ## 3. The picture everything is made of
 
-Take the verb of the product and draw it as a place, with so many things in it that it runs off all four edges. Slowlane lets one percent go first, so its film is a road, and the product is a lane of its own. Bygone says why a line is there, so every line of code opens into the thing it was written for. Twinbase copies, so one row becomes two, and the two are the sign. Then use nothing else: the ground, the crowd, the changes, the mark and the last frame are that picture, near or far.
+Take the verb of the product and draw it as a place, with so many things in it that it runs off all four edges. Slowlane lets one percent go first, so its film is a road, and the product is a lane of its own. Twinbase copies, so one row becomes two, and the two are the sign. Then use nothing else: the ground, the crowd, the changes, the mark and the last frame are that picture, near or far.
 
-It is right when a frame without words says what kind of thing happens, and when the next product cannot use it. Card grids, logo walls and dots with lines are everybody's.
+It is right when a frame without words says what happens, and when the next product cannot use it. Card grids, logo walls and dots with lines are everybody's.
 
 ## 4. The product, as if it had to ship
 
@@ -67,7 +79,7 @@ One ground with a tint of the photographs in it, or pure black. One ink. **One a
 
 ## 5. Twelve stills, before anything moves
 
-`npm run stills -- <film> <twelve frames> --sheet 3`. One brand, twelve different pictures, two for each part of the table. At least nine are full to the edges, and only the place where the words stand is empty. One card in the middle of nothing is the usual fault, and "too plain" is what people say of it. Make every still again that you would not put on the company's website.
+`npm run stills -- <film> <twelve frames> --sheet 3`. One brand, twelve different pictures, two for each part of the table. At least nine are full to the edges, and only the place where the words stand is empty. One card in the middle of nothing is the usual fault: "too plain". Make every still again that you would not put on the company's website.
 
 **Show this sheet to the person, and wait for the answer if there is somebody to answer.**
 
@@ -98,9 +110,7 @@ A first whole cut is a draft, however good the idea is. For each round:
 3. Write **at most four faults** in `brief.md` under the cut: the frames, what is wrong, what will be there instead. Mend those and nothing else. Keep every cut.
 4. `npm run bar -- <film>` says whether it is nervous, dead, stiff or plain. `npm run check -- <film>` finds what is broken. Neither knows whether it is good.
 
-Then tell the film back without its words. What you cannot tell is missing.
-
-Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Until then it is a cut, and you call it one. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
+Tell the film back without its words. What you cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Until then it is a cut, and you call it one. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
 
 ## Always
 
@@ -108,6 +118,6 @@ Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whet
 - Ask before money and before publishing. Every paid step has `--dry-run`. No key in a file, a log or a commit.
 - Every photograph, font and sample that is not yours gets a line in `credits.md`. No AI video, no recognisable people.
 
-## The other kind of film
+## Films made of pictures
 
-Some films stand on pictures instead of a screen: one thing becomes the next, everything moves at once, and the frame is full. [Press](../../../films/press/README.md) and [Moons](../../../films/moons/README.md) are such films. Make one only when the person asks for it, or when the product has no screen and no work of people to show: [films made of pictures](../../../docs/picture-film.md). Its rules contradict the ones above on purpose. Follow one page, never both.
+A third kind, only when the person asks for it: everything moves at once, as in [Press](../../../films/press/README.md) and [Moons](../../../films/moons/README.md). Its rules contradict the ones above on purpose: [films made of pictures](../../../docs/pictures/README.md).

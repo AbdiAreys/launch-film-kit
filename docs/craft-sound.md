@@ -129,7 +129,7 @@ were measured, and the layers are our reading of them. The film's own material c
 | A press that sets everything off, a new world | Put it on the first beat of a bar where the track opens by itself: the drums, the bass or the voice come in | A gap before it, a stop, a drop made with an edit |
 | Something runs faster and faster | Let it run through one bar, and stop it on a beat | A beat that is caught and repeated |
 | It stops, and somebody reads | The band plays on | A cut to silence |
-| [The climax](level.md#go-out-on-the-climax) | A bar or two of everything at once, on the frame where the light comes. Before it a roll that doubles its speed, the low end left out for one beat, and the music a step back, so that the light is a step forward | The fullest bar early, and one long chord for the end |
+| [The climax](pictures/level.md#go-out-on-the-climax) | A bar or two of everything at once, on the frame where the light comes. Before it a roll that doubles its speed, the low end left out for one beat, and the music a step back, so that the light is a step forward | The fullest bar early, and one long chord for the end |
 | The name | In the climax, and then the last chord with the room it was played in | The music faded in the middle of a bar |
 
 - **Choose the part of the track before you time a shot.** Find a stretch that is as long as the film and opens up where the film does, and lay the grid on its bars (`npm run beats -- song.wav`). Then the drop you need is one somebody played.
@@ -177,7 +177,7 @@ The owner of Moons said "movements are not on beat" of a cut in which every move
 ## What gets a sound
 
 **A picture that changes has no effect laid on it.** Not a tick, not a plop, not a rustle on top of a track: cut it on the music and let the music be the sound, or let it be [a stroke of the music's own drums](#the-picture-plays-the-drums). We put a small plop on every swap in a film whose owner liked the picture, and they called the effects "really bad". What is left is a short list: the press, soft keys, and
-one long low tone under each of the two or three largest changes. Try the film with none of them first: [Moons](../films/moons/README.md#the-sound) has no cue at all. `npm run check` stops a cue that sounds on every picture of a [burst](plates.md#a-burst).
+one long low tone under each of the two or three largest changes. Try the film with none of them first: [Moons](../films/moons/README.md#the-sound) has no cue at all. `npm run check` stops a cue that sounds on every picture of a [burst](pictures/plates.md#a-burst).
 
 Give a sound to a change of state, a landing and a press. Leave drifts, fades, hovers and small staggers silent: one sound for a group of cards, not one each. Every sound
 in an act comes from one family of material, and the family may change when the act does.
@@ -212,7 +212,7 @@ Stop the voice when the product starts to act, and let the interface answer.
 
 ## Endings
 
-The last chord comes after [the climax](level.md#go-out-on-the-climax) and never instead of it. Then 2 to 5 s of fade, then 0.3 s or more of true silence. Or an exact loop. Write down which. Do not cut a sound off on the last frame.
+The last chord comes after [the climax](pictures/level.md#go-out-on-the-climax) and never instead of it. Then 2 to 5 s of fade, then 0.3 s or more of true silence. Or an exact loop. Write down which. Do not cut a sound off on the last frame.
 
 ## Checks
 

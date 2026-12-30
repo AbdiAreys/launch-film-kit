@@ -199,6 +199,10 @@ const outlines = () => {
   const out = path.join(ROOT, 'films', film, 'outlines.json');
   const r = capture(uv, ['run', '--quiet', '--no-project', '--with', 'fonttools', '--with', 'brotli', 'python', '-B', path.join(ROOT, 'tools', 'fonts', 'outlines.py'), out, text, ...font.files.map((f) => path.join(filmFontsDir(film), f.file))], {cwd: ROOT});
   if (!r.ok) die((r.err || r.out || '').trim().split(/\r?\n/).pop());
+  const list = path.join(ROOT, 'films', film, 'fonts.json');
+  const all = readJson(list);
+  all.fonts[o.of].drawn = 'outlines.json';
+  fs.writeFileSync(list, `${JSON.stringify(all, null, 2)}\n`);
   console.log(`${rel(out)}: ${font.family}, ${r.out.trim()}. How to use it: src/engine/letters.ts.`);
 };
 

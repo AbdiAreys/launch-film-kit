@@ -1,24 +1,63 @@
 # Parts: moves you can build on
 
-The moves in [the example film](../films/press/README.md) that kept working, as shared code with no look. Each one is a way for *your*
+The moves in [the examples](../AGENTS.md#files) that kept working, as shared code with no look. Each one is a way for *your*
 thing to act. Pick the ones your chain asks for: two or three in a film, never the same one twice, and always with your own
 colours, letters and pictures. A film that uses them the way the example does is a copy.
 
+**Every film uses the first one.** The next three are what [screen films](../.agents/skills/make-launch-film/SKILL.md) and [act films](act-film.md) are built from. The rest came out of [films made of pictures](pictures/README.md), and is there for whoever needs it.
+
 | Part | Use it when | File |
 | --- | --- | --- |
+| [How a thing gets to its next place](#how-a-thing-gets-to-its-next-place) | always | `flow.ts` |
+| [The product's screen](#the-products-screen) | words, a hand, a number, a graph or a crowd is on it | `product.tsx` |
+| [A photograph that acts](#a-photograph-that-acts) | a real thing has to open, look, swallow, breathe or turn its colour | `puppet.tsx` |
+| [Letters as shapes](#letters-as-shapes) | a word is pulled, shouted, or turns into another word | `letters.ts` |
 | [Letters that take the room they are given](#letters-that-take-the-room-they-are-given) | the name or the claim can act out what it says | `stretch.ts` |
 | [Things that push each other](#things-that-push-each-other) | several things arrive fast and the frame has to stay full | `stretch.ts` |
 | [One outline becomes another](#one-outline-becomes-another) | a letter, a mark, a chart or a drawing turns into a real thing | `shapes.ts` |
 | [A front that makes it real](#a-front-that-makes-it-real) | the flat version becomes the photograph or the product | `Reveal.tsx` |
 | [Letters as windows](#letters-as-windows) | one word has to carry a moving picture | `stretch.ts` |
 | [The film shows its own shots](#the-film-shows-its-own-shots) | the product makes things, and you want them all at once | `Reveal.tsx` |
-| [A crowd on the beat](#a-crowd-on-the-beat) | always: it is how [five things move at once](level.md#overload-the-eye) | `motion.ts` |
+| [A crowd on the beat](#a-crowd-on-the-beat) | always: it is how [five things move at once](pictures/level.md#overload-the-eye) | `motion.ts` |
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
-| [Lamps, a filmed screen, cells, a plot](tech.md#parts) | the film should look like technology | `tech.tsx` |
-| [An old picture for half a second](flashes.md#how-it-is-done) | a word of the film means something else too | `Flash.tsx` |
-| [An old picture that comes apart](plates.md#take-them-apart) | a dial has to turn or wind back, or a drawn arm, gate or key has to move | `Plate.tsx` |
+| [Lamps, a filmed screen, cells, a plot](pictures/tech.md#parts) | the film should look like technology | `tech.tsx` |
+| [An old picture for half a second](pictures/flashes.md#how-it-is-done) | a word of the film means something else too | `Flash.tsx` |
+| [An old picture that comes apart](pictures/plates.md#take-them-apart) | a dial has to turn or wind back, or a drawn arm, gate or key has to move | `Plate.tsx` |
 | [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
 | [192 finished pieces](#pieces) | you know what a move has to do, and cannot picture it | `npm run pieces` |
+
+## How a thing gets to its next place
+
+Things that start and stop dead are why [three films were called stiff](three-films.md#what-was-wrong-every-time). `go` and `flow` let a move start soft, overlap the next one and pass through its places without stopping in them. A move begins about five frames before its own frame, and is nearly there eight frames after it.
+
+```ts
+import {after, flow, flowBox, go} from '../../src/engine/flow';
+
+const open = go(f, E.open);                                              // 0 to 1, and fastest on the frame you name. That is where the ear wants the beat
+const x = flow(f, [[0, 120], [E.press, 640], [E.name, 960]]);            // through three places, one after the other
+const card = flowBox(f, [[0, ROW], [E.open, WINDOW], [E.name, MARK]]);   // four edges, and the one in front leads
+const late = after(p.x, p.y, press.x, press.y);                          // how many frames later something further away hears of it
+```
+
+One table of places for everything that lives longer than one scene: that is the whole trick, and [twelve stills](../.agents/skills/make-launch-film/SKILL.md) are drawn from it before anything moves.
+
+## The product's screen
+
+`Say` puts a line there word by word and then leaves it alone. `Cursor` is a hand. `Count` counts through true numbers. `Graph` draws a live line with its limit, `quiet` is the noise of a normal day, and `own` gives each one of a crowd a clock, so that never two change together. [Slowlane](../films/slowlane/screen.tsx) uses all of them. How the screen itself is drawn is in [the product's screen in code](ui.md).
+
+## A photograph that acts
+
+One cut-out photograph on a fine mesh, bent on every frame. `look`, `breath`, `nod` and `jaw` are bends that you put one after the other; `turn` brings a second skin in scale by scale; `strip` lays a photograph along a line, for a tongue, a rope or a cable. The numbers are pixels of your photograph, and `npm run photos -- look <photo>` lays a grid over it to read them from.
+
+[An act film](act-film.md#6-alive) has the code of a head that breathes, looks and shuts its mouth. [Chameleon](../films/chameleon/bends.ts) writes the bends of one animal: throat, chest, eye, feet and tail.
+
+## Letters as shapes
+
+```sh
+npm run fonts -- outlines acme "Every word that has to act"
+```
+
+writes the letters as points. `word` lays them out, `pathOf` draws them, and because they are points you can bend them, let a tongue pull them, or tie one word to the next with `pairs` and turn it with `turned`: O becomes S without a cut. `shout` sends a word out of a mouth in a cone and makes it as tall as the frame where it has got to, as in [Rooster](../films/rooster/type.tsx).
 
 ## Pieces
 
@@ -30,7 +69,7 @@ npm run pieces -- show GrowIris              # when to use it, its props, its im
 npm run pieces -- see GrowIris WindowOpen    # draw them: a film, and 12 frames of each as one picture to open
 ```
 
-**Take the move, and never its look.** Every piece is shown in plain demo clothes: a card on near-black, a line in the middle, a house at dusk. That is [the average](taste.md#first-leave-the-average). Put your own picture, your control and your inks in it, take its frames from `timing.ts`, and change it until it could only be yours. When you cannot, build the move from your own thing:
+**Take the move, and never its look.** Every piece is shown in plain demo clothes: a card on near-black, a line in the middle, a house at dusk. That is [the average](pictures/taste.md#first-leave-the-average). Put your own picture, your control and your inks in it, take its frames from `timing.ts`, and change it until it could only be yours. When you cannot, build the move from your own thing:
 that is often the better film. One or two pieces in a film, never two of a kind. The search says which films here already use one, and `npm run check` counts them.
 
 These came closest to how the kit's examples move, from six frames of each. They are where to begin looking:
@@ -41,7 +80,7 @@ These came closest to how the kit's examples move, from six frames of each. They
 | The thing becomes the next picture | `DiveInto`, `ChipBloom`, `ShapeMatch`, `MorphBox`, `ClipExit` |
 | The line makes room, or changes | `PushApart`, `LetterRewrite`, `RollType`, `HingeWord` |
 | Many pictures stand in one place | `SlotSwap`, `InlineChip` |
-| Very near, or one becomes very many | `CaretFollow`, `GiantTruck`, `FractalPull`. These move the camera, so [one in a film](picture-film.md#rules) |
+| Very near, or one becomes very many | `CaretFollow`, `GiantTruck`, `FractalPull`. These move the camera, so [one in a film](pictures/README.md#rules) |
 | The product works | `PickList`, `PromptAnswer`, `BoardDrag`, `SkeletonSweep` |
 
 About forty of them are named apart in the search, each with the rule of this kit that it breaks: ready-made looks and grounds, glitches, bounces, glows, plain-coloured 3D, a camera that goes in and back out. Moves made of cells or dots are one family, so one in a film is the most.
@@ -181,7 +220,7 @@ after the last one, and add it to a size or a weight. The row is played instead 
 frames (`on` in `score.json`), so the notes are what the picture plucks.
 
 A small wave that never stops (`Math.sin` with a place in the row as its phase) keeps a word alive while it is being read.
-Slow is a second or more for each wave. Faster than that is a tremble, and a tremble needs [a cause that can be seen](level.md#finesse).
+Slow is a second or more for each wave. Faster than that is a tremble, and a tremble needs [a cause that can be seen](pictures/level.md#finesse).
 
 ## An open shutter
 

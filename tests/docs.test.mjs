@@ -10,8 +10,10 @@ const SKILLS = path.join(ROOT, '.agents', 'skills');
 const read = (...p) => fs.readFileSync(path.join(...p), 'utf8');
 const skills = fs.readdirSync(SKILLS);
 const pages = [
-  'README.md', 'AGENTS.md', 'CREDITS.md', 'CHANGELOG.md', 'films/hourfold/README.md', 'films/moons/README.md', 'films/press/README.md', 'films/slowlane/README.md',
+  'README.md', 'AGENTS.md', 'CREDITS.md', 'CHANGELOG.md', 'films/hourfold/README.md', 'films/moons/README.md', 'films/press/README.md', 'films/slowlane/README.md', 'films/bygone/README.md', 'films/chameleon/README.md', 'films/rooster/README.md',
+  ...['slowlane', 'bygone', 'chameleon', 'rooster'].map((f) => `films/${f}/brief.md`),
   ...fs.readdirSync(path.join(ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`),
+  ...fs.readdirSync(path.join(ROOT, 'docs', 'pictures')).map((f) => `docs/pictures/${f}`),
   ...skills.map((s) => `.agents/skills/${s}/SKILL.md`),
   ...['GUIDE.md', 'references/directing.md', 'references/effects.md', 'references/launch.md', 'references/tools.md', 'references/type-and-vfx.md'].map((f) => `.agents/skills/make-launch-film/cinetic/${f}`),
 ];

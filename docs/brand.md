@@ -27,7 +27,7 @@ If the brand already has one, use it as it is. Never redraw somebody's mark.
 ## What the film takes from it
 
 - The key picture is the first thing to try as the opening or the last frame.
-- The film's one rule ([chains](chains.md)) can come from the mark: its shape, its cut, its angle.
+- The film's one rule ([chains](pictures/chains.md)) can come from the mark: its shape, its cut, its angle.
 - A real place gives the brand a size. One is worth more than three, and somebody walking past makes it bigger.
 - When a film shows several made-up products, each gets a set-up of its own, with its own letters, colour and pictures.
   If two could swap names, one of them is not finished.

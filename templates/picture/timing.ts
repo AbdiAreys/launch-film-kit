@@ -3,7 +3,7 @@
 // every cut sits on a beat: makeGrid says so when the BPM does not allow it.
 import {makeGrid, type Timing} from '../../src/engine/grid.ts';
 
-// A new film is as long as its proof. It gets more bars when the proof holds (docs/taste.md), and no sooner.
+// A new film is as long as its proof. It gets more bars when the proof holds (docs/pictures/taste.md), and no sooner.
 export const G = makeGrid(__BPM__, __BARS__);
 const {at, beat} = G;
 
@@ -23,6 +23,6 @@ export type ShotId = keyof typeof shots;
 export const TIMING: Timing = {
   grid: G,
   shots,
-  // the one old picture in the film: a beat long, on the word that means it (docs/flashes.md)
+  // the one old picture in the film: a beat long, on the word that means it (docs/pictures/flashes.md)
   flashes: [{from: shots.ask.from + shots.ask.events.press, to: shots.ask.to, word: 'sunrise', photo: 'flash-aurora'}],
 };

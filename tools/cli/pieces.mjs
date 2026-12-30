@@ -14,17 +14,17 @@ const MOODS = ['calm', 'bold', 'playful', 'technical', 'editorial'];
 
 /** What this kit does not use, and why: a rule of docs/ that an owner's verdict stands behind. The pieces are still here, to be watched and learned from. */
 const LEAVE_KIND = {
-  design: 'a look is found in your own pictures and never taken from a list (docs/taste.md)',
-  ground: 'a ground comes from the product and takes part in what happens (docs/level.md)',
+  design: 'a look is found in your own pictures and never taken from a list (docs/pictures/taste.md)',
+  ground: 'a ground comes from the product and takes part in what happens (docs/pictures/level.md)',
 };
 const LEAVE = {
-  'the picture breaks or splits, and nothing on screen causes it (docs/level.md, "Finesse")': ['GlitchCut', 'ChromaHit'],
+  'the picture breaks or splits, and nothing on screen causes it (docs/pictures/level.md, "Finesse")': ['GlitchCut', 'ChromaHit'],
   'letters and marks that bounce or tumble in': ['DropWord', 'TumbleLockup'],
   'the camera goes in and back out (SKILL.md, rule 5)': ['CaretCam', 'PhoneDrop'],
   'a plain-coloured 3D shape (docs/worlds.md, "The rule for rendered 3D")': ['MarkDolly', 'WireTetra', 'Cursor3D', 'CubeSplit'],
-  'glow, dust or glass, which is the average (docs/taste.md)': ['GlowBars', 'DriftField', 'Bloom', 'StatCount'],
-  'it bends or slices a picture that should stay whole (docs/plates.md)': ['LensBulge', 'SliceShift'],
-  'corner marks and coordinates that only look technical (docs/level.md, "Taste")': ['CornerHunt', 'CornerLine', 'TrackOverlay', 'TrackedType'],
+  'glow, dust or glass, which is the average (docs/pictures/taste.md)': ['GlowBars', 'DriftField', 'Bloom', 'StatCount'],
+  'it bends or slices a picture that should stay whole (docs/pictures/plates.md)': ['LensBulge', 'SliceShift'],
+  'corner marks and coordinates that only look technical (docs/pictures/level.md, "Taste")': ['CornerHunt', 'CornerLine', 'TrackOverlay', 'TrackedType'],
 };
 /** Moves made of cells, squares or dots. One film here had twenty of them, and its owner counted. */
 const CELLS = ['BlockBurst', 'PixelStair', 'PixelIris', 'DotReveal', 'StepTear', 'TileFlood', 'Interleave', 'DotScreen', 'DotDive', 'DotWord', 'TileWord', 'LightWord', 'EatSquares', 'PixelatePortrait', 'PixelMark', 'BlockPrint'];

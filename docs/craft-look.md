@@ -1,14 +1,14 @@
 # Craft: ground, colour, light and photographs
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
-> most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](pictures/level.md), which is faster and fuller than
+> most of those. Where they disagree, the level, [chains](pictures/chains.md) and [worlds](worlds.md) win.
 
 Ground, colour, light and photographs, from 39 launch films ([how we studied them](craft.md)), and nine ways to put a photograph in motion. Rendered objects have [their own page](craft-3d.md),
 for a film whose owner asked for them.
 
 ## Clean, real, lit
 
-The standard for every film here is [the level](level.md). Three things to do before any shot:
+The standard for every film here is [the level](pictures/level.md). Three things to do before any shot:
 
 1. **Name the device in one line:** "a row of skies is a day, and it turns until everyone is awake." The change in it is the product at work.
 2. **Finish one still first,** at full quality, and put it beside the best frame of the best film you have. Build no second shot before it holds up.
@@ -23,7 +23,7 @@ The standard for every film here is [the level](level.md). Three things to do be
 - **Light and dark are equally common** (18 and 17). Light grounds are mostly a warm off-white near `#F8F7F4`, not pure white. Pure black means "no place at all". A lifted black near `#141414`
   to `#191918` suits interface.
 - **One accent and neutrals.** The strongest use gives the accent a meaning, such as found, active or wrong, and shows it only then.
-- **For software and AI, almost none.** Twelve such launches, measured: strong colour fills 3% of the picture in the middle one. See [tech](tech.md).
+- **For software and AI, almost none.** Twelve such launches, measured: strong colour fills 3% of the picture in the middle one. See [tech](pictures/tech.md).
 - **Strong colour stands out.** Average saturation is 0.10 or less in 17 of the 39 films, so a colourful one is seen. Two strong colours that belong to the thing, never a rainbow.
 - An accent rarely works on both cream and black. Make two versions.
 

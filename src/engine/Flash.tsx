@@ -8,7 +8,7 @@ import {grid, ramp} from './motion';
  * grid that `npm run photos -- look <name>` lays over it. */
 export type Seen = {photo: PhotoFile | null; cx: number; cy: number; r: number};
 
-/** An old picture for about half a second, on a word that means something else too (docs/flashes.md). It opens out of a round thing of the product's own (x, y, r, in pixels of the
+/** An old picture for about half a second, on a word that means something else too (docs/pictures/flashes.md). It opens out of a round thing of the product's own (x, y, r, in pixels of the
  * frame), lies so that its own sun, wheel or globe is exactly that thing, stands still, and closes back onto it.
  *
  *   <Flash t={t} on={TIMING.flashes[0]} x={787} y={270} r={180} show={[{photo: photo('dawn'), cx: 0.41, cy: 0.25, r: 0.085}]} />

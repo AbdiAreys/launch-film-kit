@@ -3,7 +3,7 @@ import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {allFontsLoaded} from './fontGate';
 import {clamp01, ease, lerp, rand, ramp} from './motion';
 
-// Parts for a film that looks like technology (docs/tech.md): a dark that is a place, the product's screen filmed like an object, a
+// Parts for a film that looks like technology (docs/pictures/tech.md): a dark that is a place, the product's screen filmed like an object, a
 // screen of lamps that can show words and photographs, and type set in cells. None of them has a colour of its own.
 
 const W = 1920;

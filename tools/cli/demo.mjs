@@ -12,7 +12,7 @@ const {values: o, positionals} = cli(
 npm run demo -- [film] [--from shot] [--to shot] [--scale N] [--out file]
 
 A quick 720p30 render with sound to out/<film>/demo.mp4. --from and --to take shot names from timing.ts and render
-just that stretch (both included). Nothing longer than 14 seconds is drawn before a proof of the film was found good (docs/taste.md). --scale is a share of 1920x1080 (default 2/3, which is 720p). The film name can be left out when films/ holds only one film.
+just that stretch (both included). Nothing longer than 14 seconds is drawn before a proof of the film was found good (docs/pictures/taste.md). --scale is a share of 1920x1080 (default 2/3, which is 720p). The film name can be left out when films/ holds only one film.
 `,
   {from: {type: 'string'}, to: {type: 'string'}, out: {type: 'string'}, scale: {type: 'string'}},
 );

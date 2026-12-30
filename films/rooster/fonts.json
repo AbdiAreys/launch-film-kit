@@ -1,0 +1,24 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "one fat poster face for the cry, that has Japanese, French, Portuguese and English in it. Its letters are shapes, so a beak can call them out",
+      "family": "Dela Gothic One",
+      "kind": "own",
+      "license": "OFL-1.1",
+      "drawn": "outlines.json",
+      "ascent": 1.16,
+      "descent": 0.288,
+      "files": []
+    },
+    "screen": {
+      "why": "a quiet one for the button and the names in the call, also as shapes",
+      "family": "Zen Kaku Gothic New",
+      "kind": "own",
+      "license": "OFL-1.1",
+      "drawn": "outlines.json",
+      "ascent": 1.16,
+      "descent": 0.288,
+      "files": []
+    }
+  }
+}

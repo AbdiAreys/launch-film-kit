@@ -98,7 +98,7 @@ export const crowdFindings = (reads, most = 10) => {
   const half = sorted[Math.floor((sorted.length - 1) / 2)].n;
   if (half <= most) return [];
   const worst = sorted.at(-1);
-  return [{level: 'warn', msg: `For half of the film there are ${half} words or more on screen at once (${worst.n} at frame ${worst.f}). That is a page to read, not a picture. One sentence at a time, and let the picture do the rest (docs/explain.md).`}];
+  return [{level: 'warn', msg: `For half of the film there are ${half} words or more on screen at once (${worst.n} at frame ${worst.f}). That is a page to read, not a picture. One sentence at a time, and let the picture do the rest (docs/pictures/explain.md).`}];
 };
 
 export const pictureFrames = ({events, shots, total}) => {

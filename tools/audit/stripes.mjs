@@ -56,4 +56,4 @@ export const MOST_STRIPES = 0.45;
 
 /** '' when a film is not made of bars, or a sentence that says what to do. */
 export const stripeWords = (s) => (!s || s.many <= MOST_STRIPES ? ''
-  : `${Math.round(s.many * 100)}% of the frames have three or more plain bars or lines across them (${s.at.map((t) => `${t.toFixed(1)} s`).join(', ')}), and ${Math.round(MOST_STRIPES * 100)}% is the most. Rectangles with words on them are what comes out when nobody designed the frame. Do not recolour them: let one picture fill the frame, and put the words on the thing in it (docs/taste.md, step 4).`);
+  : `${Math.round(s.many * 100)}% of the frames have three or more plain bars or lines across them (${s.at.map((t) => `${t.toFixed(1)} s`).join(', ')}), and ${Math.round(MOST_STRIPES * 100)}% is the most. Rectangles with words on them are what comes out when nobody designed the frame. Do not recolour them: let one picture fill the frame, and put the words on the thing in it (docs/pictures/taste.md, step 4).`);

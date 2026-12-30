@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
 import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, flashFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, stageFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
-import {lookOf} from './check-rules.mjs';
+import {staged} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {loadPieces, pieceFindings} from './pieces.mjs';
 import {crowdFindings, pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
@@ -42,8 +42,8 @@ const events = filmEvents(TIMING);
 add(timingProblems(TIMING).map((msg) => ({level: 'error', msg})));
 const briefFile = path.join(dir, 'brief.md');
 const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
-/** A film about a product cuts plainly, to something that stands on the same spot, and is held to its own few rules. */
-const product = lookOf(brief) === 'product';
+/** A screen film or an act film has one stage, and is held to its own few rules. The rest are films made of pictures. */
+const product = staged(brief);
 const bare = product ? [] : bareCuts(TIMING);
 if (bare.length) add([{level: 'warn', msg: `${bare.length} cut${bare.length === 1 ? '' : 's'} carr${bare.length === 1 ? 'ies' : 'y'} nothing across (into ${bare.join(', ')}). Give each shot a join in timing.ts: zoom, pull, whip, or carry with what the two shots share (docs/craft-edit.md).`}]);
 

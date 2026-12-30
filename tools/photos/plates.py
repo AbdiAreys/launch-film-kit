@@ -32,7 +32,7 @@ CLEVELAND = "https://openaccess-api.clevelandart.org/api/artworks/?"
 MET = "https://collectionapi.metmuseum.org/public/collection/v1"
 CHICAGO = "https://api.artic.edu/api/v1/artworks/search?"
 MATCHES = 8  # Chicago fills its answer up with its famous works, whatever was asked for: those score about 5, and what has the words in it 13 and more
-# The inside of a body, illness, death and crimes. Medical books are full of strong plates of it, and nobody wants one in a film about software (docs/taste.md).
+# The inside of a body, illness, death and crimes. Medical books are full of strong plates of it, and nobody wants one in a film about software (docs/pictures/taste.md).
 UNWANTED = re.compile(r"""\b(anatom|dissect|autops|cadaver|corpse|surgical|surgery|surgeon|amputat|tumou?r|ulcer|lesion|disease|diagnos|patholog|leprosy|syphili|smallpox|gangren|deformit
                       |wounds?\b|muscles?\b|intestin|viscera|larynx|pharynx|tonsil|cochlea|inner\ ear|internal\ ear|skull|skeleton|foetus|fetus|beheading|execution|crucifi|martyr
                       |nazi|hitler|swastika|slaver|slaves?\b|lynch)""", re.I | re.X)

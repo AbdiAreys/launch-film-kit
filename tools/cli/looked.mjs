@@ -30,7 +30,7 @@ export const lookedFindings = (seen) => {
   const n = {pictures: seen.pictures.length, pieces: seen.pieces.length, fonts: seen.fonts.length};
   const out = [];
   const add = (msg) => out.push({level: 'error', msg});
-  if (n.pictures < LEAST.pictures) add(`You have opened ${n.pictures || 'no'} sheet${n.pictures === 1 ? '' : 's'} of pictures${n.pictures ? ` (${seen.pictures.join(', ')})` : ''}, and ${LEAST.pictures} different kinds is the least: npm run photos -- art <name> "<the instrument that once did this job>", then sheet <name>, and open it. search does the same for photographs (docs/taste.md, step 1).`);
+  if (n.pictures < LEAST.pictures) add(`You have opened ${n.pictures || 'no'} sheet${n.pictures === 1 ? '' : 's'} of pictures${n.pictures ? ` (${seen.pictures.join(', ')})` : ''}, and ${LEAST.pictures} different kinds is the least: npm run photos -- art <name> "<the instrument that once did this job>", then sheet <name>, and open it. search does the same for photographs (docs/pictures/taste.md, step 1).`);
   if (n.pieces < LEAST.pieces) add(`You have watched ${n.pieces || 'no'} finished move${n.pieces === 1 ? '' : 's'}, and ${LEAST.pieces} is the least before you design your own: npm run pieces -- --job join, then see <Name> <Name> <Name> <Name>, and open the pictures it makes (docs/parts.md, "Pieces").`);
   if (n.fonts < LEAST.fonts) add('No letters have been compared in this film\'s own words: npm run fonts -- suggest <words>, then sheet <film> "voice=..." "voice=..." "voice=...", and open it.');
   return out;

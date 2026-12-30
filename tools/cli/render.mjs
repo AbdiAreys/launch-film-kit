@@ -12,7 +12,7 @@ const {values: o, positionals} = cli(
 npm run render -- [film] [--from shot] [--to shot] [--scale N] [--out file]
 
 1080p30 at good quality to out/<film>/<film>-1080p.mp4. --from and --to take shot names from timing.ts and render just
-that stretch (both included). Nothing longer than 14 seconds is drawn before a proof of the film was found good (docs/taste.md). --scale is a share of 1920x1080 (default 1). The film name can be left out when films/
+that stretch (both included). Nothing longer than 14 seconds is drawn before a proof of the film was found good (docs/pictures/taste.md). --scale is a share of 1920x1080 (default 1). The film name can be left out when films/
 holds only one film.
 `,
   {from: {type: 'string'}, to: {type: 'string'}, out: {type: 'string'}, scale: {type: 'string'}},

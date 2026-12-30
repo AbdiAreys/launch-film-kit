@@ -63,7 +63,7 @@ export const bareCuts = (t: Timing): string[] =>
  * as a cut to `npm run smooth` and as an unreadable line to `npm run audit`. Both still print it, with "declared: <why>". */
 export type Declared = {from: number; to: number; why: string};
 
-/** An old picture that is there for about half a second, on one word that means something else too (docs/flashes.md): film frames [from, to), the word as it stands on screen, and the
+/** An old picture that is there for about half a second, on one word that means something else too (docs/pictures/flashes.md): film frames [from, to), the word as it stands on screen, and the
  * picture's name in public/<film>/photos/, or several in the order they are shown. Flash.tsx draws it. */
 export type FlashTiming = {from: number; to: number; word: string; photo: string | readonly string[]};
 

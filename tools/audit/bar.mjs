@@ -1,6 +1,6 @@
 // Score a finished film against the studied launch films, picture and sound. Pure functions only.
 
-/** The most of a film that may stand still: the middle of the studied films, which run from 4.3% to 15.5%. docs/level.md says the same. */
+/** The most of a film that may stand still: the middle of the studied films, which run from 4.3% to 15.5%. docs/pictures/level.md says the same. */
 export const STILL_MAX = 0.1;
 
 /** Ordered list of the metrics bar.py measures and bar.json ranks. `worse` is the side that is a problem. `limit`
@@ -55,7 +55,7 @@ export const METRICS = [
     label: 'changes of ground in 30 s',
     unit: '/30s',
     worse: 'none',
-    fix: 'Change the place when the thing changes (docs/chains.md).',
+    fix: 'Change the place when the thing changes (docs/pictures/chains.md).',
   },
   {
     key: 'colour',
@@ -135,7 +135,7 @@ const finite = (v) => typeof v === 'number' && Number.isFinite(v);
  */
 export const score = (m = {}, bar = {}, look = 'colour') => {
   const metrics = bar?.metrics ?? bar ?? {};
-  return METRICS.map((metric) => ({...metric, ...(look === 'product' ? CALM_GROUND[metric.key] : {})})).map(({key, label, worse, advice, limit}) => {
+  return METRICS.map((metric) => ({...metric, ...(look === 'product' || look === 'act' ? CALM_GROUND[metric.key] : {})})).map(({key, label, worse, advice, limit}) => {
     const raw = m?.[key];
     const value = finite(raw) ? raw : null;
     const b = metrics[key] ?? {};
@@ -165,8 +165,8 @@ export const score = (m = {}, bar = {}, look = 'colour') => {
 export const LIVELY = [
   {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 10, fix: 'Start in the middle of something happening, large, on frame 1. No fade in, no empty ground, no slow title.'},
   {key: 'motion', label: 'movement', unit: '', min: 18, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift.'},
-  {key: 'at_once', label: 'of the picture moves at once', unit: '%', min: 0.5, fix: 'Most of the frame waits while one thing moves. Five things at once, two of them large, each on its own clock (docs/level.md, "Overload the eye"). Take apart what is there: never add captions, bars or a drifting ground.'},
-  {key: 'ways', label: 'directions at once', unit: '', min: 4.5, fix: 'Everything goes the same way, or one large picture does all the moving. Send the parts against each other: across, round, down, towards us (docs/level.md, "Overload the eye").'},
+  {key: 'at_once', label: 'of the picture moves at once', unit: '%', min: 0.5, fix: 'Most of the frame waits while one thing moves. Five things at once, two of them large, each on its own clock (docs/pictures/level.md, "Overload the eye"). Take apart what is there: never add captions, bars or a drifting ground.'},
+  {key: 'ways', label: 'directions at once', unit: '', min: 4.5, fix: 'Everything goes the same way, or one large picture does all the moving. Send the parts against each other: across, round, down, towards us (docs/pictures/level.md, "Overload the eye").'},
   {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 4, fix: 'Somewhere the picture is nearly the same a second later, for this long. Let the thing do something there, or leave sooner.'},
   {key: 'still_share', label: 'time standing still', unit: '%', max: STILL_MAX, fix: 'Find the still stretches with npm run smooth. Make what is there move with a purpose, or shorten the hold. Never add things to fill it.'},
   {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 7, fix: 'Give each thing a place and a colour of its own, and change the place when the thing changes.'},
@@ -178,26 +178,26 @@ export const LIVELY = [
  * "lacks visual complexity, not enough movement", and nothing had stopped it, because only finished films were measured. */
 export const MOVES = ['hook', 'motion', 'at_once', 'ways', 'longest_wait', 'still_share'];
 
-/** What changes when brief.md says "**Look:** kinetic" (docs/kinetic.md), what a new film says. Its movement is the movement above, to the number. Its grounds may be black, or two. */
+/** What changes when brief.md says "**Look:** kinetic" (docs/pictures/kinetic.md), what a new film says. Its movement is the movement above, to the number. Its grounds may be black, or two. */
 export const KINETIC = {
-  ground_changes_30s: {min: 5, fix: 'Let the thing that was pressed become the ground, each time the product has done something (docs/kinetic.md).'},
-  colour: {min: 0.1, fix: 'Nearly grey. Give one ground of the film to the colour that acts (docs/kinetic.md).'},
+  ground_changes_30s: {min: 5, fix: 'Let the thing that was pressed become the ground, each time the product has done something (docs/pictures/kinetic.md).'},
+  colour: {min: 0.1, fix: 'Nearly grey. Give one ground of the film to the colour that acts (docs/pictures/kinetic.md).'},
   light_range: {min: 0.3},
 };
-/** What changes when brief.md says "**Look:** plates" (docs/plates.md), from films/moons with the same room to spare as above. */
+/** What changes when brief.md says "**Look:** plates" (docs/pictures/plates.md), from films/moons with the same room to spare as above. */
 export const PLATES = {
-  ground_changes_30s: {min: 5, fix: 'Another plate, or the same one taken apart, each time the product does something (docs/plates.md).'},
-  colour: {min: 0.1, fix: 'Nearly grey. Stronger plates, and print the shape that matters in the ink of the product (docs/plates.md).'},
+  ground_changes_30s: {min: 5, fix: 'Another plate, or the same one taken apart, each time the product does something (docs/pictures/plates.md).'},
+  colour: {min: 0.1, fix: 'Nearly grey. Stronger plates, and print the shape that matters in the ink of the product (docs/pictures/plates.md).'},
   light_range: {min: 0.3},
 };
-/** What changes when brief.md says "**Look:** tech" (docs/tech.md), from twelve launches of software and AI: the median one has 3% strong colour. */
+/** What changes when brief.md says "**Look:** tech" (docs/pictures/tech.md), from twelve launches of software and AI: the median one has 3% strong colour. */
 export const TECH = {
   hook: {min: 8},
   motion: {min: 12},
   at_once: {min: 0.35},
   ways: {min: 3},
   ground_changes_30s: {min: 2, fix: 'Dark, light, and once the signal colour: change the ground when the state changes.'},
-  colour: {min: null, max: 0.25, fix: 'Too much colour for a tech film. Near-black or near-white grounds, and one signal colour that is on only when it means something (docs/tech.md).'},
+  colour: {min: null, max: 0.25, fix: 'Too much colour for a tech film. Near-black or near-white grounds, and one signal colour that is on only when it means something (docs/pictures/tech.md).'},
   light_range: {min: 0.25},
 };
 /** "**Look:** product", where a new film starts: the product's own screens on a quiet ground (make-launch-film). It is held to how such films breathe, and to nothing else. Measured on five that
@@ -212,8 +212,20 @@ export const PRODUCT = [
   {key: 'motion', label: 'movement', unit: '', min: 2, fix: 'Hardly anything happens. More of what the product does has to be seen while it is done.'},
   {key: 'at_once', label: 'part of the picture that moves at once', unit: '%', min: 0.12, fix: 'Too plain: calm words with nothing round them. Give the frame the one picture that everything is made of, and let it work to all four edges.'},
 ];
+/** "**Look:** act": one real thing acts out what the product does (docs/act-film.md). Measured on the four cuts of films/chameleon and films/rooster, two of which their owner called "fire" at first sight.
+ * One of them rests four times in ten seconds and the other never, so that is free. Both keep one thing on stage, fill the frame with it, change the ground with it, and never cut. */
+export const ACT = [
+  {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 8, fix: 'Begin inside the act: the mouth is open and the word is on its way on frame 0.'},
+  {key: 'motion', label: 'movement', unit: '', min: 10, fix: 'The thing hardly acts. It moves in its own parts, as far as they go in life, and what it does happens to the words.'},
+  {key: 'at_once', label: 'part of the picture that moves at once', unit: '%', min: 0.35, fix: 'It is too small, or only one part of it moves. Let it fill 60 to 90% of the frame, and give eyes, skin, words and ground a clock of their own.'},
+  {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 6, fix: 'Same act, same place, one thing changed: the ground is what shows it. Let the new one come out of the thing.'},
+  {key: 'colour', label: 'strong colour', unit: '%', min: 0.4, fix: 'One flat, loud colour behind it, taken from the thing or hard against it.'},
+  {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 2, fix: 'Ten seconds have no room for a wait. The next act begins while the last one settles.'},
+  {key: 'cuts_10s', label: 'hard cuts in ten seconds', unit: '', max: 1, fix: 'It is cut together. The thing stays on stage, and an edge of this picture becomes an edge of the next.'},
+  {key: 'still_share', label: 'time in which nothing at all moves', unit: '%', max: STILL_MAX, fix: 'It is a photograph again. Alive means: it breathes, it looks somewhere, it blinks.'},
+];
 const look = (changes) => LIVELY.map((row) => ({...row, ...changes[row.key]}));
-export const LOOKS = {product: PRODUCT, kinetic: look(KINETIC), plates: look(PLATES), tech: look(TECH), colour: LIVELY};
+export const LOOKS = {product: PRODUCT, act: ACT, kinetic: look(KINETIC), plates: look(PLATES), tech: look(TECH), colour: LIVELY};
 
 /** The rows of a look for one film: {key, label, value, need, verdict: 'ok' | 'short'}. */
 export const lively = (m = {}, look = 'colour') =>

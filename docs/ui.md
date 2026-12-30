@@ -14,7 +14,7 @@ to the width of the frame, lose its window, change its colour, come apart, and t
 - **There is only a description:** write down one person's real afternoon with it first: who, what they clicked, which numbers they saw. Then draw that. The owner signs it
   off, or it goes into `brief.md` as an assumption.
 
-Then choose **the one part that does the job**: a row, a field, a switch, a dial. The whole program is on screen once at most. It stands on a picture or on a real thing, and never as one coloured band above the next: rows of bars are [the layout nobody designed](taste.md#first-leave-the-average), also when the product really is a list. Then the things in the list are the picture, and its rows are only where they stand.
+Then choose **the one part that does the job**: a row, a field, a switch, a dial. The whole program is on screen once at most. It stands on a picture or on a real thing, and never as one coloured band above the next: rows of bars are [the layout nobody designed](pictures/taste.md#first-leave-the-average), also when the product really is a list. Then the things in the list are the picture, and its rows are only where they stand.
 
 ## 2. Two lists, before any code
 
@@ -32,7 +32,7 @@ Somebody who uses the product every day has to recognise it. Nobody has to be ab
 - **Everything is a number.** Position, width, radius and colour come out of one object of values, and `lerp` takes each from the product's layout to the film's.
   In [Grey.tsx](../films/dot/shots/Grey.tsx) four sliders sit in a dull window, 504 pixels wide. The same four, with the same values, then fill the frame, and one of them bends into a robot's arm.
 - **Real content.** A real name, a long one that is cut, one value that is missing, sums that agree. Grey bars where words should be say that nobody made this product.
-- **Full, with one thing loud.** 12 to 30 true things in one part, and one of them very large. In a list one row is lit and the others are pale. What is read has [capitals of 32 px or more](balance.md#the-rules) at 1080 lines, a type size near 45. What is only there to be true
+- **Full, with one thing loud.** 12 to 30 true things in one part, and one of them very large. In a list one row is lit and the others are pale. What is read has [capitals of 32 px or more](pictures/balance.md#the-rules) at 1080 lines, a type size near 45. What is only there to be true
   may be smaller, and is paler: nothing in the story hangs on it.
 - **One colour, on what acts.** The rest is ink and two paler steps. One hairline or none, one corner radius in the whole film. No glow, no glass, no card in a card.
 - **The product's own face** at its own weight, 400 to 500, loaded with `filmFonts`. Widths come from `useWidths`.
@@ -69,7 +69,7 @@ Something acts at least every half second, and each thing begins before the last
 
 ## 5. It is a link in the chain
 
-A screen comes out of the thing before it and turns into the thing after it, like everything else ([chains](chains.md)). Look at what the control already is: a slider is a line
+A screen comes out of the thing before it and turns into the thing after it, like everything else ([chains](pictures/chains.md)). Look at what the control already is: a slider is a line
 with a ball on it, a deploy is a route, a switch is a dot in a letter, a table is a keyboard. That is where the next picture comes from. Three kinds of screen at most in one film, and
 never the same list twice.
 

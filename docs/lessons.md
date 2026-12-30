@@ -27,7 +27,7 @@ the brand, and show a rough cut on the beat grid before polishing anything near 
 video from the owner fixed it at once. Rule: for a logo or wordmark, ask for a reference before designing.
 
 **Two clever devices, both turned down.** A sheet of paper that folds into every scene, and a dot that never leaves the screen. Both were easy to praise and both were about themselves. The film that was approved began with a person who
-made something. Rule: [what the product does](explain.md) first, the device after it.
+made something. Rule: [what the product does](pictures/explain.md) first, the device after it.
 
 **Each new rule caused the next complaint.** After the approved film, its stretched letters came back in every film, so bold type was banned and everything looked the same; photographs were too central, so they were discouraged and only
 boxes were left. Rule: a rule says what to do instead, and the approved film still passes it. If it does not, the rule is wrong.
@@ -49,7 +49,7 @@ jumps of 0.84 px, and 0.08 px once the text was drawn under a very slight perspe
 
 **A box that shook.** An agent alone with this kit made a film about robots. A cardboard box stood on a wet floor and trembled by a pixel for six seconds, then by ten, with no robot under it. The owner stopped the film there: "whats this
 shaking box", and asked where the finesse was. The agent's plan had asked for "subtle realistic vibration", and nothing in the kit spoke against it. Four pages said that things float, sway and flicker and may never be frozen, and
-none said that a movement needs a cause. The box was also a clean cut-out laid on the photograph: "images should always look native to a frame". Rules: [finesse](level.md#finesse),
+none said that a movement needs a cause. The box was also a clean cut-out laid on the photograph: "images should always look native to a frame". Rules: [finesse](pictures/level.md#finesse),
 a check that stops a fast wobble whose cause is not written beside it, [`Stand`](parts.md#a-thing-that-stands-in-a-photograph) and a check for cut-outs without it, and two words for reviewers, `shaking` and `pasted`.
 
 **A slow creep spoiled the quietest shot.** A film held one word and one chair for two seconds and grew them by 9% on the way.
@@ -143,14 +143,14 @@ cannot crop out. Never alter a person. A retouch once left a notch that showed o
 **A striped fill read as a glitch.** Rule: use flat or softly graded fills behind cut-outs.
 
 **A caption beside a thing, again and again.** Three films were made from this kit alone. All three explained their product, and the owner's note was "need tastefulnesss yk". Laid side by side, two of them kept coming back to
-words on the left and an object on the right, and the third was full of small technical labels. The film they approved is louder than any of them, but its words and its things are one picture, and no layout returns. Rule: [Taste](level.md#taste), with one frame of each shot side by
+words on the left and an object on the right, and the third was full of small technical labels. The film they approved is louder than any of them, but its words and its things are one picture, and no layout returns. Rule: [Taste](pictures/level.md#taste), with one frame of each shot side by
 side before a cut is shown.
 
 **The made-up room lost the viewer in the fourth second.** A film opened on real old prints, and its owner called that part the best yet. Then came a room, a desk and a notebook from an image model, and "u lost the visual taste right after". With
-real plates to the end the same story kept them. Rule: one kind of picture from the first frame to the last, and nothing generated in between ([plates](plates.md)).
+real plates to the end the same story kept them. Rule: one kind of picture from the first frame to the last, and nothing generated in between ([plates](pictures/plates.md)).
 
 **A coupon told the story.** Two films explained a double charge with a printed coupon that came back twice. The owner liked the design and wanted the coupon gone. A prop is a second story. Rule:
-[show what goes wrong on the thing itself](explain.md#show-what-goes-wrong-on-the-thing-itself).
+[show what goes wrong on the thing itself](pictures/explain.md#show-what-goes-wrong-on-the-thing-itself).
 
 ## 3D and the 4K master
 

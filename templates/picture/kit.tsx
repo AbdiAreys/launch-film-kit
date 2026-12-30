@@ -6,7 +6,7 @@ import {C, H, SAY, SAY_TRACK, W} from './theme';
 import {G, T} from './timing';
 
 // The things of this film: the product's one round button, as many times as there are jobs. All of them take `t`, the frame of the film, because they live longer than one shot.
-// The jobs, the places and the words are stand-ins. Make yours from the one part of your product that acts, the way docs/kinetic.md says, and nothing here is left.
+// The jobs, the places and the words are stand-ins. Make yours from the one part of your product that acts, the way docs/pictures/kinetic.md says, and nothing here is left.
 
 /** Gets going, flies, and stops dead: for everything that has to land on a beat. */
 export const strike = (x: number) => x ** 1.9 * (1.9 - 0.9 * x);

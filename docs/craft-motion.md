@@ -1,7 +1,7 @@
 # Craft: motion, type and interface
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
-> most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](pictures/level.md), which is faster and fuller than
+> most of those. Where they disagree, the level, [chains](pictures/chains.md) and [worlds](worlds.md) win.
 
 Curves, durations, sizes and twelve moves, from 39 launch films ([how we studied them](craft.md)). Frames are at 30 per second. Sizes are shares of frame height (H).
 The curves are in `src/engine/motion.ts`.
@@ -11,7 +11,7 @@ The curves are in `src/engine/motion.ts`.
 1. **Fast start, long soft stop, no bounce.** Type, windows and cameras never overshoot: we saw no headline bounce in 39 films. Keep overshoot to one small round object at the moment
    it is completed, at most 7%, gone in 5 frames.
 2. **The hardest hits have no easing.** A word jumps in size in one frame. What makes it land is the slow or still stretch before it.
-3. **A landing gets a rest, and the rest is alive.** The thing keeps its place while it is looked at, and something in the scene goes on ([finesse](level.md#finesse)): never a shake or a wobble to fill it. Ten of the 22 films we timed stand completely still for over three seconds in total; on a phone those are the seconds in which people leave.
+3. **A landing gets a rest, and the rest is alive.** The thing keeps its place while it is looked at, and something in the scene goes on ([finesse](pictures/level.md#finesse)): never a shake or a wobble to fill it. Ten of the 22 films we timed stand completely still for over three seconds in total; on a phone those are the seconds in which people leave.
 
 ## Before you polish a move
 

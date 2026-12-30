@@ -1,4 +1,4 @@
-// npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 14] [--picture]: copies templates/film (a film about a product) or templates/picture (one made of pictures) to films/<id> and
+// npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 14] [--act | --picture]: copies templates/film (the product's screen), templates/act (one thing that acts it out) or templates/picture (made of pictures) to films/<id> and
 // fills in the name, the tempo and the length. The copy is a bare film that renders at once; everything in it is meant to be replaced.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -61,10 +61,10 @@ export const tokens = ({id, name, bpm, bars}) => {
 
 export const fill = (text, t) => text.replace(/__([A-Z_0-9]+)__/g, (m, k) => (k in t ? t[k] : m));
 
-/** Copies `templates/film`, or `templates/picture` with `picture`, from the kit into `<root>/films/<id>`. Returns the files written, relative to the film folder. */
-export const newFilm = ({root, kit = ROOT, rand = Math.random, picture = false, ...choice}) => {
+/** Copies `templates/film`, or `templates/act` with `act`, or `templates/picture` with `picture`, from the kit into `<root>/films/<id>`. Returns the files written, relative to the film folder. */
+export const newFilm = ({root, kit = ROOT, rand = Math.random, picture = false, act = false, ...choice}) => {
   const t = {...tokens(choice), LIMITS: asLines(draw(briefs(root), rand))};
-  const from = path.join(kit, 'templates', picture ? 'picture' : 'film');
+  const from = path.join(kit, 'templates', picture ? 'picture' : act ? 'act' : 'film');
   const to = path.join(root, 'films', t.ID);
   if (!fs.existsSync(from)) throw new Error(`${rel(from)} is missing from this checkout.`);
   if (fs.existsSync(to)) throw new Error(`films/${t.ID} already exists. Pick another name, or delete that folder first.`);
@@ -108,23 +108,25 @@ export const newFilm = ({root, kit = ROOT, rand = Math.random, picture = false, 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values: o, positionals} = cli(
     `
-npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 14] [--picture]
+npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 14] [--act | --picture]
 
 Makes films/<id>: a brief to fill in, a timing on the beat grid, a starter score and a music plan, a placeholder font, and a film of plain blocks that become each other on one stage.
 Draw your own in it, step by step as in the skill make-launch-film. <id> is a lower-case folder name. 14 bars at 120 BPM are 28 seconds.
 
---picture makes the other kind, a film that stands on pictures (docs/picture-film.md): ten seconds in which a product's button is made many, somebody asks for
+--act makes a film in which one real thing acts out what the product does (docs/act-film.md): ten seconds of two half discs that show how it is built.
+
+--picture makes the third kind, a film that stands on pictures (docs/pictures/README.md): ten seconds in which a product's button is made many, somebody asks for
 something and it is done, with one old picture for half a second. Everything in it is replaced.
 
 --bpm must give a whole number of frames per beat at 30 fps (90, 100, 112.5, 120, 150). Fast films sit at 120 to 150.
 `,
-    {name: {type: 'string'}, bpm: {type: 'string', default: '120'}, bars: {type: 'string'}, picture: {type: 'boolean', default: false}},
+    {name: {type: 'string'}, bpm: {type: 'string', default: '120'}, bars: {type: 'string'}, act: {type: 'boolean', default: false}, picture: {type: 'boolean', default: false}},
   );
   if (!positionals[0]) die('Name the film: npm run new -- <id> --name "Product"');
   try {
-    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars ?? (o.picture ? 5 : 14)), picture: o.picture});
+    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars ?? (o.picture || o.act ? 5 : 14)), picture: o.picture, act: o.act});
     looked('new', positionals[0]);
-    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: ${o.picture ? 'docs/picture-film.md' : 'step 1 in .agents/skills/make-launch-film/SKILL.md'}, and fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}.`);
+    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: ${o.picture ? 'docs/pictures/README.md' : o.act ? 'docs/act-film.md' : 'step 1 in .agents/skills/make-launch-film/SKILL.md'}, and fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}.`);
   } catch (e) {
     die(e.message);
   }

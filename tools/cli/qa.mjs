@@ -6,7 +6,7 @@ import path from 'node:path';
 import {ROOT, capture, cli, die, loadTiming, pickFilm, readJson, rel, renderFor} from './lib.mjs';
 import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
 import {SHIPPED, proof, sourceOf} from '../qa/gate.mjs';
-import {chainFindings, explainFindings, foundFindings, inkFindings, lookOf, movesFindings, stageFindings} from './check-rules.mjs';
+import {chainFindings, explainFindings, foundFindings, inkFindings, lookOf, movesFindings, staged, stageFindings} from './check-rules.mjs';
 import {hearing} from './listen.mjs';
 import {lookedFindings, lookedFor} from './looked.mjs';
 import {inksOf} from './scan.mjs';
@@ -20,7 +20,7 @@ import {DEFAULT_MODELS, createEngine, normalizeEngineName, scrub} from '../study
 const {values: o, positionals} = cli(
   `
 npm run qa -- <film>                              one round: look, listen, grade, check, verdict
-npm run qa -- <film> --early                      only the design and the grades, for the first proof. Until it holds, no film longer than 14 seconds can be rendered (docs/taste.md)
+npm run qa -- <film> --early                      only the design and the grades, for the first proof. Until it holds, no film longer than 14 seconds can be rendered (docs/pictures/taste.md)
 npm run qa -- <film> --status                     where the film stands; asks nobody
 npm run qa -- <film> --fixed 3,5 "what changed"   you think these are cured. Only the next round can close them
 npm run qa -- <film> --refuse 4 "why"             you disagree. If the next reviewers see it too, the owner decides
@@ -92,7 +92,7 @@ const show = (measured) => {
   if (misread.length) console.log(`  Words that somebody read wrong or missed. Change where they stand, or how long:\n${misread.map((m) => `    ${m.t == null ? '' : `${clock(m.t)}  `}"${m.reads}"${m.means ? `, meant as "${m.means}"` : ''}`).join('\n')}`);
   if (last?.early) {
     const p = proof(film);
-    console.log(p.ok ? '\n  THE PROOF HOLDS. The rest of the film can be built, in the same way.' : `\n  THE PROOF DOES NOT HOLD, so nothing longer is rendered yet. ${p.why} Go back to the step of docs/taste.md that this comes from, and do not polish.`);
+    console.log(p.ok ? '\n  THE PROOF HOLDS. The rest of the film can be built, in the same way.' : `\n  THE PROOF DOES NOT HOLD, so nothing longer is rendered yet. ${p.why} Go back to the step of docs/pictures/taste.md that this comes from, and do not polish.`);
   }
   if (last?.design) {
     const d = last.design;
@@ -122,8 +122,9 @@ if (o.status) process.exit(show(ledger.rounds.at(-1)?.sha === sha ? ledger.round
 // ---- the round
 
 const briefText = fs.existsSync(path.join(ROOT, 'films', film, 'brief.md')) ? fs.readFileSync(path.join(ROOT, 'films', film, 'brief.md'), 'utf8') : '';
-/** A film about a product is held beside the product film of the kit, and by its own few rules (make-launch-film). */
-const product = lookOf(briefText) === 'product';
+/** A screen film or an act film is held beside the kit's own film of that kind, and by its own few rules (make-launch-film). */
+const product = staged(briefText);
+const beside = lookOf(briefText) === 'act' ? ['chameleon', 'rooster'] : ['slowlane', 'bygone'];
 
 // a proof of what? A brief that is written after the film explains nothing: two cold films were made first and argued for later
 if (o.early) {
@@ -138,7 +139,7 @@ if (o.early) {
     if (at < 0) die(`npm run bar could not measure ${rel(video)}: ${String(r.err || r.out).trim().split('\n').pop()}`);
     const short = JSON.parse(r.out.slice(at)).lively.filter((row) => MOVES.includes(row.key) && row.verdict === 'short');
     const plan = movesFindings(brief, (await loadTiming(film)).TIMING.grid.total / 30);
-    if (short.length || plan.length) die(`Too little moves, so nobody grades this yet (docs/level.md, "Overload the eye"). npm run bar -- ${film} says what to do about each:\n${[...short.map((s) => `  ${s.label}: ${s.value}, and it takes ${s.side} ${s.need}`), ...plan.map((p) => `  ${p.msg}`)].join('\n')}`);
+    if (short.length || plan.length) die(`Too little moves, so nobody grades this yet (docs/pictures/level.md, "Overload the eye"). npm run bar -- ${film} says what to do about each:\n${[...short.map((s) => `  ${s.label}: ${s.value}, and it takes ${s.side} ${s.need}`), ...plan.map((p) => `  ${p.msg}`)].join('\n')}`);
   }
   const bars = product || proof(film).ok ? '' : stripeWords(stripes(video));
   const unseen = product || SHIPPED.includes(film) || film.startsWith('zz-') || proof(film).ok ? [] : [...lookedFindings(lookedFor(film)), ...inkFindings(inksOf(film)), ...(bars ? [{msg: bars}] : [])];
@@ -179,7 +180,7 @@ const mine = round.mine && fs.existsSync(flat) ? round.mine : (round.mine = awai
 const best = ledger.rounds.filter((r) => r.best).at(-1);
 // But first it has to hold its own beside the kit's example. Beating your own weak cut is not enough.
 const bestCut = best && path.join(base, `round-${best.n}`, 'film.mp4');
-const example = path.join(ROOT, 'docs', 'media', product && film !== 'slowlane' ? 'slowlane-720p.mp4' : 'press-720p.mp4');
+const example = path.join(ROOT, 'docs', 'media', product ? `${beside.find((id) => id !== film)}-720p.mp4` : 'press-720p.mp4');
 const bestHolds = best && heldUp(ledger.rounds.slice(0, ledger.rounds.indexOf(best) + 1)) && fs.existsSync(bestCut);
 const other = path.resolve(o.against ?? (bestHolds ? bestCut : example));
 if (!fs.existsSync(other)) die(`There is no film at ${rel(other)} to grade this one beside. Pass --against <file>.`);

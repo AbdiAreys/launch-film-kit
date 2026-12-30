@@ -1,0 +1,21 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "one fat poster face that has Japanese, French and Portuguese in it",
+      "family": "Dela Gothic One",
+      "kind": "own",
+      "license": "OFL-1.1",
+      "ascent": 1.16,
+      "descent": 0.288,
+      "files": [
+        {
+          "file": "dela-gothic-one-subset.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "c57d16f3a7e9926ba213dcbacb669d818fa044140d0e83bd3257c9f371d14a8f"
+        }
+      ],
+      "drawn": "outlines.json"
+    }
+  }
+}

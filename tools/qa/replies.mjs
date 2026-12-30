@@ -4,7 +4,7 @@ import {parseTime} from '../study/lib.mjs';
 /** The ten lines of docs/standard.md, which a film is graded on. A test holds the two together. */
 export const LINES = ['idea', 'product', 'flow', 'motion', 'pace', 'native', 'look', 'sound', 'feeling', 'surprise'];
 
-/** What gives away a frame that nobody chose. A reviewer who sees only still frames marks them (tools/qa/prompts/design.md); docs/taste.md is how not to get them. */
+/** What gives away a frame that nobody chose. A reviewer who sees only still frames marks them (tools/qa/prompts/design.md); docs/pictures/taste.md is how not to get them. */
 export const TELLS = {
   bars: 'words on plain coloured bars, panels or cards, and the bars are the layout',
   beside: 'a cut-out or an object on a plain ground with words beside it, like a slide',
@@ -174,7 +174,7 @@ export const codesIn = (text) => {
 /** A film is explained by its picture when at least this share of its lines is done on screen, and it never leaves its product for longer than this. */
 export const DONE_SHARE = 0.6;
 export const AWAY_SECONDS = 6;
-/** A texture is an accent for this long in a whole film. Longer, and it is the theme (docs/level.md, "Art or flat, never a texture"). */
+/** A texture is an accent for this long in a whole film. Longer, and it is the theme (docs/pictures/level.md, "Art or flat, never a texture"). */
 export const TEXTURE_SECONDS = 6;
 
 /** What a reviewer saw do each line of a film, and the longest stretch without the product. `why` says what is wrong, or is ''. */
@@ -234,12 +234,12 @@ export const readGrades = (text) => {
     const shown = shownIn(x);
     if (!shown.lines.length) problems.push(`film ${letter}: its lines were not listed`);
     if (shown.why && ['great', 'good'].includes(grades.product.grade)) {
-      grades.product = {...grades.product, grade: 'not yet', why: `${shown.why}. ${grades.product.why}`.trim(), lift: grades.product.lift || 'Let the picture do what each line says, or cut the line (docs/explain.md)'};
+      grades.product = {...grades.product, grade: 'not yet', why: `${shown.why}. ${grades.product.why}`.trim(), lift: grades.product.lift || 'Let the picture do what each line says, or cut the line (docs/pictures/explain.md)'};
     }
     if (!Array.isArray(x.textures)) problems.push(`film ${letter}: its textures were not listed`);
     const textures = texturesIn(x);
     if (textures.why && ['great', 'good'].includes(grades.look.grade)) {
-      grades.look = {...grades.look, grade: 'not yet', why: `${textures.why}. ${grades.look.why}`.trim(), lift: 'Choose art or flat motion for the look, and keep a texture for one thing at a time (docs/level.md)'};
+      grades.look = {...grades.look, grade: 'not yet', why: `${textures.why}. ${grades.look.why}`.trim(), lift: 'Choose art or flat motion for the look, and keep a texture for one thing at a time (docs/pictures/level.md)'};
     }
     return {shown, textures, misread: misreadIn(x), sells: String(x.sells ?? '').trim(), clearAt: parseTime(x.clear_at) ?? null, leaveAt: parseTime(x.leave_at) ?? null, keep: moment(x.keep), bigger: moment(x.bigger), grades};
   };

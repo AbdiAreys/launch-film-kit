@@ -60,14 +60,24 @@ test('new: the starter timing is clean for other tempos and lengths', async () =
   const grid = await import(pathToFileURL(path.join(ROOT, 'src', 'engine', 'grid.ts')).href);
   for (const [bpm, bars] of [[90, 5], [112.5, 12], [120, 40], [150, 24]]) {
     const root = checkout();
-    for (const picture of [false, true]) {
-      const id = picture ? 'p' : 'x';
-      newFilm({root, id, bpm, bars, picture});
+    for (const kind of ['x', 'p', 'a']) {
+      const id = kind;
+      newFilm({root, id, bpm, bars, picture: kind === 'p', act: kind === 'a'});
       const {TIMING} = await import(pathToFileURL(path.join(root, 'films', id, 'timing.ts')).href + `?${bpm}-${bars}`);
       assert.deepEqual(grid.timingProblems(TIMING), [], `${id}: ${bpm} BPM, ${bars} bars`);
       assert.equal(TIMING.grid.total, grid.makeGrid(bpm, bars).total);
     }
   }
+});
+
+test('new: --act starts an act film with a body that can act, and says so in its brief', () => {
+  const root = checkout();
+  const files = newFilm({root, id: 'acted', name: 'Acted', bpm: 120, bars: 5, act: true});
+  const of = (f) => fs.readFileSync(path.join(root, 'films', 'acted', f), 'utf8');
+  for (const f of files) assert.doesNotMatch(of(f), /__[A-Z_0-9]+__/, `${f} has no unfilled token`);
+  assert.equal(lookOf(of('brief.md')), 'act');
+  assert.match(of('brief.md'), /\*\*Eight things:\*\*/);
+  for (const f of ['Film.tsx', 'kit.tsx', 'timing.ts', 'fonts.json', 'index.ts']) assert.ok(files.includes(f), f);
 });
 
 test('new: the music plan is dark techno with a blurred voice, and covers the film at any tempo and length', () => {

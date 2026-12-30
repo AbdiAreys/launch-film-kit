@@ -1,0 +1,9 @@
+{
+ "about": "Which sound plays on which picture event. A cue names an event from timing.ts, never a frame, so the sound moves when the picture does. What a hand touches is heard, softly: {\"on\": \"main.press\", \"play\": \"press\", \"level\": -16, \"class\": \"hero\", \"room\": -18}. Words, cuts and pictures are silent. Every field is explained at the top of tools/sound/mix.py.",
+ "bed": {"lufs": -16},
+ "cues": [],
+ "silent": {
+  "main.name": "a word makes no sound",
+  "main.line": "a word makes no sound"
+ }
+}

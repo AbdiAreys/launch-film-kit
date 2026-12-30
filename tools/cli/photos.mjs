@@ -20,7 +20,7 @@ npm run photos -- <command> ...
                                                                           domain or CC0, from Wikimedia Commons, the Met, the Art
                                                                           Institute of Chicago, the Cleveland Museum of Art and the
                                                                           Wellcome Collection, the strong ones first. No key. Then sheet and get, as with search
-                                                                          (docs/plates.md)
+                                                                          (docs/pictures/plates.md)
   kinds <words...>                                                        drawers of one kind on Wikimedia Commons (its categories),
                                                                           with how much is in each: "hand shadows", "volvelles"
   kind <slug> <category>                                                  what is in one of them, the strong ones first
@@ -58,7 +58,7 @@ npm run photos -- <command> ...
                                                                           off the grid (r: of the width). --at is the place in
                                                                           the frame, in pixels. It is kept in
                                                                           films/<film>/shape.json, and a new one lays every
-                                                                          picture again (docs/taste.md)
+                                                                          picture again (docs/pictures/taste.md)
   inks <film>                                                             the film's pictures beside each other, and the
                                                                           colours that are in them -> out/<film>/inks.jpg
   outline <film> <photo|file> [points]                                    the outline of a cut-out as points, for a drawing or a
@@ -214,7 +214,7 @@ if (cmd === 'search') {
   const yours = all.filter((f) => !starter.includes(f));
   const files = (yours.length ? yours : all).map((f) => path.join(dir, f));
   if (yours.length && yours.length < all.length) console.log(`Left out, because they belong to the starter film: ${all.filter((f) => starter.includes(f)).join(', ')}. Delete them when nothing shows them any more.`);
-  if (!files.length) die(`public/${film}/photos/ is empty. The colours come out of the pictures, so the pictures come first (docs/taste.md).`);
+  if (!files.length) die(`public/${film}/photos/ is empty. The colours come out of the pictures, so the pictures come first (docs/pictures/taste.md).`);
   const out = path.join(ROOT, 'out', film, 'inks.jpg');
   fs.mkdirSync(path.dirname(out), {recursive: true});
   const read = capture('uv', place('inks', out, ...files));

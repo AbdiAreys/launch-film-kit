@@ -20,13 +20,13 @@ There is no other one ([what it means](../../docs/standard.md#enterprise-level-a
 
 **Energy:** lively
 
-"calm" for a quiet film on purpose. Lively films are held to numbers for pace and colour (`npm run bar`, `docs/level.md`).
+"calm" for a quiet film on purpose. Lively films are held to numbers for pace and colour (`npm run bar`, `docs/pictures/level.md`).
 
 **Look:** kinetic
 
-"kinetic": the product's one control and the things it works on, made many, on two or three plain grounds, and everything moves (`docs/kinetic.md`). Start here.
-"tech": black or white, one signal colour, the real screen filmed close (`docs/tech.md`), when that is the best thing you have. "colour" is kinetic on many strong grounds, the way Press is made.
-Old pictures come in as flashes, half a second each (`docs/flashes.md`). A whole film of them ("plates") is for a product that is about such pictures, or for an owner who asks: say which. The ground, the words and the screens are clean: a film is never made of a texture (`docs/level.md`, "Art or flat, never a texture").
+"kinetic": the product's one control and the things it works on, made many, on two or three plain grounds, and everything moves (`docs/pictures/kinetic.md`). Start here.
+"tech": black or white, one signal colour, the real screen filmed close (`docs/pictures/tech.md`), when that is the best thing you have. "colour" is kinetic on many strong grounds, the way Press is made.
+Old pictures come in as flashes, half a second each (`docs/pictures/flashes.md`). A whole film of them ("plates") is for a product that is about such pictures, or for an owner who asks: say which. The ground, the words and the screens are clean: a film is never made of a texture (`docs/pictures/level.md`, "Art or flat, never a texture").
 
 **Brand colours:** none given
 
@@ -54,7 +54,7 @@ Word for word, each with who said it. Nothing else is claimed.
 
 ## What it does, and who asks
 
-Before any idea (`docs/explain.md`). One plain line each. If the third cannot be seen, nothing is designed yet.
+Before any idea (`docs/pictures/explain.md`). One plain line each. If the third cannot be seen, nothing is designed yet.
 
 1. **Who:**
 2. **They ask, in their own words:**
@@ -68,7 +68,7 @@ Then every line of words in the film, and what the picture does while it is ther
 
 ## What was found, before anything was designed
 
-`docs/taste.md`. One line each, filled in while you look and before you draw. Nothing here is made up.
+`docs/pictures/taste.md`. One line each, filled in while you look and before you draw. Nothing here is made up.
 
 1. **The film nine agents of ten would make for this, which I leave:**
 2. **The smallest whole piece of the product's control, and three kinds of pictures I looked at:**
@@ -80,7 +80,7 @@ Then every line of words in the film, and what the picture does while it is ther
 
 ## Words that mean something else too
 
-Go through the lines of the film. Which word has another meaning that a painter once painted (`docs/flashes.md`)? One or two, half a second each, and written into `flashes` in `timing.ts`. None is an answer too: then leave the table empty and take the flash out.
+Go through the lines of the film. Which word has another meaning that a painter once painted (`docs/pictures/flashes.md`)? One or two, half a second each, and written into `flashes` in `timing.ts`. None is an answer too: then leave the table empty and take the flash out.
 
 | The word on screen | What it means in the film, and what else it is | The picture: what, by whom, when | Which thing in it stands on which thing of the product's | Seconds |
 | --- | --- | --- | --- | --- |
@@ -93,7 +93,7 @@ Six to ten specific things somebody will have with this product. Things that cou
 
 ## Drawn by lot
 
-Three limits nobody chose, so that this film starts somewhere no other film here did. Play with them before you plan anything ([play first](../../docs/picture-film.md#play-first)). They are there to
+Three limits nobody chose, so that this film starts somewhere no other film here did. Play with them before you plan anything ([play first](../../docs/pictures/README.md#play-first)). They are there to
 get you past your first idea: keep one, bend one, throw one out.
 
 __LIMITS__
@@ -101,13 +101,13 @@ __LIMITS__
 ## The chain
 
 Before any shot is drawn. Ten, one line each: A becomes B becomes C, becomes the mark. Then the one you chose, with the middle frame of every
-change (`docs/chains.md`). One link is the product's own screen, and one is quiet: the moment somebody feels something.
+change (`docs/pictures/chains.md`). One link is the product's own screen, and one is quiet: the moment somebody feels something.
 
 (fill in)
 
 ## What moves at once
 
-Before any shot is drawn (`docs/level.md`, "Overload the eye"). One row for every two seconds of the film. Five things or more in each, separated by commas, every one with its own way to go. The layout is never the same twice in a row. The hush is the one row that may say "hush". One thing leads in each row, and the rest goes on round it. Say how full it is from 0 to 10: it swings, and it is highest near the end.
+Before any shot is drawn (`docs/pictures/level.md`, "Overload the eye"). One row for every two seconds of the film. Five things or more in each, separated by commas, every one with its own way to go. The layout is never the same twice in a row. The hush is the one row that may say "hush". One thing leads in each row, and the rest goes on round it. Say how full it is from 0 to 10: it swings, and it is highest near the end.
 
 | Seconds | What moves, and which way | How the frame is laid out | What leads | How full |
 | --- | --- | --- | --- | --- |

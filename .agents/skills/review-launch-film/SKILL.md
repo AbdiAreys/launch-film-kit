@@ -24,7 +24,7 @@ Then work on it in this order:
 2. **What to make bigger.** Take the best thing in the film further than feels sensible, and look at it.
 3. **What is broken.** All of it, however small.
 
-When a finding is wrong, refuse it and say why. When three cuts in a row are no better than the best one, stop polishing and [play](../../../docs/picture-film.md#play-first).
+When a finding is wrong, refuse it and say why. When three cuts in a row are no better than the best one, stop polishing and [play](../../../docs/pictures/README.md#play-first).
 
 ## A film from somewhere else
 
