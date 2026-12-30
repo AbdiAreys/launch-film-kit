@@ -34,7 +34,7 @@ These eight hold in every screen film. Each has its step below.
 7. **Pause anywhere, and it is a whole picture.**
 8. **Three rounds** on the first whole cut, each with a list of faults.
 
-**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, what is in the photographs, how things travel, the order inside a part, the jokes. Nobody may lay your film beside an example and see the same hand. Strike what they used: phones on a road, code lines becoming photographs, a wall of tiles that parts for the name, as the starter's does, name tags on cursors, a black ground with furniture and one bright accent.
+**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, what is in the photographs, how things travel, the order inside a part, the jokes. Strike what the examples used: phones on a road, code lines becoming photographs, a wall of tiles that parts for the name, as the starter's does, name tags on cursors, a black ground with furniture and one bright accent, a screen in two halves.
 
 Break one of the eight for a better idea, and say why in `brief.md`.
 
@@ -67,7 +67,7 @@ Whose work is it? Their company, their app, eighteen real entries, and free phot
 
 ## 3. The picture everything is made of
 
-Take the verb of the product and draw it as a place, with so many things in it that it runs off all four edges. Slowlane lets one percent go first, so its film is a road, and the product is a lane of its own. Twinbase copies, so one row becomes two, and the two are the sign. Then use nothing else: the ground, the crowd, the changes, the mark and the last frame are that picture, near or far.
+Take the verb of the product and draw it as a place, with so many things in it that it runs off all four edges. Slowlane lets one percent go first, so its film is a road, and the product is a lane of its own. Twinbase copies, so one chair becomes two. Then use nothing else, **drawn once and used at every size:** the ground, the crowd, the changes, the mark and the last frame are that picture, near or far.
 
 It is right when a frame without words says what happens, and when the next product cannot use it. Card grids, logo walls and dots with lines are everybody's.
 
@@ -79,7 +79,7 @@ One ground with a tint of the photographs in it, or pure black. One ink. **One a
 
 ## 5. Twelve stills, before anything moves
 
-`npm run stills -- <film> <twelve frames> --sheet 3`. One brand, twelve different pictures, two for each part of the table. Two are very near: one button or one number as large as the frame. At least nine are full to the edges, and only the place where the words stand is empty. One card in the middle of nothing is the usual fault: "too plain". Make every still again that you would not put on the company's website.
+`npm run stills -- <film> <twelve frames> --sheet 3`. One brand, twelve different pictures, two for each part of the table. Two are very near: one button or one number as large as the frame. At least nine are full to the edges, and only the place where the words stand is empty. One card in the middle of nothing is "too plain". Five designs with small text are too much ([one film, before and after](../../../docs/three-films.md#the-same-film-with-less-in-it)). Make every still again that you would not put on the company's website.
 
 **Show this sheet to the person, and wait for the answer if there is somebody to answer.**
 
