@@ -1,13 +1,12 @@
 # Craft: what good launch films do
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](pictures/level.md), which is faster and fuller than
-> most of those. Where they disagree, the level, [chains](pictures/chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [screen film](../.agents/skills/make-launch-film/SKILL.md), [act film](act-film.md),
+> [film made of pictures](pictures/README.md).
 
 Start here, then open the page for the job in front of you:
 
 | Page | Open it when |
 | --- | --- |
-| [The level](pictures/level.md) | First. What a finished film here does each second, and the numbers it is held to |
 | This one | Choosing the idea, the story, the words, the opening and the ending |
 | [craft-edit](craft-edit.md) | Deciding how long shots last, where the film rests, how one shot hands over to the next. Eight pacing plans |
 | [craft-motion](craft-motion.md) | Animating type, interface, cursor or camera. Curves, durations, sizes, twelve moves |

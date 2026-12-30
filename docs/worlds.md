@@ -1,8 +1,8 @@
 # Worlds: making things that look real
 
 Every thing in the chain stands in a place, and is made of something. The place is clean, and the thing has the texture: [never the other way round](pictures/level.md#art-or-flat-never-a-texture). Flat colour behind crisp type is one good place among
-many, and it needs real things on it: a whole film of flat colour alone looks empty. [The ground takes part](pictures/level.md#art-or-flat-never-a-texture) in what happens on it. A new film starts from [kinetic](pictures/kinetic.md), and
-this page is for any real thing that comes into it.
+many, and it needs real things on it: a whole film of flat colour alone looks empty. [The ground takes part](pictures/level.md#art-or-flat-never-a-texture) in what happens on it. This page is for any real thing
+that comes into a film. The one that carries [an act film](act-film.md) is a photograph.
 
 ## Choose the cheapest way that looks real
 

@@ -7,7 +7,15 @@ description: Find the idea for a launch film before anything is built. List spec
 
 A competent film with an ordinary idea is the most common way to fail, and no polish fixes it later. Your first answer is the
 average film, well described. An idea that does not show the product working is the second most common, and harder to notice, because it
-can be beautiful. So say [what the product does](../../../docs/pictures/explain.md) first, collect real things, ban the average, write many chains, and prove one in motion.
+can be beautiful. So say [what the product does](../../../docs/pictures/explain.md) first, collect real things, ban the average, write many, and prove one in motion.
+
+**Which idea you are looking for:**
+
+- A [screen film](../make-launch-film/SKILL.md#1-one-case-in-six-lines) needs one case with a name and a number, and one picture of the product's verb that can fill a frame from edge to edge. Take steps 1 to 3 here, then write ten pairs of a case and a picture.
+- An [act film](../../../docs/act-film.md#1-the-verb-and-eight-things) needs one real thing that does the verb with its own body. Take steps 1 to 3 here, then twenty things instead of eight.
+- A [film made of pictures](../../../docs/pictures/README.md) needs a chain. Take all six steps.
+
+The tests at the end are for all three.
 
 Start from **what somebody has at the end**, never from a device. "One sheet of paper that folds into everything" and "one dot that is always there" were both turned down here: clever, and about themselves. "I made a soda" and then the soda's
 own launch film was kept. A device may come later, when it carries that.

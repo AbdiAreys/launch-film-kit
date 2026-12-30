@@ -1,17 +1,17 @@
 # Craft: ground, colour, light and photographs
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](pictures/level.md), which is faster and fuller than
-> most of those. Where they disagree, the level, [chains](pictures/chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [screen film](../.agents/skills/make-launch-film/SKILL.md), [act film](act-film.md),
+> [film made of pictures](pictures/README.md).
 
 Ground, colour, light and photographs, from 39 launch films ([how we studied them](craft.md)), and nine ways to put a photograph in motion. Rendered objects have [their own page](craft-3d.md),
 for a film whose owner asked for them.
 
 ## Clean, real, lit
 
-The standard for every film here is [the level](pictures/level.md). Three things to do before any shot:
+How good it has to be is in [the standard](standard.md). Three things to do before any shot:
 
 1. **Name the device in one line:** "a row of skies is a day, and it turns until everyone is awake." The change in it is the product at work.
-2. **Finish one still first,** at full quality, and put it beside the best frame of the best film you have. Build no second shot before it holds up.
+2. **Finish the stills first,** at full quality, and put them beside the best frames of the best film you have. Nothing moves before they hold up.
 3. **Things look like themselves.** A notification has an icon, a sender and words, and can be read for half a second. A dash, a dot or a grey box standing for a thing is a placeholder.
 
 `npm run bar` reports flat colour as a number and does not judge it. Plain ground is right. A film with no subject on that ground is not, and only looking will tell you.

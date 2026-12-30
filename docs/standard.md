@@ -2,7 +2,7 @@
 
 Ten things, learned from the films we took apart, from making our own, and from what people loved and turned down in them. This page says how high the bar is.
 It never says how to get over it: there are a hundred ways, and the best one is not written here. Whoever [reviews a film](08-review-loop.md) grades it from this page.
-[The level](pictures/level.md) has the numbers.
+The numbers of your kind of film are in `npm run bar`.
 
 ## Enterprise level, always
 
