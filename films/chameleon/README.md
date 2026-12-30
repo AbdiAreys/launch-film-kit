@@ -1,10 +1,10 @@
 # Chameleon
 
-[Watch it](../../docs/media/chameleon-720p.mp4) (it has no sound) · [twelve frames](../../docs/media/chameleon.jpg)
+[Watch it](../../docs/media/chameleon-720p.mp4) · [twelve frames](../../docs/media/chameleon.jpg)
 
 An example of [an act film](../../docs/act-film.md). 10 seconds, 120 beats a minute, for a product that does not exist: Tongues translates a video call while people talk, in their own voice. [brief.md](brief.md) has the decisions.
 
-A chameleon takes a word with its tongue, swallows it, changes its skin, and gives the word back in another language. The person it was made for called the first cut "fire". This is a later cut of the same film, and **they have not judged it.** It was made without music, so it is silent.
+A chameleon takes a word with its tongue, swallows it, changes its skin, and gives the word back in another language. The person it was made for called the first cut "fire". This is a later cut of the same film, and **they have not judged it.** Its music was made later.
 
 ## How it is built
 

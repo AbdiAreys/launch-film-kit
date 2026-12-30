@@ -15,7 +15,7 @@ and nothing about how yours should look. Read it before the first shot, and agai
 | Frame 1 | Something large is already moving, in strong colour or strong light. No fade in, no logo, no empty ground |
 | Second 2 | The viewer knows what the product does, because a person has asked for something and [it is being done](explain.md). Works muted |
 | Second 3 | The first thing has turned into something else |
-| Every second after | Something new: the thing acts, the ground changes, the next thing arrives. Nobody waits |
+| Every two or three seconds | Something new: the thing acts, the ground changes, the next thing arrives. Then [a rest](#burst-then-rest), long enough to enjoy it |
 | Every 4 to 6 seconds | A new place, unlike the one before it. It has its own ground, light and instruments. Where the grounds are few, it is another size, another way for everything to stand, or another state, on one of them |
 | Two thirds in | The biggest change so far, on the bar where the music opens up |
 | Before the end | The product's own part in all this, plainly: everything the viewer saw, being made |
@@ -39,28 +39,25 @@ shrank back to a small disc behind the name, the drums stopped, and nothing more
 An end that shrinks, folds up, goes home or fades to a card is a goodbye. Test it with two frames: put the last one beside the best one from the middle of the film. If you would send somebody the one from the middle, the end is not finished. Then measure it: the bar of the climax is the loudest in the
 film, about 2 dB over the one before it.
 
-## Overload the eye
+## Burst, then rest
 
-An owner watched a cold film made with this kit. Its pictures were right: hands out of old drawings, round one black shadow. Their answer: "the film lacks visual complexity, not enough movement", and "these films need insanely overstimulating kinetic motion design". It had kept one layout for ten of its thirteen seconds, and moved one
-thing while the rest waited. A beautiful picture that waits is a poster. **Where another line in this kit asks for less, this one wins.**
+[Moons](../../films/moons/README.md) is the balance to aim for. In ten seconds it rests twice, and in a fifth of its frames nearly nothing changes. Between the rests two thirds of the picture move at once. Its owner: "I dont want constant motion, moons didnt have constant motion, it had a balance".
 
-1. **Five things move at once, in every frame outside the hush.** Each by itself: its own way, its own speed, its own cause. Two of them are large, a quarter of the frame or more. A whole picture that slides, turns or grows is one thing, however large it is.
-2. **They go against each other.** One across and one back, one round, one down, one towards us. Something passes in front, close, blurred and faster than the rest; something goes on far behind.
-3. **No layout stands longer than two seconds.** One picture, then a wall of forty, then a strip so close that you see the paper, then the same wall from the side. Cover the words and lay the frame at second 2 beside the one at second 4: if they have one shape, the second is not designed yet.
-4. **Everything has a clock of its own, and all of them are on the beat.** The wheel goes on with every beat, the row with every half, the big one with every bar. So something always lands, and it never looks like one machine ([`clock`](../parts.md#a-crowd-on-the-beat)).
-5. **One press sets off a crowd.** What was touched goes first, its neighbours a frame later, the far corner a third of a second after it ([`wave`](../parts.md#a-crowd-on-the-beat)). A press that changes only the button is wasted.
-6. **The next move begins before the last one has landed.** At no frame does everything stand.
-7. **One hush in the film, up to a second,** right before the largest change. It is the only place where the frame may nearly stop, and it is why the rest is loud.
+Both sides of that were learned the hard way. Of a film that kept one layout for ten of its thirteen seconds and moved one thing in it, they had said: "the film lacks visual complexity, not enough movement". This page then asked for five things moving in every frame. Of two films made under an order like that they said: "its so overtuned, its so sloppy".
 
-**Where five things come from.** Never from more captions, rows, cards or bars. [Make the control many](kinetic.md#one-thing-made-many): one for each job, and each does its own bit. Take a picture apart: [the arm, the wheel and the leaf move alone](plates.md#take-them-apart). Let the next picture come through a hole in this one while both go on. Let the control be a thing with parts:
-its letters roll, its edge gives way, what it does runs out of it across the frame.
+1. **In a burst, much happens for one reason.** Three things or more move, each its own way, and at least one of them is as large as a quarter of the frame. One press sets it off: what was touched goes first, its neighbours a frame later, the far corner a third of a second after it ([`wave`](../parts.md#a-crowd-on-the-beat)). It is over in 6 to 20 frames.
+2. **Then a rest: half a second to a second and a half** in which nothing new comes. The eye arrives, reads and enjoys the picture. Two or three in ten seconds. Two bursts in a row without one are a blur.
+3. **In a rest one thing goes on,** the one the film is about, slowly and for its own reason: the wheel turns a tooth on the beat, the disc plays, the couples take a step. Never a drift, a wobble or a zoom to fill the time.
+4. **Then another picture.** One whole picture, then a wall of forty, then a strip so close that you see the paper. Cover the words and lay a frame of one part beside the next: if they have one shape, the second is not designed yet.
+5. **The longest rest comes before the largest change.** It is what makes that one large.
 
-**What holds it together.** The more that moves, the stricter everything else: one kind of picture, two inks, one shape that keeps its place, one line of words at a time. That line stands still and uncovered while it is read, and the storm is round it. That is the difference between overwhelming and messy.
+**Where a burst comes from.** Never from more captions, rows, cards or bars. [Make the control many](kinetic.md#one-thing-made-many). Take a picture apart: [the arm, the wheel and the leaf move alone](plates.md#take-them-apart). Let the next picture come through a hole in this one.
 
-**What it is not.** A camera that goes in and out, a shake or a wobble, a ground that drifts, one move six times, or a picture that flashes on and off (`npm run audit` counts flashes, because they can hurt people).
+**What holds it together.** One kind of picture, two inks, one shape that keeps its place, one line of words at a time. That line stands still and uncovered while it is read.
 
-`npm run bar` measures it, and `npm run qa -- <film> --early` grades no proof that is short of it. Of the eleven films we measured for this, the three that owner likes best for their movement keep 53 to 64% of the picture moving at once, in about five directions. None of the other eight reaches 45% or four. One of those eight they like
-too, for how clearly it shows its product: a screen on plain ground, and the reason why `tech` is held to less.
+**What it is not.** A camera that goes in and out, a shake, a ground that drifts, one move six times, or a picture that flashes on and off (`npm run audit` counts flashes, because they can hurt people).
+
+`npm run bar` measures it, and `npm run qa -- <film> --early` grades no proof that is short of it.
 
 ## In numbers
 
@@ -69,21 +66,22 @@ too, for how clearly it shows its product: a screen on plain ground, and the rea
 | | Kinetic | Tech | Moons (plates) | Press (colour) | Twelve tech launches, the middle one |
 | --- | --- | --- | --- | --- | --- |
 | Movement in the first 1.5 s | 10 or more | 8 or more | 14 | 22 | 2.1 |
-| Movement, whole film | 18 or more | 12 or more | 20 | 27 | 8.7 |
-| Share of the picture that moves at once | 50% or more | 35% or more | 64% | 54% | |
-| Directions at once, of eight | 4.5 or more | 3 or more | 4.7 | 5.1 | |
+| Movement, whole film | 12 or more | 12 or more | 20 | 27 | 8.7 |
+| Rests in ten seconds | 2 or more | 2 or more | 2.2 | 1 | |
+| Share of the picture that moves at once | 35% or more | 35% or more | 64% | 54% | |
+| Directions at once, of eight | 3 or more | 3 or more | 4.7 | 5.1 | |
 | Longest wait for something new | 4 s or less | 4 s or less | 1.2 s | 3.1 s | 7 s |
-| Time standing still | 10% or less | 10% or less | 7% | 0.5% | 13% |
+| Time standing still | 20% or less | 20% or less | 7% | 0.5% | 13% |
 | Changes of ground in 30 s | 5 or more | 2 or more | 11 | 11 | 2.3 |
 | Strong colour, average over the film | 10% or more | 25% or less | 38% | 61% | 3% |
 | Dark to light over the film | 0.3 or more | 0.25 or more | 0.39 | 0.53 | 0.52 |
 
-Plates are held to the column of kinetic. `colour` is too, with 7 changes of ground, 30% strong colour and 0.35 from dark to light.
+Plates are held to the column of kinetic. `colour` is too, with 7 changes of ground, 30% strong colour, 0.35 from dark to light, and one rest in ten seconds, as Press has.
 
-Both are quicker than most of the films we measured, on purpose. In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
+In the middle half of all the films we studied, 4.3% to 15.5% of the time stands still.
 
-**Never add something to reach a number.** An extra message, row or card to fill a still moment is noise, and so is a wobble. Take what is there apart, make it many and set all of it going
-([how](#overload-the-eye)), or shorten the hold. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
+**Never add something to reach a number.** An extra message, row or card to fill a still moment is noise, and so is a wobble. Take what is there apart and let more of it act in the burst
+([how](#burst-then-rest)), or shorten the hold. Numbers find a dull film. They do not find a bad idea, and a film can pass them all and say nothing.
 
 ## Finesse
 
@@ -132,7 +130,7 @@ To test it, take the things away. If the ground, the words or the screens still 
 ## Fast and still clear
 
 - **Fast is many changes, not short words.** A line that matters stays 1.2 s or more, and one that answers something 1.5 s. The picture changes round it.
-- **One thing leads at a time, and the rest does not wait for it.** The eye follows what is largest, sharpest or in the ink that acts. Everything else goes on at full speed round it ([overload the eye](#overload-the-eye)).
+- **One thing leads at a time.** The eye follows what is largest, sharpest or in the ink that acts, and the rest moves with it or stands ([burst, then rest](#burst-then-rest)).
 - **Nothing covers the words,** at any frame: not the thing they are about, not an edge going past while they are being read.
 - **Vary the move.** Push, turn over, open, pour, grow, swap ([ways](chains.md#ways-one-thing-becomes-another)).
 - **Every boundary moves.** `npm run smooth` lists the frames where the picture jumps and the stretches where nothing moves. Fix them all. A wide front

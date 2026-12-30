@@ -5,21 +5,23 @@ description: Make a launch film of 10 to 75 seconds for software (an app, an AI 
 
 # Make a launch film
 
-You make the film a good software company would pay a studio for. Go down the steps in order. Open another page only where a step names it.
+You make the film a good software company would pay a studio for. Go down the steps in order. Open another page only where one names it.
 
 ## First: which film
 
-| | Screen film | Act film |
-| --- | --- | --- |
-| Stands on | The product's screen, and the world of the people who use it | One real thing that acts out what the product does, with its own body |
-| Take it when | The product is a place where work happens | What it does is one verb: say again, split, carry, undo |
-| Length | 20 to 30 seconds | 10 to 20 seconds |
-| Look at these | [Slowlane](../../../docs/media/slowlane.jpg), [Bygone](../../../docs/media/bygone.jpg) | [Chameleon](../../../docs/media/chameleon.jpg), [Rooster](../../../docs/media/rooster.jpg) |
-| Method | This page | [An act film](../../../docs/act-film.md), then steps 7, 8 and "Always" here |
+| | Act film | Picture film | Screen film |
+| --- | --- | --- | --- |
+| Stands on | One real thing that does what the product does, with its own body | One shape of the product, found in many real pictures | The product's screen, and the world of the people who use it |
+| Take it when | It is one verb: say again, split, carry, undo | What people get is worth looking at | It is a place where work happens |
+| Length | 10 to 20 seconds | 10 to 35 | 20 to 30 |
+| Look at these | [Chameleon](../../../docs/media/chameleon.jpg) | [Moons](../../../docs/media/moons.jpg), [Press](../../../docs/media/press.jpg) | [Slowlane](../../../docs/media/slowlane.jpg), [Bygone](../../../docs/media/bygone.jpg) |
+| Method | [An act film](../../../docs/act-film.md), then steps 7, 8 and "Always" here | [Films made of pictures](../../../docs/pictures/README.md) | This page |
 
-Open the two sheets of your kind now: that is the level. Take over how they are made, never their look. In doubt, make a screen film.
+**The idea decides, so find it first:** [something true that already says what the product does](../pitch-launch-film/SKILL.md#something-that-was-true-before-the-product). A body that does it is an act film, a shape that is everywhere is a picture film. Neither surprises you? Screen film.
 
-Before you begin, read [how they were built, and what was wrong with their first cuts](../../../docs/three-films.md).
+Open the sheets of your kind: that is the level. Take over how they are made, never their look.
+
+For a screen film, read [what was wrong with the first cuts](../../../docs/three-films.md).
 
 ## What holds, and what is yours
 
@@ -42,7 +44,7 @@ Break one of the eight for a better idea, and say why in `brief.md`.
 
 `npm run new -- <film> --name "Product"` makes the folder, `brief.md` and a small moving starter. No `films/` here? Clone `https://github.com/AbdiAreys/launch-film-kit` beside the product, run `npm install`, and work there.
 
-Read what the product says about itself. Look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you take for granted and which film you make. Go on.
+Read what the product says about itself. Look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you assume and which film you make. Go on.
 
 ## 1. One case, in six lines
 
@@ -50,7 +52,7 @@ Do not tell the product, tell **one case** of it: the two-second wait that someb
 
 Write it in `brief.md` as six lines. Beside each goes **the one picture that proves it without words.** "Only one percent gets it" is a hundred phones, and one of them is new. If a line has no such picture, change the line. Claim nothing the person did not confirm.
 
-This order carried every screen film here. Move the borders, leave no part out:
+This order carried every screen film here. Leave no part out:
 
 | Seconds | Part |
 | --- | --- |
@@ -67,7 +69,7 @@ Whose work is it? Their company, their app, eighteen real entries, and free phot
 
 ## 3. The picture everything is made of
 
-Take the verb of the product and draw it as a place, with so many things in it that it runs off all four edges. Slowlane lets one percent go first, so its film is a road, and the product is a lane of its own. Twinbase copies, so one chair becomes two. Then use nothing else, **drawn once and used at every size:** the ground, the crowd, the changes, the mark and the last frame are that picture, near or far.
+Take the verb of the product and draw it as a place, with so many things in it that it runs off all four edges. Slowlane lets one percent go first, so its film is a road, and the product is a lane of its own. Twinbase copies, so one chair becomes two. Use nothing else, **drawn once, at every size:** the ground, the crowd, the changes, the mark and the last frame are that picture, near or far.
 
 It is right when a frame without words says what happens, and when the next product cannot use it. Card grids, logo walls and dots with lines are everybody's.
 
@@ -79,9 +81,9 @@ One ground with a tint of the photographs in it, or pure black. One ink. **One a
 
 ## 5. Twelve stills, before anything moves
 
-`npm run stills -- <film> <twelve frames> --sheet 3`. One brand, twelve different pictures, two for each part of the table. Two are very near: one button or one number as large as the frame. At least nine are full to the edges, and only the place where the words stand is empty. One card in the middle of nothing is "too plain". Five designs with small text are too much ([one film, before and after](../../../docs/three-films.md#the-same-film-with-less-in-it)). Make every still again that you would not put on the company's website.
+`npm run stills -- <film> <twelve frames> --sheet 3`. One brand, twelve different pictures, two for each part of the table. Two are very near: one button, one number. At least nine are full to the edges, and only the place where the words stand is empty. One card in the middle of nothing is "too plain". Five designs with small text are too much ([one film, before and after](../../../docs/three-films.md#the-same-film-with-less-in-it)). Make every still again that you would not put on the company's website.
 
-**Show this sheet to the person, and wait for the answer if there is somebody to answer.**
+**Show this sheet to the person, and wait for the answer if anybody is there.**
 
 ## 6. The whole movement, in plain blocks
 
@@ -103,9 +105,9 @@ Skill [score-launch-film](../score-launch-film/SKILL.md). [Dark techno](../../..
 
 ## 8. Three rounds
 
-A first whole cut is a draft, however good the idea is. For each round:
+A first whole cut is a draft. For each round:
 
-1. `npm run motion -- <film> --changes` lays out **every frame of every change**, large. Look at all of them, or give the sheets and points 1 to 7 to a new agent, which sees more than the one who drew it.
+1. `npm run motion -- <film> --changes` lays out **every frame of every change**, large. Look at all, or give the sheets and points 1 to 7 to a new agent, which sees more than the one who drew it.
 2. Look for: half a word, an empty card, a thing that jumps, something before its cause, a hand on a word, a sentence that says the opposite when half of it is gone.
 3. Write **at most four faults** in `brief.md` under the cut: the frames, what is wrong, what will be there instead. Mend only those. Keep every cut.
 4. `npm run bar -- <film>` says whether it is nervous, dead, stiff, plain or empty. `npm run check -- <film>` finds what is broken.
@@ -117,7 +119,3 @@ Tell the film back without its words. What you cannot tell is missing. Before it
 - Say what you can perceive. Most models see stills and hear nothing. Never describe motion or sound you have not seen, heard or measured.
 - Ask before money and before publishing. Every paid step has `--dry-run`. No key in a file, a log or a commit.
 - Every photograph, font and sample that is not yours gets a line in `credits.md`. No AI video, no recognisable people.
-
-## Films made of pictures
-
-A third kind, only when the person asks for it: everything moves at once, as in [Press](../../../films/press/README.md) and [Moons](../../../films/moons/README.md). Its rules contradict these on purpose: [films made of pictures](../../../docs/pictures/README.md).

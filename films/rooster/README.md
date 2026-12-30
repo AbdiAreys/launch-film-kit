@@ -1,10 +1,10 @@
 # Rooster
 
-[Watch it](../../docs/media/rooster-720p.mp4) (it has no sound) · [twelve frames](../../docs/media/rooster.jpg)
+[Watch it](../../docs/media/rooster-720p.mp4) · [twelve frames](../../docs/media/rooster.jpg)
 
 The second example of [an act film](../../docs/act-film.md), for the same invented product as [Chameleon](../chameleon/README.md), made by another agent that had not seen it. 10 seconds, 120 beats a minute. [brief.md](brief.md) has the decisions.
 
-Every language writes a rooster's cry in another way, and it is the same bird. The person it was made for said of the first cut: "this one is also fire". This is a later cut, and **they have not judged it.** It was made without music, so it is silent.
+Every language writes a rooster's cry in another way, and it is the same bird. The person it was made for said of the first cut: "this one is also fire". This is a later cut, and **they have not judged it.** Its music was made later.
 
 ## How it is built
 
@@ -38,4 +38,4 @@ Frames at 30 a second. A beat is 15.
 
 ## In numbers
 
-Movement 19.8, more than half of the picture moves at once, and it never rests. Chameleon rests four times. Both were liked, so that is not what makes such a film good.
+Movement 19.8, more than half of the picture moves at once, and it never rests. Chameleon rests four times. Their owner liked the idea of both and then said: "just without the constant motion". So this film is short of what [an act film](../../docs/act-film.md#6-alive) is held to now, and it is here for its idea and its photographs.

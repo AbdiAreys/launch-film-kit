@@ -19,7 +19,7 @@ colours, letters and pictures. A film that uses them the way the example does is
 | [A front that makes it real](#a-front-that-makes-it-real) | the flat version becomes the photograph or the product | `Reveal.tsx` |
 | [Letters as windows](#letters-as-windows) | one word has to carry a moving picture | `stretch.ts` |
 | [The film shows its own shots](#the-film-shows-its-own-shots) | the product makes things, and you want them all at once | `Reveal.tsx` |
-| [A crowd on the beat](#a-crowd-on-the-beat) | many things land together, and [five move at once](pictures/level.md#overload-the-eye) | `motion.ts` |
+| [A crowd on the beat](#a-crowd-on-the-beat) | many things land together, in [one burst](pictures/level.md#burst-then-rest) | `motion.ts` |
 | [Played like strings](#played-like-strings) | a row of things answers the music | `motion.ts` |
 | [Lamps, a filmed screen, cells, a plot](pictures/tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [An old picture for half a second](pictures/flashes.md#how-it-is-done) | a word of the film means something else too | `Flash.tsx` |

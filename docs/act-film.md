@@ -2,7 +2,7 @@
 
 One real thing acts out what the product does, with its own body. A chameleon takes a word, changes its skin, and gives the word back in another language: that is live translation, and nobody had to explain it. Ten to twenty seconds, no presenter, no diagram.
 
-[Chameleon](../films/chameleon/README.md) and [Rooster](../films/rooster/README.md) are such films, made by two agents from the same half page about one invented product. The person they were made for called the first cut of each "fire". Look at [both](media/chameleon.jpg) [sheets](media/rooster.jpg) before you go on, and see how unlike each other they are. Yours is as far from both.
+[Chameleon](../films/chameleon/README.md) is the example. [Look at it](media/chameleon.jpg) before you go on. [Rooster](../films/rooster/README.md) was made for the same invented product by another agent from the same half page, and nothing in one could stand in the other. Yours is as far from both. The person they were made for called the first cut of each "fire", liked the idea of both, and wanted them "just without the constant motion": Rooster never rests.
 
 Take this kind when what the product does is **one verb that a body could do**: say again, split, carry, undo, guard, wait, sort. A product that is a place where people work wants a [screen film](../.agents/skills/make-launch-film/SKILL.md). An act can also be the first ten seconds of one.
 
@@ -10,7 +10,7 @@ Take this kind when what the product does is **one verb that a body could do**: 
 
 ## 1. The verb, and eight things
 
-Write what the product does as one verb. Then write down **eight real things that do this verb to themselves**, where one can see it, from eight corners of life: an animal, food, a tool, a plant, a toy, an instrument, a sport, something in the sea. Cross out the first three. They are everybody's.
+Write what the product does as one verb, and [something true that already says it](../.agents/skills/pitch-launch-film/SKILL.md#something-that-was-true-before-the-product). Then write down **eight real things that do this verb to themselves**, where one can see it, from eight corners of life: an animal, food, a tool, a plant, a toy, an instrument, a sport, something in the sea. Cross out the first three. They are everybody's.
 
 Of the rest take the one that
 
@@ -83,7 +83,7 @@ const mouth = put(at, bend([628, 392]));                              // so the 
 - **It moves as it does in life, and only that far.** A bend is for a part that stays joined to the rest. Drag it further, or sway the whole picture, and the skin smears into stripes. Learn how it moves: a rooster gathers itself, throws its head up, holds the cry while the comb trembles with it, and lets go. A chameleon's eye arrives before its head does.
 - **Every part has a clock of its own.** Eye, jaw, throat, skin, word and ground never start on one frame. The eye goes first.
 - **Cause before effect.** The tongue touches the word, then the word bends, then it is gone.
-- Fast in, a long tail, and the next move begins in that tail. When nothing happens it breathes, looks and blinks.
+- **Burst, then rest.** The act is fast, 8 to 17 frames with a long tail. Then nothing new comes for half a second or more, and the thing only breathes, looks or blinks, so that somebody can read the word and enjoy the picture. Two to four rests in ten seconds.
 - The thing stays where it is. The camera does not move. Nothing bounces, shakes or slides up into place.
 - Fast stretches lie in [`Shutter`](../src/engine/Shutter.tsx).
 
@@ -93,4 +93,4 @@ const mouth = put(at, bend([628, 392]));                              // so the 
 
 Then ask somebody who has not read the brief what the product does. If the answer is about the animal, the middle is too weak.
 
-`npm run bar -- <film>` holds it to what both films do: it moves from the first frame, at least a third of the picture moves at once, the ground changes with the thing, and there is no cut. They measure 13 to 21 for movement, and the least that passes is 10. One rests four times in ten seconds and the other never, so that part is yours.
+`npm run bar -- <film>` holds it to what Chameleon does: it moves from the first frame, at least a third of the picture moves at once, the ground changes with the thing, and there is no cut. It also rests, twice or more in ten seconds. Chameleon has 17 for movement and rests four times, and the least that passes is 10.

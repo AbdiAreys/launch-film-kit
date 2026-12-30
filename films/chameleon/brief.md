@@ -8,7 +8,7 @@ The product is invented. The order was the first ten seconds of its launch film,
 
 **Look:** act
 
-**Music:** none was asked for
+**Music:** none was asked for. Later: warm and slow under quick pictures, with nothing that strikes
 
 **Code on screen:** no
 

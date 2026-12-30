@@ -18,7 +18,7 @@
 
 ## Sound
 
-None. The film is silent.
+All of it is made in [sound/make.py](sound/make.py), for this film: ten seconds in D minor, with nothing in it that strikes. There are no samples and no effects.
 
 ## Invented
 

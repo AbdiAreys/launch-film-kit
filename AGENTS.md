@@ -2,11 +2,11 @@
 
 Launch films for software (an app, an AI agent, a developer tool, a platform; never a thing you can hold), made by a coding agent on one computer: the product's own screens drawn in code, real photographs that act, motion design in Remotion, music and sound.
 
-**To make, finish or re-cut a film, open [make-launch-film](.agents/skills/make-launch-film/SKILL.md). It is short, it is the whole method, and it says when to open anything else.** Its first step is to choose between the two films, one that stands on the product's screen and one in which a real thing acts out what the product does. Do not read the rest of the kit first.
+**To make, finish or re-cut a film, open [make-launch-film](.agents/skills/make-launch-film/SKILL.md). It is short, it is the whole method, and it says when to open anything else.** Its first step is to find the idea and choose between the three films: a real thing acts out what the product does, one shape runs through many pictures, or the product's screen carries it. Do not read the rest of the kit first.
 
 | You were asked to | Follow |
 | --- | --- |
-| Make a film of pictures that never holds still, like [Press](films/press/README.md) or [Moons](films/moons/README.md) | [Films made of pictures](docs/pictures/README.md), only when the person asks for one. It has rules of its own |
+| Make a film made of pictures, like [Moons](films/moons/README.md) or [Press](films/press/README.md) | [Films made of pictures](docs/pictures/README.md). It has rules of its own |
 | Break down a reference film | [study-launch-films](.agents/skills/study-launch-films/SKILL.md) |
 | Find the idea, when the ideas are all ordinary | [pitch-launch-film](.agents/skills/pitch-launch-film/SKILL.md) |
 | Choose or fix the type | [set-film-type](.agents/skills/set-film-type/SKILL.md) |
@@ -21,8 +21,8 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 1. **[What a company would pay a studio for](docs/standard.md#enterprise-level-always), whether or not anybody asks for it.** A film is finished when the person who asked for it says so. Until then it is a cut, and you say so when you send it.
 2. **Show it early.** Twelve stills before anything moves, then rough cuts. The person's words beat every number and every reviewer.
 3. **Each rule has one home,** and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
-4. **A few things hold, and the rest is free:** eight in [a screen film](.agents/skills/make-launch-film/SKILL.md#what-holds-and-what-is-yours), seven steps in [an act film](docs/act-film.md). Hold them, then surprise.
-5. **Each kind of film is measured by its own rules.** `**Look:**` in `brief.md` says which one it is, `product` for a screen film and `act` for an act film, and `check`, `bar` and `qa` read it there.
+4. **A few things hold, and the rest is free:** eight in [a screen film](.agents/skills/make-launch-film/SKILL.md#what-holds-and-what-is-yours), seven steps in [an act film](docs/act-film.md), and in every kind [burst, then rest](docs/pictures/level.md#burst-then-rest): much moves, and then nothing new comes until it has been seen. Hold them, then surprise.
+5. **Each kind of film is measured by its own rules.** `**Look:**` in `brief.md` says which one it is, `product` for a screen film, `act` for an act film, `kinetic` and three more for a film made of pictures, and `check`, `bar` and `qa` read it there.
 
 ## Files
 
@@ -31,9 +31,9 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 | `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `kit.tsx` (colours, letters, parts; a film of pictures keeps its colours in `theme.ts`), `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
 | `films/slowlane/`, `films/bygone/` | **The examples of a screen film**, for invented products: [how they and a third one were built](docs/three-films.md), and [Slowlane](films/slowlane/README.md) and [Bygone](films/bygone/README.md) frame by frame. Take over how they are made, never their look |
 | `films/sayso/` | A screen film without a window: calm lines set its pace, four cursors are its actors, and the product is one sentence. [Why and how](films/sayso/brief.md) |
-| `films/chameleon/`, `films/rooster/` | **The examples of an act film**, both for the same invented product: [Chameleon](films/chameleon/README.md) and [Rooster](films/rooster/README.md) frame by frame |
-| `films/press/` | The example of a film made of pictures, about this kit: [what it does, frame by frame](films/press/README.md#frame-by-frame). Learn how it is made, never reuse its look |
-| `films/moons/` | Another one, made of old pictures: [frame by frame](films/moons/README.md#frame-by-frame) |
+| `films/chameleon/` | **The example of an act film**, for an invented product: [frame by frame](films/chameleon/README.md) |
+| `films/moons/`, `films/press/` | **The examples of a film made of pictures**, both about this kit: [Moons](films/moons/README.md#frame-by-frame), one shape in about twenty old pictures and the balance of movement and rest to aim for, and [Press](films/press/README.md#frame-by-frame), four products that each grow out of the one before. Learn how they are made, never reuse their look |
+| `films/rooster/` | A second act film for the product of Chameleon, with another animal. [Its idea](films/rooster/README.md) is worth reading. It never rests, so do not take its movement |
 | `films/dot/` | A second film about the kit, only to see how a product's screen is drawn in code. It does not explain its product, so it is no example of a film |
 | `films/hourfold/` | An older example, for an invented product: one device on plain ground |
 | `public/<film>/` | What the film loads: `photos/`, `audio/`, `fonts/`, `captures/` (the real product, to draw its screens from); `3d/` and `textures/` only with rendered 3D |
@@ -68,7 +68,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 - Load fonts with `filmFonts`, never from a web address. Measure text with `useWidths`, which waits for them; never guess
   a width.
 - Every photo, font, sample and 3D asset that is not yours gets a line: a film's in `films/<film>/credits.md`, the kit's own in `CREDITS.md`.
-- A new rule or check has to let the example of its kind pass: `films/slowlane` or `films/bygone`, `films/chameleon` or `films/rooster`, `films/press`. If it fails, the rule is wrong (`tools/qa/verdicts.test.mjs`).
+- A new rule or check has to let the example of its kind pass: `films/slowlane` or `films/bygone`, `films/chameleon`, `films/moons` and `films/press`. If it fails, the rule is wrong (`tools/qa/verdicts.test.mjs`).
 - Before the kit itself is called better, make three proofs for three products that have nothing in common, and lay twelve frames of each side by side. If they look like one film in three colours, the kit has a look of its own, and that is a fault.
 - The bar only goes up. Never write a verdict, an answer of a reviewer or a word of the owner yourself.
 - A check that fails is about the film, so change the film. Never add movement, words or a comment only to get past a check or a number, and never change a check while you make a film. If one is wrong, say so in your report.

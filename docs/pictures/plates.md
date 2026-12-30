@@ -90,8 +90,8 @@ The plates are still pictures. Everything that makes them a film is here, and Pr
 3. **The frame is still and the parts act.** The camera does not move at all.
 4. **Get ready, fly, [stop dead on the beat](../craft-sound.md#the-hit-is-on-the-beat).** A gentle start, most of the way in a few blurred frames, a hard stop with its sound. Not an even slide, and no bounce.
 5. **Each change is another move.** The product's verb stays the same all through; the way the picture changes does not. Moons crops, deals, floods, winds, flies past, dances, rolls, changes its outline, splits, comes together and lights up: twelve in half a minute, each of them once. Write yours down before you draw a shot. When one comes back, change it.
-6. **A hush before the largest change,** once in the film. Half a second to a second in which only the paper creeps.
-7. **Outside it, five things move at once** ([overload the eye](level.md#overload-the-eye)): rings against each other, a wall of plates that is dealt, an arm that works, the control and what runs out of it. Only the shape that stays is still, and it is what makes the rest readable.
+6. **The longest rest before the largest change.** Up to a second in which only the paper creeps.
+7. **Burst, then rest** ([the balance](level.md#burst-then-rest)). In a burst much moves at once: rings against each other, a wall of plates that is dealt, an arm that works, the control and what runs out of it. Only the shape that stays is still, and it is what makes the rest readable.
 8. **The end is the largest thing in the film, and it is made of what the viewer has met.** [Go out on the climax](level.md#go-out-on-the-climax). Moons puts its wheels together round the moon that was chosen, lets the day go dark, and lights them all from behind. Yours does something else with its own plates: the whole sheet put back together at last and set going, the wall opened out to its full width, the last part falling into its place and everything it belongs to starting to run.
 
 ### A burst

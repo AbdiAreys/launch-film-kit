@@ -1,7 +1,7 @@
 // Score a finished film against the studied launch films, picture and sound. Pure functions only.
 
-/** The most of a film that may stand still: the middle of the studied films, which run from 4.3% to 15.5%. docs/pictures/level.md says the same. */
-export const STILL_MAX = 0.1;
+/** The most of a film that may stand still: a little more than the middle half of the studied films, which runs from 4.3% to 15.5%, because a film rests. docs/pictures/level.md says the same. */
+export const STILL_MAX = 0.2;
 
 /** Ordered list of the metrics bar.py measures and bar.json ranks. `worse` is the side that is a problem. `limit`
  * is a number of our own, used in place of the studied films' p75. `advice` rows are said
@@ -160,15 +160,16 @@ export const score = (m = {}, bar = {}, look = 'colour') => {
   });
 };
 
-/** What a lively film reaches, whatever it looks like. The studied films are the floor for a calm one; these are the example film's own
- * numbers with room to spare, checked against fast films other people made. brief.md says "**Energy:** calm" to leave them out. */
+/** What a film made of pictures reaches, whatever it looks like. films/moons is the balance to aim for: two rests in ten seconds, and between them two thirds of the picture move at once. These are its
+ * numbers with room to spare. Its owner: "I dont want constant motion, moons didnt have constant motion, it had a balance". brief.md says "**Energy:** calm" to leave them out. */
 export const LIVELY = [
   {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 10, fix: 'Start in the middle of something happening, large, on frame 1. No fade in, no empty ground, no slow title.'},
-  {key: 'motion', label: 'movement', unit: '', min: 18, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift.'},
-  {key: 'at_once', label: 'of the picture moves at once', unit: '%', min: 0.5, fix: 'Most of the frame waits while one thing moves. Five things at once, two of them large, each on its own clock (docs/pictures/level.md, "Overload the eye"). Take apart what is there: never add captions, bars or a drifting ground.'},
-  {key: 'ways', label: 'directions at once', unit: '', min: 4.5, fix: 'Everything goes the same way, or one large picture does all the moving. Send the parts against each other: across, round, down, towards us (docs/pictures/level.md, "Overload the eye").'},
+  {key: 'motion', label: 'movement', unit: '', min: 12, fix: 'More of the things should act. Swap the ground, let one thing push the next, turn it over. Never a slow push or drift.'},
+  {key: 'at_once', label: 'of the picture moves at once', unit: '%', min: 0.35, fix: 'Most of the frame waits while one thing moves. Let the press set off more of what is there, one of them large (docs/pictures/level.md, "Burst, then rest"). Never add captions, bars or a drifting ground.'},
+  {key: 'ways', label: 'directions at once', unit: '', min: 3, fix: 'Everything goes the same way, or one large picture does all the moving. In a burst each part goes its own way: across, round, down, towards us.'},
+  {key: 'rests_10s', label: 'rests in ten seconds', unit: '', min: 2, fix: 'It never stops. After a burst nothing new comes for half a second or more, and one thing goes on (docs/pictures/level.md, "Burst, then rest").'},
   {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 4, fix: 'Somewhere the picture is nearly the same a second later, for this long. Let the thing do something there, or leave sooner.'},
-  {key: 'still_share', label: 'time standing still', unit: '%', max: STILL_MAX, fix: 'Find the still stretches with npm run smooth. Make what is there move with a purpose, or shorten the hold. Never add things to fill it.'},
+  {key: 'still_share', label: 'time standing still', unit: '%', max: STILL_MAX, fix: 'Find the still stretches with npm run smooth. In a rest one thing goes on, for its own reason. Or shorten the hold. Never add things to fill it.'},
   {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 7, fix: 'Give each thing a place and a colour of its own, and change the place when the thing changes.'},
   {key: 'colour', label: 'strong colour', unit: '%', min: 0.3, fix: 'Strong grounds, each with one ink that belongs to it, taken from the things themselves. Grey and off-white are places too, not all of them.'},
   {key: 'light_range', label: 'dark to light over the film', unit: '', min: 0.35, fix: 'Put a dark place next to a light one. Every world at one brightness reads as one long shot.'},
@@ -176,7 +177,7 @@ export const LIVELY = [
 
 /** The rows that say whether a film moves enough. A proof is held to them before anybody grades it: the owner's word on a cold film with good pictures was that it
  * "lacks visual complexity, not enough movement", and nothing had stopped it, because only finished films were measured. */
-export const MOVES = ['hook', 'motion', 'at_once', 'ways', 'longest_wait', 'still_share'];
+export const MOVES = ['hook', 'motion', 'at_once', 'ways', 'rests_10s', 'longest_wait', 'still_share'];
 
 /** What changes when brief.md says "**Look:** kinetic" (docs/pictures/kinetic.md), what a new film says. Its movement is the movement above, to the number. Its grounds may be black, or two. */
 export const KINETIC = {
@@ -193,9 +194,6 @@ export const PLATES = {
 /** What changes when brief.md says "**Look:** tech" (docs/pictures/tech.md), from twelve launches of software and AI: the median one has 3% strong colour. */
 export const TECH = {
   hook: {min: 8},
-  motion: {min: 12},
-  at_once: {min: 0.35},
-  ways: {min: 3},
   ground_changes_30s: {min: 2, fix: 'Dark, light, and once the signal colour: change the ground when the state changes.'},
   colour: {min: null, max: 0.25, fix: 'Too much colour for a tech film. Near-black or near-white grounds, and one signal colour that is on only when it means something (docs/pictures/tech.md).'},
   light_range: {min: 0.25},
@@ -213,19 +211,22 @@ export const PRODUCT = [
   {key: 'at_once', label: 'part of the picture that moves at once', unit: '%', min: 0.12, fix: 'Too plain: calm words with nothing round them. Give the frame the one picture that everything is made of, and let it work to all four edges.'},
 ];
 /** "**Look:** act": one real thing acts out what the product does (docs/act-film.md). Measured on the four cuts of films/chameleon and films/rooster, two of which their owner called "fire" at first sight.
- * One of them rests four times in ten seconds and the other never, so that is free. Both keep one thing on stage, fill the frame with it, change the ground with it, and never cut. */
+ * Both keep one thing on stage, fill the frame with it, change the ground with it, and never cut. Chameleon rests four times in ten seconds and Rooster never, and their owner wanted them "just without the constant motion". */
 export const ACT = [
   {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 8, fix: 'Begin inside the act: the mouth is open and the word is on its way on frame 0.'},
   {key: 'motion', label: 'movement', unit: '', min: 10, fix: 'The thing hardly acts. It moves in its own parts, as far as they go in life, and what it does happens to the words. Never sway or bend the whole picture to reach this number, it smears: if the thing has no parts that move, it is the wrong thing (docs/act-film.md, step 1).'},
   {key: 'at_once', label: 'part of the picture that moves at once', unit: '%', min: 0.35, fix: 'It is too small, or only one part of it moves. Let it fill 60 to 90% of the frame, and give eyes, skin, words and ground a clock of their own.'},
   {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 6, fix: 'Same act, same place, one thing changed: the ground is what shows it. Let the new one come out of the thing.'},
   {key: 'colour', label: 'strong colour', unit: '%', min: 0.4, fix: 'One flat, loud colour behind it, taken from the thing or hard against it.'},
-  {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 2, fix: 'Ten seconds have no room for a wait. The next act begins while the last one settles.'},
+  {key: 'rests_10s', label: 'rests in ten seconds', unit: '', min: 2, fix: 'It never stops. After each act nothing new comes for half a second or more, and the thing only breathes and looks (docs/act-film.md, step 6).'},
+  {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 2, fix: 'Ten seconds have no room for a wait longer than this. A rest is half a second to a second and a half.'},
   {key: 'cuts_10s', label: 'hard cuts in ten seconds', unit: '', max: 1, fix: 'It is cut together. The thing stays on stage, and an edge of this picture becomes an edge of the next.'},
-  {key: 'still_share', label: 'time in which nothing at all moves', unit: '%', max: STILL_MAX, fix: 'It is a photograph again. Alive means: it breathes, it looks somewhere, it blinks.'},
+  {key: 'still_share', label: 'time in which nothing at all moves', unit: '%', max: 0.1, fix: 'It is a photograph again. Alive means: it breathes, it looks somewhere, it blinks.'},
 ];
+/** Press, the first film made with the kit, rests once in ten seconds. */
+const COLOUR = {rests_10s: {min: 1}};
 const look = (changes) => LIVELY.map((row) => ({...row, ...changes[row.key]}));
-export const LOOKS = {product: PRODUCT, act: ACT, kinetic: look(KINETIC), plates: look(PLATES), tech: look(TECH), colour: LIVELY};
+export const LOOKS = {product: PRODUCT, act: ACT, kinetic: look(KINETIC), plates: look(PLATES), tech: look(TECH), colour: look(COLOUR)};
 
 /** The rows of a look for one film: {key, label, value, need, verdict: 'ok' | 'short'}. */
 export const lively = (m = {}, look = 'colour') =>

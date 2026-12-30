@@ -47,6 +47,7 @@ of the tool that reads it.
 | `foley.json` | in older films: the sounds to model | `foley.py` |
 | `score.json` | the arrangement for the sampler | `score.py` |
 | `make.py` | the music as one script, called with `events.json` and the file to write, in place of `score.json`. Its events have the name of their shot in front: `main.drop`. [Bygone](../films/bygone/sound/make.py) has one. The effects stay in `sfx-plan.json` | `sound.mjs` |
+| `../../tools/sound/soft.py` | [a calm piece](craft-sound.md#nothing-strikes) out of a film's chords, its figure and how far it opens, to be used from its `make.py`. [Chameleon](../films/chameleon/sound/make.py) is twenty lines |
 | `music-plan.json` | the arrangement in words, for ElevenLabs | `compose.mjs` |
 | `sfx.json` | the effect prompts, and the takes you picked | `sfx.mjs`, `foley.py` |
 | `conform.json` | which bar of a track goes under which bar of the film | `conform.py` |

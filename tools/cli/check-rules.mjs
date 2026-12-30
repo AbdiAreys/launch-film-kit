@@ -215,34 +215,35 @@ export const inkFindings = ({theme, inks, brief = '', others = {}}) => {
   return out;
 };
 
-/** What moves at once, planned before a shot is drawn (docs/pictures/level.md, "Overload the eye"): five things in every row, and never the same layout twice in a row.
- * A cold film with good pictures kept one layout for ten of its thirteen seconds, because its brief planned pictures and changes, and nobody had asked what moves. */
+/** What moves and what rests, planned before a shot is drawn (docs/pictures/level.md, "Burst, then rest"). A cold film with good pictures kept one layout for ten of its thirteen seconds, because
+ * nobody had asked what moves. The ones made after that never stood still, because the plan asked for five things in every row and had no room for a rest. */
 export const movesFindings = (briefText, seconds = 0) => {
   const text = String(briefText ?? '').replace(/\r\n/g, '\n');
   if (/^\*\*Energy:\*\*\s*calm/im.test(text)) return [];
-  const part = /^##[^\n]*\bmoves at once\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im.exec(text)?.[1] ?? '';
+  const part = /^##[^\n]*\bwhat moves\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im.exec(text)?.[1] ?? '';
   const rows = part.split('\n').filter((l) => /^\s*\|/.test(l)).slice(2)
     .map((l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim())).filter((r) => r[1]);
   const need = Math.max(3, Math.ceil(seconds / 3));
-  if (rows.length < need) return [f('error', `brief.md does not say what moves at once: ${rows.length} rows, and this film needs ${need} or more. Under "## What moves at once", a row for every two seconds with five things in it, and how the frame is laid out (docs/pictures/level.md, "Overload the eye").`)];
+  if (rows.length < need) return [f('error', `brief.md does not say what moves and what rests: ${rows.length} rows, and this film needs ${need} or more. Under "## What moves, and what rests", a row for every two or three seconds, and how the frame is laid out (docs/pictures/level.md, "Burst, then rest").`)];
   const out = [];
-  const hush = rows.filter((r) => /\bhush\b/i.test(r[1])).length;
-  if (hush > 1) out.push(f('error', `"What moves at once" in brief.md has ${hush} rows with a hush. One in a film, right before its largest change.`));
-  const thin = rows.filter((r) => !/\bhush\b/i.test(r[1]) && r[1].split(/[,;]|<br\s*\/?>/).filter((x) => x.trim()).length < 5);
-  if (thin.length) out.push(f('error', `${thin.length} of ${rows.length} rows of "What moves at once" in brief.md name fewer than five things (${thin.slice(0, 3).map((r) => r[0] || '?').join(', ')}). Take what is there apart, or make it many, and give each its own way to go.`));
-  const same = rows.filter((r, i) => i && (r[2] ?? '').toLowerCase() === (rows[i - 1][2] ?? '').toLowerCase());
+  const resting = (r) => /\b(rests?|hush)\b/i.test(r[1]);
+  const rests = rows.filter(resting).length;
+  if (rests * 5 < rows.length) out.push(f('error', `"What moves, and what rests" in brief.md has ${rests || 'no'} ${rests === 1 ? 'rest' : 'rests'} in ${rows.length} rows. One row in four is a rest: write "rest", and the one thing that goes on in it.`));
+  const thin = rows.filter((r) => !resting(r) && r[1].split(/[,;]|<br\s*\/?>/).filter((x) => x.trim()).length < 3);
+  if (thin.length) out.push(f('error', `${thin.length} of ${rows.length} rows of "What moves, and what rests" in brief.md are neither a burst nor a rest (${thin.slice(0, 3).map((r) => r[0] || '?').join(', ')}). In a burst three things or more move, each its own way. Take what is there apart, or make it a rest.`));
+  const same = rows.filter((r, i) => i && !resting(r) && (r[2] ?? '').toLowerCase() === (rows[i - 1][2] ?? '').toLowerCase());
   const full = rows.map((r) => Number.parseFloat(r[4]));
   const lost = rows.filter((r, i) => !r[3] || !(full[i] >= 0 && full[i] <= 10));
-  if (lost.length) out.push(f('error', `${lost.length} of ${rows.length} rows of "What moves at once" in brief.md do not say what leads, or how full it is from 0 to 10 (${lost.slice(0, 3).map((r) => r[0] || '?').join(', ')}). When everything leads, nobody knows where to look.`));
+  if (lost.length) out.push(f('error', `${lost.length} of ${rows.length} rows of "What moves, and what rests" in brief.md do not say what leads, or how full it is from 0 to 10 (${lost.slice(0, 3).map((r) => r[0] || '?').join(', ')}). When everything leads, nobody knows where to look.`));
   else {
     const top = Math.max(...full);
     const late = full.lastIndexOf(top) >= Math.floor((rows.length * 2) / 3) || rows.length < 4;
-    if (top - Math.min(...full) < 5) out.push(f('error', `"What moves at once" in brief.md is as full at one end as at the other (${full.join(', ')}). It swings by five or more: a nearly empty second makes the full one after it (docs/pictures/kinetic.md, "Between empty and too much").`));
-    if (!late) out.push(f('error', `"What moves at once" in brief.md is fullest before its last third (${full.join(', ')}). A film goes out on its largest moment (docs/pictures/level.md, "Go out on the climax").`));
+    if (top - Math.min(...full) < 5) out.push(f('error', `"What moves, and what rests" in brief.md is as full at one end as at the other (${full.join(', ')}). It swings by five or more: a nearly empty second makes the full one after it (docs/pictures/kinetic.md, "Between empty and too much").`));
+    if (!late) out.push(f('error', `"What moves, and what rests" in brief.md is fullest before its last third (${full.join(', ')}). A film goes out on its largest moment (docs/pictures/level.md, "Go out on the climax").`));
     const flat = rows.filter((_, i) => i > 1 && full[i] === full[i - 1] && full[i] === full[i - 2]);
-    if (flat.length) out.push(f('error', `"What moves at once" in brief.md is equally full for three rows in a row (up to ${flat[0][0] || '?'}). That is a pattern, however fast it is.`));
+    if (flat.length) out.push(f('error', `"What moves, and what rests" in brief.md is equally full for three rows in a row (up to ${flat[0][0] || '?'}). That is a pattern, however fast it is.`));
   }
-  if (same.length) out.push(f('error', `"What moves at once" in brief.md keeps its layout from one row to the next (${same.slice(0, 3).map((r) => r[0] || '?').join(', ')}). No layout stands longer than two seconds.`));
+  if (same.length) out.push(f('error', `"What moves, and what rests" in brief.md keeps its layout from one row to the next (${same.slice(0, 3).map((r) => r[0] || '?').join(', ')}). After a rest comes another picture.`));
   return out;
 };
 

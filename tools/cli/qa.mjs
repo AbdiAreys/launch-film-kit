@@ -139,7 +139,7 @@ if (o.early) {
     if (at < 0) die(`npm run bar could not measure ${rel(video)}: ${String(r.err || r.out).trim().split('\n').pop()}`);
     const short = JSON.parse(r.out.slice(at)).lively.filter((row) => MOVES.includes(row.key) && row.verdict === 'short');
     const plan = movesFindings(brief, (await loadTiming(film)).TIMING.grid.total / 30);
-    if (short.length || plan.length) die(`Too little moves, so nobody grades this yet (docs/pictures/level.md, "Overload the eye"). npm run bar -- ${film} says what to do about each:\n${[...short.map((s) => `  ${s.label}: ${s.value}, and it takes ${s.side} ${s.need}`), ...plan.map((p) => `  ${p.msg}`)].join('\n')}`);
+    if (short.length || plan.length) die(`The movement is not balanced yet, so nobody grades this (docs/pictures/level.md, "Burst, then rest"). npm run bar -- ${film} says what to do about each:\n${[...short.map((s) => `  ${s.label}: ${s.value}, and it takes ${s.side} ${s.need}`), ...plan.map((p) => `  ${p.msg}`)].join('\n')}`);
   }
   const bars = product || proof(film).ok ? '' : stripeWords(stripes(video));
   const unseen = product || SHIPPED.includes(film) || film.startsWith('zz-') || proof(film).ok ? [] : [...lookedFindings(lookedFor(film)), ...inkFindings(inksOf(film)), ...(bars ? [{msg: bars}] : [])];

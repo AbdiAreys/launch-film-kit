@@ -17,6 +17,26 @@ can be beautiful. So say [what the product does](../../../docs/pictures/explain.
 
 The tests at the end are for all three.
 
+## Something that was true before the product
+
+Moons, Chameleon and Rooster are the films of this kit whose ideas the person they were made for called "very cool, and unique". This is what they have in common. Each begins with a fact about the world that was there long before the product, and that already says what the product does:
+
+| Film | The fact | What it says about the product |
+| --- | --- | --- |
+| [Chameleon](../../../films/chameleon/README.md) | It changes its skin and stays the same animal, and its tongue is quicker than you can see | The same voice, at once, in another language. The product is called Tongues |
+| [Rooster](../../../films/rooster/README.md) | Every language writes its cry in another way, and it is the same bird | The same |
+| [Moons](../../../films/moons/README.md) | People have always drawn round things, the moon, a wheel, a dance, a song in a circle, each in their own way | The round play button is in all of them already. Press it, and the picture round it changes |
+
+So before any film, write **ten true sentences about the world that contain the product's verb**, from nature, sport, kitchens, old crafts, language, music, maps. Look each one up. Keep the ones that
+
+- are worth telling somebody at dinner, without the product,
+- need no explanation once the product's name is added,
+- can be photographed, and are something else in every picture, or do it again and again.
+
+A comparison that you made up is no fact. A bridge does not connect teams, and nobody has ever said "the brain of your company" at dinner.
+
+## How to get there
+
 Start from **what somebody has at the end**, never from a device. "One sheet of paper that folds into everything" and "one dot that is always there" were both turned down here: clever, and about themselves. "I made a soda" and then the soda's
 own launch film was kept. A device may come later, when it carries that.
 
