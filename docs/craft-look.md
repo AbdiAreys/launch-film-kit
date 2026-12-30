@@ -1,48 +1,31 @@
-# Craft: ground, colour and light
+# Craft: ground, colour, light and photographs
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
-> most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [screen film](../.agents/skills/make-launch-film/SKILL.md), [act film](act-film.md),
+> [film made of pictures](pictures/README.md).
 
 Ground, colour, light and photographs, from 39 launch films ([how we studied them](craft.md)), and nine ways to put a photograph in motion. Rendered objects have [their own page](craft-3d.md),
 for a film whose owner asked for them.
 
 ## Clean, real, lit
 
-The standard for every film here is [the level](level.md). Three things to do before any shot:
+How good it has to be is in [the standard](standard.md). Three things to do before any shot:
 
 1. **Name the device in one line:** "a row of skies is a day, and it turns until everyone is awake." The change in it is the product at work.
-2. **Finish one still first,** at full quality, and put it beside the best frame of the best film you have. Build no second shot before it holds up.
+2. **Finish the stills first,** at full quality, and put them beside the best frames of the best film you have. Nothing moves before they hold up.
 3. **Things look like themselves.** A notification has an icon, a sender and words, and can be read for half a second. A dash, a dot or a grey box standing for a thing is a placeholder.
 
-`npm run bar` reports flat colour as a number and does not judge it. Plain ground is right for a rest, or when the thing on it leaves something behind. A film that lives on it looks like the others ([a test for a ground](#ground-and-colour)).
+`npm run bar` reports flat colour as a number and does not judge it. Plain ground is right. A film with no subject on that ground is not, and only looking will tell you.
 
 ## Ground and colour
 
-- **Give the ground a job, and test it with three questions.** Where in the product does it come from? What in it changes when something happens in front? Would a rival have to redraw it? Two times no: use one flat
-  colour and spend the work on what stands in front, or draw another. In the launch films we studied frame by frame, the grounds hardest to copy were the ones that answered the action, and more than a third of the time stood on one
-  that any company could use, plain black first. A light with no cause on a dark ground is one of those. [Nap](tastes/nap.md) and [relief](tastes/relief.md) are this rule taken all the way.
 - **Many grounds, each with a reason.** Here every thing brings its own place and its own colour, and one rule holds them together. 22 of the 39 films change at
   most twice, and the ones with many grounds and no rule for them felt weaker: it is the rule that was missing.
 - **Light and dark are equally common** (18 and 17). Light grounds are mostly a warm off-white near `#F8F7F4`, not pure white. Pure black means "no place at all". A lifted black near `#141414`
   to `#191918` suits interface.
 - **One accent and neutrals.** The strongest use gives the accent a meaning, such as found, active or wrong, and shows it only then.
-- **For software and AI, almost none.** Twelve such launches, measured: strong colour fills 3% of the picture in the middle one. See [tech](tech.md).
+- **For software and AI, almost none.** Twelve such launches, measured: strong colour fills 3% of the picture in the middle one. See [tech](pictures/tech.md).
 - **Strong colour stands out.** Average saturation is 0.10 or less in 17 of the 39 films, so a colourful one is seen. Two strong colours that belong to the thing, never a rainbow.
 - An accent rarely works on both cream and black. Make two versions.
-
-## Measured
-
-82 recent launch films that did well, read six times a second. `npm run audit` compares yours with these.
-
-| | The middle film | Nine of ten stay under |
-| --- | --- | --- |
-| Thickness of the largest letters, as a share of their height | 0.14, which is regular to medium (bold is near 0.2) | 0.18 |
-| From the thinnest to the thickest large letters | 0.08, regular to bold | (nine of ten are over 0.03) |
-| Time the largest words are bold | 8% | 40% |
-| Time a pale box with nothing in it is on screen | 0% | 2% |
-| Large sentences a minute that never stand still long enough to read | 1.3 | 7.4 |
-
-Text inside a moving screen counts as a sentence too, so a film full of interface sits higher in the last row.
 
 ## Light
 
@@ -54,8 +37,8 @@ Text inside a moving screen counts as a sentence too, so a film full of interfac
 
 ## Texture and photographs
 
-- **Texture comes with the photograph.** Never add it to a ground, to type or to interface. (A [collage](collage.md) puts one grain over all its pictures: that is what makes them a family.) A little noise in a smooth gradient stops banding after an upload; nobody should see it.
-- **Photographs keep their own grade inside a frame on plain ground.** This is the cheapest way to mix sources. Match their light and their black, one at a time, never with one filter over all.
+- **Texture comes with the photograph.** Never add it to a ground, to type or to interface. A little noise in a smooth gradient stops banding after an upload; nobody should see it.
+- **Photographs keep their own grade inside a frame on plain ground.** This is the cheapest way to mix sources. Or give them one treatment: black and white, or two inks.
 - White type on a photograph needs the plate darkened by 30 to 45%, or a dark plate.
 
 ## Printed photographs
@@ -69,7 +52,7 @@ files do it, and every pass renders the same pixels each time:
   (a line screen that thickens in the dark) and `ordered` (an ordered dither in two inks). Use `riso` for a smooth
   two-ink photograph.
 
-Keep it to the pictures that need it: a whole film under one treatment is [a filter over everything](native.md#colour). Pick one treatment and two or three inks from the brand. Paper, grain, leaks, rain
+Pick one treatment and two or three inks for the whole film, from the brand, and keep them. Paper, grain, leaks, rain
 and every other simulated material stay banned: `npm run check` fails a film that imports one from `@remotion/effects`.
 
 ## Expensive or template
@@ -78,15 +61,14 @@ and every other simulated material stay banned: `npm run check` fails a film tha
 | --- | --- |
 | One light that every shadow obeys | A glow behind a floating card |
 | Highlights held under white | White highlights on every edge |
-| One part of the real product, very large | A stock picture behind a sentence |
-| Pictures in one family: the same light and distance, or one treatment over all of them | Pictures from everywhere, each with its own colour |
+| One family of photographs: same light, same angle, same distance | A collage of stock pictures |
 | One idea through every shot | A new metaphor every few seconds |
 | Particular names, dates and numbers in the interface | A dashboard too small to read |
 | Empty space around the subject | A purple to orange gradient, a neon grid floor, an android's head |
 
 ## Nine ways to put a photograph in motion
 
-For the film whose idea is a photograph ([when that is](level.md#what-carries-it)). The first six are in [Hourfold](../films/hourfold/README.md), at the times listed there. **The sizes are our starting values, not measurements.** Every one is flat, and every one
+The default film is made of these, type and the product. The first six are in [Hourfold](../films/hourfold/README.md), at the times listed there. **The sizes are our starting values, not measurements.** Every one is flat, and every one
 runs in Remotion with no render farm.
 
 1. **The strip.** Many photographs of one thing, the same width, edge to edge: hours, places, versions, orders. It reads as a chart and as a picture. Each slice is 8 to 12% of the frame's width. *Ruined by* mixed light: grade

@@ -3,7 +3,7 @@
 // the 4-across contact.jpg and contact.html a person picks from.
 import fs from 'node:fs';
 import path from 'node:path';
-import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, die, needDeps, rel} from './lib.mjs';
+import {FRAME_TIMEOUT, ROOT, browserOptions, cli, die, needDeps, rel} from './lib.mjs';
 import {contactSheet} from './media.mjs';
 import {bundleFilm} from './remotion.mjs';
 import {deviceFindings, materialFindings, parseDevices, parseMaterial, strikes} from '../direct/direction.mjs';
@@ -76,7 +76,7 @@ const compIdOf = (d) => `${prefix}${safeId(d.still)}`;
 needDeps();
 const {getCompositions, openBrowser, renderStill, selectComposition} = await import('@remotion/renderer');
 const serveUrl = await bundleFilm(film);
-const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
+const browser = await openBrowser('chrome', browserOptions());
 try {
   const all = await getCompositions(serveUrl, {puppeteerInstance: browser});
   const comps = new Map(all.filter((c) => c.id.startsWith(prefix)).map((c) => [c.id, c]));

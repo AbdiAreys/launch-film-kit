@@ -1,23 +1,33 @@
-# Worlds: what a place is made of
+# Worlds: making things that look real
 
-Every link in the chain stands somewhere. For software, AI and hardware start from [tech](tech.md). This page is for the colour look, and for any film that wants a place with more in it.
+Every thing in the chain stands in a place, and is made of something. The place is clean, and the thing has the texture: [never the other way round](pictures/level.md#art-or-flat-never-a-texture). Flat colour behind crisp type is one good place among
+many, and it needs real things on it: a whole film of flat colour alone looks empty. [The ground takes part](pictures/level.md#art-or-flat-never-a-texture) in what happens on it. This page is for any real thing
+that comes into a film. The one that carries [an act film](act-film.md) is a photograph.
 
-## Choose in this order
+## Choose the cheapest way that looks real
 
-1. **Flat, and full.** One strong ground, one thing on it that acts, one light. Shapes with an edge somebody drew on purpose, a pattern that means something, letters as large as the frame.
-   Most places in most films are this. The [cast](parts.md#what-can-act) is the same as in a tech film; the grounds are stronger.
-2. **The real product,** captured large (`npm run capture`), or built as a component so its parts can move on their own.
-3. **A drawing** of a thing the product is about, never a scene and never a character: one line weight, two or three inks. Draw a thing the way its own craft draws it: music as real notation, a route as a real map.
-4. **A photograph,** when it passes [the test](level.md#what-carries-it): the product, what the product makes, or the one real thing the idea is about. Cut out
-   (`tools/photos/cutout.py`), it becomes two or three planes, and lettering can stand between them.
-5. **A render,** last, for a second or two: a real picture wrapped on a shape that turns, or a scanned surface ([Poly Haven](https://polyhaven.com), free, `python tools/blender/polyhaven.py <folder> <id>`).
+1. **A photograph,** whenever one exists. Search for the light and the angle, not only the subject. With a cut-out
+   (`tools/photos/cutout.py`) it becomes two or three planes, and lettering can stand between them.
+2. **An old picture,** for half a second, on a word that [means something else too](pictures/flashes.md).
+3. **The real product,** rebuilt large [in code](ui.md).
+4. **A photograph wrapped on a shape.** A disc of cut melon on a wedge, a painted label on a can, a tulip field on the mark.
+   This is most of what good small 3D is.
+5. **Scanned surfaces and plants** in Blender: free and public domain at [Poly Haven](https://polyhaven.com). Grass, rock,
+   canvas, wood, a whole sky as the light. `python tools/blender/polyhaven.py <folder> <id>` downloads them.
+6. **A made material,** last. It has to survive being put beside a photograph of the real thing.
 
-A flat place fails when it is only a coloured rectangle with a line of type. It needs something on it that a person can name, doing something.
+## The rule for rendered 3D
 
-**Never simulate a material in code:** sand, water, cloth, smoke. (A field of marks that each stand for something real is not a material: [nap](tastes/nap.md).) **Never a plain-coloured 3D shape:** a glossy triangle, a clay hand, a plastic letter, a gradient blob. If there is no
-texture, no reason for it to be round and no name for it, draw it flat. If the camera and the thing both stand still, it did not need 3D.
+Its owner's words, when plain blocks and extruded letters were in the first film: "renders should be textured and make sense, not plain colored 3d renders", and "id rather no 3d" than those. So a thing is rendered only when all three hold:
 
-## If there is a render: what makes it look real
+1. **It has a texture that was not painted by hand:** a scan, a photograph wrapped on it, or the product's own screen. Never a plain-coloured shape: no glossy triangle, clay hand, plastic letter, extruded icon or gradient blob. One
+   scan on the table does not excuse a plain thing standing on it.
+2. **It makes sense:** somebody can name it and what it is made of in one second, and it is in the film because of the product. Not a xylophone because there is music.
+3. **It makes a movement possible,** one that flat shapes cannot do: it turns over, opens, is flown through, comes at you. If the camera and the thing both stand still, use a photograph.
+
+If one is missing, draw it flat. A film is whole without 3D, and most need none. `npm run check` stops a film with a rendered shot that loads no picture at all; whether it makes sense, you have to see.
+
+## What makes a render look like a photograph
 
 - **One big soft light and a real sky.** An area light the size of the scene at 45 degrees, and an HDRI for what is
   reflected. A second, warm or cool, only to lift an edge.
@@ -47,7 +57,7 @@ helpers are in `tools/blender/common.py`.
 ## Flat scenes keep up with the rendered ones
 
 Rendered shots have motion blur, so a flat scene beside them looks like a slide unless it has it too. Wrap it in
-[`Shutter`](../src/engine/Shutter.tsx) and name the fast stretches. It averages 32 moments inside each frame, and stays sharp where
+[`Shutter`](../src/engine/Shutter.tsx) and name the fast stretches. It averages 24 moments inside each frame, and stays sharp where
 nothing moves.
 
 Photographs in a flat scene need twice the frame's size if the camera goes into them, and at least three layers moving at
@@ -55,6 +65,6 @@ different speeds: sky, lettering, the cut-out in front.
 
 ## Before it goes in
 
-- Put the frame beside the best frame in the film. The weaker one is redone.
+- Put the frame beside the best photograph in the film. The weaker one is redone.
 - Could somebody name the thing, and what it is made of, in one second?
-- Does it have a line in the film's `credits.md`? Every photograph, scan, sky and font does.
+- Does it have a line in `CREDITS.md`? Every photograph, scan, sky and font does.

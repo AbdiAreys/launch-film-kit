@@ -1,0 +1,118 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "A round, open family drawn for a software firm that likes people: its o and its full stop are near circles, so the dot can take their place. elbow and monorail are set in their makers' own faces.",
+      "family": "Red Hat Display",
+      "kind": "geometric",
+      "id": "red-hat-display",
+      "package": "@fontsource-variable/red-hat-display",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.018,
+      "descent": 0.305,
+      "files": [
+        {
+          "file": "red-hat-display-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "300 900",
+          "sha256": "f7a7830b81e351f89b91f0201de71c8d937e25df5a3e31ecca9b4ee877abedb7"
+        }
+      ]
+    },
+    "ui": {
+      "why": "A round, open family drawn for a software firm that likes people: its o and its full stop are near circles, so the dot can take their place. elbow and monorail are set in their makers' own faces.",
+      "family": "Red Hat Text",
+      "kind": "sans-serif",
+      "id": "red-hat-text",
+      "package": "@fontsource-variable/red-hat-text",
+      "version": "6.0.0",
+      "license": "OFL-1.1",
+      "ascent": 1.018,
+      "descent": 0.305,
+      "files": [
+        {
+          "file": "red-hat-text-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "300 700",
+          "sha256": "8accd101eacd4e85428430a5337046c90df360ab3cf6f7912d6c5dd28af745e1"
+        }
+      ]
+    },
+    "mono": {
+      "why": "A round, open family drawn for a software firm that likes people: its o and its full stop are near circles, so the dot can take their place. elbow and monorail are set in their makers' own faces.",
+      "family": "Red Hat Mono",
+      "kind": "mono",
+      "id": "red-hat-mono",
+      "package": "@fontsource-variable/red-hat-mono",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.018,
+      "descent": 0.305,
+      "files": [
+        {
+          "file": "red-hat-mono-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "300 700",
+          "sha256": "f4bef0a36dbd4f8a34ce60ba67af24babb1334de1637c0f2680e2e18c112c2b3"
+        }
+      ]
+    },
+    "elbow": {
+      "why": "A technical grotesque drawn for machines: the arm's maker sets everything in it.",
+      "family": "Hubot Sans",
+      "kind": "sans-serif",
+      "id": "hubot-sans",
+      "package": "@fontsource-variable/hubot-sans",
+      "version": "6.0.0",
+      "license": "OFL-1.1",
+      "ascent": 1.09,
+      "descent": 0.32,
+      "files": [
+        {
+          "file": "hubot-sans-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "200 900",
+          "sha256": "6b40c9282708f8459b8d366cde7e36d67777af08b2e4670bc98fbd28e2c9e105"
+        }
+      ]
+    },
+    "rail": {
+      "why": "A round, open family drawn for a software firm that likes people: its o and its full stop are near circles, so the dot can take their place. elbow and monorail are set in their makers' own faces.",
+      "family": "Jost",
+      "kind": "geometric",
+      "id": "jost",
+      "package": "@fontsource-variable/jost",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.07,
+      "descent": 0.375,
+      "files": [
+        {
+          "file": "jost-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "100 900",
+          "sha256": "7726a5cd6f3c0e876c028ea2a643d45f7aad4b0f164b70966c669f4a4668f4b9"
+        }
+      ]
+    },
+    "nod": {
+      "why": "A quiet book face: approvals are letters between people, not machinery.",
+      "family": "Newsreader",
+      "kind": "serif",
+      "id": "newsreader",
+      "package": "@fontsource-variable/newsreader",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.735,
+      "descent": 0.265,
+      "files": [
+        {
+          "file": "newsreader-latin-opsz-normal.woff2",
+          "style": "normal",
+          "weight": "200 800",
+          "sha256": "6e4f2958c3a7c4a80acde4e5a679abe7e01bc1e30b92be3c7a8b696ef401d101"
+        }
+      ]
+    }
+  }
+}

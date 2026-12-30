@@ -16,8 +16,8 @@ const bar = {
 
 const row = (rows, key) => rows.find((r) => r.key === key);
 
-test('METRICS lists 17 metrics in order with labels, units, worse side and a fix', () => {
-  assert.equal(METRICS.length, 17);
+test('METRICS lists 16 metrics in order with labels, units, worse side and a fix', () => {
+  assert.equal(METRICS.length, 16);
   assert.deepEqual(
     METRICS.map((m) => m.key),
     [
@@ -27,7 +27,6 @@ test('METRICS lists 17 metrics in order with labels, units, worse side and a fix
       'fill',
       'empty_share',
       'flat_share',
-      'richest',
       'ground_changes_30s',
       'colour',
       'lufs',
@@ -71,10 +70,10 @@ test('score: a high-ranked metric is below over p75 and far below over p90', () 
 });
 
 test('score: time standing still has one limit, the same in both tables', () => {
-  assert.equal(STILL_MAX, 0.155);
-  for (const look of Object.values(LOOKS)) assert.equal(row(look, 'still_share').max, STILL_MAX);
-  assert.equal(score({still_share: 0.155}, bar)[1].verdict, 'ok');
-  assert.equal(score({still_share: 0.156}, bar)[1].verdict, 'below');
+  assert.equal(STILL_MAX, 0.1);
+  for (const [name, look] of Object.entries(LOOKS)) assert.equal(row(look, 'still_share').max, name === 'product' ? 0.3 : STILL_MAX, name);
+  assert.equal(score({still_share: 0.1}, bar)[1].verdict, 'ok');
+  assert.equal(score({still_share: 0.101}, bar)[1].verdict, 'below');
   assert.equal(score({still_share: 0.322}, bar)[1].verdict, 'below');
   assert.equal(score({still_share: 0.323}, bar)[1].verdict, 'far below');
 });
@@ -137,6 +136,6 @@ test('bar.py: a flat ground is nearly all flat, and a textured one is not', {ski
   const [a, b] = r.stdout.trim().split(/\r?\n/).map((l) => JSON.parse(l).m);
   assert.ok(a.flat_share > 0.95, `flat ${a.flat_share}`);
   assert.ok(b.flat_share < 0.5, `worked ${b.flat_share}`);
-  assert.ok(a.richest <= 2, `flat ${a.richest}`);
-  assert.ok(b.richest > 100, `worked ${b.richest}`);
+  assert.deepEqual(a.hollow, [[0, 59]], 'every frame of a plain colour is empty');
+  assert.deepEqual(b.hollow, []);
 });

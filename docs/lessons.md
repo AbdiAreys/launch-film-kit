@@ -26,22 +26,13 @@ the brand, and show a rough cut on the beat grid before polishing anything near 
 **A wordmark was redesigned blind.** Five rounds of glyph swaps from several sources were all rejected. A reference
 video from the owner fixed it at once. Rule: for a logo or wordmark, ask for a reference before designing.
 
-**Nobody was asked how it should feel.** A dark film for a news product went through five versions. The first was too practical, the next too static, then too flat, then a pile of cuts. Each was a guess at a feeling that one question and three pictures would have settled on the first day. Rules: [ask, gather, explore,
-pick](start.md), and the tools hold you to it.
+**Two clever devices, both turned down.** A sheet of paper that folds into every scene, and a dot that never leaves the screen. Both were easy to praise and both were about themselves. The film that was approved began with a person who
+made something. Rule: [what the product does](pictures/explain.md) first, the device after it.
+
+**Each new rule caused the next complaint.** After the approved film, its stretched letters came back in every film, so bold type was banned and everything looked the same; photographs were too central, so they were discouraged and only
+boxes were left. Rule: a rule says what to do instead, and the approved film still passes it. If it does not, the rule is wrong.
 
 ## Picture
-
-**It was shown before it was looked at.** Version four went out after a look at a sheet with one picture for every half second. The owner saw at once what the sheet had missed: jumps at every section, an eye that closed badly, a panel stuck on a machine. Rule: [every single frame](08-review-loop.md#every-single-frame), written down,
-before anybody else sees it.
-
-**Everything was pasted on.** Words over photographs, a product window on an old machine, a mascot cut out and laid on top, and one orange and blue filter over all of it to make it match. Every one was noticed. The version that worked had one line in it: it was the horizon, the words stood on it, the brand's own live character landed on
-it and bent it, and at the end it was the line between the rows of the product. Rule: [native](native.md).
-
-**Moves were made up.** Pictures knocked as they were swapped and finished pieces slid about. No film we had studied does either. Rule: [moves that real films use](collage.md#moves-that-real-films-use).
-
-**Letters with too much character.** A light serif, then a face drawn for the film, both turned down. A normal sans at medium weight, small, was right at once. Rule: [the skill](../.agents/skills/set-film-type/SKILL.md).
-
-**Old footage doubled and cut in the middle of a shot.** A clip at 24 pictures a second in a film at 30 showed two at once in the blur, and archive films change shot every few seconds. Rule: [one picture for every frame, and stop before the cut](assets.md#footage).
 
 **Text was squeezed in the 4K master.** A web font adds itself to the page only after it loads, so a render chunk that
 began mid-shot measured the fallback font. Only a person's eye caught it, and it cost a second full master. Rules: gate
@@ -56,6 +47,11 @@ to anything.
 browser puts level text on whole pixels, so under a slow zoom each letter jumps to the next pixel at its own time. Measured:
 jumps of 0.84 px, and 0.08 px once the text was drawn under a very slight perspective. `type.tsx` now does that everywhere.
 
+**A box that shook.** An agent alone with this kit made a film about robots. A cardboard box stood on a wet floor and trembled by a pixel for six seconds, then by ten, with no robot under it. The owner stopped the film there: "whats this
+shaking box", and asked where the finesse was. The agent's plan had asked for "subtle realistic vibration", and nothing in the kit spoke against it. Four pages said that things float, sway and flicker and may never be frozen, and
+none said that a movement needs a cause. The box was also a clean cut-out laid on the photograph: "images should always look native to a frame". Rules: [finesse](pictures/level.md#finesse),
+a check that stops a fast wobble whose cause is not written beside it, [`Stand`](parts.md#a-thing-that-stands-in-a-photograph) and a check for cut-outs without it, and two words for reviewers, `shaking` and `pasted`.
+
 **A slow creep spoiled the quietest shot.** A film held one word and one chair for two seconds and grew them by 9% on the way.
 It was the only shot in it the owner disliked: never again. In the same film a cut from a row of chairs to one of them close
 up was asked to be a move. Rules: no slow push, pull or drift of the frame, ever. When the camera comes closer to the same thing, it goes there, in 12
@@ -66,35 +62,17 @@ happens: a second and a half at least.
 said the type felt native to none of them. Rule: a font needs a reason that comes from the product, and the film needs one
 size that is at least three times the quiet one.
 
-**Then every line had the same weight.** After the owner tired of thick words, the guides said two sizes, regular or medium. Two films made with them used one font in
-nearly one weight from the first line to the last. The owner said of the first: "always the same size and the same types", and that it "needs more variation that makes sense". Measured in the second, large letters
-ran from 0.14 to 0.16 of their height; the middle studied film covers 0.08. Rule: give weight, size and face a meaning, then use them ([range](../.agents/skills/set-film-type/SKILL.md#range)). `npm run audit` calls a film without it `type-flat`.
-
 **A film with no subject scored 3 out of 10, and the cure was worse.** One example was flat colour, rectangles and good type, and nothing to look at. The rule written after it said every film needs a material.
 Five films then computed one: sand, sea, cloth, paper, a darkroom, all in shaders. The owner said they looked like edited videos from 2012. What the 10 out of 10 film had was not a material. It was 22 real photographs, on
-a plain ground, in one simple shape that moved. Rules: clean ground, motion design, a real photograph
-where the idea is one, and never simulate ([worlds](worlds.md)).
-
-**Then photographs went, and boxes came back.** The owner found the stock pictures generic and the renders too central, so the guides pushed both aside and named what is left: type, lines, shapes, light. Two
-films followed that to the letter. Their motion was called incredible and their sound beautiful, and the picture was "plain lines, plain boxes with text": cards with grey bars, rows of discs, a chart, a hand made of
-five strips. In their richest frames they held 21 and 26 colours, where the middle studied film holds 89. A key picture of "one large disc" had passed every gate. Rule: when a way of making pictures is taken
-away, something takes its place.
-
-**What took their place was a cartoon.** The next guide asked for a drawn subject, "a creature, a tool, a plant", with a drawing for every noun, before any shot. Three test films for real companies then came back as illustrated
-scenes: a robot, a street, a page of paper. The owner disliked all three: "launch vids, with product central, while telling a story". In 69 studied films an illustrated scene was the main thing in five, and the product in 38. Meanwhile the film the owner
-called great was the first one, whose rules had been written over. Rules: the picture comes from [the product itself](brand.md), its control, its screens, what it makes. A drawn character is there only if the brand has one. And
-when a film is right, new rules may add to what made it, never replace it.
+a plain ground, in one simple shape that moved. Rules: clean ground, real photographs found online, motion design, a few things lit well, and never simulate ([worlds](worlds.md)).
 
 **The film the owner was proud of was the one that took longest to dress.** Twenty-four skies were found, graded into one day and given a font from each city before
-any shot was built. The owner asked for that from every film: gather, take care, and let the brand be felt. Rule: the first still comes first and gets the most time;
+any shot was built. The owner asked for that from every film: gather, take care, and let the brand be felt. Rule: the photographs and the first still come first and get the most time;
 a film made by recolouring another is thrown away.
 
 **Nobody could tell what the marks were.** Small dashes flew into three clock times. They were meant to be notifications, and
 the owner asked what they were. Rule: a thing on screen looks like itself at the size and speed it is seen, with its icon, its name and its words, and is
 readable for half a second before it moves away.
-
-**The best idea was shown six times in one place.** A bird that eats the posts nobody needed: a strong start, a strong end, and ten seconds between them in which it sat on the left and a line of 40 px came and went on the right. Every rule about
-size, pace and rest had passed. Rule: [each time is another picture](craft.md#showing-the-product), and a wall, a crowd or a night behind the action is light enough to be seen, or the frame counts as empty.
 
 **A false number, a wrong clock and a real domain reached the picture.** A clock read 07:59 and then 07:09. Rule: every
 claim and every animated number comes from the facts file, and domains and names are invented unless listed.
@@ -120,20 +98,8 @@ such words now, and every place gets looked at at full size, at rest, with its w
 **The last card was a name on half a frame.** The other half was empty, and the film ended weaker than it began. Rule: the end card is a picture too. What
 the film was about is still there, under or around the name.
 
-**The slow part was the part people would leave in.** Half the film was fast and colourful and half was admired and slow. Rule: a burst in
-every place, and the first two seconds are the fastest.
-
-**Then every word danced.** A test film for a voice product stretched each word while it was being said, for up to three and a half seconds without a rest. It met every
-number, and nobody could read it. The kit had asked for movement on every frame, and letters are the cheapest thing to move. Rule: things move, sentences stand.
-
-**Thick letters and white boxes.** The starter film set every line in bold and carried one blank white card through every cut, so the films made from it did too. Rule: a
-placeholder must look like one. Regular or medium letters, and a picture where the box was.
-
-**Then every film was made of stock pictures.** Hourfold's skies were right for Hourfold, so this kit told every film to start from a photograph, and to render what it could not find. Films for
-software came back with server rooms and desks. The owner: photographs and renders "too central". In 52 of 80 good launch films neither carries the film. Rule: motion design carries it, and a picture has to [pass a test](level.md#what-carries-it).
-
-**Then pictures from the internet were kept out, and the films got plainer.** The rule against stock had grown into a rule against pictures, and against every face. The owner: "anything that can be used should be used, at a
-balance". Rule: the licence decides what may be used, the test decides what stays, and the product leads ([photos](06-photos.md)).
+**The slow part was the part people would leave in.** Half the film was fast and colourful and half was admired and slow. Rule: something new
+every second, all the way through, and the first two seconds are the fastest.
 
 ## Sound
 
@@ -176,6 +142,16 @@ cannot crop out. Never alter a person. A retouch once left a notch that showed o
 
 **A striped fill read as a glitch.** Rule: use flat or softly graded fills behind cut-outs.
 
+**A caption beside a thing, again and again.** Three films were made from this kit alone. All three explained their product, and the owner's note was "need tastefulnesss yk". Laid side by side, two of them kept coming back to
+words on the left and an object on the right, and the third was full of small technical labels. The film they approved is louder than any of them, but its words and its things are one picture, and no layout returns. Rule: [Taste](pictures/level.md#taste), with one frame of each shot side by
+side before a cut is shown.
+
+**The made-up room lost the viewer in the fourth second.** A film opened on real old prints, and its owner called that part the best yet. Then came a room, a desk and a notebook from an image model, and "u lost the visual taste right after". With
+real plates to the end the same story kept them. Rule: one kind of picture from the first frame to the last, and nothing generated in between ([plates](pictures/plates.md)).
+
+**A coupon told the story.** Two films explained a double charge with a printed coupon that came back twice. The owner liked the design and wanted the coupon gone. A prop is a second story. Rule:
+[show what goes wrong on the thing itself](pictures/explain.md#show-what-goes-wrong-on-the-thing-itself).
+
 ## 3D and the 4K master
 
 **Cards clipped, but only at 4K.** An overlap hid at 1080p. A larger gap then pushed cards out of focus. Rules: render
@@ -197,5 +173,5 @@ ask about formats before any creative work.
 **The demo was not the frame rate asked for.** A scale of 0.6667 gave a height of 720.036 and failed. Rule: match the
 demo spec the owner asks for, and write the scale as a full fraction.
 
-**Scores did not decide the film.** The owner accepted a round that a model still scored 6.0. Rule: scores find defects,
-and the owner's taste is the bar.
+**Scores did not decide the film.** The owner accepted a round that a model still scored 6.0, and turned down one that got 9.0. Later, nine reviewers out of ten preferred a film the owner had turned down. Rule: reviewers are asked what they
+*saw* a film do, second by second. What they like comes after that, and the owner's taste is the bar.

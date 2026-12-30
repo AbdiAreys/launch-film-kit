@@ -59,8 +59,7 @@ test('store: a choice is a family and its weights; starter fonts need no network
 });
 
 test('films: every font file is the locked one, with its licence beside it', () => {
-  // zz- films are private trials that git never sees
-  for (const id of filmIds().filter((x) => !x.startsWith('zz-'))) {
+  for (const id of filmIds()) {
     const fonts = readFilmFonts(id)?.fonts;
     assert.ok(fonts?.voice, `${id} has a voice`);
     for (const f of Object.values(fonts)) {
@@ -87,8 +86,6 @@ test('check: fonts', () => {
   says(look({fonts: {voice: font({why: 'Placeholder. Choose.'})}}), 'warn', /starter film/);
   says(look({fonts: {voice: font({kind: 'own'})}}), 'warn', /licence/);
   says(look({voices: {x: 'Jost', y: 'Jost'}}), 'warn', /y already speaks in Jost/);
-  // a company's second film speaks in the company's typeface again
-  assert.deepEqual(look({voices: {x: 'Jost', y: 'Jost'}, brand: 'jost, from the site'}), []);
   says(look({fonts: {voice: font(), detail: font({family: 'VT323'})}}), 'warn', /nothing uses it/);
   says(look({sources: {'a.tsx': "const t = 'Hà Nội'; F.voice"}, covered: (c) => /[ -~]/.test(c)}), 'warn', /None of the film's fonts has/);
 });

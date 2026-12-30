@@ -1,0 +1,42 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Host Grotesk is a calm, current sans that works as headline and as interface; DM Mono only for commit ids",
+      "family": "Host Grotesk",
+      "kind": "grotesk",
+      "id": "host-grotesk",
+      "package": "@fontsource-variable/host-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.015,
+      "descent": 0.315,
+      "files": [
+        {
+          "file": "host-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "300 800",
+          "sha256": "ce9c9db8a488852eb7e4a52f51fd8ce0c93ef61a8d3bfa054b509ec92958dcfe"
+        }
+      ]
+    },
+    "code": {
+      "why": "Host Grotesk is a calm, current sans that works as headline and as interface; DM Mono only for commit ids",
+      "family": "DM Mono",
+      "kind": "mono",
+      "id": "dm-mono",
+      "package": "@fontsource/dm-mono",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 0.992,
+      "descent": 0.31,
+      "files": [
+        {
+          "file": "dm-mono-latin-400-normal.woff2",
+          "style": "normal",
+          "weight": "400",
+          "sha256": "e1896b13b2b1bb112fac2f9571bd6c40e118746e77a4511edbf43fbb41bf3e1e"
+        }
+      ]
+    }
+  }
+}

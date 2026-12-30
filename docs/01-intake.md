@@ -16,8 +16,6 @@ one conversation plus a machine check. Do it first.
 
 ### 1. Ask the owner, in one message
 
-`npm run ask -- <id> --name "Product"` makes the page for the answers and prints the questions. [The start](start.md) has the four steps that come before any film: ask, gather, explore, pick. This list is what hides behind each question.
-
 1. **The product.** What does it do, in one sentence? Who is it for? What changes in someone's day once they have it?
    Is there UI code or a demo account?
 2. **Claims.** Which numbers and promises may appear on screen? Nothing else is claimed.
@@ -28,26 +26,24 @@ one conversation plus a machine check. Do it first.
    What exactly do they love in each?
 5. **Delivery.** 16:9 only, or 9:16 and 1:1 as well? Ask now: dropping 9:16
    saved the first film about three hours, and asking earlier would have saved more. A vertical cut is composed on its own, never cropped from 16:9, and
-   roughly doubles the picture work. Length: 30 to 45 s works best. Deadline. Where it will be posted.
+   roughly doubles the picture work. Length: 30 to 45 s works best, and 10 to 20 s holds one request. The web address the film ends on. Deadline. Where it will be posted.
 6. **Budgets** per paid tool. Say what each step costs before you spend it.
-   **The direction:** [surreal, practical, motion or tech](directions.md)? They say which, and the look follows from what they pick.
-   **The look:** tech, colour or collage? Software, AI, developer tools and hardware start from [tech](tech.md): dark or white, one signal colour. [Collage](collage.md) is dark, strange and made of pictures. Do not make a serious product bright by habit.
-   **The sound:** acoustic, electronic or hype? And **a voice-over**: offer it once, here, with what this computer has to make one ([how to ask](07-sound.md#a-voice-over)). The default is none.
-7. **Hard rules.** No AI video, no generated people. Pictures from the internet may be used when [their licence allows it](06-photos.md#what-may-be-used): is there anything they do not want? Real brands allowed or not. Words they hate.
+   **Which film:** [a screen film or an act film](../.agents/skills/make-launch-film/SKILL.md#first-which-film). Say which one you would make and why, and show the two sheets of that kind. Never [a texture](pictures/level.md#art-or-flat-never-a-texture) for a look.
+7. **Hard rules.** No AI video. No faces, generated or from a photo site. Real brands allowed or not. Words they hate.
 8. **The machine.** Can you use it fully, and when? Are games or other GPU programs running? Is it on mains power?
-9. **3D.** Ask only when `npm run doctor` says rendered 3D is possible here. A flat film is a complete film, and the default. A render is worth it when it lets a real thing move in a way it otherwise
-   could not, for a few seconds: write the answer in `brief.md`. On any other computer, do not bring it up.
+9. **3D.** A flat film is a complete film, and the default. Rendered 3D is worth it when it lets a real thing move in a way it otherwise
+   could not, for a second or two: ask, and write the answer in `brief.md`.
 
 ### 2. Write the truth files
 
-`npm run ask` made `films/<id>/`. Fill it in (`npm run new` comes after the pick):
+Make the film's folder with `npm run new -- <id> --name "Product"`, then fill in `films/<id>/`:
 
 - `brief.md`: the answers, budgets, rules and every assumption you made. Its section **Claims allowed on screen** lists
   each claim word for word with its source. Nothing outside that list is ever shown. `films/hourfold/brief.md` is an example.
-- **Code on screen** in `brief.md`: "no" for almost every film. "One line" when the people watching write code: one real line, large. "Last card" for something people install: the single
-  line that gets it, whole, so that it works when it is copied.
+- **Code on screen** in `brief.md`: "no" for almost every film, also for people who write code: show what it does. The one exception is the last card of something people install: the single
+  line that gets it, whole, so that it works when it is copied. Write "last card" for that.
 - `banned.txt` (optional): words that must never appear on screen. `npm run check` reads it.
-- `kit/`, [the brand kit](brand.md): logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.
+- `brand/`, when there is anything to put in it: logo SVG, wordmark, mascot files, palette, fonts (woff2 plus licence), paths to UI components.
 - `credits.md` writes itself: `npm run photos -- credits <id>` lists the photographs and fonts. Add scans, logos and music by hand under
   **Everything else**. (The `CREDITS.md` at the top of the repository is for what the kit itself ships.)
 
@@ -62,12 +58,11 @@ It lists what is missing and what each missing thing costs you. Fix or swap ever
 | Needed | For | Without it |
 | --- | --- | --- |
 | Node 22.18 or newer, ffmpeg and ffprobe, installed dependencies, a browser Remotion can start | everything | stop |
-| Blender 4.2 or newer (free) | a rendered accent | nothing: a film is motion design first |
+| Blender 4.2 or newer (free) | rendered worlds and objects | photographs, cut-outs in layers and flat motion graphics |
 | `uv` | sound and photo tools | those steps cannot run |
 | `GEMINI_API_KEY` (free works) or `OPENAI_API_KEY` | study, watch, review | the `app` engine: attach clips by hand in ChatGPT, Codex or the Gemini app |
 | `ELEVENLABS_API_KEY` (paid plan for commercial use) | music, foley | the bundled CC0 sampler (`07-sound.md`) |
-| `UNSPLASH_ACCESS_KEY` (free) | photographs from Unsplash | museum art, NASA, Wikimedia Commons and Openverse, which need no key |
-| `PEXELS_API_KEY`, `PIXABAY_API_KEY` (free) | more footage | the Internet Archive and NASA, which need no key ([all of them](assets.md)) |
+| `UNSPLASH_ACCESS_KEY` (free) | photo search | download photos by hand |
 
 There is no other image, video or film service in this pipeline. Keys come from environment variables. `doctor` prints
 only "set" or "not set", and you must do the same: never print, paste or commit any part of a key.
@@ -92,15 +87,14 @@ Prove each paid service works. Make one tiny real call, and read the account bal
 
 ### 5. If the owner is away
 
-When they told you to go on without them, quote that in `brief.md`, [still draw three directions](start.md#when-they-told-you-to-run-without-them), and send them with the film. Without such words, wait for the answers. Small things nobody asked about get defaults, write each one into `brief.md` as an assumption, and carry on: 16:9 only, about 36 s, no AI video, no real
+Take defaults, write each one into `brief.md` as an assumption, and carry on: 16:9 only, about 36 s, no AI video, no real
 brands, phone-size deliverables. Default budget: up to 15,000 ElevenLabs credits and $0 for everything else. A missing
 key is no reason to guess. Build everything else and leave that step for the owner.
 
-- **A running product or site:** `npm run capture -- look <url> --film <id>` brings in its colours, fonts and logo, and `play` records real interactions. Viewers complain
-  most when the product is missing or unclear, so this comes before any drawing.
-- **No product to open:** design the two to four key screens as Remotion stills in `films/<id>/kit/` before round 1 (about an
-  hour). The owner signs them off, or they go into `brief.md` as an assumption. They hold one real case with real names and
-  numbers, and they look like this product, not like an app template ([software in motion](software.md)).
+- **A running product or site:** `npm run capture -- look <url> --film <id>` brings in its colours, fonts and logo, to draw its screens from. No capture goes on
+  screen: [the part that acts is rebuilt in code](ui.md). Viewers complain most when the product is missing or unclear, so this comes before any other drawing.
+- **No product to open:** design the two to four key screens as components in `films/<id>/ui/` before round 1 (about an
+  hour). The owner signs them off, or they go into `brief.md` as an assumption.
 - **No final logo or wordmark:** set a provisional typeset wordmark, mark it open in `brief.md`, and ask for a
   reference before anyone draws one ([lessons](lessons.md#direction)).
 

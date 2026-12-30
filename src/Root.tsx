@@ -3,7 +3,7 @@ import {Composition, Folder, Freeze, Still, continueRender, delayRender, useCurr
 import {FPS} from './engine/grid';
 import {RateContext} from './engine/assets';
 import type {FilmModule} from './engine/film';
-import type {Board, Sketch} from './engine/sketch';
+import type {Sketch} from './engine/sketch';
 import {SketchFrame} from './engine/sketch';
 import {WORDS_TAG, readWords} from './engine/words';
 
@@ -30,20 +30,20 @@ const sketchSets = foundSketches.keys().map((k) => {
   };
 });
 
-// Every films/<name>/explore/boards/index.ts becomes one composition per board of the brand exploration: <name>-board-A-key.
-const foundBoards = require.context('../films', true, /^\.\/[^/]+\/explore\/boards\/index\.ts$/);
-
 /** The film at 60 fps, natively (no frame blending, no interpolation): frame k shows the 30 fps time k / 2, so every cut
  * lands on an even frame. Freeze hands the half-frame time to the whole film (springs and ramps take it as it is,
  * stepped things read grid(f)); RateContext switches the Blender shots to their 4K60 renders. The layout stays
  * 1920 x 1080: render at scale 2 for 3840 x 2160. */
+/** Words that stand exactly level are drawn on whole pixels: when they move slowly, or settle, they go a pixel, wait and go again. The whole film leans by a
+ * 25th of a degree, which nobody sees (a pixel over the width of the frame), and every letter goes where it belongs. */
+const LEAN: React.CSSProperties = {position: 'absolute', width: 1920, height: 1080, rotate: '0.04deg', scale: '1.002', textRendering: 'geometricPrecision'};
 const at60 = (Film: React.FC): React.FC => {
   const Film60: React.FC = () => {
     const f = useCurrentFrame();
     return (
       <RateContext.Provider value={2}>
         <Freeze frame={f / 2}>
-          <Film />
+          <div style={LEAN}><Film /></div>
         </Freeze>
       </RateContext.Provider>
     );
@@ -52,7 +52,7 @@ const at60 = (Film: React.FC): React.FC => {
 };
 /** The film with its words taken out (`npm run stills -- <film> --no-words`): what is left must still say what the film
  * is about. Everything drawn as a picture stays, so lettering that is part of a rendered object stays too. */
-const WORDLESS = '*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}text{fill:transparent!important;stroke:transparent!important}[data-word]{visibility:hidden!important}';
+const WORDLESS = '*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important}text{fill:transparent!important;stroke:transparent!important}';
 /** Says where every word is, and what cuts it off or covers it, through the console (`npm run check -- <film> --picture`). */
 const Words: React.FC = () => {
   const f = useCurrentFrame();
@@ -74,14 +74,13 @@ const withWords = (Film: React.FC): React.FC<FilmProps> => {
   const Worded: React.FC<FilmProps> = ({wordless, words}) => (
     <>
       {wordless && <style>{WORDLESS}</style>}
-      <Film />
+      <div style={LEAN}><Film /></div>
       {words && <Words />}
     </>
   );
   return Worded;
 };
 const worded = new Map(films.map((m) => [m.id, withWords(m.Film)]));
-const boardSets = foundBoards.keys().map((k) => ({film: k.split('/')[1], boards: (foundBoards(k).default as Board[]).map((b) => ({...b, component: withWords(b.component)}))}));
 const sixty = new Map(films.map((m) => [m.id, at60(m.Film)]));
 
 export const Root: React.FC = () => (
@@ -113,13 +112,6 @@ export const Root: React.FC = () => (
             component={s.component}
             defaultProps={{label: '', struck: ''}}
           />
-        ))}
-      </Folder>
-    ))}
-    {boardSets.map((set) => (
-      <Folder key={`board-${set.film}`} name={`${set.film}-explore`}>
-        {set.boards.map((b) => (
-          <Composition key={b.id} id={safeId(`${set.film}-board-${b.id}`)} component={b.component} defaultProps={{wordless: false}} durationInFrames={b.frames ?? 1} fps={FPS} width={1920} height={1080} />
         ))}
       </Folder>
     ))}

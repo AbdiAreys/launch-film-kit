@@ -1,0 +1,213 @@
+{
+  "film": "moons",
+  "note": "Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.",
+  "photos": {
+    "corona": {
+      "file": "corona.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1923,
+      "photographer": "Howard Russell Butler",
+      "title": "Solar Eclipse, Lompoc 1923",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Howard_Russell_Butler_-_Solar_Eclipse,_Lompoc_1923_-_PP351_-_Princeton_University_Art_Museum.jpg"
+    },
+    "diamond": {
+      "file": "diamond.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1923,
+      "photographer": "Howard Russell Butler",
+      "title": "Solar Eclipse, Lompoc 1923",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Howard_Russell_Butler_-_Solar_Eclipse,_Lompoc_1923_-_PP351_-_Princeton_University_Art_Museum.jpg"
+    },
+    "eclipse": {
+      "file": "eclipse.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1923,
+      "photographer": "Howard Russell Butler",
+      "title": "Solar Eclipse, Lompoc 1923",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Howard_Russell_Butler_-_Solar_Eclipse,_Lompoc_1923_-_PP351_-_Princeton_University_Art_Museum.jpg"
+    },
+    "heart": {
+      "file": "heart.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1400,
+      "photographer": "Baude Cordier",
+      "title": "Belle, bonne, sage, Chantilly Codex",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Baude_cordier_-_chantilly.jpg"
+    },
+    "moon": {
+      "file": "moon.jpg",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "year": 1679,
+      "photographer": "Jean-Dominique Cassini",
+      "title": "Carte de la Lune",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Carte_de_la_Lune,_par_Jean-Dominique_Cassini.jpg"
+    },
+    "night-dusk": {
+      "file": "night-dusk.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1866,
+      "photographer": "Charles François Daubigny",
+      "title": "Sunset on the River Oise",
+      "photo_url": "https://clevelandart.org/art/1964.289"
+    },
+    "night-fireworks": {
+      "file": "night-fireworks.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1760,
+      "photographer": "Unknown painter, Lucknow, Northern India",
+      "title": "Royal Women Celebrating Diwali",
+      "photo_url": "https://clevelandart.org/art/1971.82"
+    },
+    "night-flowers": {
+      "file": "night-flowers.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1916,
+      "photographer": "Odilon Redon",
+      "title": "Vase of Flowers",
+      "photo_url": "https://clevelandart.org/art/1958.46"
+    },
+    "night-hiroshige": {
+      "file": "night-hiroshige.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1857,
+      "photographer": "Utagawa Hiroshige",
+      "title": "The Moon-Viewing Promontory",
+      "photo_url": "https://clevelandart.org/art/1985.320"
+    },
+    "night-hokusai": {
+      "file": "night-hokusai.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1836,
+      "photographer": "Katsushika Hokusai",
+      "title": "Poem by Emperor Sanjo",
+      "photo_url": "https://clevelandart.org/art/1985.326"
+    },
+    "night-lovers": {
+      "file": "night-lovers.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1790,
+      "photographer": "Unknown painter, Pahari kingdoms, Northern India",
+      "title": "Royal lovers watching rain clouds: The month of Bhadon, from a Barahmasa",
+      "photo_url": "https://clevelandart.org/art/1973.104"
+    },
+    "night-orpheus": {
+      "file": "night-orpheus.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1910,
+      "photographer": "Odilon Redon",
+      "title": "Orpheus",
+      "photo_url": "https://clevelandart.org/art/1926.25"
+    },
+    "night-seta": {
+      "file": "night-seta.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1857,
+      "photographer": "Utagawa Hiroshige",
+      "title": "Evening Glow at Seta, from the series Eight Views of Ōmi",
+      "photo_url": "https://clevelandart.org/art/1985.316"
+    },
+    "night-twilight": {
+      "file": "night-twilight.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1860,
+      "photographer": "Frederic Edwin Church",
+      "title": "Twilight in the Wilderness",
+      "photo_url": "https://clevelandart.org/art/1965.233"
+    },
+    "score": {
+      "file": "score.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1400,
+      "photographer": "Baude Cordier",
+      "title": "Tout par compas, Chantilly Codex",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Baude_cordier_-_chantilly.jpg"
+    },
+    "sky-camellia": {
+      "file": "sky-camellia.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1843,
+      "photographer": "Abbé Laurent Berlèse",
+      "title": "Camellia Fimbriata alba, Iconographie du genre camellia, No. 194",
+      "photo_url": "https://clevelandart.org/art/1955.457"
+    },
+    "sky-cellarius": {
+      "file": "sky-cellarius.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1660,
+      "photographer": "Andreas Cellarius",
+      "title": "Scenographia systematis Copernicani, Harmonia Macrocosmica",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_Macrocosmica_-_Scenographia_Systematis_Copernicani.jpg"
+    },
+    "sky-lotus": {
+      "file": "sky-lotus.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1368,
+      "photographer": "Unknown carver, China, Yuan dynasty",
+      "title": "Lotus Dish",
+      "photo_url": "https://clevelandart.org/art/1918.933"
+    },
+    "sky-peony": {
+      "file": "sky-peony.jpg",
+      "source": "Cleveland Museum of Art",
+      "license": "CC0",
+      "year": 1400,
+      "photographer": "Unknown carver, China",
+      "title": "Plate with Peony Decoration",
+      "photo_url": "https://clevelandart.org/art/1977.6"
+    },
+    "waltz": {
+      "file": "waltz.jpg",
+      "source": "Wikimedia Commons",
+      "license": "Public domain",
+      "year": 1893,
+      "photographer": "Eadweard Muybridge",
+      "title": "The Zoopraxiscope, A Couple Waltzing (Library of Congress). The pen strokes of one face are painted over",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Phenakistoscope_3g07690u.jpg"
+    },
+    "wheel-dragon": {
+      "file": "wheel-dragon.jpg",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "year": 1540,
+      "photographer": "Peter Apian",
+      "title": "Astronomicum Caesareum",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Astronomicum_Caesareum_MET_DT5529.jpg"
+    },
+    "wheel-sun": {
+      "file": "wheel-sun.jpg",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "year": 1540,
+      "photographer": "Peter Apian",
+      "title": "Astronomicum Caesareum. What its painter coloured blue is printed in rose",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Astronomicum_Caesareum_MET_DT5530.jpg"
+    },
+    "wheel-venus": {
+      "file": "wheel-venus.jpg",
+      "source": "Wikimedia Commons",
+      "license": "CC0",
+      "year": 1540,
+      "photographer": "Peter Apian",
+      "title": "Astronomicum Caesareum",
+      "photo_url": "https://commons.wikimedia.org/wiki/File:Astronomicum_Caesareum_MET_DT5528.jpg"
+    }
+  }
+}

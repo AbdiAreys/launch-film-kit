@@ -9,9 +9,6 @@ The master is not an upscale and not a frame blend. Every frame is rendered at 3
 Text stays razor sharp. On the first film this took about 4 hours of GPU time for Blender and about 1 hour of CPU time
 for Remotion, mostly unattended, plus a second master after a font problem.
 
-**On a small computer** (under 8 threads or 12 GB of memory), deliver `npm run render -- <id> --light`: 720p, 30 fps, with sound, drawn two frames at a time with a quarter of the blur samples. It is the same film, and it is
-enough for a phone or a feed. A 4K master of it can be made later, on [Google Colab](#on-google-colab) or another machine.
-
 ## What you need before starting
 
 - The owner has accepted the picture (`08-review-loop.md`). Starting earlier means re-rendering hours of work: picture
@@ -19,8 +16,6 @@ enough for a phone or a feed. A 4K master of it can be made later, on [Google Co
 - The mix is final in `public/<id>/audio/` and `npm run check -- <id>` is clean.
 - The machine is prepared: power mode, process priority, GPU and free disk, as in
   [01-intake](01-intake.md#4-prepare-the-machine-now-not-at-2-am).
-
-`npm run master` stops while a frame of the film [has not been looked at](08-review-loop.md#every-single-frame).
 
 ## Steps
 
@@ -53,6 +48,9 @@ nothing else on the GPU.
 npm run master -- <id>                  # 3840x2160, 60 fps
 npm run master -- <id> --resume         # after a crash, a sleep or a power cut
 ```
+
+`master` takes only a film that is [ready to show](standard.md#when-it-is-good-enough-to-show), as it was reviewed: after a change to the picture or the mix it asks for a new round. When the owner has seen this very cut and wants it as it is, `--owner "their words"`
+keeps what they said and goes on. Never write that for them.
 
 Before it starts, `master` times a few frames and prints an honest estimate. It says if any hi-res 3D is missing. Then
 it:
@@ -104,7 +102,7 @@ The first film's master was about 99 MB. All of them land in `out/<id>/`. For a 
 
 When your own machine is busy, or has no graphics card, a Colab GPU renders the same film. An L4 machine (12 processors,
 Colab Pro) drew 1080p at about 18 frames a second, close to a desktop RTX 5070, and its frames matched the desktop's.
-Motion blur (`Shutter`) draws each fast frame 32 times, so a film with much of it renders several times slower.
+Motion blur (`Shutter`) draws each fast frame 24 times, so a film with much of it renders several times slower.
 
 1. **Pack, here.** `bash tools/colab/pack.sh <film> [film...]` puts the film and the kit in one file, `out/colab/kit.tgz`, without
    `node_modules` and `out`. On Windows run it in Git Bash. Finish the mix first: the sound samples stay behind. The pack holds your

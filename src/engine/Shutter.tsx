@@ -1,41 +1,31 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, useCurrentFrame} from 'remotion';
 
-// set by `npm run render -- <film> --light` (tools/cli/remotion.mjs)
-declare const LAUNCH_LIGHT: boolean | undefined;
-const LIGHT = typeof LAUNCH_LIGHT !== 'undefined' && LAUNCH_LIGHT;
-
-const Average: React.FC<{at: readonly number[]; children: React.ReactNode}> = ({at, children}) => {
-  if (at.length === 1) return <Freeze frame={at[0]}>{children}</Freeze>;
-  const half = at.length / 2;
-  // Halves of halves. Laying 24 thin layers over each other rounds each one to a whole step of 255, and a flat pale ground
-  // came out four steps darker than the frame before. Two halves add up to exactly what they were.
-  return (
-    <>
-      <Average at={at.slice(0, half)}>{children}</Average>
-      <AbsoluteFill style={{opacity: 0.5}}>
-        <Average at={at.slice(half)}>{children}</Average>
-      </AbsoluteFill>
-    </>
-  );
-};
-
 /** Motion blur for a flat scene, as a camera's open shutter makes it: the frame is the average of `samples` moments inside
  * it. The shutter opens on the frame and closes `open` of a frame later, before the next one starts, so a cut or a typed
  * letter cannot smear. Give `when` the stretches that move fast ([first, last], both included): every other frame is drawn
- * once and costs nothing. The scene must read its time from useCurrentFrame inside `children`: a value worked out above
- * the shutter is the same in every sample, and nothing blurs. It must draw on an opaque ground. `samples` is rounded up to a power of two;
- * a light render takes a quarter of them.
+ * once and costs nothing. The scene must read its time from useCurrentFrame, and draw on an opaque ground.
  *
  *   <Shutter when={[[36, 50], [84, 104]]}><Scene /></Shutter>
  */
-export const Shutter: React.FC<{when: readonly (readonly [number, number])[]; samples?: number; open?: number; children: React.ReactNode}> = ({when, samples = 32, open = 0.5, children}) => {
+export const Shutter: React.FC<{when: readonly (readonly [number, number])[]; samples?: number; open?: number; children: React.ReactNode}> = ({when, samples = 24, open = 0.5, children}) => {
   const f = useCurrentFrame();
   if (!when.some(([a, b]) => f >= a && f <= b)) return <>{children}</>;
-  const n = 2 ** Math.ceil(Math.log2(Math.max(2, LIGHT ? samples / 4 : samples)));
+  return <AbsoluteFill><Mean from={0} count={samples} at={(i) => f + (open * (i + 0.5)) / samples}>{children}</Mean></AbsoluteFill>;
+};
+
+/** The average of `count` moments, half against half and each half the same way. One layer on another, 24 deep, rounds a flat colour a little darker each time,
+ *  and where a moving thing's box ends that shows as an edge. In halves it is five roundings, not 24.
+ *  `data-echo` says which copies are only blur: words.ts reads the first one and leaves out the rest. */
+const Mean: React.FC<{from: number; count: number; at: (i: number) => number; children: React.ReactNode}> = ({from, count, at, children}) => {
+  if (count === 1) return <Freeze frame={at(from)}>{children}</Freeze>;
+  const under = Math.ceil(count / 2);
   return (
-    <AbsoluteFill>
-      <Average at={Array.from({length: n}, (_, i) => f + (open * (i + 0.5)) / n)}>{children}</Average>
-    </AbsoluteFill>
+    <>
+      <Mean from={from} count={under} at={at}>{children}</Mean>
+      <AbsoluteFill data-echo style={{opacity: (count - under) / count}}>
+        <Mean from={from + under} count={count - under} at={at}>{children}</Mean>
+      </AbsoluteFill>
+    </>
   );
 };

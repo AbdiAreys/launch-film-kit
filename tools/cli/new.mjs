@@ -1,227 +1,132 @@
-// npm run new -- <id> [--shape tour|screen|words|things] [--name "Product"] [--bpm 120] [--bars 16]: makes films/<id> from templates/film.
-// Without a shape the film starts as the boards somebody approved (films/<id>/slate). With one, the copy is a whole film that already moves the way a finished one does, made of the acts in src/engine/acts. Everything the
-// product has to bring is in one file, product.tsx, and npm run check fails while any of the made-up content is left in it.
+// npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 14] [--act | --picture]: copies templates/film (the product's screen), templates/act (one thing that acts it out) or templates/picture (made of pictures) to films/<id> and
+// fills in the name, the tempo and the length. The copy is a bare film that renders at once; everything in it is meant to be replaced.
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {ROOT, cli, die, readJson, rel} from './lib.mjs';
-import {needStart, startOf} from '../start/start.mjs';
-import {slateOf} from '../start/boards.mjs';
+import {looked} from './looked.mjs';
+import {asLines, briefs, draw} from './spark.mjs';
 
 const TEXT = /\.(ts|tsx|md|json|txt)$/;
 
-/** The four arrangements. `least` is the order of the shots and the fewest bars each can work in; bars beyond those go to `grow`,
- * one after the other, round and round. `chords` are the score's, bar by bar in each shot; `hole` is the event the score falls
- * silent before, as a shot and a beat in it (a function of the bars the shot has): it must be where the picture changes most. */
-export const SHAPES = {
-  slate: {
-    for: 'the boards that were approved, playing in time',
-    bpm: 120,
-    bars: 13,
-    least: {move: 2, use: 5, key: 2, close: 3},
-    grow: ['key', 'use', 'move', 'use', 'use', 'key', 'close', 'use', 'move', 'use'],
-    chords: {move: ['Em9', 'Cmaj', 'Em9'], use: ['C', 'G', 'Am', 'D'], key: ['Em9'], close: ['G']},
-    hole: ['use', (n) => n * 4 - 6],
-  },
-  tour: {
-    for: 'an app or a site, shown working in a real place',
-    bpm: 120,
-    bars: 14,
-    least: {place: 2, find: 2, inside: 1, page: 2, nights: 2, morning: 1, close: 2},
-    grow: ['morning', 'find', 'inside', 'page', 'nights', 'close', 'place', 'find', 'page', 'nights'],
-    chords: {place: ['Em9', 'Cmaj'], find: ['Em9', 'Cmaj', 'Am', 'D'], inside: ['Cmaj', 'G'], page: ['Em9', 'Cmaj', 'Am', 'D'], nights: ['Am', 'Cmaj', 'Em9', 'D'], morning: ['G', 'C'], close: ['D', 'G', 'G']},
-    hole: ['nights', (n) => n * 4 - 2],
-  },
-  screen: {
-    for: 'software with a screen',
-    bpm: 120,
-    bars: 14,
-    least: {press: 2, dive: 3, taut: 1, swap: 2, pile: 1, wall: 1, close: 2},
-    grow: ['pile', 'wall', 'swap', 'dive', 'taut', 'close', 'dive', 'pile', 'press', 'swap'],
-    chords: {press: ['Em9', 'Cmaj'], dive: ['Em', 'C', 'G', 'D'], taut: ['Em9'], swap: ['C', 'G', 'Am', 'D'], pile: ['Em', 'D'], wall: ['C', 'D'], close: ['G']},
-    hole: ['dive', (n) => Math.max(6, n * 4 - 6)],
-  },
-  words: {
-    for: 'an API, a model or a service with no screen',
-    bpm: 150,
-    bars: 18,
-    least: {pile: 3, opens: 1, swap: 2, press: 2, taut: 1, wall: 1, close: 2},
-    grow: ['wall', 'pile', 'press', 'swap', 'swap', 'close', 'taut', 'pile', 'close', 'opens'],
-    chords: {pile: ['Em9', 'Em9', 'Cmaj', 'D'], opens: ['G'], swap: ['C', 'G', 'Am', 'D'], press: ['Em', 'C', 'D'], taut: ['Em9'], wall: ['C', 'D'], close: ['G']},
-    hole: ['press', () => 2],
-  },
-  things: {
-    for: 'something people hold, eat, wear or go to',
-    bpm: 120,
-    bars: 13,
-    least: {swap: 2, pile: 2, opens: 1, dive: 3, taut: 1, wall: 1, close: 2},
-    grow: ['wall', 'dive', 'close', 'taut', 'pile', 'swap', 'opens', 'close', 'dive', 'wall'],
-    chords: {swap: ['G', 'C', 'Em', 'D'], pile: ['Em', 'D'], opens: ['G'], dive: ['C', 'G', 'Am', 'D'], taut: ['G'], wall: ['C', 'D'], close: ['G']},
-    hole: ['dive', (n) => n * 2],
-  },
-};
-
-const SHORTEST = 24;
-const LONGEST = 36;
-const secondsOf = (bpm, bars) => (bars * 240) / bpm;
-/** The bars that keep a film between 24 and 36 seconds at this tempo. */
-export const barsFor = (bpm) => [Math.ceil((SHORTEST * bpm) / 240), Math.floor((LONGEST * bpm) / 240)];
-
-/** The bars of every shot, in order, for a film of `bars`. */
-export const layout = (shape, bars) => {
-  const {least, grow} = SHAPES[shape];
-  const n = {...least};
-  const spare = bars - Object.values(least).reduce((a, b) => a + b, 0);
-  for (let i = 0; i < spare; i++) n[grow[i % grow.length]]++;
-  return n;
+/** The default music in the plan's own format (docs/craft-sound.md, "Which music"): a groove, a bare break past the middle, the heaviest part last. */
+export const musicPlan = ({title, bpm, bars}) => {
+  const least = Math.max(2, Math.ceil(3 / (240 / bpm)));                       // a section is 3 seconds or more
+  const at = (from, to) => (from === to ? `${from}` : `${from}-${to}`);
+  const drums = ['thick four-on-the-floor kick', 'steady sixteenth-note analogue bass pulse', 'metallic percussion'];
+  const voice = "whispered woman's voice smeared through vocoder, delay and long reverb, words barely understandable, a texture inside the rhythm";
+  const groove = {name: 'Groove', text: 'full groove from the first beat, thick kick, sixteenth-note bass pulse, metallic percussion loop, the voice low inside the rhythm', styles: [...drums, voice], voice: ['keep it running', 'keep it running']};
+  const breakdown = {name: 'Breakdown', text: 'no kick and no bass, only the low drone and the voice, one empty beat at the end', styles: [voice], avoid: ['drums', 'bass'], voice: ['nobody noticed']};
+  const last = {name: 'Last', text: 'everything back at once with one huge hit on the first beat, the heaviest part of the track, a hard stop at the end', styles: drums};
+  const start = Math.min(Math.round(bars * 0.62), bars - 2 * least) + 1;
+  const sections = bars < least * 4 ? [{...groove, bars: at(1, bars)}]
+    : [{...groove, bars: at(1, start - 1)}, {...breakdown, bars: at(start, start + least - 1)}, {...last, bars: at(start + least, bars)}];
+  return {
+    about: `Music for ${title}, in the kit's default sound. Ask the owner first, then put two or three words of the film's own in "voice" and move the sections to the film's bars.`,
+    model: 'music_v2_5',
+    styles: [`${bpm} BPM, 4/4`, 'heavy mechanical techno', 'minor key', 'low distorted synth drone', 'dark, confident, hypnotic',
+      'clean expensive club production'],
+    avoid: ['melody', 'sung chorus', 'piano', 'marimba', 'plucked strings', 'bells', 'uplifting chords', 'hand claps'],
+    sections,
+  };
 };
 
 /** The words that fill the template's __TOKENS__. Throws an Error with a plain sentence when the choice cannot work. */
-export const tokens = ({id, name, shape, bpm, bars, move = 90}) => {
+export const tokens = ({id, name, bpm, bars}) => {
   if (!/^[a-z][a-z0-9-]{0,30}$/.test(id ?? '')) throw new Error(`"${id ?? ''}" is not a usable film name. Use lower-case letters, digits and dashes, starting with a letter (for example: northwind).`);
-  const list = Object.entries(SHAPES).map(([k, s]) => `${k} (${s.for})`).join(', ');
-  if (!shape) throw new Error(`Say what the product is with --shape: ${list}.`);
-  if (!Object.hasOwn(SHAPES, shape)) throw new Error(`There is no shape "${shape}". Choose one: ${list}.`);
-  const s = SHAPES[shape];
-  bpm ??= s.bpm;
+  if (!Number.isFinite(bpm) || bpm < 60 || bpm > 180) throw new Error(`${bpm} BPM is not a tempo this kit can use. Pick 90, 100, 112.5, 120 or 150: the beat must be a whole number of frames at 30 fps.`);
   const beat = (30 * 60) / bpm;
-  if (!Number.isFinite(bpm) || bpm < 120 || bpm > 150 || !Number.isInteger(beat)) throw new Error(`${bpm} BPM will not work here. Use 120 or 150: a film like this moves at 120 to 150, and the beat must be a whole number of frames at 30 fps.`);
-  bars ??= Math.round((s.bars * bpm) / s.bpm);
-  const [few, many] = barsFor(bpm);
-  if (!Number.isInteger(bars) || bars < few || bars > many) throw new Error(`${bars} bars will not work: at ${bpm} BPM ${Number.isFinite(bars) ? `they last ${secondsOf(bpm, bars).toFixed(1)} s` : 'that is no length'}, and this film is ${SHORTEST} to ${LONGEST} s long. Use ${few} to ${many} bars.`);
+  if (!Number.isInteger(beat)) throw new Error(`${bpm} BPM gives a beat of ${beat.toFixed(2)} frames at 30 fps. Pick one with a whole beat: 90, 100, 112.5, 120 or 150.`);
+  if (!Number.isInteger(bars) || bars < 5 || bars > 200) throw new Error(`${bars} bars will not work: the starter film needs a whole number from 5 to 200 (5 bars at 120 BPM is 10 seconds, the length of a proof).`);
+  const bar = beat * 4;
   const title = name || id[0].toUpperCase() + id.slice(1);
-  const n = layout(shape, bars);
-  const places = {};
-  const chords = {};
-  let from = 1;
-  for (const [shot, long] of Object.entries(n)) {
-    const S = shot.toUpperCase();
-    places[S] = String(from);
-    places[`N_${S}`] = String(long);
-    places[`L_${S}`] = String(from + long - 1);
-    places[`R_${S}`] = long > 1 ? `${from}-${from + long - 1}` : String(from);
-    for (let i = 0; i < long; i++) chords[from + i] = s.chords[shot][i % s.chords[shot].length];
-    from += long;
-  }
-  const [shot, beatOf] = s.hole;
-  const hole = (Number(places[shot.toUpperCase()]) - 1) * 4 + beatOf(n[shot]);
-  const place = (beats) => `${Math.floor(beats / 4) + 1}:${(beats % 4) + 1}`;
   return {
     ID: id,
     NAME: title,
     NAME_JSON: JSON.stringify(title),
-    CHORDS_JSON: JSON.stringify(chords),
+    ABOUT_JSON: JSON.stringify(`A starter score for ${title}: dark, in A minor, a kick on every beat, a rolling bass, a low drone and a loop of metal ticks, no melody. It is a stand-in, without the voice the default sound has. Ask the owner what they would play under the film before you write the real one (docs/craft-sound.md, "Which music"). docs/07-sound.md explains every field.`),
+    CHORDS_JSON: JSON.stringify(Object.fromEntries(Array.from({length: bars}, (_, i) => [i + 1, i === bars - 1 ? 'Am' : ['Am', 'Am', 'Am', 'F'][i % 4]]))),
+    PLAN_JSON: JSON.stringify(musicPlan({title, bpm, bars}), null, 1),
     BPM: String(bpm),
     BARS: String(bars),
-    SECONDS: secondsOf(bpm, bars).toFixed(1),
-    END: String(bars + 1),
-    MOVE_FRAMES: String(move),
-    HOLE: place(hole),
-    HOLE_AT: place(hole - 1),
-    ...places,
+    BARS_M1: String(bars - 1),
+    BARS_M2: String(bars - 2),
+    BEAT: String(beat),
+    BAR: String(bar),
+    FRAMES: String(bar * bars),
+    SECONDS: ((bar * bars) / 30).toFixed(1),
+    TITLE_END: String(bar * 2),
   };
 };
 
-export const fill = (text, t) => text.replace(/__([A-Z_0-9]+?)__/g, (m, k) => (k in t ? t[k] : m));
+export const fill = (text, t) => text.replace(/__([A-Z_0-9]+)__/g, (m, k) => (k in t ? t[k] : m));
 
-/** A line that hangs for one bar is not touched again, and the mix refuses a sound for an event that never comes. */
-const heard = (name, text, t) => (name === 'cues.json' && t.N_TAUT === '1' ? text.replace(/^.*"taut\.knock\.\*".*\r?\n/m, '') : text);
-
-/** Folders that are not copied as they are. `npm run direct -- <film> --init` brings the first; docs/05-blender.md makes the second; of the third, one;
- * `npm run ask` brought the last two before the film was there. */
-const APART = new Set(['direction', 'blender', 'shapes', 'explore', 'kit']);
-
-/** The place that the tour and the board "in place" start in: photographs with a free licence, each with its credit. What the film has already is kept. */
-export const starterPictures = (root, film, kit = ROOT) => {
-  const from = path.join(kit, 'assets', 'pictures', 'starter');
-  const to = path.join(root, 'public', film, 'photos');
-  fs.mkdirSync(to, {recursive: true});
-  const had = fs.existsSync(path.join(to, 'credits.json')) ? readJson(path.join(to, 'credits.json')) : null;
-  for (const f of fs.readdirSync(from)) if (!fs.existsSync(path.join(to, f))) fs.copyFileSync(path.join(from, f), path.join(to, f));
-  if (had) fs.writeFileSync(path.join(to, 'credits.json'), `${JSON.stringify({...had, photos: {...readJson(path.join(from, 'credits.json')).photos, ...had.photos}}, null, 2)}\n`);
-};
-
-/** Copies `templates/film` and one of its shapes from the kit into `<root>/films/<id>`. What the start of the film left there, the answered brief and
- * the fonts of the exploration, is kept. Returns the files written, relative to the film folder. */
-export const newFilm = ({root, kit = ROOT, ...choice}) => {
-  const start = choice.shape === 'slate' ? startOf(choice.id, root) : null;
-  if (start && !start.pick) throw new Error(`Nobody has picked a direction for "${choice.id}", so there is no slate to start from. Next: npm run explore -- ${choice.id}`);
-  const slate = start && slateOf(choice.id, start.pick.picked, root);
-  const t = tokens({...choice, ...(start?.pick.move ? {move: start.pick.move} : {})});
-  const from = path.join(kit, 'templates', 'film');
+/** Copies `templates/film`, or `templates/act` with `act`, or `templates/picture` with `picture`, from the kit into `<root>/films/<id>`. Returns the files written, relative to the film folder. */
+export const newFilm = ({root, kit = ROOT, rand = Math.random, picture = false, act = false, ...choice}) => {
+  const t = {...tokens(choice), LIMITS: asLines(draw(briefs(root), rand))};
+  const from = path.join(kit, 'templates', picture ? 'picture' : act ? 'act' : 'film');
   const to = path.join(root, 'films', t.ID);
-  if (!fs.existsSync(from)) throw new Error('templates/film is missing from this checkout.');
-  if (fs.existsSync(path.join(to, 'index.ts'))) throw new Error(`films/${t.ID} already exists. Pick another name, or delete that folder first.`);
+  if (!fs.existsSync(from)) throw new Error(`${rel(from)} is missing from this checkout.`);
+  if (fs.existsSync(to)) throw new Error(`films/${t.ID} already exists. Pick another name, or delete that folder first.`);
   const written = [];
-  const copy = (base, dir, skip) => {
-    for (const e of fs.readdirSync(path.join(base, dir), {withFileTypes: true})) {
-      if (skip?.has(e.name)) continue;
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(path.join(from, dir), {withFileTypes: true})) {
       const p = path.join(dir, e.name);
-      if (p === 'brief.md' && fs.existsSync(path.join(to, p))) continue;
       if (e.isDirectory()) {
-        copy(base, p);
-        continue;
+        fs.mkdirSync(path.join(to, p), {recursive: true});
+        walk(p);
+      } else {
+        fs.mkdirSync(path.dirname(path.join(to, p)), {recursive: true});
+        const src = path.join(from, p);
+        if (TEXT.test(e.name)) fs.writeFileSync(path.join(to, p), fill(fs.readFileSync(src, 'utf8'), t));
+        else fs.copyFileSync(src, path.join(to, p));
+        written.push(p.split(path.sep).join('/'));
       }
-      fs.mkdirSync(path.dirname(path.join(to, p)), {recursive: true});
-      if (TEXT.test(e.name)) fs.writeFileSync(path.join(to, p), heard(e.name, fill(fs.readFileSync(path.join(base, p), 'utf8'), t), t));
-      else fs.copyFileSync(path.join(base, p), path.join(to, p));
-      written.push(p.split(path.sep).join('/'));
     }
   };
-  const fontsFile = path.join(to, 'fonts.json');
-  const chosen = fs.existsSync(fontsFile) ? readJson(fontsFile).fonts : {};
   fs.mkdirSync(to, {recursive: true});
-  copy(from, '', APART);
-  copy(path.join(from, 'shapes', choice.shape), '');
-  // the approved boards, as the film's own code
-  for (const [name, text] of Object.entries(slate ?? {})) {
-    fs.mkdirSync(path.join(to, 'slate'), {recursive: true});
-    fs.writeFileSync(path.join(to, 'slate', name), text);
-    written.push(`slate/${name}`);
-  }
-  // the placeholder fonts come with the kit, so a new film renders with no network
+  walk('');
+  // the two placeholder fonts come with the kit, so a new film renders with no network
   const starter = path.join(kit, 'assets', 'fonts', 'starter');
   const fonts = path.join(root, 'public', t.ID, 'fonts');
   fs.mkdirSync(fonts, {recursive: true});
   for (const f of Object.values(readJson(path.join(to, 'fonts.json')).fonts)) {
     for (const name of [...f.files.map((x) => x.file), `${f.id}-LICENSE.txt`]) fs.copyFileSync(path.join(starter, name), path.join(fonts, name));
   }
-  // the fonts of the exploration stay, and one called `voice`, `worker` or `detail` takes the placeholder's place
-  if (Object.keys(chosen).length) fs.writeFileSync(fontsFile, `${JSON.stringify({fonts: {...readJson(fontsFile).fonts, ...chosen}}, null, 2)}\n`);
-  if (slate) return written.sort();
-  if (choice.shape === 'tour') {
-    starterPictures(root, t.ID, kit);
+  if (!picture) return written.sort();
+  // and so does the picture of that starter film's flash, with its credit
+  const pictures = path.join(kit, 'assets', 'photos', 'starter');
+  const photos = path.join(root, 'public', t.ID, 'photos');
+  fs.mkdirSync(photos, {recursive: true});
+  for (const f of fs.readdirSync(pictures)) {
+    if (f === 'credits.json') fs.writeFileSync(path.join(photos, f), `${JSON.stringify({film: t.ID, ...readJson(path.join(pictures, f))}, null, 2)}\n`);
+    else fs.copyFileSync(path.join(pictures, f), path.join(photos, f));
   }
-  // and so do the letters that stretch
-  fs.copyFileSync(path.join(starter, 'letters.json'), path.join(to, 'letters.json'));
-  fs.copyFileSync(path.join(starter, 'anybody-LICENSE.txt'), path.join(fonts, 'anybody-LICENSE.txt'));
-  written.push('letters.json');
   return written.sort();
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values: o, positionals} = cli(
     `
-npm run new -- <id> [--shape slate|tour|screen|words|things] [--name "Product"] [--bpm 120] [--bars 14]
+npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 14] [--act | --picture]
 
-Makes films/<id> from the direction somebody approved. The code of its boards is copied to films/<id>/slate, and the film plays them in time with
-a score and foley: the move, the product at work, the one picture, the name. Every shot takes its colours, letters and lines from the slate's LOOK.
-What is still to be made is marked PLACEHOLDER, and npm run check fails while a mark is left.
+Makes films/<id>: a brief to fill in, a timing on the beat grid, a starter score and a music plan, a placeholder font, and a film of plain blocks that become each other on one stage.
+Draw your own in it, step by step as in the skill make-launch-film. <id> is a lower-case folder name. 14 bars at 120 BPM are 28 seconds.
 
---shape   Left out, it is the slate. The others are whole films about a made-up product, to learn how one moves or to take acts from:
-${Object.entries(SHAPES).map(([k, s]) => `            ${k.padEnd(8)}${s.for}: ${Object.keys(s.least).join(', ')}`).join('\n')}
-It works only after the start: npm run ask, then npm run explore, then a direction somebody picked (docs/start.md).
+--act makes a film in which one real thing acts out what the product does (docs/act-film.md): ten seconds of two half discs that show how it is built.
 
---bpm     120 or 150. Left out, it is the shape's own.
---bars    the length: ${barsFor(120).join(' to ')} at 120 BPM (2 s each), ${barsFor(150).join(' to ')} at 150 BPM (1.6 s each). Left out, 26 to 29 s.
+--picture makes the third kind, a film that stands on pictures (docs/pictures/README.md): ten seconds in which a product's button is made many, somebody asks for
+something and it is done, with one old picture for half a second. Everything in it is replaced.
+
+--bpm must give a whole number of frames per beat at 30 fps (90, 100, 112.5, 120, 150). Fast films sit at 120 to 150.
 `,
-    {name: {type: 'string'}, shape: {type: 'string'}, bpm: {type: 'string'}, bars: {type: 'string'}},
+    {name: {type: 'string'}, bpm: {type: 'string', default: '120'}, bars: {type: 'string'}, act: {type: 'boolean', default: false}, picture: {type: 'boolean', default: false}},
   );
   if (!positionals[0]) die('Name the film: npm run new -- <id> --name "Product"');
-  needStart(positionals[0], {fresh: true});
   try {
-    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, shape: o.shape ?? 'slate', bpm: o.bpm && Number(o.bpm), bars: o.bars && Number(o.bars)});
-    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: finish ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}, then work through what is marked PLACEHOLDER. npm run demo -- ${positionals[0]} shows the film as it is.`);
+    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars ?? (o.picture || o.act ? 5 : 14)), picture: o.picture, act: o.act});
+    looked('new', positionals[0]);
+    console.log(`films/${positionals[0]}: ${files.length} files, ${(Number(o.bars ?? (o.picture || o.act ? 5 : 14)) * 240) / Number(o.bpm)} seconds long (--bars and --bpm change that).\nNext: ${o.picture ? 'docs/pictures/README.md' : o.act ? 'docs/act-film.md' : 'step 1 in .agents/skills/make-launch-film/SKILL.md'}, and fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}.`);
   } catch (e) {
     die(e.message);
   }

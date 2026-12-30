@@ -1,0 +1,42 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Host Grotesk is what a person says. Geist Mono is what the machine says.",
+      "family": "Host Grotesk",
+      "kind": "grotesk",
+      "id": "host-grotesk",
+      "package": "@fontsource-variable/host-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.015,
+      "descent": 0.315,
+      "files": [
+        {
+          "file": "host-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "300 800",
+          "sha256": "ce9c9db8a488852eb7e4a52f51fd8ce0c93ef61a8d3bfa054b509ec92958dcfe"
+        }
+      ]
+    },
+    "code": {
+      "why": "Host Grotesk is what a person says. Geist Mono is what the machine says.",
+      "family": "Geist Mono",
+      "kind": "mono",
+      "id": "geist-mono",
+      "package": "@fontsource-variable/geist-mono",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.005,
+      "descent": 0.295,
+      "files": [
+        {
+          "file": "geist-mono-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "100 900",
+          "sha256": "684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc"
+        }
+      ]
+    }
+  }
+}

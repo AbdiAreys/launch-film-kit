@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {bareCuts, declaredAt, declaredProblems, filmEvents, makeGrid, timingProblems} from '../src/engine/grid.ts';
+import {bareCuts, declaredAt, declaredProblems, filmEvents, flashAt, flashProblems, makeGrid, timingProblems} from '../src/engine/grid.ts';
 
 test('makeGrid: 100 BPM is a beat of 18 frames and a bar of 72', () => {
   const g = makeGrid(100, 21);
@@ -63,4 +63,21 @@ test('declared: no reason, no such frames or more than 15% of the film is a prob
   assert.match(declaredProblems(wide)[0], /16\.7% of the film; the most is 15%/);
   assert.equal(declaredAt(wide, 3), undefined);
   assert.equal(timingProblems(wide).length, 1, 'npm run check fails');
+});
+
+test('flashes: half a second, three seconds apart, an eighth of the film, and the measurements know about them', () => {
+  const film = (flashes, bars = 12) => ({...t({a: {from: 0, to: 72 * bars, events: {}}}, bars), flashes});
+  const one = {from: 100, to: 115, word: 'reach', photo: 'icarus'};
+  assert.deepEqual(flashProblems(film([one, {...one, from: 300, to: 318, photo: ['a', 'b', 'c']}])), []);
+  assert.deepEqual(timingProblems(film([one])), []);
+  assert.match(flashProblems(film([{...one, to: 140}]))[0], /40 frames long.*10 to 24/);
+  assert.match(flashProblems(film([{...one, to: 104}]))[0], /4 frames long/);
+  assert.match(flashProblems(film([one, {...one, from: 150, to: 165}]))[0], /1\.2 s after the one before it/);
+  assert.match(flashProblems(film([{...one, photo: ['a', 'b', 'c', 'd', 'e', 'f']}]))[0], /6 pictures in 15 frames/);
+  assert.match(flashProblems(film([{...one, word: ' '}]))[0], /needs the word/);
+  assert.match(flashProblems(film([0, 120, 240, 360, 480, 600].map((from) => ({...one, from, to: from + 24})))).at(-1), /17% of the film/);
+  assert.equal(flashAt(film([one]), 114)?.word, 'reach');
+  assert.equal(flashAt(film([one]), 115), undefined);
+  assert.equal(declaredAt(film([one]), 99, 101), 'a flash on "reach"', 'its opening is no fault');
+  assert.equal(declaredAt(film([one]), 40, 41), undefined);
 });

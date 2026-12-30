@@ -72,7 +72,7 @@ export async function main(argv, {say = console.log, env = process.env} = {}) {
 
 Has a video model watch and listen to a render the way npm run study does with a reference, and writes what it found
 to out/<film>/review/round-N.md. The standard is films/<film>/reference-analysis.md, which npm run study writes; without reference
-films it is docs/level.md.
+films it is docs/pictures/level.md.
 
   --video PATH       the render to review (default: the newest in out/<film>/)
   --round N          the round to write (default: the next one)
@@ -92,7 +92,7 @@ films it is docs/level.md.
   // a film with no reference films is held to the kit's own standard
   const own = readText(analysisFile);
   const analysis = own || ['level', 'craft-sound'].map((d) => readText(path.join(REPO, 'docs', `${d}.md`))).join('\n\n');
-  const standard = own ? `films/${filmName}/reference-analysis.md` : 'docs/level.md';
+  const standard = own ? `films/${filmName}/reference-analysis.md` : 'docs/pictures/level.md';
   const treatment = readText(treatmentFile, '(no brief.md for this film)');
   const video = flags.video ? path.resolve(flags.video) : renderFor(filmName);
   if (!video) throw new Error(`there is no render of ${filmName} in out/${filmName}/ yet. Run: npm run demo -- ${filmName}, or pass --video <file>`);

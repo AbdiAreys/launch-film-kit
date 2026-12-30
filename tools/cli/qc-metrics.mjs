@@ -90,6 +90,17 @@ export const wordFindings = (reads, near = 16) => {
   return [...out.values()].map((x) => ({level: 'warn', msg: `"${x.text}" ${x.fault} (frames ${x.from} to ${x.to}). Look at frame ${x.from + 10} at full size.`}));
 };
 
+/** How many words somebody has in front of them. `reads` as above. Half of Press has two words on screen or fewer and half of Moons four; a film that was called sloppy had nineteen. */
+export const crowdFindings = (reads, most = 10) => {
+  const counts = reads.map((r) => ({f: r.f, n: r.words.reduce((sum, w) => sum + w.text.split(/\s+/).filter(Boolean).length, 0)}));
+  if (!counts.length) return [];
+  const sorted = [...counts].sort((a, b) => a.n - b.n);
+  const half = sorted[Math.floor((sorted.length - 1) / 2)].n;
+  if (half <= most) return [];
+  const worst = sorted.at(-1);
+  return [{level: 'warn', msg: `For half of the film there are ${half} words or more on screen at once (${worst.n} at frame ${worst.f}). That is a page to read, not a picture. One sentence at a time, and let the picture do the rest (docs/pictures/explain.md).`}];
+};
+
 export const pictureFrames = ({events, shots, total}) => {
   const clamp = (n) => Math.max(0, Math.min(total - 1, n));
   const set = new Set();

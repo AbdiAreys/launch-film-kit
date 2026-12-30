@@ -6,32 +6,42 @@ description: Find the idea for a launch film before anything is built. List spec
 # Find the film
 
 A competent film with an ordinary idea is the most common way to fail, and no polish fixes it later. Your first answer is the
-average film, well described. So collect real things, ban the average, write many chains, and prove one in motion.
+average film, well described. An idea that does not show the product working is the second most common, and harder to notice, because it
+can be beautiful. So say [what the product does](../../../docs/pictures/explain.md) first, collect real things, ban the average, write many, and prove one in motion.
 
-**Where this fits.** Steps 1 to 3 feed the [three directions](../../../docs/start.md#3-explore) the person picks from: do them first, and give each direction its own things. Steps 4 to 7 come after the pick, inside the direction they chose. Nothing here replaces the pick.
+**Which idea you are looking for:**
+
+- A [screen film](../make-launch-film/SKILL.md#1-one-case-in-six-lines) needs one case with a name and a number, and one picture of the product's verb that can fill a frame from edge to edge. Take steps 1 to 3 here, then write ten pairs of a case and a picture.
+- An [act film](../../../docs/act-film.md#1-the-verb-and-eight-things) needs one real thing that does the verb with its own body. Take steps 1 to 3 here, then twenty things instead of eight.
+- A [film made of pictures](../../../docs/pictures/README.md) needs a chain. Take all six steps.
+
+The tests at the end are for all three.
+
+Start from **what somebody has at the end**, never from a device. "One sheet of paper that folds into everything" and "one dot that is always there" were both turned down here: clever, and about themselves. "I made a soda" and then the soda's
+own launch film was kept. A device may come later, when it carries that.
 
 1. **Collect.** Read what the owner gave you, in their words. Then list twenty facts with a source: what people really made,
    booked, sent or fixed with this product, the name taken literally, the mark turned and cropped, one true thing about the
    person watching. Facts, not feelings.
-2. **Turn them into things.** Six to ten that a child could name and that come from the product: a message, a key, a ticket, a finished page. Say what each looks like in the [brand kit](../../../docs/brand.md). "Automated incident response" is not
+2. **Turn them into things.** Six to ten that could be photographed and that a child could name. "Automated incident response" is not
    a thing. "The phone that did not ring at 3 am" is.
 3. **Ban the obvious.** Ask an agent that has seen none of this for the launch film it would make. Strike everything on its
    list, everything an earlier film in `films/` did, and anything a rival could use without changing a word.
-4. **Deal the cards:** put the things in `brief.md` and run `npm run cards -- <film>`. Every thing gets three moves, each with why it works and how it is made, and the deal brings two gaps nobody has tried
-   ([the cards](../../../docs/chains.md#the-cards)).
-5. **Write ten chains,** one line each, with [chains](../../../docs/chains.md) open. At least one uses a gap. If you can, let three agents write ten
-   each under different limits: only the product's own parts, only letters, only one line. No photographs and no 3D in any of them: add one later if the idea turns out to be one.
-6. **Pick three and write them out,** each with its [join plan](../../../docs/chains.md#the-join-plan). For each: what is moving on frame 1; the middle frame of every change; the picture
+4. **Write ten chains,** one line each, with [chains](../../../docs/pictures/chains.md) open. If you can, let three agents write ten
+   each under different limits: only photographs, only one object, only one colour changing. They get the facts and not your idea. What two of them find separately is strong. One more has only seen your last film, and says what a stranger misses in it.
+5. **Pick three and write them out.** For each: what is moving on frame 1; the middle frame of every change; the picture
    people would send to a friend; how the last shot answers the first; the tune's instruments in each world; and why it
    could fail, honestly.
-7. **Prove one in eight seconds,** with music, in final materials: the opening and the hardest change. Show it to somebody who was told nothing, with the words hidden.
+6. **Prove one in eight seconds,** with music, in final materials: the opening and the hardest change. Two if the owner
+   should choose. Show it to somebody who was told nothing, with the words hidden.
 
 ## Tests
 
+- **Shown:** tell only what is seen, no words. Does somebody ask, is it done, do they have it? A chain that is only about its own changes fails here.
 - **Nameless:** tell the chain without the product's name. Would anyone still know which product it is?
 - **Retold:** a stranger watches once and tells it back. The links they skip are the weak ones.
 - **Stopped:** pause on any frame. Is there a specific thing on it?
 - **About them, not about you:** nobody on screen talks about features, tools, models or how the film was made.
 
 For a film about a name, a mark or a mood, with no things at all, there is a longer route that digs up "X is also Y" devices and
-builds a contact sheet to pick from: `npm run direct -- <film>`, explained in [direct](../../../docs/direct.md).
+builds a contact sheet to pick from: `npm run direct -- <film>`, explained in [direct](../../../docs/pictures/direct.md).

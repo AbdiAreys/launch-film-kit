@@ -8,9 +8,11 @@
 // Reads films/<film>/sound/music-plan.json:
 // {
 //   "model": "music_v2_5",
-//   "styles": ["100 BPM, 4/4"],     said in every section            "avoid": ["singing", "lyrics"],   never, in any section
+//   "styles": ["100 BPM, 4/4"],     said in every section            "avoid": ["piano", "bells"],      never, in any section
 //   "sections": [
-//     {"name": "Intro", "bars": "1-2", "text": "what happens", "styles": ["warm pad"], "avoid": ["drums"], "adherence": "high"}
+//     {"name": "Intro", "bars": "1-2", "text": "what happens", "styles": ["warm pad"], "avoid": ["drums"], "adherence": "high"},
+//     {"name": "Break", "bars": "3-4", "text": "only the drone and the voice", "voice": ["still running"]}      words for a voice.
+//                                                        A section without "voice" is asked for as an instrumental
 //   ],
 //   "pick": 2                       the take the film uses, once you have chosen (conform.py reads it)
 // }
@@ -35,6 +37,8 @@ const plan = JSON.parse(readFileSync(file, 'utf8'));
 const model = a.model ?? plan.model ?? 'music_v2_5';
 const format = a.format ?? plan.format ?? 'mp3_48000_192';
 
+const LINE = 200;                                 // characters in one line, which is all the API takes
+
 /** The film's sections as milliseconds, with every rule of the API checked before any money is at stake. */
 const sections = () => {
   const bad = [];
@@ -48,6 +52,7 @@ const sections = () => {
     if (ms < 3000 || ms > 120000) bad.push(`"${s.name}" is ${ms / 1000} s: a section must be 3 to 120 s`);
     const styles = [...(plan.styles ?? []), ...(s.styles ?? [])];
     const avoid = [...(plan.avoid ?? []), ...(s.avoid ?? [])];
+    if (s.voice != null && !(Array.isArray(s.voice) && s.voice.length && s.voice.every((l) => typeof l === 'string' && l.trim() && l.length <= LINE))) bad.push(`"${s.name}": "voice" is a list of lines, each 1 to ${LINE} characters`);
     if (!styles.length || styles.length > 50 || avoid.length > 50) bad.push(`"${s.name}" needs 1 to 50 styles and at most 50 to avoid`);
     return {...s, ms, styles, avoid};
   });
@@ -58,7 +63,6 @@ const sections = () => {
 };
 
 /** A direction as lines of at most 200 characters, which is all the API takes, cut between words and each in its own braces. */
-const LINE = 200;
 const directions = (text) => {
   const lines = [''];
   for (const word of text.split(/\s+/)) {
@@ -75,9 +79,9 @@ const body = (seed) => {
     ? {
         positive_global_styles: plan.styles ?? [],
         negative_global_styles: plan.avoid ?? [],
-        sections: s.map((x) => ({section_name: x.name, positive_local_styles: [x.text, ...(x.styles.slice((plan.styles ?? []).length))], negative_local_styles: x.avoid.slice((plan.avoid ?? []).length), duration_ms: x.ms, lines: []})),
+        sections: s.map((x) => ({section_name: x.name, positive_local_styles: [x.text, ...(x.styles.slice((plan.styles ?? []).length))], negative_local_styles: x.avoid.slice((plan.avoid ?? []).length), duration_ms: x.ms, lines: x.voice ?? []})),
       }
-    : {chunks: s.map((x) => ({text: `[${x.name}]\n${directions(`instrumental, ${film.bpm} bpm, ${x.text}`)}`, duration_ms: x.ms, positive_styles: x.styles, negative_styles: x.avoid, ...(x.adherence ? {context_adherence: x.adherence} : {})}))};
+    : {chunks: s.map((x) => ({text: [`[${x.name}]`, directions(`${x.voice ? '' : 'instrumental, '}${film.bpm} bpm, ${x.text}`), ...(x.voice ?? [])].join('\n'), duration_ms: x.ms, positive_styles: x.styles, negative_styles: x.avoid, ...(x.adherence ? {context_adherence: x.adherence} : {})}))};
   return {model_id: model, composition_plan, ...(model === 'music_v1' ? {respect_sections_durations: true} : {}), ...(seed == null ? {} : {seed})};
 };
 

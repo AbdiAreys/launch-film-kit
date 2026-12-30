@@ -1,62 +1,36 @@
-# Photos: when a film has them
+# Photos: the material every film is made of
 
-**Use anything you are allowed to use, and let the product lead.** A picture is right when it is the product, what the product makes, or when it carries the idea. How many depends on [the look](level.md#in-numbers): a tech film may
-need none, a [collage](collage.md) is made of them. The test is the same for all: take it out, and the film should say less. Generic stock fails it: a desk, a skyline, hands on a keyboard, a server room.
+Anything real on screen is a real photograph, found online and credited: a sky, a circuit board, a desk at 2 am, a row of servers, a street at night. Nothing is simulated in code, and nothing is generated. Unsplash and local background removal cost nothing.
+Engravings, charts and old prints are found with `photos -- art`: [plates](pictures/plates.md).
 
-When something real is on screen, it is a real photograph, painting or print, found and credited, and never imitated in code. Searching and local background removal cost nothing.
+Hourfold is the proof. It is a scheduling app, which has nothing to look at, and the film is the sky at each of the 24 hours, cut from 22 photographs, graded until they made one day. That gathering took longer than any shot, and it is why the film works.
 
-[Hourfold](../films/hourfold/README.md) is the case for a film made of them: it schedules across time zones, so the film is the sky at each of the 24 hours, cut from 22 photographs, graded until they made one day. The skies *are* the idea. Take them out and there is no film.
-
-## Gather with care
+## Gather before you draw
 
 1. **Find the subject.** What in this product's world is worth looking at? Ask for a thing, not a mood: "dusk sky orange", not "time" or "connection".
 2. **Search wide, keep little.** Three or four searches, forty pictures on the sheets, four kept. Choose for light, for a plain background and for an edge you can cut. Hourfold's 24 hours were chosen one at a time, each beside its neighbours.
-3. **Make one family.** The same kind of light, angle and distance. Then clean each one by itself until its white, its black and its light fit the others ([colour](native.md#colour)). Put them side by side at thumbnail size: the one your eye stops on is the one to replace.
+3. **Make one family.** The same kind of light, angle and distance, then one grade over all of them. Put them side by side at thumbnail size: the one your eye stops on is the one to replace.
 4. **Give them a simple shape.** A strip, a circle, a band, a row: a shape that says what the product does and can slide, turn, open and fold. [Nine ways](craft-look.md#nine-ways-to-put-a-photograph-in-motion).
 5. **Finish one still** with the real words on it before you build a shot.
 
-## Where to look
+## No faces
 
-| Command | What it finds | Key |
-| --- | --- | --- |
-| `npm run photos -- search` | Unsplash photographs | free key |
-| `npm run photos -- art` | Paintings, prints and sculpture that the Metropolitan Museum gives away | none |
-| `npm run photos -- cleveland` | The same from the Cleveland Museum of Art, with many Japanese prints | none |
-| `npm run photos -- wellcome` | Eyes, bodies, plants, machines: old science plates and new photographs, from the Wellcome Collection | none |
-| `npm run photos -- space` | The moon, planets, rockets and the earth from above, from NASA | none |
-| `npm run photos -- commons` | Wikimedia Commons, only what needs no more than a credit | none |
-| `npm run photos -- web` | Free pictures from many sites, through Openverse. About 10 searches a day | none |
+Not from a photo site, and not generated. The licence of a stock photo covers the picture. It says nothing about the person in it, who never agreed to be
+in an advertisement or to say the words you put beside them. So the tools refuse:
 
-They all add to the same sheet, so you can compare them side by side, and `get` saves who made each picture and its licence. Moving pictures come through `npm run footage`, and [the asset page](assets.md) lists every other place: footage, sounds, music, fonts, icons.
+- `search` turns down words that ask for a person, and leaves out results described as people.
+- `sheet` shows a blank where a photo has a face in it. `get` and `bw` stop.
+- `check` fails a film with a face in `public/<id>/photos/`.
 
-## What may be used
+The search runs on your computer and looks for faces, not people: a hand on a keyboard passes, a stranger's face does not. It misses some, such as a head turned away or tiny
+in the distance. Choose photos with nobody to recognise in them. A face that was drawn before there were cameras passes, when the credit has the year.
 
-| | |
-| --- | --- |
-| **Yes** | What the owner made or paid for. Public domain and CC0, such as [the Met's open access pictures](https://www.metmuseum.org/hubs/open-access). [Unsplash](https://unsplash.com/license) and [Pexels](https://www.pexels.com/license/). Licences that ask only for a credit, with the credit. Footage under the same terms, played with [`<Clip>`](assets.md#footage) |
-| **Yes, with care** | [NASA pictures](https://www.nasa.gov/nasa-brand-center/images-and-media/): not with its logo, not as if NASA backed the product, and not with an astronaut or anybody else who can be recognised |
-| **Ask the owner first** | Anything whose licence you cannot find, says "no commercial use" or "share alike", and any picture made by a model |
-| **No** | Film stills, news footage, another company's advertisement, a picture from a search page with no licence, AI video |
-
-"I found it online" is not a licence. If you cannot write down who made it and why it may be used, choose another.
-
-## People
-
-A licence covers the picture. It does not say that the person in it agreed to advertise something. So:
-
-- **People in museum art are free to use:** paintings, prints, statues.
-- **A stranger in a licensed photo** can be in the film as part of a moment: a crowd, a hand, somebody running. Never as your customer, never beside words they did not say, never in a bad light.
-- **Anybody whose name people know,** and anybody the viewer could recognise as a particular person: only when they said yes, in writing.
-- **Never generate a person,** and never change a real one's face or body.
-
-The tools look for faces on your computer and say so on the sheet. `npm run check` asks about each one until its credit says why it is fine (`"people": "..."`). It misses some, such as a head turned away.
-
-Most films tell it better without: a person is there when their things are. The message they sent, a cursor with their name on it, the laptop still open at 2 am.
+You do not need them. A person is there when their things are: the message they sent, a cursor with their name on it, the laptop still open at 2 am, the cup beside it.
 
 ## What you need before starting
 
 - The plan's photo list: role, what it shows, orientation, the shot it is for.
-- `UNSPLASH_ACCESS_KEY` set (free), for Unsplash only. The other sources need no key.
+- `UNSPLASH_ACCESS_KEY` set (free). Without it, download photos by hand into `photos/raw/` and start at step 3.
 - `uv` installed. The cut-out step downloads its model the first time it runs: about 1 GB.
 
 ## The one rule about changing a photo
@@ -77,18 +51,19 @@ All photo work goes through one command, `npm run photos -- <step>`. `npm run ph
 4. **Finish places and objects** with `bw <name> <id> --keep-colour`. A whole photo becomes a plain colour JPEG in
    `public/<id>/photos/`; a cut-out keeps its colours and its alpha. `scan` finds anything in that folder, and a shot reads it with
    `<Photo name="rack" .../>`, the file name without its extension.
-5. **Cut out things** with `cut <name>` (model `birefnet-general`).
+5. **Take the part you need** with `crop <name> x0,y0,x1,y1 <new name>`: one hand out of a sheet of studies, one instrument out of a page. It keeps the credit of the picture it comes from.
+   Read the numbers off `look <name>`.
+6. **Cut out things** with `cut <name> [<name> ...]` (model `birefnet-general`). Name all of them at once: the model loads once, and you get one sheet of every cut on cream, black and red.
+   A drawing in outline comes out with holes where the paper shows inside the line. Take another drawing, one that is shaded all over, or fill the inside of its outline yourself.
    A dial, a cup or a lens seen from above is cut with `cut <name> --ellipse cx,cy,rx,ry`: the models keep what is on a plate and throw the plate away.
    The model is MIT licensed. After rembg it removes the old background's colour from the edge pixels, so no halo shows on a dark or a
    light ground.
-6. **Check every cut-out's edge.** `uv run tools/photos/edgecheck.py <cutout.png> <out.jpg> <dark hex> <light hex>` composites
+7. **Check every cut-out's edge.** `uv run tools/photos/edgecheck.py <cutout.png> <out.jpg> <dark hex> <light hex>` composites
    it on your film's two grounds and zooms the edges. Pass your palette, not the defaults, and look at every one: a dark thing on a light
    ground shows halos that a dark ground hides.
-7. **Make black and white** with `bw <name> <id>`: a clean WebP with alpha. Only the colour changes.
-8. **Write the credits.** `npm run photos -- credits <id>` writes `public/<id>/photos/credits.json`, and `npm run check` fails
+8. **Make black and white** with `bw <name> <id>`: a clean WebP with alpha. Only the colour changes.
+9. **Write the credits.** `npm run photos -- credits <id>` writes `public/<id>/photos/credits.json`, and `npm run check` fails
    on a photo that is not in it. It also writes `films/<id>/credits.md`, for when the film is posted.
-9. **Tidy up when the film is whole.** `npm run photos -- tidy <id>` puts the pictures no code names, the starter's among them, aside in
-   `out/<id>/spare-photos` and writes the credits again.
 
 ## Scan every photo for brand marks
 
@@ -103,12 +78,24 @@ clothing. One street photo in the first film had six ([lessons](lessons.md#photo
 
 A cut-out removes background marks along with the background, which is one reason to cut things out.
 
+## A thing in a photograph of somewhere else
+
+It has to look as if it was there when the picture was taken. In this order:
+
+1. **Find a photograph that already has the thing in it.** The box on the shelf, the arm at its bench. Nothing beats it, and light, words and a cursor can still move over it.
+2. **Or give it the whole frame,** on a plain ground with its own shadow.
+3. **Or stand it in the other photograph with `Stand`** ([parts](parts.md#a-thing-that-stands-in-a-photograph)), never with a bare `<Photo>` on top. Choose the two together: the same height of the camera, the same lens, light from the same
+   side. No filter mends a box seen from above in a room seen from the floor.
+
+Then look at one still, small and in grey. If your eye goes to the edge of the thing, or it is brighter than anything the lamp in that room could make it, it is still a sticker. `npm run check` stops a shot that draws a cut-out over a
+photograph without `Stand`. A cut-out of that same photograph, put back where it was so that something can pass behind it, is fine. When the film's own code does the job, say how on the line above: `// stands: its shadow and light are in Bench.tsx`.
+
 ## Styling photos for the film
 
 - **Black and white cut-outs on a ground,** with a brand-colour graphic shape or fill behind or in the garments. A
   striped fill read as a glitch on the first film. A flat or softly graded fill worked.
 - **Sky or place plates** under UI, graded to the act's time of day.
-- **Places, skies, machines and objects** keep their colour. Cut them to one shape, and clean each one until they stand well together. [No filter over all of them](native.md#colour).
+- **Places, skies, machines and objects** keep their colour. Cut them to one shape, and grade them as a set.
 - **Photos on a rendered card,** when the owner asked for 3D: give Blender the prepared JPEGs as image textures.
 - Never put one photo behind every shot. Never let a photo fight the UI for attention.
 - The thing must read at phone size. Crop with `fx` and `fy` in `<Photo>`, and look at a 540p copy.
@@ -121,5 +108,4 @@ has looked at a photo's corners and found a brand. `npm run check` reports no cr
 ## Common mistakes
 
 - Looking for a person to stand for the customer. Show what the customer has now.
-- Fetching pictures because a frame looks empty. Make the thing in it larger.
 - Searching again and again on a demo key until it is rate limited.

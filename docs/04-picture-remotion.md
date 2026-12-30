@@ -16,7 +16,7 @@ are assets that the shots read, and so are Blender sequences when the owner aske
 | File | What it gives you |
 | --- | --- |
 | `grid.ts` | `makeGrid(bpm, bars)`, `at(bar, beats)`, `timingProblems`, `filmEvents` |
-| `motion.ts` | `ease`, `ramp`, `keyed` (a camera from rest to rest), springs `sp` `snap` `settle` `pop`, `knock`, `press`, `rand`, `grid(f)` |
+| `motion.ts` | `ease`, `ramp`, `keyed` (a camera from rest to rest), springs `sp` `snap` `settle` `pop`, `knock`, `press`, `rand`, `grid(f)`, `pulse` (beats, for what goes on turning) |
 | `assets.tsx` | `assets(film)` gives `Shot3D`, `side`, `photo`, `Photo`, `Mix`; also `Missing`, `RateContext` |
 | `type.tsx` | How words arrive, from the studied films: `Line` (cut, rise, blur, mask), `Beat`, `Edit`, `Typed` with `keystrokes`, `Decode`, `arrival`; and the joins `zoomOut`/`zoomIn`, `landIn`, `whipOut`/`whipIn`, `flashed`. See [craft-motion.md](craft-motion.md#type-moves-in-the-engine) |
 | `fonts.ts` | `filmFonts`: loads the film's own font files and knows each one's weights and baseline |
@@ -26,8 +26,8 @@ are assets that the shots read, and so are Blender sequences when the owner aske
 | `stretch.ts`, `shapes.ts`, `Reveal.tsx`, `Shutter.tsx` | Moves with no look of their own: letters that take any width, things that push each other, one outline becoming another, moving fronts, live miniatures, motion blur. [Parts](parts.md) shows each one |
 | `Ink.tsx` | `Ink`: a value that turns into the next out of its own ink (a time, a price, a name in another language). Real text at rest |
 
-`films/<id>/` is yours: `timing.ts` (frame numbers), `product.tsx` (colours, fonts, words, the control, the things, the mark),
-`Film.tsx` (maps shot ids to components), `index.ts` (registers the film), `shots/` for places the [acts](parts.md#acts) do not cover, `ui/` (product UI and
+`films/<id>/` is yours: `timing.ts` (frame numbers), `kit.tsx` (colours, fonts, size, and the parts shared by
+your shots; a film of pictures keeps the first three in `theme.ts`), `Film.tsx` (maps shot ids to components), `index.ts` (registers the film), `shots/`, `ui/` (product UI and
 the stills Blender prints on paper). `src/Root.tsx` finds every `films/*/index.ts` by itself and makes the
 compositions `<id>` (30 fps) and `<id>-60` (60 fps), plus one still per entry in `stills`.
 
@@ -40,7 +40,7 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
 
 ## Steps
 
-1. **Fill product.tsx.** Colours, fonts, words, and every line marked PLACEHOLDER. (The two example films are older and keep colours and fonts in `theme.ts`.) The fonts are files in `public/<id>/fonts`,
+1. **Write the top of kit.tsx** (`theme.ts` in a film of pictures). Colours, fonts, `W` and `H`. The fonts are files in `public/<id>/fonts`,
    put there by `npm run fonts -- use`; each has its name in `fonts.json`:
 
    ```ts
@@ -48,7 +48,7 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
    export const {Shot3D, side, photo, Photo, Mix} = assets('hourfold');
    ```
 
-2. **Change `Film.tsx`.** It comes with the acts in an order; keep the ones this idea needs. A `Record<ShotId, React.FC>` of components, rendered by `<Cuts timing={TIMING} shots={shots}
+2. **Fill `Film.tsx`.** A `Record<ShotId, React.FC>` of components, rendered by `<Cuts timing={TIMING} shots={shots}
    />`. A shot with no component yet shows its id, so the film plays end to end on day one.
 3. **Build one component per shot.** Each reads `useCurrentFrame()` counted from the shot's own start, and takes its
    key frames from `timing.ts`, never from numbers typed into the component. Hourfold's `Clocks` does
@@ -137,5 +137,5 @@ errors. You pulled a frame at every cut and every half second (`npm run stills -
 at each.
 
 **Stills are not the film.** Each still starts the page fresh, so a fault that builds up while a film plays (a line laid out
-with the last line's widths, for one) never shows in them. Before you call a film done, look at the rendered `demo.mp4`
-itself: `npm run inspect -- board`, a `zoom` at every join, and at the end `npm run frames -- <id>`.
+with the last line's widths, for one) never shows in them. Before you call a film done, pull frames out of the rendered
+`demo.mp4` with ffmpeg at every line of text and every cut, and look at those too.

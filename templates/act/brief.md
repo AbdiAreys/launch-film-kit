@@ -1,0 +1,59 @@
+# __NAME__
+
+The method is [an act film](../../docs/act-film.md). This page is what you decided on the way, in short lines.
+
+## What they said
+
+The person's own words, copied and never improved: what the film must say, the films they love, the music they would play under it, where and when it goes out. Then what you took for granted.
+
+-
+
+**Look:** act
+
+One real thing acts out what the product does. For a film that stands on the product's screen, start again with `npm run new -- <film>`.
+
+**Music:** dark techno
+
+What the person would play under it. Left alone: slow, heavy, hypnotic techno ([which music](../../docs/craft-sound.md#which-music)). "playful" only when they ask for it.
+
+**Code on screen:** no
+
+"yes" when the people who use the product write code. "last card" for the one line that installs it.
+
+## Claims allowed on screen
+
+Word for word, each with who said it. Nothing else is claimed.
+
+-
+
+## What it does, in one act
+
+**Eight things:** 
+
+Eight that do the product's verb to themselves, with commas between them, from eight corners of life. The first three are crossed out.
+
+**The act:** 
+
+The verb, and the one of the eight that does it with its own body.
+
+| The line | What proves it, without words | Seconds |
+| --- | --- | --- |
+
+## How one picture becomes the next
+
+Four to ten changes, written before anything moves. "At" is the name of the event in `timing.ts`. If nothing stays, write `Nothing: a cut, because ...`. One of those at most.
+
+| At | What is there | What of it stays | What it becomes |
+| --- | --- | --- | --- |
+
+## The look
+
+The photographs and how they were taken, word for word, the grounds, the face of the letters, and how the thing moves in life. Then one line: what would make somebody think this is another film from this kit, and what you did about it.
+
+-
+
+## Cuts
+
+One line for each cut: what changed, and what the person said about it, in their words. Under it, for the next round, at most four faults: the frames, what is wrong, what will be there instead.
+
+-

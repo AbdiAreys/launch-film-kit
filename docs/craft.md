@@ -1,18 +1,17 @@
 # Craft: what good launch films do
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
-> most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [screen film](../.agents/skills/make-launch-film/SKILL.md), [act film](act-film.md),
+> [film made of pictures](pictures/README.md).
 
 Start here, then open the page for the job in front of you:
 
 | Page | Open it when |
 | --- | --- |
-| [The level](level.md) | First. What a finished film here does each second, and the numbers it is held to |
 | This one | Choosing the idea, the story, the words, the opening and the ending |
 | [craft-edit](craft-edit.md) | Deciding how long shots last, where the film rests, how one shot hands over to the next. Eight pacing plans |
 | [craft-motion](craft-motion.md) | Animating type, interface, cursor or camera. Curves, durations, sizes, twelve moves |
-| [craft-sound](craft-sound.md) | Planning music, silence and effects. Levels, the inside of a hit, fourteen sounds you can build |
-| [craft-look](craft-look.md) | Choosing ground, colour and light. Nine ways to move a photograph, for a film that has them |
+| [craft-sound](craft-sound.md) | Planning music, silence and effects. Levels, the inside of a hit, thirteen sounds you can build |
+| [craft-look](craft-look.md) | Choosing ground, colour and light. Nine ways to put a photograph in motion |
 | [craft-3d](craft-3d.md) | Only when the owner asked for rendered 3D. Light first, then twelve Blender set-ups |
 
 ## Where this comes from, and how far to trust it
@@ -30,7 +29,7 @@ read the replies under 77 launch posts. The films are not named: the point is th
   then read its replies.
 
 **Write one governing rule for your film in a sentence, and drop every move that does not obey it.** Every beat is a key press. Every picture holds the same circle. The films people praised for craft mostly had one.
-In this kit, take **two or three** moves from these pages or from [the parts](parts.md), and make **one** that belongs to this product alone: its own action, built from a move that is known to work. That limit is our taste, not a finding.
+In this kit, take **two or three** moves from these pages or from [the parts](parts.md), and invent **at least one** that belongs to this product alone. That limit is our taste, not a finding.
 
 ## What viewers say
 
@@ -113,7 +112,7 @@ Something is moving, or a line can be read, within the first second. A deliberat
 a slow fade or a frozen poster frame.
 
 **When to say the name:** 17 films say it in the first 11%, 14 hold it past 60%, and few sit between. Both work. In the two cases we saw a late name fail,
-the viewer also did not know what the thing did. So this kit has a safety rule about the product, not the name: **with the sound off, a stranger can say what it is for**, and [the level](level.md#second-by-second) says by when. It is our
+the viewer also did not know what the thing did. So this kit has a safety rule about the product, not the name: **by second 5, with the sound off, a stranger can say what it is for.** It is our
 rule, not a finding: some of the best films break it. Break it only on purpose, with one clear subject from the first second and a plain statement of what the product does before the end. And say
 who made it. One film never did.
 
@@ -125,7 +124,7 @@ who made it. One film never did.
   full-screen number cards a beat each, each on a new ground, reads as a slide deck and looks cheap. Pick the one number
   that matters, or let the numbers arrive inside the picture that proves them (the terminal prints them, the counter
   rolls on the screen).
-- **Do it once at full length, then in half to two thirds of the time.** A loop that repeats at the same length sags, and one that repeats in the same place sags sooner. When the product does its job three times, that is three pictures: another size, another side of the frame, another way to get there, the last ones on consecutive beats.
+- **Do it once at full length, then in half to two thirds of the time.** A loop that repeats at the same length sags.
 - **Show the result.** One film taught a feature for forty seconds and never showed what it made.
 
 ## Words

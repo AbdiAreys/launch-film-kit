@@ -44,21 +44,13 @@ jobs:
       # doctor fails only when a needed thing is missing; Blender, uv, a GPU and keys are only "limited" lines
       - name: Doctor
         run: npm run doctor
-      # `new` waits for the person's answers and their pick: borrow both from an example. No zz- in the name, or check lets the starter through
       - name: A still of the starter film
-        shell: bash
         run: |
-          mkdir -p films/ci-starter
-          cp -r films/halyard/brief.md films/halyard/kit films/halyard/explore films/ci-starter/
-          npm run new -- ci-starter --name "CI Starter" --shape screen
+          npm run new -- ci-starter --name "CI Starter" --bars 9
           npm run stills -- ci-starter 60 --scale 0.5 --out out/ci/stills
-      # the starter is full of made-up content, and check has to say so; hourfold is a film that passes
-      - name: Check a starter film and a finished one
-        shell: bash
-        run: |
-          if npm run check -- ci-starter > check.txt; then cat check.txt; echo "check let the made-up content through"; exit 1; fi
-          grep -qi placeholder check.txt || { cat check.txt; exit 1; }
-          npm run check -- hourfold
+      # the starter fails its own check until somebody has written its brief, so the examples are checked
+      - name: Check the example films
+        run: npm run check -- slowlane && npm run check -- bygone
       # GitHub's Macs have a virtual graphics card that Blender waits on forever, so say CPU out loud
       - name: One small Blender frame on the CPU
         shell: bash
@@ -68,14 +60,14 @@ jobs:
         run: |
           mkdir -p films/ci-starter/blender
           cp tools/blender/starter/*.py films/ci-starter/blender/
-          npm run 3d -- ci-starter object --still 48 --quick --anyway
+          npm run 3d -- ci-starter object --still 48 --quick
       - uses: actions/upload-artifact@v4
         with:
           name: still-${{ matrix.os }}
           path: out/ci/stills/*.jpg
 
   demo:
-    name: hourfold demo (720p)
+    name: slowlane demo (720p)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -86,8 +78,8 @@ jobs:
           cache: npm
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: npm ci
-      - run: npm run demo -- hourfold
+      - run: npm run demo -- slowlane
       - uses: actions/upload-artifact@v4
         with:
-          name: hourfold-demo
-          path: out/hourfold/demo.mp4
+          name: slowlane-demo
+          path: out/slowlane/demo.mp4

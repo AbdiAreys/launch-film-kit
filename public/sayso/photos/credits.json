@@ -1,0 +1,54 @@
+{
+  "film": "sayso",
+  "note": "Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.",
+  "photos": {
+    "dune": {
+      "file": "dune.jpg",
+      "source": "Unsplash",
+      "photographer": "Saksham Kapoor",
+      "photographer_url": "https://unsplash.com/@_throughthelookingglass__",
+      "photo_url": "https://unsplash.com/photos/a-group-of-camels-walking-across-a-desert-vBKuAMpKZA4",
+      "unsplash_id": "vBKuAMpKZA4"
+    },
+    "loungers": {
+      "file": "loungers.jpg",
+      "source": "Unsplash",
+      "photographer": "Dmitry Osipenko",
+      "photographer_url": "https://unsplash.com/@dmosipenko",
+      "photo_url": "https://unsplash.com/photos/blue-and-white-roof-tiles-bT4xk28DUUk",
+      "unsplash_id": "bT4xk28DUUk"
+    },
+    "sea": {
+      "file": "sea.jpg",
+      "source": "Unsplash",
+      "photographer": "Dong Xie",
+      "photographer_url": "https://unsplash.com/@chuchongju",
+      "photo_url": "https://unsplash.com/photos/blue-and-white-triangular-shape-illustration-Q9ZNYxiHZqE",
+      "unsplash_id": "Q9ZNYxiHZqE"
+    },
+    "snow": {
+      "file": "snow.jpg",
+      "source": "Unsplash",
+      "photographer": "Nadine Gern",
+      "photographer_url": "https://unsplash.com/@nadine_gern",
+      "photo_url": "https://unsplash.com/photos/red-wooden-house-with-snow-and-windows-jw7nsFb8tbg",
+      "unsplash_id": "jw7nsFb8tbg"
+    },
+    "terrace": {
+      "file": "terrace.jpg",
+      "source": "Unsplash",
+      "photographer": "Frank Nothdurft",
+      "photographer_url": "https://unsplash.com/@frano2001",
+      "photo_url": "https://unsplash.com/photos/an-aerial-view-of-a-lush-green-valley-sNQR5KY4V9Q",
+      "unsplash_id": "sNQR5KY4V9Q"
+    },
+    "town": {
+      "file": "town.jpg",
+      "source": "Unsplash",
+      "photographer": "Lacyec",
+      "photographer_url": "https://unsplash.com/@lacyec",
+      "photo_url": "https://unsplash.com/photos/colorful-buildings-with-towers-under-a-clear-blue-sky-whKHBNaI3gc",
+      "unsplash_id": "whKHBNaI3gc"
+    }
+  }
+}

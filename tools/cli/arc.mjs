@@ -48,7 +48,9 @@ try {
       fs.writeFileSync(eventsPath, JSON.stringify({film, ...TIMING.grid, events: filmEvents(TIMING)}, null, 1) + '\n', 'utf8');
       cleanup.push(eventsPath);
     }
-    const cuesFile = path.join(ROOT, 'films', film, 'sound', 'cues.json');
+    // a film with sfx-plan.json: plan.mjs wrote the same cues to out/
+    const planned = fs.existsSync(path.join(ROOT, 'films', film, 'sound', 'sfx-plan.json'));
+    const cuesFile = planned ? path.join(outDir, 'cues.json') : path.join(ROOT, 'films', film, 'sound', 'cues.json');
     const timingFile = path.join(ROOT, 'films', film, 'timing.ts');
     const placedFile = path.join(outDir, 'cues-placed.json');
     const placedFresh = fs.existsSync(placedFile) && fs.existsSync(timingFile) && fs.statSync(placedFile).mtimeMs > fs.statSync(timingFile).mtimeMs;

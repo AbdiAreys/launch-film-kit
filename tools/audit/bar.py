@@ -1,17 +1,18 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy>=1.26", "scipy>=1.11"]
+# dependencies = ["numpy>=1.26", "scipy>=1.11", "opencv-python-headless>=4.9"]
 # ///
 """Measure a finished film on the things that separate a strong launch film from a weak one, picture and sound.
 
 Run by tools/cli/bar.mjs (npm run bar). One JSON object per file on stdout: {"file": ..., "m": {metric: value}}.
-The picture is read at 10 fps, 256 x 144; the sound at 48 kHz stereo.
+The picture is read at 10 fps, 256 x 144, at 15 fps, 320 x 180, for what moves at once, and at 30 fps, 160 x 90, for how often it rests; the sound at 48 kHz stereo.
 """
 import json
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
+import cv2
 import numpy as np
 from scipy import ndimage, signal
 
@@ -70,6 +71,80 @@ def picture(path):
     }
 
 
+def at_once(path):
+    """How full of movement a moment is: the share of the picture that moves from one frame to the next, and in how many
+    directions, of eight, it goes. A whole picture that slides, turns or grows is one movement, however large it is, so
+    neither a spinning ground nor a camera that zooms looks like a crowd."""
+    w, h, c = 320, 180, 10
+    vf = f"fps=15,scale={w}:{h}:force_original_aspect_ratio=decrease:flags=area,pad={w}:{h}:-1:-1"
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", vf, "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
+    n = len(raw) // (w * h * 3)
+    if n < 2:
+        return {}
+    v = np.frombuffer(raw[: n * w * h * 3], np.uint8).reshape(n, h, w, 3)
+    cells = lambda a: a.reshape(h // c, c, w // c, c).mean((1, 3))
+    ys, xs = np.mgrid[0 : h // c, 0 : w // c].astype(np.float32) * c + c / 2
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+    grey = [cv2.cvtColor(f, cv2.COLOR_RGB2GRAY) for f in v]
+    share, ways = [], []
+    for i in range(1, n):
+        moves = cells(np.abs(v[i].astype(np.int16) - v[i - 1]).max(2).astype(np.float32)) > 3
+        flow = dis.calc(grey[i - 1], grey[i], None)
+        fx, fy = cells(flow[..., 0]), cells(flow[..., 1])
+        eighth = ((np.arctan2(fy, fx) + np.pi) / (np.pi / 4)).astype(int) % 8
+        count = lambda m: int((np.bincount(eighth[m], minlength=8) >= 5).sum())
+        goes = moves & (np.hypot(fx, fy) > 0.6)
+        k = count(goes)
+        if k > 1:
+            a = np.stack([xs[goes], ys[goes]], 1)
+            cv2.setRNGSeed(0)
+            _, same = cv2.estimateAffinePartial2D(a, a + np.stack([fx[goes], fy[goes]], 1).astype(np.float32), ransacReprojThreshold=0.7)
+            if same is not None:
+                rest = goes.copy()
+                rest[goes] = same.ravel() == 0
+                k = 1 + count(rest)
+        share.append(moves.mean())
+        ways.append(k)
+    return {"at_once": round(float(np.mean(share)), 3), "ways": round(float(np.mean(ways)), 1)}
+
+
+def calm(path):
+    """How a film breathes: the share of its frames in which nearly nothing changes from the one before, and how often it rests. A change is a pixel that moves by more than 10 of 255;
+    a rest is 9 frames or more, at 30 a second, in each of which less than 2% of the picture changes."""
+    w, h = 160, 90
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps=30,scale={w}:{h}", "-pix_fmt", "gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    n = len(raw) // (w * h)
+    v = np.frombuffer(raw[: n * w * h], np.uint8).reshape(n, h, w).astype(np.int16)
+    d = (np.abs(np.diff(v, axis=0)) > 10).mean((1, 2)) if n > 1 else np.zeros(1)
+    rests = run = 0
+    for x in [*(d < 0.02), False]:
+        if x:
+            run += 1
+        else:
+            rests += run >= 9
+            run = 0
+    return {"calm_share": round(float((d < 0.01).mean()), 3), "rests_10s": round(rests / max(n / 30, 0.1) * 10, 1), **changes(v, n / 30)}
+
+
+def changes(v, seconds):
+    """How a film gets from one picture to the next. A hard cut: more than a fifth of the picture is another one, all in one frame. Pictures that flash by, up to 12 frames apart, are one cut.
+    A change that travels: five frames or more in a row in each of which a tenth of the picture changes, and none of them does most of it."""
+    if len(v) < 4:
+        return {}
+    step = np.abs(np.diff(v, axis=0))
+    d, share = step.mean((1, 2)), (step > 14).mean((1, 2))
+    cuts = [i for i in range(1, len(d) - 1) if share[i] > 0.22 and d[i] > 2.2 * max(d[i - 1], d[i + 1], 0.6)]
+    hard = sum(1 for k, i in enumerate(cuts) if k == 0 or i - cuts[k - 1] > 12)
+    travels = i = 0
+    while i < len(d):
+        j = i
+        while j < len(d) and share[j] > 0.10:
+            j += 1
+        travels += j - i >= 5 and d[i:j].max() < 0.45 * d[i:j].sum()
+        i = max(j, i + 1)
+    return {"cuts_10s": round(hard / max(seconds, 0.1) * 10, 1), "travel_share": round(float(travels / max(1, travels + hard)), 2)}
+
+
 def flat_share(path):
     """Share of the frame where nothing at all happens: 8 px squares, at 480 x 272, whose brightness stays within 3 of 255.
     Light, photographs, paper, paint and depth all break it up. Flat colour with boxes on it does not."""
@@ -82,19 +157,22 @@ def flat_share(path):
     return round(float((v.max((2, 4)) - v.min((2, 4)) <= 3).mean()), 3)
 
 
-def richest(path):
-    """How much there is to look at when there is most to look at: the colours (4 bits a channel) that cover 95% of the picture, 480 x 272, once a second, in the richest tenth of the film.
-    A drawn creature, a real screen, a sky or a photograph holds hundreds. Two flat colours with bars and discs on them hold a dozen."""
-    w, h = 480, 272
-    vf = f"fps=1,scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:-1:-1"
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", vf, "-frames:v", "90", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
+def hollow(path):
+    """Stretches of frames with almost nothing on them: more than nine tenths of the picture is one plain colour. [first, last], in frames of the film.
+    A name on its ground may be one of them. A picture that is caught between two others may not: whoever pauses there sees an empty box."""
+    w, h = 160, 90
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"scale={w}:{h}:flags=area", "-fps_mode", "passthrough", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
     n = len(raw) // (w * h * 3)
-    if not n:
-        return None
-    q = np.frombuffer(raw[: n * w * h * 3], np.uint8).reshape(n, -1, 3).astype(np.int32) >> 4
-    key = (q[..., 0] << 8) | (q[..., 1] << 4) | q[..., 2]
-    held = [int(np.searchsorted(np.cumsum(np.sort(np.bincount(k, minlength=4096))[::-1]), 0.95 * w * h) + 1) for k in key]
-    return round(float(np.percentile(held, 90)))
+    runs = []
+    for i, x in enumerate(np.frombuffer(raw[: n * w * h * 3], np.uint8).reshape(n, -1, 3).astype(np.int16)):
+        q = (x >> 3) @ np.array([1, 32, 1024])
+        ground = x[q == np.bincount(q).argmax()].mean(0)
+        if (np.abs(x - ground).max(1) < 7).mean() > 0.9:
+            if runs and runs[-1][1] == i - 1:
+                runs[-1][1] = i
+            else:
+                runs.append([i, i])
+    return runs
 
 
 def sound(path):
@@ -131,7 +209,7 @@ def sound(path):
 
 def one(path):
     try:
-        return {"file": path, "m": {**picture(path), "flat_share": flat_share(path), "richest": richest(path), **sound(path)}}
+        return {"file": path, "m": {**picture(path), **at_once(path), **calm(path), "flat_share": flat_share(path), "hollow": hollow(path), **sound(path)}}
     except Exception as e:  # one bad file must not stop a batch
         return {"file": path, "error": str(e)}
 

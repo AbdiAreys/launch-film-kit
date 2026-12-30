@@ -4,97 +4,104 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
+**Two kinds of launch film for software, and one short method.** A screen film stands on the product's own interface, an act film lets one real thing act out what the product does. Each has two examples that you can play, take apart and read about frame by frame. This version was built from 0.2.0 again: the look, the surfaces and the example films that were on `main` after it are in the history up to commit `e007a82`.
+
 ### Added
 
-- `npm run inspect` is the one way to look at a video. Gemini Helium watches all of it first and writes a timed shot list with two or three moments to look at, `board` puts the whole arc on two sheets at most, and `zoom` shows one flagged moment in twenty frames at most. A hook stops ffmpeg commands that turn a video into pictures.
-- `npm run photos -- tidy <film>` puts the pictures the film does not use aside and writes its credits again.
-- [Sorrel](films/sorrel), an example made of photographs, for an invented bakery whose shelves turn into its app.
-- [Halyard](films/halyard/README.md), an example film for an invented app that finds a sailing boat its crew: one camera, no cut, and the water carries the words, the wakes and the screen.
-- `npm run check` names the stretches in which `timing.ts` starts nothing new, before anything is drawn.
-- `npm run sound` ends with the arc of the mix and fails a score that never builds.
-- `npm run demo` ends with the stretches in which the film stands still, so that the next thing can start before them.
-- `npm run explore` measures how long each moving board stands still at its start, its end and between.
-- `src/engine/Live.tsx` puts a mark or a shader the brand already draws with WebGL inside a film.
-- `npm run fonts -- use` takes several files of your own at once, one for each weight, and reads the weight from the file.
-- [In place](docs/tastes/in-place.md), a taste with a scene to start from: a lit wall in a photograph turns to face us and is the product's screen. `src/engine/doors-math.ts` and `Doors.tsx` lay a screen on any wall whose corners you know, dive into a picture, open the next place out of a tab, and stand words behind what is nearer.
-- `npm run new -- <film> --shape tour`: a whole film for an app or a site, 28 seconds, seven places, each opening into the next, with full screens, a phone, a real sky and its sound.
-- `npm run photos -- place`, `look`, `view` and `corners`: a real place photographed all the way round, flat views cut out of it, and a grid to prove the corners of a wall.
-- [A real screen, as code](docs/app.md): `src/engine/app/` has rows, tiles, tables, pages, charts, a phone and some forty other parts of a product's screen, with no look of their own, and the page says how much a real screen holds and how fast it moves.
-- [Learn a move by rebuilding it](docs/rebuild.md): how to measure a film, lay your frames beside it, and how the hard moves are made.
-- [What well-liked clips have in common](docs/taste.md#what-well-liked-clips-have-in-common), counted over 66.
-- [Churr](films/churr/README.md), an example film for an invented app that says which bird sang. Every screen is drawn from one recording, and `cues.json` takes such a [recording under the whole film](docs/07-sound.md#a-recording-under-the-whole-film).
-- `picture.tsx`: photographs through a colour ramp, one picture turning into another in cells, words between the things in a picture. `Weave`, `Crumble`, `Ribbons` and `Slab` for a change that should be strange.
-- `npm run explore` and `npm run check -- <film> --picture` name two lines that run into each other, a line that fills its button or card to the side, and a heading whose feet are covered.
-- The [examples](docs/examples.md) have their pictures and a small copy of each film.
-- `npm run check -- <film> --picture` says when the last line of a film arrives too late to be read before it stops, and `npm run footage -- get ... --faster 8` takes a stretch as a time-lapse.
-- [Balance](docs/balance.md): where the thing stands, where the words sit, what stays empty and where the eye is, from 2,500 arrangements in 68 launch films. Every direction now says what is heavy and what answers it, `npm run explore` reads the place of the words off the boards, and `npm run check -- <film> --picture` names words that are too small, stuck to the side, always in the middle or a long way from the last.
-- [Leggio](films/leggio/brief.md), an example film for software: an invented tool that keeps the parts of an orchestra the same. Its interface is the sheet music itself, so eight cut bars fold out of every part, the parts sort into a score, and the score leaves for 29 music stands. All drawn in code, notes included.
-- [The slate](docs/start.md#5-the-slate): what the person approves is the first code of the film. Every board file exports its `LOOK`, `npm run new` copies the picked boards to `films/<film>/slate` and plays them in time with a score, and the shots take every colour, letter and line from there. The three other shapes stay, to learn from.
-- `npm run icons` finds a shape in about 200 open icon sets and writes its outline and its credit into the film, and `npm run photos -- material` finds paper, cloth and wood to stand things on. Neither needs a key. `photos` also searches the Rijksmuseum and the Smithsonian.
-- `npm run round`: keeps the version they saw and what they said about it, point by point, and puts what was approved, the last version and the new one on one picture. [What they said, and what they meant](docs/08-review-loop.md#what-they-said-and-what-they-meant).
-- [The screen gives way to the film](docs/software.md#the-screen-gives-way-to-the-film): what of a real interface stays true and what the film may change, with `<Pieces>`, which takes a screen apart and lays its parts out again in the scene's material.
-- [Teasel](films/teasel/brief.md), an example film in the taste [nap](docs/tastes/nap.md), with what was wrong in its first render and what was done about it. `nest` lays a sheet into the pile, and `Nap` takes a light that crosses the cloth.
-- [Setdown](films/setdown/brief.md), an example film: a practical one, for an invented bench mat that draws round every part of a watch and turns dark round the screw that was forgotten. One place, one camera, everything drawn in code, and `example.json` says what to take from it.
-- A scene to start from for [relief](docs/tastes/relief.md#the-scene-to-start-from): a week at a clinic, where every booking weighs on the land, and the last words lie under the hill until it has gone.
-- `films/lowroad`, an example: the taste [relief](docs/tastes/relief.md) as a whole film, for an invented app that finds the quiet way through a town. A line is pulled down in the app and the walk slides off the hills.
-- `films/douse`, an example: a surreal film for an invented lid that goes over a phone. A checked table sinks round the phone, the letters leave the book, and the lid is pulled shut. All of it is arithmetic on a canvas, with no picture that is not ours.
-- [Taste](docs/taste.md): how to choose well with no reference film. Write down the average and leave it, take one taste for each direction and go all the way, choose between two and never score one. References are now optional everywhere.
-- `npm run explore -- <film> --read` reads the code of the boards and refuses the ones nobody designed: boxes with text, a font that was never loaded, a sheet tilted two degrees, spaced capitals, pills, glows, a word that blinks into another, a taste that is named and not used. Each direction now has its own file. `npm run check` names the same signs in a finished film.
-- [In use](docs/placement.md): the product does its real job in its real place, and the place is different afterwards. Every direction answers where, when, what calls for it and what changed, and has a board of it.
-- [Software in motion](docs/software.md): how data acts, how a flat frame gets depth, and how a film moves somebody with nobody in it.
-- [Examples](docs/examples.md): a shelf of films for products that do not exist, each with what to take from it and what is its own. `npm run examples` lists them, and `--beside <film>` puts your frames next to theirs.
-- Two examples: [Greylag](films/greylag), a suitcase iron and a shirt whose stripes turn into sentences where it has passed, and [Noonward](films/noonward), a calendar in low sun.
-- [Low sun](docs/tastes/low-sun.md), a taste of its own: one hard sun over a flat page, where the shadow of a thing says what the thing does not. `src/engine/Sunlit.tsx` and `sun.ts` draw it with true lengths, soft far ends, shadows that
-  climb onto the next thing, and sentences made of the light that falls through a wall. No WebGL and no Blender.
-- [One line](docs/tastes/one-line.md), a taste of its own: flat strong colours and one thick line that carries the words, becomes the product's screen and is the next place when the camera goes into it. `src/engine/stroke.ts` and `Ribbon.tsx` bend a line without
-  shrinking it, let loops grow out of it so that it writes a word, and hide the next scene inside it.
-- [A test for every ground](docs/craft-look.md#ground-and-colour): what in the product it comes from, and what changes it.
-- [Engraved](docs/tastes/engraved.md), a look in which one set of lines draws the whole film: a crowd, the rules of a table, a picture, a seal. `src/engine/lines.ts` and `src/engine/Threads.tsx` do it, with writing inside a line that shows when the camera is close.
-- [Nap](docs/tastes/nap.md), a taste with its own code: a ground of thousands of the product's marks that an edge, a pointer or a press can comb, and words written in it by the way the marks lean (`src/engine/lean.ts`, `src/engine/Nap.tsx`). [Three questions](docs/craft-look.md#ground-and-colour) now test any ground.
-- [Relief](docs/tastes/relief.md), a taste: the ground is land whose height is what the product measures. `src/engine/land.ts` and `src/engine/Relief.tsx` draw it in flat inks with real shadows, find the low way through it, turn a word into a valley, and print words and an interface on its layers.
-- [The start](docs/start.md): no film before somebody was asked. `npm run ask` puts nine questions in one message, `npm run explore` draws three directions with three boards each on one page, and the person picks. `npm run new`, `demo`, `render`, `master` and `check` stop until that is done. Films from before this are left alone.
-- [Four directions](docs/directions.md): surreal, practical, motion or tech, and what each changes. The person picks, never the agent.
-- [Every single frame](docs/08-review-loop.md#every-single-frame): `npm run frames` lays out all of them, thirty on a sheet, with a page to write down what you saw. After a change only the seconds that changed come back. `master` stops while one has not been looked at.
-- [Native](docs/native.md): nothing is pasted on. Words stand on something in the shot, the product's screen is built from what is already there, the brand's character is whole and lit by the scene, footage keeps its own colours, and the film is one place with one camera. `src/engine/place.ts` and `Planted.tsx` are the code.
-- [Where to get things](docs/assets.md): every free source of footage, pictures, sounds, music, fonts and icons, with what each licence asks for. `npm run footage` searches the Internet Archive, NASA, Wikimedia Commons, Pexels and Pixabay, shows what is inside a film and takes out one stretch. `npm run sounds` finds recordings and music.
-  `npm run photos -- cleveland` and `wellcome` are two more museums. `<Clip>` plays footage one picture a frame.
-- [Collage](docs/collage.md), a third look beside tech and colour: dark and surreal, pictures that flash past in one shape, half picture and half characters, quiet type. `src/engine/collage.tsx` has the parts, and `npm run bar` holds it to numbers of its own.
-- [A voice-over](docs/07-sound.md#a-voice-over), offered once and never added without a yes: `npm run voice` speaks with ElevenLabs, with files from any other tool or a microphone, or free on this computer. It checks what was said, times every word, and the mix makes room for it.
-- [Hype music](docs/craft-sound.md#hype): how to write it at 120 or 150 beats a minute without a key.
-- `npm run photos -- art`, `space`, `commons` and `web` find museum art, NASA pictures and free photographs, without a key.
-- `npm run render -- <film> --light`: the same film at 720p with a quarter of the blur samples, for a small computer.
-- `npm run doctor` says whether this computer should be offered rendered 3D, and `npm run 3d` refuses where it would take a night (`--anyway` insists).
-- [A moment of depth](docs/parts.md#a-moment-of-depth): `src/engine/space.ts` tips a flat drawing back, swings a door out of it or gives a word sides, for a second or two. It is arithmetic and SVG, with no WebGL and no Blender, so every computer can draw it.
-- The rule is now plain: [films are flat 2D](docs/level.md#what-carries-it) and complete without 3D, which is an extra.
-- [Idea cards](docs/chains.md#the-cards): `npm run cards -- <film>` deals three to each thing a film shows, out of 183 moves read off finished launch films, plus two of 17 things none of them tried. Each says why the
-  move works and how it is made, and none says how it looked. Used cards and cards an owner turned down are remembered.
-- [The join plan](docs/chains.md#the-join-plan) in `brief.md`: what stays over every cut, its job before and after, and why only this product. `npm run check` names the cuts without a line. Older briefs are left alone.
-- [A drawing made of grains](docs/parts.md#a-drawing-made-of-grains): draw a thing once and it can pour in, stand and leave as the next thing.
-- Eleven electronic voices for the score (`synth-pluck`, `synth-bass`, `synth-pad` and others), made from sums of partials, so there is no recording and no licence behind them.
-- `npm run doctor` says when Chrome on Linux cannot find the graphics card, and the phone copy may spend more bits on a busy second.
-- `<Cuts world={World} />` for a film that is one continuous place: shots without words of their own need no component, and `check` knows it.
-- `npm run render -- <film> --concurrency N`; `npm run sound` says when an effect covers the music and when picked takes are not used; long effect takes no longer stall it.
-- A `zoom` and a `whip` now cross the cut at one speed. The zoom used to leave at 12.8% a frame and land at 1.8%; now it is 6.9% and 6.4%, with a longer brake. A film with one of these joins renders a little differently.
-- [The brand kit](docs/brand.md) comes before the film, gathered from the product: its one real control, its screens, what people make with it, its mark. It asks for no invented character or scene. Films made without one
-  moved well and looked like rectangles and lines. `npm run bar` says when even the richest frames hold little to look at, and the review asks for every thing in a frame by name.
-- [Range](.agents/skills/set-film-type/SKILL.md#range): weight, size and face each get a meaning, and a film uses them. `<Runs>` sets one sentence in pieces of different weight, size or face on one
-  baseline, and `npm run audit` says `type-flat` when every large line has the same weight.
-- [What carries a film](docs/level.md#what-carries-it): motion design. Counted over 80 recent launch films, type, interface and flat graphics carry 52, and a rendered object carries 4.
-  [What can act](docs/parts.md#what-can-act) lists the cast of a flat film.
-- `npm run audit` finds sentences that never stand still long enough to read, letters that are bold most of the time, and pale boxes with nothing in them. The limits come
-  from 82 recent launch films ([the numbers](docs/craft-look.md#measured)).
-- `brief.md` asks for the company's own colours, typeface, key picture and what a rival could not show. `npm run check` says which are still blank.
-- [The frame at rest](docs/level.md#the-frame-at-rest): what a still moment has to look like.
-- `data-word` marks letters drawn as shapes, so `--no-words` hides them and `check --picture` sees when they are cut off or covered.
-- [The tech look](docs/tech.md), and `**Look:** tech` or `colour` in `brief.md`. New films start dark, with one signal colour. `npm run bar` holds each look to its own
+- **Smooth.** [What made two films jagged and one not](docs/parts.md#smooth): what belongs together moves as one sheet, large moves are calmer, places are no longer rounded to whole pixels, words no longer snap from line to line, and `npm run demo -- <film> --60` draws the version to send. Cursors go in one soft curve and lie still.
+- **Host Grotesk is the voice of a new film,** and `check` speaks up at a serif that nobody asked for ([set-film-type](.agents/skills/set-film-type/SKILL.md#the-voice-is-host-grotesk)). Sayso and Bygone are set in it now.
+- **Nothing strikes.** A film has [one calm piece of music and no effects](docs/craft-sound.md#nothing-strikes) unless its owner asks for them, and the kit's own films and starters are mixed again that way. `npm run sound` ends with a list of the blows in a mix. The skill [launch-sfx](.agents/skills/launch-sfx/SKILL.md) takes effects out, and plans the few somebody asked for in `sfx-plan.json`, each with a picture event, a level and a reason.
+- **Act films: one real thing acts out what the product does.** A chameleon takes a word, changes its skin and gives it back in another language. [The method](docs/act-film.md) is one page, from the eight things, the first three crossed out, to the photograph, the act three times, and the tearing down. `npm run new -- <film> --act` starts one, and `**Look:** act` has it checked and measured by its own rules.
+- [Chameleon](films/chameleon/README.md) and [Rooster](films/rooster/README.md), the two films the method was read from, frame by frame, with the words their photographs were asked for with. They were made by two agents from the same half page, and the person they were made for called the first cut of each "fire".
+- [puppet.tsx](src/engine/puppet.tsx) bends a photograph where it lives: a jaw, an eye, a neck, a chest, and a second skin that comes in scale by scale. [letters.ts](src/engine/letters.ts) has letters as points, so a word can be pulled, called out of a mouth, or turned into the next one. `npm run fonts -- outlines` writes them ([parts](docs/parts.md#a-photograph-that-acts)).
+- `npm run photos -- shoot` asks an image model on this computer for one photograph, on the plan you have there. `--like` brings the same thing back in the same light.
+- [Bygone](films/bygone/README.md), a second screen film, and [how three of them were built](docs/three-films.md): what was right from the start, what was wrong with every first cut, and what mended it.
+- [flow.ts](src/engine/flow.ts): a move has no start and no stop frame, and hands its speed on to the next one. `npm run motion -- <film> --changes` lays out every frame of every change, and `npm run bar` says when a film is stiff.
+- **Films about a product, with rules of their own.** [make-launch-film](.agents/skills/make-launch-film/SKILL.md) is now one page of 2,000 words and the whole method: six lines, the customer's world, one picture that everything is made of, the product drawn as if it had to ship, twelve stills, then movement in bursts with rests between them. It was written from films that software companies paid for, measured frame by frame.
+  Agents that read the seven pages before it (96 KB) made worse films than agents that read one. `npm run new` starts such a film, nearly empty. [What the kit asked for until now](docs/pictures/README.md), everything moving at once, is the other kind: `npm run new -- <film> --picture`.
+- [Slowlane](films/slowlane/README.md), the example of such a film, and [src/engine/product.tsx](src/engine/product.tsx) with its parts: words that are simply there, a hand, a number that counts, a graph, a crowd in which everybody has a clock.
+- `**Look:** product` in `brief.md`. `check` asks for the six lines, `bar` holds a film to the calm frames and rests of the films it was written from and says when it is nervous, dead or too plain, and `qa` opens the way to a long render when the twelve stills are there.
+- The reviewers write down where the words can be read wrong or missed, such as a line that ends in one number above another one, and `npm run qa` lists it as work for the next cut.
+- What the studies had found and no page said. `check` fails a palette of cream, black and one warm accent unless the brand brings it, a line in the brief whose picture only appears, and a plan that never says what leads or how full each second is: it swings by five or more, and is fullest in the last third. A reviewer of the design marks the cream page with the italic serif.
+  [Kinetic](docs/pictures/kinetic.md), [chains](docs/pictures/chains.md), [motion](docs/craft-motion.md) and [the product's screen](docs/ui.md) have the numbers: how a thing changes its shape into the next place, how a screen builds itself, how few things start or stop dead, how a lap halves.
+- `check` fails a film with page furniture on screen: counters like "01 / 05", timecodes, REC, figure numbers. The reviewers of the design count the kind that has no words, such as corner brackets.
+- A film whose sound is all in its own `make.py` no longer needs a `foley.json`, and `npm run photos -- inks` leaves out the pictures of the starter film.
+- The search for old pictures leaves out the inside of bodies, illness and death, and no longer takes the famous works that one museum adds to every answer.
+- **Overload the eye** ([the rule](docs/pictures/level.md#overload-the-eye)): five things move at once, against each other, and no layout stands longer than two seconds. `npm run bar` measures how much of the picture moves at once and in how many directions, and asks for more movement in every look.
+  `brief.md` plans it before a shot is drawn, `npm run qa -- <film> --early` grades no proof that is short of it, and `clock` and `wave` build a crowd that lands on the beat.
+- Motion blur (`Shutter`) keeps a flat colour exactly as it is. It used to land a few steps darker, in a block round whatever moved.
+- `npm run photos -- crop` takes one part out of a large picture and keeps its credit, and `cut` takes many pictures at once and shows every edge on light, black and a strong colour.
+- `npm run listen -- <film>`: ears for an agent that has none. Open models on your own computer say in words what the sound is like, hold it against the brief, and compare the mix with professional launch films. No key. `npm run qa` grades no film whose sound nobody has listened to.
+- Effects from plain words without a key: [how to call earshot](docs/07-sound.md#an-effect-that-nobody-recorded-without-a-key) for a sound that is not among the samples.
+- `npm run photos -- kinds` and `kind`: whole drawers of one kind of picture, sorted by people (the categories of Wikimedia Commons). An agent alone with this kit wrote this for itself, because words brought it a mixed heap.
+- `npm run photos -- art` also asks the Metropolitan Museum of Art, the Art Institute of Chicago and the Wellcome Collection, and puts the strong old pictures first: colour, dark beside light, a large shape. Sheets used to begin with pale pages of small grey lines, and films were made from those.
+- `npm run pieces -- "a list sorts itself"` answers a whole sentence with the nearest moves, where it used to find nothing.
+- A test of the design alone. Two new reviewers get twelve still frames of a film beside twelve of Moons, without names, movement or sound, and mark what nobody chose: words on bars, a cut-out with a line beside it, one heavy sans in every shot. When both call it average, the look is `not yet`. A film of coloured bars had come out `READY TO SHOW` because its look
+  was only ever graded beside Press, which is flat colour itself. Its owner called it sloppy. The new test turns it down, and lets the two films they like through (`tools/qa/design.test.mjs`).
+- Plain bars and lines are counted (`tools/audit/stripes.mjs`). "The amount of plain rectangles and plain lines across this photo is genuinely sickening", said the owner about that film: three or more in 74% of its last cut, against 1% in Moons and 34% in Press. `npm run bar` fails above 45%, and `npm run qa` does not ask anybody to look at such a film.
+- [Nothing comes from your head](docs/pictures/README.md#nothing-comes-from-your-head): one table of what a film needs, where it is found, and what stops you if you made it up. `photos -- sheet`, `pieces -- see` and `fonts -- sheet` keep a list of what was opened, and `npm run qa -- <film> --early` starts only after three kinds of pictures, four finished moves and one sheet of letters.
+- `npm run check` holds the colours in `theme.ts` against the ones that `npm run photos -- inks` read out of the film's pictures, and refuses the colours of the films that come with the kit. The brand's own go in `brief.md`.
+- What a study of 69 launch films and 66 well-liked clips found out about taste, as questions to answer and not as looks to pick from. [Taste](docs/pictures/taste.md) begins with the film that everybody would make, so that yours is not it. It asks whether a picture would be true with a rival's name on it, gives the one shape more than one job and the one colour one meaning,
+  says which feeling has which cause on screen, and has two frames compared instead of one marked. [Where things stand](docs/pictures/balance.md) is the page about placing, with its numbers. [The product's screen](docs/ui.md#five-ways-it-becomes-the-films-own) has five ways to belong to the film. `brief.md` has a line for each answer, and `npm run check` fails a film that leaves one empty.
+- `npm run pieces`: [192 finished moves](docs/parts.md#pieces) by [Leonxlnx](https://github.com/Leonxlnx/cinetic), searched by what they have to do. `show` prints when to use one and its props, `see` draws it. Pieces that break a rule of this kit are named apart, with the rule, and `npm run check` warns when a film leans on more than three.
+- [Where taste comes from](docs/pictures/taste.md): five steps, each with a command and something to look at. Two cold films were designed in words and looked cheap. The ones that looked good at first sight had taken their colours, their shape and their layout from pictures that were already good, so that is the method now.
+  `npm run photos -- look` and `place` lay every picture so that one shape stands in one place, and `inks` reads the colours out of them.
+- A proof before a film. `demo` and `render` draw nothing longer than 14 seconds until `npm run qa -- <film> --early` found something great in a short one, and nothing wrong with its look, motion and flow. The refusal says what to do. The owner's own words open it too. `--early` asks for a filled-in brief first.
+- A new starter film, ten seconds: a send button made many, with one flash in it. It meets every number for movement that a new film is held to. `npm run check` fails a film that still has its picture, colours or words.
+- `npm run check -- <film> --picture` counts the words that are on screen at once, and warns when half of the film has more than ten.
+- [Art or flat, never a texture](docs/pictures/level.md#art-or-flat-never-a-texture). The first film made cold from this kit was woven cloth from its first frame to its name, its screens too, because the page about plates offered weaving and the standard asked for "one material". Its owner: "it should never be a textured main theme". The pages
+  no longer say so. `npm run check` stops a `**Look:**` in `brief.md` that is a material, and a reviewer in `npm run qa` lists every stretch in which the ground, the words or the product's screen look made of one: more than six seconds is `not yet` for `look`, whatever they thought of it.
+- `**Look:** colour` is described as what it is, flat motion with real things on it, and is open to every product, software too.
+- [On a cloud machine](docs/cloud.md): `bash tools/cloud/setup.sh` makes an empty Linux machine ready. The tools go through a proxy where there is one, draw with an installed Chrome when Remotion's cannot be downloaded, and
+  `npm run doctor` says when the network keeps fonts and pictures out.
+- [Go out on the climax](docs/pictures/level.md#go-out-on-the-climax). In the last quarter of a film everything it took apart comes together, whole, is taken away for a moment, and then comes its largest picture and fullest sound, with the name in it. The owner called one end of Moons "very anti climatic", because it shrank back to a
+  small disc, and the next one, which threw its pictures out past us, no better. Moons is 32 seconds now: its wheels close round the moon and an eclipse lights them from behind. Reviewers grade the end under `pace`.
+- [Whole things stay whole](docs/pictures/plates.md#take-them-apart). A heart, a face or a mark is never sliced in two so that its halves can meet. Another whole shape becomes it.
+- [Enterprise level, always](docs/standard.md#enterprise-level-always): the one level every film is made at, without anybody asking. A film now has to hold its own beside the kit's example, one reviewer is enough to hold it back for `idea`, `product`, `flow` or `look`, and an early look in which nobody
+  sees anything great says `START AGAIN`. `npm run master` makes no master of a film that is not `READY TO SHOW`, unless its owner takes it in their own words, and `demo` and `render` say where a film stands.
+- [A picture that changes has no sound of its own](docs/craft-sound.md#what-gets-a-sound). `npm run check` stops a cue that sounds on every picture of a declared burst, and a `why` no longer excuses it.
+- [Plates](docs/pictures/plates.md), a whole film of old pictures, with its own numbers in `npm run bar`: the look of the new example, [Moons](films/moons/README.md), a film about this kit. A [burst](docs/pictures/plates.md#a-burst) of pictures round a shape that does not move no longer counts against a film's `flow`.
+- [One piece of music, never broken](docs/craft-sound.md#one-piece-of-music-never-broken). A film gets one track from the first frame to the last, and the picture is cut to it. An earlier cut of Moons held, stuttered and stopped its music with the picture, and its owner heard it as "choppy and not seamless". The pages, the standard and the listener in
+  `npm run qa` say the same now.
+- [The picture plays the drums](docs/craft-sound.md#the-picture-plays-the-drums). Moons has a new sound, made from nothing: cards and paper are its drums, one singer of about 1919 is its choir and its melody, and every change that is asked for adds a layer. `npm run sound` plays a film's own `sound/make.py` when it has one. The kit has four
+  new recordings of a card that is put down.
+- [The hit is on the beat](docs/craft-sound.md#the-hit-is-on-the-beat), not the start of the move. Moons is timed again on a beat of 16 frames, which halves, and `pulse()` pushes what goes on turning. Its dancing disc turns now, where it changed a drawing every second frame.
+- Moons is half a minute long, in cherry, wine and rose. Three changes are asked for, how it moves, how it sounds and how it looks, and each is answered by an old picture that was made to do it. [How a film gets longer, and how it changes its mood](docs/pictures/plates.md#longer-than-fifteen-seconds).
+- [Plates](docs/pictures/plates.md): old engravings, charts and prints, taken apart and moved by the product. `npm run photos -- art` finds them in two open collections without a key, `Plate` cuts one into rings that turn, and prints it in the product's ink.
+  A face that was drawn before photography no longer stops `npm run check`.
+- [Show what goes wrong on the thing itself](docs/pictures/explain.md#show-what-goes-wrong-on-the-thing-itself), not on a coupon, a ticket or a red cross.
+- [Taste](docs/pictures/level.md#taste): the word and the thing are one picture, no layout comes back, everything on screen has a job. Reviewers grade it under `look`.
+- [Finesse](docs/pictures/level.md#finesse): what moves has a cause you can see, things are drawn whole and stand in their place, one thing is the picture. The pages that asked for constant small movement no longer do. `npm run check` stops a shot
+  that shakes something without saying what shakes it, and reviewers in `npm run qa` can report `shaking`.
+- [`Stand`](docs/parts.md#a-thing-that-stands-in-a-photograph) puts a cut-out into another photograph with the light, the shadow and the wet floor of that room. `npm run check` stops a shot that lays one on top without it, and reviewers can report `pasted`.
+- [Which music](docs/craft-sound.md#which-music). The owner is asked, and with no answer a film gets dark, hypnotic techno with a voice you can barely understand. The starter score was marimba and plucked strings, and is now a kick, a
+  rolling bass, a drone and metal ticks. New films also get a `music-plan.json` in that sound, a section of a plan can have a `voice`, and `npm run check` warns when a brief asks for dark techno and the score plays cheerful instruments.
+- [Explain it first](docs/pictures/explain.md): what a film has to say, and how the picture says it. Every new brief begins with who asks, for what, what the product visibly does and what they have, and a table of the film's lines with what does
+  each one on screen. `npm run check` stops a film without it, and one whose lines are mostly only said. Reviewers in `npm run qa` list the same from the film, and are told how often its picture is swapped in one frame.
+- [The example, frame by frame](films/press/README.md#frame-by-frame): what each second does, why it explains, and its numbers; and [how it got there](films/press/README.md#how-it-got-there), five rough cuts and what each answer changed.
+- [The rule for rendered 3D](docs/worlds.md#the-rule-for-rendered-3d): a real texture, something that makes sense, a movement flat shapes cannot do, or it is drawn flat. `npm run check` stops a film with a rendered shot that loads no
+  picture. The Blender starter was a plain-coloured slab and is now a wooden box, lined with cloth, whose lid opens, with `scan()` for free scanned surfaces.
+- [Seven questions for a rough cut](docs/pictures/explain.md#6-the-rough-cut-and-seven-questions). The whole film is cut small and early, and thrown out where it does not explain, before anything is rendered large.
+- The review answers to two real verdicts (`tools/qa/verdicts.test.mjs`): the film its owner approved comes out ready, and the one they turned down does not, although both reviewers liked it better. `pace`, `feeling` and `surprise` are directions
+  now and hold no film back, and a film that does not show its product is never the better one of two.
+- `npm run qa`: a round of review by new agents of the same kind as the one that made the film. Between them they open every frame, take the sound apart slowed down, and grade the film against
+  [the standard](docs/standard.md) beside its best earlier cut. Faults planted in their copies show whether they looked, and only somebody else can close a finding ([the round](docs/08-review-loop.md)).
+- [The standard](docs/standard.md): the ten things that make a launch film great. Two of them have to be, not all.
+- `npm run spark` and "Drawn by lot" in every new brief: three limits nobody chose. [Play first](docs/pictures/README.md#play-first) is a step in which nothing is judged.
+- [The product's screens, rebuilt in code](docs/ui.md). `npm run check` warns about a screenshot in a film, about a join that is used more than twice, and stops a film whose brief has no chain.
+- `films/dot`, a second film about the kit, kept to show how a product's screen is drawn in code. It is not an example of a film: its owner found that it does not explain the product.
+- [The tech look](docs/pictures/tech.md), and `**Look:** tech` or `colour` in `brief.md`. New films start dark, with one signal colour. `npm run bar` holds each look to its own
   numbers, measured on twelve software and AI launches, and no longer pushes every film towards bright grounds.
 - The example film ends on its melon wedge turning into a chrome play mark, one move from the shot before (`films/press/blender/chrome.py`).
 - The example film's music runs into the can lid without a gap, and the sound guide no longer tells you to stop the band before a drop.
 - Tech parts: `Night`, `Filmed`, `Lamps`, `Cells` and `plot` (`src/engine/tech.tsx`).
 - No faces from online photos. `npm run photos` turns down a search for people, leaves people out of the results and stops at a photo that shows a face, and
-  `npm run check` fails a film with one. A stock licence covers the picture, not the person in it ([photos](docs/06-photos.md#people)).
-- [Chains](docs/chains.md) and [worlds](docs/worlds.md): the kit's method is now one thing turning into the next, in real places, instead of a device on plain ground.
-- [The level](docs/level.md): what a finished film does second by second, and the numbers it is held to. `npm run bar` now measures how fast a film starts,
+  `npm run check` fails a film with one. A stock licence covers the picture, not the person in it ([photos](docs/06-photos.md#no-faces)).
+- [Chains](docs/pictures/chains.md) and [worlds](docs/worlds.md): the kit's method is now one thing turning into the next, in real places, instead of a device on plain ground.
+- [Brand](docs/brand.md): a one-page set-up for a product that has only a name and a mark.
+- [The level](docs/pictures/level.md): what a finished film does second by second, and the numbers it is held to. `npm run bar` now measures how fast a film starts,
   how long you wait for something new, how much colour and how many places it has. `**Energy:** calm` in `brief.md` is for a quiet film.
 - [Parts](docs/parts.md): the moves of the example film as shared code. Letters that take any width and push each other, one outline becoming another,
   moving fronts, words as windows, a film showing its own shots.
@@ -110,13 +117,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `npm run stills -- <film> --no-words` hides all type, to see whether the pictures say anything on their own.
 - `npm run photos -- cut --ellipse` cuts a plate or a cup by its shape, `bw --keep-colour` keeps a cut-out's alpha, and `credits` also writes the page to
   post with the film.
-- `npm run review` holds a film without reference films to [the level](docs/level.md).
+- `npm run review` holds a film without reference films to [the level](docs/pictures/level.md).
 - `npm run smooth` finds every frame that jumps and every stretch where nothing moves.
 - [`Shutter`](src/engine/Shutter.tsx): real motion blur for the fast stretches of a flat scene.
 - `npm run check` warns when code, a command or a file name is on screen, unless `brief.md` says the viewers write code.
 - The sampler has a classical guitar (FreePats, public domain), and `roll` strums a chord.
-- A direction engine that finds the film's idea before anything is built. [The method](docs/direct.md): dig sourced facts, have another model write the obvious film so it is banned, write many "X is also Y" ideas, sketch one still each, and a person picks from a contact sheet. `npm run direct`, `npm run sketch` and `npm run pick`. Abstract and product films use the same steps; a dial says how much of the film shows the product working.
-- [Moves](docs/moves.md): the eight ways people found the idea in 41 studied launch films.
+- A direction engine that finds the film's idea before anything is built. [The method](docs/pictures/direct.md): dig sourced facts, have another model write the obvious film so it is banned, write many "X is also Y" ideas, sketch one still each, and a person picks from a contact sheet. `npm run direct`, `npm run sketch` and `npm run pick`. Abstract and product films use the same steps; a dial says how much of the film shows the product working.
+- [Moves](docs/pictures/moves.md): the eight ways people found the idea in 41 studied launch films.
 - `npm run audit` measures a film's fixed region (from `score.md` or `--invariant`) across every cut. A film whose fixed thing holds may flip its ground at every cut; one whose fixed thing breaks fails.
 - Printed photographs: halftone, stencil, dot grid and grade through `@remotion/effects`, and two-ink riso, line screen and ordered dither ([craft-look](docs/craft-look.md#printed-photographs)). `npm run check` fails a film that simulates a material with an effect.
 - `memory/devices.log`: every idea a film picks is struck for later films.
@@ -127,24 +134,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- The instructions were read by two other models, and every place where two pages disagreed is settled in one: new places and the one place, the size of words, code on screen, tilted screens, filters on pictures, the last note, and where ideas may come from. Pages are read when they are needed and not all at the start.
-- Type is small, in a normal face at a medium weight, unless the brand has its own. `npm run audit` no longer warns when a film keeps to one weight.
-- The collage look is one continuous place by default. A run of quick cuts is a choice, one at most, and no filter goes over everything.
-- The dark look has [a table of moves](docs/collage.md#moves-that-real-films-use) seen frame by frame in real films, and films take their moves from it, from the chains or from a film they studied. A picture that is swapped never bounces.
-- Pictures from the internet are welcome when [their licence allows it](docs/06-photos.md#what-may-be-used), and a person in a photo is a question with an answer, no longer an error. Generated people and AI video stay out.
-- The press film is the standard for pace, motion, joins and sound. Agents match how it moves and never copy its look.
-- The product leads the picture: rendered 3D and drawn characters are extras no film needs.
-- Photographs and rendered 3D are now accents that have to pass a test, not the starting point. The order of choice in [worlds](docs/worlds.md), the skills, the brief and the messages of the checks all say so.
-- Things move, sentences stand. The rules that kept everything moving at all times are gone. A line arrives once, settles and is read.
-- A film starts from one finished picture that only this company could have, before the chain. The brand's own typeface comes first.
-- A tech film needs less movement (5, was 8, and 4 in the first 1.5 seconds). Both looks may stand still for 15.5% of the time, as the studied films do.
-- The starter film uses medium letters, turns its card once for each thing, and carries a dashed outline instead of a blank white card. Films made from it had copied both.
-- One limit for time standing still in `npm run bar` and the docs. The numbers of both looks are in [one table](docs/level.md#in-numbers), and the smallest sizes of
+- **A new film is a [screen film or an act film](.agents/skills/make-launch-film/SKILL.md#first-which-film)**, and the front page, the map and the method begin with that choice. Everything that belongs to films made of pictures has a shelf of its own, [docs/pictures/](docs/pictures/README.md), and is opened when the person asks for one. There the look to start from is [kinetic](docs/pictures/kinetic.md), and a whole film of old pictures is the exception.
+- **Old pictures are [flashes](docs/pictures/flashes.md):** half a second, on a word that means something else too. Reaching for the top is Icarus, live by sunrise is Aurora. The page has 26 of them with their pictures, all free to use. `flashes` in `timing.ts` says when, `Flash` lays the picture so that its sun is the product's button, and `npm run check` stops one that is too long, too close to the next, without a
+  second meaning in `brief.md`, or anywhere else in the film.
+- The kit is for software, and only for software: apps, AI agents, developer tools, platforms. The pages no longer send an agent to a look for food, toys or machines.
+- One limit for time standing still, 10%, in `npm run bar` and the docs. The numbers of both looks are in [one table](docs/pictures/level.md#in-numbers), and the smallest sizes of
   type in [another](docs/craft-motion.md#type).
 - The Colab guide says how to read the log, bring back one file and check that it arrived whole.
 - The example briefs are tech launches: a monitor, a coding agent, a gadget.
 - `npm run photos -- cut` always uses the model for objects. `--object` still works and changes nothing.
-- The treatment and pitch files are gone. The plan is one page, `brief.md`, and `timing.ts` ([how](docs/03-treatment.md)).
+- The treatment and pitch files are gone. The plan is one page, `brief.md`, and `timing.ts` ([how](docs/pictures/treatment.md)).
 - `npm run new` starts at 120 BPM and 36 seconds, and takes 150.
 - A steady bass or level is advice in `npm run bar`, not a failure.
 - The make-launch-film skill is six steps, and its main gate is eight finished seconds in motion instead of an approved still.
@@ -159,9 +158,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
-- `Shutter` no longer darkens a flat pale ground by a few steps on the frames it blurs, and fast moves show fewer separate copies.
-- A new film no longer comes with the empty `direction/` and `blender/` folders, which were read as forms to fill in. `npm run direct -- <film> --init` still makes the first.
-- `npm run fonts -- use` says which of the starter film's placeholder fonts are still there, and `npm run bar` says what its numbers for sound and stillness count.
+- `npm run photos -- cut` works again. The newest numpy took away a function its cutter calls, so it stopped before the first picture.
+- `npm run check -- <film> --picture` counts a word in motion blur once, not once for every copy the blur draws.
+- A search for old pictures that found nothing because the collections were busy says so, and no longer looks like an answer.
 - Rendering a film loads the fonts of that film only, so a font missing from another film no longer stops it.
 - `ramp` says which numbers it was given when they are not real frames or run backwards.
 - `npm run smooth` names the right shot in a 60 fps master.

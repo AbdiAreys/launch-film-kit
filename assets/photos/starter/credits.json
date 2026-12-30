@@ -1,0 +1,14 @@
+{
+  "note": "The picture of the starter film's flash (docs/pictures/flashes.md).",
+  "photos": {
+    "flash-aurora": {
+      "file": "flash-aurora.jpg",
+      "source": "The Metropolitan Museum of Art",
+      "license": "CC0",
+      "year": 1769,
+      "photographer": "Giovanni Battista Tiepolo",
+      "title": "The Chariot of Aurora",
+      "photo_url": "https://www.metmuseum.org/art/collection/search/438026"
+    }
+  }
+}

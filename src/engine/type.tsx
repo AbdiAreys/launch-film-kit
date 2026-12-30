@@ -2,7 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {fontFacts} from './fonts';
 import {useWidths} from './measure';
-import {brake, ease, gather, grid, lerp, ramp, rand} from './motion';
+import {ease, grid, lerp, ramp, rand} from './motion';
 
 // How words arrive, stay and leave, built from what 39 launch films do (docs/craft-motion.md, "Type moves").
 // What the films do: a word is cut in, or it rises a little out of nothing, or it clears from a blur, or it is typed.
@@ -36,8 +36,7 @@ export const fontOf = (s: TypeStyle) => {
   }
   return `${s.italic ? 'italic ' : ''}${s.weight ?? 400} ${s.size}px ${s.family}`;
 };
-/** How far the baseline sits above the bottom of a line box as tall as the type, in em. */
-export const baseOf = (s: TypeStyle) => s.base ?? fontFacts(s.family)?.base ?? 0.1;
+const baseOf = (s: TypeStyle) => s.base ?? fontFacts(s.family)?.base ?? 0.1;
 const spacing = (s: TypeStyle) => (s.tracking ?? -0.02) * s.size;
 
 /** How a unit (a word, or a letter) comes in.
@@ -130,51 +129,6 @@ export const Line: React.FC<{
             {word}
           </Unit>
         );
-      })}
-    </>
-  );
-};
-
-/** A piece of a line with its own weight, size, face or colour. `tight` puts it against the piece before, without a space. */
-export type Run = Partial<TypeStyle> & {text: string; tight?: boolean};
-
-/** One sentence whose pieces share a baseline and differ for a reason: the word that carries it is heavier or larger, a
- * name a machine wrote is in the machine's letters. `style` is what every piece starts from. It arrives as a whole,
- * `stagger` frames between pieces, then stands.
- *
- *   <Runs style={say(130, {weight: 300})} runs={[{text: 'Now it'}, {text: 'waits.', weight: 700, size: 190}]} at={12} x={110} y={600} align="left" /> */
-export const Runs: React.FC<{
-  runs: readonly Run[];
-  style: TypeStyle;
-  at: number;
-  stagger?: number;
-  x: number;
-  y: number;
-  align?: 'center' | 'left' | 'right';
-  enter?: EnterOpts;
-  leave?: Leave;
-}> = ({runs, style, at, stagger = 1, x, y, align = 'center', enter = {how: 'mask'}, leave}) => {
-  const f = useCurrentFrame();
-  const styles = runs.map(({text: _text, tight: _tight, ...own}): TypeStyle => ({...style, ...own}));
-  const spec = (text: string, s: TypeStyle) => ({text, font: fontOf(s), spacing: spacing(s)});
-  const m = useWidths([...runs.map((r, i) => spec(r.text, styles[i])), ...styles.map((s) => spec(' ', s))]);
-  if (!m) return null;
-  // the space between two pieces is the smaller one's, so a large word does not push its neighbours away
-  const space = (i: number) => m[runs.length + i] + (styles[i].space ?? 0) * styles[i].size;
-  const gap = runs.map((r, i) => (i === 0 || r.tight ? 0 : Math.min(space(i - 1), space(i))));
-  const total = runs.reduce((a, _, i) => a + gap[i] + m[i], 0);
-  let left = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
-  return (
-    <>
-      {runs.map((r, i) => {
-        const rx = left + gap[i];
-        left = rx + m[i];
-        const a = arrival(f, at + i * stagger, enter, leave);
-        return a.shown ? (
-          <Unit key={i} x={rx} y={y} style={styles[i]} a={a} mask={enter.how === 'mask' || leave?.how === 'mask'} width={m[i]}>
-            {r.text}
-          </Unit>
-        ) : null;
       })}
     </>
   );
@@ -430,9 +384,9 @@ export const zoomIn = (f: number, amount = 0.1, frames = 14) => 1 - amount * (1 
 export const landIn = (f: number, from = 1.06, frames = 9) => lerp(from, 1, ramp(f, 0, frames, ease.arrive));
 
 /** A whip: how far (in frame widths) shot A has travelled into its exit, and shot B from its entry. Cut mid-blur; the
- * next shot finishes the whip in the same direction, braking: most of the way by its 4th frame, at rest by its 8th. */
-export const whipOut = (f: number, cut: number, frames = 6) => gather(f, cut - frames, cut);
-export const whipIn = (f: number, frames = 8) => 1 - brake(f, 0, frames);
+ * next shot finishes the whip in the same direction and is sharp by its 4th frame. */
+export const whipOut = (f: number, cut: number, frames = 6) => ramp(f, cut - frames, cut, ease.in);
+export const whipIn = (f: number, frames = 4) => 1 - ramp(f, 0, frames, ease.out);
 
 /** One or two frames of the picture inverted before a cut. Once an act at most. */
 export const flashed = (f: number, cut: number, frames = 2) => f >= cut - frames && f < cut;

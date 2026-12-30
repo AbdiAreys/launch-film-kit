@@ -2,7 +2,7 @@
 // quickest way to look at what you just changed.
 import fs from 'node:fs';
 import path from 'node:path';
-import {CHROMIUM, FRAME_TIMEOUT, ROOT, cli, die, loadTiming, needDeps, pickFilm} from './lib.mjs';
+import {FRAME_TIMEOUT, ROOT, browserOptions, cli, die, loadTiming, needDeps, pickFilm} from './lib.mjs';
 import {contactSheet} from './media.mjs';
 import {bundleFilm, filmOf, pickComposition} from './remotion.mjs';
 
@@ -36,7 +36,7 @@ const shots = fs.existsSync(path.join(ROOT, 'films', id, 'timing.ts')) ? (await 
 const {openBrowser, renderStill} = await import('@remotion/renderer');
 const serveUrl = await bundleFilm(filmOf(id));
 const inputProps = o['no-words'] ? {wordless: true} : {};
-const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
+const browser = await openBrowser('chrome', browserOptions());
 const composition = await pickComposition(serveUrl, id, browser, inputProps).catch((e) => die(e.message));
 const last = composition.durationInFrames - 1;
 const frames = which.flatMap((w) => {

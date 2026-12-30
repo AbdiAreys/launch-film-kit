@@ -1,51 +1,48 @@
 # Launch Film Kit
 
-Make a product launch film on one computer: motion design in Remotion, the real product on screen, type, light and colour, a
-score and foley locked to the picture. This file is the map; the skills hold the method.
+Launch films for software (an app, an AI agent, a developer tool, a platform; never a thing you can hold), made by a coding agent on one computer: the product's own screens drawn in code, real photographs that act, motion design in Remotion, music and sound.
 
-## Start here
+**To make, finish or re-cut a film, open [make-launch-film](.agents/skills/make-launch-film/SKILL.md). It is short, it is the whole method, and it says when to open anything else.** Its first step is to choose between the two films, one that stands on the product's screen and one in which a real thing acts out what the product does. Do not read the rest of the kit first.
 
 | You were asked to | Follow |
 | --- | --- |
-| Make, finish or re-cut a launch film | [make-launch-film](.agents/skills/make-launch-film/SKILL.md), the director. It calls the others |
+| Make a film of pictures that never holds still, like [Press](films/press/README.md) or [Moons](films/moons/README.md) | [Films made of pictures](docs/pictures/README.md), only when the person asks for one. It has rules of its own |
 | Break down a reference film | [study-launch-films](.agents/skills/study-launch-films/SKILL.md) |
-| Find the idea | [pitch-launch-film](.agents/skills/pitch-launch-film/SKILL.md) |
+| Find the idea, when the ideas are all ordinary | [pitch-launch-film](.agents/skills/pitch-launch-film/SKILL.md) |
 | Choose or fix the type | [set-film-type](.agents/skills/set-film-type/SKILL.md) |
-| Make or fix the sound | [score-launch-film](.agents/skills/score-launch-film/SKILL.md) |
+| Make or fix the music and the mix | [score-launch-film](.agents/skills/score-launch-film/SKILL.md) |
+| Take sound effects out, or make the few somebody asked for | [launch-sfx](.agents/skills/launch-sfx/SKILL.md) |
 | Say what is wrong with a film | [review-launch-film](.agents/skills/review-launch-film/SKILL.md) |
-| Learn a move from a film you admire | [Rebuild it](docs/rebuild.md) |
-| Build the product's screens | [A real screen, as code](docs/app.md) |
-| Design a move, a transition or a slow stretch | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), another author's work, bundled whole. Where it and this kit disagree, the kit's rules win |
 
-## Ask first
+On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/setup.sh` first, then read [On a cloud machine](docs/cloud.md).
 
-**No film is designed before the person has been asked how it should feel and has picked a direction from pictures.** `npm run ask -- <film>` prints the questions, `npm run explore -- <film>` draws the three directions, and `new`, `demo`, `render`, `master` and `check` stop until both are done.
-[The start](docs/start.md) says how, also when you were told to run alone.
+## Five things that always hold
 
-## Look at a video one way
-
-`npm run inspect -- shots <video>` (Gemini Helium watches it all and flags two or three moments), then `board` (the arc on one or two sheets), then `zoom` on a flagged moment (twenty frames at most). Never turn a video into pictures with ffmpeg or a script of your own. [Why, and how](docs/02-reference-study.md#look-at-a-video).
-
-## Read in the order you need it
-
-The skill [make-launch-film](.agents/skills/make-launch-film/SKILL.md#what-to-read-and-when) says what to open before the directions, what after, and what at each step. Do not read everything at once.
-
-Each rule has one home and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
+1. **[What a company would pay a studio for](docs/standard.md#enterprise-level-always), whether or not anybody asks for it.** A film is finished when the person who asked for it says so. Until then it is a cut, and you say so when you send it.
+2. **Show it early.** Twelve stills before anything moves, then rough cuts. The person's words beat every number and every reviewer.
+3. **Each rule has one home,** and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
+4. **A few things hold, and the rest is free:** eight in [a screen film](.agents/skills/make-launch-film/SKILL.md#what-holds-and-what-is-yours), seven steps in [an act film](docs/act-film.md). Hold them, then surprise.
+5. **Each kind of film is measured by its own rules.** `**Look:**` in `brief.md` says which one it is, `product` for a screen film and `act` for an act film, and `check`, `bar` and `qa` read it there.
 
 ## Files
 
 | Path | What is there |
 | --- | --- |
-| `films/<film>/` | One film: `brief.md` with the person's answers, `kit/` (the brand), `explore/` (the directions and the pick), `frames.md` (every frame, looked at), `timing.ts` (every frame number), `product.tsx` (everything that belongs to the product), `Film.tsx`, `shots/` for what the acts do not cover, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
-| `films/press/` | The standard: pace, motion, joins and sound. Match how it moves, never reuse its look. Its soda and guitar are rendered 3D, an extra no film needs |
-| `films/hourfold/` and the rest | [Examples](docs/examples.md) for invented products, each another direction, taste and kind of business. Each has an `example.json` that says what to learn from it |
-| `public/<film>/` | What the film loads: `photos/`, `clips/` (footage), `captures/` (the real product), `audio/`, `fonts/`; `3d/` and `textures/` only with rendered 3D |
-| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, the [acts](docs/parts.md#acts), the [parts](docs/parts.md) and, in `app/`, [the product's screens](docs/app.md) |
-| `templates/film/` | What `npm run new` copies: a whole film at the level, in four shapes, with everything to replace in `product.tsx` |
-| `assets/` | What the kit gives a film: fonts, samples to play a score on, idea cards, and one real place to start in (`pictures/starter/`) |
+| `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `kit.tsx` (colours, letters, parts; a film of pictures keeps its colours in `theme.ts`), `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
+| `films/slowlane/`, `films/bygone/` | **The examples of a screen film**, for invented products: [how they and a third one were built](docs/three-films.md), and [Slowlane](films/slowlane/README.md) and [Bygone](films/bygone/README.md) frame by frame. Take over how they are made, never their look |
+| `films/sayso/` | A screen film without a window: calm lines set its pace, four cursors are its actors, and the product is one sentence. [Why and how](films/sayso/brief.md) |
+| `films/chameleon/`, `films/rooster/` | **The examples of an act film**, both for the same invented product: [Chameleon](films/chameleon/README.md) and [Rooster](films/rooster/README.md) frame by frame |
+| `films/press/` | The example of a film made of pictures, about this kit: [what it does, frame by frame](films/press/README.md#frame-by-frame). Learn how it is made, never reuse its look |
+| `films/moons/` | Another one, made of old pictures: [frame by frame](films/moons/README.md#frame-by-frame) |
+| `films/dot/` | A second film about the kit, only to see how a product's screen is drawn in code. It does not explain its product, so it is no example of a film |
+| `films/hourfold/` | An older example, for an invented product: one device on plain ground |
+| `public/<film>/` | What the film loads: `photos/`, `audio/`, `fonts/`, `captures/` (the real product, to draw its screens from); `3d/` and `textures/` only with rendered 3D |
+| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, and the [parts](docs/parts.md): how everything moves (`flow.ts`), a product's screen (`product.tsx`), cursors with a character (`hands.tsx`), a photograph that acts (`puppet.tsx`), letters as shapes (`letters.ts`) |
+| `src/cinetic/` | 192 finished moves by [Leonxlnx](https://github.com/Leonxlnx/cinetic): type, joins, camera, interface, objects. `npm run pieces` finds one by its job. Take the move and never its look, one or two in a film ([how](docs/parts.md#pieces)) |
+| `templates/` | What `npm run new` copies: `film/` for a screen film, `act/` with `--act`, `picture/` with `--picture` |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
-| `memory/` | The ideas and cards earlier films used, and what owners picked or turned down, so no film repeats one |
-| `docs/` | The pages of each step, [tastes](docs/taste.md#3-take-one-taste-and-go-all-the-way) (a point of view each, with code), [assets](docs/assets.md) (where to get footage, pictures, sounds and fonts), a guide for each kind of work (`01` to `09`), [craft](docs/craft.md) and its pages, [briefs](docs/briefs.md) for other agents, [lessons](docs/lessons.md) |
+| `memory/` | The devices earlier films used and what owners picked, so no film repeats one |
+| `docs/` | A guide for each kind of work (`01` to `09`), [the product's screen in code](docs/ui.md), [craft](docs/craft.md) and its pages, [lessons](docs/lessons.md). `docs/pictures/` is only for [films made of pictures](docs/pictures/README.md) |
 | `references/`, `out/` | Other people's films, and everything generated. Never committed |
 
 ## Commands
@@ -54,12 +51,11 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
 
 | | |
 | --- | --- |
-| Start | `doctor` `ask` `explore` `new` `capture` |
-| Go round again | `round` keeps the version they saw and what they said, then shows approved, last and now on one picture |
-| Learn | `examples` `inspect` `study` `watch` |
-| Find the idea | `cards` `direct` `sketch` `pick` |
-| Build | `studio` `stills` `photos` `footage` `sounds` `icons` `fonts` `beats` `voice` `sound` `demo`, and with rendered 3D `textures` `3d` |
-| Judge | `check` `frames` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
+| Start | `doctor` `new` `capture` |
+| Learn | `study` `watch` |
+| Find the idea | `spark` `direct` `sketch` `pick` |
+| Build | `studio` `stills` `photos` `fonts` `pieces` `beats` `sound` `demo`, and with rendered 3D `textures` `3d` |
+| Judge | `qa` (new agents look at every frame, take the sound apart and grade the film), `listen` (what the sound is like, in words, for an agent that cannot hear), `check` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
 | Finish | `render` `master` |
 | The kit itself | `assets` (what each film has in `public/`) `typecheck`, and `npm test` |
 
@@ -71,5 +67,9 @@ Each rule has one home and the other pages link to it. If two pages disagree, th
   `src/engine/motion.ts`.
 - Load fonts with `filmFonts`, never from a web address. Measure text with `useWidths`, which waits for them; never guess
   a width.
-- Every photo, clip, font, sample and 3D asset that is not yours gets a line: a film's in `films/<film>/credits.md`, the kit's own in `CREDITS.md`.
+- Every photo, font, sample and 3D asset that is not yours gets a line: a film's in `films/<film>/credits.md`, the kit's own in `CREDITS.md`.
+- A new rule or check has to let the example of its kind pass: `films/slowlane` or `films/bygone`, `films/chameleon` or `films/rooster`, `films/press`. If it fails, the rule is wrong (`tools/qa/verdicts.test.mjs`).
+- Before the kit itself is called better, make three proofs for three products that have nothing in common, and lay twelve frames of each side by side. If they look like one film in three colours, the kit has a look of its own, and that is a fault.
+- The bar only goes up. Never write a verdict, an answer of a reviewer or a word of the owner yourself.
+- A check that fails is about the film, so change the film. Never add movement, words or a comment only to get past a check or a number, and never change a check while you make a film. If one is wrong, say so in your report.
 - No key in a file, a log or a commit. Paid steps show their cost with `--dry-run` and wait for a yes.

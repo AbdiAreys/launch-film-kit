@@ -37,25 +37,6 @@ The skies in Hourfold, one an hour, in `public/hourfold/photos/` (`day.jpg` is a
 
 They were cropped, and graded into one day. Hourfold does not exist; the photographers and Unsplash have nothing to do with it.
 
-## The place the starter films begin in
-
-In `assets/pictures/starter/`, all free to use with no conditions. `credits.json` there has a line for each file, and `npm run new` and `npm run explore` copy it with the pictures.
-
-| Picture | By | From |
-| --- | --- | --- |
-| `house`, `house-near` | Jarod Guest and Greg Zaal | [Glasshouse Sunset](https://polyhaven.com/a/glasshouse_sunset), Poly Haven, CC0 |
-| `inside`, `kitchen` | Dario Barresi | [Glasshouse Interior](https://polyhaven.com/a/glasshouse_interior), Poly Haven, CC0 |
-| `stars` | Greg Zaal | [Aarfontein Night](https://polyhaven.com/a/aarfontein_night), Poly Haven, CC0 |
-| `spruce` | Andreas Mischok | [Lago Disola](https://polyhaven.com/a/lago_disola), Poly Haven, CC0 |
-| `deck` | Dimitrios Savva and Jarod Guest | [Treetop Balcony](https://polyhaven.com/a/treetop_balcony), Poly Haven, CC0 |
-| `lodge` | Sergej Majboroda | [Wooden Motel](https://polyhaven.com/a/wooden_motel), Poly Haven, CC0 |
-| `reed` | Greg Zaal | [Sabie Tent](https://polyhaven.com/a/sabie_tent), Poly Haven, CC0 |
-| `hearth` | Greg Zaal and Jarod Guest | [Qwantani Patio](https://polyhaven.com/a/qwantani_patio), Poly Haven, CC0 |
-| `pier` | Greg Zaal | [Bell Park Pier](https://polyhaven.com/a/bell_park_pier), Poly Haven, CC0 |
-| `moon` | NASA's Scientific Visualization Studio | [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), public domain |
-
-They are flat views cut out of photographs that go all the way round. The house's sky was cut away, and the stars put in its place.
-
 ## Photographs and scans in Press
 
 From Unsplash, under the [Unsplash licence](https://unsplash.com/license), not MIT:
@@ -79,15 +60,35 @@ photographers and Unsplash have nothing to do with them.
 The cloth, the woods and the photo studio that the chrome mirrors are from [Poly Haven](https://polyhaven.com),
 public domain (CC0).
 
+## Pictures in Moons
+
+All public domain or CC0. [films/moons/credits.md](films/moons/credits.md) has the page of each one.
+
+| What | Whose | From |
+| --- | --- | --- |
+| Evenings, a feast and flowers | Hokusai, Hiroshige (two), Frederic Edwin Church, Charles François Daubigny, Odilon Redon (two), and painters of Lucknow and the Pahari kingdoms whose names are not known | Cleveland Museum of Art, Open Access |
+| The camellia | Abbé Laurent Berlèse, 1839 to 1843 | Cleveland Museum of Art, Open Access |
+| Two carved dishes | Lacquer, China, 1271 to the early 1400s | Cleveland Museum of Art, Open Access |
+| The map of the sky | Andreas Cellarius, 1660 | Wikimedia Commons |
+| The paper wheels | Peter Apian, 1540, in the copy of the Metropolitan Museum of Art | Wikimedia Commons |
+| The dancing couple | Eadweard Muybridge, 1893, Library of Congress | Wikimedia Commons |
+| The songs written as a circle and as a heart | Baude Cordier, about 1400, Chantilly Codex | Wikimedia Commons |
+| The moon | Jean-Dominique Cassini, 1679 | Wikimedia Commons |
+
+They were cropped, one shape in each was printed in another ink, and the wheels were cut into rings.
+
 ## Fonts
 
 | Film | Fonts |
 | --- | --- |
+| Moons | Instrument Sans |
 | Press | Bricolage Grotesque, Anton, Instrument Sans; Chango on the can, Alfa Slab One on the guitar, Anybody for everything the font launch says, and Host Grotesk and Geist Mono on the last card |
 | Hourfold | Jost; Radio Canada Big, Cabin, Agbalumo, Baloo 2, Phudu and Tilt Neon for the six cities |
 
-Starter fonts in `assets/fonts/starter/`: Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,
-Gabarito and IBM Plex Mono. `letters.json` beside them is the outline of Anybody at three widths and three weights, made by `npm run fonts -- stretch`.
+The starter film's picture in `assets/photos/starter/` is [The Chariot of Aurora](https://www.metmuseum.org/art/collection/search/438026) by Giovanni Battista Tiepolo, 1769, from The Metropolitan Museum of Art, CC0.
+
+Starter fonts in `assets/fonts/starter/`: Host Grotesk, Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,
+Gabarito and IBM Plex Mono.
 
 All are free under the SIL Open Font License 1.1. The files come from [Fontsource](https://fontsource.org), unchanged, and each
 one's licence with its makers' names is beside it as `<font>-LICENSE.txt`. The personality scores in `assets/fonts/catalog.json` are
@@ -100,6 +101,31 @@ from the [Google Fonts](https://github.com/google/fonts) repository.
 *Here:* added, and the interface file that made it a separate skill is left out.
 `src/engine/Handoff.tsx` and `src/engine/Ink.tsx` rebuild five of its effects for Remotion.
 
+## Listening and effects
+
+`npm run listen` calls [earshot](https://github.com/Leonxlnx/earshot) by **Leonxlnx** (MIT), in one fixed version that uv fetches when it is used. Nothing of it is in this repository. Its models come from their own authors: CLAP (`laion/larger_clap_general`, Apache-2.0) and AST (`MIT/ast-finetuned-audioset-10-10-0.4593`, BSD-3-Clause).
+
+## Cinetic's motion pieces
+
+`src/cinetic/` is the motion library of [Cinetic](https://github.com/Leonxlnx/cinetic) by **Leonxlnx**: 192 finished moves for Remotion with the kit under them, their demo
+reels and their pages, from `skills/cinetic` at commit `3f7836b`, under the [MIT licence](src/cinetic/LICENSE.txt). Thank you. Changed: the paths and commands in the pages, the photographs
+in the reels, and where a piece looks for a picture. `Reels.tsx`, `index.ts` and `npm run pieces` are ours.
+
+The company marks in `public/cinetic/logos/` came with it. Each is its owner's trademark; [the list](public/cinetic/logos/CREDITS.md) says where every file is from and under which licence. Show one only to
+name a product yours works with. The pieces also use [Lucide](https://github.com/lucide-icons/lucide) (ISC), [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0), [three.js](https://github.com/mrdoob/three.js) (MIT)
+and Inter, Geist, Geist Mono, Newsreader and Caveat from [Fontsource](https://fontsource.org) (SIL Open Font License 1.1), all installed with npm.
+
+The photographs in the reels, in `public/cinetic/img/`, are flat views cut out of photographs that go all the way round, from [Poly Haven](https://polyhaven.com), CC0:
+
+| Picture | By | From |
+| --- | --- | --- |
+| `house` | Jarod Guest and Greg Zaal | [Glasshouse Sunset](https://polyhaven.com/a/glasshouse_sunset) |
+| `spruce` | Andreas Mischok | [Lago Disola](https://polyhaven.com/a/lago_disola) |
+| `deck` | Dimitrios Savva and Jarod Guest | [Treetop Balcony](https://polyhaven.com/a/treetop_balcony) |
+| `lodge` | Sergej Majboroda | [Wooden Motel](https://polyhaven.com/a/wooden_motel) |
+| `reed` | Greg Zaal | [Sabie Tent](https://polyhaven.com/a/sabie_tent) |
+| `pier` | Greg Zaal | [Bell Park Pier](https://polyhaven.com/a/bell_park_pier) |
+
 ## Shader-skills formulas
 
 `src/engine/inks.tsx` adapts formulas from [shader-skills](https://github.com/gokayfem/shader-skills) by gokayfem, under
@@ -107,11 +133,6 @@ the [MIT licence](https://github.com/gokayfem/shader-skills/blob/main/LICENSE): 
 `skills/shader-art-coding/glsl/pattern.glsl` (`filteredStripes`, generalized to a variable duty cycle for `lineScreen`) and
 the cell repetition and rotation coordinates in `skills/shader-art-coding/glsl/domain.glsl` (`domRepeatId` and its
 `rot2`/period grid) for the ordered dither and line screen. No `sdf2d.glsl` code is used.
-
-## Interface icons
-
-The strokes in `src/engine/app/icons.ts` are from [Lucide](https://github.com/lucide-icons/lucide) under the [ISC licence](https://github.com/lucide-icons/lucide/blob/main/LICENSE), some of them from Feather by Cole Bemis under the MIT
-licence. The path data is unchanged.
 
 ## Face detector
 

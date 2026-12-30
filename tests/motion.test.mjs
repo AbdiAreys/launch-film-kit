@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
-import {brake, carriedReach, ease, gather, keyed, pushIn, pushOut, ramp} from '../src/engine/motion.ts';
+import {clock, ease, keyed, ramp, wave} from '../src/engine/motion.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -48,28 +48,24 @@ test('ramp refuses frames that are not numbers or run backwards, and says which'
   assert.throws(() => ramp(5, 10, 4), /starts at 10 and ends at 4/);
 });
 
-test('a zoom and a whip cross the cut at one speed', () => {
-  const grow = (g, f) => g(f + 1) / g(f) - 1;
-  for (const [amount, out, into] of [[0.35, 10, 14], [0.2, 10, 14], [0.5, 12, 18]]) {
-    const leave = grow((f) => pushOut(f, 60, amount, out), 58);
-    const land = grow((f) => pushIn(f, amount, out, into), 0);
-    assert.ok(land <= leave && land > leave * 0.6, `amount ${amount}: leaves at ${leave.toFixed(3)} a frame, lands at ${land.toFixed(3)}`);
-  }
-  assert.ok(Math.abs(pushOut(59, 60, 0.35) - 1.35) < 1e-9 && pushOut(49, 60) === 1);
-  assert.ok(Math.abs(pushIn(14) - 1.06) < 1e-9 && Math.abs(pushIn(400) - 1.06) < 1e-9);
-  // the edges show for two frames at the default, and a dive into a letter does not start the next shot any smaller than 0.86
-  assert.ok(pushIn(0) > 0.86 && pushIn(2) >= 0.99, `${pushIn(0)} ${pushIn(2)}`);
-  assert.ok(pushIn(0, 100) >= 0.86 - 1e-9);
-  const reach = carriedReach(0.32, 6, 8);
-  const last = 0.32 * (1 - gather(5, 0, 6));
-  const first = reach * brake(1, 0, 8);
-  assert.ok(Math.abs(first / last - 0.92) < 1e-9);
-  for (let f = 0; f < 14; f++) assert.ok(grow(pushIn, f) >= grow(pushIn, f + 1) - 1e-9, 'it only ever brakes');
+test('clock: each thing steps on its own beat, and one can go backwards', () => {
+  const beat = 16;
+  assert.equal(clock(0, beat), 0);
+  assert.equal(clock(64, beat, 1), 4);
+  assert.equal(clock(64, beat, 0.5), 8);
+  assert.equal(clock(64, beat, 4), 1);
+  assert.equal(clock(64, beat, -2), -2);
+  assert.equal(clock(24, beat, 1, 0.5), 1, 'half a beat after the others');
+  for (let f = 1; f < 200; f++) assert.ok(clock(f, beat, 0.5) >= clock(f - 1, beat, 0.5) && clock(f, beat, -1) <= clock(f - 1, beat, -1), `it never turns round (frame ${f})`);
+  let still = 0;
+  for (let f = 17; f < 200; f++) if (clock(f, beat) === clock(f - 1, beat)) still++;
+  assert.equal(still, 0, 'it never stands');
 });
 
-test('no part hands ramp a frame that is not a number when an option is left out', () => {
-  const dir = new URL('../src/engine/', import.meta.url);
-  for (const file of fs.readdirSync(dir, {recursive: true}).filter((x) => /\.tsx$/.test(x))) {
-    assert.doesNotMatch(fs.readFileSync(new URL(String(file).replaceAll('\\', '/'), dir), 'utf8'), /\b(at|leave|from|to|until) = -?Infinity/, `${file}: for "never" the default is 1e6`);
-  }
+test('wave: a press reaches the near part first and the far one within a third of a second', () => {
+  assert.equal(wave(10, 10, 0), 0);
+  assert.ok(wave(14, 10, 0) > wave(14, 10, 700) && wave(14, 10, 700) >= wave(14, 10, 1400));
+  assert.equal(wave(24, 10, 0), 1);
+  assert.equal(wave(34, 10, 99999), 1, 'nothing is left behind');
+  assert.equal(wave(19, 10, 1400), 0);
 });

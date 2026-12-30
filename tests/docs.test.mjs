@@ -10,9 +10,10 @@ const SKILLS = path.join(ROOT, '.agents', 'skills');
 const read = (...p) => fs.readFileSync(path.join(...p), 'utf8');
 const skills = fs.readdirSync(SKILLS);
 const pages = [
-  'README.md', 'AGENTS.md', 'CREDITS.md', 'CHANGELOG.md', 'films/hourfold/README.md',
+  'README.md', 'AGENTS.md', 'CREDITS.md', 'CHANGELOG.md', 'films/hourfold/README.md', 'films/moons/README.md', 'films/press/README.md', 'films/slowlane/README.md', 'films/bygone/README.md', 'films/chameleon/README.md', 'films/rooster/README.md',
+  ...['slowlane', 'bygone', 'chameleon', 'rooster'].map((f) => `films/${f}/brief.md`),
   ...fs.readdirSync(path.join(ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`),
-  ...fs.readdirSync(path.join(ROOT, 'docs', 'tastes')).filter((f) => f.endsWith('.md')).map((f) => `docs/tastes/${f}`),
+  ...fs.readdirSync(path.join(ROOT, 'docs', 'pictures')).map((f) => `docs/pictures/${f}`),
   ...skills.map((s) => `.agents/skills/${s}/SKILL.md`),
   ...['GUIDE.md', 'references/directing.md', 'references/effects.md', 'references/launch.md', 'references/tools.md', 'references/type-and-vfx.md'].map((f) => `.agents/skills/make-launch-film/cinetic/${f}`),
 ];
@@ -72,4 +73,12 @@ test('docs: every npm command exists', () => {
   for (const page of pages) {
     for (const [, name] of read(ROOT, page).matchAll(/npm run ([a-z0-9][a-z0-9-]*)/g)) assert.ok(scripts[name], `${page} uses npm run ${name}`);
   }
+});
+
+test('docs: the method is one short page, and the map says so', () => {
+  // side by side, agents with a page of 800 words made better films than agents with the 96 KB this kit used to ask them to read first
+  const text = read(SKILLS, 'make-launch-film', 'SKILL.md');
+  const words = text.split(/\s+/).length;
+  assert.ok(words < 2000, `make-launch-film has ${words} words. Cut something, or give it a page of its own`);
+  assert.match(read(ROOT, 'AGENTS.md'), /it is the whole method/);
 });

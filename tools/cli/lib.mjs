@@ -49,12 +49,12 @@ export const pickFilm = (args, root = ROOT) => {
   return die(`There are several films (${ids.join(', ')}). Say which one: put its name first.`);
 };
 
-/** The film whose photos or fonts a command is about. A film still in its exploration or direction stage has a folder and no index.ts
- * yet, and its boards and sketches need real photos and type. */
+/** The film whose photos or fonts a command is about. A film still in its direction stage has a folder and no index.ts yet,
+ * and its sketches need real photos and type. */
 export const filmForAssets = (name, root = ROOT) => {
   if (!name) return pickFilm([], root).film;
   if (filmIds(root).includes(name)) return name;
-  if (/^[\w-]+$/.test(name) && ['explore', 'direction'].some((d) => fs.existsSync(path.join(root, 'films', name, d)))) return name;
+  if (/^[\w-]+$/.test(name) && fs.existsSync(path.join(root, 'films', name, 'direction'))) return name;
   return die(`There is no film called "${name}" in films/. There is: ${filmIds(root).join(', ') || 'none'}.`);
 };
 
@@ -121,8 +121,7 @@ export const capture = (cmd, args, opts = {}) => {
 
 /** Runs a program with its output going straight to the terminal. Stops with a plain sentence when it is not installed. */
 export const run = (cmd, args, opts = {}) => {
-  // ffmpeg reads the keyboard while it works, and in a script it then eats the commands that follow it
-  const r = spawnSync(cmd, cmd === 'ffmpeg' ? ['-nostdin', ...args] : args, {stdio: 'inherit', windowsHide: true, ...opts});
+  const r = spawnSync(cmd, args, {stdio: 'inherit', windowsHide: true, ...opts});
   if (r.error?.code === 'ENOENT') return die(`${path.basename(cmd)} is not installed or not on your PATH.`);
   if (r.error) return die(`Could not run ${path.basename(cmd)}: ${r.error.message}`);
   return r.status ?? 1;
@@ -138,7 +137,13 @@ export const forward = (script, args) => {
 /** The Remotion CLI entry, so the studio starts with this repo's own copy and no shell. */
 export const remotionCli = () => path.join(ROOT, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
 
-export const depsInstalled = () => fs.existsSync(path.join(ROOT, 'node_modules', '@remotion', 'renderer', 'package.json'));
+/** Node looks for packages in every folder above too, so a git worktree inside the repo uses the ones of the repo. */
+export const depsInstalled = (from = ROOT) => {
+  for (let d = path.resolve(from); ; d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, 'node_modules', '@remotion', 'renderer', 'package.json'))) return true;
+    if (d === path.dirname(d)) return false;
+  }
+};
 export const needDeps = () => {
   if (!depsInstalled()) die('The packages are not installed. Run: npm ci');
 };
@@ -197,9 +202,23 @@ export const mb = (bytes) => `${(bytes / 1e6).toFixed(1)} MB`;
 export const stamp = () => new Date().toTimeString().slice(0, 8);
 
 /** How Chrome draws. Anything drawn with WebGL needs it, and headless Chrome gives it only when asked: `angle` uses
- * the graphics card. On a machine without one set LAUNCH_GL=swiftshader; it is slower and draws the same. On Linux with an NVIDIA card
- * and no screen (Google Colab) set LAUNCH_GL=angle-egl. */
-export const CHROMIUM = {gl: process.env.LAUNCH_GL || 'angle'};
+ * the graphics card. On a machine without one `angle` still draws everything else, and a film with WebGL in it needs
+ * LAUNCH_GL=swangle, which takes two to three times as long for every frame. On Linux with an NVIDIA card and no screen (Google Colab)
+ * set LAUNCH_GL=angle-egl. */
+const CHROMIUM = {gl: process.env.LAUNCH_GL || 'angle'};
+
+/** Whether Remotion's own browser has been downloaded. */
+export const ownBrowser = () => {
+  const dir = path.join(ROOT, 'node_modules', '.remotion', 'chrome-headless-shell');
+  return fs.existsSync(dir) && fs.readdirSync(dir).some((v) => fs.existsSync(path.join(dir, v, 'VERSION')));
+};
+
+/** What every render passes to Remotion: how to draw, and which browser. Remotion's own when it is there; else a Chrome this
+ * machine already has, for a network that does not let Remotion's through; else nothing, and Remotion downloads its own. */
+export const browserOptions = () => {
+  const chrome = ownBrowser() ? null : [process.env.CHROME_PATH, which('google-chrome'), which('chromium')].find((p) => p && fs.existsSync(p));
+  return {chromiumOptions: CHROMIUM, ...(chrome ? {browserExecutable: chrome, chromeMode: 'chrome-for-testing'} : {})};
+};
 
 /** How long one frame may take. Remotion gives up after 30 s, which a heavy frame on a busy machine can pass. */
 export const FRAME_TIMEOUT = 180_000;

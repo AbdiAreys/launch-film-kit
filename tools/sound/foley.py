@@ -40,8 +40,17 @@ THE MAKERS
            triangle: booms, pops, chimes and chords. The recipes in docs/craft-sound.md are made of it
   click    low, high (Hz), rise (s), fall (s until it is 10 dB down): a dry tick, a tap, the edge on top of a hit
   sample   sample (a name in assets/samples, * for any), tune (semitones)
+
+FIVE FOR A SCREEN, soft and without an edge. The skill launch-sfx says when each one plays and how loud it is
+  ceramic_tick        pitch_hz, decay_ms: a small click for a press, a switch or a key. No two are the same
+  soft_bubble_pop     start_hz, end_hz, dur_ms, note: a round pop for a card or a message that has landed
+  velvet_air_swell    dur_ms, peak_cutoff_hz: dark air under a large move. It is loudest on the picture's frame
+  sub_weight_drop     start_hz, floor_hz, dur_ms, note: weight under a name. A trace of it two and three octaves up is for telephones
+  warm_chord_shimmer  root_hz, dur_ms, note: a chord that opens and goes. In a minor key give it the note three semitones
+                      above the key's own (Ab in F minor), and every tone of it belongs to the music
+
+  hit      where in a sound that comes slowly the picture belongs: "peak" for its loudest place, or seconds from its start
 """
-import re
 import argparse
 import fnmatch
 import json
@@ -74,7 +83,7 @@ def tuned(f, note):
     """The octave of `note` closest to f."""
     if note is None:
         return f
-    n = hz(midi(re.sub(r'-?\d+$', '', note) + '4'))  # "D" and "D3" mean the same here: the octave comes from f
+    n = hz(midi(note + '4'))
     return n * 2 ** np.round(np.log2(f / n))
 
 
@@ -319,8 +328,75 @@ def sample(rng, sample=None, tune=0, variant=0, **_):
     return np.interp(np.arange(int((len(x) - 1) / r)) * r, np.arange(len(x)), x), 0
 
 
-MAKERS = dict(stone=stone, struck=struck, felt=felt, key=key, paper=paper, roller=roller, wind=wind, slap=slap,
+# ---------- five for a screen ----------
+def darker(x, hz):
+    a = 1 / (1 + SR / (2 * np.pi * hz))
+    return signal.lfilter([a], [1, a - 1], x)
+
+
+def lighter(x, hz):
+    a = 1 / (1 + 2 * np.pi * hz / SR)
+    return signal.lfilter([a, -a], [1, -a], x)
+
+
+def soft_env(t, attack, release):
+    return np.where(t < attack, 0.5 * (1 - np.cos(np.pi * t / attack)), np.exp(-(t - attack) / release))
+
+
+def ceramic_tick(rng, pitch_hz=1450, decay_ms=28, **_):
+    pitch, tau = pitch_hz * 2 ** (rng.uniform(-0.5, 0.5) / 12), decay_ms / 1000 * rng.uniform(0.92, 1.08)
+    t = seconds(tau * 6)
+    x = 0.55 * rng.uniform(-1, 1, len(t)) * np.exp(-t / 0.0018) + np.sin(2 * np.pi * pitch * t) * np.exp(-t / tau)
+    x += 0.35 * np.sin(2 * np.pi * pitch * 2.38 * t) * np.exp(-t / (tau * 0.45))
+    return lighter(darker(x, 4200), 220), 0
+
+
+def soft_bubble_pop(rng, start_hz=260, end_hz=520, dur_ms=65, note=None, **_):
+    dur, end = dur_ms / 1000, tuned(end_hz, note)
+    k = end / end_hz * (1 if note else 2 ** (rng.uniform(-0.4, 0.4) / 12))
+    t = seconds(dur * 2.2)                          # it rings out, where the first recipe stopped at a fourteenth of its height
+    ph = 2 * np.pi * np.cumsum(k * (start_hz + (end_hz - start_hz) * (1 - np.exp(-5 * t / dur)))) / SR
+    return darker((np.sin(ph) + 0.18 * np.sin(2 * ph)) * soft_env(t, 0.004, dur * 0.35), 2600), 0
+
+
+def velvet_air_swell(rng, dur_ms=380, peak_cutoff_hz=950, **_):
+    n = int(SR * dur_ms / 1000)
+    w, u = rng.uniform(-1, 1, n), np.arange(n) / n
+    pink = sum(signal.lfilter([g], [1, -p], w) for p, g in ((0.997, 0.029), (0.985, 0.032), (0.95, 0.048))) + 0.02 * w
+    env = np.where(u < 0.75, np.sin(np.pi / 2 * np.minimum(1, u / 0.75)) ** 1.6, np.cos(np.pi / 2 * np.clip((u - 0.75) / 0.25, 0, 1)) ** 1.4)
+    return lighter(darker(pink * env, peak_cutoff_hz), 140), None
+
+
+def sub_weight_drop(rng, start_hz=115, floor_hz=44, dur_ms=320, note=None, **_):
+    dur, floor = dur_ms / 1000, tuned(floor_hz, note)
+    t = seconds(dur * 2.4)
+    ph = 2 * np.pi * np.cumsum(floor + (start_hz - floor) * np.exp(-t / 0.045)) / SR
+    env = soft_env(t, 0.008, dur * 0.42)
+    return darker(np.tanh(1.4 * np.sin(ph)) * env, 320) + (0.1 * np.sin(4 * ph) + 0.05 * np.sin(8 * ph)) * env ** 1.5, 0
+
+
+def warm_chord_shimmer(rng, root_hz=220, dur_ms=1400, note=None, **_):
+    dur, root = dur_ms / 1000, tuned(root_hz, note)
+    t = seconds(dur * 2)
+    x = sum(w * np.sin(2 * np.pi * root * r * t + 0.0012 * root * r / f * np.sin(2 * np.pi * f * t))
+            for r, w, f in ((1, 0.4, 0.25), (1.498, 0.28, 0.32), (1.888, 0.18, 0.39), (2.245, 0.14, 0.46)))
+    return darker(x * soft_env(t, 0.18, dur * 0.45), 1600), None
+
+
+SLOW = dict(velvet_air_swell='peak', warm_chord_shimmer=0.12)      # sounds with no hit of their own, and where the picture belongs in them
+
+
+def loudest(x, ms=60):
+    return int(np.argmax(rms_env(x, ms)))
+
+
+MAKERS = dict(ceramic_tick=ceramic_tick, soft_bubble_pop=soft_bubble_pop, velvet_air_swell=velvet_air_swell,
+              sub_weight_drop=sub_weight_drop, warm_chord_shimmer=warm_chord_shimmer, stone=stone, struck=struck, felt=felt, key=key, paper=paper, roller=roller, wind=wind, slap=slap,
               scrape=scrape, tone=tone, click=click, sample=sample)
+
+
+def hit_of(spec):
+    return spec.get('hit', SLOW.get(spec.get('make')))
 
 
 def make(name, spec, seed, variant):
@@ -331,7 +407,7 @@ def make(name, spec, seed, variant):
         if layer.get('make') not in MAKERS:
             raise SystemExit(f"{name}: no maker {layer.get('make')!r}. There are: {', '.join(MAKERS)}")
         rng = rng_for(seed, name, variant, k)
-        args = {a: v for a, v in layer.items() if a not in ('make', 'gain', 'delay', 'eq', 'length', 'variants', 'layers')}
+        args = {a: v for a, v in layer.items() if a not in ('make', 'gain', 'delay', 'eq', 'length', 'variants', 'layers', 'hit')}
         x, a = MAKERS[layer['make']](rng, variant=variant, **args) if layer['make'] == 'sample' else MAKERS[layer['make']](rng, **args)
         x = eq(x[:, None], layer.get('eq'))[:, 0]
         if 'length' in layer:
@@ -345,6 +421,9 @@ def make(name, spec, seed, variant):
         out[d:d + len(x)] += x
     if 'layers' in spec:
         out = eq(out[:, None], spec.get('eq'))[:, 0]
+    hit = hit_of(spec)
+    if hit is not None:
+        anchor = loudest(out) if hit == 'peak' else int(hit * SR)
     anchor = heard(out) if anchor is None else anchor
     env = rms_env(out[:, None], 10)                 # drop the silence at the end
     last = np.flatnonzero(env > env.max() * 1e-3)
@@ -357,21 +436,30 @@ def make(name, spec, seed, variant):
 def onset(x):
     """Where a recording's hit is: the loudest 5 ms, walked back to a tenth of it."""
     e = rms_env(x[:, None], 5)
-    top = int(np.argmax(e))
-    quiet = np.flatnonzero(e[:top + 1] <= 0.1 * e[top])
-    return int(quiet[-1]) if len(quiet) else 0
+    i = int(np.argmax(e))
+    while i > 0 and e[i] > 0.1 * e.max():
+        i -= 1
+    return i
 
 
-def from_takes(name, want, takes, count):
-    """Generated takes chosen in sfx.json, cut to start 4 ms before their hit."""
+def begins(x, part=30):
+    """Where a recording is first heard: one thirtieth of its loudest 5 ms, or another part of it."""
+    e = rms_env(x[:, None], 5)
+    return int(np.argmax(e > e.max() / part))
+
+
+def from_takes(name, want, takes, at=None):
+    """Generated takes chosen in sfx.json, cut to start 4 ms before their hit. With "at": "start" in sfx.json a take plays
+    whole and its first sound is what lands on the picture: speech, a servo, a ball that rolls for a second."""
     got = []
     for t in want:
-        f = next((p for p in sorted(Path(takes).glob(f'{name}-{t}.*')) if p.suffix in ('.wav', '.mp3', '.flac')), None)
+        f = next((p for p in sorted(Path(takes).glob(f'{name}[-_]{t}.*')) if p.suffix in ('.wav', '.mp3', '.flac')), None)
         if f is None:
             return None, t
         x = decode(f, 1).reshape(-1)
-        s = max(0, onset(x) - int(0.004 * SR))
-        got.append((x[s:] / np.abs(x).max() * lin(-1), onset(x) - s))
+        s = max(0, (begins(x) if at == 'start' else onset(x)) - int(0.004 * SR))
+        x = x[s:] / np.abs(x).max() * lin(-1)
+        got.append((x, begins(x) if at == 'start' else begins(band(x[:, None], lo=250)[:, 0], 4)))
     return got, None
 
 
@@ -379,7 +467,7 @@ def main():
     ap = argparse.ArgumentParser(description='Model a foley set from a JSON list (the format is at the top of this file)')
     ap.add_argument('list')
     ap.add_argument('out')
-    ap.add_argument('--takes', help='a folder of generated takes, named <sound>-<take>.wav')
+    ap.add_argument('--takes', help='a folder of generated takes, named <sound>-<take>.wav or <sound>_<take>.wav')
     ap.add_argument('--picks', help="the sfx.json whose 'pick' names the takes to use")
     ap.add_argument('--only', help='render only sounds matching this (a name with * for the rest)')
     a = ap.parse_args()
@@ -396,7 +484,7 @@ def main():
             continue
         spec, got = doc['sounds'].get(name), None
         if a.takes and picks.get(name, {}).get('pick'):
-            got, missing = from_takes(name, picks[name]['pick'], a.takes, 0)
+            got, missing = from_takes(name, picks[name]['pick'], a.takes, picks[name].get('at'))
             if got:
                 taken.append(name)
             else:
@@ -411,7 +499,9 @@ def main():
             f = f'{name}-{v}.wav'
             encode(out / f, x[:, None])
             index[name].append(dict(file=f, hit=round(anchor / SR, 5), seconds=round(len(x) / SR, 3),
-                                    from_=('take' if name in taken else 'model')))
+                                    from_=('take' if name in taken else 'model'),
+                                    **({'comes': 'peak' if hit_of(spec) == 'peak' else 'slowly'} if name not in taken and hit_of(spec) is not None else {}),
+                                    **({'whole': True} if name in taken and picks[name].get('at') == 'start' else {})))
     (out / 'index.json').write_text(json.dumps(index, indent=1).replace('"from_"', '"from"') + '\n', encoding='utf-8')
     print(f'{out}: {len(index)} sounds, {sum(map(len, index.values()))} files; {modelled} modelled, {len(taken)} from takes')
 

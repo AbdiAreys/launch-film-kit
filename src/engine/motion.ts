@@ -31,31 +31,6 @@ export const ramp = (f: number, a: number, b: number, e: (t: number) => number =
   return interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
 };
 
-// Two shots, one move. The shot before a cut gathers speed right up to it, and the next one starts at that speed and brakes. The two halves are
-// worked out together, because a curve chosen for each half alone gives a jolt at the cut: the old zoom left at 12.8% a frame and landed at 1.8%.
-const GATHER = 2.4;
-const BRAKE = {zoom: 6, whip: 4};
-const share = (f: number, a: number, b: number) => clamp01((f - a) / (b - a));
-/** How much of a braking move of `n` frames is done after its first frame. */
-const first = (n: number, power: number) => 1 - (1 - 1 / n) ** power;
-
-/** 0..1 between frames a and b, gathering speed to the end: the way out of a shot. */
-export const gather = (f: number, a: number, b: number) => share(f, a, b) ** GATHER;
-/** 0..1 between frames a and b, fast at once and braking for a long time: the way into the next one. */
-export const brake = (f: number, a: number, b: number, power = BRAKE.whip) => 1 - (1 - share(f, a, b)) ** power;
-
-/** How far the next shot should travel so that its first step is as long as the last step of the shot before, a little less. */
-export const carriedReach = (reach: number, out: number, into: number, power = BRAKE.whip) => (0.92 * reach * (1 - gather(out - 1, 0, out))) / first(into, power);
-
-/** The shot before a zoom, `f` counted from its start: all the way in (1 + amount) on its last frame, `len` - 1. */
-export const pushOut = (f: number, len: number, amount = 0.35, frames = 10) => (1 + amount) ** gather(f, len - 1 - frames, len - 1);
-
-/** The shot after a zoom goes on at the same speed and stops at `rest`. It starts a little smaller than the frame (0.86 at the least), for two frames or so. */
-export const pushIn = (f: number, amount = 0.35, out = 10, frames = 14, rest = 1.06) => {
-  const travel = Math.min(Math.log(rest / 0.86), Math.max(Math.log(rest), carriedReach(Math.log(1 + amount), out, frames, BRAKE.zoom)));
-  return rest * Math.exp(-travel * (1 - brake(f, 0, frames, BRAKE.zoom)));
-};
-
 /** A spring that starts at frame `from`; 0 before it. */
 export const sp = (f: number, from: number, cfg: {damping?: number; stiffness?: number; mass?: number} = {}) =>
   f < from
@@ -118,4 +93,25 @@ export const keyed = (f: number, keys: readonly (readonly [number, number, ((t: 
     if (f <= b) return lerp(from, to, (e ?? ease.inOut)(clamp01((f - a) / Math.max(1e-6, b - a))));
   }
   return keys[keys.length - 1][1];
+};
+
+/** For what goes on while nothing else happens (a wheel, a ring of cards, a hand of a clock): counts beats, and pushes on each one. `x` is how many beats ago it began; it returns as many
+ * steps, exactly on the whole ones. It is fastest on the beat and never quite stops before the next, so it dances to the music and does not tick. */
+export const pulse = (x: number) => {
+  if (x <= 0) return 0;
+  const n = Math.floor(x + 1e-6), u = Math.max(0, x - n);
+  return n + 0.3 * u + 0.7 * (1 - (1 - u) ** 3);
+};
+
+/** A clock of its own for one thing in a crowd: steps like `pulse`, one every `every` beats, `late` beats after the others. Give the wheel 1, the row 0.5, the big one 4, and a second wheel -1 so that it
+ * goes the other way: something lands on every half beat, and nothing looks like one machine. `beat` is frames to a beat, as in timing.ts. */
+export const clock = (f: number, beat: number, every = 1, late = 0) => {
+  const n = pulse((f / beat - late) / Math.abs(every));
+  return every < 0 ? -n : n;
+};
+
+/** One press goes through a crowd. 0 to 1 for the part that is `far` pixels from what was touched: the nearest starts on `at`, the one at `reach` starts `spread` frames later, and each takes `take` frames. */
+export const wave = (f: number, at: number, far: number, {reach = 1400, spread = 10, take = 14, e = ease.travel as (t: number) => number} = {}) => {
+  const start = at + spread * clamp01(far / reach);
+  return ramp(f, start, start + take, e);
 };

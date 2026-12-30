@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {imageSize} from '../tools/cli/scan.mjs';
 import {blenderCandidates, cli, filmForAssets, filmIds, pickFilm, renderFor, videoTarget} from '../tools/cli/lib.mjs';
-import {evenScale, filmOf, ofFilm, onlyFilm, shotRange} from '../tools/cli/remotion.mjs';
+import {filmOf, onlyFonts, shotRange} from '../tools/cli/remotion.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lf-'));
 
@@ -126,43 +126,14 @@ test('imageSize reads a PNG header', () => {
   assert.deepEqual(imageSize(path.join(dir, 'a.png')), {width: 640, height: 360});
 });
 
-test('a render takes in its own film and no other: a broken one beside it cannot stop it', () => {
+test('a render brings the fonts of its own film: the bundle is told which one', () => {
   assert.deepEqual(['acme', 'acme-60', 'acme-two-still-card', 'other'].map((id) => filmOf(id, ['acme', 'acme-two'])), ['acme', 'acme', 'acme-two', undefined]);
   class DefinePlugin {
     constructor(values) {
       this.values = values;
     }
   }
-  class ContextReplacementPlugin {
-    constructor(where, change) {
-      Object.assign(this, {where, change});
-    }
-  }
-  const webpack = {DefinePlugin, ContextReplacementPlugin};
-  const [kept, say, only] = onlyFilm(webpack, 'acme')({plugins: ['kept']}).plugins;
-  assert.deepEqual([kept, say], ['kept', new DefinePlugin({LAUNCH_FILM: '"acme"'})]);
-  assert.match('/kit/films', only.where);
-  // the very patterns src/Root.tsx looks for films with
-  const patterns = [...fs.readFileSync(new URL('../src/Root.tsx', import.meta.url), 'utf8').matchAll(/require\.context\('\.\.\/films', true, \/(.+)\/\)/g)].map((m) => new RegExp(m[1]));
-  assert.equal(patterns.length, 3);
-  for (const [i, file] of ['index.ts', 'direction/sketch/index.ts', 'explore/boards/index.ts'].entries()) {
-    const found = {regExp: patterns[i]};
-    only.change(found);
-    only.change(found);
-    assert.match(`./acme/${file}`, found.regExp);
-    assert.doesNotMatch(`./acme-two/${file}`, found.regExp);
-  }
-  assert.equal(ofFilm('acme', /x/).source, 'x');
+  assert.deepEqual(onlyFonts({DefinePlugin}, 'acme')({plugins: ['kept']}).plugins, ['kept', new DefinePlugin({LAUNCH_FILM: '"acme"'})]);
   const config = {plugins: []};
-  assert.equal(onlyFilm(webpack, undefined)(config), config, 'with no film named, every film is there');
-});
-
-test('render: every scale gives a size the encoder takes', () => {
-  for (const scale of [0.6667, 0.667, 2 / 3, 0.5, 0.4, 0.33, 1, 2, 0.001]) {
-    for (const side of [1920, 1080]) {
-      const px = side * evenScale(scale);
-      assert.ok(Math.abs(px - Math.round(px)) < 1e-6 && Math.round(px) % 2 === 0 && px > 0, `${scale} of ${side} is ${px}`);
-    }
-  }
-  assert.equal(Math.round(1080 * evenScale(0.6667)), 720);
+  assert.equal(onlyFonts({DefinePlugin}, undefined)(config), config, 'with no film named, every font loads');
 });

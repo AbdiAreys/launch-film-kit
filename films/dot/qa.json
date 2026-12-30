@@ -1,0 +1,1131 @@
+{
+ "version": 1,
+ "rounds": [
+  {
+   "n": 1,
+   "date": "2026-12-26",
+   "sha": "974d57d4e98dd7e3",
+   "file": "out/dot/launch-film-kit-dot-720p30.mp4",
+   "early": false,
+   "reviewers": "new agents",
+   "trusted": {
+    "picture": true,
+    "sound": true
+   },
+   "ears": "read",
+   "told": 5,
+   "measured": {
+    "check": true,
+    "audit": true,
+    "bar": false
+   },
+   "against": "the kit's example",
+   "best": true,
+   "better": "this",
+   "great": [
+    "flow",
+    "feeling"
+   ],
+   "notYet": [],
+   "doubts": [],
+   "otherGreat": [
+    "look",
+    "surprise"
+   ],
+   "keep": [
+    {
+     "t": 28.6,
+     "what": "The commit wall, up to 33 s: 'first commit', 'demo day. it did not move', '3:12 am. it works', 'first customer', 'launch day', with the dot waiting in the last square, then all of it falling into the dot and the sun coming up. Nearly silent, nearly black, small words. It is the reason the film exists."
+    },
+    {
+     "t": 31.8,
+     "what": "The calendar of commits with its four small notes ('demo day. it did not move', '3:12 am. it works'), which breaks up and gathers into the sun. Do not touch the words, the quiet or the order."
+    }
+   ],
+   "bigger": [
+    {
+     "t": 34.1,
+     "what": "The real machines around the dot: jet engine, lens, watch, safe, hard disk. The best subject in the film, and it is treated as still photographs with an orange tint on the middle, 0.3 s each. These are things that turn, tick and burn. They could be as alive as the sun that came just before them."
+    },
+    {
+     "t": 32.3,
+     "what": "Two years of dots rushing into one red point. It takes about half a second and ends as a disc less than half the height of the frame. This is what the whole film is for, and it could fill the frame, the room and far more time."
+    }
+   ],
+   "sells": [
+    {
+     "what": "A free, open source kit that your own AI agent reads so that it can make a launch film for whatever you built.",
+     "clearAt": 3,
+     "leaveAt": 13.2
+    },
+    {
+     "what": "A free kit that your AI coding agent reads, so that it can make the launch film for the thing you spent years building.",
+     "clearAt": 3,
+     "leaveAt": 19
+    }
+   ],
+   "grades": {
+    "idea": [
+     {
+      "grade": "good",
+      "t": 2.4,
+      "why": "One sentence holds it: the dot at the end of your request becomes the working part of everything you built, and ends as the play button. Cursor, send button, slider, elbow, letter o, train, switch, sun, play. It stops short of great because a dot that becomes everything could carry another company's film too; only the request at the start and the play mark at the end tie it to this product."
+     },
+     {
+      "grade": "good",
+      "t": 32.2,
+      "why": "One red dot is the cursor, the joint, the train, the switch, the finger, launch day, the sun and at last the play button, and everything in the film hangs on it. 'You spent two years building it. Give it one good day.' is the best sentence in either film. But a dot that travels is anybody's dot, and a rival could borrow it."
+     }
+    ],
+    "product": [
+     {
+      "grade": "good",
+      "t": 3,
+      "why": "'Make us a launch film for our robot arm.' is typed and sent by 2.5 s, and 'Your agent reads launch film kit.' follows at 3.0 s, so a stranger knows in time. Then elbow, monorail and nod show three results in three different looks. But the kit's own work is four coloured rows of file names for about a second and a half, and you never see a film being made, only finished."
+     },
+     {
+      "grade": "good",
+      "t": 3,
+      "why": "By 3 s I have read the request, seen it sent and been told that my agent reads launch film kit. That is clear. The agent's real work is then four coloured bars with file names, which only a developer enjoys, and after that I see results and not the making."
+     }
+    ],
+    "flow": [
+     {
+      "grade": "great",
+      "t": 8.7,
+      "why": "The slider bar folds at its own thumb and is the robot arm; the thumb runs down the arm, is gripped as a ball and is set down as the o of elbow (9.0 to 10.9). That o is threaded on a line, the line sags and becomes a metro, the metro writes monorail, the word's tail curls into a switch (17.6). For 23 seconds the eye never lets go. The later changes at 23.5, 27.5 and 34.1 are hard cuts, but the dot keeps its place through each of them."
+     },
+     {
+      "grade": "great",
+      "t": 8.6,
+      "why": "The slider that sets the elbow bends at its red knob and becomes the arm, the arm sets the knob down as the o of the name, and a line runs through that o and becomes the next product's track. The eye never loses the dot, not even over the hard changes at 23.5 to 25.2 s or from the sun to the turbine at 34.1 s. I would show this to somebody as how to do it."
+     }
+    ],
+    "motion": [
+     {
+      "grade": "good",
+      "t": 14.2,
+      "why": "The dot has weight: it squashes as it wipes letters on, hangs in the line until the line sags, leans into corners, presses a piano key down. The frame holds and the parts move. What is ordinary is everything around it: nearly every caption arrives as words fading in one after another."
+     },
+     {
+      "grade": "good",
+      "t": 16,
+      "why": "The frame mostly holds and the dot does the work: it stretches the way it travels, presses the line down at 13.6 s, and writes monorail as one track. It pushes things and they answer. The words around it mostly fade in one after the other, scene after scene, and the file bars at 3 s just slide in."
+     }
+    ],
+    "pace": [
+     {
+      "grade": "good",
+      "t": 27.5,
+      "why": "Five words on five grounds in two seconds, a run up the piano, then the lights go out and it waits. At 34.1 the machines arrive and split into four and then sixteen. That is a real rush and a real hush. It loses time at 12.7 to 14.0, where 'Now one for deploys.' stands on black, and in the last five seconds, which are one card with a ripple of weight going through the name."
+     },
+     {
+      "grade": "good",
+      "t": 34.1,
+      "why": "Hush from 27.5 s, then the burst of turbine, lens, watch and dial at 34.1 s: the rush is loud because of the rest. But there is slack at 13.3 s, where a finished sentence waits on a line, and at 23.1 s, and the end card is done at 44.9 s and stays two seconds more. The third invented company at 19 s has the shape of the first two: request, demo, name, slogan."
+     }
+    ],
+    "native": [
+     {
+      "grade": "good",
+      "t": 10.6,
+      "why": "The arm's shadow falls across the w of its own logo and the arm puts in the missing letter; nod is spelled in its own switches; the product's sliders are the mechanism of the scene. Less so at 34.5 to 36: the orange middles of the lens and the turbine read as a tinted disc laid on a photograph, not as something lit in the same place."
+     },
+     {
+      "grade": "good",
+      "t": 10.9,
+      "why": "The product's own control becomes the robot, the ball becomes the letter and nod is spelled in its own switches: the screen takes part. The weak place is the photographs from 34.4 s, where the red is a flat tint laid over a lens or a copper bowl and does not take the light of the thing it sits in."
+     }
+    ],
+    "look": [
+     {
+      "grade": "good",
+      "t": 15.4,
+      "why": "The metro on true black, the pink field of switches at 20.9 and the sun at 33 are pictures to hang up. Flat blue, green, pink and yellow stand well apart, with one orange running through. Between them are plain stretches: grey windows from 4.4 to 6.1, white type on empty black, and an end card any tidy start-up could have."
+     },
+     {
+      "grade": "good",
+      "t": 11.5,
+      "why": "The white arm on hard blue with the red ball in the name is a picture to hang up, and so is the field of pink switches at 20.9 s. Too many other seconds are a plain white sentence on black (1.0, 13.2 s) or grey windows (5.0 s), and between the invented companies the letters are polite and nothing more."
+     }
+    ],
+    "sound": [
+     {
+      "grade": "not heard",
+      "t": 34.1,
+      "why": "I could not hear it. On paper it has a shape: a steady pulse, a run of rising notes under the piano at 26 to 27 s, a fall to about -30 dB as the screen goes black at 28, five seconds of growing under the commits, a tenth of a second of silence at 34.0, then the loudest second of the film on the jet engine."
+     },
+     {
+      "grade": "not heard",
+      "t": 34,
+      "why": "I could not hear it. On the picture of the sound there is a tune from the first frame that climbs while the request is typed, then little but a beat under the arm, and a rising run again while the dot walks up the keys at 25.6 to 27.4 s. It drops by about 12 dB at 28 s for the two years, grows for six seconds, stops dead just before 34.1 s and comes back at its loudest on the turbine. That is the shape I would want. From 4.4 to 12.7 s it looks thin."
+     }
+    ],
+    "feeling": [
+     {
+      "grade": "great",
+      "t": 29.8,
+      "why": "'3:12 am. it works' lights up on the wall and you remember your own. No face and no speech, just the days somebody worked, and then a wish for them: 'Give it one good day.' Everything loud before and after makes it land."
+     },
+     {
+      "grade": "great",
+      "t": 29.8,
+      "why": "After the keys everything goes black and small. A calendar fills in with 'demo day. it did not move' and '3:12 am. it works', and then 'Give it one good day.' Anyone who has built something knows that night. The rest of the film is there so that this lands, and it lands."
+     }
+    ],
+    "surprise": [
+     {
+      "grade": "great",
+      "t": 32,
+      "why": "A commit history that breaks up and rises as the sun, and one cut later that sun is the hub of a jet engine. I had not seen that, and it is what I would tell somebody. The slider folding into an elbow at 8.7 is the second thing."
+     },
+     {
+      "grade": "good",
+      "t": 8.7,
+      "why": "I did not see the slider turning into the arm, and I did not expect a commit calendar to become a sunrise. But following one dot is a game I have played before, and after the first company I knew how the next two would go."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "date": "2026-12-26",
+   "sha": "974d57d4e98dd7e3",
+   "file": "out/dot/launch-film-kit-dot-720p30.mp4",
+   "early": true,
+   "reviewers": "new agents",
+   "trusted": {
+    "picture": true,
+    "sound": null
+   },
+   "ears": null,
+   "told": 2,
+   "measured": {},
+   "against": "docs/media/press-720p.mp4",
+   "best": true,
+   "better": "split",
+   "great": [
+    "feeling"
+   ],
+   "notYet": [
+    "motion"
+   ],
+   "doubts": [
+    "pace"
+   ],
+   "otherGreat": [
+    "flow",
+    "surprise"
+   ],
+   "keep": [
+    {
+     "t": 29.9,
+     "what": "Two years of work as a calendar of dots with its few captions: 'demo day. it did not move', '3:12 am. it works', 'first customer', 'launch day'. Then all those dots gather into the sun."
+    },
+    {
+     "t": 32.5,
+     "what": "Two years of commits, with '3:12 am. it works' written under one of them, gather into the red dot of launch day, and it rises as a sun over 'Give it one good day.'"
+    }
+   ],
+   "bigger": [
+    {
+     "t": 8.7,
+     "what": "The slider on the product's own screen bends at its knob and is the robot arm. A piece of the interface turns out to be the thing itself. This is the best proof of what the kit does, and it is over in about four tenths of a second, in flat white on blue."
+    },
+    {
+     "t": 8.6,
+     "what": "The slider bends at its own knob and becomes the robot arm it was controlling. A piece of interface that gets up and turns into the product is the strongest proof of what this kit does, and it is over in under half a second. It could be far larger and stranger, and monorail and nod deserve a moment as physical as that."
+    }
+   ],
+   "sells": [
+    {
+     "what": "A free, open source kit that your AI agent reads so that it can make a launch film out of your own product.",
+     "clearAt": 3.1,
+     "leaveAt": 12.7
+    },
+    {
+     "what": "A free, open-source kit your AI agent reads so that it can make the launch film for the product you built.",
+     "clearAt": 3.3,
+     "leaveAt": 13
+    }
+   ],
+   "grades": {
+    "idea": [
+     {
+      "grade": "good",
+      "t": 8.7,
+      "why": "The red dot is the play button on the first frame and on the last. In between it is whatever moves in your product: cursor, slider knob, elbow, the o of a name, a train, a switch, the sun. 'Nobody falls for a screenshot.' gives it an opinion as well. A dot can be anything, so it is a little less this product's own than the film believes."
+     },
+     {
+      "grade": "great",
+      "t": 31.1,
+      "why": "'You spent two years building it. Give it one good day.' is the film in a sentence, and one red dot carries it: play button, cursor, slider knob, elbow, train, switch, launch day, sun, play button again. When the last unlit day in the graph turns out to be that dot, everything before it pays off."
+     }
+    ],
+    "product": [
+     {
+      "grade": "good",
+      "t": 3.1,
+      "why": "The whole request is typed by 2.1 s and 'Your agent reads launch film kit.' stands there at 3.1 s. Then it does the real job in view: it reads the code, throws out the grey screenshot, and rebuilds it in moving parts by 8.9 s. Nobody has to guess."
+     },
+     {
+      "grade": "good",
+      "t": 3.3,
+      "why": "The request is typed and sent by 2.5 s, the agent reads the kit and the product's own code from 3.0, and by 11.6 a dull grey screenshot has become a finished film for a robot arm. That is the real job from start to finish. The file names from 3.0 to 4.4 speak to people who code and leave others waiting."
+     }
+    ],
+    "flow": [
+     {
+      "grade": "good",
+      "t": 10.9,
+      "why": "The eye has one thing to hold and never loses it. The knob becomes the joint, rolls into the gripper, is set down as the o of elbow, becomes a bead on a line and then a train. Where the film does cut, at 23.5 s and 27.5 s, the dot keeps its place across the cut."
+     },
+     {
+      "grade": "good",
+      "t": 8.8,
+      "why": "The dot never leaves, so the eye always has a hand to hold: slider to arm at 8.8, ball to the o of elbow at 11.0, that o to a rail line at 12.0, the i-dot to a switch at 17.8, turbine hub to lens to watch from 34.1. The world around it snaps rather than becomes at 18.2, 23.5 and 27.5, so speed is not always handed on."
+     }
+    ],
+    "motion": [
+     {
+      "grade": "not yet",
+      "t": 16.8,
+      "why": "The dot is alive and most of the frame stands and waits for it. In about six of ten steps between pictures less than a tenth of the frame changes, and in a quarter of them almost nothing does. Under the finished monorail name only small colours run through the letters; at the piano one key and one dot move for two seconds. The bending slider at 8.7 s and the waves of switches at 20.7 s show what it could be."
+     },
+     {
+      "grade": "not yet",
+      "t": 13,
+      "why": "The dot is a real character: it stretches, squashes, pushes and taps. Around it the frame mostly stands and watches. By my measurement about 13 of 47 s are close to still, among them 12.6 to 13.9 and most of the end card, and nearly every caption simply fades in word by word."
+     }
+    ],
+    "pace": [
+     {
+      "grade": "not yet",
+      "t": 12.7,
+      "why": "From 27.5 s to 40 s the pace is excellent: hush, slow filling, sun, then photographs too quick to count. Before that the film twice comes to rest and starts again. From 11.5 s the arm stands still, then there is a line on black waiting for 'Now one for deploys.' until 13.5 s, and there I would have scrolled on. The last three seconds are a still card."
+     },
+     {
+      "grade": "good",
+      "t": 34.1,
+      "why": "It has the best rhythm of the two: six seconds of near silence and tiny lights, then machines on the beat, one, four, sixteen, faster than you can count. The rush is loud because of that hush. It sags at 12.6 to 13.9 on a line and a sentence, and the end card runs almost five seconds."
+     }
+    ],
+    "native": [
+     {
+      "grade": "good",
+      "t": 21.7,
+      "why": "The interface is the material of the film. The name nod is written with hundreds of its own approval switches, the name monorail is its own track, and the forearm is its own slider. Each invented product has its own letters and colour. The red discs on the photographs from 34.4 s are the weakest joint, most of all on the lens, where the disc reads as a tint."
+     },
+     {
+      "grade": "good",
+      "t": 11,
+      "why": "Each world is built from the dot's own material: the ball is the o in elbow, the train writes the word monorail, switches write nod, and the interface becomes the product instead of being shown on a card. In some photographs, the lens at 34.5 and the turbine at 35.5, the red reads a little like a sticker on the picture."
+     }
+    ],
+    "look": [
+     {
+      "grade": "good",
+      "t": 10.9,
+      "why": "Flat blue, green, pink and yellow stand cleanly apart, and black is black. The white arm setting the red ball into elbow, the underground map at 15 s and the sun at 33.5 s are pictures I would keep. It is graphic and disciplined more than it is rich, and the opening is plain white type on black."
+     },
+     {
+      "grade": "good",
+      "t": 21.7,
+      "why": "Blue elbow at 11.6, green monorail at 17.0, the pink field of switches at 21.7, the sun at 33.9 and the turbine at 34.1 are clean, confident pictures with letters that have a reason. Between them are several plain frames, white type or a thin line on black at 1.5 and 13.0, that nobody would hang up."
+     }
+    ],
+    "sound": [
+     {
+      "grade": "not heard",
+      "t": 34.1,
+      "why": "I could not hear it. On paper the shape is right: music from the first frame, single low beats with near silence between them from 4.5 s, a fall of about 15 dB when the piano cuts to black at 27.5 s, a climb under the two years, a short hole at 34.0 s, and the loudest hit so far exactly on the turbine at 34.1 s."
+     },
+     {
+      "grade": "not heard",
+      "t": 34,
+      "why": "I could not hear it. The graph shows the shape one hopes for: music from the first frame, dry separate hits under elbow and nod, a fall from about -19 to -37 dBFS when the screen goes black at 27.5, a slow climb through the two years, a gap of a tenth of a second at 34.0, then the loudest hit of the film as the turbine appears."
+     }
+    ],
+    "feeling": [
+     {
+      "grade": "great",
+      "t": 29.9,
+      "why": "After all the cleverness the film goes dark and speaks to the person who made the thing: 'You spent two years building it.' The captions are small, dry and true, and 'it did not move' quietly remembers the robot arm. Then every one of those days flies together into a sun, with 'Give it one good day.' Everything before it is there so that this lands. I would show this passage as the way to do it in a film about a tool."
+     },
+     {
+      "grade": "great",
+      "t": 29.8,
+      "why": "'demo day. it did not move', then '3:12 am. it works', then 'first customer', in small type over tiny lights: these are somebody's nights, and anyone who has made something knows them. When they all rush into the one day that is left, something happens to you, and the machines afterwards feel like pride."
+     }
+    ],
+    "surprise": [
+     {
+      "grade": "good",
+      "t": 32.3,
+      "why": "I had not seen a calendar of work days come loose and gather into a sunrise, nor a name written in switches that ripple when the dot nods. Things matched on a round centre, from 34.1 s, are a known trick, done here with force."
+     },
+     {
+      "grade": "good",
+      "t": 8.7,
+      "why": "A slider that stands up as a robot arm, a crowd of switches that spells nod, and a commit graph that turns into a sunrise are things I would mention to somebody. The run of round objects matched on a red centre is a known device, done very well."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "date": "2026-12-27",
+   "sha": "852a3be5bf3db471",
+   "file": "out/dot/launch-film-kit-dot-v2-1080p30.mp4",
+   "early": false,
+   "reviewers": "new agents",
+   "trusted": {
+    "picture": true,
+    "sound": true
+   },
+   "ears": "read",
+   "told": 2,
+   "measured": {
+    "check": true,
+    "audit": false,
+    "bar": false
+   },
+   "against": "docs/media/press-720p.mp4",
+   "best": true,
+   "better": "this",
+   "great": [
+    "idea",
+    "feeling"
+   ],
+   "notYet": [],
+   "doubts": [
+    "native"
+   ],
+   "otherGreat": [],
+   "keep": [
+    {
+     "t": 31.9,
+     "what": "The quiet passage from the black at 27.5 to the sun at 33: two years of commits light up as dots, 'demo day. it did not move', '3:12 am. it works', and the one red square called launch day grows until it is the sunrise over 'Give it one good day.'"
+    },
+    {
+     "t": 31.1,
+     "what": "The two years of commits with their four small notes, 'demo day. it did not move', '3:12 am. it works', and then the single orange dot marked 'launch day' that takes in all the others and rises as the sun."
+    }
+   ],
+   "bigger": [
+    {
+     "t": 14,
+     "what": "The dot has weight. It sinks into the coloured wires, the words standing on the wire tip in towards it, and then they are thrown into the air. It is over in under a second, and it is the most physical thing in the film. A dot that heavy could bend, tip and throw far more of this world."
+    },
+    {
+     "t": 34.1,
+     "what": "The burst of real machines that all have the dot at their heart. Turbine, lens, watch and gauge are a few pictures each, and then they shrink into a wall of tiles for three seconds. Let single ones fill the frame, turn, and be driven by the dot, so that the pride of having built something is as large as the sun before it."
+    }
+   ],
+   "sells": [
+    {
+     "what": "A free, open source kit that your AI coding agent reads so that it can make a launch film for whatever you built.",
+     "clearAt": 2.1,
+     "leaveAt": 4.6
+    },
+    {
+     "what": "A free, open-source kit that your AI agent reads and then makes the launch film for the thing you spent years building.",
+     "clearAt": 3.1,
+     "leaveAt": 19.5
+    }
+   ],
+   "grades": {
+    "idea": [
+     {
+      "grade": "great",
+      "t": 46.7,
+      "why": "One sentence holds it: the red dot in whatever you built is a play button waiting for launch day. The dot is the typing cursor, the send button, the robot's elbow, the ball in its hand, a train, a switch, a finger on the keys, the last square of two years' work, the sun and the hub of a jet engine. Then it is the play button beside the name, and it fills the frame just as it did at 0.0. No scene stands outside that sentence."
+     },
+     {
+      "grade": "great",
+      "t": 31.8,
+      "why": "One orange dot is the play button, and it does everything: it types the request, drags the slider, becomes the joint and the ball, rides the rails, flips the switch, plays the piano, and turns out to be your launch day. At 31.8 s the device becomes the meaning. The whole film comes from that dot, and the last frame hands it back to the first."
+     }
+    ],
+    "product": [
+     {
+      "grade": "good",
+      "t": 2.1,
+      "why": "'Make us a launch film for our robot arm.' is typed and sent by 2.4, 'Your agent reads launch film kit.' follows at 3.1, and by 10.8 there is a finished robot arm advert with a name and a line. Request and result are both large and plain. The step between them, 3.0 to 4.2, is file names on coloured bars, which speaks to people who already use an agent, and those are the buyers."
+     },
+     {
+      "grade": "good",
+      "t": 6.1,
+      "why": "The request is complete by 2.1 s and the product is named as the thing the agent reads at 3.1 s, with the files it reads and makes beside it. Then the job itself: at 6.1 s the dot drags colour through a dead grey screenshot, the arm in it starts to move, and by 11 s it is a finished shot with a name. I understood it, and I wanted it at 11 s."
+     }
+    ],
+    "flow": [
+     {
+      "grade": "great",
+      "t": 8.4,
+      "why": "The slider rows tip over, thicken and lock together as a robot arm, and the knob of the slider named elbow is now its elbow. It then rolls down the forearm into the gripper, turns solid and is set down as the o of the name. The same care runs through the whole film: the o becomes a bead on a wire, the wire a rail map, the rail the lettering of monorail, the end of the lettering a switch. Even the hard cuts at 23.5 and 34.1 keep the dot where the eye already is."
+     },
+     {
+      "grade": "good",
+      "t": 7.8,
+      "why": "The dot never leaves, so the eye always has a hand to hold. Sliders tip over and assemble into the arm from 7.8 to 8.5 s, lines become a metro map, the track writes 'monorail' and then curls into a switch at 17.8 s. There are real cuts, on the words at 23.5 to 25.2 s, into black at 27.5 s and through the photographs from 34.1 s, but the dot keeps its place or its beat across them and they read as rhythm."
+     }
+    ],
+    "motion": [
+     {
+      "grade": "good",
+      "t": 14.3,
+      "why": "Things move because the dot acts on them: it sags the wires, throws the words, floods the room with colour at each switch (19.1 to 20.1) and presses the keys (25.6 to 27.4). About eight of 47 seconds mostly wait, chiefly the name holds near 11.5 and 22.5 and the end card from 43.3 to 46.3. Nearly every line of type opens in the same way, from a row of small dots into letters."
+     },
+     {
+      "grade": "good",
+      "t": 13.6,
+      "why": "The dot has weight. It stretches as it runs, it sinks into the coloured lines at 13.6 s so that the words sag with it, then it is flung and throws them off at 13.9 s. The claw sets the ball down as the O of the name at 11.0 s. The opening is thinner, one small thing typing on black from 0.4 to 2.5 s while the rest waits, but the cause of every later movement is visible."
+     }
+    ],
+    "pace": [
+     {
+      "grade": "good",
+      "t": 34.1,
+      "why": "The colours race over the keyboard, everything goes black at 27.5, and six slow seconds follow. Then the jet engine lands and photographs change every two or three tenths of a second, first one, then four, then sixteen at a time. The rush is loud because of the hush. The three sample brands before it share one rhythm of request, demonstration, name and hold, and each round is shorter or denser than the first."
+     },
+     {
+      "grade": "good",
+      "t": 34.1,
+      "why": "The big shape is right: words cut on the beat at 24 s, a run up the piano, sudden black at 27.5 s, six slow seconds, and then the burst of machines at 34.1 s, which hits because of what came before. Around it there is some slack: the third invented product at 19 s follows a pattern I already knew, and the end card stands from 44.0 to 46.3 s before the dot swallows it. The rest is earned, so I stayed."
+     }
+    ],
+    "native": [
+     {
+      "grade": "not yet",
+      "t": 36.1,
+      "why": "The drawn half is all one material, and at 10.5 the arm even throws its shade on the letter w. The photographs break it. The red centre is a tint laid over a lens, a watch and a safe, and on the staircase at 35.9 and the copper bowl at 36.1 it is a flat disc that takes no light from the picture. This is the moment that should prove the dot lives in real things, and it looks stuck on."
+     },
+     {
+      "grade": "good",
+      "t": 11,
+      "why": "The dot is made of whatever the scene is made of: a slider knob, a lit ball in a claw, a train, a switch, a key press. The arm throws its shadow over the letters of 'elbow' and the ball is one of them. In the photographs from 34.1 s it is tinted into the turbine and the lens, and only a few, such as the stairwell at 35.9 s, look like a disc laid on top. At that speed it holds."
+     }
+    ],
+    "look": [
+     {
+      "grade": "good",
+      "t": 17.5,
+      "why": "Flat blue, green, pink and yellow against true black, with one red that belongs to nobody else. The monorail lettering with coloured trains running through it, the rings made of hundreds of small switches at 20.8 and the sun at 33.5 could all hang on a wall. Every sample brand has letters made from its own subject. The grey heap of screenshots at 5.5 is ugly on purpose, and the white end card is plain."
+     },
+     {
+      "grade": "good",
+      "t": 33,
+      "why": "Flat blue, green, pink and yellow on true black, one orange that is always found, and a different letter for each company. The sun at 33.0 s and the turbine at 34.1 s are pictures to keep. The grey stack of screenshots from 4.2 to 6.0 s is dull on purpose, and the black scenes are sometimes just small type in a large dark room. It is strong graphic work more than beauty in every frame."
+     }
+    ],
+    "sound": [
+     {
+      "grade": "not heard",
+      "t": 34,
+      "why": "Not heard. On the picture of the sound there is music from the first frame, a bare pulse under the robot arm from about 4.4 to 12.8, a fuller band from there on, and a fall to about -30 dBFS when the screen goes black at 27.5. It builds under the commits and the sun, stops completely for a moment at 34.0, and comes back with the jet engine in the loudest second of the film. 16 of 70 hits fall within a frame of a sudden change of picture."
+     },
+     {
+      "grade": "not heard",
+      "t": 34.1,
+      "why": "I could not hear it. The chart shows a shape: music from the first frame, little but a low pulse from 4.3 to about 12 s, a drop of some 15 dB when the picture goes black at 27.5 s, a slow climb under the two years, a gap of about a tenth of a second at 34.0 s, and the loudest stretch of the film exactly when the turbine appears."
+     }
+    ],
+    "feeling": [
+     {
+      "grade": "great",
+      "t": 30,
+      "why": "'You spent two years building it.' The dots of real working days fill in, thin where it went badly and blazing at '3:12 am. it works'. Then come first customer, launch day, and the sun. It talks to one tired person about their own life, and it asks for a single day. Everything loud before and after makes this land."
+     },
+     {
+      "grade": "great",
+      "t": 29.6,
+      "why": "'You spent two years building it.' Then, beside a cluster of bright dots, '3:12 am. it works'. Anyone who has made something knows that night. The empty stretch after 'demo day. it did not move' says as much as the words. Then 'Give it one good day.' and the sunrise. The noise before it was there so that this could be quiet."
+     }
+    ],
+    "surprise": [
+     {
+      "grade": "good",
+      "t": 8.6,
+      "why": "I had not seen a settings panel fold itself into the robot it controls, nor a commit graph turn into a sunrise, and I would tell somebody about both. By the third brand I could guess that the dot would end up inside the name, so the o of nod at 21.6 comes as a pleasure and no longer as a shock."
+     },
+     {
+      "grade": "good",
+      "t": 32.1,
+      "why": "I took the grid of commits for a chart until the last dot rolled through it, swallowed two years of work and became a sun. The sliders that fall apart and build the robot arm at 8.0 s are the second thing I would tell somebody about. A dot that travels through a film is a known device, though I have not seen one arrive somewhere like this."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "date": "2026-12-27",
+   "sha": "484a2ba38075a9fe",
+   "file": "out/dot/launch-film-kit-dot-v3-1080p30.mp4",
+   "early": false,
+   "reviewers": "new agents",
+   "trusted": {
+    "picture": true,
+    "sound": true
+   },
+   "ears": "read",
+   "told": 3,
+   "measured": {
+    "check": true,
+    "audit": true,
+    "bar": true
+   },
+   "against": "docs/media/press-720p.mp4",
+   "best": true,
+   "better": "this",
+   "great": [
+    "flow",
+    "feeling"
+   ],
+   "notYet": [],
+   "doubts": [
+    "native"
+   ],
+   "otherGreat": [],
+   "keep": [
+    {
+     "t": 31.6,
+     "what": "The grid of two years of commits coming loose and pouring into the launch day dot until it is a sun, in near silence, over 'Give it one good day.'"
+    },
+    {
+     "t": 31.7,
+     "what": "'You spent two years building it.' The dots of all those days come loose, are drawn into the red dot of launch day, and it lights up as the sun: 'Give it one good day.'"
+    }
+   ],
+   "bigger": [
+    {
+     "t": 8.3,
+     "what": "The sliders that fall out of the interface and bolt themselves together into the robot arm they were controlling. It is the whole promise in one second: a screen gets up and becomes the thing. It is over almost before it is understood."
+    },
+    {
+     "t": 34.2,
+     "what": "The red dot as the hub of real machines: jet engine, lens, watch, safe, gauge. They flash by and shrink into stamps in a grid. The dot could be what starts them, so that for once we feel the thing somebody built come alive."
+    }
+   ],
+   "sells": [
+    {
+     "what": "A free kit that your AI coding agent reads so that it can make the launch film for whatever you built.",
+     "clearAt": 3.1,
+     "leaveAt": 21.9
+    },
+    {
+     "what": "A free, open source kit that your AI coding agent reads so that it can make the launch film for the thing you built.",
+     "clearAt": 3.2,
+     "leaveAt": 5.2
+    }
+   ],
+   "grades": {
+    "idea": [
+     {
+      "grade": "good",
+      "t": 31.6,
+      "why": "One sentence holds it: a play button is asked for a film and then does every job in it, as cursor, joint, ball, train, switch, finger on a key, launch day and sun, until it is a play button again. The first and last frames meet. A travelling dot is a known device, so I would not teach from it, yet here it means something by the end."
+     },
+     {
+      "grade": "good",
+      "t": 41.9,
+      "why": "One red dot is the cursor that types the order, the thumb of a slider, an elbow joint, the o in a name, a train, a switch, a piano player, launch day, the sun and the hub of every machine, and at the end it is the play button it was on frame 1. Whatever you built gets its one good day. That is one sentence with one actor. Three invented brands fill twenty seconds, and around 11 s 'elbow' is so big that a stranger could take the film for a robot arm ad for a moment, until 'Now one for deploys.' puts it right."
+     }
+    ],
+    "product": [
+     {
+      "grade": "good",
+      "t": 1.3,
+      "why": "The request is typed huge in the first two seconds, the kit is named as something the agent reads at 3.1 s, and at 7.5 s a dead screenshot is rebuilt in parts that move. That is the real job, large, and three finished results follow."
+     },
+     {
+      "grade": "good",
+      "t": 8.4,
+      "why": "'Make us a launch film for our robot arm.' is typed by 2.2 s and 'Your agent reads launch film kit.' stands at 3.2 s. Then it does the job: a dead screenshot is rebuilt as live sliders, and the sliders become the arm and the film for it. Twice more, for deploys and approvals, and you want yours. The file paths from 3.0 to 4.3 s speak only to people who code, who are also the buyers."
+     }
+    ],
+    "flow": [
+     {
+      "grade": "great",
+      "t": 8.3,
+      "why": "The eye is handed one red dot at 0.0 s and never has to look for another. Slider knob to elbow joint to ball to the letter o, then to a bead on the lines at 12.0 s, a train at 14.3 s, the dot of the i, a switch at 17.8 s. Even the hard cuts from 23.5 s and 34.1 s keep the dot as the thing to hold on to. I would show this as the example."
+     },
+     {
+      "grade": "great",
+      "t": 14.3,
+      "why": "The dot never leaves. The o of elbow becomes a bead on a line, the line becomes five strings, the strings swing up into a rail map, the rail becomes the word monorail, the word winds up into a switch, the switch becomes a field of switches that spells nod, and its o is the o of 'Your'. Even the hard cuts at 23.5, 27.5 and 34.1 s are held by the dot staying in place, and the last frame closes into the first. You could follow it at half the frame rate."
+     }
+    ],
+    "motion": [
+     {
+      "grade": "good",
+      "t": 13.6,
+      "why": "Things move because the dot weighs on them, drags them or presses them: the coloured lines sag under it and the words standing on them sag too, then are thrown off. Sliders swing loose and lock into an arm at 8.4 s. The captions that swell out of a row of dots come back for nearly every line, and they read as the film's handwriting."
+     },
+     {
+      "grade": "great",
+      "t": 8.4,
+      "why": "The frame holds and one heavy dot does the work: it drags a grey window alive, the slider rails tip out of their rows and fall together as the limbs of an arm with the dot as the joint, it weighs the strings down with the words on them and springs off (13.8 to 14.0 s), and each flip of a switch floods the page. Words grow out of small dots instead of fading in. This way of moving belongs to this film. Only the end card, from 44.2 to 46.3 s, waits."
+     }
+    ],
+    "pace": [
+     {
+      "grade": "good",
+      "t": 34.1,
+      "why": "It moves on frame 1, fires four words in four worlds between 23.5 and 25.3 s, runs up a keyboard, goes black at 27.5 s, waits, and then bursts into photographs at 34.1 s. The hush is what makes the burst loud. About seven of 47 seconds mostly wait, chiefly 4.8 to 6.0 s, the three name holds and the last card."
+     },
+     {
+      "grade": "good",
+      "t": 34.1,
+      "why": "The hush is meant and it pays: black from 27.5 s, dots filling day by day, six seconds of slow sun, and then ten machines in two seconds. The switch that hesitates on black at 18.0 s before the page snaps pink is the same trick in small. The beginning is slower than the rest: file rows and a pile of grey windows from 3.0 to 6.0 s, and two still seconds at the end."
+     }
+    ],
+    "native": [
+     {
+      "grade": "not yet",
+      "t": 35,
+      "why": "Up to 34 s one hand drew everything, and the flat arm turning solid behind a wipe at 9.6 s is beautiful. Then comes a run of library photographs with a red disc coloured into each hub. On the fan at 35.0 s the disc is flat and bright while the blades around it have their own light, and the tiles stay up until 39.5 s, long enough to notice."
+     },
+     {
+      "grade": "good",
+      "t": 8,
+      "why": "The product's screen is the main actor here: its sliders are the robot, its rail is the logo, its switches are the letters. The flat arm turns solid as light sweeps over it (9.6 s) and sets a solid ball into the flat word. The photographs from 34.1 s are other stuff, but each hub keeps its own texture under the red, so they belong. On the gauge and the watch the red looks a little painted on."
+     }
+    ],
+    "look": [
+     {
+      "grade": "good",
+      "t": 16.5,
+      "why": "Clean blue, green, pink and yellow on true black, a different letter for each invented company, trains sliding past a name drawn as track, a pink field of tiny switches at 20.7 s, the sun at 33.5 s. The grey pile of screenshots at 5.5 s is dull on purpose and does its work."
+     },
+     {
+      "grade": "good",
+      "t": 17,
+      "why": "The monorail poster with its trains, nod spelled in tiny switches (22 s), the piano washed in changing colour (26 s) and the jet engine with a red heart (34.2 s) are pictures to hang up, and the black is black. Between them there are plainer frames: white type on black for the first three seconds and grey windows piled on black at 5 s. Those are drab on purpose, and short."
+     }
+    ],
+    "sound": [
+     {
+      "grade": "not heard",
+      "t": 34,
+      "why": "Not heard. From the picture and the table: the sound stops for a moment at about 17.8 s before the switch is flipped, falls to -29.7 dBFS at 28 s when the screen goes black, climbs under the commit grid and the sun, is cut for an instant, and lands at -10.6 dBFS at 34 s with the first photograph. 16 of 70 hits sit on a sudden change of picture."
+     },
+     {
+      "grade": "not heard",
+      "t": 34.1,
+      "why": "Not heard. The picture of the sound shows real shape: music from frame 1, bare beats with silence between them while the agent works (4.6 to 12 s), a full band for the trains, a hole at 18.0 s while the switch hesitates and a snap as it flips. At 27.5 s it falls to almost nothing, builds under the sun, is cut dead for an instant at 34.05 s, and the loudest hit of the film lands on the jet engine. By eye that is a hole before the biggest moment, on the frame."
+     }
+    ],
+    "feeling": [
+     {
+      "grade": "great",
+      "t": 29.8,
+      "why": "'You spent two years building it.' The notes in the margin, 'demo day. it did not move' and '3:12 am. it works', are small, dry and true. Then all that work gathers itself into one day. Anybody who has made something will feel that, and the noise before and after is there so that it lands."
+     },
+     {
+      "grade": "great",
+      "t": 31.4,
+      "why": "'You spent two years building it.' First commit. Demo day, it did not move. 3:12 am, it works. First customer. Anyone who has made something knows those nights, and here they are small lights in the dark. Then the lights let go and gather into a sun, and the line is 'Give it one good day.' I felt that one, and the machines after it feel like pride. The small notes will be hard to read on a phone, and it lands without them."
+     }
+    ],
+    "surprise": [
+     {
+      "grade": "good",
+      "t": 31.7,
+      "why": "I had not seen a commit graph become a sunrise, nor a control panel stand up as the machine it controls. By the third invented company, at 18 to 23 s, I could guess the order of request, screen and name, and the piano and the black screen broke that at the right time."
+     },
+     {
+      "grade": "good",
+      "t": 20.7,
+      "why": "A field of hundreds of tiny switches ripples like water and then spells a name, and a chart of working days turns into a sun and then into a jet engine. I would tell somebody about the second. Once you have understood the dot, at about 13 s, you begin to wait for what it will be next, though you rarely guess it."
+     }
+    ]
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": 1,
+   "round": 1,
+   "t": 2.9,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "For one frame a blurred piece of the old sentence shows through the new blue bar at the left edge and sticks out below it.",
+   "fix": "Clear the old line before the bar comes in, or draw the bar above it.",
+   "status": "closed",
+   "note": "gone in round 4",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 2,
+   "round": 1,
+   "t": 4.7,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "The base of the arm sticks out about 3 pixels below the dark panel in the screenshot window.",
+   "fix": "Clip the arm to the panel.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 3,
+   "round": 1,
+   "t": 6.8,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "At the right edge the grey faces of the windows are gone from one frame to the next, and for two frames loose bars and overlapping numbers hang on black.",
+   "fix": "Keep the window faces until the blue has covered them.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "round": 1,
+   "t": 7,
+   "kind": "covered",
+   "area": "picture",
+   "severity": "should",
+   "what": "For about 9 frames, from 6.97 s to 7.23 s, the top of the big elbow number (40° up to 76°) runs into the white knob of the slider above it, white on white.",
+   "fix": "Make the big number smaller or lower, so that it clears the knob.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 5,
+   "round": 1,
+   "t": 9.6,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "Where the wipe crosses the arm, the flat forearm and the 3D forearm do not line up, and the edges step by about 10 pixels for about 4 frames.",
+   "fix": "Match the outline of the flat arm to the 3D arm at the wipe.",
+   "status": "claimed",
+   "note": "The drawn arm takes the real arm's measure before the wipe, so their edges meet",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "round": 1,
+   "t": 9.7,
+   "kind": "untrue",
+   "area": "picture",
+   "severity": "should",
+   "what": "The arm stands in the pose it held at 8.0 to 8.3 s, when the elbow read 84°, but the same elbow is now labelled 100° and then 99°.",
+   "fix": "Take both numbers from the same angle.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 7,
+   "round": 1,
+   "t": 10.1,
+   "kind": "covered",
+   "area": "picture",
+   "severity": "should",
+   "what": "The lower angle label (79° to 85° and back) runs into the dark joint as the arm turns, for about 13 frames.",
+   "fix": "Move the label to the right with the joint.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 8,
+   "round": 1,
+   "t": 15.5,
+   "kind": "unreadable",
+   "area": "picture",
+   "severity": "should",
+   "what": "'looks good' under 'review' is at strength for about 4 frames, in very small type, and is nearly gone by the sixth.",
+   "fix": "Hold it longer before the green swells.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 9,
+   "round": 1,
+   "t": 19.3,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "A dark pointed stub sticks out of the left side of the toggle for one frame as each row fills (19.0, 19.3 and 19.7 s), and at 19.3 s it cuts through the h of 'March'.",
+   "fix": "Start the fill at the size and shape of the toggle itself.",
+   "status": "refused",
+   "note": "Looked at frames 566 to 595 one by one at full size: the fill starts as the toggle's own shape and grows evenly; there is no stub. It crosses the row's words because it fills the whole room",
+   "seen": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": 10,
+   "round": 1,
+   "t": 32.3,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "The big orange disc is not round for about four frames: a larger disc turns up in one frame on top of the moving one, and the old one sticks out at the right as a lump with two kinks in the edge.",
+   "fix": "Hide the moving disc on the frame the larger one comes in, or bring the larger one in only when both have the same place and size.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 11,
+   "round": 1,
+   "t": 41.1,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "The ball is doubled for one frame as it starts to roll: the edge of a second ball shows as a crescent at its left, over the l.",
+   "fix": "Hide the resting ball on the frame the rolling one starts to move (frame 1233).",
+   "status": "closed",
+   "note": "gone in round 4",
+   "seen": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": 12,
+   "round": 1,
+   "t": 34.9,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "The turning yellow fan shows its seam: the blades are cut off along a circle, and dark stubs of the blade tips stay still on the housing around it while the blades turn past them.",
+   "fix": "Clean the still blade tips off the housing behind the turning part, or make the turning circle reach the inner edge of the housing.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 13,
+   "round": 1,
+   "t": 35.2,
+   "kind": "unreadable",
+   "area": "picture",
+   "severity": "should",
+   "what": "The maker's plate under the safe dial, 'GARY SAFE CO. LOS ANGELES', is upside down.",
+   "fix": "Turn that photograph half a turn, or crop or paint out the plate.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 14,
+   "round": 1,
+   "t": 36.3,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "On the emergency stop button the orange disc does not fit the red cap: it sits off the middle, its edge runs through the word 'Electric', and a rim of another red is left around it.",
+   "fix": "Move and scale that photograph so the cap fills the disc, as in the other pictures.",
+   "status": "closed",
+   "note": "gone in round 4",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 15,
+   "round": 1,
+   "t": 30.4,
+   "kind": "unreadable",
+   "area": "picture",
+   "severity": "should",
+   "what": "The small label 'first customer' is there for only about 0.6 s with its fades, beside a second label and above the big sentence, and 'launch day' after it for about 0.7 s.",
+   "fix": "Bring 'first customer' in earlier or let it stay until the row is full, so that it stands for at least a second.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 16,
+   "round": 1,
+   "t": 37.3,
+   "kind": "sound-late",
+   "area": "sound",
+   "severity": "should",
+   "what": "The double low boom, one of the heaviest hits of the film, starts at 37.34 s, but the jump from four pictures to sixteen that it belongs to is at 37.23 s, so the sound is 3 frames late.",
+   "fix": "Move the change to sixteen pictures 3 frames later, to 37.33 s, where the running beat falls, or start the boom at 37.23 s.",
+   "status": "refused",
+   "note": "The jump to sixteen pictures is at frame 1120, 37.33 s, and the boom starts at 37.34 s",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 17,
+   "round": 2,
+   "t": 16.8,
+   "kind": "motion",
+   "area": "standard",
+   "severity": "must",
+   "what": "The dot is alive and most of the frame stands and waits for it. In about six of ten steps between pictures less than a tenth of the frame changes, and in a quarter of them almost nothing does. Under the finished monorail name only small colours run through the letters; at the piano one key and one dot move for two seconds. The bending slider at 8.7 s and the waves of switches at 20.7 s show what it could be. / The dot is a real character: it stretches, squashes, pushes and taps. Around it the frame mostly stands and watches. By my measurement about 13 of 47 s are close to still, among them 12.6 to 13.9 and most of the end card, and nearly every caption simply fades in word by word.",
+   "fix": "Let the dot have weight in its worlds, so that what it touches gives way and the whole picture answers, as the switches do, and not only the spot where the dot is. / Let what the dot touches answer it with weight, as the slider does at 8.6 and the field of switches does at 20.7. The words and the ground could be moved by it too, instead of waiting for it to pass.",
+   "status": "closed",
+   "note": "gone in round 3",
+   "seen": [
+    2
+   ]
+  },
+  {
+   "id": 18,
+   "round": 3,
+   "t": 4.3,
+   "kind": "jump",
+   "area": "picture",
+   "severity": "should",
+   "what": "The big path 'films/elbow/shots/Joint.tsx' and its 'made' label in the yellow band are there whole in frame 127 and completely gone in frame 128, while the band, the dot and all the other words stay.",
+   "fix": "Let the path and its label fade or shrink away over a few frames as the yellow band starts to move.",
+   "status": "closed",
+   "note": "gone in round 4",
+   "seen": [
+    3
+   ]
+  },
+  {
+   "id": 19,
+   "round": 3,
+   "t": 8.1,
+   "kind": "covered",
+   "area": "picture",
+   "severity": "should",
+   "what": "The swinging slider bar lies across the large elbow number while it is still bright, cutting through '97°', '101°' and '103°' for about six frames, and then passes over the end of 'in parts that move.' while that is still leaving.",
+   "fix": "Fade the elbow number and the sentence out before the bar reaches them.",
+   "status": "closed",
+   "note": "gone in round 4",
+   "seen": [
+    3
+   ]
+  },
+  {
+   "id": 20,
+   "round": 3,
+   "t": 12.2,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "For about two frames (365 and 366) the ball is doubled: the larger red ball of the blue scene shows in slices above and below the smaller orange dot as the black opens around the white line.",
+   "fix": "Hide the ball in the blue scene as soon as the flat dot takes its place, or keep the dot at the ball's size until the black has covered it.",
+   "status": "closed",
+   "note": "gone in round 4",
+   "seen": [
+    3
+   ]
+  },
+  {
+   "id": 21,
+   "round": 3,
+   "t": 46.5,
+   "kind": "jump",
+   "area": "picture",
+   "severity": "should",
+   "what": "While the ball at the end of the name stands still, it changes from a shaded ball to a flat disc within one frame at 46.33 s, and its dark shadow is all but gone from one frame to the next at 46.47 s.",
+   "fix": "Fade the shading and the shadow out together over about six to eight frames before the disc starts to grow.",
+   "status": "closed",
+   "note": "gone in round 4",
+   "seen": [
+    3
+   ]
+  },
+  {
+   "id": 22,
+   "round": 3,
+   "t": 43.5,
+   "kind": "sound-late",
+   "area": "sound",
+   "severity": "should",
+   "what": "In the quick run of backgrounds the deep boom lands at 43.47 s, when nothing changes on screen, 4 frames before the cut to the turbine at 43.60 s.",
+   "fix": "Move the boom 4 frames later, onto the turbine cut, or bring that cut forward to 43.47 s.",
+   "status": "closed",
+   "note": "gone in round 4",
+   "seen": [
+    3
+   ]
+  },
+  {
+   "id": 23,
+   "round": 4,
+   "t": 15.9,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "The map label 'review / looks good' stays at full strength after the map and the labels 'test' and 'build' have gone, and sits almost on top of the 'mono' letters being drawn until it fades at about 16.0 s.",
+   "fix": "Fade 'review / looks good' together with 'test' and 'build', before the 'm' is drawn.",
+   "status": "claimed",
+   "note": "The review label leaves before the m is drawn",
+   "seen": [
+    4
+   ]
+  },
+  {
+   "id": 24,
+   "round": 4,
+   "t": 4,
+   "kind": "unreadable",
+   "area": "picture",
+   "severity": "should",
+   "what": "The last file name, 'films/elbow/shots/Joint.tsx', is whole for only about four frames before it is deleted, and unlike the three above it never settles into a line that stays.",
+   "fix": "Hold the finished name for about half a second before deleting it.",
+   "status": "claimed",
+   "note": "The last file name types faster and stands whole about twice as long",
+   "seen": [
+    4
+   ]
+  },
+  {
+   "id": 25,
+   "round": 4,
+   "t": 24,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "In 'agent' the heavy 'a' runs into the 'g' for about the first six frames, so the two white letters fuse and the left side of the 'g' is lost in the straight edge of the 'a'.",
+   "fix": "Give the heavy letters enough space, or a slightly lighter top weight, so that 'a' and 'g' stay apart.",
+   "status": "claimed",
+   "note": "Heavy letters push their neighbours along, so they never run together",
+   "seen": [
+    4
+   ]
+  }
+ ],
+ "owner": [
+  {
+   "date": "2026-12-27",
+   "words": "Dot fails at explaining what the product does, the original launch film much better actually conveys what the product does, it shows how the fonts function, it has seamless motion design, this doesnt have honestly any of the things that would show what the kit does"
+  }
+ ]
+}

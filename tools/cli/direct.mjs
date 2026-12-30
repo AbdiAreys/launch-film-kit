@@ -20,7 +20,7 @@ npm run direct -- <film> [--init] [--average [--engine gemini|astra|antigravity|
 Shows where <film> stands in the seven direction stages (read, material, average, devices, sketch, pick, score) as
 one line per stage, prints the findings on material.md and devices.md, and gives the first todo's next step.
 
---init copies templates/film/direction/ into films/<film>/direction/ without overwriting existing files.
+--init copies templates/picture/direction/ into films/<film>/direction/ without overwriting existing files.
 --average writes the obvious film: builds the prompt from brief.md (if present), read.md and material.md, then calls
 the chosen engine and writes its reply to films/<film>/direction/average.md (refuses to overwrite unless --force).
 --prompt-only, or no available engine, writes out/<film>/direction/average-prompt.md instead for a fresh agent.
@@ -43,10 +43,10 @@ const say = (line) => console.log(line);
 
 const filmDir = path.join(ROOT, 'films', film);
 const directionDir = path.join(filmDir, 'direction');
-const templateDir = path.join(ROOT, 'templates', 'film', 'direction');
+const templateDir = path.join(ROOT, 'templates', 'picture', 'direction');
 
 const initDirection = () => {
-  if (!fs.existsSync(templateDir)) die('templates/film/direction is missing from this checkout.');
+  if (!fs.existsSync(templateDir)) die('templates/picture/direction is missing from this checkout.');
   let copied = 0;
   let skipped = 0;
   const walk = (relDir) => {

@@ -1,0 +1,30 @@
+{
+  "film": "rooster",
+  "note": "Written by npm run photos -- credits. Unsplash asks for the photographer and a link to the photo to be credited.",
+  "photos": {
+    "black": {
+      "file": "black.webp",
+      "source": "Unsplash",
+      "photographer": "Erwin Bosman",
+      "photographer_url": "https://unsplash.com/@erwinbosman",
+      "photo_url": "https://unsplash.com/photos/black-and-white-rooster-crowing-NfEVWb5DvCM",
+      "unsplash_id": "NfEVWb5DvCM"
+    },
+    "sun": {
+      "file": "sun.webp",
+      "source": "Unsplash",
+      "photographer": "Rusty Watson",
+      "photographer_url": "https://unsplash.com/@rustyct1",
+      "photo_url": "https://unsplash.com/photos/a-rooster-with-a-pink-head-OUl2RTu5P0g",
+      "unsplash_id": "OUl2RTu5P0g"
+    },
+    "white": {
+      "file": "white.webp",
+      "source": "Unsplash",
+      "photographer": "Roberto Arranz",
+      "photographer_url": "https://unsplash.com/@rarranzt",
+      "photo_url": "https://unsplash.com/photos/a-rooster-crows-with-its-beak-open-PZZCS-i4hkA",
+      "unsplash_id": "PZZCS-i4hkA"
+    }
+  }
+}

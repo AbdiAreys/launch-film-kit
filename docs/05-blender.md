@@ -1,12 +1,11 @@
 # 3D: Blender shots
 
-> For looking things up. Much of it records what 39 films by other people did. Films here are held to [the level](level.md), which is faster and fuller than
-> most of those. Where they disagree, the level, [chains](chains.md) and [worlds](worlds.md) win.
+> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [screen film](../.agents/skills/make-launch-film/SKILL.md), [act film](act-film.md),
+> [film made of pictures](pictures/README.md).
 
 What to render, how to light it and what makes it look real is in [worlds](worlds.md). This page is the harness.
 
-Rendered 3D is an extra. `npm run doctor` says whether this computer should be asked for it, and `npm run 3d` refuses on one that is too small. Build the flat version of the shot first: the film ships with that if the render never
-comes. Most films need no 3D: [motion design carries them](level.md#what-carries-it). Blender is for a second or two in which a real thing turns, opens or is flown through. It costs
+**Read [the rule for rendered 3D](worlds.md#the-rule-for-rendered-3d) first:** textured, makes sense, makes a movement possible, or it is drawn flat. Blender costs
 nothing and runs headless. Each shot is one Python script on a shared harness. It renders a PNG sequence that
 Remotion plays, plus a JSON side file of pixel positions that Remotion pins overlays to.
 
@@ -23,9 +22,10 @@ Remotion plays, plus a JSON side file of pixel positions that Remotion pins over
 | --- | --- |
 | `tools/blender/common.py` | The harness: Cycles setup, camera, lights, easing, baking, projection, the render loop |
 | `tools/blender/mark.py` | Turns a flat mark or SVG logo into 3D without changing its silhouette |
-| `tools/blender/materials.py`, `nodes.py` | Procedural materials (stone, felt, chrome, paper, brass...) and worlds |
+| `tools/blender/polyhaven.py` | Fetches scanned surfaces, models and skies, free and public domain |
+| `tools/blender/materials.py`, `nodes.py` | Made materials (stone, felt, chrome, paper, brass...) and worlds. The last choice, and only if they survive beside a photograph |
 | `films/<id>/blender/look.py` | Your film's palette and shared scene pieces. Copy `tools/blender/starter/` and change the hex values |
-| `tools/blender/starter/` | A palette, one good light and one object, ready to copy |
+| `tools/blender/starter/` | A palette, `scan()` for scanned surfaces, one good light and one textured thing that opens, ready to copy |
 | `films/<id>/blender/<shot>.py` | One script per shot |
 | `out/3d/<id>/<shot>/0001.png ...` | Raw renders (never committed) |
 | `public/<id>/3d/<shot>/` | Packed sequences that Remotion plays |
@@ -37,16 +37,17 @@ Environment variables: `LF_OUT` (where renders go), `LF_TEX` (where textures are
 
 1. **Write one script per shot.** Shot frames count from 0 and match `timing.ts`. Image files count from 1, so shot
    frame k is `k+1.png`. Read event frames with `events("<shot>")["<event>"]`, so a landing frame is written down once.
-   Start from the starter, which is one object lit properly:
+   Start from the starter, which is one textured thing lit properly:
 
    ```bash
-   mkdir -p films/<id>/blender && cp tools/blender/starter/*.py films/<id>/blender/
+   cp tools/blender/starter/*.py films/<id>/blender/
+   python tools/blender/polyhaven.py public/<id>/textures black_walnut_veneer_01 denim_fabric_05
    npm run 3d -- <id> object --still 48 --quick
    ```
 
 2. **Start from a light.** [craft-3d](craft-3d.md) has thirteen set-ups with lights, lens and what ruins each. Light like the
    references: one key area light, a large fill, a gobo for window light, depth of field where a reference has it. **Then
-   build with real materials:** roughness, a little sheen, subsurface for soft things. Use `mark.py` to lift the brand's own
+   build with real surfaces:** `scan()` in `look.py`, a photograph, or the product's screen, on every part the camera sees. Use `mark.py` to lift the brand's own
    SVG to 3D, so the mark is the real mark.
 3. **Animate in Python,** with the easing helpers or a frame handler. Move the object or the light, and
    let it come to rest. The camera stands still or goes somewhere and lands; it never creeps ([lessons](lessons.md#picture)).

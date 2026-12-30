@@ -5,19 +5,20 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {CHROMIUM, FRAME_TIMEOUT, ROOT, capture, cli, die, fmtSeconds, loadTiming, mb, pickFilm, rel, run, stamp, which} from './lib.mjs';
+import {FRAME_TIMEOUT, ROOT, browserOptions, capture, cli, die, fmtSeconds, loadTiming, mb, pickFilm, rel, run, stamp, which} from './lib.mjs';
 import {duration, hasAudio, loudness, rawFrame, videoInfo} from './media.mjs';
 import {estimateSeconds, fingerprint, phoneKbps, planChunks, resumePlan} from './master-plan.mjs';
 import {meanAbsDiff} from './qc-metrics.mjs';
-import {logProblems, readLog} from '../frames/log.mjs';
-import {exempt, needStart} from '../start/start.mjs';
 import {bundleFilm, pickComposition, renderVideo} from './remotion.mjs';
 import {scan} from './scan.mjs';
+import {ownerTakes, standing} from '../qa/gate.mjs';
+import {stateLine} from '../qa/ledger.mjs';
 
 const {values: o, positionals} = cli(
   `
 npm run master -- [film] [--scale 2] [--fps 60] [--resume]
 
+Only a film that is READY TO SHOW gets a master (npm run qa), or one its owner takes as it is: --owner "their words".
 Renders the film in chunks (out/<film>/master/parts/), checks each one, joins them and writes:
   out/<film>/<film>-master.mp4       3840x2160 at 60 fps with the mix (at --scale 2 --fps 60), BT.709
   out/<film>/<film>-1080p60.mp4      the same at 1080p
@@ -30,18 +31,12 @@ unless the film's sources changed since they were rendered. Without --resume it 
   --fps 60|30 the native 60 fps composition (default) or the 30 fps one
   --chunk N   frames per chunk (default 504 at 60 fps)
   --frames N  render only the first N frames (a test of the whole path)
+  --owner "..." the owner said yes to this cut: their own words, kept in films/<film>/qa.json. Never yours
   --concurrency N  browser pages drawing at once (default: half the CPU threads, at most 8)
 `,
-  {scale: {type: 'string', default: '2'}, fps: {type: 'string', default: '60'}, resume: {type: 'boolean'}, chunk: {type: 'string'}, frames: {type: 'string'}, concurrency: {type: 'string'}},
+  {scale: {type: 'string', default: '2'}, fps: {type: 'string', default: '60'}, resume: {type: 'boolean'}, owner: {type: 'string'}, chunk: {type: 'string'}, frames: {type: 'string'}, concurrency: {type: 'string'}},
 );
 const {film} = pickFilm(positionals);
-needStart(film);
-if (!exempt(film) && !o.frames) {
-  const page = path.join(ROOT, 'films', film, 'frames.md');
-  const {TIMING} = await loadTiming(film);
-  const left = logProblems({log: fs.existsSync(page) ? readLog(fs.readFileSync(page, 'utf8')) : null, print: fingerprint(ROOT, film), total: TIMING.grid.total});
-  if (left.length) die(`Not yet. Look at every frame before the master (docs/08-review-loop.md):\n${left.map((p) => `  - ${p}`).join('\n')}\nNext: npm run demo -- ${film}, then npm run frames -- ${film}`);
-}
 const scale = Number(o.scale);
 const fps = Number(o.fps);
 if (!(scale > 0)) die('--scale must be a number above 0 (2 gives 4K).');
@@ -49,6 +44,13 @@ if (fps !== 60 && fps !== 30) die('--fps must be 60 or 30.');
 if (!which('ffmpeg') || !which('ffprobe')) die('ffmpeg and ffprobe are needed. Install ffmpeg, then run npm run doctor.');
 const [W, H] = [Math.round(1920 * scale), Math.round(1080 * scale)];
 if (W % 2 || H % 2) die(`--scale ${scale} gives ${W}x${H}; H.264 needs even sizes. Use 2, 1, 0.5 or 0.25.`);
+
+// a test of the path (a few frames, or a tiny size) is no master and needs no review
+if (o.owner?.trim()) ownerTakes(film, o.owner.trim());
+else if (!o.frames && scale >= 1) {
+  const s = standing(film);
+  if (!s.ready) die(`${film} gets no master yet. ${stateLine(s.state)}: ${s.reasons.join(' ')}\nRun: npm run qa -- ${film}. When the owner has seen this very cut and wants it as it is, pass their words: --owner "..."`);
+}
 
 const out = path.join(ROOT, 'out', film);
 const work = path.join(out, 'master');
@@ -59,7 +61,7 @@ fs.mkdirSync(parts, {recursive: true});
 await loadTiming(film); // fails early with a plain message when the film has no timing
 const serveUrl = await bundleFilm(film, path.join(work, 'bundle')); // a fresh bundle every run: never a stale one
 const {openBrowser, renderStill} = await import('@remotion/renderer');
-const browser = await openBrowser('chrome', {chromiumOptions: CHROMIUM});
+const browser = await openBrowser('chrome', browserOptions());
 const composition = await pickComposition(serveUrl, fps === 60 ? `${film}-60` : film, browser);
 const total = o.frames ? Math.min(+o.frames, composition.durationInFrames) : composition.durationInFrames;
 const concurrency = o.concurrency ? +o.concurrency : null;
@@ -161,15 +163,14 @@ enc(files.master, '', ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-max
 console.log(`${stamp()}  encoding the 1080p copy`);
 enc(files.hd, 'scale=1920:1080:flags=lanczos,', ['-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '32M', '-bufsize', '64M', '-profile:v', 'high'], aac(256));
 
-// phone copy: two passes to a bitrate worked out from the length, with room to spend four times that on one busy second (grains and
-// fine lines go blocky without it), retried smaller if it still lands over 29 MB
+// phone copy: two passes to a bitrate worked out from the length, retried smaller if it still lands over 29 MB
 console.log(`${stamp()}  encoding the phone copy`);
 const [pw, ph] = secs > 120 ? [1280, 720] : [1920, 1080];
 let kbps = phoneKbps(secs, 27e6);
 const log = path.join(work, 'phone-pass');
 for (let tries = 0; tries < 3; tries++) {
   const v = `scale=${pw}:${ph}:flags=lanczos,${setparams}`;
-  const vopts = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', `${kbps}k`, '-maxrate', `${kbps * 4}k`, '-bufsize', `${kbps * 5}k`, '-pix_fmt', 'yuv420p', '-g', gop];
+  const vopts = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', `${kbps}k`, '-maxrate', `${Math.round(kbps * 1.6)}k`, '-bufsize', `${kbps * 2}k`, '-pix_fmt', 'yuv420p', '-g', gop];
   if (run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', picture, '-vf', v, ...vopts, '-pass', '1', '-passlogfile', log, '-an', '-f', 'null', os.devNull]) !== 0) die('The first pass of the phone copy failed.');
   const args = ['-hide_banner', '-loglevel', 'error', '-y', '-i', picture, ...audioIn, '-vf', v, ...vopts, '-pass', '2', '-passlogfile', log, ...tags, ...(mix ? aac(128) : ['-an']), '-shortest', '-movflags', '+faststart', files.phone];
   if (run('ffmpeg', args) !== 0) die('The second pass of the phone copy failed.');

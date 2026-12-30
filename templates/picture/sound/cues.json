@@ -1,0 +1,15 @@
+{
+ "about": "Which sound plays on which picture event. A cue names an event from timing.ts, never a frame, so the sound moves when the picture does. Every field is explained at the top of tools/sound/mix.py. npm run sound reports any event that has no line here.",
+ "bed": {"lufs": -16},
+ "cues": [
+  {"on": "ask.press", "play": "press", "level": -12, "class": "hero", "room": -16},
+  {"on": "done.rise", "play": "rise", "level": -14, "class": "hero", "room": -12},
+  {"on": "end.name", "play": "landing", "level": -8, "class": "hero", "room": -12}
+ ],
+ "silent": {
+  "many.ring": "the kick is on the same beat",
+  "ask.pick": "the music carries it",
+  "ask.type": "typing is quiet",
+  "end.line": "the name is still ringing"
+ }
+}

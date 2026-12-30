@@ -1,43 +1,41 @@
 <h1 align="center">
-  <a href="docs/media/press-720p.mp4">
-    <img src="docs/media/press.webp" alt="The film about this kit, made with this kit. A wedge of melon becomes a can of soda, a font shouts its own words, a letter grows into a mountain, a guitar pick is the play button." width="752">
-  </a>
+  <img src="docs/media/films.webp" alt="Launch Film Kit. Four films playing side by side: phones in the lanes of a road, old code that opens into the reason it was written, a chameleon that takes a word with its tongue and gives it back in another language, and a rooster whose cry fills the frame." width="860">
 </h1>
 
 <p align="center">
-  <a href="docs/media/press-720p.mp4"><b>Watch with sound</b></a> · 38 seconds ·
-  <a href="films/press">Source</a> ·
-  <a href="CREDITS.md">Credits</a>
+  <b>Launch films for software, made by your coding agent.</b><br>
+  <a href="docs/media/slowlane-720p.mp4">Slowlane</a> ·
+  <a href="docs/media/bygone-720p.mp4">Bygone</a> ·
+  <a href="docs/media/chameleon-720p.mp4">Chameleon</a> ·
+  <a href="docs/media/rooster-720p.mp4">Rooster</a>
 </p>
 
-**Launch Film Kit** gives a coding agent everything it needs to make a launch film for your product: motion design, your real interface, type with a reason, a score and sound effects on the frame, and tools that tell it when something looks wrong. It runs on your own computer. You get the film **and everything it is made of, to change**.
-
-The film above is about this kit, and the kit made it, music included. The soda, the font, the climbing app and the guitar do not exist.
+Say what your software does. Your agent comes back with a film of it: your interface rebuilt so that it can move, real photographs that act, letters chosen for it. It renders on your own computer, and you keep the film **and everything it is made of, to change**.
 
 <p align="center">
+  <a href="#two-films-to-choose-from">Two films to choose from</a> ·
   <a href="#install">Install</a> ·
-  <a href="#inside-the-film">Inside the film</a> ·
-  <a href="docs/tech.md">The tech look</a> ·
-  <a href="docs/level.md">The level</a> ·
-  <a href="docs/parts.md">The parts</a>
+  <a href="#ask-for-one">Ask for one</a> ·
+  <a href="#why-it-does-not-look-generated">Why it does not look generated</a> ·
+  <a href="AGENTS.md">The map</a>
 </p>
 
-## Three looks
+## Two films to choose from
 
-| | For | What it is |
-| --- | --- | --- |
-| **[Tech](docs/tech.md)**, where a new film starts | Software, AI, developer tools, hardware | Near-black or near-white, one signal colour that means something, your real screen filmed close, and motion design that says what the product does |
-| **Colour**, the film above | Things people eat, wear, play or give | A strong ground for every thing in the film |
-| **[Collage](docs/collage.md)** | Products that find, read, see or make something | Dark and strange: paintings, eyes, moons and engravings flash past in one shape, half picture and half characters, with quiet type and hype music |
+| Screen film | Act film |
+| --- | --- |
+| Your product at work, large enough to read, in the world of the people who use it. One picture of what it does carries everything, from the first frame to the name | One real thing does with its own body what your product does. A chameleon says the same word again in another language. No screen explains it faster |
+| 20 to 30 seconds. For a place where work happens | 10 to 20 seconds. For a product that is one verb |
+| [![Twelve frames of Slowlane: a house as large as the frame with the words 4,000,000 people use your app, phones in the lanes of a road, one apricot lane, the product's window, and the name](docs/media/slowlane.jpg)](docs/media/slowlane-720p.mp4) | [![Twelve frames of Chameleon: its tongue takes a word, its skin turns from green to blue to yellow, a video call with three of them, a branch that becomes the name Tongues](docs/media/chameleon.jpg)](docs/media/chameleon-720p.mp4) |
+| **[Slowlane](films/slowlane/README.md)** gives a new version to one percent of the people first. Its film is a road | **[Chameleon](films/chameleon/README.md)** is for Tongues, which translates a call while people talk |
+| [![Twelve frames of Bygone: a line of old code on black, the pages and people it came from, and the reason in orange](docs/media/bygone.jpg)](docs/media/bygone-720p.mp4) | [![Twelve frames of Rooster: the same bird cries in Japanese, French and English, its comb pushes up the words same voice, three birds in a call](docs/media/rooster.jpg)](docs/media/rooster-720p.mp4) |
+| **[Bygone](films/bygone/README.md)** knows why a line of code is the way it is. Its lines open into what they were written for | **[Rooster](films/rooster/README.md)** is for Tongues too, by another agent. No frame of the two could be exchanged |
 
-## It asks before it designs
-
-Your agent sends you nine questions in one message, the first being which way the film should lean: **surreal, practical, motion or tech** ([what each means](docs/directions.md)). Then it gathers your brand and draws three directions as real pictures, a few seconds of each moving. You pick one, or the ground of one and the move of another. Only then
-does it design the film, and [the tools hold it to that](docs/start.md). It looks at every single frame before you see one.
+None of these products exists. Each film has a page that follows it frame by frame and says why it works, and each plays on your machine as soon as you have cloned the kit: `npm run studio`. The two act films have no sound.
 
 ## Install
 
-You need [Node 22.18 or newer](https://nodejs.org) and [ffmpeg](https://ffmpeg.org/download.html). Run this in your terminal.
+You need [Node 22.18 or newer](https://nodejs.org) and [ffmpeg](https://ffmpeg.org/download.html).
 
 ```sh
 git clone https://github.com/AbdiAreys/launch-film-kit
@@ -48,134 +46,93 @@ npm run doctor
 
 `doctor` says what works on this machine and what each missing thing costs you. Then open the folder in your agent and say:
 
-> Make a launch film for my product. Here is the site, and here are three launch films I love.
+> Make a launch film for my product. Here is the site.
 
 | Agent | How it starts |
 | --- | --- |
+| **Claude Code** | Reads [CLAUDE.md](CLAUDE.md) in the folder, or install the plugin below. On the web, pick this repository and set the environment's network access to Full: [on a cloud machine](docs/cloud.md) |
 | **Codex, ChatGPT** | Finds the skills in the folder by itself. With GPT-6.3 Astra it also watches and hears video you attach |
-| **Claude Code** | Reads [CLAUDE.md](CLAUDE.md) in the folder, or install the plugin below |
 | **Gemini** | Finds the skills through Antigravity. In the API it watches video with sound |
 | **Any other** | Reads [AGENTS.md](AGENTS.md) |
 
-**Claude Code plugin** · Run these one at a time inside Claude Code. The plugin brings the skills; the first film still clones the kit next to your product.
+As a Claude Code plugin, one line at a time. The plugin brings the skills; the first film still clones the kit next to your product.
 
 ```text
 /plugin marketplace add AbdiAreys/launch-film-kit
 /plugin install launch-film-kit@launch-film-kit
 ```
 
-### What else helps
+## Ask for one
 
-| | For | Without it |
-| --- | --- | --- |
-| [uv](https://docs.astral.sh/uv/) | Sound, photo cut-outs, the film checks. It fetches Python for you | The example still renders |
-| `UNSPLASH_ACCESS_KEY` (free) | Photographs from Unsplash | Museum art, NASA, Wikimedia Commons and Openverse need no key |
-| `GEMINI_API_KEY` or `OPENAI_API_KEY` | A model that watches your references and your film | The tools write clips and questions for you to attach in a chat |
-| `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score on public-domain recordings. Both films here were made that way |
-| [Blender](https://www.blender.org/download/) 4.2+ | An optional rendered accent, a second or two | Nothing is lost: films are flat 2D, and a moment of depth needs no Blender and no graphics card |
-
-Keys are read from environment variables and never written down. Anything that spends money shows its price first.
-
-## Inside the film
-
-![Six frames from the film: I made a soda, the can, letters that dance, a climbing app called Crux, a guitar that says Loud, and the score being placed under the shots](docs/media/press.jpg)
-
-It plays on your machine as soon as you have cloned it:
-
-```sh
-npm run demo -- press
-```
-
-[Second by second](films/press), with what each part says and where it is made. The moves in it are [shared parts](docs/parts.md) your film can use: letters that push each other, an outline that becomes a photograph, a drawing made real.
-
-[Hourfold](films/hourfold) is a quieter one, for a scheduling app that does not exist: the sky at each of the 24 hours, cut from 22 photographs. [Watch it](docs/media/hourfold-720p.mp4).
-
-## Thirteen more, each another way
-
-Films for products that do not exist, drawn in code. Click one to watch it. [All of them](docs/examples.md), with what each can teach your film and what it must never lend.
-
-<table>
-<tr>
-<td width="50%"><a href="docs/media/examples/farsill.mp4"><img src="docs/media/examples/farsill.jpg" alt="Six moments of Farsill"></a><br><b>Farsill</b>, surreal: live sound from far away, to fall asleep to</td>
-<td width="50%"><a href="docs/media/examples/eel.mp4"><img src="docs/media/examples/eel.jpg" alt="Six moments of Eel"></a><br><b>Eel</b>, motion: a night train, drawn with one line</td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/media/examples/setdown.mp4"><img src="docs/media/examples/setdown.jpg" alt="Six moments of Setdown"></a><br><b>Setdown</b>, practical: a mat that remembers every part you put down</td>
-<td width="50%"><a href="docs/media/examples/latchet.mp4"><img src="docs/media/examples/latchet.jpg" alt="Six moments of Latchet"></a><br><b>Latchet</b>, tech: a chip in a luggage tag</td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/media/examples/douse.mp4"><img src="docs/media/examples/douse.jpg" alt="Six moments of Douse"></a><br><b>Douse</b>, surreal: a weighted lid for your phone</td>
-<td width="50%"><a href="docs/media/examples/noonward.mp4"><img src="docs/media/examples/noonward.jpg" alt="Six moments of Noonward"></a><br><b>Noonward</b>, motion: a calendar that moves meetings before noon</td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/media/examples/nodalong.mp4"><img src="docs/media/examples/nodalong.jpg" alt="Six moments of Nodalong"></a><br><b>Nodalong</b>, practical: the smoothest way home with a pram</td>
-<td width="50%"><a href="docs/media/examples/leggio.mp4"><img src="docs/media/examples/leggio.jpg" alt="Six moments of Leggio"></a><br><b>Leggio</b>, tech: every part of an orchestra, kept the same</td>
-</tr>
-</table>
-
-## Try a brief
-
-> Make a 25-second launch film for our uptime monitor. One site goes down at 3:12 in the morning and is back before anybody wakes. Use the real interface.
+> A 25-second launch film for our uptime monitor. One site goes down at 3:12 in the morning and is back before anybody wakes.
 
 A good cut follows that one outage from the first red line to the quiet morning. It does not show a grid of charts.
 
-> Make a 30-second film for our coding agent. It fixes the bug while you are on the train. Show what you come back to, not the code.
+> 30 seconds for our coding agent. It fixes the bug while you are on the train. Show what you come back to, not the code.
 
 A good cut makes one bug worth hating, then lets the viewer see it gone, with the screen big enough to read on a phone.
 
-> We are launching a pocket recorder that writes up your meetings. Photograph the real thing on a desk, all in the same light.
+> We are launching search for everything a company ever wrote down. Our users are tired of asking the same person.
 
-A good cut turns one messy meeting into one page somebody would send.
+A good cut loses one sentence among ten thousand, and finds it.
 
 > Re-cut this launch film. Keep the music. People say they don't know what the product does.
 
 A good cut says it by second two, with the sound off.
 
-## What the kit gives your agent
+You bring the taste. "That part drags" or "that looks cheap" is what makes the film good, and each of your answers is kept, so that no later film repeats what you turned down.
 
-| Creative decision | What it gets |
+## Why it does not look generated
+
+An agent left alone makes the same film every time: a card in the middle, a heavy sans, a line that slides up, a glow. So the kit is firm about a few things and leaves the rest to the agent.
+
+| What it is firm about | How |
 | --- | --- |
-| How good does it have to be? | [The level](docs/level.md): what a finished film does second by second, with numbers the tools check: how fast it starts, how long you wait for something new, how much colour |
-| What is the idea? | [A chain](docs/chains.md): one thing turns into the next until it is your mark. Written as one line, proved in eight moving seconds before anything else is built |
-| Where does it start? | [A whole film that already moves like the one above](docs/parts.md#acts), with no 3D, in three shapes: for software with a screen, for an API or a model, for things people hold |
-| What does it show? | [Your product](docs/brand.md): its one real control, its screens with real content, what people make with it, its mark, its letters and colours. No invented characters |
-| What is it made of? | [Motion design](docs/level.md#what-carries-it): your product's own parts, letters, lines, light and colour, and [a cast of what can act](docs/parts.md#what-can-act) |
-| Which way does it lean? | [Surreal, practical, motion or tech](docs/directions.md): you pick, from [three directions drawn for your product](docs/start.md) |
-| Where do the pictures come from? | [Every free bank worth knowing](docs/assets.md): archive film, NASA, museums, photographs, sounds, music, fonts and icons, most of them one command away, with the licence written down |
-| Where does everything stand? | [Balance](docs/balance.md): what is heavy, what answers it, where words sit and how large, measured on 68 launch films |
-| Does it hang together? | [Native](docs/native.md): words, screens and characters stand in the scene, and nothing is pasted on |
-| Can it have photographs? | [When the idea is one](docs/06-photos.md): searched, compared, cut out, graded as a family and credited. Paintings, prints and space pictures too. Anything the licence allows, and the product leads |
-| How should it move? | [Cinetic](.agents/skills/make-launch-film/cinetic/GUIDE.md), the whole motion design skill by Leonxlnx, fitted to this kit, and [curves and durations](docs/craft-motion.md) measured on 39 launch films |
-| How does one shot become the next? | [Nine ways](docs/chains.md#ways-one-thing-becomes-another) for one thing to become another, and [the code for them](docs/parts.md). No bare cuts, no crossfades |
-| Which letters? | [A font with a reason](.agents/skills/set-film-type/SKILL.md), or one for each voice, compared in your real words |
-| Can somebody speak? | [A voice-over](docs/07-sound.md#a-voice-over), if you want one: your agent offers it once. ElevenLabs, any other tool you have, your own recording, or a free voice on your computer |
-| What does it sound like? | [Music from the first frame and one sound for each visible change](.agents/skills/score-launch-film/SKILL.md), placed from the same frame numbers as the picture |
-| Is it any good? | [Fresh eyes every round](.agents/skills/review-launch-film/SKILL.md), and checks for type nobody can read, flicker, dead stretches and sound that misses |
-| Can it have 3D? | If your computer can make it: `npm run doctor` says so. Every film is complete without it. The flat picture can [tip back or open](docs/parts.md#a-moment-of-depth) for a second or two on any computer. A [Blender render](docs/worlds.md) is optional, and never a plain-coloured shape |
-| What if my computer is small? | `npm run render -- <film> --light` makes the same film at 720p |
+| **The idea comes first, in words.** What the product does, one true case, and one picture of it that no other product could use | [Six lines](.agents/skills/make-launch-film/SKILL.md) for a screen film. For an act film [eight things, the first three crossed out](docs/act-film.md#1-the-verb-and-eight-things) |
+| **You see it before it moves.** | Twelve still frames, then rough cuts. Your words beat every number |
+| **Everything becomes the next thing.** Nothing is swapped, nothing slides in from nowhere | A table of what becomes what, and `npm run motion -- <film> --changes`, which lays out every change large enough to look at |
+| **Pause anywhere, and it is a whole picture** | No half words, no empty boxes. The same command shows them |
+| **Your product is drawn, never pasted** | [The screen in code](docs/ui.md), with true names, times and amounts in it |
+| **One calm piece of music.** No bangs, no pops, no whooshes, unless you ask for them | [Nothing strikes](docs/craft-sound.md#nothing-strikes), and `npm run sound` lists every blow in a mix |
+| **It is measured against films that somebody liked** | `npm run bar` reads movement, rests, cuts and colour. `npm run qa` hands the film to new agents that open every frame and compare it with the examples blind |
 
-There is no AI video here, nobody talking to camera and no generated people. A stock licence does not cover the person in the picture, so the tools point out every face and ask why it is fine. Nothing on screen is code either: a film shows what people will have, not how it works.
+[How the first films were built, what was wrong with every first cut, and what mended it](docs/three-films.md) is on one page.
 
-## See it work
+There is no AI video here, nobody talking to camera, and no faces.
+
+## A third kind
+
+Ask for it by name. In a [film made of pictures](docs/pictures/README.md) everything moves all the time, and one thing after another turns into the next.
+
+| | |
+| --- | --- |
+| [![Press, a film about this kit: a wedge of melon becomes a can of soda, a font shouts its own words, a letter grows into a mountain, a guitar pick is the play button](docs/media/press.webp)](docs/media/press-720p.mp4) | **[Press](films/press)**, the example of a film made of pictures. Four products that do not exist, each growing out of the one before it. [Watch](docs/media/press-720p.mp4) |
+| [![Twelve frames of Moons: a red sun in an old painting, a pointer boxing a red moon as my app, Need a launch film on a strip with a play button, a white camellia with a red heart, a paper wheel of 1540 with the clock of the film in the middle, couples dancing on a disc of 1893, a song written as a circle, a song written as a heart, a second moon in pink, and the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4) | **[Moons](films/moons)**, about this kit itself. One shape that never leaves its place, in pictures between 110 and 750 years old, all free to use. [Watch](docs/media/moons-720p.mp4) |
+
+## Work on it yourself
 
 ```sh
-npm run ask -- acme --name "Acme"        # the questions, and the page for your answers
+npm run new -- acme --name "Acme"        # a screen film: the folder, the brief and a start. --act for an act film
 npm run capture -- look https://acme.com --film acme
-npm run footage -- search night city lights at night
-npm run explore -- acme                  # three directions on one page: pick one, and the film starts as those boards
-npm run new -- acme                      # your pick, playing in time with a score: the slate the film grows from
-npm run photos -- search rack "server rack blue light"
-npm run fonts -- suggest calm outdoors
-npm run studio                          # scrub it while the agent edits
-npm run stills -- acme every:4 --no-words --sheet 10   # do the pictures say it without the words?
-npm run frames -- acme                  # every frame, looked at before you see it
-npm run round -- acme --words "the words are too big, love the door"   # and again
-npm run master -- acme                  # native 4K60 and a phone copy
+npm run photos -- shoot hero "Studio photograph, a brass padlock..."
+npm run studio                           # scrub it while the agent edits
+npm run motion -- acme --changes         # every change of the film, large
+npm run check -- acme                    # the rules
+npm run master -- acme                   # native 4K60 and a phone copy
 ```
 
-Add `-- --help` to any of these. [AGENTS.md](AGENTS.md) lists every command. [What's new](CHANGELOG.md).
+Add `-- --help` to any of these. [AGENTS.md](AGENTS.md) lists every command. An agent has a rough cut in an hour or two. [What's new](CHANGELOG.md).
 
-**Time.** An agent has a rough cut with sound in an hour or two. The film above took 27 of them. You bring the taste: saying "that part drags" or "that looks cheap" is what makes the film good.
+| What else helps | For | Without it |
+| --- | --- | --- |
+| [uv](https://docs.astral.sh/uv/) | Sound, photo cut-outs, the film checks. It fetches Python for you | The examples still render |
+| `UNSPLASH_ACCESS_KEY` (free) | Finding photographs from the command line | Old pictures need no key; photographs you download by hand |
+| [Antigravity](https://antigravity.google) or [Codex](https://openai.com/codex/), signed in | Photographs made to measure, on the plan you have: `npm run photos -- shoot` | Free photographs from Unsplash, which is how Rooster was made |
+| `GEMINI_API_KEY` or `OPENAI_API_KEY` | A model that watches your references and your film | The tools write clips and questions for you to attach in a chat |
+| `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score on public-domain recordings, or the film makes its music in code, as Slowlane and Bygone do |
+| [Blender](https://www.blender.org/download/) 4.2+ | [Short rendered accents](docs/worlds.md): a thing that turns, opens or is flown through | A flat film, which is a fine film |
+
+Keys are read from environment variables and never written down. Anything that spends money shows its price first.
 
 ## Contributing
 
@@ -183,6 +140,6 @@ Open an issue with the brief, the film and what looked wrong. Run `npm test`, `n
 
 ## License
 
-[MIT](LICENSE) for the code, the guides and the design of both films. The photographs keep the Unsplash licence, the fonts the Open Font License, and Cinetic its own [MIT licence](.agents/skills/make-launch-film/cinetic/LICENSE.txt). [CREDITS.md](CREDITS.md) lists everything.
+[MIT](LICENSE) for the code, the guides and the design of the films. Photographs from Unsplash keep its licence, the fonts the Open Font License, and Cinetic its own [MIT licence](.agents/skills/make-launch-film/cinetic/LICENSE.txt). [CREDITS.md](CREDITS.md) lists everything.
 
 **Before you use it at work:** Remotion, which renders the film, is free for individuals, non-profits and companies of up to three people. [Larger companies need a licence](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).

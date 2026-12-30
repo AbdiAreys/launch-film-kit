@@ -1,0 +1,60 @@
+{
+  "film": "chameleon",
+  "note": "Made for this film with an image model, not taken from anybody. Written by npm run photos -- credits.",
+  "photos": {
+    "hero": {
+      "file": "hero.webp",
+      "source": "Made for this film with an image model",
+      "license": "own",
+      "photographer": "made for this film with antigravity"
+    },
+    "hero-blue": {
+      "file": "hero-blue.webp",
+      "source": "Made for this film with an image model",
+      "license": "own",
+      "photographer": "made for this film with antigravity"
+    },
+    "hero-yellow": {
+      "file": "hero-yellow.webp",
+      "source": "Made for this film with an image model",
+      "license": "own",
+      "photographer": "made for this film with antigravity"
+    },
+    "tongue": {
+      "file": "tongue.webp",
+      "source": "Made for this film with an image model",
+      "license": "own",
+      "photographer": "made for this film with antigravity"
+    },
+    "animal": {
+      "file": "animal.webp",
+      "source": "Made for this film with an image model",
+      "license": "own",
+      "photographer": "made for this film with antigravity"
+    },
+    "animal-blue": {
+      "file": "animal-blue.webp",
+      "source": "Made for this film with an image model",
+      "license": "own",
+      "photographer": "made for this film with antigravity"
+    },
+    "animal-yellow": {
+      "file": "animal-yellow.webp",
+      "source": "Made for this film with an image model",
+      "license": "own",
+      "photographer": "made for this film with antigravity"
+    },
+    "bark": {
+      "file": "bark.webp",
+      "source": "Made for this film with an image model",
+      "license": "own",
+      "photographer": "made for this film with antigravity"
+    },
+    "lyon": {
+      "file": "lyon.webp",
+      "source": "Made for this film with an image model",
+      "license": "own",
+      "photographer": "made for this film with antigravity"
+    }
+  }
+}
