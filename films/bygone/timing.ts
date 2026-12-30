@@ -11,10 +11,10 @@ export const E = {
   back: 180, line1: 188, reason: 195, mark: 225, name: 232, knows: 240,
   // the product, whole, and then its one control
   window: 270, point: 294, ask: 300, press: 315, choose: 337,
-  // back through ten years: we fly to the first document, the hand pulls the year to the second, and a mark on the strip takes us to the letter
+  // back through ten years: the line lies down on the first paper, the hand pulls the year to the second, and a click on 2019 takes us to the letter
   dive1: 345, dive2: 390, dive3: 431, letter: 439, read: 456, mark1: 461, read2: 470,
-  // what is marked in it is the answer, and the five things behind it, one after another as the hand comes to them
-  answer: 495, card1: 510, card2: 518, card3: 525, card4: 533, card5: 540, asked: 555,
+  // what is marked in it is the answer, and from behind the letter come what broke and who to ask
+  answer: 495, beside: 510, asked: 555,
   // somebody goes to delete it again, and is held
   again: 576, del2: 604, keep: 615, kept: 630,
   // the shop is lit, everybody pays, and it stands

@@ -18,8 +18,8 @@ Of the fourth cut the owner of the kit said: "bygood and twinbase are good, but 
 
 The product does not exist, so these are its rules, and every number in the film follows from them.
 
-- It reads commits, reviews, tickets and messages back to the first day: 48,212, 21,774, 9,310 and 1,203,551 of them, by 9 people in 10 years.
-- It answers with the bug, the customer, the decision, the person and the link.
+- It reads reviews, tickets, orders and letters back to the first day, ten years ago.
+- It answers with the reason, what broke, the letter that says so, and the person to ask.
 - It says what broke last time before somebody deletes the line again.
 - Line 214 is from 8 November 2019. Jonas Vik deleted it on 14 March 2021. 1,204 payments failed, and Oslo could not pay for 3 hours.
 
@@ -33,7 +33,7 @@ The product does not exist, so these are its rules, and every number in the film
 | Nobody in Oslo can pay. | The lines open into the same things again, the light goes out from the left, and "Paid" turns into "Failed" under each of them | 3.5 to 6 |
 | It had a reason. Bygone knows why every line is there. | An orange bar slides out from behind the white one. The two draw together and turn into a B, which is the mark | 6 to 9 |
 | Why is it here? | The mark shrinks into the corner of a window. A hand chooses the line, presses "Why?", and pulls the year back from 2026 to 2019 | 9 to 15 |
-| Bjørvik Bank needs two seconds to answer. | A sentence in the bank's letter lifts off the page and is the answer. Under it the bug, the customer, the decision, the person and the link light up one after another | 15 to 19 |
+| Bjørvik Bank needs two seconds to answer. | A sentence in the bank's letter lifts off the page and is the answer. From behind the letter come what broke and the person to ask | 15 to 19 |
 | 1,204 payments failed last time. | Somebody deletes the line again. The warning pushes out from behind it, the letters come back, a hand presses "Keep it", and the shop lights up | 19 to 23 |
 | Every line has a reason. | Each thing in the shop pushes its own reason out from behind it, until the frame is orange, and that orange closes into the mark | 23 to 28 |
 
@@ -48,10 +48,10 @@ The product does not exist, so these are its rules, and every number in the film
 | `back` | The dark wall, with the sentence between its halves | The telephone, which gets wider in the middle | Line 214, white. The two halves of the wall go all the way up and down, and the file is behind them |
 | `mark` | The white line and, under it, the orange one with its reason | Both bars | The two halves of a B: lines of code above, their reasons below |
 | `window` | The mark with its name | The mark, which shrinks as one thing | The small mark in the corner of the product's window |
-| `ask` | The whole window, with one line chosen in it | The chosen line, which grows back to its size | The ground: the file opens over the rest of the window, and "Why?" stands at the end of the line |
+| `ask` | The window, with one line chosen in it | The chosen line, which grows on its place | The ground: the window grows until its edges are outside, and "Why?" stands at the end of the line |
 | `dive1` | The line and the question that was chosen | The white line | The marked line in the review of 2024. The question becomes the label that shows the year |
-| `answer` | The bank's letter, so near that it is the ground | Its second marked sentence, and in it the words "two seconds" | The answer. The letter shrinks behind it into the second of five cards |
-| `again` | The white line and the answer, over the five cards | The white line, which grows back over the orange one | The line as it was at the start, with a hand at the delete key |
+| `answer` | The bank's letter, so near that it is the ground | Its second marked sentence, and in it the words "two seconds" | The answer. The letter gets small behind it, and two more things come out from behind the letter |
+| `again` | The white line and the answer, over three things | The white line, which grows back over the orange one | The line as it was at the start, with a hand at the delete key |
 | `lit` | The line, the warning, the note with "Keep it", and the upper edge of a dark shop | The shop, which was waiting there | It is lit, and comes up over everything as one sheet |
 | `all` | The shop, with everything paid | The things, each on its place | A wall of reasons. Each comes down from behind its thing |
 | `end` | Nothing but orange, with five reasons left on it | The orange and the five reasons | The lower half of the mark. The shop behind it is the upper half |
@@ -81,5 +81,7 @@ What would make somebody think that another film came from this kit: photographs
 - 9: the words of the answer have left before the white line goes over them.
 
 - 10: "I like slowlane, the other two are too jagged". The owner named no film, so this one is taken to be meant. The shop is one sheet now. It is lifted off the file, a window opens round the telephone and is the shop again, the wall parts all the way, and at the end the whole shop comes up from below. The five reasons of the last picture no longer fly to their list word by word: the words of the wall go, and the list is there line after line. Before, 32 things flew to 32 lines, each on its own. Host Grotesk instead of Schibsted Grotesk.
+- 11: Bygone's white line and its neighbours come in whole.
+- 12: less on the screen from 9 to 19 seconds. One row of papers instead of a heap, a window with one file in it, and three things under the answer instead of five cards. The air in the sound went to the pull through the years.
 
-The owner has not said anything about cuts 6 to 9 by number.
+The owner has not said anything about cuts 6 to 12 by number.

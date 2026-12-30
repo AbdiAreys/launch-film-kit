@@ -1,7 +1,7 @@
 import React from 'react';
 import {ease, rand} from '../../src/engine/motion';
 import {C, H, Photo, THINGS, W, abs, code, say, type Thing} from './kit';
-import {DOCS, Paper, SIZE, type Doc} from './docs';
+import {SIZE} from './docs';
 import {WHOLE} from './lines';
 import {YEARS} from './parts';
 
@@ -100,104 +100,37 @@ export const Sold: React.FC<{s: Sale; state: State; t?: number}> = ({s, state, t
 /** Somebody tries again: a picture comes back for a moment, and goes out. */
 export const trying = (s: Sale, f: number): State => ((f + s.n * 11) % 28 < 6 ? 'again' : 'failed');
 
-// ------------------------------------------------------------------------ the well: one ring of papers for every year, the newest in front
-const PER = 7;
-const DEEP = 0.4; // how fast a year gets smaller with its distance
-const receipt = (year: number, i: number): Doc => { const t = (year * 5 + i * 7) % 18; return {k: 'receipt', t: year, date: `${3 + ((i * 11 + year) % 24)} ${['May', 'June', 'March', 'July'][(year + i) % 4]} ${year}`, who: THINGS[(t + 5) % 18].who, photo: THINGS[t].photo, no: `A ${String(year - 2015).padStart(2, '0')}${i} ${100 + ((year * 37 + i * 211) % 890)}`}; };
-/** A group of papers round one point of the way. `lat`: how far beside the first year it lies, `dep`: how far in. The way goes in to 2024, along to the left to 2021, and in again to the letter of 2019. */
-type Ring = {lat: number; dep: number; docs: Doc[]};
-const of = (year: number, more = 0): Doc[] => {
-  const out = DOCS.filter((d) => Math.floor(d.t) === year && !('no' in d && ['4471', '2093'].includes(d.no)));
-  for (let i = 0; out.length < PER + 3; i++) out.splice((1 + i * 3) % (out.length + 1), 0, receipt(year, i + more));
-  return out;
-};
-const only = (year: number): Doc[] => Array.from({length: PER}, (_, i) => receipt(year, i + 12));
-/** Where the three documents lie that we stop at. */
-export const AT = {review: {lat: 0, dep: 2}, ticket: {lat: -2000, dep: 2}, letter: {lat: -2800, dep: 4}};
-const RINGS: Ring[] = [
-  {lat: -100, dep: 0, docs: of(2026)}, {lat: -200, dep: 1, docs: of(2025)}, {lat: -300, dep: 2, docs: of(2024)},
-  // what lies behind it
-  {lat: -500, dep: 3, docs: only(2023)}, {lat: -600, dep: 4, docs: only(2022)}, {lat: -500, dep: 5, docs: only(2021)}, {lat: -1500, dep: 4.4, docs: only(2024)},
-  // to the left of it, and in from there
-  {lat: -2300, dep: 2, docs: of(2021)}, {lat: -2550, dep: 3, docs: of(2020)}, {lat: -2800, dep: 4, docs: of(2019)}, {lat: -2800, dep: 5, docs: of(2018)}, {lat: -2800, dep: 6, docs: of(2017)}, {lat: -2800, dep: 7, docs: of(2016)},
+// ------------------------------------------------------------------------ ten years of papers, in one row
+const GAP = 48;
+/** The newest on the right, each as high as there is room over the strip. Three of them are where we stop, and between those lie orders. `s`: how large it is drawn. */
+const ROW: {id: string; date?: string; w: number; h: number; s: number}[] = [
+  ...([['g15', '11 April 2025'], ['review'], ['g05', '8 July 2023'], ['g13', '2 May 2022'], ['ticket'], ['g03', '3 June 2020'], ['letter'], ['g08', '9 October 2018'], ['g10', '2 December 2017']] as [string, string?][])
+    .map(([id, date]) => { const k = date ? 'order' : (id as 'review' | 'ticket' | 'letter'); const [w, h] = SIZE[k]; return {id, date, w, h, s: {order: 1.16, review: 1.32, ticket: 1.16, letter: 0.7}[k]}; }),
 ];
-/** What was written between those two: it lies beside the way to the left and runs past when the year is pulled. */
-const BY: {lat: number; y: number; d: Doc}[] = (() => {
-  const [b, c] = [of(2023, 30), of(2022, 30)];
-  const chat = c.find((d) => d.k === 'chat')!;
-  const rest = [...b.slice(0, 5), ...c.filter((d) => d !== chat).slice(0, 4)];
-  const place: [number, number][] = [[-560, 60], [-620, 800], [-930, 420], [-900, -60], [-1010, 860], [-1240, 30], [-1330, 820], [-1590, 0], [-1640, 850]];
-  return [...place.map(([lat, y], i) => ({lat, y, d: rest[i]})), {lat: -1290, y: 430, d: chat}];
+/** The same with `lat`: how far from the review the middle of each lies, in px of the frame. */
+export const PAPERS = (() => {
+  let edge = 0;
+  const all = ROW.map((p) => { const w = p.w * p.s; const lat = edge - w / 2; edge -= w + GAP; return {...p, lat}; });
+  const zero = all.find((p) => p.id === 'review')!.lat;
+  return all.map((p) => ({...p, lat: p.lat - zero}));
 })();
-/** Nearer than this a paper is behind us. */
-const NEAREST = -2.1;
-export type Stop = {lat: number; dep: number; w: number; h: number; s: number; dy?: number; /** how far below its place it lies, in its own px */ top?: number; node: React.ReactNode};
-/** Where something stands when we have come in as far as `eye` and to the side as far as `cx`. */
-export const ring = ({lat, dep}: {lat: number; dep: number}, eye: number, cx: number) => { const s = 1 / (1 + DEEP * (dep - eye)); return {s, x: 960 + (lat - cx) * s}; };
-type Lying = {j: number; i: number; z: number; x: number; y: number; k: number; w: number; h: number; d: Doc; light: number};
-/** Where every paper lies on the screen. */
-export const papers = (eye: number, cx: number, wide: number, cy = 404): Lying[] => [
-  ...RINGS.flatMap((r, j) => {
-    const z = r.dep - eye;
-    // the first ones are behind us before we go to the side
-    if (z < NEAREST || z > 4.7 || (j === 0 && cx < -40)) return [];
-    const {s, x: mx} = ring(r, eye, cx);
-    const light = Math.max(0.16, 0.5 - Math.max(0, z) * 0.08) * Math.min(1, (4.7 - z) / 0.8);
-    return Array.from({length: PER}, (_, i) => {
-      const d = r.docs[i % r.docs.length];
-      const [w, h] = SIZE[d.k];
-      const a = ((i + (j % 2) * 0.5 + 0.18 * (rand(j * 9 + i) - 0.5)) / PER) * Math.PI * 2 - 0.35;
-      const far = wide * (1 + 0.1 * (rand(j * 13 + i * 3) - 0.5));
-      return {j, i, z, x: mx + Math.cos(a) * 1180 * far * s, y: cy + Math.sin(a) * 700 * far * s, k: 1.05 * s, w, h, d, light};
-    });
-  }),
-  ...BY.flatMap(({lat, y, d}, i) => {
-    const z = AT.ticket.dep - eye;
-    if (z < NEAREST) return [];
-    const {s, x: there} = ring({lat, dep: AT.ticket.dep}, eye, cx);
-    // they come in from the left, with the others
-    const x = there - (wide - 1) * 520;
-    const [w, h] = SIZE[d.k];
-    // it is lit while it runs through the middle
-    return [{j: 90, i, z: z - 0.004, x, y: cy + (y - 404) * s, k: 1.05 * s, w, h, d, light: 0.5 + 0.42 * Math.exp(-(((x - 960) / 460) ** 2))}];
-  }),
-].filter(({x, y, k, w, h}) => x + (w * k) / 2 >= 0 && x - (w * k) / 2 <= W && y + (h * k) / 2 >= 0 && y - (h * k) / 2 <= H);
-/** Ten years of papers. At a stop one paper stands in the middle, and only that one is lit. `lit`: how light all of it is. */
-export const Well: React.FC<{eye: number; cx: number; wide: number; lit: number; stops: Stop[]; cy?: number}> = ({eye, cx, wide, lit, stops, cy = 404}) => {
-  const far: {z: number; el: React.ReactNode}[] = papers(eye, cx, wide, cy).map(({j, i, z, x, y, k, w, h, d, light}) => ({z, el: (
-    <div key={`${j}-${i}`} style={{...abs(x - (w * k) / 2, y - (h * k) / 2, w, h), transform: `scale(${k})`, transformOrigin: '0 0'}}><Paper d={d} /><div style={{...abs(-1, -1, w + 2, h + 2), borderRadius: d.k === 'receipt' ? 4 : d.k === 'letter' ? 6 : d.k === 'ticket' ? 10 : 24, background: '#000', opacity: 1 - light * lit}} /></div>
-  )}));
-  stops.forEach(({lat, dep, w, h, s: size, dy = 0, top = 0, node}) => {
-    const z = dep - eye;
-    if (z < NEAREST || z > 4.7) return;
-    const {s, x} = ring({lat, dep}, eye, cx);
-    const k = size * s;
-    if (x + (w * k) / 2 < -80 || x - (w * k) / 2 > W + 80) return;
-    const dark = 0.62 * Math.min(1, Math.max(0, (z - 0.25) / 1.2)); // it gets light when we come to it
-    far.push({z: z - 0.01, el: <div key={`s${lat}`} style={{...abs(x - (w * k) / 2, cy + dy - (h * k) / 2 + top * k, w, h), transform: `scale(${k})`, transformOrigin: '0 0'}}><div style={{...abs(-60, -60, w + 120, h + 120), borderRadius: 80, background: '#000', opacity: 0.5, filter: 'blur(30px)'}} />{node}{dark > 0.004 && <div style={{...abs(-1, -1, w + 2, h + 2), borderRadius: 10, background: '#000', opacity: dark}} />}</div>});
-  });
-  return <>{far.sort((a, b) => b.z - a.z).map((p) => p.el)}</>;
-};
+export const latOf = (id: string) => PAPERS.find((p) => p.id === id)!.lat;
+/** Only what is in the middle has all of its light. So each of them is lit once while the row runs through. */
+export const lightAt = (x: number) => 0.32 + 0.68 * Math.exp(-(((x - 960) / 340) ** 2));
 
-/** The control: ten years of everything they wrote, and where in it you are. It lies in front, along the bottom. */
 /** Where the pin of the strip stands, in px. */
 export const pinAt = (t: number) => ((t - YEARS.from) / (YEARS.to - YEARS.from)) * W;
+/** The control: ten years, a mark for every month, and where in them you are. It lies in front, along the bottom. */
 export const Strip: React.FC<{at: number; hits: number[]; h?: number; /** the years are there when all of the strip is in the frame */ years: boolean}> = ({at, hits, h = 236, years}) => {
-  const gap = 12;
-  const n = Math.floor(W / gap) + 1;
-  const X = (t: number) => ((t - YEARS.from) / (YEARS.to - YEARS.from)) * W;
-  const on = hits.map((t) => Math.round(X(t) / gap));
-  const pin = Math.round(X(at) / gap);
-  const px = X(at);
+  const months = Math.floor((YEARS.to - YEARS.from) * 12);
+  const px = pinAt(at);
+  const mark = (x: number, w: number, tall: number, color: string) => <div key={x} style={{...abs(x - w / 2, h - 76 - tall, w, tall), borderRadius: 4, background: color}} />;
   return (
-    <div style={{...abs(0, H - h, W, h), background: '#000', boxShadow: '0 -1px 0 #2A2A2D, 0 -50px 90px rgba(0,0,0,.85)'}}>
-      {Array.from({length: n}, (_, i) => {
-        const hit = on.includes(i) && i >= pin;
-        const tall = hit ? 104 : 24 + 38 * rand(i * 3.1) + 26 * rand(i * 7.7);
-        return <div key={i} style={{...abs(i * gap, h - 66 - tall, hit ? 7 : 4, tall), borderRadius: 4, background: hit ? C.reason : i >= pin ? '#A5A39E' : '#3A3A3D'}} />;
-      })}
-      {years && Array.from({length: 10}, (_, i) => 2017 + i).map((y) => <div key={y} style={{...abs(X(y + 0.5) - 60, h - 52, 120), ...say(28, Math.floor(at) === y ? C.ink : C.dim, 500), textAlign: 'center'}}>{y}</div>)}
-      <div style={{...abs(px - 2, 14, 5, h - 80 - 104 + 14), background: C.ink}} />
+    <div style={{...abs(0, H - h, W, h), background: '#000', boxShadow: '0 -40px 60px #000'}}>
+      {Array.from({length: months}, (_, i) => YEARS.from + (i + 0.5) / 12).filter((t) => !hits.some((q) => q >= at - 0.02 && Math.abs(q - t) < 0.09)).map((t, i) => mark(pinAt(t), 4, 20 + 26 * rand(i * 3.1), t >= at ? '#A5A39E' : '#3A3A3D'))}
+      {hits.filter((q) => q >= at - 0.02).map((q) => mark(pinAt(q), 8, 84, C.reason))}
+      {years && Array.from({length: 10}, (_, i) => 2017 + i).map((y) => <div key={y} style={{...abs(pinAt(y + 0.5) - 60, h - 58, 120), ...say(32, Math.floor(at) === y ? C.ink : C.dim, 500), textAlign: 'center'}}>{y}</div>)}
+      <div style={{...abs(px - 2, 14, 4, 62), background: C.ink}} />
     </div>
   );
 };

@@ -36,7 +36,7 @@ The quotes are the owner's. The rest was found by a second pair of eyes.
 
 ## How the rounds went
 
-Slowlane took thirteen cuts, Bygone eleven, Twinbase eleven. The first whole cut had the idea. The next one or two were built again on one stage. Then came three or four rounds that were all alike: the film was drawn, somebody who had not made it looked at every change large, wrote down two to four faults with their frames and what should be there instead, and only those were mended.
+Slowlane took thirteen cuts, Bygone twelve, Twinbase eleven. The first whole cut had the idea. The next one or two were built again on one stage. Then came three or four rounds that were all alike: the film was drawn, somebody who had not made it looked at every change large, wrote down two to four faults with their frames and what should be there instead, and only those were mended.
 
 Two things made that work. The list was short, so nothing good was broken on the way. And each fault said what will be there instead, because "smoother" is no instruction.
 
@@ -48,7 +48,14 @@ Twinbase was built twice, for the same case and from the same photographs. [Cut 
 - **The place says what a label said.** Left is production and right is the copy, from the name to the end. So a sentence needs only two or three words: "It breaks here." "Not here."
 - **The ground was changed because of the film beside it.** Bygone and cut 10 were near relatives: black, old furniture, one bright accent. Nobody had laid the two side by side. Look at the three sheets before you choose a ground and a subject, and leave what is already there.
 
-It is one component, one card and one list of places for it: 300 lines, where cut 10 had more than 1,000. Whether it is the better film, the owner has not said.
+It is one component, one card and one list of places for it: 300 lines, where cut 10 had more than 1,000.
+
+Bygone had the same fault in its middle and met every number too. There [only things were taken out](../films/bygone/README.md#what-went-out-of-it): a heap of small papers became one row with one of them lit, and a window with three columns became a window with one file. Two things to take over from it:
+
+- **A crowd has to be one thing many times.** A wall of goods is a picture. A heap of different papers is small text.
+- **Put the thing in the window where it will be large.** Then the window only has to grow, and nothing flies.
+
+Whether the two are the better films, the owner has not said.
 
 ## The numbers
 
@@ -57,6 +64,6 @@ In ten seconds of film, measured on their last cuts (`npm run bar`):
 | | Slowlane | Bygone | Twinbase | Studied films, the middle one |
 | --- | --- | --- | --- | --- |
 | Hard cuts | 1.1 | 0 | 1.1 | 1.4 |
-| Rests | 4.2 | 5.0 | 3.9 | |
-| Frames in which nearly nothing moves | 29% | 28% | 34% | |
+| Rests | 4.2 | 5.4 | 3.9 | |
+| Frames in which nearly nothing moves | 29% | 31% | 34% | |
 | The name comes at | 6.5 s | 7.7 s | 8.2 s | |
