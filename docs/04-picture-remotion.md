@@ -26,8 +26,8 @@ are assets that the shots read, and so are Blender sequences when the owner aske
 | `stretch.ts`, `shapes.ts`, `Reveal.tsx`, `Shutter.tsx` | Moves with no look of their own: letters that take any width, things that push each other, one outline becoming another, moving fronts, live miniatures, motion blur. [Parts](parts.md) shows each one |
 | `Ink.tsx` | `Ink`: a value that turns into the next out of its own ink (a time, a price, a name in another language). Real text at rest |
 
-`films/<id>/` is yours: `timing.ts` (frame numbers), `theme.ts` (colours, fonts, size), `kit.tsx` (helpers shared by
-your shots), `Film.tsx` (maps shot ids to components), `index.ts` (registers the film), `shots/`, `ui/` (product UI and
+`films/<id>/` is yours: `timing.ts` (frame numbers), `kit.tsx` (colours, fonts, size, and the parts shared by
+your shots; a film of pictures keeps the first three in `theme.ts`), `Film.tsx` (maps shot ids to components), `index.ts` (registers the film), `shots/`, `ui/` (product UI and
 the stills Blender prints on paper). `src/Root.tsx` finds every `films/*/index.ts` by itself and makes the
 compositions `<id>` (30 fps) and `<id>-60` (60 fps), plus one still per entry in `stills`.
 
@@ -40,7 +40,7 @@ Every command runs `scan` first. It reads `public/<id>/` and writes `src/engine/
 
 ## Steps
 
-1. **Write theme.ts.** Colours, fonts, `W` and `H`. The fonts are files in `public/<id>/fonts`,
+1. **Write the top of kit.tsx** (`theme.ts` in a film of pictures). Colours, fonts, `W` and `H`. The fonts are files in `public/<id>/fonts`,
    put there by `npm run fonts -- use`; each has its name in `fonts.json`:
 
    ```ts

@@ -126,7 +126,7 @@ something and it is done, with one old picture for half a second. Everything in 
   try {
     const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars ?? (o.picture || o.act ? 5 : 14)), picture: o.picture, act: o.act});
     looked('new', positionals[0]);
-    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: ${o.picture ? 'docs/pictures/README.md' : o.act ? 'docs/act-film.md' : 'step 1 in .agents/skills/make-launch-film/SKILL.md'}, and fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}.`);
+    console.log(`films/${positionals[0]}: ${files.length} files, ${(Number(o.bars ?? (o.picture || o.act ? 5 : 14)) * 240) / Number(o.bpm)} seconds long (--bars and --bpm change that).\nNext: ${o.picture ? 'docs/pictures/README.md' : o.act ? 'docs/act-film.md' : 'step 1 in .agents/skills/make-launch-film/SKILL.md'}, and fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}.`);
   } catch (e) {
     die(e.message);
   }

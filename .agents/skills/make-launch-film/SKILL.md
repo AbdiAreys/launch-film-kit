@@ -34,7 +34,7 @@ These eight hold in every screen film. Each has its step below.
 7. **Pause anywhere, and it is a whole picture.**
 8. **Three rounds** on the first whole cut, each with a list of faults.
 
-**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes, the music. Nobody may lay your film beside an example and think the same hand made both. Strike what they used: phones on a road, code lines becoming photographs, a wall of tiles that parts for the name, as the starter's does, a black ground with furniture and one bright accent.
+**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes. Nobody may lay your film beside an example and think the same hand made both. Strike what they used: phones on a road, code lines becoming photographs, a wall of tiles that parts for the name, as the starter's does, a black ground with furniture and one bright accent.
 
 You may break one of the eight for a better idea. Say which, and why, in `brief.md`.
 
@@ -42,7 +42,7 @@ You may break one of the eight for a better idea. Say which, and why, in `brief.
 
 `npm run new -- <film> --name "Product"` makes the folder, `brief.md` and a small moving starter. No `films/` here? Clone `https://github.com/AbdiAreys/launch-film-kit` beside the product, run `npm install`, and work there.
 
-Read what the product says about itself, and look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you take for granted, and which of the two films you make, and go on.
+Read what the product says about itself. Look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you take for granted, and which film you make, and go on.
 
 ## 1. One case, in six lines
 
@@ -99,7 +99,7 @@ Then build one component that draws the whole film. Each thing is on it from the
 
 ## 7. One piece of music
 
-Skill [score-launch-film](../score-launch-film/SKILL.md). One piece from the first frame to the last that never stops or jumps for the picture. Effects are felt and hardly heard: [launch-sfx](../launch-sfx/SKILL.md).
+Skill [score-launch-film](../score-launch-film/SKILL.md). [Dark techno](../../../docs/craft-sound.md#which-music) unless they asked for something else: one piece, first frame to last, that never stops or jumps for the picture. Effects are felt and hardly heard: [launch-sfx](../launch-sfx/SKILL.md).
 
 ## 8. Three rounds
 

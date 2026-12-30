@@ -28,7 +28,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 
 | Path | What is there |
 | --- | --- |
-| `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `theme.ts`, `kit.tsx`, `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
+| `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `kit.tsx` (colours, letters, parts; a film of pictures keeps its colours in `theme.ts`), `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
 | `films/slowlane/`, `films/bygone/` | **The examples of a screen film**, for invented products: [how they and a third one were built](docs/three-films.md), and [Slowlane](films/slowlane/README.md) and [Bygone](films/bygone/README.md) frame by frame. Take over how they are made, never their look |
 | `films/chameleon/`, `films/rooster/` | **The examples of an act film**, both for the same invented product: [Chameleon](films/chameleon/README.md) and [Rooster](films/rooster/README.md) frame by frame |
 | `films/press/` | The example of a film made of pictures, about this kit: [what it does, frame by frame](films/press/README.md#frame-by-frame). Learn how it is made, never reuse its look |

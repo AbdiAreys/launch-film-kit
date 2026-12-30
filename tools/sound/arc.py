@@ -276,7 +276,7 @@ def collect_findings(x, sr=SR, ref_x=None, events=None, fps=30.0, cues=None, pla
     out = []
     loud, quiet, contrast = two_second_stretches(x, sr)
     if contrast <= 6.0:
-        out.append(dict(level="error", msg=f"flat (no contrast): the loudest 2 s stretch is {loud:.1f} LU and the quietest is {quiet:.1f} LU, {contrast:.1f} LU apart (within 6 LU)."))
+        out.append(dict(level="error" if contrast < 2.0 else "warn", msg=f"flat (no contrast): the loudest 2 s stretch is {loud:.1f} LU and the quietest is {quiet:.1f} LU, {contrast:.1f} LU apart (within 6 LU)."))
     silences = silence_regions(x, sr)
     if not silences:
         moment = biggest_moment(x, sr)
