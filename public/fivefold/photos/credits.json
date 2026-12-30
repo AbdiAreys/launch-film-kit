@@ -1,0 +1,160 @@
+{
+  "film": "fivefold",
+  "note": "Two photographs, each taken apart into five arms and a disc by films/fivefold/skin.py. The licence asks for the name, the link and the word \"changed\": films/fivefold/credits.md.",
+  "photos": {
+    "blue-a": {
+      "file": "blue-a.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Joshua Eckert",
+      "photographer_url": "https://www.flickr.com/people/42610811@N05/",
+      "photo_url": "https://www.flickr.com/photos/42610811@N05/5438149058/",
+      "title": "Brittlestar",
+      "changed": "enlarged, cut out, taken apart, sand removed, colour made stronger"
+    },
+    "blue-b": {
+      "file": "blue-b.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Joshua Eckert",
+      "photographer_url": "https://www.flickr.com/people/42610811@N05/",
+      "photo_url": "https://www.flickr.com/photos/42610811@N05/5438149058/",
+      "title": "Brittlestar",
+      "changed": "enlarged, cut out, taken apart, sand removed, colour made stronger"
+    },
+    "blue-c": {
+      "file": "blue-c.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Joshua Eckert",
+      "photographer_url": "https://www.flickr.com/people/42610811@N05/",
+      "photo_url": "https://www.flickr.com/photos/42610811@N05/5438149058/",
+      "title": "Brittlestar",
+      "changed": "enlarged, cut out, taken apart, sand removed, colour made stronger"
+    },
+    "blue-d": {
+      "file": "blue-d.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Joshua Eckert",
+      "photographer_url": "https://www.flickr.com/people/42610811@N05/",
+      "photo_url": "https://www.flickr.com/photos/42610811@N05/5438149058/",
+      "title": "Brittlestar",
+      "changed": "enlarged, cut out, taken apart, sand removed, colour made stronger"
+    },
+    "blue-e": {
+      "file": "blue-e.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Joshua Eckert",
+      "photographer_url": "https://www.flickr.com/people/42610811@N05/",
+      "photo_url": "https://www.flickr.com/photos/42610811@N05/5438149058/",
+      "title": "Brittlestar",
+      "changed": "enlarged, cut out, taken apart, sand removed, colour made stronger"
+    },
+    "blue-disc": {
+      "file": "blue-disc.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Joshua Eckert",
+      "photographer_url": "https://www.flickr.com/people/42610811@N05/",
+      "photo_url": "https://www.flickr.com/photos/42610811@N05/5438149058/",
+      "title": "Brittlestar",
+      "changed": "enlarged, cut out, taken apart, sand removed, colour made stronger"
+    },
+    "blue-over": {
+      "file": "blue-over.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Joshua Eckert",
+      "photographer_url": "https://www.flickr.com/people/42610811@N05/",
+      "photo_url": "https://www.flickr.com/photos/42610811@N05/5438149058/",
+      "title": "Brittlestar",
+      "changed": "enlarged, cut out, taken apart, sand removed, colour made stronger"
+    },
+    "white-a": {
+      "file": "white-a.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Conal Gallagher",
+      "photographer_url": "https://www.flickr.com/people/conalg/",
+      "photo_url": "https://www.flickr.com/photos/conalg/16833271423",
+      "title": "Starfish",
+      "changed": "enlarged, cut out, taken apart"
+    },
+    "white-b": {
+      "file": "white-b.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Conal Gallagher",
+      "photographer_url": "https://www.flickr.com/people/conalg/",
+      "photo_url": "https://www.flickr.com/photos/conalg/16833271423",
+      "title": "Starfish",
+      "changed": "enlarged, cut out, taken apart"
+    },
+    "white-c": {
+      "file": "white-c.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Conal Gallagher",
+      "photographer_url": "https://www.flickr.com/people/conalg/",
+      "photo_url": "https://www.flickr.com/photos/conalg/16833271423",
+      "title": "Starfish",
+      "changed": "enlarged, cut out, taken apart"
+    },
+    "white-d": {
+      "file": "white-d.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Conal Gallagher",
+      "photographer_url": "https://www.flickr.com/people/conalg/",
+      "photo_url": "https://www.flickr.com/photos/conalg/16833271423",
+      "title": "Starfish",
+      "changed": "enlarged, cut out, taken apart"
+    },
+    "white-e": {
+      "file": "white-e.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Conal Gallagher",
+      "photographer_url": "https://www.flickr.com/people/conalg/",
+      "photo_url": "https://www.flickr.com/photos/conalg/16833271423",
+      "title": "Starfish",
+      "changed": "enlarged, cut out, taken apart"
+    },
+    "white-disc": {
+      "file": "white-disc.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Conal Gallagher",
+      "photographer_url": "https://www.flickr.com/people/conalg/",
+      "photo_url": "https://www.flickr.com/photos/conalg/16833271423",
+      "title": "Starfish",
+      "changed": "enlarged, cut out, taken apart"
+    },
+    "white-over": {
+      "file": "white-over.webp",
+      "source": "Flickr, through Open Images (test set)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "photographer": "Conal Gallagher",
+      "photographer_url": "https://www.flickr.com/people/conalg/",
+      "photo_url": "https://www.flickr.com/photos/conalg/16833271423",
+      "title": "Starfish",
+      "changed": "enlarged, cut out, taken apart"
+    }
+  }
+}

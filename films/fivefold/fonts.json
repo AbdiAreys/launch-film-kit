@@ -1,0 +1,24 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Host Grotesk is the voice of every film from this kit, unless the brand has its own (skill set-film-type).",
+      "family": "Host Grotesk",
+      "kind": "grotesk",
+      "id": "host-grotesk",
+      "package": "@fontsource-variable/host-grotesk",
+      "version": "5.3.1",
+      "license": "OFL-1.1",
+      "ascent": 1.015,
+      "descent": 0.315,
+      "files": [
+        {
+          "file": "host-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "300 800",
+          "sha256": "ce9c9db8a488852eb7e4a52f51fd8ce0c93ef61a8d3bfa054b509ec92958dcfe"
+        }
+      ],
+      "drawn": "outlines.json"
+    }
+  }
+}
