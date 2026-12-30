@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "launch-film-kit",
   "displayName": "Launch Film Kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Make a launch film for your software with a coding agent: motion design, real photographs, your real interface, type, a score and sound on the frame, and tools that check the result. Built on Remotion.",
   "author": {
     "name": "AbdiAreys",

@@ -83,5 +83,6 @@ What would make somebody think that another film came from this kit: photographs
 - 10: "I like slowlane, the other two are too jagged". The owner named no film, so this one is taken to be meant. The shop is one sheet now. It is lifted off the file, a window opens round the telephone and is the shop again, the wall parts all the way, and at the end the whole shop comes up from below. The five reasons of the last picture no longer fly to their list word by word: the words of the wall go, and the list is there line after line. Before, 32 things flew to 32 lines, each on its own. Host Grotesk instead of Schibsted Grotesk.
 - 11: Bygone's white line and its neighbours come in whole.
 - 12: less on the screen from 9 to 19 seconds. One row of papers instead of a heap, a window with one file in it, and three things under the answer instead of five cards. The air in the sound went to the pull through the years.
+- 12, new sound: "the BANG the POP, its so unnecessary, stop it, it hurts to listen to". All thirteen effects, the falls, the clap and the stab are out, and the kick is soft.
 
 The owner has not said anything about cuts 6 to 12 by number.

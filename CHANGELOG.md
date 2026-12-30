@@ -4,11 +4,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
+**Two kinds of launch film for software, and one short method.** A screen film stands on the product's own interface, an act film lets one real thing act out what the product does. Each has two examples that you can play, take apart and read about frame by frame. This version was built from 0.2.0 again: the look, the surfaces and the example films that were on `main` after it are in the history up to commit `e007a82`.
+
 ### Added
 
 - **Smooth.** [What made two films jagged and one not](docs/parts.md#smooth): what belongs together moves as one sheet, large moves are calmer, places are no longer rounded to whole pixels, words no longer snap from line to line, and `npm run demo -- <film> --60` draws the version to send. Cursors go in one soft curve and lie still.
 - **Host Grotesk is the voice of a new film,** and `check` speaks up at a serif that nobody asked for ([set-film-type](.agents/skills/set-film-type/SKILL.md#the-voice-is-host-grotesk)). Sayso and Bygone are set in it now.
-- **Effects that are felt and hardly heard:** the skill [launch-sfx](.agents/skills/launch-sfx/SKILL.md) and `sfx-plan.json`, in which every effect names a picture event, a level and what somebody sees that makes the sound. `npm run sound -- <film> --plan` prints it with its frames, and stops at a sound without a reason, one that is too loud for its kind, or too many. Five new sounds for a screen, a peak of -2 dBTP, and `marks.png`, which shows each effect from close by on its frame. New films start with a plan, and [Bygone](films/bygone/sound/sfx-plan.json) has the first one.
+- **Nothing strikes.** A film has [one calm piece of music and no effects](docs/craft-sound.md#nothing-strikes) unless its owner asks for them, and the kit's own films and starters are mixed again that way. `npm run sound` ends with a list of the blows in a mix. The skill [launch-sfx](.agents/skills/launch-sfx/SKILL.md) takes effects out, and plans the few somebody asked for in `sfx-plan.json`, each with a picture event, a level and a reason.
 - **Act films: one real thing acts out what the product does.** A chameleon takes a word, changes its skin and gives it back in another language. [The method](docs/act-film.md) is one page, from the eight things, the first three crossed out, to the photograph, the act three times, and the tearing down. `npm run new -- <film> --act` starts one, and `**Look:** act` has it checked and measured by its own rules.
 - [Chameleon](films/chameleon/README.md) and [Rooster](films/rooster/README.md), the two films the method was read from, frame by frame, with the words their photographs were asked for with. They were made by two agents from the same half page, and the person they were made for called the first cut of each "fire".
 - [puppet.tsx](src/engine/puppet.tsx) bends a photograph where it lives: a jaw, an eye, a neck, a chest, and a second skin that comes in scale by scale. [letters.ts](src/engine/letters.ts) has letters as points, so a word can be pulled, called out of a mouth, or turned into the next one. `npm run fonts -- outlines` writes them ([parts](docs/parts.md#a-photograph-that-acts)).

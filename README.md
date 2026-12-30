@@ -93,6 +93,7 @@ An agent left alone makes the same film every time: a card in the middle, a heav
 | **Everything becomes the next thing.** Nothing is swapped, nothing slides in from nowhere | A table of what becomes what, and `npm run motion -- <film> --changes`, which lays out every change large enough to look at |
 | **Pause anywhere, and it is a whole picture** | No half words, no empty boxes. The same command shows them |
 | **Your product is drawn, never pasted** | [The screen in code](docs/ui.md), with true names, times and amounts in it |
+| **One calm piece of music.** No bangs, no pops, no whooshes, unless you ask for them | [Nothing strikes](docs/craft-sound.md#nothing-strikes), and `npm run sound` lists every blow in a mix |
 | **It is measured against films that somebody liked** | `npm run bar` reads movement, rests, cuts and colour. `npm run qa` hands the film to new agents that open every frame and compare it with the examples blind |
 
 [How the first films were built, what was wrong with every first cut, and what mended it](docs/three-films.md) is on one page.

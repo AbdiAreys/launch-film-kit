@@ -26,7 +26,7 @@ Learn this from it: there is **one stage**, and nothing is swapped for the next 
 | [parts.tsx](parts.tsx) | Where line 214 stands when it is large. It is always the same place, so the eye does not have to look for it |
 | [kit.tsx](kit.tsx) | Colours, letters, the shape of the bar, the mark, the hand, and the eighteen things. `Say` shows a word whole or not at all |
 | [sound/make.py](sound/make.py) | One piece of music, made in code from the numbers in `timing.ts` |
-| [sound/sfx-plan.json](sound/sfx-plan.json) | Its thirteen effects, each with the reason why it is there |
+| [sound/sfx-plan.json](sound/sfx-plan.json) | No effects, by the wish of the owner ([nothing strikes](../../docs/craft-sound.md#nothing-strikes)) |
 
 `flow`, `flowBox` and `go` come from [src/engine/flow.ts](../../src/engine/flow.ts). The film has a `Say` and a `Cursor` of its own, because its words never fade and its hand has a darker shadow than the one in [product.tsx](../../src/engine/product.tsx).
 

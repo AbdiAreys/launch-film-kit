@@ -31,7 +31,7 @@
 ## Sound
 
 - The voice in `sound/make.py`: held vowels of Florence Easton, "O mio babbino caro", recorded about 1919, the same file as in [Moons](../moons/credits.md), an octave and more down.
-- The hi-hats and the soft touches are samples of the kit ([CREDITS.md](../../CREDITS.md)). Kick, bass, chords and air are made in `sound/make.py`.
+- The hi-hats and the soft drum are samples of the kit ([CREDITS.md](../../CREDITS.md)). Kick, bass, chords and air are made in `sound/make.py`.
 
 ## Invented
 

@@ -11,7 +11,7 @@ Launch films for software (an app, an AI agent, a developer tool, a platform; ne
 | Find the idea, when the ideas are all ordinary | [pitch-launch-film](.agents/skills/pitch-launch-film/SKILL.md) |
 | Choose or fix the type | [set-film-type](.agents/skills/set-film-type/SKILL.md) |
 | Make or fix the music and the mix | [score-launch-film](.agents/skills/score-launch-film/SKILL.md) |
-| Make or fix the sound effects | [launch-sfx](.agents/skills/launch-sfx/SKILL.md) |
+| Take sound effects out, or make the few somebody asked for | [launch-sfx](.agents/skills/launch-sfx/SKILL.md) |
 | Say what is wrong with a film | [review-launch-film](.agents/skills/review-launch-film/SKILL.md) |
 
 On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/setup.sh` first, then read [On a cloud machine](docs/cloud.md).

@@ -1,11 +1,19 @@
 ---
 name: launch-sfx
-description: Plan and make the sound effects of a launch film in this repo so that they are felt and hardly heard - soft clicks, pops, dark air, weight under a name, a warm chord - each with a written reason, locked to the picture's own events. Use when a film needs effects, when its effects feel cheap, loud, busy or missing, or when somebody asks for clicks, whooshes or sound design. Don't use for the music itself, a voice, or games.
+description: Decide whether a launch film in this repo gets sound effects at all, and make the few it may have. The default is none. Use when a film's sound bangs, pops, clicks or hurts, when somebody asks for clicks, whooshes or sound design, or when effects have to be taken out. Don't use for the music itself, a voice, or games.
 ---
 
-# Felt, hardly heard
+# No effects, unless they ask
 
-Somebody who watches the film should not be able to name a single effect, and should miss them all when they are gone. The music comes first and is [one piece that never breaks](../../../docs/craft-sound.md#one-piece-of-music-never-broken). Effects are the hand on top of it. No key, no sound library.
+**A film has no effects.** The owner of this kit heard every sound below, planned and mixed as this page says, and called them bangs and pops that hurt ([nothing strikes](../../../docs/craft-sound.md#nothing-strikes)). The music carries the film. Write this and stop reading:
+
+```json
+{"cues": [], "silent": {"main.*": "the music carries every change by itself"}}
+```
+
+If somebody says that a film bangs, pops or hurts, take **all** effects out first, then look at the music: `npm run sound` ends with a list of its blows. Do not turn them down and send the same thing again.
+
+**Go on only when the owner asks for effects in their own words.** Then nobody should be able to name a single one. The music comes first and is [one piece that never breaks](../../../docs/craft-sound.md#one-piece-of-music-never-broken). No key, no sound library.
 
 ## 1. Write the plan first
 
@@ -26,7 +34,7 @@ Somebody who watches the film should not be able to name a single effect, and sh
 - `why` says what somebody **sees** that would make a sound. "It needs energy" is no reason.
 - Every event is either in `cues` or in `silent`, with its reason.
 
-`npm run sound -- <film> --plan` prints it with the frame, the time, the level and the reason of each, and stops when a limit is broken. Read it from top to bottom as if you were watching. Then take out a third.
+`npm run sound -- <film> --plan` prints it with the frame, the time, the level and the reason of each, and stops when a limit is broken. Read it from top to bottom as if you were watching. Then take out half.
 
 ## 2. The five sounds
 
@@ -57,4 +65,4 @@ The plan stops at more than eight sounds in ten seconds (a run of typing is one)
 
 ## 5. Let somebody hear it
 
-You most likely cannot hear. Say so. Send the film twice, with the effects and without them, and ask which one they would post. If they cannot tell the difference, that is good. If they name a sound, it is too loud.
+You most likely cannot hear. Say so. Send the film twice, without the effects first and then with them, and ask which one they would post. If they cannot tell the difference, that is good. If they name a sound, it goes out.

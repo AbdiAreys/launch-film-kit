@@ -70,3 +70,4 @@ What would make somebody think that another film came from this kit: phones in c
 - 7 and 8: made again round the road, in yellow on white. Three times as much of the frame is in use. "good conceptually, I would like better color design".
 - 9: the colours of the hour after sunset, the one its maker chose out of four.
 - 10 and 11: scenes that cut became moves, and no word or window is half there on the way. The owner has not said anything about the last three yet.
+- 13, new sound: "the sound effects have to chill out", said of the films as a whole. The mouse, the falls, the claps and the plucked notes on the pictures are out, and the kick is soft.

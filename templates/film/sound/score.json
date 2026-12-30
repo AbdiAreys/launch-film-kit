@@ -6,19 +6,15 @@
  "voicings": {"Am": "A1 : E3 A3 C4 E4", "F": "F1 : F3 A3 C4 E4"},
 
  "tracks": {
-  "drone": {"instrument": "cello-pad", "gain": -9, "velocity": 0.6, "widen": 0.6, "drive": 5, "eq": ["hp 110", "lp 1100"], "sends": {"plate": -12}, "duck": 5,
+  "drone": {"instrument": "cello-pad", "gain": -4, "velocity": 0.6, "widen": 0.6, "drive": 5, "eq": ["hp 110", "lp 1100"], "sends": {"plate": -9}, "duck": 3,
    "play": {"1-__BARS_M1__": "[@1 @2]/16~", "__BARS__": "[@1 @2]/16!~"}},
-  "metal": {"instrument": "rim", "gain": -9, "pan": 0.3, "velocity": 0.62, "human": [1, 0.1], "widen": 0.5, "drive": 7, "eq": ["hp 500", "bell 1900 5 1.2"], "sends": {"echo": -9, "plate": -14}, "duck": 2,
-   "play": {"1-__BARS_M1__": ["...x..x....x..o.", "...x..x...o..x.."], "__BARS__": "X..............."}},
-  "bass": {"instrument": "upright", "gain": -1, "velocity": 0.78, "human": [1, 0.04], "drive": 9, "eq": ["hp 40", "lp 700"], "duck": 4,
+  "bass": {"instrument": "upright", "gain": -3, "velocity": 0.6, "human": [1, 0.04], "drive": 5, "eq": ["hp 40", "lp 420"], "duck": 4,
    "play": {"3-__BARS_M1__": ["./1 R/1? R/1 R/1? ./1 R/1? R/1! R/1? ./1 R/1? R/1 R/1? ./1 R/1? R/1! R+/1", "./1 R/1? R/1 R/1? ./1 R/1? R/1! R/1? ./1 R/1? R/1 R+/1 ./1 R/1? R/1! R/1?"], "__BARS__": "R/16!~"}},
-  "kick": {"instrument": "kick", "gain": 0, "velocity": 0.95, "human": [0, 0.02], "drive": 5, "clip": 2, "eq": ["hp 34", "low 60 2", "bell 2600 3 0.8"],
+  "kick": {"instrument": "kick", "gain": -4, "velocity": 0.7, "human": [0, 0.02], "clip": 3, "eq": ["hp 34", "lp 300"],
    "play": {"1-__BARS_M1__": "X...X...X...X...", "__BARS__": "X..............."}},
-  "hat": {"instrument": "hat", "gain": -12, "pan": -0.12, "velocity": 0.7, "human": [1, 0.06], "widen": 0.4, "sends": {"studio": -20},
+  "hat": {"instrument": "hat", "gain": -25, "pan": -0.12, "velocity": 0.5, "human": [1, 0.06], "widen": 0.4, "sends": {"studio": -20},
    "play": {"1-2": "..x...x...x...x.", "3-__BARS_M1__": ["-.X--.X--.X--.X-", "-.X--.X--.X--.Xo"]}}
  },
 
- "swells": [{"into": "3:1", "instrument": "drum-swell", "beats": 2, "gain": -15}, {"into": "__BARS__:1", "instrument": "cymbal-swell", "beats": 2, "gain": -15}],
- "stops": [{"at": "__BARS_M1__:4", "until": "__BARS__:1", "tail": 0.1}],
- "master": {"lufs": -14.5, "glue": 2, "eq": ["bell 300 -2 0.7", "high 6000 2"], "drive": 2, "breathe": 4}
+ "master": {"lufs": -14.5, "glue": 2, "eq": ["bell 300 -2 0.7"], "breathe": 2}
 }

@@ -3,6 +3,17 @@
 What to write in the sound column of the plan. From 38 launch films with sound ([how we studied them](craft.md)), measured on the files. How to make and mix it is in
 [07-sound](07-sound.md). Frames are at 30 per second.
 
+## Nothing strikes
+
+**A film has one calm piece of music and no effects, unless its owner asks for them.** The owner of this kit heard clicks, pops, claps and deep falls that had all been planned, tuned and mixed by the pages below, and wrote: "the BANG the POP, its so unnecessary, stop it, it hurts to listen to". So in a film that nobody has asked more of:
+
+- No click under a press, no pop under a card, no boom under the name, no riser, no clap.
+- **The music does not hit either.** The kick is soft: no click on it, 4 ms to come in, nothing over 700 Hz. A chord breathes in over 50 ms or more. Nothing falls onto a big moment.
+- **What the picture changes in the music takes a bar.** A filter that opens in one frame, a level that jumps, or a bass that is taken away and thrown back is a bang too.
+- `npm run sound` counts the blows at its end. Aim at none of 9 dB and fewer than five of 6 dB, with 2.5 to 6 kHz at least 25 dB under the whole: that is where a mix hurts. [Bygone](../films/bygone/sound/make.py) went from 46 blows to none.
+
+That is this owner's ear and not a law: many good launch films hit much harder. What follows here about hits, gaps and built sounds is for a film whose owner wants to hear them.
+
 ## What sound has to do
 
 Viewers praise sound more exactly than anything else in a launch film, and they notice at once when there is none. Three things separate the films they praise:
@@ -19,7 +30,7 @@ More sounds do not help. In 12 of 16 pairs we measured, the passage our breakdow
 Ask the owner, in the first message: what would they play under this film? Write the answer in `brief.md` as `**Music:**`. Nothing dates or cheapens a film for a serious product
 like a cheerful tune nobody asked for.
 
-**With no answer, it is dark techno.** The owner of this kit turned down two scores of marimba and plucked strings as too jolly and picked this sound as the default:
+**With no answer, it is dark techno, [played softly](#nothing-strikes).** The owner of this kit turned down two scores of marimba and plucked strings as too jolly and picked this sound as the default:
 
 > Slow heavy mechanical techno, exactly 112.5 BPM, 4/4, F minor. Thick four-on-the-floor kick from the very first beat, steady sixteenth-note analogue bass pulse like a train on rails, metallic percussion loop,
 > crisp hats, a low distorted synth drone, no melody. A woman's voice, close and whispered, then smeared through a vocoder, delay and long reverb so the words can barely be made out; the voice is a texture inside
@@ -226,7 +237,7 @@ The last chord comes after [the climax](pictures/level.md#go-out-on-the-climax) 
 | First sound | By 0.15 s, or after a deliberate 0.4 to 0.7 s |
 | No bass | At least one stretch of a second or more before the last act |
 | Gap before the biggest hit | 125 to 600 ms, 20 dB down or more |
-| Edge | No `SHARP` line from `npm run sound` |
+| Edge | No `SHARP` and no `BLOW` line from `npm run sound` |
 | The last hit | Still heard through a 150 Hz high-pass |
 
 **Do not trust a model that says what it hears.** Ours heard silence at a film's loudest point, muffled music that was bright, beats the cuts did not follow, and interface pops at

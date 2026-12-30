@@ -1,6 +1,6 @@
 {
   "name": "launch-film-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Make a launch film for your software with a coding agent: motion design, real photographs, your real interface, type, a score and sound on the frame, and tools that check the result. Built on Remotion.",
   "license": "MIT",

@@ -114,6 +114,7 @@ py('Foley', 'foley.py', [rel(models), rel(folder), ...picks]);
 // 3 means the mix is made but a cue is late, buried or missing
 const status = py('Mix', 'mix.py', [id, '--bed', rel(bed), ...(plan ? ['--cues', rel(join(p.work, 'cues.json'))] : [])], [0, 3]);
 if (plan) py('Every effect on its frame', 'marks.py', [id]);
+py('Does it strike?', 'blows.py', [id]);
 
 // FLAC, not AAC: an AAC encoder puts about 21 ms of silence in front, and not every player takes it off again.
 mkdirSync(p.public, {recursive: true});

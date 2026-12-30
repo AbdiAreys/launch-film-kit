@@ -13,6 +13,11 @@
 
 - Host Grotesk, OFL-1.1
 
-## Everything else
+## Sound
 
-Scans, music, samples, icons and logos that are not yours, one line each. This part is kept as you write it.
+- The voice in `sound/make.py`: held vowels of Florence Easton, "O mio babbino caro", recorded about 1919, the same file as in [Moons](../moons/credits.md), an octave and more down.
+- The hi-hats, the shaker and the soft drum are samples of the kit ([CREDITS.md](../../CREDITS.md)). Kick, bass, chords and air are made in `sound/make.py`.
+
+## Invented
+
+Sayso, Ines, Bo, Kit and Olu do not exist.

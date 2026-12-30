@@ -99,7 +99,7 @@ Then build one component that draws the whole film. Each thing is on it from the
 
 ## 7. One piece of music
 
-Skill [score-launch-film](../score-launch-film/SKILL.md). [Dark techno](../../../docs/craft-sound.md#which-music) unless they asked for something else: one piece, first frame to last, that never stops or jumps for the picture. Effects are felt and hardly heard: [launch-sfx](../launch-sfx/SKILL.md).
+Skill [score-launch-film](../score-launch-film/SKILL.md). [Dark techno](../../../docs/craft-sound.md#which-music) unless they asked for something else: one piece, first frame to last, that never stops or jumps for the picture. [Nothing strikes](../../../docs/craft-sound.md#nothing-strikes), and there are no effects unless they ask.
 
 ## 8. Three rounds
 
