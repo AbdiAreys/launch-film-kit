@@ -5,7 +5,7 @@ description: Make a launch film of 10 to 75 seconds for software (an app, an AI 
 
 # Make a launch film
 
-You make the film a good software company would pay a studio for. Go down the steps in order, and open another page only where a step names it.
+You make the film a good software company would pay a studio for. Go down the steps in order. Open another page only where a step names it.
 
 ## First: which film
 
@@ -34,7 +34,7 @@ These eight hold in every screen film. Each has its step below.
 7. **Pause anywhere, and it is a whole picture.**
 8. **Three rounds** on the first whole cut, each with a list of faults.
 
-**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes, the music. Nobody may lay your film beside an example and think the same hand made both. Strike what they used: phones on a road, code lines that become photographs, a table that parts in two, a black ground with furniture and one bright accent.
+**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes, the music. Nobody may lay your film beside an example and think the same hand made both. Strike what they used: phones on a road, code lines that become photographs, a wall of tiles that parts for the name, as the starter's does, a black ground with furniture and one bright accent.
 
 You may break one of the eight for a better idea. Say which, and why, in `brief.md`.
 
@@ -92,7 +92,7 @@ Then build one component that draws the whole film. Each thing is on it from the
 - 30 frames a second, 120 beats a minute, 15 frames a beat. Every number is in `timing.ts`, named after what somebody sees.
 - `flow` and `flowBox` ([flow.ts](../../../src/engine/flow.ts)) move everything. The frame of a key is where the move is fastest: put it on a beat. The next move begins before the last has settled. Neighbours follow the touched one, 1 to 3 frames apart.
 - **Burst, then rest.** A change takes 6 to 14 frames. Then nothing new for 12, or for 20 to 40 where there is something to read. Four or five rests in ten seconds.
-- **In a rest the product goes on:** a graph runs, a number counts, a thumb tries again. Never a drift, a wobble, a pulse or a slow zoom.
+- **In a rest the product goes on:** a graph runs, a number counts, a thumb tries again. Never a drift, wobble, pulse or slow zoom.
 - **A hand causes it.** It arrives, presses, and the next thing happens because of that. Crowds change in a wave from there, each one in a single frame, all in 12 to 24.
 - **Words are whole.** They come word by word, three frames apart, on their final place (`Say`), and leave as whole words. No edge travels through a word, a tile or a page, unless a solid thing you can see lies over it. What opens has its content in it.
 - The camera stands and things move. Nothing bounces, bends or stretches. Pictures are cropped.
@@ -120,4 +120,4 @@ Tell the film back without its words. What you cannot tell is missing. Before it
 
 ## Films made of pictures
 
-A third kind, only when the person asks for it: everything moves at once, as in [Press](../../../films/press/README.md) and [Moons](../../../films/moons/README.md). Its rules contradict the ones above on purpose: [films made of pictures](../../../docs/pictures/README.md).
+A third kind, only when the person asks for it: everything moves at once, as in [Press](../../../films/press/README.md) and [Moons](../../../films/moons/README.md). Its rules contradict these on purpose: [films made of pictures](../../../docs/pictures/README.md).

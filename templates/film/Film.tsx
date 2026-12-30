@@ -6,7 +6,8 @@ import {C, H, Mix, NAME, W, type} from './kit';
 import {E} from './timing';
 
 // Plain blocks, to show how a film is built and not what yours looks like. There is one stage, and nothing on it is swapped: one thing is the case, then the ground
-// of the name, then the window, then one of the crowd again, then the mark. Write your own table of changes in brief.md, then put your own things here instead.
+// of the name, then the window, then one of the crowd again, then the mark. Write your own table of changes in brief.md, then put your own things here instead. The crowd that
+// makes room for the name is only the shortest way to end a starter: several films from this kit end like that, so yours ends another way.
 
 const block = (b: Box, background: string): React.CSSProperties => ({position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: b.r, background});
 
