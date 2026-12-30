@@ -34,7 +34,7 @@ test('new: every film gets three limits, and the second film gets others', () =>
     fs.mkdirSync(path.join(root, 'src', 'engine'), {recursive: true});
     fs.copyFileSync(path.join(ROOT, 'src', 'engine', 'grid.ts'), path.join(root, 'src', 'engine', 'grid.ts'));
     const of = (id) => {
-      newFilm({root, id, bpm: 120, bars: 18, rand: () => 0});
+      newFilm({root, id, bpm: 120, bars: 18, picture: true, rand: () => 0});
       const text = fs.readFileSync(path.join(root, 'films', id, 'brief.md'), 'utf8');
       assert.match(text, /^## Drawn by lot$/m);
       return all.filter((l) => text.includes(l));

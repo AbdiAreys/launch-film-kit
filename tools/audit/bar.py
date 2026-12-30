@@ -5,7 +5,7 @@
 """Measure a finished film on the things that separate a strong launch film from a weak one, picture and sound.
 
 Run by tools/cli/bar.mjs (npm run bar). One JSON object per file on stdout: {"file": ..., "m": {metric: value}}.
-The picture is read at 10 fps, 256 x 144, and at 15 fps, 320 x 180, for what moves at once; the sound at 48 kHz stereo.
+The picture is read at 10 fps, 256 x 144, at 15 fps, 320 x 180, for what moves at once, and at 30 fps, 160 x 90, for how often it rests; the sound at 48 kHz stereo.
 """
 import json
 import subprocess
@@ -108,6 +108,24 @@ def at_once(path):
     return {"at_once": round(float(np.mean(share)), 3), "ways": round(float(np.mean(ways)), 1)}
 
 
+def calm(path):
+    """How a film breathes: the share of its frames in which nearly nothing changes from the one before, and how often it rests. A change is a pixel that moves by more than 10 of 255;
+    a rest is 9 frames or more, at 30 a second, in each of which less than 2% of the picture changes."""
+    w, h = 160, 90
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps=30,scale={w}:{h}", "-pix_fmt", "gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    n = len(raw) // (w * h)
+    v = np.frombuffer(raw[: n * w * h], np.uint8).reshape(n, h, w).astype(np.int16)
+    d = (np.abs(np.diff(v, axis=0)) > 10).mean((1, 2)) if n > 1 else np.zeros(1)
+    rests = run = 0
+    for x in [*(d < 0.02), False]:
+        if x:
+            run += 1
+        else:
+            rests += run >= 9
+            run = 0
+    return {"calm_share": round(float((d < 0.01).mean()), 3), "rests_10s": round(rests / max(n / 30, 0.1) * 10, 1)}
+
+
 def flat_share(path):
     """Share of the frame where nothing at all happens: 8 px squares, at 480 x 272, whose brightness stays within 3 of 255.
     Light, photographs, paper, paint and depth all break it up. Flat colour with boxes on it does not."""
@@ -154,7 +172,7 @@ def sound(path):
 
 def one(path):
     try:
-        return {"file": path, "m": {**picture(path), **at_once(path), "flat_share": flat_share(path), **sound(path)}}
+        return {"file": path, "m": {**picture(path), **at_once(path), **calm(path), "flat_share": flat_share(path), **sound(path)}}
     except Exception as e:  # one bad file must not stop a batch
         return {"file": path, "error": str(e)}
 

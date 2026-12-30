@@ -1,5 +1,7 @@
 # Flashes: an old picture for half a second
 
+> For [films made of pictures](picture-film.md). A film about a product follows [make-launch-film](../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+
 A film made with this kit is about a product. An old painting may still be in it, the way one good quotation may be in a speech: on one word, for about half a second, and then the film goes on as if nothing had happened.
 
 The owner of our films liked [Moons](../films/moons/README.md), which is made of old pictures from its first frame to its last, and then said about using that for a product: "cool as flashes in a film, but impractical if the entire film is around it". What they asked for instead: "there should only be flashes of rennaissance designs when a word or something can have a double meaning that fits the rennaisance image of like icarus for example, say someone is innovating, trying to reach the pinnacle(sun) icarus would flash right there", and "it would flash for like a half second in a sequence".

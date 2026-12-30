@@ -17,6 +17,8 @@ test('every shot in timing.ts needs a component in Film.tsx', () => {
   assert.equal(m.length, 1);
   assert.match(m[0].msg, /"stack"/);
   assert.equal(missingComponents({shots: {'my-shot': {}}}, "{ 'my-shot': X }").length, 0);
+  assert.equal(missingComponents({shots: {main: {}}}, 'const f = useCurrentFrame();\nreturn <Scene f={f} />;').length, 0, 'a film without Cuts draws itself');
+  assert.equal(missingComponents({shots: {main: {}}}, 'const f = useCurrentFrame();\nreturn <Cuts shots={shots} />;').length, 1);
 });
 
 test('referencedAssets: finds names in JSX and calls, ignores comments', () => {
@@ -51,7 +53,7 @@ test('a film has a chain before it has shots, and no way of changing more than t
   assert.deepEqual(chainFindings(brief, timing), []);
   assert.deepEqual(levels(chainFindings('', timing)), ['error']);
   assert.deepEqual(levels(chainFindings('## The chain\n\n(fill in)\n\n## Rules\n\nA long list of words that is not the chain and that must not be counted as one, whatever it says here at length.', timing)), ['error']);
-  assert.deepEqual(levels(chainFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'), timing)), ['error'], 'the template is not a chain');
+  assert.deepEqual(levels(chainFindings(fs.readFileSync(path.join(ROOT, 'templates', 'picture', 'brief.md'), 'utf8'), timing)), ['error'], 'the template is not a chain');
   const whips = {shots: Object.fromEntries(['a', 'b', 'c', 'd'].map((id, i) => [id, i ? {join: {how: 'whip'}} : {}]))};
   assert.match(chainFindings(brief, whips)[0].msg, /"whip" is used 3 times \(into b, c, d\)/);
 });
@@ -65,7 +67,7 @@ test('a film says what the product does, and its pictures do what its lines say'
   assert.deepEqual(levels(explainFindings('')), ['error']);
   assert.deepEqual(levels(explainFindings(table(...done.slice(1)))), ['error'], 'three lines at least');
   assert.deepEqual(levels(explainFindings(table(...done).replace('a small team', ''))), ['error'], 'somebody has to ask');
-  assert.deepEqual(levels(explainFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'))), ['error'], 'the template says nothing yet');
+  assert.deepEqual(levels(explainFindings(fs.readFileSync(path.join(ROOT, 'templates', 'picture', 'brief.md'), 'utf8'))), ['error'], 'the template says nothing yet');
   assert.deepEqual(levels(explainFindings(table(...done, '| On time. | Not done: trains go by | 7 |'))), ['warn']);
   const most = explainFindings(table(...done, '| On time. | Not done: trains go by | 7 |', '| Loved. |  | 9 |'));
   assert.deepEqual(levels(most), ['error']);
@@ -83,7 +85,7 @@ test('a film says what was found before it was designed', () => {
   assert.deepEqual(levels(some), ['error']);
   assert.match(some[0].msg, /still empty: "The shape they share"\)/);
   assert.deepEqual(levels(foundFindings('')), ['error']);
-  assert.deepEqual(levels(foundFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'))), ['error'], 'the template has found nothing yet');
+  assert.deepEqual(levels(foundFindings(fs.readFileSync(path.join(ROOT, 'templates', 'picture', 'brief.md'), 'utf8'))), ['error'], 'the template has found nothing yet');
 });
 
 test('the product is drawn in code, not shown as a capture', () => {
@@ -93,7 +95,7 @@ test('the product is drawn in code, not shown as a capture', () => {
 });
 
 test('the starter film may not be left in a finished one', () => {
-  const starter = Object.fromEntries(['theme.ts', 'timing.ts', 'shots/Ask.tsx', 'shots/End.tsx'].map((p) => [p, fs.readFileSync(path.join(ROOT, 'templates', 'film', p), 'utf8')]));
+  const starter = Object.fromEntries(['theme.ts', 'timing.ts', 'shots/Ask.tsx', 'shots/End.tsx'].map((p) => [p, fs.readFileSync(path.join(ROOT, 'templates', 'picture', p), 'utf8')]));
   const found = starterFindings(starter);
   for (const p of Object.keys(starter)) assert.ok(found.some((x) => x.level === 'error' && x.msg.startsWith(p)), `${p} is found`);
   assert.deepEqual(starterFindings({'a.tsx': `<Line words={['Say', 'less.']} />`}), []);
@@ -242,7 +244,7 @@ test('finesse: a thing that shakes with no cause written down is an error', () =
 });
 
 test('finesse: the example films and the starter shake nothing without a cause', () => {
-  for (const d of ['films/press', 'films/hourfold', 'templates/film']) {
+  for (const d of ['films/press', 'films/hourfold', 'templates/film', 'templates/picture']) {
     const names = fs.readdirSync(new URL(`../${d}/`, import.meta.url), {recursive: true}).map(String).filter((n) => /\.tsx?$/.test(n));
     assert.ok(names.length > 3, d);
     assert.deepEqual(shakeFindings(Object.fromEntries(names.map((n) => [n, fs.readFileSync(new URL(`../${d}/${n.replaceAll('\\', '/')}`, import.meta.url), 'utf8')]))), [], d);
@@ -335,7 +337,7 @@ test('a look that is a material stops the film, and art or flat motion does not'
   assert.deepEqual(levels(themeFindings('**Look:** plates.\nThe ground is dark wood grain')), ['error']);
   assert.deepEqual(themeFindings('**Look:** plates. Engravings of engines, and one thread that stays\n\nThe can stands on a gingham cloth for two seconds.'), []);
   assert.deepEqual(themeFindings(''), []);
-  for (const file of ['templates/film', 'films/press', 'films/moons', 'films/hourfold', 'films/dot']) assert.deepEqual(themeFindings(fs.readFileSync(path.join(ROOT, file, 'brief.md'), 'utf8')), [], file);
+  for (const file of ['templates/film', 'templates/picture', 'films/press', 'films/moons', 'films/hourfold', 'films/dot']) assert.deepEqual(themeFindings(fs.readFileSync(path.join(ROOT, file, 'brief.md'), 'utf8')), [], file);
 });
 
 test('colours: a theme is held against its own pictures, the brand, and the films that came with the kit', () => {
@@ -414,6 +416,16 @@ test('check: what moves at once is planned, five things to a row, and no layout 
   assert.match(fuller(3, 6, 6, 6, 9)[0], /three rows in a row/);
   assert.match(fuller(3, '', 6, 9)[0], /1 of 4 rows .* do not say what leads/);
   assert.deepEqual(levels(movesFindings('')), ['error']);
-  assert.deepEqual(levels(movesFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'))), ['error'], 'the template has planned nothing yet');
+  assert.deepEqual(levels(movesFindings(fs.readFileSync(path.join(ROOT, 'templates', 'picture', 'brief.md'), 'utf8'))), ['error'], 'the template has planned nothing yet');
   assert.deepEqual(movesFindings('**Energy:** calm'), [], 'a quiet film on purpose');
+});
+
+test('check: a product film is told in six lines, each with the picture that proves it', () => {
+  const row = (n) => `| Line ${n} | a hundred phones, and one of them turns yellow | 2 |`;
+  const brief = (n) => `**Look:** product\n\n## What it does, in six lines\n\n| The line | What proves it, without words | Seconds |\n| --- | --- | --- |\n${Array.from({length: n}, (_, i) => row(i)).join('\n')}\n`;
+  assert.deepEqual(explainFindings(brief(6)), []);
+  assert.deepEqual(levels(explainFindings(brief(3))), ['error']);
+  assert.match(explainFindings(brief(3))[0].msg, /six lines/);
+  assert.deepEqual(levels(explainFindings(`${brief(5)}| The name | the logo appears | 1 |\n`)), ['error'], 'a picture that is only there is a label');
+  assert.deepEqual(levels(explainFindings(fs.readFileSync(path.join(ROOT, 'templates', 'film', 'brief.md'), 'utf8'))), ['error'], 'the starter says nothing yet');
 });

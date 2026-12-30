@@ -1,6 +1,8 @@
 # Kinetic: the look a new film starts from
 
-`**Look:** kinetic` in `brief.md`, and `npm run new` writes it there. The product is on screen from the first frame to the last, and everything it touches moves.
+> For [films made of pictures](picture-film.md). A film about a product follows [make-launch-film](../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+
+`**Look:** kinetic` in `brief.md`, and `npm run new -- <film> --picture` writes it there. The product is on screen from the first frame to the last, and everything it touches moves.
 
 It is made of four things and no others: **the product's one control, the things it works on, real pictures of what somebody has with it, and letters.** They stand on two or three plain grounds, and there are many of them. [Press](media/press.jpg) is the example ([frame by frame](../films/press/README.md)). An owner said about a film that had good pictures and too little going on: "these films need insanely overstimulating kinetic motion design". That sentence is this page.
 

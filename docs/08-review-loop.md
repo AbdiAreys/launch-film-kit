@@ -6,7 +6,7 @@ from that. Then you ask again.
 
 Read [the standard](standard.md) before the first round. Two things have to be great, not everything. So a round is not only a list of faults: it also says what to protect and what to make far bigger.
 
-The first round is a small one, `--early`, and it grades [the proof](taste.md#5-eight-seconds-from-that-frame). Until two reviewers find something great in it, and neither its look, its motion nor its flow is `not yet`, no longer film is rendered. Before it starts it asks what you [looked at](../.agents/skills/make-launch-film/SKILL.md#nothing-comes-from-your-head): a film that nobody looked anything up for is not graded.
+The first round is a small one, `--early`, and it grades [the proof](taste.md#5-eight-seconds-from-that-frame). Until two reviewers find something great in it, and neither its look, its motion nor its flow is `not yet`, no longer film is rendered. Before it starts it asks what you [looked at](picture-film.md#nothing-comes-from-your-head): a film that nobody looked anything up for is not graded.
 
 ## What you need before starting
 
@@ -92,7 +92,7 @@ They hold for the reviewers, and for you when you check your own work.
 
 If you have another model that watches and hears (`GEMINI_API_KEY`, `OPENAI_API_KEY` or the `agy` program), `--engine` asks it in place of new agents. It is a good second opinion on sound. It is not needed.
 
-Working where no new agent can be started? [Do it yourself](../.agents/skills/make-launch-film/SKILL.md#when-you-work-alone), and say so. It does not count as a round.
+Working where no new agent can be started? [Do it yourself](picture-film.md#when-you-work-alone), and say so. It does not count as a round.
 
 ### 3. Work through the list
 
@@ -123,7 +123,7 @@ If picture timing moved, redo events and sound ([sound](07-sound.md)). Run the s
 | `REVIEW DOES NOT COUNT` | A reviewer missed the faults we planted, or did not open everything. `--new`, with new agents |
 | `EARLY LOOK` | Only graded. Change the idea now if it has to change: it costs nothing yet |
 | `START AGAIN` | An early look in which nobody called one thing great. Do not polish it. Take another idea |
-| `STUCK` | Three cuts in a row, none better than the best one. More polish will not help. Go back to the best cut and [play](../.agents/skills/make-launch-film/SKILL.md#play-first), or ask the owner |
+| `STUCK` | Three cuts in a row, none better than the best one. More polish will not help. Go back to the best cut and [play](picture-film.md#play-first), or ask the owner |
 | `ASK THE OWNER` | You and the reviewers disagree. Show the owner that second and ask |
 | `READY TO SHOW` | [Everything the standard asks for](standard.md#when-it-is-good-enough-to-show) is there. It is not a promise that the owner will like it |
 

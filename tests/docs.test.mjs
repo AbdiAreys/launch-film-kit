@@ -10,7 +10,7 @@ const SKILLS = path.join(ROOT, '.agents', 'skills');
 const read = (...p) => fs.readFileSync(path.join(...p), 'utf8');
 const skills = fs.readdirSync(SKILLS);
 const pages = [
-  'README.md', 'AGENTS.md', 'CREDITS.md', 'CHANGELOG.md', 'films/hourfold/README.md', 'films/moons/README.md',
+  'README.md', 'AGENTS.md', 'CREDITS.md', 'CHANGELOG.md', 'films/hourfold/README.md', 'films/moons/README.md', 'films/press/README.md', 'films/slowlane/README.md',
   ...fs.readdirSync(path.join(ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`),
   ...skills.map((s) => `.agents/skills/${s}/SKILL.md`),
   ...['GUIDE.md', 'references/directing.md', 'references/effects.md', 'references/launch.md', 'references/tools.md', 'references/type-and-vfx.md'].map((f) => `.agents/skills/make-launch-film/cinetic/${f}`),
@@ -73,11 +73,10 @@ test('docs: every npm command exists', () => {
   }
 });
 
-test('docs: AGENTS.md is right about how much there is to read before the first frame', () => {
-  const part = read(ROOT, 'AGENTS.md').split('## Read these first')[1].split('Before you show')[0];
-  const files = new Set([...part.matchAll(/\]\(([\w./-]+\.md)[)#]/g)].map(([, f]) => f).filter((f) => !/tech|worlds|plates|flashes/.test(f)));
-  const said = part.match(/about (\d+) KB in all, and the pages of the two example films, (\d+) KB/).slice(1).map(Number);
-  const size = (list) => list.reduce((n, f) => n + fs.statSync(path.join(ROOT, f)).size, 0) / 1000;
-  assert.ok(Math.abs(size([...files]) - said[0]) < 6, `the pages are ${size([...files]).toFixed(0)} KB, not ${said[0]}`);
-  assert.ok(Math.abs(size(['films/press/README.md', 'films/moons/README.md']) - said[1]) < 3, 'the pages of the two films');
+test('docs: the method is one short page, and the map says so', () => {
+  // side by side, agents with a page of 800 words made better films than agents with the 96 KB this kit used to ask them to read first
+  const text = read(SKILLS, 'make-launch-film', 'SKILL.md');
+  const words = text.split(/\s+/).length;
+  assert.ok(words < 2000, `make-launch-film has ${words} words. Cut something, or give it a page of its own`);
+  assert.match(read(ROOT, 'AGENTS.md'), /it is the whole method/);
 });

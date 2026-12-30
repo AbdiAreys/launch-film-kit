@@ -6,7 +6,7 @@ import path from 'node:path';
 import {ROOT, capture, cli, die, loadTiming, pickFilm, readJson, rel, renderFor} from './lib.mjs';
 import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
 import {SHIPPED, proof, sourceOf} from '../qa/gate.mjs';
-import {chainFindings, explainFindings, foundFindings, inkFindings, movesFindings} from './check-rules.mjs';
+import {chainFindings, explainFindings, foundFindings, inkFindings, lookOf, movesFindings} from './check-rules.mjs';
 import {hearing} from './listen.mjs';
 import {lookedFindings, lookedFor} from './looked.mjs';
 import {inksOf} from './scan.mjs';
@@ -96,7 +96,7 @@ const show = (measured) => {
   }
   if (last?.design) {
     const d = last.design;
-    console.log(`\n  The design, from twelve still frames beside ${film === 'moons' ? 'Press' : 'Moons'}: ${d.ok ? 'somebody chose this.' : `AVERAGE. ${d.reasons.join(', and ')}.`}${d.marked.length ? ` Frames with a mark of the average: ${d.marked.join(', ')} of 12.` : ''}`);
+    console.log(`\n  The design, from twelve still frames beside ${product ? 'Slowlane' : film === 'moons' ? 'Press' : 'Moons'}: ${d.ok ? 'somebody chose this.' : `AVERAGE. ${d.reasons.join(', and ')}.`}${d.marked.length ? ` Frames with a mark of the average: ${d.marked.join(', ')} of 12.` : ''}`);
     for (const l of d.lacks) console.log(`    What it lacks: ${l}`);
   }
   if (last?.grades) {
@@ -121,14 +121,17 @@ if (o.status) process.exit(show(ledger.rounds.at(-1)?.sha === sha ? ledger.round
 
 // ---- the round
 
+const briefText = fs.existsSync(path.join(ROOT, 'films', film, 'brief.md')) ? fs.readFileSync(path.join(ROOT, 'films', film, 'brief.md'), 'utf8') : '';
+/** A film about a product is held beside the product film of the kit, and by its own few rules (make-launch-film). */
+const product = lookOf(briefText) === 'product';
+
 // a proof of what? A brief that is written after the film explains nothing: two cold films were made first and argued for later
 if (o.early) {
-  const briefFile = path.join(ROOT, 'films', film, 'brief.md');
-  const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
-  const empty = [...explainFindings(brief), ...foundFindings(brief), ...chainFindings(brief, (await loadTiming(film)).TIMING)].filter((f) => f.level === 'error');
+  const brief = briefText;
+  const empty = [...explainFindings(brief), ...(product ? [] : [...foundFindings(brief), ...chainFindings(brief, (await loadTiming(film)).TIMING)])].filter((f) => f.level === 'error');
   if (empty.length) die(`Write down what the film has to say before somebody grades it:\n${empty.map((f) => `  ${f.msg}`).join('\n')}`);
   // The pictures were right and nothing moved: that proof went on to be graded, because only finished films were measured.
-  if (!SHIPPED.includes(film) && !film.startsWith('zz-') && !proof(film).ok) {
+  if (!product && !SHIPPED.includes(film) && !film.startsWith('zz-') && !proof(film).ok) {
     const r = capture(process.execPath, [path.join(ROOT, 'tools', 'cli', 'bar.mjs'), video, '--film', film, '--json'], {cwd: ROOT});
     const at = r.out.indexOf('{');
     if (at < 0) die(`npm run bar could not measure ${rel(video)}: ${String(r.err || r.out).trim().split('\n').pop()}`);
@@ -136,8 +139,8 @@ if (o.early) {
     const plan = movesFindings(brief, (await loadTiming(film)).TIMING.grid.total / 30);
     if (short.length || plan.length) die(`Too little moves, so nobody grades this yet (docs/level.md, "Overload the eye"). npm run bar -- ${film} says what to do about each:\n${[...short.map((s) => `  ${s.label}: ${s.value}, and it takes ${s.side} ${s.need}`), ...plan.map((p) => `  ${p.msg}`)].join('\n')}`);
   }
-  const bars = proof(film).ok ? '' : stripeWords(stripes(video));
-  const unseen = SHIPPED.includes(film) || film.startsWith('zz-') || proof(film).ok ? [] : [...lookedFindings(lookedFor(film)), ...inkFindings(inksOf(film)), ...(bars ? [{msg: bars}] : [])];
+  const bars = product || proof(film).ok ? '' : stripeWords(stripes(video));
+  const unseen = product || SHIPPED.includes(film) || film.startsWith('zz-') || proof(film).ok ? [] : [...lookedFindings(lookedFor(film)), ...inkFindings(inksOf(film)), ...(bars ? [{msg: bars}] : [])];
   if (unseen.length) die(`Nobody grades a film yet that came out of somebody's head. Look first, and then change what you find is ordinary:\n${unseen.map((f) => `  ${f.msg}`).join('\n')}`);
 }
 
@@ -175,12 +178,12 @@ const mine = round.mine && fs.existsSync(flat) ? round.mine : (round.mine = awai
 const best = ledger.rounds.filter((r) => r.best).at(-1);
 // But first it has to hold its own beside the kit's example. Beating your own weak cut is not enough.
 const bestCut = best && path.join(base, `round-${best.n}`, 'film.mp4');
-const example = path.join(ROOT, 'docs', 'media', 'press-720p.mp4');
+const example = path.join(ROOT, 'docs', 'media', product && film !== 'slowlane' ? 'slowlane-720p.mp4' : 'press-720p.mp4');
 const bestHolds = best && heldUp(ledger.rounds.slice(0, ledger.rounds.indexOf(best) + 1)) && fs.existsSync(bestCut);
 const other = path.resolve(o.against ?? (bestHolds ? bestCut : example));
 if (!fs.existsSync(other)) die(`There is no film at ${rel(other)} to grade this one beside. Pass --against <file>.`);
 // The look has an example of its own, always the same one: what a film looks like is not settled by beating your own last cut.
-const looks = film === 'moons' ? example : path.join(ROOT, 'docs', 'media', 'moons-720p.mp4');
+const looks = film === 'moons' || product ? example : path.join(ROOT, 'docs', 'media', 'moons-720p.mp4');
 
 if (!round.jobs['design-1']) {
   console.log('Making the folders for the reviewers (a minute or two)');

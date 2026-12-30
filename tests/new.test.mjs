@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {pathToFileURL} from 'node:url';
 import {ROOT} from '../tools/cli/lib.mjs';
+import {lookOf} from '../tools/cli/check-rules.mjs';
 import {fill, musicPlan, newFilm, tokens} from '../tools/cli/new.mjs';
 
 // a folder that looks like a checkout: the engine's grid maths, which every timing.ts imports
@@ -15,9 +16,22 @@ const checkout = () => {
   return root;
 };
 
-test('new: copies the starter film, fills every token, leaves none behind', () => {
+test('new: a film starts as a product film, nearly empty, with its brief, its sound and nothing to copy', () => {
   const root = checkout();
-  const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 18});
+  const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 10});
+  assert.deepEqual(files, ['Film.tsx', 'banned.txt', 'brief.md', 'credits.md', 'fonts.json', 'index.ts', 'kit.tsx', 'sound/cues.json', 'sound/foley.json', 'sound/music-plan.json', 'sound/score.json', 'timing.ts']);
+  const of = (f) => fs.readFileSync(path.join(root, 'films', 'northwind', f), 'utf8');
+  for (const f of files) assert.doesNotMatch(of(f), /__[A-Z_0-9]+__/, `${f} has no unfilled token`);
+  for (const f of files.filter((x) => x.endsWith('.json'))) JSON.parse(of(f));
+  assert.match(of('kit.tsx'), /NAME = "Northwind \\"Pro\\""/);
+  assert.equal(lookOf(of('brief.md')), 'product');
+  assert.ok(!fs.existsSync(path.join(root, 'public', 'northwind', 'photos')), 'no picture comes with it');
+  for (const f of Object.values(JSON.parse(of('fonts.json')).fonts)) for (const x of f.files) assert.ok(fs.existsSync(path.join(root, 'public', 'northwind', 'fonts', x.file)));
+});
+
+test('new --picture: copies the other starter film, fills every token, leaves none behind', () => {
+  const root = checkout();
+  const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 18, picture: true});
   for (const f of ['timing.ts', 'theme.ts', 'fonts.json', 'Film.tsx', 'index.ts', 'kit.tsx', 'shots/Many.tsx', 'shots/Ask.tsx', 'shots/Done.tsx', 'shots/End.tsx', 'brief.md', 'banned.txt', 'sound/score.json', 'sound/music-plan.json', 'blender/.gitkeep']) {
     assert.ok(files.includes(f), `${f} is copied`);
   }
@@ -46,10 +60,13 @@ test('new: the starter timing is clean for other tempos and lengths', async () =
   const grid = await import(pathToFileURL(path.join(ROOT, 'src', 'engine', 'grid.ts')).href);
   for (const [bpm, bars] of [[90, 5], [112.5, 12], [120, 40], [150, 24]]) {
     const root = checkout();
-    newFilm({root, id: 'x', bpm, bars});
-    const {TIMING} = await import(pathToFileURL(path.join(root, 'films', 'x', 'timing.ts')).href + `?${bpm}-${bars}`);
-    assert.deepEqual(grid.timingProblems(TIMING), [], `${bpm} BPM, ${bars} bars`);
-    assert.equal(TIMING.grid.total, grid.makeGrid(bpm, bars).total);
+    for (const picture of [false, true]) {
+      const id = picture ? 'p' : 'x';
+      newFilm({root, id, bpm, bars, picture});
+      const {TIMING} = await import(pathToFileURL(path.join(root, 'films', id, 'timing.ts')).href + `?${bpm}-${bars}`);
+      assert.deepEqual(grid.timingProblems(TIMING), [], `${id}: ${bpm} BPM, ${bars} bars`);
+      assert.equal(TIMING.grid.total, grid.makeGrid(bpm, bars).total);
+    }
   }
 });
 

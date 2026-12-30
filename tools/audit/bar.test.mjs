@@ -71,7 +71,7 @@ test('score: a high-ranked metric is below over p75 and far below over p90', () 
 
 test('score: time standing still has one limit, the same in both tables', () => {
   assert.equal(STILL_MAX, 0.1);
-  for (const look of Object.values(LOOKS)) assert.equal(row(look, 'still_share').max, STILL_MAX);
+  for (const [name, look] of Object.entries(LOOKS)) assert.equal(row(look, 'still_share').max, name === 'product' ? 0.3 : STILL_MAX, name);
   assert.equal(score({still_share: 0.1}, bar)[1].verdict, 'ok');
   assert.equal(score({still_share: 0.101}, bar)[1].verdict, 'below');
   assert.equal(score({still_share: 0.322}, bar)[1].verdict, 'below');

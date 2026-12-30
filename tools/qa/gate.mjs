@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import {lookOf} from '../cli/check-rules.mjs';
 import {ROOT, die, readJson, renderFor} from '../cli/lib.mjs';
 import {fingerprint} from '../cli/master-plan.mjs';
 import {emptyLedger, stateLine, verdict} from './ledger.mjs';
@@ -31,7 +32,16 @@ export const standing = (film, root = ROOT) => {
  * began as seven finished ones, in the same half hour. */
 export const PROOF = 14;
 /** The films that come with the kit: they were judged before there was a gate. */
-export const SHIPPED = ['press', 'moons', 'dot', 'hourfold'];
+export const SHIPPED = ['slowlane', 'press', 'moons', 'dot', 'hourfold'];
+/** A film about a product ("**Look:** product") proves itself in twelve stills, not in a graded cut: the person who asked for it looks at them before anything moves. */
+const isProduct = (film, root) => {
+  const brief = path.join(root, 'films', film, 'brief.md');
+  return fs.existsSync(brief) && lookOf(fs.readFileSync(brief, 'utf8')) === 'product';
+};
+const stills = (film, root) => {
+  const dir = path.join(root, 'out', film, 'stills');
+  return fs.existsSync(path.join(dir, 'sheet.jpg')) && fs.readdirSync(dir).filter((n) => /^\d{5}\.(jpg|png)$/.test(n)).length >= 12;
+};
 /** What two new reviewers have to agree on before the rest is built: something is great, and neither the look nor the movement is `not yet`. */
 export const holds = (r) => r.trusted?.picture !== false && r.great?.length > 0 && !['look', 'motion', 'flow'].some((l) => (r.notYet ?? []).includes(l));
 
@@ -41,6 +51,7 @@ export const proof = (film, root = ROOT) => {
   const {rounds, owner} = ledgerOf(film, root);
   if (owner.length) return {ok: true, why: 'The owner has seen it.'};
   if (rounds.some(holds)) return {ok: true, why: 'Its proof holds.'};
+  if (isProduct(film, root)) return stills(film, root) ? {ok: true, why: 'Its twelve stills are there.'} : {ok: false, why: 'There is no sheet of twelve stills of it yet.'};
   const last = rounds.at(-1);
   if (!last) return {ok: false, why: 'Nobody but you has seen a proof of it.'};
   if (last.trusted?.picture === false) return {ok: false, why: 'The last reviewers did not look at everything, so what they said does not count.'};
@@ -52,6 +63,11 @@ export const proof = (film, root = ROOT) => {
 export const needProof = (film, seconds, root = ROOT) => {
   const p = proof(film, root);
   if (p.ok || seconds <= PROOF) return;
+  if (isProduct(film, root)) die(`This would be ${seconds.toFixed(1)} s of ${film}. ${p.why} Nothing long is drawn before them, because a weak picture does not get better when it moves:
+
+  npm run stills -- ${film} <twelve frames> --sheet 3
+
+Look at each at full size, make every one again that you would not put on the company's website, and show the sheet to the person who asked for the film.`);
   die(`This would be ${seconds.toFixed(1)} s of ${film}. ${p.why} Nothing longer than ${PROOF} s is drawn until a short proof is good: the same half hour buys seven finished seconds or forty rough ones.
 
   1. The pictures first, then one shape, its colours, one frame, eight seconds: docs/taste.md, step by step.

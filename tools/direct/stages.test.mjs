@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {parseDevices, parseMaterial, parseRead, parseScore} from './direction.mjs';
 import {stageReport} from './stages.mjs';
 
-const TEMPLATES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'templates', 'film', 'direction');
+const TEMPLATES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'templates', 'picture', 'direction');
 const STAGES = ['read', 'material', 'average', 'devices', 'sketch', 'pick', 'score'];
 const stateOf = (report, stage) => report.find((row) => row.stage === stage)?.state;
 

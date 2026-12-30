@@ -50,3 +50,29 @@ test('bar: good pictures that wait are short of movement, in every look', () => 
   assert.deepEqual(short('tech').filter((k) => k !== 'colour'), ['motion', 'at_once', 'still_share']);
   for (const key of MOVES) assert.ok(LIVELY.some((r) => r.key === key), `${key} is a row`);
 });
+
+test('bar: a product film rests, and is neither nervous nor dead', () => {
+  // measured: five films that software companies paid for, the fourth cut of one that never stopped ("so overtuned", said its owner), and films/press, which is the other kind
+  const paid = [
+    {calm_share: 0.69, rests_10s: 4.1, still_share: 0.396, motion: 1.99, at_once: 0.028},
+    {calm_share: 0.47, rests_10s: 3.7, still_share: 0.119, motion: 5.07, at_once: 0.213},
+    {calm_share: 0.56, rests_10s: 5.4, still_share: 0.152, motion: 5.9, at_once: 0.154},
+    {calm_share: 0.67, rests_10s: 3.3, still_share: 0.11, motion: 2.65, at_once: 0.209},
+    {calm_share: 0.61, rests_10s: 4.6, still_share: 0.074, motion: 11.64, at_once: 0.244},
+  ];
+  const short = (m) => lively(m, 'product').filter((r) => r.verdict === 'short').map((r) => r.key);
+  assert.ok(paid.filter((m) => !short(m).length).length >= 4, 'at most one of the five misses, by a little');
+  assert.deepEqual(short({calm_share: 0.02, rests_10s: 0, still_share: 0.01, motion: 30, at_once: 0.4}), ['calm_share', 'rests_10s']);
+  assert.deepEqual(short({calm_share: 0.04, rests_10s: 1, still_share: 0, motion: 24.3, at_once: 0.4}), ['calm_share', 'rests_10s']);
+  assert.deepEqual(short({calm_share: 0.81, rests_10s: 5.7, still_share: 0.46, motion: 4, at_once: 0.13}), ['still_share'], 'the first cut of films/slowlane, in which everything stood still in a rest');
+  assert.deepEqual(short({calm_share: 0.61, rests_10s: 5.7, still_share: 0.295, motion: 6.51, at_once: 0.106}), ['at_once'], 'its sixth cut: "right, but too plain"');
+  assert.deepEqual(short({calm_share: 0.361, rests_10s: 4.5, still_share: 0.125, motion: 14.34, at_once: 0.275}), [], 'the cut that is in the kit');
+});
+
+test('bar: an empty ground and a rest are no fault in a product film', () => {
+  const bar = {metrics: {fill: {p10: 0.2, p25: 0.3, p75: 0.8}, empty_share: {p25: 0, p75: 0.1, p90: 0.2}, still_share: {p25: 0.04, p75: 0.16, p90: 0.32}}};
+  const m = {fill: 0.1, empty_share: 0.4, still_share: 0.28};
+  const of = (look) => Object.fromEntries(score(m, bar, look).map((r) => [r.key, r.verdict]));
+  assert.deepEqual([of('product').fill, of('product').empty_share, of('product').still_share], ['info', 'info', 'ok']);
+  assert.deepEqual([of('kinetic').fill, of('kinetic').empty_share, of('kinetic').still_share], ['far below', 'far below', 'below']);
+});

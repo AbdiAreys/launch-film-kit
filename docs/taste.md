@@ -1,5 +1,7 @@
 # Where taste comes from: find it, never invent it
 
+> For [films made of pictures](picture-film.md). A film about a product follows [make-launch-film](../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+
 The films made with this kit that looked good on the first try had one thing in common, and it was not a style. **Almost nothing in them was made up.** The colours, the shape and the layout were read off something that was already good, a product's own control or a picture by somebody better, so only a few things were left to decide.
 The films that looked cheap were the other way round: a theme thought of in words, colours typed in as hex, a layout made from boxes, and then forty seconds of it.
 

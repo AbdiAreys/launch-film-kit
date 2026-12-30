@@ -1,5 +1,7 @@
 # Plates: a whole film of old pictures
 
+> For [films made of pictures](picture-film.md). A film about a product follows [make-launch-film](../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+
 **This is the exception.** A film about a product stands on the product ([kinetic](kinetic.md)), and an old picture in it is [half a second long](flashes.md). The owner of the example below, about using this look for a product: "impractical if the entire film is around it". It worked for Moons because Moons is about this kit. Choose it only when old pictures are what the product is about (an archive, a museum, a tool for scans, prints or maps), or when the owner asks for it, and write which of the two it is after `**Look:** plates`.
 
 Old pictures of one kind, round one shape that keeps its place, taken apart by the product's own control, and moved the way [Press](../films/press/README.md) moves. `**Look:** plates` in `brief.md` chooses it.

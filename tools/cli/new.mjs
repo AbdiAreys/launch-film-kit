@@ -1,5 +1,5 @@
-// npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 5]: copies templates/film to films/<id> and fills in the
-// name, the tempo and the length. The copy is a bare film that renders at once; everything in it is meant to be replaced.
+// npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 10] [--picture]: copies templates/film (a film about a product) or templates/picture (one made of pictures) to films/<id> and
+// fills in the name, the tempo and the length. The copy is a bare film that renders at once; everything in it is meant to be replaced.
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -61,12 +61,12 @@ export const tokens = ({id, name, bpm, bars}) => {
 
 export const fill = (text, t) => text.replace(/__([A-Z_0-9]+)__/g, (m, k) => (k in t ? t[k] : m));
 
-/** Copies `templates/film` from the kit into `<root>/films/<id>`. Returns the files written, relative to the film folder. */
-export const newFilm = ({root, kit = ROOT, rand = Math.random, ...choice}) => {
+/** Copies `templates/film`, or `templates/picture` with `picture`, from the kit into `<root>/films/<id>`. Returns the files written, relative to the film folder. */
+export const newFilm = ({root, kit = ROOT, rand = Math.random, picture = false, ...choice}) => {
   const t = {...tokens(choice), LIMITS: asLines(draw(briefs(root), rand))};
-  const from = path.join(kit, 'templates', 'film');
+  const from = path.join(kit, 'templates', picture ? 'picture' : 'film');
   const to = path.join(root, 'films', t.ID);
-  if (!fs.existsSync(from)) throw new Error('templates/film is missing from this checkout.');
+  if (!fs.existsSync(from)) throw new Error(`${rel(from)} is missing from this checkout.`);
   if (fs.existsSync(to)) throw new Error(`films/${t.ID} already exists. Pick another name, or delete that folder first.`);
   const written = [];
   const walk = (dir) => {
@@ -93,7 +93,8 @@ export const newFilm = ({root, kit = ROOT, rand = Math.random, ...choice}) => {
   for (const f of Object.values(readJson(path.join(to, 'fonts.json')).fonts)) {
     for (const name of [...f.files.map((x) => x.file), `${f.id}-LICENSE.txt`]) fs.copyFileSync(path.join(starter, name), path.join(fonts, name));
   }
-  // and so does the picture of the starter film's flash, with its credit
+  if (!picture) return written.sort();
+  // and so does the picture of that starter film's flash, with its credit
   const pictures = path.join(kit, 'assets', 'photos', 'starter');
   const photos = path.join(root, 'public', t.ID, 'photos');
   fs.mkdirSync(photos, {recursive: true});
@@ -107,20 +108,23 @@ export const newFilm = ({root, kit = ROOT, rand = Math.random, ...choice}) => {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {values: o, positionals} = cli(
     `
-npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 5]
+npm run new -- <id> [--name "Product"] [--bpm 120] [--bars 10] [--picture]
 
-Makes films/<id> from the starter film: ten seconds in which a product's button is made many, somebody asks for something and it is done, with one old picture for
-half a second (docs/flashes.md), a timing on the beat grid, a brief to fill in, a starter score and a music plan (dark techno), placeholder fonts. It renders as it is, and shows what the steps in docs/taste.md come
-to. Everything in it is replaced. <id> is a lower-case folder name. A new film is as long as its proof: write more bars into its timing.ts when the proof holds.
+Makes films/<id>: a brief to fill in, a timing on the beat grid, a starter score and a music plan, a placeholder font, and a film that says only the name.
+Draw your own in it, step by step as in the skill make-launch-film. <id> is a lower-case folder name. 10 bars at 120 BPM are 20 seconds.
+
+--picture makes the other kind, a film that stands on pictures (docs/picture-film.md): ten seconds in which a product's button is made many, somebody asks for
+something and it is done, with one old picture for half a second. Everything in it is replaced.
+
 --bpm must give a whole number of frames per beat at 30 fps (90, 100, 112.5, 120, 150). Fast films sit at 120 to 150.
 `,
-    {name: {type: 'string'}, bpm: {type: 'string', default: '120'}, bars: {type: 'string', default: '5'}},
+    {name: {type: 'string'}, bpm: {type: 'string', default: '120'}, bars: {type: 'string'}, picture: {type: 'boolean', default: false}},
   );
   if (!positionals[0]) die('Name the film: npm run new -- <id> --name "Product"');
   try {
-    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars)});
+    const files = newFilm({root: ROOT, id: positionals[0], name: o.name, bpm: Number(o.bpm), bars: Number(o.bars ?? (o.picture ? 5 : 10)), picture: o.picture});
     looked('new', positionals[0]);
-    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: npm run studio, then fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}. Its pictures and fonts are placeholders: yours come from the steps in docs/taste.md.`);
+    console.log(`films/${positionals[0]}: ${files.length} files.\nNext: ${o.picture ? 'docs/picture-film.md' : 'step 1 in .agents/skills/make-launch-film/SKILL.md'}, and fill in ${rel(path.join(ROOT, 'films', positionals[0], 'brief.md'))}.`);
   } catch (e) {
     die(e.message);
   }

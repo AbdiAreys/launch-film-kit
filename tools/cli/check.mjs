@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
 import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, flashFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
+import {lookOf} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {loadPieces, pieceFindings} from './pieces.mjs';
 import {crowdFindings, pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
@@ -21,7 +22,7 @@ const {values: o, positionals} = cli(
 npm run check -- [film] [--picture]
 
 Checks, without rendering: the timing (every cut on a beat, shots tile the film, events inside their shots), a component
-for every shot, what the product does, a look that is no texture and a chain in brief.md, screens drawn in code, a real texture in every rendered shot, every asset the film asks for, the film's fonts (files, reasons, letters), the mix (length, -14 LUFS +-0.5, true peak at or under -1 dBTP), the cue
+for every shot, what the product does and a look that is no texture in brief.md, a chain and what moves at once for a film made of pictures, screens drawn in code, a real texture in every rendered shot, every asset the film asks for, the film's fonts (files, reasons, letters), the mix (length, -14 LUFS +-0.5, true peak at or under -1 dBTP), the cue
 sheet against the picture events, a credit for every photo and no face in any, and films/<film>/banned.txt against the text on screen.
 
 --picture also renders small frames around every event and flags events where nothing changes, flat or half-loaded
@@ -39,7 +40,11 @@ const add = (list) => found.push(...list);
 const {TIMING, timingProblems, filmEvents, bareCuts} = await loadTiming(film);
 const events = filmEvents(TIMING);
 add(timingProblems(TIMING).map((msg) => ({level: 'error', msg})));
-const bare = bareCuts(TIMING);
+const briefFile = path.join(dir, 'brief.md');
+const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
+/** A film about a product cuts plainly, to something that stands on the same spot, and is held to its own few rules. */
+const product = lookOf(brief) === 'product';
+const bare = product ? [] : bareCuts(TIMING);
 if (bare.length) add([{level: 'warn', msg: `${bare.length} cut${bare.length === 1 ? '' : 's'} carr${bare.length === 1 ? 'ies' : 'y'} nothing across (into ${bare.join(', ')}). Give each shot a join in timing.ts: zoom, pull, whip, or carry with what the two shots share (docs/craft-edit.md).`}]);
 
 // the film's own source, every .tsx under films/<film>
@@ -58,9 +63,7 @@ else add(missingComponents(TIMING, filmSource));
 const assets = scan()[film];
 const refs = referencedAssets(Object.values(sources));
 add(assetFindings(TIMING, assets, refs));
-const briefFile = path.join(dir, 'brief.md');
 if (!film.startsWith('zz-')) add(starterFindings(sources));
-const brief = fs.existsSync(briefFile) ? fs.readFileSync(briefFile, 'utf8') : '';
 add(codeFindings(sources, brief));
 add(captureFindings(sources, brief));
 add(shakeFindings(sources));
@@ -72,8 +75,8 @@ const blenderDir = path.join(dir, 'blender');
 add(plainRenderFindings(Object.fromEntries((fs.existsSync(blenderDir) ? fs.readdirSync(blenderDir) : []).filter((n) => n.endsWith('.py')).map((n) => [`films/${film}/blender/${n}`, fs.readFileSync(path.join(blenderDir, n), 'utf8')]))));
 add(themeFindings(brief));
 if (!film.startsWith('zz-')) add(explainFindings(brief));
-if (!film.startsWith('zz-')) add(chainFindings(brief, TIMING));
-if (!film.startsWith('zz-') && !SHIPPED.includes(film)) {
+if (!film.startsWith('zz-') && !product) add(chainFindings(brief, TIMING));
+if (!film.startsWith('zz-') && !product && !SHIPPED.includes(film)) {
   add(foundFindings(brief));
   add(movesFindings(brief, TIMING.grid.total / 30));
   add(inkFindings(inksOf(film)));

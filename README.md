@@ -90,17 +90,18 @@ There is no AI video here, nobody talking to camera and no faces. Code is on scr
 | | |
 | --- | --- |
 | [![Twelve frames of Moons: a red sun in an old painting, a pointer boxing a red moon as my app, Need a launch film on a strip with a play button, a white camellia with a red heart, a paper wheel of 1540 with the clock of the film in the middle, couples dancing on a disc of 1893, a song written as a circle, a song written as a heart, a second moon in pink, and the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4) | **[Moons](films/moons)**, about this kit itself. One shape that never leaves its place, in pictures between 110 and 750 years old, all free to use. [Watch](docs/media/moons-720p.mp4) |
-| [![Press, a film about this kit: a wedge of melon becomes a can of soda, a font shouts its own words, a letter grows into a mountain, a guitar pick is the play button](docs/media/press.webp)](docs/media/press-720p.mp4) | **[Press](films/press)**, the one a new film is measured by. Four products that do not exist, each growing out of the one before it. [Watch](docs/media/press-720p.mp4) |
+| [![Twelve frames of Slowlane: a house as large as the frame with the words 4,000,000 people use your app, phones in the lanes of a road, all of them red, one yellow lane, the product's window, and the name on yellow with traffic on both sides](docs/media/slowlane.jpg)](docs/media/slowlane-720p.mp4) | **[Slowlane](films/slowlane)**, the example of a film about a product, a tool that does not exist. Every screen in it is drawn in code. [Watch](docs/media/slowlane-720p.mp4) |
+| [![Press, a film about this kit: a wedge of melon becomes a can of soda, a font shouts its own words, a letter grows into a mountain, a guitar pick is the play button](docs/media/press.webp)](docs/media/press-720p.mp4) | **[Press](films/press)**, the example of a film made of pictures. Four products that do not exist, each growing out of the one before it. [Watch](docs/media/press-720p.mp4) |
 | [![Hourfold: a row of skies that is one day, turning until everybody is awake](docs/media/hourfold.jpg)](docs/media/hourfold-720p.mp4) | **[Hourfold](films/hourfold)**, a quiet one, for a scheduling app that does not exist: the sky at each of the 24 hours. [Watch](docs/media/hourfold-720p.mp4) |
 
-The kit made all three, music included. Each has a page that follows it second by second, and each plays on your machine as soon as you have cloned it: `npm run demo -- press`.
+The kit made all four, music included. Each has a page that follows it second by second, and each plays on your machine as soon as you have cloned it: `npm run demo -- press`.
 
-**A new film starts in the look called [kinetic](docs/kinetic.md)**: the one part of your product that acts, made many, and everything it touches moves, the way Press does. The other is [tech](docs/tech.md), for a real screen worth filming close. Old paintings come in as [flashes](docs/flashes.md): somebody reaches for the top, and for half a second that is Icarus.
+**There are two kinds of film here.** A new one is [about a product](.agents/skills/make-launch-film/SKILL.md): calm words, your real screens, and one picture of what the product does that fills the frame. Ask for the other kind, [made of pictures](docs/picture-film.md), and everything moves all the time, the way Press does. Old paintings come in as [flashes](docs/flashes.md): somebody reaches for the top, and for half a second that is Icarus.
 
 ## Work on it yourself
 
 ```sh
-npm run new -- acme --name "Acme"       # a film that already moves, with sound, to replace piece by piece
+npm run new -- acme --name "Acme"       # the folder, the brief and an empty film
 npm run capture -- look https://acme.com --film acme
 npm run photos -- art signals "railway signal diagram"
 npm run pieces -- "a list sorts itself"        # the move that does this job

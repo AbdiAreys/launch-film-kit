@@ -67,3 +67,17 @@ test('nothing long is rendered before a short proof held', () => {
   ownerTakes('f', 'yes, go on', root);
   assert.equal(proof('f', root).ok, true, 'the owner is above every review');
 });
+
+test('a product film goes on when its twelve stills are there, and no reviewer opens or shuts that way', () => {
+  const {root, w} = kit();
+  w('films/f/brief.md', '**Look:** product\n');
+  assert.equal(proof('f', root).ok, false);
+  assert.match(proof('f', root).why, /twelve stills/);
+  w('out/f/stills/sheet.jpg', 'x');
+  for (let i = 0; i < 11; i++) w(`out/f/stills/${String(i * 30).padStart(5, '0')}.jpg`, 'x');
+  assert.equal(proof('f', root).ok, false, 'eleven are not twelve');
+  w('out/f/stills/00400.jpg', 'x');
+  assert.equal(proof('f', root).ok, true);
+  w('films/f/brief.md', '**Look:** kinetic\n');
+  assert.equal(proof('f', root).ok, false, 'the other kind is graded');
+});

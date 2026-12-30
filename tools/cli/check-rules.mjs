@@ -6,9 +6,9 @@ import {apart, grey, hexes} from '../photos/colour.mjs';
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const f = (level, msg) => ({level, msg});
 
-/** Shots in timing.ts that Film.tsx has no component for. Cuts would draw the shot's name on grey in the film. */
+/** Shots in timing.ts that Film.tsx has no component for. Cuts would draw the shot's name on grey in the film. A film that draws every frame itself, without Cuts, has no such list. */
 export const missingComponents = (timing, filmSource) =>
-  Object.keys(timing.shots)
+  (/\buseCurrentFrame\(/.test(filmSource) && !/<Cuts\b/.test(filmSource) ? [] : Object.keys(timing.shots))
     .filter((id) => !new RegExp(`(^|[\\s{,])['"]?${esc(id)}['"]?\\s*:\\s*[A-Za-z_]`, 'm').test(filmSource))
     .map((id) => f('error', `Shot "${id}" is in timing.ts but Film.tsx has no component for it, so the film shows its name on grey. Add it to the shots in Film.tsx.`));
 
@@ -76,7 +76,10 @@ export const themeFindings = (briefText) => {
   return hit ? [f('error', `The look in brief.md is a material ("${hit[0]}"). A film is art or flat motion, and a texture belongs to one thing in it for a few seconds: docs/level.md, "Art or flat, never a texture".`)] : [];
 };
 
-/** What the starter film (templates/film) says and wears. A film that still shows any of it is not finished. */
+/** The look brief.md names: 'product' for the product's own screens on a quiet ground, where a new film starts. The others are films made of pictures (docs/picture-film.md). */
+export const lookOf = (briefText) => /^\*\*Look:\*\*\s*(\w+)/im.exec(String(briefText ?? ''))?.[1]?.toLowerCase() ?? '';
+
+/** What the starter films (templates/) say and wear. A film that still shows any of it is not finished. */
 export const starterFindings = (sources) => {
   const out = [];
   for (const [file, source] of Object.entries(sources ?? {})) {
@@ -108,8 +111,7 @@ export const flashFindings = ({brief = '', flashes = [], sources = {}, credits =
     if (!row || says(row[1]) < 3 || says(row[2]) < 3) out.push(f('error', `brief.md does not say what else "${word}" means. Under "## Words that mean something else too": the word, its second meaning, and the picture of it with who made it and when. A picture that only illustrates the word is a stock photo (docs/flashes.md).`));
     for (const n of [photo].flat()) if (!credits[n]) out.push(f('error', `The flash on "${word}" shows "${n}", and nothing in the film's credits.json has that name.`));
   }
-  const look = /^\*\*Look:\*\*\s*(\w+)/im.exec(brief)?.[1]?.toLowerCase();
-  if (look === 'plates') return out;
+  if (lookOf(brief) === 'plates') return out;
   const used = Object.entries(credits).filter(([n, c]) => Number(c?.year) < 1930 && !shown.has(n) && new RegExp(`['"\`]${n}['"\`]`).test(spoken)).map(([n]) => n);
   if (used.length) out.push(f('error', `${used.length === 1 ? `The old picture "${used[0]}" is` : `${used.length} old pictures (${used.slice(0, 3).join(', ')}) are`} part of the film and not a flash. This film is about a product: an old picture is there for half a second, on a word that means it, and is written into \`flashes\` in timing.ts (docs/flashes.md).`));
   return out;
@@ -131,8 +133,9 @@ const ONLY_THERE = /^(?:(?:the|a|an|its|our)\s+)?(?:[\w'-]+\s+){0,4}(?:appears?|
 export const explainFindings = (briefText) => {
   const part = explainPart(briefText);
   const rows = explainRows(briefText);
+  if (lookOf(briefText) === 'product' && rows.length < 5) return [f('error', `brief.md does not tell the film. Under "## What it does, in six lines": what goes wrong today, the name, what you do with the product, what it does by itself, what you have at the end, each with the one picture that proves it without words. It has ${rows.length} of them.`)];
   const plain = [...part.matchAll(/^\d\.\s+\*\*[^*]+\*\*[ \t]*(.*)$/gm)].filter((m) => m[1].trim().split(/\s+/).filter(Boolean).length >= 2).length;
-  if (plain < 4 || rows.length < 3) return [f('error', 'brief.md does not say what the product does. Under "## What it does, and who asks": who, what they ask for, what the product does with it that can be seen, what they have afterwards, and at least three lines of the film with what does each of them on screen (docs/explain.md).')];
+  if (lookOf(briefText) !== 'product' && (plain < 4 || rows.length < 3)) return [f('error', 'brief.md does not say what the product does. Under "## What it does, and who asks": who, what they ask for, what the product does with it that can be seen, what they have afterwards, and at least three lines of the film with what does each of them on screen (docs/explain.md).')];
   const label = rows.filter((r) => ONLY_THERE.test(r.done));
   if (label.length) return [f('error', `${label.length} of ${rows.length} lines have a picture that is only there (${label.slice(0, 3).map((r) => `"${r.line}": ${r.done}`).join('; ')}). Write what it does to something: it opens, fills, sorts, sends, turns into. What only appears is a label (docs/explain.md).`)];
   const said = rows.filter((r) => !r.done);
@@ -143,7 +146,7 @@ export const explainFindings = (briefText) => {
 /** What was looked at and found before anything was designed (docs/taste.md). The first cold films had none of it: their colours, layout and theme came out of the agent's head, and it showed. */
 export const foundFindings = (briefText) => {
   const part = /^##[^\n]*\bwhat was found\b[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im.exec(String(briefText ?? '').replace(/\r\n/g, '\n'))?.[1];
-  if (part === undefined) return [f('error', 'brief.md has no "## What was found, before anything was designed". Copy it from templates/film/brief.md and fill it in while you look (docs/taste.md).')];
+  if (part === undefined) return [f('error', 'brief.md has no "## What was found, before anything was designed". Copy it from templates/picture/brief.md and fill it in while you look (docs/taste.md).')];
   const lines = [...part.matchAll(/^\d\.\s+\*\*([^*]+?):?\*\*:?[ \t]*((?:(?!^\d\.\s).*\n?)*)/gm)];
   const empty = lines.filter((m) => m[2].trim().split(/\s+/).filter(Boolean).length < 3).map((m) => m[1].split(',')[0]);
   if (lines.length >= 5 && !empty.length) return [];
