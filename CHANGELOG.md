@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- [Rooster](films/rooster/README.md#from-never-to-five-rests) rests. Its third cut is 14 seconds long, with the same pictures and moves: every word stands once it is there, and what trembled settles.
+
 ## [0.3.0] - 2026-12-30
 
 **Three kinds of launch film for software, and one short method.** An act film lets one real thing do what the product does, a picture film finds one shape of the product in many real pictures, and a screen film stands on the product's own interface. [Chameleon](films/chameleon/README.md), [Moons](films/moons/README.md), [Press](films/press/README.md), [Slowlane](films/slowlane/README.md) and [Bygone](films/bygone/README.md) are the examples: play them, take them apart, read about them frame by frame. This version was built from 0.2.0 again: the look, the surfaces and the example films that were on `main` after it are in the history up to commit `e007a82`.

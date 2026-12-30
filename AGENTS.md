@@ -33,7 +33,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 | `films/sayso/` | A screen film without a window: calm lines set its pace, four cursors are its actors, and the product is one sentence. [Why and how](films/sayso/brief.md) |
 | `films/chameleon/` | **The example of an act film**, for an invented product: [frame by frame](films/chameleon/README.md) |
 | `films/moons/`, `films/press/` | **The examples of a film made of pictures**, both about this kit: [Moons](films/moons/README.md#frame-by-frame), one shape in about twenty old pictures and the balance of movement and rest to aim for, and [Press](films/press/README.md#frame-by-frame), four products that each grow out of the one before. Learn how they are made, never reuse their look |
-| `films/rooster/` | A second act film for the product of Chameleon, with another animal. [Its idea](films/rooster/README.md) is worth reading. It never rests, so do not take its movement |
+| `films/rooster/` | A second act film for the product of Chameleon, with another animal. [Its idea](films/rooster/README.md) is worth reading |
 | `films/dot/` | A second film about the kit, only to see how a product's screen is drawn in code. It does not explain its product, so it is no example of a film |
 | `films/hourfold/` | An older example, for an invented product: one device on plain ground |
 | `public/<film>/` | What the film loads: `photos/`, `audio/`, `fonts/`, `captures/` (the real product, to draw its screens from); `3d/` and `textures/` only with rendered 3D |

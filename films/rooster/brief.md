@@ -27,10 +27,10 @@ The product does not exist, so these are its rules.
 
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
-| コケコッコー, COCORICO, COCK-A-DOODLE-DOO | One bird throws its head up three times, and what comes out of the beak is another word each time | 0 to 3.5 |
-| SAME VOICE | The spikes of its comb rise and fall like a voice, and push the words up | 3.5 to 5 |
-| More red! Louder! Bigger! | Three birds in a call cry in their own languages, and half a second later the line is pushed out by one in English | 5 to 8 |
-| TONGUES | The last bird fills the frame and calls the name | 8 to 10 |
+| コケコッコー, COCORICO, COCK-A-DOODLE-DOO | One bird throws its head up three times, and what comes out of the beak is another word each time | 0 to 4.8 |
+| SAME VOICE | The spikes of its comb rise and fall like a voice, and push the words up | 4.8 to 6.3 |
+| More red! Louder! Bigger! | Three birds in a call cry in their own languages, and half a second later the line is pushed out by one in English | 6.9 to 10.5 |
+| TONGUES | The last bird fills the frame and calls the name | 10.5 to 14 |
 
 ## How one picture becomes the next
 
@@ -55,5 +55,6 @@ What would make somebody think another film came from this kit: a word in a cone
 
 ## Cuts
 
-- 1: "this one is also fire".
-- 2, this one: the comb under SAME VOICE belongs to the same bird, where it had been another photograph. Whoever speaks in the call gets the room. The last bird grows out of its tile until it fills the frame. They have not said anything about it yet.
+- 1: "this one is also fire". Later, of this cut, Moons and Chameleon: "these 3 concepts are very cool, and unique", and "just without the constant motion".
+- 2: the comb under SAME VOICE belongs to the same bird, where it had been another photograph. Whoever speaks in the call gets the room. The last bird grows out of its tile until it fills the frame. They have not said anything about it.
+- 3, this one: bursts and rests. 14 seconds where it had been 10, and every word stands once it is there. The jaw, the comb and the letters settle after a cry, and in the call all three speak before anything rests. The pictures, the words and the moves are the same. They have not said anything about it yet.

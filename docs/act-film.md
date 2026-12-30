@@ -2,7 +2,7 @@
 
 One real thing acts out what the product does, with its own body. A chameleon takes a word, changes its skin, and gives the word back in another language: that is live translation, and nobody had to explain it. Ten to twenty seconds, no presenter, no diagram.
 
-[Chameleon](../films/chameleon/README.md) is the example. [Look at it](media/chameleon.jpg) before you go on. [Rooster](../films/rooster/README.md) was made for the same invented product by another agent from the same half page, and nothing in one could stand in the other. Yours is as far from both. The person they were made for called the first cut of each "fire", liked the idea of both, and wanted them "just without the constant motion": Rooster never rests.
+[Chameleon](../films/chameleon/README.md) is the example. [Look at it](media/chameleon.jpg) before you go on. [Rooster](../films/rooster/README.md) was made for the same invented product by another agent from the same half page, and nothing in one could stand in the other. Yours is as far from both. The person they were made for called the first cut of each "fire", liked the idea of both, and wanted them "just without the constant motion". Rooster never rested then. [What gave it its rests](../films/rooster/README.md#from-never-to-five-rests).
 
 Take this kind when what the product does is **one verb that a body could do**: say again, split, carry, undo, guard, wait, sort. A product that is a place where people work wants a [screen film](../.agents/skills/make-launch-film/SKILL.md). An act can also be the first ten seconds of one.
 

@@ -57,14 +57,16 @@ test('act: the two examples hold what is asked of a new one, and the starter has
   assert.ok(stageFindings(read('templates', 'act', 'brief.md'), timing).length >= 2);
 });
 
-test('act: the bar lets Chameleon through, stops a still photograph, and says that Rooster never rests', () => {
+test('act: the bar lets Chameleon through, stops a still photograph, and says that the first cuts of Rooster never rested', () => {
   const chameleon = {hook: 13.2, motion: 16.6, at_once: 0.5, longest_wait: 1, still_share: 0.05, ground_changes_30s: 18, colour: 0.76, cuts_10s: 0, rests_10s: 4};
-  const rooster = {hook: 17.5, motion: 19.8, at_once: 0.56, longest_wait: 1, still_share: 0, ground_changes_30s: 15, colour: 0.78, cuts_10s: 0, rests_10s: 0};
+  const never = {hook: 17.5, motion: 19.8, at_once: 0.56, longest_wait: 1, still_share: 0, ground_changes_30s: 15, colour: 0.78, cuts_10s: 0, rests_10s: 0};
+  // The third cut. longest_wait was 2.4 when it was drawn; its last line has come 12 frames later since, and 2 is worked out from the same frames, not measured.
+  const rooster = {hook: 9.4, motion: 13.1, at_once: 0.39, longest_wait: 2, still_share: 0.01, ground_changes_30s: 10.7, colour: 0.77, cuts_10s: 0, rests_10s: 5};
   const first = {...chameleon, hook: 12, motion: 13.1, at_once: 0.44, ground_changes_30s: 9};
   const short = (m) => lively(m, 'act').filter((r) => r.verdict === 'short').map((r) => r.key);
   const known = LOOKS.act.map((r) => r.key);
-  for (const film of [chameleon, first]) assert.deepEqual(short(film), []);
-  assert.deepEqual(short(rooster), ['rests_10s'], 'its owner: "just without the constant motion"');
+  for (const film of [chameleon, first, rooster]) assert.deepEqual(short(film), []);
+  assert.deepEqual(short(never), ['rests_10s'], 'its owner: "just without the constant motion"');
   for (const k of ['hook', 'motion', 'at_once']) assert.ok(known.includes(k) && short({...chameleon, hook: 2, motion: 4, at_once: 0.1}).includes(k), k);
 });
 

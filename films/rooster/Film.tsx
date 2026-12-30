@@ -1,9 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Bird, type P2, type Pose, type Rig} from './Bird';
-import {act, cry, face, voice, where} from './acting';
+import {act, cry, face, held, voice, where} from './acting';
 import {BLACK, C, SUN, WHITE} from './theme';
-import {E} from './timing';
+import {E, G} from './timing';
 import {Swap, drawn, ink, line, shout, widthOf} from './type';
 import {assets} from '../../src/engine/assets';
 import {Shutter} from '../../src/engine/Shutter';
@@ -17,12 +17,12 @@ const tall = (t: string) => { const b = [...t].filter((c) => c !== ' ').map((c) 
 
 // ---------- one bird, three languages ----------
 export const SAYS = [
-  {at: E.crow1, hold: 24, text: 'コケコッコー', ground: C.sky, fill: C.cream, step: 2.4, top: 70, foot: 900, last: 0.75},
-  {at: E.crow2, hold: 23, text: 'COCORICO', ground: C.green, fill: C.yellow, step: 1.7, top: 40, foot: 1000, last: 1.1},
-  {at: E.crow3, hold: 30, text: 'COCK-A-DOODLE-DOO', ground: C.yellow, fill: C.red, step: 0.9, top: 26, foot: 1050, last: 1.1},
+  {at: E.crow1, hold: E.turn1 - E.crow1, text: 'コケコッコー', ground: C.sky, fill: C.cream, step: 2.4, top: 70, foot: 900, last: 0.75},
+  {at: E.crow2, hold: E.turn2 - E.crow2, text: 'COCORICO', ground: C.green, fill: C.yellow, step: 1.7, top: 40, foot: 1000, last: 1.1},
+  {at: E.crow3, hold: E.swallow - E.crow3, text: 'COCK-A-DOODLE-DOO', ground: C.yellow, fill: C.red, step: 0.9, top: 26, foot: 1050, last: 1.1},
 ];
 export const BIRD = {x: -250, y: -120, size: 1500};
-export const sunPose = (f: number): Pose => act(f, SAYS.map((s, i) => [s.at, s.hold, 0.8 + 0.2 * i]), {blinks: [31, 66]});
+export const sunPose = (f: number): Pose => act(f, SAYS.map((s, i) => [s.at, s.hold, 0.8 + 0.2 * i]), {blinks: [E.turn1 - 14, E.turn2 - 16, E.swallow - 14]});
 
 export const wordAt = (f: number, k: number, mouth: P2) => {
   const s = SAYS[k];
@@ -32,12 +32,12 @@ export const wordAt = (f: number, k: number, mouth: P2) => {
   const here = (i: number) => {
     const at = s.at - 2 + i * s.step;
     const on = ramp(f, at, at + 6, ease.out);
-    const run = swell((f - s.at) % 17, i * (12 / n) + 2, 2.4);
-    const held = i === n - 1 ? s.last * ramp(f, at + 2, s.at + s.hold, ease.sway) : 0;
-    return on * (1 + 0.5 * run * ramp(f, at + 4, at + 9) + held);
+    const run = swell(f - s.at, i * (12 / n) + 5, 2.4); // the voice runs through it once
+    const long = i === n - 1 ? s.last * ramp(f, at + 2, s.at + 20, ease.inOut) : 0;
+    return on * (1 + 0.5 * run + long);
   };
   const cone = {from: mouth, face: 1 as const, up: Math.atan((mouth[1] - s.top) / far), down: Math.atan((s.foot - mouth[1]) / far), near, far};
-  return shout(s.text, cone, here, (d) => 9 * Math.sin(d / 120 - f * 0.55) * (d / far));
+  return shout(s.text, cone, here, (d) => 9 * (1 - ramp(f, s.at + 6, s.at + 20, ease.inOut)) * Math.sin(d / 120 - f * 0.55) * (d / far));
 };
 /** The new ground opens out of the beak, and goes on opening until it is all round the bird. */
 const sweep = (c: P2, p: number, mid = -0.12) => {
@@ -62,12 +62,12 @@ export const stand = (f: number) => {
 };
 export const combGain = (f: number) => Array.from({length: 8}, (_, i) => {
   const on = ramp(f, E.same - 3 + i, E.same + 6 + i, ease.inOut);
-  return lerp(-0.1, 0.3, voice(f * 1.05, i * 1.4)) * on * (1 - 0.6 * flood(f)) + 0.05 * pluck(f, E.same + 6 + 3 * i, 4) + FULL.gain * flood(f);
+  return lerp(-0.1, 0.3, voice(E.same + 1.05 * held(f - E.same, 13), i * 1.4)) * on * (1 - 0.6 * flood(f)) + 0.05 * pluck(f, E.same + 6 + 3 * i, 4) + FULL.gain * flood(f);
 });
 export const bigPose = (f: number): Pose => {
   const p = sunPose(f); const on = ramp(f, E.swallow + 3, E.swallow + 12, ease.inOut);
-  const g = combGain(f);
-  return {...p, comb: p.comb.map((v, i) => lerp(v, g[i], on)), jaw: lerp(p.jaw, 0.45 + 0.3 * Math.sin(f * 0.62), on), nod: p.nod + on * 0.02 * Math.sin(f * 0.31), lean: p.lean + on * 0.05 * Math.sin(f * 0.3)};
+  const g = combGain(f); const t = E.same + held(f - E.same, 13);
+  return {...p, comb: p.comb.map((v, i) => lerp(v, g[i], on)), jaw: lerp(p.jaw, 0.45 + 0.3 * Math.sin(t * 0.62), on), nod: p.nod + on * 0.02 * Math.sin(t * 0.31), lean: p.lean + on * 0.05 * Math.sin(t * 0.3)};
 };
 const BASE = (x: number) => lerp(SUN.comb[0][1], SUN.comb[1][1], (x - SUN.comb[0][0]) / (SUN.comb[1][0] - SUN.comb[0][0]));
 const TIPS: P2[] = [[0.37, 0.206], [0.422, 0.128], [0.483, 0.14], [0.543, 0.145], [0.603, 0.183], [0.65, 0.219], [0.69, 0.244]];
@@ -85,7 +85,7 @@ export const sameAt = (f: number) => {
   const crest = skyline(f);
   const text = [...'SAME VOICE'];
   const [lo, hi] = tall('SAMEVOICE');
-  const wide = text.map((ch, i) => (ch === ' ' ? 0.3 : (0.62 + 0.38 * (ink('big', ch)[1] - ink('big', ch)[0])) * (1 + 0.45 * swell((f - E.same - 10) % 26, 2.4 * i, 3.2))));
+  const wide = text.map((ch, i) => (ch === ' ' ? 0.3 : (0.62 + 0.38 * (ink('big', ch)[1] - ink('big', ch)[0])) * (1 + 0.45 * swell(f - E.same - 8, 1.2 * i, 3.2))));
   const sum = wide.reduce((v, w) => v + w, 0);
   let at = 50;
   return text.map((ch, i) => {
@@ -174,7 +174,9 @@ export const seat = (f: number, i: number) => {
   const open = i === 2 ? ramp(f, E.open, E.open + 11, ease.inOut) : 0;
   return {open, wide: wide[i], left: lerp(left, 0, open), top: lerp(TY, 0, open), w: lerp(w, W, open), h: lerp(TH, H, open), x: lerp(x, LAST.x, open), y: lerp(y, LAST.y, open), size: zoomed(size, LAST.size, open)};
 };
-export const seatPose = (f: number, s: Seat, i: number) => face(act(f, [[s.at, 24], [i === 2 ? E.name : E.all + i, i === 2 ? 60 : 20, 1.1]], {seed: s.seed, size: 0.7, blinks: [s.at - 14, s.at + 40]}), s.rig);
+/** Each holds its line until the next one has the room, and the last one until it gets the whole frame. */
+const holds = (i: number) => (i === 2 ? E.open - 3 - E.lyon : 24);
+export const seatPose = (f: number, s: Seat, i: number) => face(act(f, [[s.at, holds(i)], [i === 2 ? E.name : E.all + i, i === 2 ? G.total : 20, 1.1]], {seed: s.seed, size: 0.7, blinks: [s.at - 14, s.at + 33, i === 2 ? E.tag + 36 : -9]}), s.rig);
 
 const Call: React.FC = () => {
   const f = useCurrentFrame();
@@ -201,7 +203,7 @@ const Tile: React.FC<{s: Seat; i: number; f: number}> = ({s, i, f}) => {
   const ledge = lerp(lerp(146, 250, wide), -60, open); // the bird stands behind the foot of its tile, where what it says is
   const [out0, out1] = s.rig.face === 1 ? [0, 24] : [24, 0]; // the comb and the beak do not keep to the tile
   const pose = seatPose(f, s, i);
-  const loud = cry(f, s.at, 24);
+  const loud = cry(f, s.at, holds(i));
   const fit = Math.min(176, (w - 50) / Math.max(widthOf('big', s.says), widthOf('big', s.hear)));
   return (
     <>
@@ -235,9 +237,9 @@ export const nameAt = (f: number) => {
   const far = mouth[0] - g.left - 40;
   const cone = {from: mouth, face: -1 as const, up: Math.atan((mouth[1] - 44) / far), down: Math.atan((1030 - mouth[1]) / far), near: 285, far};
   return shout('TONGUES', cone, (i) => {
-    const at = E.name + (6 - i) * 1.6; const run = swell((f - E.name - 12) % 30, (6 - i) * 2.6, 3.4);
+    const at = E.name + (6 - i) * 1.6; const run = swell(f - E.name - 6, (6 - i) * 1.6, 3);
     return ramp(f, at - 2, at + 7, ease.out) * (1 + 0.4 * run);
-  }, (d) => 7 * Math.sin(d / 130 - f * 0.4) * (d / far));
+  }, (d) => 7 * (1 - ramp(f, E.name + 8, E.name + 24, ease.inOut)) * Math.sin(d / 130 - f * 0.4) * (d / far));
 };
 const Name: React.FC<{f: number}> = ({f}) => <Svg>{nameAt(f).map((l) => <path key={l.i} d={l.d} fill={C.yellow} />)}</Svg>;
 const Tag: React.FC<{f: number}> = ({f}) => {
@@ -246,5 +248,6 @@ const Tag: React.FC<{f: number}> = ({f}) => {
 };
 
 const {Mix} = assets('rooster');
+const BLUR = [[E.crow1 - 11, E.crow1 + 10], [E.turn1, E.crow2 + 10], [E.turn2, E.crow3 + 14], [E.swallow, E.same + 14], [E.flood - 1, E.osaka + 10], [E.paulo - 6, E.paulo + 9], [E.lyon - 6, E.lyon + 9], [E.all - 3, E.name + 11]] as const;
 const Whole: React.FC = () => { const f = useCurrentFrame(); return f < E.shrink ? <Crow /> : <Call />; };
-export const Film: React.FC = () => <><Shutter samples={10} when={[[0, 13], [34, 48], [68, 86], [103, 126], [143, 170], [177, 192], [200, 215], [E.open, E.open + 22]]}><Whole /></Shutter><Mix /></>;
+export const Film: React.FC = () => <><Shutter samples={10} when={BLUR}><Whole /></Shutter><Mix /></>;
