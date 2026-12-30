@@ -30,11 +30,11 @@ These eight hold in every screen film. Each has its step below.
 3. **The customer's world is real:** photographs, names, places, prices.
 4. **The product is drawn in code,** as if it had to ship: whole once, then one control, near. Or only [the least that sells the feeling](../../../docs/ui.md#1-read-the-real-one).
 5. **One stage.** Things become the next thing. At most three hard cuts in the film.
-6. **Calm words** [set the pace](../set-film-type/SKILL.md#when-the-words-set-the-pace). A sans or text serif at medium weight, two to six words, standing still.
+6. **Calm words** [set the pace](../set-film-type/SKILL.md#when-the-words-set-the-pace). Host Grotesk at medium weight, two to six words, standing still.
 7. **Pause anywhere, and it is a whole picture.**
 8. **Three rounds** on the first whole cut, each with a list of faults.
 
-**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes. Nobody may lay your film beside an example and see the same hand. Strike what they used: phones on a road, code lines becoming photographs, a wall of tiles that parts for the name, as the starter's does, name tags on cursors, a black ground with furniture and one bright accent.
+**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, what is in the photographs, how things travel, the order inside a part, the jokes. Nobody may lay your film beside an example and see the same hand. Strike what they used: phones on a road, code lines becoming photographs, a wall of tiles that parts for the name, as the starter's does, name tags on cursors, a black ground with furniture and one bright accent.
 
 Break one of the eight for a better idea, and say why in `brief.md`.
 
@@ -75,7 +75,7 @@ It is right when a frame without words says what happens, and when the next prod
 
 No screenshot, no recording: they cannot move. Draw the whole window in code, from the real one if there is one ([how](../../../docs/ui.md)): navigation, title, who did it and when, the numbers, the one control that matters. Three sizes of type, one spacing unit, hairlines, corners that agree, nothing under 20 pixels. The control is a part of its own, so that it can stand alone.
 
-One ground with a tint of the photographs in it, or pure black. One ink. **One accent, and it means one thing:** ours, new, on. One typeface, chosen with the film's own words: `npm run fonts -- suggest`, `sheet`, `use` ([set-film-type](../set-film-type/SKILL.md)). No logo? The mark is a shape that something in the story turns into.
+One ground with a tint of the photographs in it, or pure black. One ink. **One accent, and it means one thing:** ours, new, on. One typeface: Host Grotesk or the brand's own, [never a serif](../set-film-type/SKILL.md). No logo? The mark is a shape that something in the story turns into.
 
 ## 5. Twelve stills, before anything moves
 
@@ -90,7 +90,7 @@ First cuts are stiff because each scene is swapped for the next. So write the ta
 Then build one component that draws the whole film. Each thing is on it from the frame it appears until it has become something else. Put plain blocks there first, right in size and colour, and run all of it: `npm run demo -- <film>`. Can the eye follow one thing through each change? Only then put the real parts on.
 
 - 30 frames a second, 120 beats a minute, 15 frames a beat. Every number is in `timing.ts`, named after what somebody sees.
-- `flow` and `flowBox` ([flow.ts](../../../src/engine/flow.ts)) move everything. The frame of a key is where the move is fastest: put it on a beat. The next move begins before the last has settled. Neighbours follow the touched one, 1 to 3 frames apart.
+- `flow` and `flowBox` ([flow.ts](../../../src/engine/flow.ts)) move everything. The frame of a key is where the move is fastest: put it on a beat. The next move begins before the last has settled. [What belongs together moves together](../../../docs/parts.md#smooth), as one sheet.
 - **Burst, then rest.** A change takes 6 to 14 frames. Then nothing new for 12, or for 20 to 40 where there is something to read. Four or five rests in ten seconds.
 - **In a rest the product goes on:** a graph runs, a number counts, a thumb tries again. Never a drift, wobble, pulse or slow zoom.
 - **A hand causes it,** and [the hand is somebody](../../../docs/parts.md#hands-that-are-somebody). It presses, and the next thing happens. Crowds change in a wave from there, each one in a single frame, all in 12 to 24.
@@ -110,7 +110,7 @@ A first whole cut is a draft, however good the idea is. For each round:
 3. Write **at most four faults** in `brief.md` under the cut: the frames, what is wrong, what will be there instead. Mend only those. Keep every cut.
 4. `npm run bar -- <film>` says whether it is nervous, dead, stiff, plain or empty. `npm run check -- <film>` finds what is broken.
 
-Tell the film back without its words. What you cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Until then it is a cut, and you call it one. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
+Tell the film back without its words. What you cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Until then it is a cut, and you call it one. Send `npm run demo -- <film> --60`. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
 
 ## Always
 

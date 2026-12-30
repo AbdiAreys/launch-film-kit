@@ -43,16 +43,16 @@ The product does not exist, so these are its rules, and every number in the film
 
 | At | What is there | What of it stays | What it becomes |
 | --- | --- | --- | --- |
-| `file` | A wall of things that people in Oslo have bought | Every photograph, pressed flat in its own column | A line of an old file. The orange telephone in the middle is line 214 |
-| `wall` | One line, deleted down to its last letter | What is left of the white bar | The orange telephone, and round it the whole wall again |
-| `back` | The dark wall, with the sentence between its halves | The telephone, which gets wider in the middle | Line 214, white, with the other things as grey lines above and below |
+| `file` | A wall of things that people in Oslo have bought | The orange telephone in the middle | Line 214 of an old file. The shop is lifted off it as one sheet, and the file was under it all the time |
+| `wall` | One line, deleted down to its last letter | What is left of the white bar | The orange telephone. Round it a window opens, with the shop in it, until it is as large as the frame |
+| `back` | The dark wall, with the sentence between its halves | The telephone, which gets wider in the middle | Line 214, white. The two halves of the wall go all the way up and down, and the file is behind them |
 | `mark` | The white line and, under it, the orange one with its reason | Both bars | The two halves of a B: lines of code above, their reasons below |
 | `window` | The mark with its name | The mark, which shrinks as one thing | The small mark in the corner of the product's window |
 | `ask` | The whole window, with one line chosen in it | The chosen line, which grows back to its size | The ground: the file opens over the rest of the window, and "Why?" stands at the end of the line |
 | `dive1` | The line and the question that was chosen | The white line | The marked line in the review of 2024. The question becomes the label that shows the year |
 | `answer` | The bank's letter, so near that it is the ground | Its second marked sentence, and in it the words "two seconds" | The answer. The letter shrinks behind it into the second of five cards |
 | `again` | The white line and the answer, over the five cards | The white line, which grows back over the orange one | The line as it was at the start, with a hand at the delete key |
-| `lit` | The line, the warning under it and the note with "Keep it" | All three, each whole, one after another | An alarm clock, the orange telephone and a pink one, in a shop full of light |
+| `lit` | The line, the warning, the note with "Keep it", and the upper edge of a dark shop | The shop, which was waiting there | It is lit, and comes up over everything as one sheet |
 | `all` | The shop, with everything paid | The things, each on its place | A wall of reasons. Each comes down from behind its thing |
 | `end` | Nothing but orange, with five reasons left on it | The orange and the five reasons | The lower half of the mark. The shop behind it is the upper half |
 
@@ -66,7 +66,7 @@ The shop's code is as old as its things and as useful. That is why a thing can b
 
 **The picture everything is made of:** a line of code is a bar, square where it begins and round where it ends. Its reason is a second bar behind it. The two together are the mark, and a bar that opens is one of the things in the shop.
 
-The ground is black, #000000. The line is paper white, #F4F3F0. The one accent is #FF6A2B, taken from the orange telephone, which is the order that everything is about. It means "there is a reason here", and nothing else is drawn in it. Schibsted Grotesk for what a person says, Geist Mono for what the machine says.
+The ground is black, #000000. The line is paper white, #F4F3F0. The one accent is #FF6A2B, taken from the orange telephone, which is the order that everything is about. It means "there is a reason here", and nothing else is drawn in it. Host Grotesk for what a person says, Geist Mono for what the machine says.
 
 What would make somebody think that another film came from this kit: photographs pressed flat into lines, two bars that are a letter, or orange on black. None of them belongs in the next one.
 
@@ -80,4 +80,6 @@ What would make somebody think that another film came from this kit: photographs
 - 8: after "Keep it" the three bars change one after another, each of them whole.
 - 9: the words of the answer have left before the white line goes over them.
 
-The owner has not said anything about cuts 6 to 9 yet.
+- 10: "I like slowlane, the other two are too jagged". The owner named no film, so this one is taken to be meant. The shop is one sheet now. It is lifted off the file, a window opens round the telephone and is the shop again, the wall parts all the way, and at the end the whole shop comes up from below. The five reasons of the last picture no longer fly to their list word by word: the words of the wall go, and the list is there line after line. Before, 32 things flew to 32 lines, each on its own. Host Grotesk instead of Schibsted Grotesk.
+
+The owner has not said anything about cuts 6 to 9 by number.

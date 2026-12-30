@@ -34,13 +34,16 @@ const sketchSets = foundSketches.keys().map((k) => {
  * lands on an even frame. Freeze hands the half-frame time to the whole film (springs and ramps take it as it is,
  * stepped things read grid(f)); RateContext switches the Blender shots to their 4K60 renders. The layout stays
  * 1920 x 1080: render at scale 2 for 3840 x 2160. */
+/** Words that stand exactly level are drawn on whole pixels: when they move slowly, or settle, they go a pixel, wait and go again. The whole film leans by a
+ * 25th of a degree, which nobody sees (a pixel over the width of the frame), and every letter goes where it belongs. */
+const LEAN: React.CSSProperties = {position: 'absolute', width: 1920, height: 1080, rotate: '0.04deg', scale: '1.002', textRendering: 'geometricPrecision'};
 const at60 = (Film: React.FC): React.FC => {
   const Film60: React.FC = () => {
     const f = useCurrentFrame();
     return (
       <RateContext.Provider value={2}>
         <Freeze frame={f / 2}>
-          <Film />
+          <div style={LEAN}><Film /></div>
         </Freeze>
       </RateContext.Provider>
     );
@@ -71,7 +74,7 @@ const withWords = (Film: React.FC): React.FC<FilmProps> => {
   const Worded: React.FC<FilmProps> = ({wordless, words}) => (
     <>
       {wordless && <style>{WORDLESS}</style>}
-      <Film />
+      <div style={LEAN}><Film /></div>
       {words && <Words />}
     </>
   );

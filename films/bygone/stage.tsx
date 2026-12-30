@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {ease, lerp, press, ramp} from '../../src/engine/motion';
-import {AGAIN, AnswerWords, HAND, KEEP, LineOne, NOTE, PartOne, PartTwo, PhoneAgain, TAIL, WARN, isPhone, mid, phoneBox, round, spotOf} from './cells';
+import {AGAIN, AnswerWords, HAND, KEEP, LineOne, NOTE, File, FileAgain, PartOne, PartTwo, PhoneAgain, TAIL, WARN, isPhone, mid, phoneBox, round} from './cells';
 import {Letter, Review, Ticket, byNo, type Doc} from './docs';
 import {flow, flowBox, go, type Box} from '../../src/engine/flow';
 import {ADV, C, Cursor, Face, H, Letters, MARK, Photo, Say, Spell, THINGS, W, abs, code, lettersIn, say, useWide, type Wide} from './kit';
@@ -27,7 +27,7 @@ const LOW: Box = {x: M.x, y: M.y + half + M.h * MARK.gap, w: M.h * MARK.w, h: ha
 /** The small mark at the top left of the window. */
 const TINY = {x: 94, y: 93, h: 38};
 /** When it goes to the window the mark goes as one thing, not as two. */
-const small = (f: number) => go(f, E.window - 2, 0.46);
+const small = (f: number) => go(f, E.window - 2, 0.382);
 const asMark = (f: number, b: Box): Box => {
   const p = small(f);
   const k = lerp(1, TINY.h / M.h, p);
@@ -35,14 +35,14 @@ const asMark = (f: number, b: Box): Box => {
 };
 /** Until this frame the white one is the telephone, which has just become a line. */
 const BAR = E.mark - 9;
-const white = (f: number): Box => (f < 140 ? LineOne(f) : f < BAR ? phoneBox(f) : asMark(f, flowBox(f, [[0, L], [E.mark, UP]], 0.5)));
-const orange = (f: number): Box => asMark(f, flowBox(f, [[0, L], [E.reason, {...L, y: L.y + L.h + 14}], [E.mark + 1, LOW]], 0.5));
+const white = (f: number): Box => (f < 140 ? LineOne(f) : f < BAR ? phoneBox(f) : asMark(f, flowBox(f, [[0, L], [E.mark, UP]], 0.396)));
+const orange = (f: number): Box => asMark(f, flowBox(f, [[0, L], [E.reason, {...L, y: L.y + L.h + 14}], [E.mark + 1, LOW]], 0.396));
 /** From this frame the file lies over the rest of the window, and opens over it. */
 const OPEN = E.ask - 6;
 
 /** What stands in a half of the mark: lines above, their reasons below. Before that it is only our line. A row is there when all of it has room in the shape. */
 const Half: React.FC<{f: number; b: Box; k: 0 | 1; m: Wide}> = ({f, b, k, m}) => {
-  const p = go(f, E.mark, 0.46);
+  const p = go(f, E.mark, 0.382);
   const z = f < E.window - 14 ? 1 : lerp(1, TINY.h / M.h, small(f));
   const [w, h] = [b.w / z, b.h / z];
   const room = (y: number) => (Math.abs(y) > h / 2 - 12 ? 0 : w - h / 2 + Math.sqrt(Math.max(0, (h / 2) ** 2 - y ** 2)));
@@ -67,8 +67,8 @@ const Bars: Measured = ({f, m}) => {
   const a = white(f);
   if (f < 140) {
     if (a.w < 1 || isPhone(f)) return null;
-    const size = flow(f, [[0, 32], [E.near, L.size]], 0.5);
-    const pad = flow(f, [[0, 94.4], [E.near, L.pad]], 0.5);
+    const size = flow(f, [[0, 32], [E.near, L.size]], 0.396);
+    const pad = flow(f, [[0, 94.4], [E.near, L.pad]], 0.396);
     const deleting = f > E.del - 3;
     const n = deleting ? lettersIn(a.w - TAIL, size, pad) : f < E.pick + 12 ? lettersIn(a.w, size, pad) : 17;
     if (!n) return null;
@@ -86,34 +86,35 @@ const Num: Part = ({f}) => {
   if (f < E.pick - 4 || (f > E.mark + 14 && f < E.again - 8) || f > E.lit + 16) return null;
   const x = f < 300 ? flow(f, [[0, 0], [E.del + 9, -320], [E.line1, 0], [E.mark, -320]]) : flow(f, [[0, -320], [E.again + 2, 0], [E.lit, -320]]);
   if (x < -136) return null;
-  const s = f < 100 ? flow(f, [[0, 25.6 / 66], [E.near, 1]], 0.5) : 1;
+  const s = f < 100 ? flow(f, [[0, 25.6 / 66], [E.near, 1]], 0.396) : 1;
   const c = ramp(f, E.pick - 4, E.pick + 2);
   return <div style={{...abs(x, L.y, L.x - 44, L.h), ...code(66, `rgb(${lerp(106, 244, c)},${lerp(103, 243, c)},${lerp(98, 240, c)})`), ...mid, justifyContent: 'flex-end'}}><span style={{transform: `scale(${s})`, transformOrigin: '100% 50%'}}>214</span></div>;
 };
 
 // ------------------------------------------------------------------------ round the line: the file's own frame, the keyboard, and what people say
 const Tabs: Part = ({f}) => {
-  if (f > 90) return null;
-  const y = flow(f, [[0, -96], [E.file + 2, 0], [E.near + 1, -110]]);
-  const x = flow(f, [[0, 1990], [E.file - 1, 1290], [E.near + 1, 2080]]);
+  if (f > 90) return <File f={f} />;
+  const y = flow(f, [[0, 0], [E.near + 1, -110]]);
+  const x = flow(f, [[0, 1290], [E.near + 1, 2080]]);
   return (
     <>
       <div style={{...abs(x, 0, 700, H), background: '#0B0B0C', boxShadow: `-2px 0 0 ${C.hair}`}} />
-      <div style={{...abs(0, y, W, 70), background: '#131314', boxShadow: `0 2px 0 ${C.hair}`, zIndex: 5}}>
+      <File f={f} />
+      <div style={{...abs(0, y, W, 70), background: '#131314', boxShadow: `0 2px 0 ${C.hair}`}}>
         {y > -18 && <><div style={{...abs(298, 0, 460, 70), ...code(26, C.ink, 500), ...mid}}>{NAME}</div><div style={{...abs(1330, 0, 460, 70), ...code(26, C.soft), ...mid}}>payments/banks.ts</div></>}
       </div>
     </>
   );
 };
 const Keys: Part = ({f}) => {
-  const y = f < 200 ? flow(f, [[0, 1130], [E.near + 5, 736], [E.del + 9, 1130]], 0.52) : flow(f, [[0, 1130], [E.again + 3, 736], [E.keep - 1, 1130]], 0.52);
+  const y = f < 200 ? flow(f, [[0, 1130], [E.near + 5, 736], [E.del + 9, 1130]], 0.403) : flow(f, [[0, 1130], [E.again + 3, 736], [E.keep - 1, 1130]], 0.403);
   return y > 1085 ? null : <Keyboard y={y} down={Math.max(press(f, E.del, 4), press(f, E.del2, 4))} />;
 };
 /** It is said word by word. The first time it goes the way the line goes: the end of the line takes its words with it. */
 const Useless: Part = ({f}) => {
   const second = f > 300;
   const at = second ? E.again + 12 : E.say - 3;
-  if (f < at || f > (second ? E.del2 + 18 : E.del + 16)) return null;
+  if (f < at || f > (second ? E.del2 : E.del + 16)) return null;
   const w = second ? W : white(f).w;
   return <div style={{...abs(L.x + 4, L.y + L.h + 54), ...say(96, C.ink, 500)}}>{['Looks', ' useless.'].map((t, i) => <span key={t} style={{visibility: f >= at + i * 3 && w > [420, 640][i] ? 'visible' : 'hidden'}}>{t}</span>)}</div>;
 };
@@ -128,9 +129,9 @@ const Nobody: Part = ({f}) => (f < E.nobody - 1 || f >= E.line1 ? null : (
 const Name: Part = ({f}) => {
   if (f < E.name - 4 || f > E.ask + 22) return null;
   // up to the top edge first, and then along it. It is on its place before the window comes up under it
-  const k = go(f, E.window - 6, 0.55);
+  const k = go(f, E.window - 6, 0.414);
   const s = lerp(1, 30 / 244, k);
-  return <div style={{...abs(lerp(930, 138, go(f, E.window + 1, 0.55)), lerp(350, 94, k)), ...say(244, C.ink, 600), letterSpacing: `${lerp(-0.05, -0.02, k)}em`, transform: `scale(${s})`, transformOrigin: '0 0'}}><Spell f={f} at={E.name - 4}>Bygone</Spell></div>;
+  return <div style={{...abs(lerp(930, 138, go(f, E.window + 1, 0.414)), lerp(350, 94, k)), ...say(244, C.ink, 600), letterSpacing: `${lerp(-0.05, -0.02, k)}em`, transform: `scale(${s})`, transformOrigin: '0 0'}}><Spell f={f} at={E.name - 4}>Bygone</Spell></div>;
 };
 const Knows: Part = ({f}) => (f < E.knows - 2 || f > E.window ? null : <div style={{...abs(944, 652), ...say(62, C.ink, 500)}}><Say f={f} at={E.knows - 1} out={E.window - 14}>Knows why every line is there.</Say></div>);
 
@@ -160,10 +161,10 @@ const Rows: React.FC<{f: number; top?: number}> = ({f, top = 0}) => (
 const Window: Part = ({f}) => {
   if (f < E.window - 7 || f > E.ask + 22) return null;
   // whole from the first frame: it waits behind the orange half of the mark, small, and gets large when the mark gets small
-  const q = go(f, E.window + 3, 0.36);
+  const q = go(f, E.window + 3, 0.347);
   const s = lerp(0.36, 1, q);
   const [ox, oy] = [lerp(176, WIN.x, q), lerp(585, WIN.y, q)];
-  const shop = flow(f, [[0, 1990], [E.window + 3, 1010]], 0.4);
+  const shop = flow(f, [[0, 1990], [E.window + 3, 1010]], 0.361);
   return (
     <>
       {shop < 1930 && <div style={{...abs(shop, 170), filter: 'brightness(.86)'}}><Shop w={1100} h={1100} down={0} /></div>}
@@ -179,7 +180,7 @@ const Window: Part = ({f}) => {
 /** The file is a sheet of its own in the window. When its line grows the sheet opens over everything beside it, until it is the ground. */
 const Sheet: Part = ({f}) => {
   if (f < OPEN || f > E.dive1 + 16) return null;
-  const b = flowBox(f, [[0, {x: WIN.x + 278, y: WIN.y + 87, w: 812, h: 711}], [E.ask + 1, {x: -80, y: -80, w: 2080, h: 1240}]], 0.42);
+  const b = flowBox(f, [[0, {x: WIN.x + 278, y: WIN.y + 87, w: 812, h: 711}], [E.ask + 1, {x: -80, y: -80, w: 2080, h: 1240}]], 0.368);
   const d = 1 - ramp(f, E.ask, E.ask + 12);
   return (
     <>
@@ -193,23 +194,23 @@ const Sheet: Part = ({f}) => {
 const STOP = {s: 1.32, x: 960 - 380 * 1.32, y: 404 - 260 * 1.32}; // where the first paper lies when we have stopped at it
 const chosen = (f: number): Box => flowBox(f, [[0, {x: 490, y: rowIn(214) - 23.5, w: 0, h: 47}], [E.point, {x: 490, y: rowIn(214) - 23.5, w: 534, h: 47}], [E.ask + 1, {x: 242, y: L.y, w: 1234, h: L.h}], [E.dive1 + 1, {x: STOP.x, y: STOP.y + 212 * STOP.s, w: 760 * STOP.s, h: 41 * STOP.s}]]);
 /** In to the letter, and at last so near that it is the ground. */
-export const eyeAt = (f: number) => flow(f, [[0, 1.96], [E.dive3, AT.letter.dep], [E.read - 5, AT.letter.dep + 1.4766, 0.4]], 0.42);
+export const eyeAt = (f: number) => flow(f, [[0, 1.96], [E.dive3, AT.letter.dep], [E.read - 5, AT.letter.dep + 1.4766, 0.4]], 0.368);
 /** How quickly the hand pulls the year. The documents and the year go exactly with it. */
 const PULL = 0.27;
 /** To the side: along to 2021 while the year is pulled, and on to the letter, so that what we leave goes out on the other side. */
-export const swing = (f: number) => flow(f, [[0, AT.review.lat], [E.dive2, AT.ticket.lat, PULL], [E.dive3 - 1, AT.letter.lat]], 0.42);
+export const swing = (f: number) => flow(f, [[0, AT.review.lat], [E.dive2, AT.ticket.lat, PULL], [E.dive3 - 1, AT.letter.lat]], 0.368);
 /** The papers come in from outside while the question is still open, so that they stand behind the line when it closes. */
 export const wideAt = (f: number) => 1 + 6 * (1 - go(f, E.choose - 6, 0.34));
 const [Y1, Y2, Y3] = [2024.45, 2021.2, 2019.86];
-const yearAt = (f: number) => flow(f, [[0, 2026.9], [E.dive1 + 3, Y1], [E.dive2, Y2, PULL], [E.dive3, Y3]], 0.44);
+const yearAt = (f: number) => flow(f, [[0, 2026.9], [E.dive1 + 3, Y1], [E.dive2, Y2, PULL], [E.dive3, Y3]], 0.375);
 const HITS = [2026.1, Y1, 2022.66, Y2, Y3];
 const ASK = ['Why is it here?', 'Who wrote it?', 'What breaks without it?'];
 const MENU: Box = {x: 1000, y: 504, w: 852, h: 462, r: 48};
 const Past: Part = ({f}) => {
   if (f < E.press + 6 || f >= E.answer - 8) return null;
-  return <Well eye={eyeAt(f)} cx={swing(f)} wide={wideAt(f)} lit={lerp(0.5, 1, go(f, E.dive1 + 2, 0.4))} stops={f < E.dive2 - 10 ? [] : [
+  return <Well eye={eyeAt(f)} cx={swing(f)} wide={wideAt(f)} lit={lerp(0.5, 1, go(f, E.dive1 + 2, 0.361))} stops={f < E.dive2 - 10 ? [] : [
     {...AT.ticket, w: 620, h: 640, s: 1.04, node: <Ticket d={{...(byNo('2093') as D<'ticket'>), state: f < E.dive2 + 26 ? 'Open' : 'Fixed'}} />},
-    {...AT.letter, w: 820, h: 1060, s: 0.96, top: 185, dy: flow(f, [[0, 16], [E.read - 5, 36 - 404, 0.4]]), node: <Letter mark={go(f, E.mark1, 0.42) + go(f, E.read2, 0.42)} />},
+    {...AT.letter, w: 820, h: 1060, s: 0.96, top: 185, dy: flow(f, [[0, 16], [E.read - 5, 36 - 404, 0.361]]), node: <Letter mark={go(f, E.mark1, 0.368) + go(f, E.read2, 0.368)} />},
   ]} />;
 };
 /** The question that is chosen, as a row of the menu. */
@@ -217,10 +218,10 @@ const ROW1: Box = {x: MENU.x + 24, y: MENU.y + 24, w: 804, h: 128, r: 32};
 const Menu: Part = ({f}) => {
   if (f < E.press - 4 || f >= HOT) return null;
   // it comes out from behind the button with its three questions in it, as large as there is room for. When one is chosen it draws together to that one
-  const list = flowBox(f, [[0, {x: 1484, y: L.y + 8, w: 330, h: 174, r: 80}], [E.press + 2, MENU], [E.choose + 4, ROW1]], 0.48);
+  const list = flowBox(f, [[0, {x: 1484, y: L.y + 8, w: 330, h: 174, r: 80}], [E.press + 2, MENU], [E.choose + 4, ROW1]], 0.389);
   const k = f < E.press + 14 ? Math.min(list.w / MENU.w, list.h / MENU.h) : 1;
   const [dx, dy] = f < E.press + 14 ? [(list.w - MENU.w * k) / 2, (list.h - MENU.h * k) / 2] : [MENU.x - list.x, MENU.y - list.y];
-  const hot = go(f, E.choose - 6, 0.55);
+  const hot = go(f, E.choose - 6, 0.414);
   const c = ramp(f, E.choose + 2, HOT);
   return (
     <div style={{...on(list), borderRadius: list.r, background: `rgb(${lerp(28, 56, c)},${lerp(28, 56, c)},${lerp(30, 61, c)})`, boxShadow: `inset 0 0 0 2px rgba(58,58,62,${1 - c})`, overflow: 'hidden'}}>
@@ -242,10 +243,10 @@ const Picked: Part = ({f}) => {
   if (x > 2600) return null;
   b = {x: x + (b.x - 960) * s, y: 404 + (b.y - 404) * s, w: b.w * s, h: b.h * s};
   // its one control stands behind the end of the line, whole, and comes out from there; at the end it goes back
-  const out = flow(f, [[0, 0], [E.point + 3, 1, 0.6], [E.dive1 - 1, 0]]);
+  const out = flow(f, [[0, 0], [E.point + 3, 1, 0.431], [E.dive1 - 1, 0]]);
   const pw = flow(f, [[0, 108], [E.ask + 2, 376]]);
   const pill: Box = {x: b.x + b.w - b.h / 2 - pw * (1 - out), y: b.y, w: b.h / 2 + pw, h: b.h};
-  const paper = go(f, E.dive1 + 4, 0.46);
+  const paper = go(f, E.dive1 + 4, 0.382);
   const size = flow(f, [[0, 22], [E.ask + 1, L.size], [E.dive1 + 1, 23 * STOP.s]]) * s;
   const pad = flow(f, [[0, 40.4], [E.ask + 1, L.pad], [E.dive1 + 1, 34 * STOP.s + 27]]) * s;
   // the first paper stands behind the line, whole and small, and gets as large as it is where the line lies on it
@@ -280,11 +281,11 @@ const Num2: Part = ({f}) => {
   const y = flow(f, [[0, rowIn(214)], [E.ask + 1, L.y + L.h / 2]]);
   return <div style={{...abs(right - 300, y - 60, 300, 120), ...code(66, C.ink), ...mid, justifyContent: 'flex-end'}}><span style={{transform: `scale(${flow(f, [[0, 20 / 66], [E.ask + 1, 1]])})`, transformOrigin: '100% 50%'}}>214</span></div>;
 };
-function strip(f: number) { return flow(f, [[0, 340], [E.dive1 + 1, 0], [E.read - 5, 360]], 0.42); }
+function strip(f: number) { return flow(f, [[0, 340], [E.dive1 + 1, 0], [E.read - 5, 360]], 0.368); }
 const mix = (p: Box, q: Box, t: number): Box => ({x: lerp(p.x, q.x, t), y: lerp(p.y, q.y, t), w: lerp(p.w, q.w, t), h: lerp(p.h, q.h, t), r: lerp(p.r ?? 0, q.r ?? 0, t)});
 /** From this frame the chosen question lies on the strip's side: it goes there, gets small, and is the label with the year. */
 const HOT = E.dive1 - 1;
-const toYear = (f: number) => go(f, E.dive1 + 4, 0.45);
+const toYear = (f: number) => go(f, E.dive1 + 4, 0.379);
 const yearRow = (f: number): Box => mix(ROW1, {x: Math.max(30, Math.min(W - 226, pinAt(yearAt(f)) - 98)), y: H - 280 + strip(f), w: 196, h: 76, r: 38}, toYear(f));
 const Years: Measured = ({f, m}) => {
   const y = strip(f);
@@ -332,17 +333,17 @@ const [PX, PY] = [960 - 410 * Z, 540 - 560 * Z];
 const PAGE = {x: CARD.x + CARD.step, y: CARD.y + 146, k: CARD.w / 820};
 const Answer: Part = ({f}) => {
   if (f < E.answer - 8 || f > E.again + 24) return null;
-  const drop = (i: number) => flow(f, [[0, 0], [E.again - 4 + i * 1.7, 790]], 0.4);
+  const drop = (i: number) => flow(f, [[0, 0], [E.again - 4 + i * 1.7, 790]], 0.361);
   // all five lie under the page already, and stand there dimly when it gets small. Each is lit when the hand comes to its name, and rises a little
-  const rise = (i: number) => 26 * (1 - go(f, NAMED[i], 0.55));
+  const rise = (i: number) => 26 * (1 - go(f, NAMED[i], 0.414));
   const up = (i: number) => drop(i) + rise(i);
   const on = (i: number) => ramp(f, NAMED[i] - 4, NAMED[i] + 1);
-  const q = go(f, E.answer, 0.42);
+  const q = go(f, E.answer, 0.368);
   const k = lerp(Z, PAGE.k, q);
   const [lx, ly] = [lerp(PX, PAGE.x, q), lerp(PY, PAGE.y + rise(1), q) + drop(1)];
   const chat = (who: string, what: string, y: number) => <div style={abs(26, y, 312, 64)}><Face who={who} s={60} /><div style={{...abs(74, 7), ...say(40, C.ink, 400)}}>{what}</div></div>;
   const asked = f >= E.asked + 4;
-  const talk = go(f, E.asked + 2, 0.9);
+  const talk = go(f, E.asked + 2, 0.536);
   return (
     <>
       {/* the names are there when the answer has left their place */}
@@ -379,14 +380,14 @@ const Answer: Part = ({f}) => {
   );
 };
 /** The second marked line of the letter, then the answer, then the warning. */
-const answer = (f: number): Box => flowBox(f, [[0, {x: 960 - 360 * Z, y: 540 + 14 * Z, w: 1361, h: 60 * Z}], [E.answer - 1, {x: 76, y: 186, w: 1764, h: 174}], [E.again + 1, {x: 312, y: 298, w: 1270, h: 174}], [E.del2 + 5, WARN]], 0.46);
+const answer = (f: number): Box => flowBox(f, [[0, {x: 960 - 360 * Z, y: 540 + 14 * Z, w: 1361, h: 60 * Z}], [E.answer - 1, {x: 76, y: 186, w: 1764, h: 174}], [E.again + 1, {x: 312, y: 298, w: 1270, h: 174}], [E.del2 + 5, WARN]], 0.382);
 const WhiteAgain: React.FC<{f: number; under: boolean}> = ({f, under}) => {
   if (f < E.answer - 2 || f >= HAND || under !== f < E.again - 7) return null;
   const o = answer(f);
   const p = go(f, E.answer + 9);
   const b = flowBox(f, [[0, {x: 76, y: 56, w: 860, h: 120}], [E.again, L]]);
   // it begins to go, letter by letter, and it is held
-  const w = b.w - 420 * (go(f, E.del2 + 2, 0.9) - go(f, E.del2 + 9, 0.65));
+  const w = b.w - 420 * (go(f, E.del2 + 2, 0.536) - go(f, E.del2 + 9, 0.449));
   const size = flow(f, [[0, 72], [E.again, L.size]]);
   const pad = flow(f, [[0, 36], [E.again, L.pad]]);
   const deleting = f > E.del2 - 3 && f < E.del2 + 24;
@@ -403,7 +404,7 @@ const SAID: {at: number; before: string[]; after: string[]}[] = [
   {at: E.answer + 7, before: ['Bjørvik', 'Bank', 'needs'], after: ['to', 'answer.']},
 ];
 const Sentence: Measured = ({f, m}) => {
-  const p = go(f, E.answer - 1, 0.46);
+  const p = go(f, E.answer - 1, 0.382);
   const b = answer(f);
   const [size, tr] = [Math.min(lerp(41 * Z, 83, p), f > E.again - 8 ? (b.w - 72) / 19.66 : 1e3), lerp(-0.018, -0.03, p)];
   const wide = (t: string) => m(t, tr) * size;
@@ -412,7 +413,7 @@ const Sentence: Measured = ({f, m}) => {
   const pad = lerp(14 * Z, 36, p);
   const now = SAID.reduce((k, q, i) => (f >= q.at ? i : k), 0);
   // room is made before the longer words come
-  const two = pad + flow(f, [[0, long(SAID[0].before)], [SAID[1].at - 7, long(SAID[1].before)]], 0.9);
+  const two = pad + flow(f, [[0, long(SAID[0].before)], [SAID[1].at - 7, long(SAID[1].before)]], 0.536);
   const out: [string, number][] = [['two', two], ['seconds', two + wide('two') + gap]];
   let x = now ? pad : two - long(SAID[0].before);
   SAID[now].before.forEach((t) => { out.push([t, x]); x += wide(t) + gap; });
@@ -439,7 +440,7 @@ const NoteText: React.FC<{f: number; edge?: number}> = ({f, edge = 1e6}) => (
 /** Who did it last time: it comes from under the warning. */
 const Note: Part = ({f}) => {
   if (f < E.keep - 2 || f >= HAND) return null;
-  const y = lerp(answer(f).y + 14, NOTE.y, go(f, E.keep, 0.55));
+  const y = lerp(answer(f).y + 14, NOTE.y, go(f, E.keep, 0.414));
   return <div style={{...abs(NOTE.x, y, NOTE.w, NOTE.h), borderRadius: 40, background: '#1C1C1E', overflow: 'hidden'}}><NoteText f={f} /></div>;
 };
 
@@ -453,35 +454,21 @@ const DOWN = B.y + HALF + B.h * MARK.gap;
 const LAST = LAST_FIVE.map((q) => q.join(' '));
 const SHOWN = ['g05', 'g01'];
 const PITCH = 88;
-/** While the ground closes the other words go, and these five go from their places on the wall into the list: each block first to the height of its line, in its own
- *  column; there it opens out into one line and is drawn to the left. So nothing crosses anything, and no word is over another one. */
-const FiveLines: React.FC<{f: number; m: Wide; w: number; h: number; row: number}> = ({f, m, w, h, row}) => {
-  const [toRow, open, flat, left, grow] = [go(f, E.end - 2.4, 0.9), go(f, E.end - 0.3, 1.5), go(f, E.end + 2, 1.5), go(f, E.end + 0.8, 0.7), go(f, E.end + 0.4, 1)];
-  const u = w / W;
+/** When the words of the wall have gone, the list is there, line after line, each of them whole and on its place. It gets small with its ground, as one thing. */
+const FiveLines: React.FC<{f: number; w: number; h: number; row: number}> = ({f, w, h, row}) => {
   const k = w / (B.h * MARK.w);
-  const size = lerp(30 * u, 39 * k, grow);
-  return (
-    <>{LAST_FIVE.map((part, j) => {
-      const at = spotOf(LAST[j]);
-      const y = lerp((at.low - 18 * part.length) * u, h / 2 + (j - 2) * PITCH * k, toRow);
-      let along = 0;
-      return part.map((t, n) => {
-        const x = lerp(at.x * u, 38 * k, left) + along * size * open;
-        along += m(t, -0.018) + m(' ', -0.018);
-        return <div key={t} style={{...abs(x, y + ((n - (part.length - 1) / 2) * (1 - flat) - 0.5) * 1.2 * size), ...say(size, C.black, 600), letterSpacing: `${lerp(-0.02, -0.018, left)}em`, opacity: 1 - 0.66 * left * Math.min(1, Math.abs(j - row))}}>{t}</div>;
-      });
-    })}</>
-  );
+  const left = go(f, E.line - 4, 0.42);
+  return <>{LAST.map((t, j) => (f < E.close + 5 + j ? null : <div key={t} style={{...abs(38 * k, h / 2 + ((j - 2) * PITCH - 24) * k), ...say(39 * k, C.black, 600), letterSpacing: '-0.018em', opacity: 1 - 0.66 * left * Math.min(1, Math.abs(j - row))}}>{t}</div>))}</>;
 };
 /** The same photographs, cut for a wide window. */
 const WIDE: Record<string, {fy?: number; zoom?: number}> = {g05: {fy: 0.62, zoom: 1.35}};
-const End: Measured = ({f, m}) => {
+const End: Part = ({f}) => {
   if (f < E.close) return null;
   const p = go(f, E.end, 0.34);
   const at = (a: number, b: number) => lerp(a, b, p);
-  const row = flow(f, [[0, 1], [E.turn, 2]], 0.38); // which one is chosen
-  const above = go(f, E.turn, 0.5);
-  const r = go(f, E.end + 4, 0.5);
+  const row = flow(f, [[0, 1], [E.turn, 2]], 0.354); // which one is chosen
+  const above = go(f, E.turn, 0.396);
+  const r = go(f, E.end + 4, 0.396);
   const shape = `${HALF * 0.12 * r}px ${(HALF / 2) * r}px ${(HALF / 2) * r}px ${HALF * 0.12 * r}px`;
   const up = {x: at(0, B.x), y: at(0, B.y), w: at(W, B.h * MARK.top), h: at(H, HALF)};
   const low = {x: at(0, B.x), y: at(0, DOWN), w: at(W, B.h * MARK.w), h: at(H, HALF)};
@@ -499,8 +486,8 @@ const End: Measured = ({f, m}) => {
       </div>
       <div style={{...abs(low.x, low.y, low.w, low.h), borderRadius: shape, overflow: 'hidden', background: C.reason}}>
         {/* the words get small with their ground: none of them is cut */}
-        {f < E.close + 5 && <div style={{...abs(0, 0, W, H), transform: `scale(${low.w / W}, ${low.w / W})`, transformOrigin: '0 0', opacity: 1 - ramp(f, E.close, E.close + 5, ease.linear)}}><AnswerWords not={LAST} /></div>}
-        <FiveLines f={f} m={m} w={low.w} h={low.h} row={row} />
+        {f < E.close + 5 && <div style={{...abs(0, 0, W, H), transform: `scale(${low.w / W}, ${low.w / W})`, transformOrigin: '0 0', opacity: 1 - ramp(f, E.close, E.close + 5, ease.linear)}}><AnswerWords /></div>}
+        <FiveLines f={f} w={low.w} h={low.h} row={row} />
       </div>
     </>
   );
@@ -511,7 +498,7 @@ const End: Measured = ({f, m}) => {
 const held = (f: number): [number, number] => {
   const t = Math.min(f, E.dive2 + 24);
   const q = toYear(t);
-  const pin = pinAt(flow(t, [[0, 2026.9], [E.dive1 + 3, Y1], [E.dive2, Y2, PULL]], 0.44));
+  const pin = pinAt(flow(t, [[0, 2026.9], [E.dive1 + 3, Y1], [E.dive2, Y2, PULL]], 0.375));
   const b = mix(ROW1, {x: Math.max(30, Math.min(W - 226, pin - 98)), y: H - 280 + strip(t), w: 196, h: 76}, q);
   return [b.x + b.w - lerp(328, 26, Math.min(1, q * 2.2)) - 1500, b.y + lerp(76, 50, q) - 604];
 };
@@ -521,13 +508,13 @@ const PATH: [at: number, x: number, y: number, w?: number][] = [
   // from here it rides on the row it has chosen: to the strip, and with the year that it pulls
   ...([[E.dive3 - 12, pinAt(Y3) + 6, 956], [E.read - 5, 700, 1260],
   // in from the left, along the lane, and down between the fourth and the fifth to the button
-  [E.answer - 19, -90, 1260, 0.6], [E.answer - 9, -90, LANE, 0.6], ...NAMED.map((at, i): [number, number, number, number] => [at - (i ? 4 : 6), TIP[i], LANE, 0.46]),
-  [E.asked - 10, 1440, LANE, 0.6], [E.asked - 6.5, 1440, CARD.y + 494, 0.6], [E.again - 6, 1440, 1260], [E.again + 14, 1700, 1260], [E.kept - 9, KEEP.x + 60, KEEP.y + 22], [E.lit + 3, 2080, 1240]] as [number, number, number, number?][]).map(([a, x, y, w]): [number, number, number, number?] => [a, x - DX, y - DY, w]),
+  [E.answer - 19, -90, 1260, 0.42], [E.answer - 9, -90, LANE, 0.42], ...NAMED.map((at, i): [number, number, number, number] => [at - (i ? 4 : 6), TIP[i], LANE, 0.42]),
+  [E.asked - 14, 1440, LANE, 0.42], [E.asked - 12, 1440, CARD.y + 494, 0.42], [E.again - 6, 1440, 1260], [E.again + 14, 1700, 1260], [E.kept - 9, KEEP.x + 60, KEEP.y + 22], [E.lit + 3, 2080, 1240]] as [number, number, number, number?][]).map(([a, x, y, w]): [number, number, number, number?] => [a, x - DX, y - DY, w]),
 ];
 const Hand: Part = ({f}) => {
   const [hx, hy] = held(f);
-  const x = hx + flow(f, PATH.map(([a, v, , w]) => [a, v, w] as const), 0.36);
-  const y = hy + flow(f, PATH.map(([a, , v, w]) => [a, v, w] as const), 0.36, 1.5);
+  const x = hx + flow(f, PATH.map(([a, v, , w]) => [a, v, w] as const), 0.347);
+  const y = hy + flow(f, PATH.map(([a, , v, w]) => [a, v, w] as const), 0.347, 1.5);
   if (x > 1950 || y > 1110) return null;
   const down = Math.max(...[E.pick, E.press, E.choose, E.dive3 - 4, E.asked, E.kept].map((a) => press(f, a)), ramp(f, E.dive2 - 11, E.dive2 - 8) - ramp(f, E.dive2 + 16, E.dive2 + 20));
   return <Cursor x={x} y={y} s={1.15 * (1 - 0.09 * down)} />;
@@ -552,7 +539,7 @@ export const Stage: React.FC = () => {
       <Menu f={f} />
       <Years f={f} m={m} />
       <Useless f={f} />
-      <PartTwo f={f} m={m} note={(edge) => <NoteText f={f} edge={edge} />} />
+      <FileAgain f={f} />
       <Answer f={f} />
       <Keys f={f} />
       <Note f={f} />
@@ -560,7 +547,8 @@ export const Stage: React.FC = () => {
       <Picked f={f} />
       <OrangeAgain f={f} m={m} />
       <WhiteAgain f={f} under={false} />
-      <End f={f} m={m} />
+      <PartTwo f={f} />
+      <End f={f} />
       <Hand f={f} />
     </AbsoluteFill>
   );

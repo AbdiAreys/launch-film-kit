@@ -26,6 +26,7 @@ So spend your first hour there. When the six lines are ordinary, no amount of mo
 | "I would like better color design" | An accent chosen because it was loud | Every colour read out of one photograph of the film, and the accent means one thing |
 | "the motions were too stiff" | A list of scenes. Each was swapped for the next, 4 to 8 times in ten seconds, and every move started and stopped by itself | One stage, the table of changes, plain blocks first, and `flow`. After that the films cut hard once in ten seconds, or never |
 | "try to get a flow without screens like this", about a page whose lines were half wiped away | Edges that uncovered words | Words that travel whole. No page, tile or card is half anything |
+| "too jagged", about two films out of three | Thirty things that each flew their own way, moves that were too quick for 30 frames, and places rounded to whole pixels | [One sheet, a calmer hand, and 60 frames](parts.md#smooth) |
 | A sentence that lost its first words and then said the opposite | Words that left one by one | The whole sentence leaves in one go |
 | A hand on top of a title | A path from button to button | The hand goes through the gaps |
 | Two pictures swapped in one frame, which a small sheet did not show | Looking at every eighth frame | `npm run motion -- <film> --changes`, and somebody else looking |
@@ -34,7 +35,7 @@ The quotes are the owner's. The rest was found by a second pair of eyes.
 
 ## How the rounds went
 
-Slowlane took twelve cuts, Bygone nine, Twinbase eight. The first whole cut had the idea. The next one or two were built again on one stage. Then came three or four rounds that were all alike: the film was drawn, somebody who had not made it looked at every change large, wrote down two to four faults with their frames and what should be there instead, and only those were mended.
+Slowlane took thirteen cuts, Bygone ten, Twinbase nine. The first whole cut had the idea. The next one or two were built again on one stage. Then came three or four rounds that were all alike: the film was drawn, somebody who had not made it looked at every change large, wrote down two to four faults with their frames and what should be there instead, and only those were mended.
 
 Two things made that work. The list was short, so nothing good was broken on the way. And each fault said what will be there instead, because "smoother" is no instruction.
 
@@ -47,6 +48,6 @@ In ten seconds of film, measured on their last cuts (`npm run bar`):
 | | Slowlane | Bygone | Twinbase | Studied films, the middle one |
 | --- | --- | --- | --- | --- |
 | Hard cuts | 1.1 | 0 | 0 | 1.4 |
-| Rests | 4.5 | 4.6 | 5.4 | |
-| Frames in which nearly nothing moves | 32% | 28% | 32% | |
+| Rests | 4.2 | 4.6 | 4.6 | |
+| Frames in which nearly nothing moves | 29% | 28% | 26% | |
 | The name comes at | 6.5 s | 7.7 s | 8.0 s | |

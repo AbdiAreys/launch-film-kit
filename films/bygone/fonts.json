@@ -1,26 +1,26 @@
 {
   "fonts": {
     "voice": {
-      "why": "Schibsted Grotesk comes from an Oslo newspaper: it is what a person says. Geist Mono is what the machine says.",
-      "family": "Schibsted Grotesk",
+      "why": "Host Grotesk is what a person says. Geist Mono is what the machine says.",
+      "family": "Host Grotesk",
       "kind": "grotesk",
-      "id": "schibsted-grotesk",
-      "package": "@fontsource-variable/schibsted-grotesk",
+      "id": "host-grotesk",
+      "package": "@fontsource-variable/host-grotesk",
       "version": "5.3.1",
       "license": "OFL-1.1",
-      "ascent": 0.9766,
-      "descent": 0.2578,
+      "ascent": 1.015,
+      "descent": 0.315,
       "files": [
         {
-          "file": "schibsted-grotesk-latin-wght-normal.woff2",
+          "file": "host-grotesk-latin-wght-normal.woff2",
           "style": "normal",
-          "weight": "400 900",
-          "sha256": "4c8b93f431d462c696e12b9d6a033feb3394d36e66e781357c496b95d8a75e05"
+          "weight": "300 800",
+          "sha256": "ce9c9db8a488852eb7e4a52f51fd8ce0c93ef61a8d3bfa054b509ec92958dcfe"
         }
       ]
     },
     "code": {
-      "why": "Schibsted Grotesk comes from an Oslo newspaper: it is what a person says. Geist Mono is what the machine says.",
+      "why": "Host Grotesk is what a person says. Geist Mono is what the machine says.",
       "family": "Geist Mono",
       "kind": "mono",
       "id": "geist-mono",

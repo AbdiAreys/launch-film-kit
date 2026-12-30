@@ -42,26 +42,36 @@ const late = after(p.x, p.y, press.x, press.y);                          // how 
 
 One table of places for everything that lives longer than one scene: that is the whole trick, and [twelve stills](../.agents/skills/make-launch-film/SKILL.md) are drawn from it before anything moves.
 
+### Smooth
+
+Two of three films were called "too jagged", and the third was not. Measured side by side, these four made the difference:
+
+- **What belongs together moves together.** A shop with 32 things in it is one sheet that is lifted, and one thing on it goes its own way. Thirty-two things that each fly to their own place, one after the other, are torn paper on every frame in between.
+- **Quickness 0.34 for something large, 0.38 for the rest, and never above 0.42 over a long way.** At its fastest a thing goes 0.27 times that number of its way in one frame.
+- **Place what moves with `abs` from `flow.ts`, never with `left` and `top`.** Those are rounded to whole pixels, so a slow thing goes, waits, and goes again. `src/Root.tsx` turns every film by a twenty-fifth of a degree for the same reason: words that stand exactly level snap from line to line.
+- **Send 60 frames a second:** `npm run demo -- <film> --60`. The steps are half as large. The one with 30 is for you and for the tools.
+
 ## The product's screen
 
 `Say` puts a line there word by word and then leaves it alone. `Cursor` is a hand that presses. `Count` counts through true numbers. `Graph` draws a live line with its limit, `quiet` is the noise of a normal day, and `own` gives each one of a crowd a clock, so that never two change together. [Slowlane](../films/slowlane/screen.tsx) uses all of them. How the screen itself is drawn is in [the product's screen in code](ui.md).
 
 ## Hands that are somebody
 
-A cursor that goes from A to B in the same curve every time is a machine. `hands.tsx` gives each one a temper: how quick it is, how far it goes past the place and back, how round its way is, how it shifts while it waits. The arrow leans into its way, and its name tag hangs behind and swings.
+A cursor that goes from A to B in the same curve every time is a machine, and one that shakes, jumps or shoots past its place is broken. `hands.tsx` gives each one a temper: how quick it is, how round its way is, how far it leans. Every way is one soft curve, and its name tag hangs behind and comes a little later.
 
 ```ts
 import {Hand, TEMPER, hop, pose, taps, type Hold, type Way} from '../../src/engine/hands';
 
-const ways: Way[] = [[0, 2100, 620], [E.near, 940, 908, {w: 0.34}], [E.away, 700, 1220, {w: 0.8}]];   // comes slowly, stops short of the button, and is gone
-const drag: Hold = {from: E.take, to: E.name, at: (f) => cornerOf(card(f))};                         // while it holds a thing it is where the thing is
-const p = pose(f, ways, TEMPER.shy, [drag]);                                                           // eager, heavy, dreamy, shy, or numbers of your own
+const ways: Way[] = [[0, 2100, 620], [E.near, 940, 908], [E.away, 700, 1220, {w: 0.4}]];   // comes slowly, stops short of the button, and is gone
+const with_it: Hold = {from: E.take, to: E.name, at: (f) => cornerOf(card(f))};             // while it holds a thing it is where the thing is. End its way there, or it has to run
+const p = pose(f, ways, TEMPER.shy, [with_it]);                                             // eager, heavy, dreamy, shy, or numbers of your own
 ```
 
 - **Write what it wants before where it goes.** "She was first everywhere, and now she is not sure" gives you the places. Without that sentence it only wanders.
-- **Personality is in what it does:** it stops short, comes back to the same picture, runs away, pulls at what somebody else holds, jumps when it is glad. Two or three of these are a character.
-- **It waits by lying still,** with a small shift now and then. A hand that floats is a screen saver.
-- **It never lies on a word** that is being read, unless it takes that word away. Send it round, or bring the picture in from the other side.
+- **Personality is in what it does,** never in how much it moves: it stops short, comes back to the same picture, goes away without a word, is glad once. Two of these are a character.
+- **It waits by lying still.** A hand that floats is a screen saver.
+- **Few ways, and long ones.** Five places in two seconds is a fly.
+- **It never lies on a word** that is being read, and two of them never cross. Send one round, or bring the picture in from the other side.
 - **It leaves over an edge,** and is out of the frame before it comes in from another one.
 
 [Sayso](../films/sayso/Film.tsx) is made of four of them.

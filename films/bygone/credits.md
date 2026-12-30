@@ -23,7 +23,7 @@
 
 ## Fonts
 
-- Schibsted Grotesk, OFL-1.1
+- Host Grotesk, OFL-1.1
 - Geist Mono, OFL-1.1
 
 ## Sound

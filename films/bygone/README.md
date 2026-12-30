@@ -6,7 +6,7 @@ The second example of a film about a product. 28 seconds, 120 beats a minute, fo
 
 The film follows one line, `await sleep(2000)`. Somebody deletes it because it looks useless, and a shop in Oslo can sell nothing for three hours. The product finds the letter from the bank that explains it. When somebody wants to delete the line again, it is kept.
 
-The idea was there in the first cuts, and the owner of the kit said of the fourth that "the motions were too stiff". It was made again as one stage, and they called that cut "definitely more fluid". This is the ninth cut, and **they have not judged it yet.**
+The idea was there in the first cuts, and the owner of the kit said of the fourth that "the motions were too stiff". It was made again as one stage, and they called that cut "definitely more fluid". Then they called two of three films "too jagged", and the things that flew to their lines one by one became one sheet. This is the tenth cut, and **they have not judged it yet.**
 
 ## How it is built
 
@@ -18,7 +18,7 @@ Learn this from it: there is **one stage**, and nothing is swapped for the next 
 | --- | --- |
 | [timing.ts](timing.ts) | Every frame number, with what happens there. The frame of an event is the one on which its movement is fastest |
 | [stage.tsx](stage.tsx) | The whole film. `white` and `orange` are the places of the two bars, from the first line to the mark in the window. Then the window, the question, the answer, the end, and one hand for all of it |
-| [cells.tsx](cells.tsx) | The 32 things on the wall. Each is one thing for the whole film: a photograph, a line of code, and a photograph again. `assign` gives each the line nearest to it, so that nothing crosses anything |
+| [cells.tsx](cells.tsx) | The shop as one sheet: `PartOne` lifts it off the file, opens it round the telephone and parts it, and `PartTwo` brings it up again at the end. Then the file under it, and the reasons that come from behind the things |
 | [scenes.tsx](scenes.tsx) | What stands round the line: the keyboard, the plan of the wall, ten years of papers, the strip with the years, the shop |
 | [docs.tsx](docs.tsx) | The papers: tickets, chats, reviews, commits, receipts and the bank's letter |
 | [screen.tsx](screen.tsx) | The product's window in four parts |
@@ -37,12 +37,12 @@ Frames at 30 a second. A beat is 15. Learn the reason in the last column.
 | Frames | What happens, exactly | Why it works |
 | --- | --- | --- |
 | 0 to 24 | A wall of old things in three sizes runs off all four edges. Under each stands who bought it and "Paid". Now and then something is sold and the next thing takes its place | A full and colourful first frame, and it shows what the code is for before there is any code |
-| 25 to 51 | The names go first. Each photograph is pressed flat in its own column, to the height of a line. Then it slides along that line, draws back to the right, and leaves words of code behind it | Two moves, one after the other: up and down, then sideways. That is why 32 things can move at once and nothing crosses |
+| 25 to 51 | The shop is lifted off as one sheet, and an old file lies under it. One thing does not go along: the orange telephone. It gets flat on its place, draws back to the right, and leaves line 214 behind it | One move for a hundred things, and one thing that goes against it. So everybody looks at the one that matters |
 | 52 to 89 | A hand picks line 214 and a white bar grows over it, letter by letter. The line grows until it fills the width, its neighbours make room, and a keyboard comes up. "Looks useless." | The case is named, and everything else goes dim. The viewer would delete it too |
 | 90 to 104 | Delete is pressed. The line goes letter by letter from its end, and takes the sentence with it | The bar always ends where the letters end, so it is never white and empty |
-| 105 to 134 | What is left of the bar is the orange telephone. It opens, all the lines are things again, and people buy | The line was an order all the time, and nobody had to say it |
+| 105 to 134 | What is left of the bar is the orange telephone. Round it a window opens with the shop in it, and grows until it is the frame. People buy | The line was an order all the time, and nobody had to say it |
 | 135 to 174 | The light goes out from the left. "Failed" stands under every thing, and now and then one says "Trying" and has its colour back for a moment. The upper half of the wall moves up, and in the gap stands "Nobody in Oslo can pay." | The cost of the mistake is seen on the same wall that was full of colour. The sentence gets its room from the picture |
-| 175 to 194 | The things are pressed into grey lines. The telephone in the middle gets wider, and on frame 189 it is the white line again, whole | The same way back, so the eye knows it already and it can go faster |
+| 175 to 194 | The two halves of the wall go all the way up and down, and the file is behind them. The telephone stays, gets wider, and on frame 189 it is the white line again, whole | The same sheet as at the start, so the eye knows it already and it can go faster |
 | 195 to 224 | "It had a reason." comes down from behind the line, on an orange bar | The product's whole idea in one move: under a line there is a reason |
 | 225 to 264 | The two bars draw together and grow taller. More lines appear in the white one, and their reasons in the orange one. It is a B. The name comes letter by letter, and then "Knows why every line is there." | The logo is made of the story, so nobody has to be told what it means |
 | 265 to 299 | The mark shrinks to the corner of a window that comes out from behind it. The window is complete from the first frame, and the shop looks out behind it. A hand chooses line 214, and an orange "Why?" comes out from behind its end | The whole product once, with true numbers in it. Then the one control, in the one colour |
@@ -51,9 +51,9 @@ Frames at 30 a second. A beat is 15. Learn the reason in the last column.
 | 439 to 494 | The letter from the bank comes so near that it is the ground. Two of its sentences are marked in orange | The busiest place in the film is followed by its quietest. There is time to read |
 | 495 to 575 | The second sentence lifts off the letter and is the answer. "two seconds" stays, and the words round it change. The letter shrinks into one of five cards. The cards stand there dimly, and light up as the hand passes their names. "Ask her" becomes “Yes, still needed.” | The answer is seen to come out of the source, so it is believed. The five cards are there all the time and only the light moves |
 | 576 to 629 | The cards drop out of the frame. The line grows back over the answer. "Looks useless." again, and delete again. After a few letters "1,204 payments failed last time." comes down from behind it, and the letters come back. Under it: who deleted it, and "Keep it" | The first scene once more, with the product in it. The difference is what one buys |
-| 630 to 689 | A press on "Keep it". The note, the warning and the line turn into a pink telephone, the orange one and an alarm clock, one after another. The shop lights up round them, and "Paid" spreads from the button | Three changes on three moments, and each of them is whole. The hand is the cause of the light |
+| 630 to 689 | The upper edge of a dark shop has come up under the note. A press on "Keep it" lights it, and it goes on up over the note, the warning and the line until it is the frame. "Paid" spreads from the button | It waited there while somebody decided. The hand is the cause of the light |
 | 690 to 742 | From behind the orange telephone comes its reason, and then from behind every other thing, outwards. They grow together until all of the frame is orange | One line had a reason. Now all of them have one, and the film gets louder without a new idea |
-| 743 to 839 | The orange closes into the lower half of the mark. The shop behind it is the upper half. Five of the reasons stay and are a list. "Bygone", "Every line has a reason." On 795 the orange telephone slides over the toy car, and its reason is chosen under it | It ends on the case it began with. Then it holds, and the words stand for two seconds |
+| 743 to 839 | The words go, and the orange closes into the lower half of the mark. The shop behind it is the upper half. Five of the reasons are there again as a list, line after line. "Bygone", "Every line has a reason." On 795 the orange telephone slides over the toy car, and its reason is chosen under it | It ends on the case it began with. Then it holds, and the words stand for two seconds |
 
 ## In numbers
 

@@ -623,6 +623,8 @@ export const plainRenderFindings = (scripts) => {
   });
 };
 
+/** The voice a new film starts with. It is the only one that two films may share: the owner of the kit wants it in all of them. */
+export const HOUSE = 'Host Grotesk';
 /** The film's fonts. `fonts` is fonts.json's list or null, `files` {name: sha256 or null} for what is in public/<film>/fonts,
  * `voices` the voice of every other film, `common` the families every second film uses, `covered(ch)` whether any of the
  * film's fonts has a letter. */
@@ -646,7 +648,8 @@ export const fontFindings = ({film, fonts, files, sources, voices = {}, common =
     if (font.kind === 'own' && !/^(OFL|Apache|MIT|CC0)/i.test(font.license ?? '')) out.push(f('warn', `${font.family} (${name}) is a font you have a licence for. Most licences do not let you pass the file on: keep it out of a public repository.`));
     if (!font.drawn && !new RegExp(`\\.${esc(name)}\\b`).test(code)) out.push(f('warn', `${font.family} (${name}) is in fonts.json and nothing uses it. Use it, or: npm run fonts -- drop ${film} ${name}.`));
   }
-  const same = Object.keys(voices).filter((id) => id !== film && fonts.voice && voices[id] === fonts.voice.family);
+  const same = Object.keys(voices).filter((id) => id !== film && fonts.voice && fonts.voice.family !== HOUSE && voices[id] === fonts.voice.family);
+  if (fonts.voice?.kind === 'serif') out.push(f('warn', `The film speaks in a serif, ${fonts.voice.family}. That is only for a brand that has one, or a person who asked for it: npm run fonts -- use ${film} voice=host-grotesk.`));
   if (same.length) out.push(f('warn', `${same.join(' and ')} already speak${same.length > 1 ? '' : 's'} in ${fonts.voice.family}. Two films with one voice look like one brand.`));
   // a film whose letters are all shapes has no font file, and the browser draws none of its words
   const missing = Object.values(fonts).every((x) => x.drawn && !x.files.length) ? [] : [...new Set(Object.values(sources).flatMap(screenText).join(''))].filter((ch) => /[\p{L}\p{N}\p{P}\p{S}]/u.test(ch) && !covered(ch));

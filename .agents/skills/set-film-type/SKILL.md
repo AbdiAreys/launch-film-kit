@@ -17,6 +17,10 @@ As many as the idea needs. Most films need one or two, and one family used with 
 bring a font for a single moment: in `films/hourfold` six cities each get their own time in letters from that city, once,
 in the shot that says "Everyone gets their own time."
 
+## The voice is Host Grotesk
+
+A new film starts with it, at 500 for lines and 600 for a name, and it stays unless the brand has a font of its own or the person asks for another. **No serif on screen unless the person asks for one.** The owner of the kit, about a film whose lines were set in Newsreader: "I dont like times new roman in launch films, use whatever font is in slowlane". So what makes two films look different is their picture, their colours and how large the words stand, not their letters.
+
 Give each font a job and a name in `films/<film>/fonts.json`:
 
 - `voice`: what the film says out loud, and usually the name at the end.
@@ -27,6 +31,8 @@ Give each font a job and a name in `films/<film>/fonts.json`:
 If two fonts do the same job, drop one.
 
 ## Steps
+
+For a brand's own font, for a font the person asked for, and for a second one with a job of its own.
 
 1. **Start from the brand.** If the product has fonts, look at those first:
    `npm run capture -- look <address> --film <film>`, then
@@ -55,13 +61,13 @@ If two fonts do the same job, drop one.
 
 ## When the words set the pace
 
-A line that stands still while everything round it moves is what the viewer keeps time by. Give that job to a serif cut for reading, at 400 to 500, large and close: Newsreader, Source Serif, Literata and their kind.
+A line that stands still while everything round it moves is what the viewer keeps time by. Give that job to the voice, at 500 or 600, large and close.
 
 - **It is what somebody says:** "This one." "No. This one." Two to five words, with a full stop. It never explains the product.
 - **One line, one thought, then a rest.** The line comes, the hands move, and the next line comes when they are done. A short answer straight after a long line is the joke.
 - **It stands in the picture,** on its calm part and in an ink taken from it, and it goes with that picture.
-- **The interface keeps its sans.** The serif is a person and the sans is the product. Where the two meet, a name in a sentence, is the moment to build the film round.
-- Cream paper under it is what everybody does. Put it on the photograph, or on one strong colour.
+- **What a person says is large, and the interface is small.** Where the two meet, a name in a sentence, is the moment to build the film round.
+- Put it on the photograph, or on one strong colour.
 
 ## Size
 
@@ -77,7 +83,7 @@ A line that stands still while everything round it moves is what the viewer keep
 
 - **A reason for every font,** in one sentence a stranger would accept. "Clean and modern" fits everything, so it is not one.
 - **Inter, Space Grotesk, Sora, Outfit, Manrope** and the others the list marks as common need a better reason than the rest.
-- **Two films never share a voice.** `npm run check` compares them.
+- **Two films may share Host Grotesk, and no other voice.** `npm run check` compares them, and speaks up at a serif.
 - **Letters from a place need a true tie:** drawn there, drawn for something there, or modelled on signs there, and you can name the
   source. Never costume lettering, the fake brush or bamboo kind that only a visitor would draw. If there is no honest tie, use the voice.
   Check that the font has that language's letters.

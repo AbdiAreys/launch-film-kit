@@ -87,7 +87,7 @@ They were cropped, one shape in each was printed in another ink, and the wheels 
 
 The starter film's picture in `assets/photos/starter/` is [The Chariot of Aurora](https://www.metmuseum.org/art/collection/search/438026) by Giovanni Battista Tiepolo, 1769, from The Metropolitan Museum of Art, CC0.
 
-Starter fonts in `assets/fonts/starter/`: Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,
+Starter fonts in `assets/fonts/starter/`: Host Grotesk, Schibsted Grotesk, Bricolage Grotesque, Newsreader, Sofia Sans Extra Condensed,
 Gabarito and IBM Plex Mono.
 
 All are free under the SIL Open Font License 1.1. The files come from [Fontsource](https://fontsource.org), unchanged, and each

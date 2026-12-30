@@ -1,4 +1,5 @@
 import React from 'react';
+import {abs} from '../../src/engine/flow';
 import {assets} from '../../src/engine/assets';
 import {filmFonts} from '../../src/engine/fonts';
 import {useWidths} from '../../src/engine/measure';
@@ -13,7 +14,7 @@ export const SANS = F.voice;
 export const MONO = F.code;
 export const {Photo, Mix} = assets('bygone');
 
-export const abs = (left: number, top: number, width?: number, height?: number): React.CSSProperties => ({position: 'absolute', left, top, width, height});
+export {abs};
 /** What a person says. */
 export const say = (size: number, color: string = C.ink, weight = 500): React.CSSProperties => ({fontFamily: SANS, fontSize: size, color, fontWeight: weight, letterSpacing: size > 60 ? '-0.03em' : size > 34 ? '-0.018em' : '-0.006em', lineHeight: 1.2, whiteSpace: 'nowrap'});
 /** What the machine says. */

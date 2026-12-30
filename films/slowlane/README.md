@@ -41,6 +41,6 @@ Frames at 30 a second. A beat is 15. Learn the reason in the last column.
 
 ## In numbers
 
-In ten seconds it has 1.1 hard cuts, and its cut before this one had 3. The middle one of 71 studied films has 1.4. Two are left on purpose, at 120 and at 150, where the film stops and where the crowd is seen. It rests 4.5 times in ten seconds, and nearly nothing changes in 32% of its frames, against 47% to 69% in five films that software companies paid for.
+In ten seconds it has 1.1 hard cuts, and its cut before this one had 3. The middle one of 71 studied films has 1.4. Two are left on purpose, at 120 and at 150, where the film stops and where the crowd is seen. It rests 4.2 times in ten seconds, and nearly nothing changes in 29% of its frames, against 47% to 69% in five films that software companies paid for.
 
 It still holds still less than those films do, and that is where the next cut could go.

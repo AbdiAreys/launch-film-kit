@@ -12,12 +12,12 @@ export const C = {ground: '#BCD9F8', ink: '#10151C', white: '#FFFFFF'};
 const F = filmFonts('sayso', fonts);
 export const {Photo, Mix} = assets('sayso');
 
-export const abs = (left: number, top: number, width?: number, height?: number): React.CSSProperties => ({position: 'absolute', left, top, width, height});
+export {abs} from '../../src/engine/flow';
 /** What people say, and it is what the film is paced by. */
-export const TRACK = -0.028;
-export const serif = (size: number, color: string = C.ink): React.CSSProperties => ({fontFamily: F.voice, fontSize: size, color, fontWeight: 500, letterSpacing: `${TRACK}em`, lineHeight: 1, whiteSpace: 'nowrap'});
+export const TRACK = -0.045;
+export const say = (size: number, color: string = C.ink): React.CSSProperties => ({fontFamily: F.voice, fontSize: size, color, fontWeight: 600, letterSpacing: `${TRACK}em`, lineHeight: 1, whiteSpace: 'nowrap'});
 /** What stands on a tag or a button. */
-export const sans = (size: number, color: string = C.ink): React.CSSProperties => ({fontFamily: F.worker, fontSize: size, color, fontWeight: 500, letterSpacing: '-0.012em', lineHeight: 1, whiteSpace: 'nowrap'});
+export const label = (size: number, color: string = C.ink): React.CSSProperties => ({fontFamily: F.voice, fontSize: size, color, fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1, whiteSpace: 'nowrap'});
 
 export type Who = 'ines' | 'bo' | 'olu' | 'kit';
 export const PEOPLE: Record<Who, {name: string; color: string; on: string; temper: Temper; note?: string}> = {
@@ -32,13 +32,13 @@ export type Pic = (typeof PICS)[number];
 /** What stays in the middle when a picture is cut to a card. */
 export const FOCUS: Record<Pic, [number, number]> = {sea: [0.505, 0.66], town: [0.47, 0.6], dune: [0.42, 0.6], terrace: [0.42, 0.55], loungers: [0.6, 0.6], snow: [0.35, 0.45]};
 
-
 /** What is said about each picture. */
 export const LINES = ['This one.', 'No. This one.', 'Ooh, this one.', 'Or this?', 'No.', 'This!', 'This one!'];
-const SANS = [...Object.values(PEOPLE).flatMap((p) => [p.name, ...(p.note ? [p.note, p.note.split(' ')[0]] : [])]), 'Choose'];
-/** How wide words are at a size of 1, tracking included. Null until the fonts are there. */
-export const useWide = (): ((t: string) => number) | null => {
-  const SERIF = ['Nobody', ' ', 'decides.', 'Ines', 'Says', 'Sayso', ...LINES];
-  const m = useWidths([...SERIF.map((text) => ({text, font: `500 100px ${F.voice}`})), ...SANS.map((text) => ({text, font: `500 100px ${F.worker}`}))]);
-  return m && ((t) => { const i = SERIF.indexOf(t); return i >= 0 ? m[i] / 100 + t.length * TRACK : m[SERIF.length + SANS.indexOf(t)] / 100 - t.length * 0.012; });
+const SAID = ['Nobody', ' ', 'decides.', 'Ines', 'Says', 'Sayso', ...LINES];
+const ON_TAGS = [...Object.values(PEOPLE).flatMap((p) => [p.name, ...(p.note ? [p.note, p.note.split(' ')[0]] : [])]), 'Choose'];
+/** How wide words are at a size of 1, tracking included: `said` in the large letters, `tagged` in the small ones. Null until the font is there. */
+export type Wide = {said: (t: string) => number; tagged: (t: string) => number};
+export const useWide = (): Wide | null => {
+  const m = useWidths([...SAID.map((text) => ({text, font: `600 100px ${F.voice}`})), ...ON_TAGS.map((text) => ({text, font: `500 100px ${F.voice}`}))]);
+  return m && {said: (t) => m[SAID.indexOf(t)] / 100 + t.length * TRACK, tagged: (t) => m[SAID.length + ON_TAGS.indexOf(t)] / 100 - t.length * 0.02};
 };

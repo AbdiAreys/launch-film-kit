@@ -11,8 +11,7 @@
 
 ## Fonts
 
-- Newsreader, OFL-1.1
-- Instrument Sans, OFL-1.1
+- Host Grotesk, OFL-1.1
 
 ## Everything else
 

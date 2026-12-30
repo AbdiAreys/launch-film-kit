@@ -23,7 +23,7 @@ export const Count: React.FC<{f: number; at: number; steps: readonly number[]; e
 
 /** The hand. (x, y) is the point of the arrow. Let it arrive two or three frames before it presses. */
 export const Cursor: React.FC<{x: number; y: number; s?: number; ink?: string; edge?: string}> = ({x, y, s = 1, ink = '#0B0B0B', edge = '#fff'}) => (
-  <svg width={64 * s} height={84 * s} viewBox="0 0 64 84" style={{position: 'absolute', left: x - 6 * s, top: y - 5 * s, overflow: 'visible', filter: 'drop-shadow(0 5px 7px rgba(0,0,0,.22))'}}>
+  <svg width={64 * s} height={84 * s} viewBox="0 0 64 84" style={{position: 'absolute', left: 0, top: 0, translate: `${x - 6 * s}px ${y - 5 * s}px`, overflow: 'visible', filter: 'drop-shadow(0 5px 7px rgba(0,0,0,.22))'}}>
     <path d="M6 5v58l14-13 9.500 21.500 11-4.800L31 45.500h19.500z" fill={ink} stroke={edge} strokeWidth={4.500} strokeLinejoin="round" />
   </svg>
 );

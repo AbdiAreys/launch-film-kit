@@ -46,7 +46,7 @@ def sample(name, seconds, hp=0, lp=0):
     return (x / np.abs(x).max()).astype('f4')
 
 # the harmony: G minor, and B flat from the moment somebody decides
-CHORDS = [(0, 31, (58, 62, 65, 69)), (E['dune'], 27, (58, 62, 65, 67)), (E['pool'], 31, (58, 62, 65, 69)), (E['tug'], 24, (58, 62, 63, 67)), (E['let'], 27, (58, 62, 65, 67)), (E['nobody'], 24, (58, 60, 63, 67)),
+CHORDS = [(0, 31, (58, 62, 65, 69)), (E['dune'], 27, (58, 62, 65, 67)), (E['pool'], 31, (58, 62, 65, 69)), (E['rush'], 24, (58, 62, 63, 67)), (E['let'], 27, (58, 62, 65, 67)), (E['nobody'], 24, (58, 60, 63, 67)),
           (E['grab'], 26, (57, 60, 65, 67)), (E['flood'], 34, (58, 62, 65, 72)), (E['near'], 27, (58, 62, 67, 70)), (E['pick'], 29, (57, 60, 65, 72)), (E['go'], 34, (58, 62, 65, 72)), (E['close'], 27, (58, 62, 67, 70)), (E['line'], 29, (57, 60, 65, 72)), (E['last'], 34, (58, 62, 65, 74))]
 chord = lambda f: [c for c in CHORDS if c[0] <= f + 1][-1]
 END = E['last']
@@ -63,7 +63,7 @@ for f in KICKS:
 h = np.hanning(600); duck = np.convolve(np.r_[duck[300:], np.ones(300, 'f4')], h / h.sum(), 'same').astype('f4'); ducked = lambda d: (1 - d * (1 - duck))[:, None]
 
 # bass: sixteenths between the kicks. It opens as the story does
-OPEN = line([(0, .4), (E['town'], .5), (E['tug'], .5), (E['let'] - 2, 1), (E['let'] + 8, .18), (E['nobody'], .15), (E['grab'], .3), (E['flood'], .75), (E['pick'], .6), (E['go'], .85), (E['close'], .6), (END, 1), (FRAMES, .3)])
+OPEN = line([(0, .4), (E['town'], .5), (E['rush'], .5), (E['let'] - 2, 1), (E['let'] + 8, .18), (E['nobody'], .15), (E['grab'], .3), (E['flood'], .75), (E['pick'], .6), (E['go'], .85), (E['close'], .6), (END, 1), (FRAMES, .3)])
 def note(m, seconds, bright):
     t = np.arange(int((seconds + .08) * SR)) / SR; y = sum(np.sin(2 * np.pi * hz(m) * k * t + k * .4) / k ** (2.1 - 1.1 * bright) * np.exp(-t * k * (6 - 4.5 * bright)) for k in range(1, 16)); return (np.tanh(y * np.minimum(1, t / .005) * np.where(t < seconds, 1, np.exp(-(t - seconds) / .02)))).astype('f4')
 for s in range(int(END / 3.75)):
@@ -99,7 +99,7 @@ for f, g in ((E['let'], -14), (E['flood'], -10), (E['go'], -12), (END, -9)): put
 VOICE = sf.read(HERE.parents[1] / 'moons' / 'sound' / 'voice.flac', dtype='f4')[0]; CUT = {'ab': (22.57, 4.1, 68), 'eb': (12.27, 5.5, 75)}
 def sing(k, m, seconds):
     s, n, root = CUT[k]; x = VOICE[int((s + .2) * SR):int((s + n - .1) * SR)]; return time_stretch(x[None], SR, len(x) / SR / seconds, m - root, preserve_formants=False, transient_mode='smooth')[0]
-for a, b, k, m, g in ((E['dune'], E['tug'], 'ab', 58, -21), (E['let'], E['grab'], 'eb', 62, -18), (E['flood'], E['pick'], 'ab', 62, -17), (E['go'], E['close'] + 10, 'eb', 65, -16), (END, FRAMES + 20, 'eb', 65, -15), (END, FRAMES + 20, 'ab', 70, -19)):
+for a, b, k, m, g in ((E['dune'], E['rush'], 'ab', 58, -21), (E['let'], E['grab'], 'eb', 62, -18), (E['flood'], E['pick'], 'ab', 62, -17), (E['go'], E['close'] + 10, 'eb', 65, -16), (END, FRAMES + 20, 'eb', 65, -15), (END, FRAMES + 20, 'ab', 70, -19)):
     x = fade(filt(filt(sing(k, m, (b - a) / 30 + .5), 'highpass', 170), 'lowpass', 2600), .25, .6)
     for p, d in ((-.6, 0), (.6, .6)): put('voice', x, a - 2 + d, g, p, wet=1)
 

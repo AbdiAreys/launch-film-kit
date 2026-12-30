@@ -1,4 +1,5 @@
 import React from 'react';
+import {abs} from '../../src/engine/flow';
 import {assets} from '../../src/engine/assets';
 import {filmFonts} from '../../src/engine/fonts';
 import {clamp01, ease} from '../../src/engine/motion';
@@ -12,7 +13,7 @@ export const SANS = F.voice;
 export const MONO = F.code;
 export const {Photo, Mix} = assets('slowlane');
 
-export const abs = (left: number, top: number, width?: number, height?: number): React.CSSProperties => ({position: 'absolute', left, top, width, height});
+export {abs};
 
 /** The mark: a lane, seen from above. As tall as a phone, so a phone can become it. `run` is how many dashes have gone by: a whole number is the mark at rest. */
 export const Mark: React.FC<{h: number; ground?: string; dash?: string; run?: number; style?: React.CSSProperties}> = ({h, ground = C.lane, dash = C.ink, run = 0, style}) => {

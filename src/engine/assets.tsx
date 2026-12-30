@@ -78,10 +78,11 @@ export const assets = (film: string) => {
     style,
   }) => {
     const p = photo(name);
+    const c = p?.width && p.height ? cover(p.width, p.height, w, h, fx, fy, zoom) : null;
     return (
       <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, overflow: 'hidden', ...style}}>
-        {p?.width && p.height ? (
-          <Img src={staticFile(p.file)} style={{position: 'absolute', maxWidth: 'none', ...cover(p.width, p.height, w, h, fx, fy, zoom)}} />
+        {p?.width && c ? (
+          <Img src={staticFile(p.file)} style={{position: 'absolute', left: 0, top: 0, maxWidth: 'none', transform: `translate(${c.left}px, ${c.top}px) scale(${c.width / p.width})`, transformOrigin: '0 0'}} />
         ) : (
           <Missing label={`photo: ${name}`} />
         )}
