@@ -53,7 +53,7 @@ It is right when one frame without words says what kind of thing happens, when i
 
 No screenshot and no recording: they cannot move and do not belong to the film. Draw the whole window in code, from the real one if there is one ([how](../../../docs/ui.md)): navigation, title, who did it and when, the numbers, the one control that matters. Three sizes of type, one spacing unit, hairlines, corners that agree with each other, nothing smaller than 20 pixels. Make the control a part of its own, so it can stand alone.
 
-Look at it as a still beside a real product you admire. If it looks like a wireframe, it is not finished. The accent belongs to the thing you press.
+Look at it beside a real product you admire. If it looks like a wireframe, it is not finished. The accent belongs to the thing you press.
 
 One typeface, chosen with the film's own words: `npm run fonts -- suggest`, `sheet`, `use` ([set-film-type](../set-film-type/SKILL.md)). If there is no logo, the name gets a mark that comes out of the film: a shape that something in the story can turn into.
 
@@ -78,7 +78,7 @@ The parts are in `src/engine/product.tsx`: `Say`, `Count`, `Cursor`, `Graph`, `t
 - **Distance changes in jumps.** Far, then four times as near, in one frame. No view stays longer than a second and a half. Three or four times in the film the camera really goes there, in 8 to 14 frames with `Shutter`, and never twice in the same way.
 - **Crowds change in a wave** that starts at the cause and is over in 12 to 24 frames. Each one changes in a single frame. What does not count goes pale.
 - Numbers take big steps first, then small ones.
-- **The biggest frame comes just before the end, and the end grows out of it.** The film's own picture, the mark, the name, one short line, for two seconds. Slowlane ends on its road, with traffic at both sides of the name. Yours ends another way, or all films end alike.
+- **The biggest frame comes just before the end, and the end grows out of it.** The film's own picture, the mark, the name, one short line, for two seconds. Slowlane ends on its road, with traffic at both sides of the name. Yours ends another way.
 
 `npm run demo -- <film>` after every section. Keep each cut.
 
@@ -101,7 +101,7 @@ Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/0
 - Say what you can perceive. Most models see stills and hear nothing. Never describe motion or sound you have not seen, heard or measured.
 - Ask before money and before publishing. Every paid step has `--dry-run`. No key in a file, a log or a commit.
 - Every photograph, font and sample that is not yours gets a line in `credits.md`. No AI video, no recognisable people.
-- You may break a rule for a better idea. Say which, and why.
+- You may break a rule for a better idea. Say which and why.
 
 ## The other kind of film
 
