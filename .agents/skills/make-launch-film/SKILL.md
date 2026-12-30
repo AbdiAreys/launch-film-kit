@@ -47,7 +47,7 @@ Show whose work the product is about: their company, their app, eighteen real en
 
 Take the verb of the product and draw it as a place, so large and with so many things in it that it runs off all four edges. Slowlane lets one percent go first, so its film is a road: every lane is full of phones, a bug is a traffic jam, and the product opens one lane of its own. Then use nothing else. The ground, the crowd, the joins between shots, the mark and the last frame are all that picture, near or far.
 
-It is right when one frame without words says what kind of thing happens, when it holds things people want to look at, and when the next product cannot use it. A grid of cards, a wall of logos and lines between dots are everybody's.
+It is right when one frame without words says what kind of thing happens, when it holds things people want to look at, and when the next product cannot use it. Card grids, logo walls and dots with lines are everybody's.
 
 ## 4. Draw the product as if it had to ship
 
@@ -59,7 +59,7 @@ One typeface, chosen with the film's own words: `npm run fonts -- suggest`, `she
 
 ## 5. Twelve stills, before anything moves
 
-`npm run stills -- <film> <twelve frames> --sheet 3`. They should read as one brand and as twelve different pictures: one photograph as large as the frame, a line of words with a thing between them, a crowd, the name, the window, one control very near, a big thing beside its numbers, the crowd again and changed, one full colour at the end.
+`npm run stills -- <film> <twelve frames> --sheet 3`. They should read as one brand and as twelve different pictures: one photograph as large as the frame, a line of words with a thing between them, a crowd, the name, the window, one control very near, a big thing beside its numbers, the crowd again and changed, the end.
 
 At least nine of the twelve are full to the edges. Cover the words: does the order still tell the story? Is there one real thing in it, a photograph or somebody's work, that you want to look at? Make every still again that you would not put on the company's website.
 
@@ -77,8 +77,8 @@ The parts are in `src/engine/product.tsx`: `Say`, `Count`, `Cursor`, `Graph`, `t
 - **Same spot.** What matters in the new shot stands where the eye already is. Plain cuts are good then. Three or four times one thing really becomes the next: a photograph is a phone, the lane is the window, the filled bar is the ground.
 - **Distance changes in jumps.** Far, then four times as near, in one frame. No view stays longer than a second and a half. Three or four times in the film the camera really goes there, in 8 to 14 frames with `Shutter`, and never twice in the same way.
 - **Crowds change in a wave** that starts at the cause and is over in 12 to 24 frames. Each one changes in a single frame. What does not count goes pale.
-- Numbers take big steps first and then small ones.
-- **The biggest frame comes just before the end, and the end grows out of it:** a full ground of the accent, the mark, the name, one short line. It stands for two seconds.
+- Numbers take big steps first, then small ones.
+- **The biggest frame comes just before the end, and the end grows out of it.** The film's own picture, the mark, the name, one short line, for two seconds. Slowlane ends on its road, with traffic at both sides of the name. Yours ends another way, or all films end alike.
 
 `npm run demo -- <film>` after every section. Keep each cut.
 
