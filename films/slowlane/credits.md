@@ -21,7 +21,7 @@
 - p17: [Cem Yıldız](https://unsplash.com/@viseurnd), [photo](https://unsplash.com/photos/rustic-entryway-with-red-door-and-hanging-lanterns-A1cdPDHxo7Q), Unsplash
 - p18: [Muhammet K](https://unsplash.com/@captainhamsi), [photo](https://unsplash.com/photos/a-row-of-modern-a-frame-cabins-nestled-among-autumn-trees-2GaspHSDvF8), Unsplash
 
-`b16` and the pictures that begin with `w` are the same photographs in other sizes, and `dots.png` is p16 in 100 by 100 dots.
+`b16` and the pictures that begin with `w` are the same photographs in other sizes, `dots.png` is p16 in 100 by 100 dots, and `sheet.jpg` is 400 of the film's own phones with all of them.
 
 ## Fonts
 

@@ -46,7 +46,7 @@ export const cars = (lane: number, dist: number, top: number, bottom: number, ja
 };
 
 /** The paint: a broken line between two lanes, going by with the slower of them. */
-export const Paint: React.FC<{x: number; dist: number; ink?: string; w?: number; top?: number; bottom?: number; long?: number}> = ({x, dist, ink = '#D9D9D2', w = 6, top = -20, bottom = 1100, long = 64}) => {
+export const Paint: React.FC<{x: number; dist: number; ink?: string; w?: number; top?: number; bottom?: number; long?: number}> = ({x, dist, ink = C.paint, w = 6, top = -20, bottom = 1100, long = 64}) => {
   const every = long * 2;
   const from = top - ((((dist % every) + every) % every) + 0);
   return <div style={{...abs(x - w / 2, top, w, bottom - top), overflow: 'hidden'}}><div style={{...abs(0, from - top, w, bottom - from + every), backgroundImage: `linear-gradient(to bottom, ${ink} 0 ${long}px, transparent ${long}px ${every}px)`, backgroundSize: `${w}px ${every}px`}} /></div>;

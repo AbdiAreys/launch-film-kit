@@ -41,9 +41,9 @@ export const Graph: React.FC<{w: number; h: number; val: (x: number) => number; 
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{display: 'block', overflow: 'visible'}}>
       {Array.from({length: grid + 1}, (_, k) => <path key={k} d={`M0 ${(h * k) / grid}H${w}`} stroke={C.line} strokeWidth={1.500} />)}
-      {Array.from({length: 13}, (_, k) => <path key={k} d={`M${(w * k) / 12} ${h}v7`} stroke="#CFCFC8" strokeWidth={1.500} />)}
+      {Array.from({length: 13}, (_, k) => <path key={k} d={`M${(w * k) / 12} ${h}v7`} stroke={C.line} strokeWidth={1.500} />)}
       {area && <path d={`${d}L${last[0]} ${h}L0 ${h}Z`} fill={area} />}
-      {old !== undefined && <path d={Array.from({length: n + 1}, (_, i) => `${i ? 'L' : 'M'}${(i / n) * w} ${h - (old + 0.05 * rand(old * 900 + i)) * h}`).join('')} fill="none" stroke="#BDBDB6" strokeWidth={thick * 0.8} />}
+      {old !== undefined && <path d={Array.from({length: n + 1}, (_, i) => `${i ? 'L' : 'M'}${(i / n) * w} ${h - (old + 0.05 * rand(old * 900 + i)) * h}`).join('')} fill="none" stroke={C.soft} strokeOpacity={0.5} strokeWidth={thick * 0.8} />}
       {limit !== undefined && <path d={`M0 ${h - limit * h}H${w}`} stroke={C.red} strokeWidth={2} strokeDasharray="3 8" strokeLinecap="round" />}
       <path d={d} fill="none" stroke={color} strokeWidth={thick} strokeLinejoin="round" strokeLinecap="round" />
       {dot && <circle cx={last[0]} cy={last[1]} r={thick * 2.200} fill={color} stroke="#fff" strokeWidth={thick * 0.9} />}
@@ -84,7 +84,7 @@ export const Diff: React.FC<{w: number; size?: number; shown?: number; hit?: boo
       const bad = hit && i === 3;
       return (
         <div key={i} style={{display: 'flex', height: size * 2.050, alignItems: 'center', background: bad ? C.red : m[0] === '+' ? '#E4F5EA' : m[0] === '-' ? '#FBE9E6' : undefined, opacity: shown > i ? 1 : 0}}>
-          <span style={{...mono(size * 0.86, bad ? '#fff' : '#B5B5AE'), width: size * 2.900, textAlign: 'right', paddingRight: size * 0.8, boxSizing: 'border-box'}}>{i + 41}</span>
+          <span style={{...mono(size * 0.86, bad ? '#fff' : C.soft), width: size * 2.900, textAlign: 'right', paddingRight: size * 0.8, boxSizing: 'border-box'}}>{i + 41}</span>
           <span style={mono(size, bad ? '#fff' : m[0] === '+' ? '#146C3E' : m[0] === '-' ? '#A3362A' : C.ink)}>{m}{t}</span>
         </div>
       );
@@ -92,7 +92,7 @@ export const Diff: React.FC<{w: number; size?: number; shown?: number; hit?: boo
   </div>
 );
 
-const Toggle: React.FC<{on: number; h: number}> = ({on, h}) => <div style={{position: 'relative', width: h * 1.760, height: h, borderRadius: h, background: on > 0.5 ? C.ink : '#D3D3CC', flex: 'none'}}><div style={{...abs(h * 0.1 + h * 0.76 * on, h * 0.1, h * 0.8, h * 0.8), borderRadius: h, background: on > 0.5 ? C.lane : '#fff'}} /></div>;
+const Toggle: React.FC<{on: number; h: number}> = ({on, h}) => <div style={{position: 'relative', width: h * 1.760, height: h, borderRadius: h, background: on > 0.5 ? C.ink : C.line, flex: 'none'}}><div style={{...abs(h * 0.1 + h * 0.76 * on, h * 0.1, h * 0.8, h * 0.8), borderRadius: h, background: on > 0.5 ? C.lane : '#fff'}} /></div>;
 
 const NAV: [string, string][] = [
   ['Releases', 'M12 3v18M5 9l7-6 7 6'],
@@ -160,7 +160,7 @@ export const Screen: React.FC<React.ComponentProps<typeof Main>> = (p) => {
   const up = (k: number): React.CSSProperties => ({opacity: (p.grow ?? 99) >= k ? 1 : 0});
   return (
     <div style={{position: 'absolute', width: WW, height: WH, borderRadius: 34, background: C.card, overflow: 'hidden', fontFamily: SANS}}>
-      <div style={{...abs(0, 0, 250, WH), background: '#F8F8F4', boxShadow: `inset -1.500px 0 0 ${C.line}`}} />
+      <div style={{...abs(0, 0, 250, WH), background: C.paper, boxShadow: `inset -1.500px 0 0 ${C.line}`}} />
       <Mark h={44} style={abs(28, 34)} />
       <div style={{...abs(62, 40), ...type(28, C.ink, 600)}}>Slowlane</div>
       {NAV.map(([name, d], i) => (

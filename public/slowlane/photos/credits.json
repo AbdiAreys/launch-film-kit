@@ -225,6 +225,12 @@
       "photographer_url": "https://unsplash.com/@rpnickson",
       "photo_url": "https://unsplash.com/photos/water-poll-near-house-during-golden-hour-so3wgJLwDxo",
       "unsplash_id": "so3wgJLwDxo"
+    },
+    "sheet": {
+      "file": "sheet.jpg",
+      "source": "Drawn by this film, from the photographs above",
+      "photographer": "The photographers of the eighteen places to stay",
+      "photo_url": "films/slowlane/credits.md"
     }
   }
 }

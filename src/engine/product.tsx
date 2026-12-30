@@ -49,9 +49,6 @@ export const Graph: React.FC<{w: number; h: number; val: (x: number) => number; 
   );
 };
 
-/** For a window that is put together where it stands: `there(f - from, k)` shows part `k` from frame `k` on, whole and at once. A whole product takes 18 to 24 frames. */
-export const there = (grow: number, k: number): React.CSSProperties => ({opacity: grow >= k ? 1 : 0});
-
 /** Who does what in a crowd, when each of them has a clock of their own: every `every` frames somebody goes on to the next thing, and takes `take` frames for it. {k: which thing, next: 0..1 on the way to the one after it}. */
 export const own = (n: number, f: number, every = 90, take = 13) => {
   const long = Math.round(every * (0.75 + 0.5 * rand(n * 7 + 1)));

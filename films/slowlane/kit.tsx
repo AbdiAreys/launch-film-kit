@@ -5,11 +5,12 @@ import {clamp01, ease} from '../../src/engine/motion';
 import fonts from './fonts.json';
 
 export const [W, H] = [1920, 1080];
-export const C = {paper: '#F5F5F2', card: '#FFFFFF', ink: '#131312', soft: '#8B8B85', line: '#E3E3DD', cell: '#EDEDE8', lane: '#FFD21A', red: '#EE3524', green: '#1E9E5A'};
+/** The hour after sunset, taken from one photograph, the desert house: plum for the road, apricot for the product, raspberry only for what is broken. */
+export const C = {card: '#FFFCFA', phone: '#0C0C0C', rim: 'transparent', road: '#2A1830', say: '#FBEDE4', dim: 'rgba(251,237,228,.45)', paint: '#54405A', lane: '#F6B996', paper: '#FBF4EF', ink: '#24132A', soft: '#8E8092', line: '#EBE0E2', cell: '#F4EBEA', red: '#D92B4B', green: '#4B8C74'};
 const F = filmFonts('slowlane', fonts);
 export const SANS = F.voice;
 export const MONO = F.code;
-export const {Photo, Mix} = assets('slowlane');
+export const {Photo} = assets('slowlane');
 
 export const abs = (left: number, top: number, width?: number, height?: number): React.CSSProperties => ({position: 'absolute', left, top, width, height});
 
@@ -63,7 +64,7 @@ export const Phone: React.FC<{stay: Stay; see: 'old' | 'new' | 'bad'; h: number;
     <div style={{position: 'absolute', width: PW * s, height: h, ...style}}>
       <div style={{position: 'absolute', width: PW, height: PH, transform: `scale(${s})`, transformOrigin: '0 0'}}>
         {ring > 0 && <div style={{...abs(-34 * ring, -34 * ring, PW + 68 * ring, PH + 68 * ring), borderRadius: 64 + 34 * ring, background: C.lane}} />}
-        <div style={{...abs(0, 0, PW, PH), borderRadius: 64, background: '#0C0C0C'}} />
+        <div style={{...abs(0, 0, PW, PH), borderRadius: 64, background: C.phone, boxShadow: `0 0 0 3px ${C.rim}`}} />
         <div style={{...abs(12, 12, PW - 24, PH - 24), borderRadius: 53, overflow: 'hidden', background: see === 'bad' ? C.red : '#fff', opacity: lit}}>
           {see !== 'bad' && (next > 0 && then ? [first, then] : [first]).map((stay, k) => <div key={k} style={abs(0, 840 * (k - next), 376, 840)}>{see === 'old' ? <>
             <Photo name={stay.photo} w={376} h={430} fy={0.55} />
@@ -75,7 +76,7 @@ export const Phone: React.FC<{stay: Stay; see: 'old' | 'new' | 'bad'; h: number;
             <div style={{...abs(26, 606, 324), ...t(20), textAlign: 'right'}}>2 guests</div>
             <div style={{...abs(26, 646), ...t(20, C.soft, 400)}}>Total</div>
             <div style={{...abs(26, 640, 324), ...t(27, C.ink, 600), textAlign: 'right'}}>${stay.price}</div>
-            <div style={{...abs(26, 718, 324, 76), borderRadius: 20, background: '#E9E9E4', ...t(24), display: 'flex', alignItems: 'center', justifyContent: 'center'}}>Continue to payment</div>
+            <div style={{...abs(26, 718, 324, 76), borderRadius: 20, background: C.cell, ...t(24), display: 'flex', alignItems: 'center', justifyContent: 'center'}}>Continue to payment</div>
           </> : <>
             <Photo name={stay.photo} w={376} h={840} />
             <div style={{...abs(12, 560, 352, 268), borderRadius: 42, background: '#fff'}} />

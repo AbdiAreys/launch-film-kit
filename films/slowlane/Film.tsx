@@ -1,9 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {Shutter} from '../../src/engine/Shutter';
+import {go} from '../../src/engine/flow';
 import {clamp01, ease, lerp, press, ramp, rand} from '../../src/engine/motion';
 import {Cursor, Say, quiet} from '../../src/engine/product';
-import {C, H, Mark, Mix, PH, PW, Phone, Photo, STAYS, W, abs, type, type Stay} from './kit';
+import {C, H, Mark, PH, PW, Phone, Photo, STAYS, W, abs, type, type Stay} from './kit';
 import {CAR, CARH, LANE, Paint, Road, cars, drive, speed} from './road';
 import {Diff, Feed, Graph, Main, Screen, Ship, Stop, Tick, WH, WW} from './screen';
 import {DOTS} from './dots';
@@ -13,7 +14,7 @@ type P = [number, number];
 const glide = (f: number, a: number, b: number, from: P, to: P) => { const p = ramp(f, a, b, ease.arrive); return {x: lerp(from[0], to[0], p), y: lerp(from[1], to[1], p)}; };
 const SIDES = [-4, -3, 3, 4]; // the lanes at the edges of the frame; the words have the middle
 const LEAD: Stay = {...STAYS[15], photo: 'b16'}; // the one person this film follows
-const FADED = 'rgba(19,19,18,.36)';
+const FADED = `${C.ink}5C`;
 
 // ---------------------------------------------------------------- one app
 const SHOW: [string, number][] = [['w17', 16], ['w10', 9], ['w14', 13], ['w03', 2], ['w18', 17], ['w09', 8], ['w07', 6], ['w16', 15]];
@@ -52,16 +53,15 @@ const Many: React.FC<{f: number}> = ({f}) => {
   const q = (z - 1) / (NEAR - 1);
   const [px, py] = [F[0] + q * (W / 2 - F[0]), F[1] + q * (H / 2 - F[1])];
   const c = glide(f, E.ship + 12, E.press - 3, [1500, 1150], [1190, 858]);
-  const up = ramp(f, E.ship, E.ship + 7, ease.out);
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', transform: `translate(${px - F[0] * z}px, ${py - F[1] * z}px) scale(${z})`, transformOrigin: '0 0', width: W, height: H}}>
         <Road f={f} lanes={SIDES} dist={(l) => halt(l, f)} jam={jammed(f)} see={(k) => (f >= E.bug + (k.d - 700) / 60 ? 'bad' : 'old')} own={(k) => (k.lane === -3 && k.i === lead.i ? LEAD : null)} wait={(k) => (f > E.all - 8 + 12 * rand(k.i + k.lane * 3) && k.i % 2 ? Math.round(f) : 0)} />
+        {f < E.jam && <div style={abs(420, 180)}><Ship f={f} from={-99} press={press(f, E.press, 3)} done={f >= E.press + 2} /></div>}
       </div>
-      {f >= E.ship && f < E.jam && <div style={{...abs(420, 180), transform: `scale(${lerp(0.94, 1, up)})`, opacity: clamp01((f - E.ship + 1) / 2)}}><Ship f={f} from={E.ship} press={press(f, E.press, 3)} done={f >= E.press + 2} /></div>}
       {f >= E.ship + 12 && f < E.jam && <Cursor x={c.x} y={c.y} s={1.100} />}
-      {f >= E.jam && <div style={{...abs(0, 386, W), textAlign: 'center', ...type(150, C.ink, 500), lineHeight: 1.02}}>
-        <div style={{color: f >= E.all ? '#B4B4AD' : C.ink}}>One bug.</div>
+      {f >= E.jam && <div style={{...abs(0, 386, W), textAlign: 'center', ...type(150, C.say, 500), lineHeight: 1.02}}>
+        <div style={{color: f >= E.all ? C.dim : C.say}}>One bug.</div>
         <div><Say f={f} at={E.all}>Everyone has it.</Say></div>
       </div>}
     </AbsoluteFill>
@@ -85,86 +85,108 @@ const Wide: React.FC<{f: number}> = ({f}) => {
     <AbsoluteFill>
       {open < 1 && <>{half(-1)}{half(1)}{rise < 1 && half(0)}</>}
       {f >= E.lane && <div style={{...abs(960 - w / 2, H * (1 - rise), w, H), overflow: 'hidden'}}><Yellow f={f} w={w} /></div>}
-      {f >= E.mark + 1 && <div style={{...abs(0, 378, W), textAlign: 'center', ...type(270, C.ink, 600), letterSpacing: '-0.055em'}}><Letters f={f} at={E.mark + 1}>Slowlane</Letters></div>}
     </AbsoluteFill>
   );
 };
-const Letters: React.FC<{f: number; at: number; children: string}> = ({f, at, children}) => <>{[...children].map((c, i) => <span key={i} style={{opacity: f >= at + i ? 1 : 0}}>{c}</span>)}</>;
 
-/** The lane itself: yellow, its edges and its broken line. The name is painted on it, so the line stops for the name. */
+/** The lane itself, its edges and its broken line. The name is painted on it, so the line stops for the name, and when the road drives on the name goes with it. */
 const ran = (f: number) => drive(f, 30, [[E.mark, E.mark + 34, 5]]);
+const AWAY = 1160;
+const on = (f: number) => AWAY * go(f, E.window, 0.5);
 const Yellow: React.FC<{f: number; w: number}> = ({f, w}) => {
   const k = clamp01((w - 96) / 1500);
-  const room = 215 * k;
-  const line = (x: number, wide: number, long: number, top = 0, bottom = H) => <Paint x={x} dist={ran(f)} ink={C.ink} w={wide} long={long} top={top} bottom={bottom} />;
+  const q = w / (W + 40);
+  const mid = 540 - on(f);
+  const room = 215 * q;
+  const line = (x: number, wide: number, long: number, top = 0, bottom = H) => bottom > top && <Paint x={x} dist={ran(f) + on(f)} ink={C.ink} w={wide} long={long} top={top} bottom={bottom} />;
   return (
     <div style={{position: 'absolute', width: w, height: H, background: C.lane}}>
-      {room > 0 ? <>{line(w / 2, lerp(12, 34, k), 120, 0, 540 - room)}{line(w / 2, lerp(12, 34, k), 120, 540 + room, H)}</> : line(w / 2, 12, 120)}
+      {line(w / 2, lerp(8, 34, k), 120, 0, mid - room)}{line(w / 2, lerp(8, 34, k), 120, Math.max(0, mid + room), H)}
       {k > 0 && <>{line(70, 16, 120)}{line(w - 70, 16, 120)}</>}
+      <div style={{position: 'absolute', left: w / 2, top: mid - 7 * q, transform: `translate(-50%, -50%) scale(${q})`, ...type(270, C.ink, 600), letterSpacing: '-0.055em'}}>Slowlane</div>
     </div>
   );
 };
 
 // ---------------------------------------------------------------- the product
 const Product: React.FC<{f: number}> = ({f}) => {
-  if (f >= E.near) return <Near f={f} />;
+  if (f >= E.near - 5) return <Near f={f} />;
   // whole first, then so near that the release is as wide as the frame
   const p = ramp(f, E.lean - 4, E.lean + 10, ease.travel);
-  const z = lerp(1, 1.36, p) * lerp(0.95, 1, ramp(f, E.window, E.window + 8, ease.out));
-  const [x, y] = [lerp(W / 2 - (WW * z) / 2, 26 - 290 * z, p), lerp(H / 2 - (WH * z) / 2, 34 - 40 * z, p)];
+  const z = lerp(1, 1.36, p);
+  const [x, y] = [lerp(W / 2 - (WW * z) / 2, 26 - 290 * z, p), lerp(H / 2 - (WH * z) / 2, 34 - 40 * z, p) + AWAY - on(f)];
   const spot = (u: number, v: number): P => [x + (290 + u) * z, y + (40 + v) * z];
   const one = spot(236, 200);
   const go = spot(1390 - 96, 52);
   const c = f < E.pick + 4 ? glide(f, E.lean - 6, E.pick - 3, [1240, 1130], one) : glide(f, E.pick + 4, E.start - 2, one, go);
   return (
     <AbsoluteFill style={{background: C.lane}}>
-      <Paint x={50} dist={ran(f)} ink={C.ink} w={14} long={120} /><Paint x={W - 50} dist={ran(f)} ink={C.ink} w={14} long={120} />
-      <div style={{position: 'absolute', left: x, top: y, transform: `scale(${z})`, transformOrigin: '0 0'}}><Screen f={f} grow={f - E.window + 3} at={0} hot={f >= E.pick ? 0 : undefined} press={press(f, E.start, 3)} on={f >= E.start + 4} /></div>
-      <Cursor x={c.x} y={c.y} s={1.050 - 0.07 * (press(f, E.pick) + press(f, E.start))} />
+      <div style={{...abs(-20, 0, W + 40, H), overflow: 'hidden'}}><Yellow f={f} w={W + 40} /></div>
+      <div style={{position: 'absolute', left: x, top: y, transform: `scale(${z})`, transformOrigin: '0 0'}}><Screen f={f} at={0} hot={f >= E.pick ? 0 : undefined} press={press(f, E.start, 3)} on={f >= E.start + 4} /></div>
+      {f >= E.lean - 6 && <Cursor x={c.x} y={c.y} s={1.050 - 0.07 * (press(f, E.pick) + press(f, E.start))} />}
     </AbsoluteFill>
   );
 };
 const EDGE = 780;
-const Near: React.FC<{f: number}> = ({f}) => {
-  const s = 1.7;
-  const [ox, oy] = [EDGE + 56, -(114 * s) + 26];
-  const c = glide(f, E.rule - 6, E.auto - 2, [1240, 1140], [ox + 62 * s, oy + 306 * s]);
+/** The window, from its left edge on. `n` 0..1: from as wide as the frame to its place beside the words. `out` px: how far the road has taken it away. */
+const Pane: React.FC<{f: number; n: number; out?: number}> = ({f, n, out = 0}) => {
+  const left = EDGE * n + out;
+  const s = lerp(1.36, 1.7, n);
+  const [ox, oy] = [lerp(26, 56, n), lerp(34, -(114 * 1.7) + 26, n)];
+  const c = f < E.rule - 8 ? [ox + 1294 * s, oy + 52 * s] : (({x, y}) => [x - EDGE, y])(glide(f, E.rule - 6, E.auto - 2, [1240, 1140], [EDGE + 56 + 62 * s, oy + 306 * s]));
   return (
-    <AbsoluteFill style={{background: C.lane}}>
-      <div style={{...abs(EDGE, 0, W - EDGE, H), background: C.card, overflow: 'hidden'}}>
-        <div style={{position: 'absolute', left: ox - EDGE, top: oy, transform: `scale(${s})`, transformOrigin: '0 0'}}><Main f={f} at={ramp(f, E.fill, E.fill + 13, ease.inOut)} hot={0} on rule={ramp(f, E.auto, E.auto + 6, ease.inOut)} /></div>
-      </div>
-      <div style={{...abs(72, 330), ...type(100, C.ink, 500), lineHeight: 1.08, letterSpacing: '-0.04em'}}>
-        <div style={{color: f >= E.rule ? FADED : C.ink}}><Say f={f} at={E.one}>Start with 1%.</Say></div>
-        <div style={{marginTop: 28}}><Say f={f} at={E.rule}>It rolls back</Say></div>
-        <div><Say f={f} at={E.rule + 9}>by itself.</Say></div>
-      </div>
-      {f >= E.rule - 6 && <Cursor x={c.x} y={c.y} s={1.200 - 0.08 * press(f, E.auto)} />}
-    </AbsoluteFill>
+    <div style={{...abs(left, 0, W, H), background: C.card}}>
+      <div style={{position: 'absolute', left: ox, top: oy, transform: `scale(${s})`, transformOrigin: '0 0'}}><Main f={f} at={ramp(f, E.fill, E.fill + 13, ease.inOut)} hot={0} on rule={ramp(f, E.auto, E.auto + 6, ease.inOut)} /></div>
+      <Cursor x={c[0]} y={c[1]} s={lerp(1.05, 1.2, n) - 0.08 * press(f, E.auto)} />
+    </div>
   );
+};
+/** The words on the lane. The first line comes in with the window, and they all leave with the road. */
+const Rule: React.FC<{f: number; n?: number}> = ({f, n = 1}) => (
+  <div style={{...abs(72 - EDGE * (1 - n), 330), ...type(100, C.ink, 500), lineHeight: 1.08, letterSpacing: '-0.04em'}}>
+    <div style={{color: f >= E.rule ? FADED : C.ink}}>Start with 1%.</div>
+    <div style={{marginTop: 28}}><Say f={f} at={E.rule}>It rolls back</Say></div>
+    <div><Say f={f} at={E.rule + 9}>by itself.</Say></div>
+  </div>
+);
+const Near: React.FC<{f: number}> = ({f}) => {
+  const n = go(f, E.near, 0.45);
+  return <AbsoluteFill style={{background: C.lane}}><Pane f={f} n={n} /><Rule f={f} n={n} /></AbsoluteFill>;
 };
 
 // ---------------------------------------------------------------- one lane is slow
+const slowly = (f: number) => drive(f, 2.2, [[E.watch - 6, E.watch + 6, 0.8]]);
 const Slow: React.FC<{f: number}> = ({f}) => {
   // the yellow that the words stood on is the lane; then it is the place where we watch one of them
-  const a = ramp(f, E.slow, E.slow + 10, ease.arrive);
-  const b = ramp(f, E.watch, E.watch + 12, ease.arrive);
+  const a = go(f, E.slow + 1, 0.52);
+  const ride = go(f, E.slow - 3, 0.5); // the road drives on: the words go up, and the phones come behind them
+  const b = go(f, E.watch, 0.5);
+  const AWAY = 1450; // the road on the right and what we watch are one piece, so nothing covers anything on the way
+  const said = 1 - clamp01((f - E.watch + 5) / 2);
+  const step = (h: number) => h * (1 + 40 / CARH);
   const x = lerp(lerp(EDGE / 2, 960, a), 290, b);
   const w = lerp(lerp(EDGE, LANE, a), 580, b);
   const h = lerp(CARH, 950, b);
-  const dist = drive(f, 2.2, [[E.watch - 6, E.watch + 6, 0.8]]);
-  const word: React.CSSProperties = {...type(66, C.ink, 500), position: 'absolute', top: 502};
+  const dist = slowly(f);
+  const head = lerp(540 - CARH / 2 - (Math.min(f, E.watch) - E.slow) * 1.5 + 1300 * (1 - ride), 65, b);
+  const word: React.CSSProperties = {...type(66, C.say, 500), position: 'absolute', top: 502};
   return (
     <AbsoluteFill>
-      {f < E.watch && <Road f={f} lanes={SIDES} dist={(l) => drive(f, speed(l) + 5)} see={() => 'old'} />}
-      {f < E.watch && <><div style={{...word, right: W - 812}}><Say f={f} at={E.some}>40,000 people</Say></div><div style={{...word, left: 1108}}><Say f={f} at={E.some + 9}>get it first</Say></div></>}
-      {f >= E.watch && <Watch f={f} />}
-      <div style={{...abs(x - w / 2, 0, w, H), background: C.lane}} />
+      {b < 0.995 && [-840, -AWAY].map((to, i) => (
+        <div key={i} style={{position: 'absolute', width: W, height: H, transform: `translateX(${to * b}px)`}}>
+          <Road f={f} lanes={SIDES.filter((l) => (l > 0) === (i === 1))} dist={(l) => drive(f, speed(l) + 5)} see={() => 'old'} />
+          {i ? <div style={{...word, left: 1108, opacity: said}}><Say f={f} at={E.some + 9}>get it first</Say></div> : <div style={{...word, right: W - 812, opacity: said}}><Say f={f} at={E.some + 2}>40,000 people</Say></div>}
+        </div>
+      ))}
+      {b > 0 && <div style={{position: 'absolute', width: W, height: H, transform: `translateX(${AWAY * (1 - b)}px)`}}><Watch f={f} /></div>}
+      <div style={{...abs(x - w / 2, 0, w, H), background: C.lane, overflow: 'hidden'}}>
+        {[0, 1].map((i) => { const edge = lerp(lerp(-20, 10, a), 26, b); return <Paint key={i} x={i ? w - edge : edge} dist={dist * 3} ink={C.ink} w={lerp(6, 12, b)} long={lerp(64, 120, b)} />; })}
+      </div>
+      {ride < 0.99 && <div style={{position: 'absolute', transform: `translateY(${-1300 * ride}px)`}}><Rule f={f} /></div>}
+      {a < 0.995 && <Pane f={f} n={1} out={1180 * a} />}
       <div style={{...abs(0, 0, W, H), overflow: 'hidden'}}>
-        <Paint x={x - w / 2 + lerp(10, 26, b)} dist={dist * 3} ink={C.ink} w={lerp(6, 12, b)} long={lerp(64, 120, b)} />
-        <Paint x={x + w / 2 - lerp(10, 26, b)} dist={dist * 3} ink={C.ink} w={lerp(6, 12, b)} long={lerp(64, 120, b)} />
-        {b < 1 && [-1, 1, 2].map((k) => <Phone key={k} stay={STAYS[(k + 9) % 18]} see="new" h={CARH} style={{left: x - CAR / 2, top: 540 - CARH / 2 + k * (CARH + 40) * (1 + b) - (f - E.slow) * 1.5, opacity: 1 - b}} />)}
-        <Phone stay={LEAD} {...one(f)} h={h} style={{left: x - (h * PW) / PH / 2, top: lerp(540 - CARH / 2 - (Math.min(f, E.watch) - E.slow) * 1.5, 65, b)}} />
+        {b < 0.99 && [-1, 1, 2].map((k) => <Phone key={k} stay={STAYS[(k + 9) % 18]} see="new" h={h} style={{left: x - (h * PW) / PH / 2, top: head + k * step(h)}} />)}
+        <Phone stay={LEAD} {...one(f)} h={h} style={{left: x - (h * PW) / PH / 2, top: head}} />
       </div>
     </AbsoluteFill>
   );
@@ -192,10 +214,9 @@ const Watch: React.FC<{f: number}> = ({f}) => {
   const slide = 1 - ramp(f % every, 0, 4, ease.out);
   const rows = Array.from({length: 9}, (_, k) => { const when = (n - k) * every; return {n: 700 + n - k, ok: !(when >= E.fail - 2 && when < E.back + 3 && (n - k) % 5 !== 0)}; });
   const seen = Math.min(400, Math.round(400 * clamp01((f - E.fail) / (E.back - E.fail))));
-  const up = (k: number): React.CSSProperties => ({opacity: f >= E.watch + 2 + k ? 1 : 0});
   return (
     <AbsoluteFill>
-      <div style={{...abs(620, 40, 1260, 500), ...box(), ...up(0)}}>
+      <div style={{...abs(620, 40, 1260, 500), ...box()}}>
         <div style={{...abs(40, 32), ...type(28, C.soft, 400)}}>Errors</div>
         <div style={{...abs(36, 62), ...type(150, bad ? C.red : C.ink, 600), fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.05em'}}>{pct}%</div>
         <div style={{...abs(560, 32, 660), display: 'flex', justifyContent: 'flex-end', gap: 14}}>
@@ -206,12 +227,12 @@ const Watch: React.FC<{f: number}> = ({f}) => {
         <div style={abs(40, 254)}><Graph w={1180} h={206} val={val} now={now} limit={0.16} color={bad ? C.red : C.ink} thick={5} dot area={bad ? 'rgba(238,53,36,.10)' : undefined} /></div>
         <div style={{...abs(40, 254 + 206 * 0.84 - 34, 1180), ...type(21, C.red, 500), textAlign: 'right'}}>Limit 0.5%</div>
       </div>
-      <div style={{...abs(620, 560, 650, 480), ...box(), ...up(3)}}>
+      <div style={{...abs(620, 560, 650, 480), ...box()}}>
         <div style={{...abs(28, 20), ...type(24, C.soft, 400)}}>The first 40,000</div>
         <div style={{...abs(28, 20, 594), ...type(24, C.soft, 500), textAlign: 'right'}}>Live</div>
         <div style={{...abs(0, 66, 650, 414), overflow: 'hidden', borderTop: `1.500px solid ${C.line}`}}><Feed rows={rows} w={650} row={69} size={25} slide={slide} /></div>
       </div>
-      <div style={{...abs(1290, 560, 590, 480), ...box(), ...up(6)}}>
+      <div style={{...abs(1290, 560, 590, 480), ...box()}}>
         <div style={{...abs(28, 20), ...type(24, C.soft, 400)}}>pay.ts</div>
         <div style={{...abs(28, 20, 534), ...type(24, back ? C.ink : C.soft, 500), textAlign: 'right'}}>{back ? 'Off' : 'v48'}</div>
         <div style={{...abs(0, 66), borderTop: `1.500px solid ${C.line}`, paddingTop: 10, opacity: back ? 0.35 : 1}}><Diff w={590} size={20.500} hit={f >= E.fail + 4 && !back} /></div>
@@ -236,14 +257,26 @@ const LIT = {c: 78, r: 14}; // in the evening sky
 const at = (c: number, r: number): P => [X0 + (c + 0.5) * PITCH, EDGES + (r + 0.5) * PITCH];
 /** In which order the dots get the new version: out from the first one, with a ragged edge. */
 const ORDER = Array.from({length: 10000}, (_, i) => ({c: i % 100, r: Math.floor(i / 100)})).map((d) => ({...d, k: Math.hypot(d.c - LIT.c, d.r - LIT.r) * (0.86 + 0.28 * rand(d.c * 13.1 + d.r * 7.7))})).sort((a, b) => a.k - b.k);
-const PEOPLE = Array.from({length: 400}, (_, i) => ({c: i % 25, r: Math.floor(i / 25), n: (i * 7 + Math.floor(i / 25) * 5) % 18}));
+/** The mark, made of dots, in the middle of them. */
+const DM = {c: 40, r: 28, w: 20, h: 43};
+const inked = (c: number, r: number) => {
+  const [u, v] = [((c - DM.c + 0.5) / DM.w) * 88, ((r - DM.r + 0.5) / DM.h) * 190];
+  if (u < 0 || u > 88 || v < 0 || v > 190) return false;
+  const [du, dv] = [Math.max(17 - u, u - 71, 0), Math.max(17 - v, v - 173, 0)];
+  return Math.hypot(du, dv) <= 17 && !(Math.abs(u - 44) < 6 && ((v > 34 && v < 80) || (v > 110 && v < 156)));
+};
+const PEOPLE = Array.from({length: 400}, (_, i) => ({c: i % 25, r: Math.floor(i / 25), n: ((i % 25) * 7 + Math.floor(i / 25) * 11) % 18}));
 
+const ONE = Math.log(950 / ((DOT / 16) * 0.93)); // so near that the one phone is 950 tall, as it was
 const Cost: React.FC<{f: number}> = ({f}) => {
-  const go = f < E.far ? lerp(Math.log(400), Math.log(150), (f - E.few) / (E.far - E.few)) : lerp(Math.log(150), 0, ramp(f, E.far, E.far + 18, ease.travel));
-  const s = Math.exp(go);
+  // the lane with the one phone opens to the right, the phone gets smaller, and the others who had it are round it
+  const n = go(f, E.few, 0.42);
+  const [L, R] = [LEFT * n, lerp(580, W, n)];
+  const far = f < E.far ? lerp(Math.log(400), Math.log(150), clamp01((f - E.few) / (E.far - E.few))) : lerp(Math.log(150), 0, ramp(f, E.far, E.far + 18, ease.travel));
+  const s = Math.exp(lerp(ONE, far, n));
   const F = at(LIT.c, LIT.r);
-  const q = (s - 1) / 399;
-  const [px, py] = [F[0] + q * (W - 540 - F[0]), F[1] + q * (540 - F[1])];
+  const q = (Math.exp(far) - 1) / 399;
+  const [px, py] = [lerp(290, F[0] + q * (W - 540 - F[0]), n), lerp(540 - (DOT * s) / 32, F[1] + q * (540 - F[1]), n)];
   const put = `translate(${px - F[0] * s} ${py - F[1] * s}) scale(${s})`;
   const S = DOT * s;
   const [cw, ch] = [S / 25, S / 16];
@@ -256,34 +289,45 @@ const Cost: React.FC<{f: number}> = ({f}) => {
   const full = ramp(f, E.s100 + 1, E.end - 3, ease.inOut);
   const d = lerp(DOT, PITCH + 0.2, full);
   const near = clamp01((S - 60) / 120);
-  const wide = ramp(f, E.end - 3, E.end + 4, ease.snap);
+  const people = 0.7 * clamp01(Math.log(S / 60) / Math.log(12)); // every dot is 400 phones, until it is too small to see them
   const fixed = f >= E.again;
   return (
     <AbsoluteFill>
-      <div style={{...abs(LEFT, 0, W - LEFT, H), overflow: 'hidden', background: C.paper}}>
-        {s <= 9 && <div style={{position: 'absolute', left: px - (F[0] - X0) * s - LEFT, top: py - (F[1] - EDGES) * s, width: 100 * PITCH * s, height: 100 * PITCH * s}}>
+      <div style={{...abs(L, 0, R - L, H), overflow: 'hidden', background: C.road}}>
+        {s <= 9 && <div style={{position: 'absolute', left: px - (F[0] - X0) * s - L, top: py - (F[1] - EDGES) * s, width: 100 * PITCH * s, height: 100 * PITCH * s}}>
           <Img src={staticFile('slowlane/photos/dots.png')} style={{position: 'absolute', width: '100%', height: '100%', imageRendering: 'pixelated'}} />
-          <div style={{position: 'absolute', inset: 0, backgroundImage: `linear-gradient(to right, ${C.paper} 0 ${GAP * s}px, transparent ${GAP * s}px ${(PITCH - GAP) * s}px, ${C.paper} ${(PITCH - GAP) * s}px), linear-gradient(to bottom, ${C.paper} 0 ${GAP * s}px, transparent ${GAP * s}px ${(PITCH - GAP) * s}px, ${C.paper} ${(PITCH - GAP) * s}px)`, backgroundSize: `${PITCH * s}px ${PITCH * s}px`}} />
+          <div style={{position: 'absolute', inset: 0, backgroundImage: `linear-gradient(to right, ${C.road} 0 ${GAP * s}px, transparent ${GAP * s}px ${(PITCH - GAP) * s}px, ${C.road} ${(PITCH - GAP) * s}px), linear-gradient(to bottom, ${C.road} 0 ${GAP * s}px, transparent ${GAP * s}px ${(PITCH - GAP) * s}px, ${C.road} ${(PITCH - GAP) * s}px)`, backgroundSize: `${PITCH * s}px ${PITCH * s}px`}} />
         </div>}
-        <svg width={W} height={H} style={{position: 'absolute', left: -LEFT, top: 0}}>
+        <svg width={W} height={H} style={{position: 'absolute', left: -L, top: 0}}>
           <g transform={put}>
-            {s > 9 && Array.from({length: 81}, (_, i) => [LIT.c + (i % 9) - 4, LIT.r + Math.floor(i / 9) - 4]).filter(([c, r]) => (c !== LIT.c || r !== LIT.r) && Math.abs(at(c, r)[0] - F[0]) * s < W + S && Math.abs(at(c, r)[1] - F[1]) * s < H + S).map(([c, r]) => <rect key={`${c}:${r}`} x={at(c, r)[0] - DOT / 2} y={at(c, r)[1] - DOT / 2} width={DOT} height={DOT} fill={hue(c, r)} />)}
-            {(near < 1 || count > 1) && <path d={ORDER.slice(0, Math.max(1, count)).map(({c, r}) => sq(c, r, count > 1 ? d : DOT)).join('')} fill={C.lane} />}
+            {s > 9 && Array.from({length: 361}, (_, i) => [LIT.c + (i % 19) - 9, LIT.r + Math.floor(i / 19) - 9]).filter(([c, r]) => {
+              if (c === LIT.c && r === LIT.r) return false;
+              const [x, y] = [px + (at(c, r)[0] - F[0]) * s, py + (at(c, r)[1] - F[1]) * s];
+              return x > L - S && x < R + S && y > -S && y < H + S;
+            }).map(([c, r]) => <g key={`${c}:${r}`} transform={`translate(${at(c, r)[0] - DOT / 2} ${at(c, r)[1] - DOT / 2})`}>
+              {people > 0 && <image href={staticFile('slowlane/photos/sheet.jpg')} width={DOT} height={DOT} />}
+              <rect width={DOT} height={DOT} fill={hue(c, r)} opacity={1 - people} />
+            </g>)}
+            {(near < 1 || count > 1) && [false, true].map((ink) => <path key={String(ink)} d={ORDER.slice(0, Math.max(1, count)).filter(({c, r}) => inked(c, r) === ink).map(({c, r}) => sq(c, r, count > 1 ? d : DOT)).join('')} fill={ink ? C.ink : C.lane} />)}
           </g>
         </svg>
-        {near > 0 && <div style={{position: 'absolute', left: px - S / 2 - LEFT, top: py - S / 2, width: S, height: S, opacity: near}}>
-          {PEOPLE.map(({c, r, n}, i) => {
+        {near > 0 && <div style={{position: 'absolute', left: px - S / 2 - L, top: py - S / 2, width: S, height: S, opacity: near, background: C.lane}}>
+          {PEOPLE.map(({c, r, n: who}, i) => {
             const [x, y] = [c * cw + (cw - pw) / 2, r * ch + (ch - ph) / 2];
             const [X, Y] = [px - S / 2 + x, py - S / 2 + y];
-            if (X > W || X < LEFT - pw || Y > H || Y < -ph) return null;
-            const ok = f >= E.heal + Math.hypot(c - 12.5, (r - 8) * 1.5) * 0.9;
-            return <Phone key={i} stay={STAYS[n]} see={ok ? 'old' : 'bad'} h={ph} style={{left: x, top: y}} />;
+            if (X > R || X < L - pw || Y > H || Y < -ph) return null;
+            const me = c === 12 && r === 8;
+            const ok = me || f >= E.heal + Math.hypot(c - 12.5, (r - 8) * 1.5) * 0.9;
+            return <Phone key={i} stay={STAYS[me ? 9 : who]} see={ok ? 'old' : 'bad'} h={ph} style={{left: x, top: y}} />;
           })}
         </div>}
-        {f >= E.far + 14 && f < E.s1 - 6 && <svg width={W} height={H} style={{position: 'absolute', left: -LEFT, top: 0}}><circle cx={px} cy={py} r={34} fill={C.paper} /><rect x={px - S / 2} y={py - S / 2} width={S} height={S} fill={C.lane} stroke={C.ink} strokeWidth={2.500} /><path d={`M${LEFT - 20} ${py}H${px - 34}`} stroke={C.paper} strokeWidth={14} /><circle cx={px} cy={py} r={34} fill="none" stroke={C.ink} strokeWidth={5} /><path d={`M${LEFT} ${py}H${px - 34}`} stroke={C.ink} strokeWidth={5} /></svg>}
+        {n < 0.9 && [26, R - L - 26].map((x, i) => <Paint key={i} x={x + (i ? 1 : -1) * 60 * n} dist={slowly(f) * 3} ink={C.ink} w={12} long={120} />)}
+        {f >= E.far + 14 && f < E.s1 - 6 && <svg width={W} height={H} style={{position: 'absolute', left: -L, top: 0}}><circle cx={px} cy={py} r={34} fill={C.road} /><rect x={px - S / 2} y={py - S / 2} width={S} height={S} fill={C.lane} stroke={C.ink} strokeWidth={2.500} /><path d={`M${LEFT - 20} ${py}H${px - 34}`} stroke={C.road} strokeWidth={14} /><circle cx={px} cy={py} r={34} fill="none" stroke={C.say} strokeWidth={5} /><path d={`M${LEFT} ${py}H${px - 34}`} stroke={C.say} strokeWidth={5} /></svg>}
       </div>
-      <div style={{...abs(72, 100), ...type(88, C.ink, 500), lineHeight: 1.1, letterSpacing: '-0.04em'}}>
-        <div style={{color: f >= E.not ? FADED : C.ink}}>400 people saw it.</div>
+      {n < 0.995 && <div style={{position: 'absolute', width: W, height: H, transform: `translateX(${R - 580}px)`}}><Watch f={f} /></div>}
+      <div style={{position: 'absolute', width: W, height: H, transform: `translateX(${-(X0 + 20) * opens(f) - LEFT * (1 - n)}px)`}}>
+      <div style={{...abs(72, 100), ...type(88, C.say, 500), lineHeight: 1.1, letterSpacing: '-0.04em'}}>
+        <div style={{color: f >= E.not ? C.dim : C.say}}>400 people saw it.</div>
         <div><Say f={f} at={E.not}>Not 4,000,000.</Say></div>
       </div>
       <div style={{...abs(60, 356, 720, 672), ...box(34)}}>
@@ -291,24 +335,30 @@ const Cost: React.FC<{f: number}> = ({f}) => {
         <div style={{...abs(32, 28, 656), ...type(28, C.ink, 500), display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 12}}>{fixed ? (track > 3.900 ? 'Everybody has it' : track > 0.5 ? 'No errors' : 'Fixed') : 'Rolled back'}{fixed && <Tick size={30} bg={C.green} ink="#fff" />}</div>
         {[0, 1, 2, 3].map((i) => <div key={i} style={abs(32, 96 + i * 138)}><Stop i={i} at={fixed ? track : 0} w={656} h={128} big={46} /></div>)}
       </div>
-      {wide > 0 && <div style={{...abs(X0 * (1 - wide), EDGES * (1 - wide), lerp(100 * PITCH, W, wide), lerp(100 * PITCH, H, wide)), background: C.lane}} />}
+      </div>
     </AbsoluteFill>
   );
 };
 
 // ---------------------------------------------------------------- the name
+/** The field of dots opens until it is the whole frame. The mark stands in it all the time, goes aside, and the name is there as a whole word. */
+const opens = (f: number) => go(f, E.end, 0.55);
 const End: React.FC<{f: number}> = ({f}) => {
-  const p = ramp(f, E.name, E.name + 14, ease.snap);
-  const [size, h] = [190, 226];
-  const word = (592 * size) / 160;
+  const o = opens(f);
+  const p = go(f, E.name, 0.5);
+  const size = 190;
+  const h = lerp(DM.h * PITCH, 226, o);
   const mw = (h * 88) / 190;
-  const x = lerp(960 - mw / 2, 960 - (mw + 46 + word) / 2, p);
-  const rise = ramp(f, E.end + 3, E.end + 17, ease.out);
+  const word = (592 * size) / 160;
+  const cx = lerp(lerp(X0 + (DM.c + DM.w / 2) * PITCH, 960, o), 960 - (46 + word) / 2, p);
+  const cy = lerp(EDGES + (DM.r + DM.h / 2) * PITCH, 480, o);
+  const [l, t] = [X0 * (1 - o), EDGES * (1 - o)];
+  const [r, u] = [(W - X0 - 100 * PITCH) * (1 - o), (H - EDGES - 100 * PITCH) * (1 - o)];
   return (
-    <AbsoluteFill style={{background: C.lane}}>
-      <div style={{...abs(0, H * (1 - rise), W, H * rise), overflow: 'hidden'}}><div style={{...abs(0, -H * (1 - rise), W, H)}}><Road f={f} lanes={SIDES} dist={(l) => drive(f, speed(l) * 2, [[E.name, E.line, speed(l) * 0.7]])} see={() => 'new'} ink={C.ink} /></div></div>
-      <div style={{...abs(x + mw + 46, 480 - 140, word * p, 280), overflow: 'hidden'}}><div style={{...type(size, C.ink, 600), position: 'absolute', right: 0, top: 26, width: word, letterSpacing: '-0.045em'}}>Slowlane</div></div>
-      <Mark h={h} ground={C.ink} dash={C.lane} run={8 * ramp(f, E.name - 2, E.name + 80, ease.out)} style={{position: 'absolute', left: x, top: 480 - h / 2}} />
+    <AbsoluteFill style={{background: C.lane, clipPath: o < 0.995 ? `inset(${t}px ${r}px ${u}px ${l}px)` : undefined}}>
+      <div style={{position: 'absolute', width: W, height: H, transform: `translateY(${(H + 60) * (1 - go(f, E.end + 5, 0.42))}px)`}}><Road f={f} lanes={SIDES} dist={(lane) => drive(f, speed(lane) * 2, [[E.name, E.line, speed(lane) * 0.7]])} see={() => 'new'} ink={C.ink} /></div>
+      <div style={{...type(size, C.ink, 600), position: 'absolute', left: cx + mw / 2 + 46, top: 366, letterSpacing: '-0.045em', opacity: clamp01((f - E.name - 3) / 2)}}>Slowlane</div>
+      <Mark h={h} ground={C.ink} dash={C.lane} run={8 * ramp(f, E.name - 2, E.name + 80, ease.out)} style={{position: 'absolute', left: cx - mw / 2, top: cy - h / 2}} />
       <div style={{...abs(0, 678, W), ...type(76, C.ink, 500), textAlign: 'center'}}><Say f={f} at={E.line}>One percent first.</Say></div>
     </AbsoluteFill>
   );
@@ -317,17 +367,15 @@ const End: React.FC<{f: number}> = ({f}) => {
 const Scene: React.FC = () => {
   const f = useCurrentFrame();
   if (f < E.road - 2) return <App f={f} />;
-  if (f < E.wide) return <Many f={f} />;
-  if (f < E.window) return <Wide f={f} />;
-  if (f < E.slow) return <Product f={f} />;
-  if (f < E.few) return <Slow f={f} />;
-  if (f < E.end + 4) return <Cost f={f} />;
-  return <End f={f} />;
+  if (f < E.wide) return <><Many f={f} />{f < E.road - 1 && null}</>;
+  if (f < E.window - 8) return <Wide f={f} />;
+  if (f < E.slow - 8) return <Product f={f} />;
+  if (f < E.few - 5) return <Slow f={f} />;
+  return <>{opens(f) < 0.995 && <Cost f={f} />}{f >= E.end - 3 && <End f={f} />}</>;
 };
 
 export const Film: React.FC = () => (
-  <AbsoluteFill style={{background: C.paper}}>
-    <Mix />
-    <Shutter samples={20} when={[[E.road - 1, E.road + 7], [E.mark - 3, E.mark + 4], [E.lean - 1, E.lean + 7], [E.watch, E.watch + 4], [E.far + 3, E.far + 15], [E.end - 3, E.end + 1]]}><AbsoluteFill style={{background: C.paper}}><Scene /></AbsoluteFill></Shutter>
+  <AbsoluteFill style={{background: C.road}}>
+    <Shutter samples={20} open={0.35} when={[[E.road - 1, E.road + 7], [E.mark - 3, E.mark + 4], [E.window - 2, E.window + 3], [E.lean - 1, E.lean + 7], [E.near - 3, E.near + 4], [E.slow - 5, E.slow + 5], [E.watch - 3, E.watch + 5], [E.few - 3, E.few + 4]]}><AbsoluteFill style={{background: C.road}}><Scene /></AbsoluteFill></Shutter>
   </AbsoluteFill>
 );
