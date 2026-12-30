@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, flashFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, stageFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, flashFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, stageFindings, planFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
 import {staged} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {loadPieces, pieceFindings} from './pieces.mjs';
@@ -101,12 +101,13 @@ add(
 const lettersFile = path.join(dir, 'letters.json');
 if (fs.existsSync(lettersFile)) add(letterFindings({film, letters: readJson(lettersFile), fonts}));
 
-// the mix
+// the mix. A film whose effects are in a plan leaves two decibels for the encoder
+const planFile = path.join(dir, 'sound', 'sfx-plan.json');
 if (!assets.mix) add([{level: 'warn', msg: `No mix yet (public/${film}/audio/mix.flac, .m4a or .wav). The film is silent.`}]);
 else {
   const file = path.join(ROOT, 'public', assets.mix);
   const l = loudness(file);
-  add(mixFindings({mixSeconds: duration(file), filmSeconds: TIMING.grid.total / 30, lufs: l?.lufs ?? null, peak: l?.peak ?? null}));
+  add(mixFindings({mixSeconds: duration(file), filmSeconds: TIMING.grid.total / 30, lufs: l?.lufs ?? null, peak: l?.peak ?? null, ceiling: fs.existsSync(planFile) ? -2 : -1}));
 }
 
 // what the sound tools wrote
@@ -117,7 +118,10 @@ const cueFile = path.join(ROOT, 'out', film, 'sound', 'cues-placed.json');
 if (fs.existsSync(cueFile)) add(cueFindings(readJson(cueFile), events));
 // a sound on every word or card of a group
 const cuesFile = path.join(dir, 'sound', 'cues.json');
-if (fs.existsSync(cuesFile)) add(staggerFindings(readJson(cuesFile), events, TIMING.declared));
+if (fs.existsSync(planFile)) {
+  add(planFindings(readJson(planFile), events));
+  if (fs.existsSync(cuesFile)) add([{level: 'error', msg: 'The film has sfx-plan.json and cues.json. Its effects belong in one of them: keep the plan.'}]);
+} else if (fs.existsSync(cuesFile)) add(staggerFindings(readJson(cuesFile), events, TIMING.declared));
 // the music on its own: does the film open on music, or on silence with a few effects over it
 const musicFile = path.join(ROOT, 'out', film, 'sound', 'music-only.wav');
 if (fs.existsSync(musicFile)) add(openingFindings({levels: momentary(musicFile, 4), lufs: loudness(musicFile)?.lufs ?? null}));

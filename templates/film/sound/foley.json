@@ -1,7 +1,0 @@
-{
- "about": "The sound of a hand, modelled by tools/sound/foley.py (its docstring lists every maker and knob). One soft press is all most product films need.",
- "seed": 3,
- "sounds": {
-  "press": {"variants": 1, "make": "felt", "note": "E", "size": 0.35}
- }
-}

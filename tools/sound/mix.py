@@ -36,7 +36,7 @@ THE CUES (films/hourfold/sound/cues.json is a whole one)
      "play": ["tap-light", "tap-heavy"],   a sound from foley.json or sfx.json, or a list dealt out in order
      "level": [-12, -6],             peak in dBFS, against a bed at -16 LUFS
      "pan": [-0.3, 0.3],             -1 to 1; a rule of thumb is (x - 0.5) * 1.2 for a thing at x across the screen
-     "class": "hero",                hero | secondary | texture | key: how far it must stand out, how far the music dips
+     "class": "hero",                hero | secondary | texture | key | felt: how far it must stand out, how far the music dips
      "room": -15,                    dB of the score's own room on it, so both sound recorded in one place
      "offset_ms": -330,              only when the sound must start before the thing it belongs to; say why in "why"
      "sharp": "why"}],               keeps a sound the check calls SHARP: someone heard it in the film and wants the edge
@@ -60,7 +60,8 @@ from score import convolve, glue, impulse, round_peaks
 CLASSES = {'hero':      (4.0, 10.0, -2.5, 4.5, 5.0),
            'secondary': (1.0, 9.0, -5.0, 2.5, 3.0),
            'key':       (-6.0, 12.0, -17.0, 0.8, 0.0),
-           'texture':   (-4.0, 7.0, -12.0, 0.0, 0.0)}
+           'texture':   (-4.0, 7.0, -12.0, 0.0, 0.0),
+           'felt':      (-6.0, 0.0, 0.0, 1.0, 1.0)}      # what sfx-plan.json plays: exactly as loud as the plan says, and the music gives at most 2 dB
 LOST = 4.0                                      # this far under its target, a cue counts as inaudible
 BANDS = [(60, 400), (400, 2500), (2500, 11000)]
 
@@ -100,7 +101,7 @@ def place(sheet, film, foley):
             at = events[ev] / film['fps'] + c.get('offset_ms', 0) / 1000
             placed.append(dict(event=ev, sound=name, file=f['file'], source=f['from'], frame=events[ev], at=at, x=x, start=int(round((at - f['hit']) * SR)),
                                level=float(deal(c.get('level'), i, -10)), pan=float(deal(c.get('pan'), i, 0)), room=deal(c.get('room'), i), cls=c.get('class', 'secondary'), gain=0.0,
-                               offset=c.get('offset_ms', 0), whole=f.get('whole', False), sharp_ok=bool(c.get('sharp'))))
+                               offset=c.get('offset_ms', 0), whole=f.get('whole', False), comes=f.get('comes'), sharp_ok=bool(c.get('sharp'))))
     return sorted(placed, key=lambda p: p['at'])
 
 
@@ -143,7 +144,11 @@ class Masking:
 def found_at(p):
     """Where a listener would put the hit, in seconds: the first time the sound is a quarter as strong as it gets.
     A take that plays whole ("at": "start" in sfx.json) counts from its first sound, a thirtieth of its loudest.
-    It looks at the audio only, so a wrong hit point in the index shows up here."""
+    One that comes slowly has no hit: a swell of air is where it is loudest, and a chord that opens is there at two thirds
+    of its height. It looks at the audio only, so a wrong hit point in the index shows up here."""
+    if p['comes']:
+        e = rms_env(p['x'], 60 if p['comes'] == 'peak' else 20)
+        return (p['start'] + int(np.argmax(e if p['comes'] == 'peak' else e > e.max() * 2 / 3))) / SR
     e = rms_env(p['x'] if p['whole'] else band(p['x'], lo=250), 4)
     return (p['start'] + int(np.argmax(e > e.max() / (30 if p['whole'] else 4)))) / SR
 
@@ -252,7 +257,7 @@ def main():
     for p in placed:
         s, at = hear(p), found_at(p)
         err = (at - p['at']) * film['fps']
-        row = dict(event=p['event'], frame=p['frame'], hit_frame=round(at * film['fps'] - p['offset'] / 1000 * film['fps'], 2), sound=p['file'], source=p['source'], cls=p['cls'], level_db=round(p['level'] + p['gain'], 1),
+        row = dict(event=p['event'], frame=p['frame'], at=round(p['at'], 4), hit_frame=round(at * film['fps'] - p['offset'] / 1000 * film['fps'], 2), sound=p['file'], source=p['source'], cls=p['cls'], level_db=round(p['level'] + p['gain'], 1),
                    raised_db=round(p['gain'], 1), stands_out_db=round(s, 1), error_frames=round(err, 2), offset_ms=p['offset'])
         report.append(row)
         off += [row] if abs(err) > 0.5 else []

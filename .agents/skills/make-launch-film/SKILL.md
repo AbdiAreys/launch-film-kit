@@ -99,7 +99,7 @@ Then build one component that draws the whole film. Each thing is on it from the
 
 ## 7. One piece of music
 
-Skill [score-launch-film](../score-launch-film/SKILL.md). One piece from the first frame to the last that never stops or jumps for the picture. What a hand touches is heard, softly.
+Skill [score-launch-film](../score-launch-film/SKILL.md). One piece from the first frame to the last that never stops or jumps for the picture. Effects are felt and hardly heard: [launch-sfx](../launch-sfx/SKILL.md).
 
 ## 8. Three rounds
 

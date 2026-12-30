@@ -19,7 +19,7 @@ const checkout = () => {
 test('new: a film starts as a product film, nearly empty, with its brief, its sound and nothing to copy', () => {
   const root = checkout();
   const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 10});
-  assert.deepEqual(files, ['Film.tsx', 'banned.txt', 'brief.md', 'credits.md', 'fonts.json', 'index.ts', 'kit.tsx', 'sound/cues.json', 'sound/foley.json', 'sound/music-plan.json', 'sound/score.json', 'timing.ts']);
+  assert.deepEqual(files, ['Film.tsx', 'banned.txt', 'brief.md', 'credits.md', 'fonts.json', 'index.ts', 'kit.tsx', 'sound/music-plan.json', 'sound/score.json', 'sound/sfx-plan.json', 'timing.ts']);
   const of = (f) => fs.readFileSync(path.join(root, 'films', 'northwind', f), 'utf8');
   for (const f of files) assert.doesNotMatch(of(f), /__[A-Z_0-9]+__/, `${f} has no unfilled token`);
   for (const f of files.filter((x) => x.endsWith('.json'))) JSON.parse(of(f));

@@ -275,13 +275,13 @@ export const captureFindings = (sources, briefText = '') => {
 };
 
 /** The mix against the film: length within a frame, -14 LUFS +-0.5, true peak at or under -1 dBTP. */
-export const mixFindings = ({mixSeconds, filmSeconds, lufs, peak}, fps = 30) => {
+export const mixFindings = ({mixSeconds, filmSeconds, lufs, peak, ceiling = -1}, fps = 30) => {
   const out = [];
   if (mixSeconds === null) return [f('error', 'The mix file cannot be read by ffprobe. Re-export it (npm run sound).')];
   if (Math.abs(mixSeconds - filmSeconds) > 1 / fps + 1e-6) out.push(f('error', `The mix is ${mixSeconds.toFixed(3)} s and the film is ${filmSeconds.toFixed(3)} s: they must match within one frame (${(1000 / fps).toFixed(0)} ms).`));
   if (lufs === null) out.push(f('error', 'Could not measure the mix loudness.'));
   else if (Math.abs(lufs + 14) > 0.5) out.push(f('error', `The mix is ${lufs.toFixed(1)} LUFS; it should be -14 (between -14.5 and -13.5).`));
-  if (peak !== null && peak > -1) out.push(f('error', `The mix peaks at ${peak.toFixed(1)} dBTP; it must stay at or under -1.`));
+  if (peak !== null && peak > ceiling + 0.05) out.push(f('error', `The mix peaks at ${peak.toFixed(1)} dBTP; it must stay at or under ${ceiling}.`));
   return out;
 };
 
@@ -292,20 +292,57 @@ export const mixFindings = ({mixSeconds, filmSeconds, lufs, peak}, fps = 30) => 
  * music. We excused a plop on each of them with a "why", and the film's owner called the effects "really bad". */
 export const staggerFindings = (sheet, events, declared = []) => {
   const out = [];
-  const glob = (p) => new RegExp(`^${p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^.]+').replace(/\?/g, '.')}$`);
   for (const c of sheet?.cues ?? []) {
     for (const p of [c.on].flat()) {
-      const hits = Object.entries(events).filter(([k]) => glob(p).test(k)).map(([, v]) => v);
+      const hits = Object.entries(events).filter(([k]) => pattern(p).test(k)).map(([, v]) => v);
       const burst = declared.find(({from, to}) => hits.filter((v) => v >= from && v <= to).length >= 3);
       if (burst) out.push(f('error', `"${p}" plays a sound on the pictures of the burst at frames ${burst.from} to ${burst.to}. A picture that changes has no sound of its own: cut it on the music and move the cue to "silent" (docs/craft-sound.md, "What gets a sound").`));
     }
     if (['key', 'texture'].includes(c.class) || c.why) continue;
     for (const p of [c.on].flat()) {
-      const frames = Object.entries(events).filter(([k]) => glob(p).test(k)).map(([, v]) => v).sort((a, b) => a - b);
+      const frames = Object.entries(events).filter(([k]) => pattern(p).test(k)).map(([, v]) => v).sort((a, b) => a - b);
       let run = 1;
       for (let i = 1; i < frames.length && run < 3; i++) run = frames[i] - frames[i - 1] < 11 ? run + 1 : 1;
       if (run >= 3) out.push(f('warn', `"${p}" plays a sound on each of a run of events under 11 frames apart. If they are the words of a line or one group of things, give the group one sound or none (docs/craft-sound.md); if each really needs its own, say why in the cue's "why".`));
     }
+  }
+  return out;
+};
+
+const pattern = (p) => new RegExp(`^${p.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^.]+').replace(/\?/g, '.')}$`);
+/** The five sounds for a screen, with the quietest and the loudest each may be, in dB against a mix at -14 LUFS. The skill launch-sfx says what each is for. */
+export const RECIPES = {ceramic_tick: [-16, -13], soft_bubble_pop: [-14, -11], velvet_air_swell: [-18, -14], sub_weight_drop: [-11, -8], warm_chord_shimmer: [-17, -14]};
+const MAKERS = ['stone', 'struck', 'felt', 'key', 'paper', 'roller', 'wind', 'slap', 'scrape', 'tone', 'click', 'sample', 'layers'];
+/** Every place where a plan plays a sound, in the order of the film. */
+export const planHits = (plan, events) => (plan?.cues ?? []).flatMap((cue) => [cue.on].flat().flatMap((p) => Object.entries(events).filter(([k]) => pattern(String(p)).test(k)).map(([event, frame]) => ({cue, event, frame})))).sort((a, b) => a.frame - b.frame);
+
+/** films/<film>/sound/sfx-plan.json: effects that are felt and hardly heard. Each has a reason, a place and a level from its own range, and there are few of them. */
+export const planFindings = (plan, events) => {
+  const out = [];
+  const stop = (msg) => out.push(f('error', msg));
+  for (const c of plan?.cues ?? []) {
+    const name = `"${[c.on].flat().join(', ')}"`;
+    for (const p of [c.on].flat()) if (!Object.keys(events).some((k) => pattern(String(p)).test(k))) stop(`sfx-plan.json: no picture event matches "${p}".`);
+    if (!(c.recipe in RECIPES) && !MAKERS.includes(c.recipe)) { stop(`sfx-plan.json: ${name} plays "${c.recipe}", which nobody makes. There are: ${[...Object.keys(RECIPES), ...MAKERS].join(', ')}.`); continue; }
+    if (String(c.why ?? '').trim().length < 12) stop(`sfx-plan.json: ${name} does not say why it sounds. Write in "why" what somebody sees at that moment that would make a sound, or move it to "silent".`);
+    const [low, high] = RECIPES[c.recipe] ?? [-20, -8];
+    if (typeof c.gain !== 'number' || c.gain < low || c.gain > high) stop(`sfx-plan.json: ${name} is at ${c.gain} dB. A ${c.recipe} is between ${low} and ${high}: louder is heard instead of felt, quieter is not there.`);
+    if (Math.abs(c.pan ?? 0) > 0.5) out.push(f('warn', `sfx-plan.json: ${name} is panned to ${c.pan}. Past 0.5 it leaves the picture for somebody with headphones.`));
+  }
+  const hits = planHits(plan, events);
+  const of = (...kinds) => hits.filter((h) => kinds.includes(h.cue.recipe));
+  if (of('sub_weight_drop').length > 2) stop(`sfx-plan.json: ${of('sub_weight_drop').length} sub drops. A film has weight under one or two moments, the name and the end, or under none.`);
+  if (of('warm_chord_shimmer').length > 2) stop(`sfx-plan.json: ${of('warm_chord_shimmer').length} chords. One when it works at last, and perhaps one at the end.`);
+  const air = of('velvet_air_swell', 'wind');
+  air.slice(1).forEach((h, i) => { if (h.frame - air[i].frame < 90) stop(`sfx-plan.json: air under "${air[i].event}" and again under "${h.event}", ${h.frame - air[i].frame} frames later. Air belongs to one large move, never to one after another: leave three seconds between them.`); });
+  // typing is one thing: keys closer than 11 frames to each other count once
+  const typed = (h) => ['ceramic_tick', 'key'].includes(h.cue.recipe);
+  const single = hits.filter((h, i) => !(i && typed(h) && typed(hits[i - 1]) && h.frame - hits[i - 1].frame < 11));
+  const crowd = single.find((h, i) => i >= 8 && h.frame - single[i - 8].frame < 300);
+  if (crowd) stop(`sfx-plan.json: more than 8 sounds in the ten seconds before "${crowd.event}". Take out the ones the film can do without: play it without each and see whether anybody would miss it.`);
+  for (const c of (plan?.cues ?? []).filter((x) => !['ceramic_tick', 'key'].includes(x.recipe))) {
+    const own = hits.filter((h) => h.cue === c);
+    if (own.some((h, i) => i >= 2 && h.frame - own[i - 1].frame < 11 && own[i - 1].frame - own[i - 2].frame < 11)) stop(`sfx-plan.json: "${[c.on].flat().join(', ')}" sounds on each of a group. A group gets one sound, on the first or the last (docs/craft-sound.md, "What gets a sound").`);
   }
   return out;
 };

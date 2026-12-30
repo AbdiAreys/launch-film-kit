@@ -192,42 +192,33 @@ sung = high(aah * mix + ooh * (1 - mix), 220)
 sung = 0.3 * sung + room(sung, 3.6, 4200, 0.8, 11)
 sung *= curve((0, .25), (E['near'], .35), (E['dark'], .3), (E['dark'] + .5, .7), (E['back'] - .1, 1), (E['mark'], .5), (E['window'], .3), (E['dive1'], .35), (E['letter'], .8), (E['answer'] - .1, 1.3), (E['answer'] + .5, .6), (E['again'], .5), (E['kept'], .9), (E['all'], .7), (E['end'], 1.2), (LEN, 1)) * (0.55 + 0.45 * duck)
 
-# ---- air that rises into the four places where the picture turns: part of the bed, no blow at the end of it
-air = np.zeros((2, N))
-noise = R.standard_normal((2, N))
-for ev, secs, g in (('back', 1.0, .1), ('dive1', .5, .07), ('dive2', .5, .07), ('dive3', .5, .08), ('answer', 1.0, .14), ('all', 1.5, .1), ('end', 1.4, .16)):
-    a0, a1 = int((E[ev] - secs) * SR), int(E[ev] * SR)
-    n = a1 - a0; u = np.arange(n) / n
-    air[:, a0:a1] += g * u ** 2.2 * noise[:, a0:a1]
-    m = int(.5 * SR); air[:, a1:a1 + m] += g * noise[:, a1:a1 + m] * np.exp(-np.arange(m) / SR / .12)
-air = low(high(air, 900), 6500) * (0.5 + 0.5 * duck)
-
+# The hand, the air under the large moves and the weight under the name are effects, not music: they are in sfx-plan.json.
 # ---- low bells on the words that matter, in the chord that is sounding
 bell = np.zeros(N)
 def ring(at, note, g):
     n = int(2.2 * SR); kk = np.arange(n) / SR; f = hz(note)
     w = np.sin(2 * np.pi * f * kk + 2.2 * np.exp(-kk / .12) * np.sin(2 * np.pi * f * 2 * kk)) * np.exp(-kk / .5)
     put(bell, at, w * np.minimum(1, kk / .002), g)
-for ev, note, g in (('pick', 65, .2), ('say', 63, .2), ('del', 60, .24), ('reason', 65, .3), ('name', 72, .3), ('press', 68, .26), ('choose', 72, .2),
-                    ('dive2', 67, .2), ('letter', 65, .28), ('read', 68, .3), ('answer', 65, .34), ('del2', 60, .28), ('kept', 65, .3), ('all', 68, .3), ('end', 65, .4), ('end', 72, .3), ('line', 77, .24)):
+for ev, note, g in (('pick', 65, .2), ('say', 63, .2), ('reason', 65, .3), ('name', 72, .3), 
+                    ('dive2', 67, .2), ('letter', 65, .28), ('read', 68, .3), ('answer', 65, .34), ('all', 68, .3), ('end', 65, .4), ('end', 72, .3), ('line', 77, .24)):
     ring(round(E[ev] / (BEAT / 4)) * BEAT / 4, note, g)   # on the grid, so that it is music and not an effect
 bell = low(np.stack([bell, bell]) * .7 + room(bell, 2.6, 5000, .6, 13), 5200)
 
 fall = np.zeros(N)
 k = np.arange(int(1.9 * SR)) / SR
-for ev, g in (('dark', .8), ('back', .75), ('mark', 1.15), ('answer', 1), ('lit', .85), ('end', 1.15)):
+for ev, g in (('dark', .8), ('back', .75), ('mark', 1.15), ('answer', 1), ('lit', .85)):
     f0 = hz(root(E[ev]) - 12)
     w = np.tanh(1.5 * np.sin(2 * np.pi * np.cumsum(f0 + 2.1 * f0 * np.exp(-k / .055)) / SR)) * np.exp(-k / .5) * np.minimum(1, k / .002)
     put(fall, round(E[ev] / BEAT) * BEAT, w, g)
 skin = np.zeros(N)
-for ev, g in (('dark', .5), ('back', .7), ('mark', 1.15), ('answer', 1), ('lit', .8), ('end', 1.15)):
+for ev, g in (('dark', .5), ('back', .7), ('mark', 1.15), ('answer', 1), ('lit', .8)):
     n = int(.25 * SR)
     put(skin, round(E[ev] / BEAT) * BEAT, low(high(R.standard_normal(n), 350), 3200) * env(n, .001, .045), g)
 answer = high(room(skin + .25 * fall, 3.2, 3600, 1, 17), 160)
 
 st = lambda x: x if x.ndim == 2 else np.stack([x, x])
-DESK = {'kick': -10, 'fall': -11, 'bass': -17, 'rumble': -20, 'stab': -17, 'run': -19.5, 'sung': -20.5, 'hall': -19, 'bell': -21, 'clap': -22.5, 'hat': -25.5, 'air': -27}
-raw = {'kick': kick, 'fall': fall, 'bass': bass, 'rumble': rumble, 'stab': stab, 'run': run, 'sung': sung, 'hall': answer, 'bell': bell, 'clap': clap, 'hat': hat, 'air': air}
+DESK = {'kick': -10, 'fall': -11, 'bass': -17, 'rumble': -20, 'stab': -17, 'run': -19.5, 'sung': -20.5, 'hall': -19, 'bell': -21, 'clap': -22.5, 'hat': -25.5}
+raw = {'kick': kick, 'fall': fall, 'bass': bass, 'rumble': rumble, 'stab': stab, 'run': run, 'sung': sung, 'hall': answer, 'bell': bell, 'clap': clap, 'hat': hat}
 def loud(x):
     m = x[:, :N // 4800 * 4800].reshape(2, -1, 4800)
     return np.percentile(np.sqrt((m ** 2).mean((0, 2))), 92) + 1e-9

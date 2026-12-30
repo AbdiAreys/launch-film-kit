@@ -7,10 +7,11 @@ import {join, relative, resolve} from 'node:path';
 import {flags} from './eleven.mjs';
 import {REPO, die, loadFilm, paths, rel} from './film.mjs';
 
-const HELP = `npm run sound -- <film> [--score own | elevenlabs | samples | track:<file>] [--foley takes | models] [--take N]
+const HELP = `npm run sound -- <film> [--plan] [--score own | elevenlabs | samples | track:<file>] [--foley takes | models] [--take N]
 
 Makes the film's sound and puts the finished mix in public/<film>/audio/mix.flac, where the film plays it from.
 
+--plan    only checks films/<film>/sound/sfx-plan.json and prints every effect with its frame, its level and its reason. Makes no sound
 --score   where the music comes from
             own          films/<film>/sound/make.py, a script that plays the whole sound itself (see films/moons). No key needed
             elevenlabs   a take you made with compose.mjs, cut to the film's bars (conform.json)
@@ -31,12 +32,13 @@ if (!argv.length || argv.includes('--help') || argv.includes('-h')) {
   console.log(HELP);
   process.exit(argv.length ? 0 : 1);
 }
-const a = flags(argv, {score: String, foley: String, take: Number});
+const a = flags(argv, {plan: Boolean, score: String, foley: String, take: Number});
 if (a._.length !== 1) die(`Name one film.\n\n${HELP}`);
 const film = await loadFilm(a._[0]);
 const id = film.film;
 const p = paths(id);
 const sound = (name) => join(p.sound, name);
+const plan = existsSync(sound('sfx-plan.json')); // the effects of the film, each with its reason; the older films have cues.json and foley.json
 
 const run = (label, cmd, args, ok = [0]) => {
   console.log(`\n${label}`);
@@ -48,6 +50,12 @@ const run = (label, cmd, args, ok = [0]) => {
 };
 const py = (label, script, args, ok) => run(label, 'uv', ['run', '--quiet', `tools/sound/${script}`, ...args], ok);
 const need = (file, why) => existsSync(file) || die(`No ${rel(file)}. ${why}`);
+
+if (a.plan) {
+  if (!plan) die(`No ${rel(sound('sfx-plan.json'))}. The skill launch-sfx shows one.`);
+  run('The plan', process.execPath, ['tools/sound/plan.mjs', id]);
+  process.exit(0);
+}
 
 // where the music comes from
 const musicDir = join(p.takes, 'music');
@@ -67,11 +75,12 @@ if (!track && !['own', 'elevenlabs', 'samples'].includes(score)) die(`--score ${
 if (a.take != null && score !== 'elevenlabs') die('--take only goes with --score elevenlabs');
 const foley = a.foley ?? (['own', 'samples'].includes(score) ? 'models' : 'takes');
 if (!['takes', 'models'].includes(foley)) die(`--foley ${foley}: use takes or models`);
-need(sound('cues.json'), 'It says which sound plays on which event; the format is at the top of tools/sound/mix.py.');
-const own = score === 'own' && !existsSync(sound('foley.json')); // make.py plays every sound, so nothing has to be modelled
-if (!own) need(sound('foley.json'), 'It lists the sounds to model; the format is at the top of tools/sound/foley.py.');
+if (!plan) need(sound('cues.json'), 'It says which sound plays on which event; the format is at the top of tools/sound/mix.py.');
+const own = !plan && score === 'own' && !existsSync(sound('foley.json')); // make.py plays every sound, so nothing has to be modelled
+if (!own && !plan) need(sound('foley.json'), 'It lists the sounds to model; the format is at the top of tools/sound/foley.py.');
 
 run('Events', process.execPath, ['tools/sound/events.mjs', id]);
+if (plan) run('The plan', process.execPath, ['tools/sound/plan.mjs', id]);
 
 mkdirSync(p.work, {recursive: true});
 let bed = join(p.work, 'bed.wav');
@@ -98,12 +107,13 @@ if (score === 'own') {
 
 const folder = join(p.work, 'foley');
 const picks = foley === 'takes' && existsSync(sound('sfx.json')) ? ['--takes', rel(join(p.takes, 'sfx')), '--picks', rel(sound('sfx.json'))] : [];
-const models = own ? join(p.work, 'foley.json') : sound('foley.json');
+const models = own || plan ? join(p.work, 'foley.json') : sound('foley.json');
 if (own) writeFileSync(models, '{"seed": 1, "sounds": {}}\n');
 py('Foley', 'foley.py', [rel(models), rel(folder), ...picks]);
 
 // 3 means the mix is made but a cue is late, buried or missing
-const status = py('Mix', 'mix.py', [id, '--bed', rel(bed)], [0, 3]);
+const status = py('Mix', 'mix.py', [id, '--bed', rel(bed), ...(plan ? ['--cues', rel(join(p.work, 'cues.json'))] : [])], [0, 3]);
+if (plan) py('Every effect on its frame', 'marks.py', [id]);
 
 // FLAC, not AAC: an AAC encoder puts about 21 ms of silence in front, and not every player takes it off again.
 mkdirSync(p.public, {recursive: true});
@@ -114,4 +124,4 @@ const made = Object.values(JSON.parse(readFileSync(join(folder, 'index.json'), '
 const taken = made.filter((f) => f[0].from === 'take').length;
 console.log(`${rel(out)}: ${(statSync(out).size / 1e6).toFixed(1)} MB. Music: ${track ? rel(track) : score === 'own' ? 'its own make.py' : score === 'samples' ? 'score.json on assets/samples' : 'an ElevenLabs take'}. Effects: ${made.length - taken} modelled, ${taken} from takes.`);
 if (track || score === 'elevenlabs' || taken) console.log('This mix holds audio that is not CC0. Check its licence before you put the file in a public repo.');
-if (status) die(`\nThe mix is made, but the lines above marked OFF FRAME, INAUDIBLE or NO SOUND need fixing in ${rel(sound('cues.json'))}.`);
+if (status) die(`\nThe mix is made, but the lines above marked OFF FRAME, INAUDIBLE or NO SOUND need fixing in ${rel(sound(plan ? 'sfx-plan.json' : 'cues.json'))}.`);

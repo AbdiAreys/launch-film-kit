@@ -42,15 +42,16 @@ of the tool that reads it.
 
 | File | What it says | Read by |
 | --- | --- | --- |
-| `cues.json` | which sound plays on which picture event | `mix.py` |
-| `foley.json` | the sounds to model | `foley.py` |
+| `sfx-plan.json` | every effect, its event, its level and its reason ([launch-sfx](../.agents/skills/launch-sfx/SKILL.md)) | `plan.mjs`, which writes the next two into `out/` |
+| `cues.json` | in older films: which sound plays on which picture event | `mix.py` |
+| `foley.json` | in older films: the sounds to model | `foley.py` |
 | `score.json` | the arrangement for the sampler | `score.py` |
 | `make.py` | the whole sound as one script, called with `events.json` and the file to write. [Moons](../films/moons/sound/make.py) has one | `sound.mjs` |
 | `music-plan.json` | the arrangement in words, for ElevenLabs | `compose.mjs` |
 | `sfx.json` | the effect prompts, and the takes you picked | `sfx.mjs`, `foley.py` |
 | `conform.json` | which bar of a track goes under which bar of the film | `conform.py` |
 
-`npm run new` gives a film a small `score.json`, `music-plan.json`, `foley.json` and `cues.json`, so it has sound from the first minute.
+`npm run new` gives a film a small `score.json`, `music-plan.json` and `sfx-plan.json`, so it has sound from the first minute.
 
 ## Before starting
 
@@ -167,6 +168,8 @@ and make those first if you have credits for only a few.
 - A cue never shares its moment with a drum hit that does the same job. Take the drum out of the score there.
 
 ### 6. Cues
+
+A new film writes `sfx-plan.json` and nothing else for its effects: [launch-sfx](../.agents/skills/launch-sfx/SKILL.md) has the format, the five sounds and the limits. The rest of this step is the format underneath, for older films and for a film of pictures.
 
 `cues.json` names events, never frames: `{"on": "find.hop.*", "play": "hop", "level": [-10, -9, -9, -9],
 "class": "secondary"}`. Lists are dealt out over the matching events in order. The class says how far a cue must stand out and how

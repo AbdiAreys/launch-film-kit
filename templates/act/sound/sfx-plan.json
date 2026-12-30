@@ -1,0 +1,11 @@
+{
+ "about": "Every effect of the film and why it is there (skill launch-sfx). A cue names an event from timing.ts, never a frame. npm run sound -- <film> --plan prints them with their frames. Every event stands in cues or in silent.",
+ "seed": 3,
+ "cues": [
+  {"on": "main.press", "recipe": "ceramic_tick", "gain": -14, "pan": 0, "why": "The hand presses the product's one control"}
+ ],
+ "silent": {
+  "main.name": "a word makes no sound",
+  "main.line": "a word makes no sound"
+ }
+}
