@@ -28,12 +28,12 @@ export const aim = (a: Arm) => REST[a].way[12];
 
 /** Where the star lies: its disc is at (x, y), `k` times its size, turned by `r` radians. */
 export type Lie = {x: number; y: number; k: number; r: number};
-/** One arm, or a piece that was one. `grow` 0 to 1. `root`: how far from the middle it starts, 1 where it grew. `curl` bends it, most at the tip. `white` is how far it has turned, from the tip. `off` moves it away and turns it about its middle. */
-export type Piece = {arm: Arm; grow?: number; root?: number; curl?: number; white?: number; off?: {x: number; y: number; r: number}};
+/** One arm, or a piece that was one. `grow` 0 to 1. `curl` bends it, most at the tip. `white` is how far it has turned, from the tip. `off` moves it away and turns it about its middle. */
+export type Piece = {arm: Arm; grow?: number; curl?: number; white?: number; off?: {x: number; y: number; r: number}};
 
 const bent = (p: Piece, lie: Lie) => {
   const R = REST[p.arm]; const g = p.grow ?? 1; const curl = p.curl ?? 0;
-  const near = p.root ?? lerp(0.3, 1, g); const pts: [number, number][] = [[R.root[0] * near, R.root[1] * near]];
+  const near = lerp(0.3, 1, g); const pts: [number, number][] = [[R.root[0] * near, R.root[1] * near]];
   for (let i = 0; i < N; i++) { const s = (i + 0.5) / N; const w = R.way[i] + curl * s * s; const l = pts[i]; pts.push([l[0] + R.step[i] * g * Math.cos(w), l[1] + R.step[i] * g * Math.sin(w)]); }
   const o = p.off; const m = pts[N / 2];
   const [ca, sa] = [Math.cos(lie.r), Math.sin(lie.r)];
@@ -82,10 +82,10 @@ export const layersOf = (b: Body, shade: string): {shadow: Layer[]; body: Layer[
 };
 
 /** The names of the places, painted on the arms: every point of every letter is bent with the arm under it. */
-export const Names: React.FC<{bodies: Body[]; opacity?: number}> = ({bodies, opacity = 1}) => (opacity <= 0 ? null : 
-  <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity}}>{bodies.flatMap((b, n) => {
-    const see = clamp01((b.lie.k - 0.3) / 0.12);
-    return see <= 0 ? [] : b.pieces.filter((p) => (p.grow ?? 1) > 0.12).map((p) => {
+export const Names: React.FC<{bodies: Body[]}> = ({bodies}) => (
+  <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>{bodies.flatMap((b, n) => {
+    const see = clamp01((b.lie.k - 0.45) / 0.18);
+    return see <= 0 ? [] : b.pieces.filter((p) => (p.grow ?? 1) > 0.42).map((p) => {
       const {name, back, mid} = PLACE[p.arm]; const q = bent(p, b.lie); const wide = wordWidth(FONT, name, EM, -2); const w = p.white ?? 0;
       return word(FONT, name, EM, -wide / 2, EM * 0.355, -2).map((l, i) => {
         const s = mid + ((back ? -1 : 1) * (l.x + l.w / 2)) / q.long;
@@ -95,7 +95,7 @@ export const Names: React.FC<{bodies: Body[]; opacity?: number}> = ({bodies, opa
           const z = Math.hypot(bx - ax, by - ay) || 1; const [tx, ty] = [(bx - ax) / z, (by - ay) / z]; const v = (y * q.half(at)) / 76 * (back ? -1 : 1);
           return `${(px - ty * v).toFixed(1)} ${(py + tx * v).toFixed(1)}`;
         }).join('L')}Z`).join('');
-        return <path key={`${n}${p.arm}${p.off ? 'x' : ''}${i}`} d={d} fill={dead ? C.ink : C.on} stroke={dead ? C.ink : C.on} strokeWidth={5.5 * b.lie.k * Math.sqrt(q.g)} strokeLinejoin="round" fillRule="evenodd" opacity={see} />;
+        return <path key={`${n}${p.arm}${p.off ? 'x' : ''}${i}`} d={d} fill={dead ? C.ink : C.on} stroke={dead ? C.ink : C.on} strokeWidth={5.5 * b.lie.k * Math.sqrt(q.g)} strokeLinejoin="round" fillRule="evenodd" opacity={see * clamp01((q.g - 0.42) / 0.12)} />;
       });
     });
   })}</svg>

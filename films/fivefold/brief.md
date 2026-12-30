@@ -22,7 +22,7 @@ The product does not exist, so these are its rules.
 
 - Fivefold keeps a database in five places at once, and each of the five holds everything.
 - Lose any four, and the fifth goes on alone. The other four grow back from it by themselves.
-- You can practise it on your own database: "Pull the plug on" 1, 2, 3 or 4 of them.
+- You can practise it on your own database: "Places to unplug", 1, 2, 3 or 4 of them.
 - The one case: Tern Ferries sells tickets from it. Four places are cut off, 41 seconds later all five are there again, and no ticket is lost.
 
 ## What it does, in one act
@@ -37,10 +37,10 @@ The product does not exist, so these are its rules.
 | --- | --- | --- |
 | Your database, in five places. Lose one. | The arm called Frankfurt turns white and breaks off, and a new one pushes it out of the picture | 0 to 2.5 |
 | Lose two. | Oregon and Tokyo go, and are back | 2.5 to 5 |
-| Lose four. Keep one. | Everything goes but São Paulo. It lies there alone, for the longest rest of the film. Then a small star buds on its end, and is whole | 5 to 9 |
+| Lose four. Keep one. | Four arms fly off in four directions. São Paulo lies there with the middle and four stumps. They grow, and it is whole | 5 to 9 |
 | Tickets sold today | The frame is a panel of the product. A hand pulls the plug on four, and the tickets go on being sold from one | 9 to 14.5 |
-| Always up* | The star is the asterisk, the one every uptime promise has. It loses four arms, and the promise still stands | 14.5 to 18 |
-| Fivefold. One is enough. | Out of the last arm comes the largest star of the film | 18 to 20 |
+| Always up. | The whole star, large, with all five names | 14.5 to 16 |
+| Fivefold | It comes apart into its five arms, and every arm becomes a whole star. Five of them stand round the name | 16 to 18 |
 
 ## How one picture becomes the next
 
@@ -51,12 +51,11 @@ There is no cut. The frames are in [timing.ts](timing.ts).
 | `back1` | Four arms on coral, the white one beside them | The star | Five arms on shell. The new arm pushes the old one out, and calm spreads from the star |
 | `snap2` | Five arms on shell | Three of them | Coral, which opens from the breaks |
 | `back2` | Three arms on coral | The star | Five arms on shell |
-| `snap4` | Five arms on shell | One arm | That arm alone on coral. The white rest leaves in one piece |
-| `comet` | One arm | That arm | A comet: the arm with a small star on its end |
-| `whole` | The comet | The arm, and its small star | The star, on shell |
+| `snap4` | Five arms on shell | One arm and the middle | That arm with four stumps, on coral. The white arms leave in four directions |
+| `whole` | One arm with four small ones, what biologists call a comet | All of it | The star, on shell |
 | `screen` | The whole frame | The star on its ground, as one picture | The large panel of the product |
-| `claim` | The panel | The panel, which is the frame again, and the star | The promise, and its asterisk |
-| `name` | The asterisk's last arm | That arm | The largest star, on the colour of the sea |
+| `claim` | The panel | The panel, which is the frame again, and the star | The promise beside the star |
+| `name` | One star | Each of its arms | Five stars, on the colour of the sea |
 
 ## The look
 
@@ -85,3 +84,21 @@ What would make somebody think another film came from this kit: Chameleon has th
 2. Frames 286, 320, 347, 377, 401 and 426: when a ticket is sold the list has three rows and a hole for a quarter of a second. Instead: the new one comes in from above while the others make room.
 3. Frames 390 to 430: the star is whole again, the best news of the film, and lies there. Instead: it stretches, one arm after the other, all the way round.
 4. The sound has less above 6 kHz than any film the bar was measured on. Instead: the hats a little louder, and still soft.
+
+**Cut 3.** Those four are mended. Bar: nothing below on the general rows, movement 9.8, 24% of the picture at once. A new agent, which had not read this page, opened every frame and found eight faults. The worst, taken together as four:
+
+1. Frames 183 to 210 and 478 to 536: one smooth arm alone, upright over "Always up", is a dirty joke that nobody here had seen. And where the new star starts it is loose crumbs beside the arm. Instead: an arm never stands alone. It keeps the middle of the star and four stumps, and what grows, grows out of the stumps.
+2. Frames 443 to 599: the third loss of four says nothing new and is smaller than the first two, the sea runs over the words, and a film called Fivefold ends on a star that is cut off, with "One is enough." under it. Instead: "Always up." stands beside the whole star and is gone before the sea comes. Then the star comes apart, and every arm becomes a whole star: five, round the name. The film is a bar shorter.
+3. Frames 22 to 43 and 95 to 116: the film rests where the gap between the lost arm and the star is smallest, and it looks like a bad joint. Instead: an arm's width away, turned, with a stump left behind.
+4. Frames 318 to 329 and 379 to 384: "Up in five places." while four are dead, and "Whole again" while they are still short. Instead: the line says what the star shows. The control says "Places to unplug".
+
+And one small one from the same list: calm came back over the ground in four frames, almost a flash. It takes about ten.
+
+**Cut 4.** Bar: nothing below on the general rows. Of the nine for an act film one is short: 26% of the picture moves at once, and it asks for 35. The product's page takes five of the eighteen seconds, and on it only the star's panel moves. No movement was added for the number. Four faults, all small:
+
+1. Frames 165 to 171 and 331 to 336: the middle of the star is a bare ball on the end of the arm before the stumps come. Instead: they are there when the arms leave.
+2. Frames 480 to 484: the same, five times, when it comes apart. Instead: the same.
+3. Frames 442 to 479: "Always" touches Sydney. Instead: the star stands further to the right.
+4. Frames 20 to 34: Tokyo comes down to the top of "Lose". Instead: the star is pushed up, not down.
+
+**Cut 5,** this one: those four are mended. `check`, `npm test` and `typecheck` pass. Nobody has listened to the sound yet, neither a person nor `npm run listen`, whose models could not be fetched on the machine this was made on, so `npm run qa` has not started either. The person has not said anything about any cut.

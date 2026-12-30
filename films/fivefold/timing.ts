@@ -2,7 +2,7 @@
 // 30 frames a second. A beat is 15 frames, a bar 60. With `flow` the frame of an event is the frame on which its move is fastest.
 import {makeGrid, type Timing} from '../../src/engine/grid.ts';
 
-export const G = makeGrid(120, 10);
+export const G = makeGrid(120, 9);
 
 /** When what happens. One film, no cuts. */
 export const E = {
@@ -13,17 +13,15 @@ export const E = {
   back2: 120,
   four: 150, // "four."
   snap4: 165, // everything goes but one arm
-  keep: 183, // "Keep one."
-  comet: 213, // a small star buds on the end of it
+  keep: 183, // "Keep one." One arm, the middle, and four stumps: never an arm alone
+  comet: 213, // the four stumps begin to grow
   whole: 240,
   screen: 270, // the frame is a panel of the product
   press: 315, // a hand pulls the plug on four
   cut: 330, // they are gone, and the tickets go on
   back: 375, // whole again
-  claim: 435, // Always up*
-  last: 480, // the asterisk loses four arms
-  name: 540, // the largest star, and the name
-  line: 558,
+  claim: 435, // Always up.
+  name: 480, // it comes apart into five, each becomes a whole star, and the name stands among them
 } as const;
 
 const shots = {main: {from: 0, to: G.total, events: E}} satisfies Timing['shots'];

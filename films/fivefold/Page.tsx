@@ -21,8 +21,8 @@ const ROW = 62;
 export const FOUR = {x: R - 62, y: 938};
 
 export const Page: React.FC<{f: number}> = ({f}) => {
-  const state = f < E.cut ? 0 : f < E.back + 4 ? 1 : 2;
-  const down = f >= E.press && f < E.back + 4;
+  const state = f < E.press + 7 ? 0 : f < E.back + 13 ? 1 : 2; // it says what the star shows
+  const down = f >= E.press && f < E.back + 13;
   return (
     <div style={{position: 'absolute', inset: 0, width: W, height: H, background: C.paper}}>
       <div style={{...type(38, 600), position: 'absolute', left: X, top: 62}}>{NAME}</div>
@@ -41,7 +41,7 @@ export const Page: React.FC<{f: number}> = ({f}) => {
         })}
       </div>
       <div style={{position: 'absolute', left: X, top: 744, ...type(50, 600)}}>{['Up in five places.', 'Up in one. Still selling.', 'Whole again in 41 seconds.'][state]}</div>
-      <div style={{position: 'absolute', left: X, top: 917, ...type(34, 500, C.pale)}}>Pull the plug on</div>
+      <div style={{position: 'absolute', left: X, top: 917, ...type(34, 500, C.pale)}}>Places to unplug</div>
       {[1, 2, 3, 4].map((n) => {
         const lit = n === 4 && down;
         return <div key={n} style={{position: 'absolute', left: R - 82 - (4 - n) * 92, top: 896, width: 82, height: 82, borderRadius: 20, background: lit ? C.lost : '#F1EAE1', ...type(42, 600, lit ? C.paper : C.ink), lineHeight: '82px', textAlign: 'center', scale: n === 4 ? String(1 - 0.08 * (go(f, E.press, 0.9) - go(f, E.press + 5, 0.7))) : undefined}}>{n}</div>;
