@@ -14,6 +14,7 @@ export const C = {first: '#F2A81D', second: '#F6E3C0', third: '#1B6F7A', ink: '#
 
 /** One face for everything the thing says (skill set-film-type): npm run fonts -- use __ID__ voice=<font>. `npm run fonts -- outlines` turns its letters into shapes. */
 const F = filmFonts('__ID__', fonts);
+export const FONT = F.voice;
 export const type = (size: number, weight = 500, color: string = C.ink): React.CSSProperties => ({
   fontFamily: F.voice, fontWeight: weight, fontSize: size, color, letterSpacing: size > 60 ? '-0.03em' : '-0.01em', lineHeight: 1.1, whiteSpace: 'nowrap',
 });
