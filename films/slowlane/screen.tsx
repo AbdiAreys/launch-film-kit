@@ -26,7 +26,7 @@ export const Stop: React.FC<{i: number; at: number; w: number; h?: number; hot?:
   const on = lit > 0.4;
   return (
     <div style={{position: 'relative', width: w, height: h, borderRadius: 18, background: C.cell, overflow: 'hidden', boxShadow: hot && !on ? `inset 0 0 0 3px ${C.ink}` : undefined}}>
-      <div style={{position: 'absolute', inset: 0, background: C.lane, opacity: lit}} />
+      <div style={{position: 'absolute', inset: 0, background: C.lane, opacity: hot ? 1 : lit}} />
       <div style={{...abs(22, h * 0.15), ...type(big, on || hot ? C.ink : C.soft, 600)}}>{STOPS[i].pct}</div>
       <div style={{...abs(22, h * 0.15 + big * 1.350), ...type(big * 0.5, on || hot ? C.ink : C.soft, 400)}}>{STOPS[i].who}</div>
       {fill >= 1 && <div style={{position: 'absolute', right: 18, top: 22}}><Tick size={big * 0.7} /></div>}

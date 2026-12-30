@@ -1,6 +1,5 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
-import {Shutter} from '../../src/engine/Shutter';
 import {go} from '../../src/engine/flow';
 import {clamp01, ease, lerp, press, ramp, rand} from '../../src/engine/motion';
 import {Cursor, Say, quiet} from '../../src/engine/product';
@@ -47,7 +46,7 @@ const jammed = (f: number) => ramp(f, E.bug, E.jam + 10, ease.inOut);
 const lead = cars(-3, halt(-3, E.road + 4), 0, H).reduce((a, b) => (Math.abs(b.y + CARH / 2 - 540) < Math.abs(a.y + CARH / 2 - 540) ? b : a));
 const NEAR = 1920 / 376 / (CAR / PW); // where its photograph is as wide as the frame
 const Many: React.FC<{f: number}> = ({f}) => {
-  const z = Math.exp(Math.log(NEAR) * (1 - ramp(f, E.road - 2, E.road + 13, ease.travel)));
+  const z = Math.exp(Math.log(NEAR) * (1 - go(f, E.road + 3, 0.4)));
   const me = cars(-3, halt(-3, f), 0, H, jammed(f)).find((c) => c.i === lead.i);
   const F: P = [lead.x, (me?.y ?? 0) + 216.7 * (CAR / PW)]; // the middle of the photograph that filled the frame
   const q = (z - 1) / (NEAR - 1);
@@ -72,7 +71,7 @@ const Many: React.FC<{f: number}> = ({f}) => {
 const ALL = Array.from({length: 25}, (_, i) => i - 12);
 const Wide: React.FC<{f: number}> = ({f}) => {
   const z = lerp(1, 0.4, ramp(f, E.wide, E.wide + 13, ease.arrive));
-  const open = ramp(f, E.mark - 3, E.mark + 9, ease.snap);
+  const open = go(f, E.mark, 0.42);
   const w = lerp(LANE * z, W + 40, open);
   const push = (w - LANE * z) / 2;
   const rise = ramp(f, E.lane, E.lane + 7, ease.out);
@@ -83,7 +82,7 @@ const Wide: React.FC<{f: number}> = ({f}) => {
   );
   return (
     <AbsoluteFill>
-      {open < 1 && <>{half(-1)}{half(1)}{rise < 1 && half(0)}</>}
+      {open < 0.99 && <>{half(-1)}{half(1)}{rise < 1 && half(0)}</>}
       {f >= E.lane && <div style={{...abs(960 - w / 2, H * (1 - rise), w, H), overflow: 'hidden'}}><Yellow f={f} w={w} /></div>}
     </AbsoluteFill>
   );
@@ -92,7 +91,7 @@ const Wide: React.FC<{f: number}> = ({f}) => {
 /** The lane itself, its edges and its broken line. The name is painted on it, so the line stops for the name, and when the road drives on the name goes with it. */
 const ran = (f: number) => drive(f, 30, [[E.mark, E.mark + 34, 5]]);
 const AWAY = 1160;
-const on = (f: number) => AWAY * go(f, E.window, 0.5);
+const on = (f: number) => AWAY * go(f, E.window, 0.42);
 const Yellow: React.FC<{f: number; w: number}> = ({f, w}) => {
   const k = clamp01((w - 96) / 1500);
   const q = w / (W + 40);
@@ -102,7 +101,7 @@ const Yellow: React.FC<{f: number; w: number}> = ({f, w}) => {
   return (
     <div style={{position: 'absolute', width: w, height: H, background: C.lane}}>
       {line(w / 2, lerp(8, 34, k), 120, 0, mid - room)}{line(w / 2, lerp(8, 34, k), 120, Math.max(0, mid + room), H)}
-      {k > 0 && <>{line(70, 16, 120)}{line(w - 70, 16, 120)}</>}
+      {q > 0.1 && <>{line(70 * q, 16 * q, 120)}{line(w - 70 * q, 16 * q, 120)}</>}
       <div style={{position: 'absolute', left: w / 2, top: mid - 7 * q, transform: `translate(-50%, -50%) scale(${q})`, ...type(270, C.ink, 600), letterSpacing: '-0.055em'}}>Slowlane</div>
     </div>
   );
@@ -110,7 +109,7 @@ const Yellow: React.FC<{f: number; w: number}> = ({f, w}) => {
 
 // ---------------------------------------------------------------- the product
 const Product: React.FC<{f: number}> = ({f}) => {
-  if (f >= E.near - 5) return <Near f={f} />;
+  if (f >= E.near - 6) return <Near f={f} />;
   // whole first, then so near that the release is as wide as the frame
   const p = ramp(f, E.lean - 4, E.lean + 10, ease.travel);
   const z = lerp(1, 1.36, p);
@@ -150,7 +149,7 @@ const Rule: React.FC<{f: number; n?: number}> = ({f, n = 1}) => (
   </div>
 );
 const Near: React.FC<{f: number}> = ({f}) => {
-  const n = go(f, E.near, 0.45);
+  const n = go(f, E.near, 0.34);
   return <AbsoluteFill style={{background: C.lane}}><Pane f={f} n={n} /><Rule f={f} n={n} /></AbsoluteFill>;
 };
 
@@ -158,9 +157,9 @@ const Near: React.FC<{f: number}> = ({f}) => {
 const slowly = (f: number) => drive(f, 2.2, [[E.watch - 6, E.watch + 6, 0.8]]);
 const Slow: React.FC<{f: number}> = ({f}) => {
   // the yellow that the words stood on is the lane; then it is the place where we watch one of them
-  const a = go(f, E.slow + 1, 0.52);
-  const ride = go(f, E.slow - 3, 0.5); // the road drives on: the words go up, and the phones come behind them
-  const b = go(f, E.watch, 0.5);
+  const a = go(f, E.slow + 1, 0.42);
+  const ride = go(f, E.slow - 3, 0.42); // the road drives on: the words go up, and the phones come behind them
+  const b = go(f, E.watch, 0.38);
   const AWAY = 1450; // the road on the right and what we watch are one piece, so nothing covers anything on the way
   const said = 1 - clamp01((f - E.watch + 5) / 2);
   const step = (h: number) => h * (1 + 40 / CARH);
@@ -270,7 +269,7 @@ const PEOPLE = Array.from({length: 400}, (_, i) => ({c: i % 25, r: Math.floor(i 
 const ONE = Math.log(950 / ((DOT / 16) * 0.93)); // so near that the one phone is 950 tall, as it was
 const Cost: React.FC<{f: number}> = ({f}) => {
   // the lane with the one phone opens to the right, the phone gets smaller, and the others who had it are round it
-  const n = go(f, E.few, 0.42);
+  const n = go(f, E.few, 0.36);
   const [L, R] = [LEFT * n, lerp(580, W, n)];
   const far = f < E.far ? lerp(Math.log(400), Math.log(150), clamp01((f - E.few) / (E.far - E.few))) : lerp(Math.log(150), 0, ramp(f, E.far, E.far + 18, ease.travel));
   const s = Math.exp(lerp(ONE, far, n));
@@ -342,7 +341,7 @@ const Cost: React.FC<{f: number}> = ({f}) => {
 
 // ---------------------------------------------------------------- the name
 /** The field of dots opens until it is the whole frame. The mark stands in it all the time, goes aside, and the name is there as a whole word. */
-const opens = (f: number) => go(f, E.end, 0.55);
+const opens = (f: number) => go(f, E.end + 2, 0.4);
 const End: React.FC<{f: number}> = ({f}) => {
   const o = opens(f);
   const p = go(f, E.name, 0.5);
@@ -370,13 +369,13 @@ const Scene: React.FC = () => {
   if (f < E.wide) return <><Many f={f} />{f < E.road - 1 && null}</>;
   if (f < E.window - 8) return <Wide f={f} />;
   if (f < E.slow - 8) return <Product f={f} />;
-  if (f < E.few - 5) return <Slow f={f} />;
+  if (f < E.few - 6) return <Slow f={f} />;
   return <>{opens(f) < 0.995 && <Cost f={f} />}{f >= E.end - 3 && <End f={f} />}</>;
 };
 
 export const Film: React.FC = () => (
   <AbsoluteFill style={{background: C.road}}>
-    <Shutter samples={20} open={0.35} when={[[E.road - 1, E.road + 7], [E.mark - 3, E.mark + 4], [E.window - 2, E.window + 3], [E.lean - 1, E.lean + 7], [E.near - 3, E.near + 4], [E.slow - 5, E.slow + 5], [E.watch - 3, E.watch + 5], [E.few - 3, E.few + 4]]}><AbsoluteFill style={{background: C.road}}><Scene /></AbsoluteFill></Shutter>
+    <Scene />
     <Mix />
   </AbsoluteFill>
 );

@@ -24,7 +24,7 @@ colours, letters and pictures. A film that uses them the way the example does is
 | [Lamps, a filmed screen, cells, a plot](pictures/tech.md#parts) | the film should look like technology | `tech.tsx` |
 | [An old picture for half a second](pictures/flashes.md#how-it-is-done) | a word of the film means something else too | `Flash.tsx` |
 | [An old picture that comes apart](pictures/plates.md#take-them-apart) | a dial has to turn or wind back, or a drawn arm, gate or key has to move | `Plate.tsx` |
-| [An open shutter](#an-open-shutter) | anything flat moves fast | `Shutter.tsx` |
+| [An open shutter](#an-open-shutter) | a picture without words moves fast | `Shutter.tsx` |
 | [192 finished pieces](#pieces) | you know what a move has to do, and cannot picture it | `npm run pieces` |
 
 ## How a thing gets to its next place
@@ -247,6 +247,10 @@ Slow is a second or more for each wave. Faster than that is a tremble, and a tre
 
 `<Shutter when={[[36, 50]]}>` draws the fast stretches as a camera would. Put it round every flat shot in which something crosses more
 than about 3% of the frame in one frame. Without it fast flat motion stutters, and beside a rendered shot it looks like a slide.
+
+Never round words or a product's screen. A line of text that is averaged over a move is a grey smear, and somebody will pause on it
+([pause anywhere](../.agents/skills/make-launch-film/SKILL.md#what-holds-and-what-is-yours)). There the move itself gets softer: `go` and `flow` at 0.34 to 0.42 for
+anything as large as the frame, and it stays sharp all the way. Slowlane had eight blurred joins, and it is calmer without them.
 
 ## What none of them replace
 

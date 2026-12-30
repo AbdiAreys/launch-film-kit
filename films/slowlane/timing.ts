@@ -19,7 +19,7 @@ export const E = {
   // one percent, and the rule
   near: 315, one: 318, fill: 319, rule: 345, auto: 360,
   // one lane is slow
-  slow: 390, some: 397,
+  slow: 390, some: 402,
   // it breaks, and goes back by itself one second later
   watch: 435, fail: 465, back: 495,
   // what it cost
