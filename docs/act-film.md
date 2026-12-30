@@ -54,7 +54,7 @@ One word at a time, huge, and something happens to it: it is swallowed, called o
 
 ## 5. What becomes what
 
-Fill in the table in `brief.md`, at least four rows. The frame becomes a tile of the call. The branch becomes the name. The comb becomes the mark on the button. **One edge of this picture is an edge of the next.** It never cuts, fades or wipes. A change takes 8 to 17 frames.
+Fill in the table in `brief.md`, at least four rows. The frame becomes a tile of the call. The branch becomes the name. The comb becomes the mark on the button. **One edge of this picture is an edge of the next.** It never cuts, fades or wipes. **What opens has everything in it already:** the product's page is never bare and filled afterwards, not for one frame. A change takes 8 to 17 frames.
 
 Then twelve stills: `npm run stills -- <film> <twelve frames> --sheet 3`. The thing fills 60 to 90% of the height in at least eight of them, and the edge of the frame cuts it off. The product is in at least three. Show them before anything moves.
 
