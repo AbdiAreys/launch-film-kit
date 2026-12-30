@@ -2,9 +2,9 @@
 
 > For [films made of pictures](README.md). A film about a product follows [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
 
-`**Look:** kinetic` in `brief.md`, and `npm run new -- <film> --picture` writes it there. The product is on screen from the first frame to the last, and everything it touches moves.
+`**Look:** kinetic` in `brief.md`, and `npm run new -- <film> --picture` writes it there. The product is on screen from the first frame to the last, and what it touches moves.
 
-It is made of four things and no others: **the product's one control, the things it works on, real pictures of what somebody has with it, and letters.** They stand on two or three plain grounds, and there are many of them. [Press](../media/press.jpg) is the example ([frame by frame](../../films/press/README.md)). An owner said about a film that had good pictures and too little going on: "these films need insanely overstimulating kinetic motion design". That sentence is this page.
+It is made of four things and no others: **the product's one control, the things it works on, real pictures of what somebody has with it, and letters.** They stand on two or three plain grounds, and there are many of them. [Press](../media/press.jpg) is the example ([frame by frame](../../films/press/README.md)). How much of it moves, and when it rests, is [the balance of Moons](level.md#burst-then-rest).
 
 ## What it is made of
 
@@ -36,7 +36,7 @@ It has to be a shape with character, not a box. When the real one is a box, take
 
 ## Ways a crowd can stand
 
-No layout [stands longer than two seconds](level.md#overload-the-eye), so a film of thirty seconds needs a dozen. These cost nothing, once every piece asks one function where it is:
+After each [rest](level.md#burst-then-rest) comes another layout, so a film of thirty seconds needs seven or eight. These cost nothing, once every piece asks one function where it is:
 
 - **Lanes** of two or three sizes, each going its own way. The large lane runs over the edges.
 - **Rings** round what was pressed, one against the next, the outer one nearer to us than the frame.
@@ -53,7 +53,7 @@ From one to the next, [each flies by itself](../parts.md#a-crowd-on-the-beat): t
 
 - **Swing.** One second in which the frame is three quarters empty, and then one with fifteen things or more and hardly any ground left. A film that is equally full all the time is a pattern, however fast it is.
 - **Type changes size by jumps:** a line at 4% of the height, then a word at half of it, then letters so near that three of them fill the frame. A cropped, giant word may stand for two or three frames before the small, readable one.
-- **The frame follows the work.** While somebody types, we are close to the caret. When they press, we are far enough to see what it sets off. That is done [by placing the parts](level.md#overload-the-eye), and not by a camera that goes in and out.
+- **The frame follows the work.** While somebody types, we are close to the caret. When they press, we are far enough to see what it sets off. That is done [by placing the parts](level.md#burst-then-rest), and not by a camera that goes in and out.
 - **A thing becomes the next place.** The button, the card or the chart changes its outline, in 8 to 15 frames, into the thing the next section happens in. Three times in half a minute or more ([ways](chains.md#ways-one-thing-becomes-another)).
 - **One frame where it all falls into place.** After the loosest second of the film, everything stands in order on one beat. Once.
 

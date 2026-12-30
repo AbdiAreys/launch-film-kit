@@ -24,7 +24,7 @@ There is no other one ([what it means](../../docs/standard.md#enterprise-level-a
 
 **Look:** kinetic
 
-"kinetic": the product's one control and the things it works on, made many, on two or three plain grounds, and everything moves (`docs/pictures/kinetic.md`). Start here.
+"kinetic": the product's one control and the things it works on, made many, on two or three plain grounds (`docs/pictures/kinetic.md`). Start here.
 "tech": black or white, one signal colour, the real screen filmed close (`docs/pictures/tech.md`), when that is the best thing you have. "colour" is kinetic on many strong grounds, the way Press is made.
 Old pictures come in as flashes, half a second each (`docs/pictures/flashes.md`). A whole film of them ("plates") is for a product that is about such pictures, or for an owner who asks: say which. The ground, the words and the screens are clean: a film is never made of a texture (`docs/pictures/level.md`, "Art or flat, never a texture").
 
@@ -105,9 +105,9 @@ change (`docs/pictures/chains.md`). One link is the product's own screen, and on
 
 (fill in)
 
-## What moves at once
+## What moves, and what rests
 
-Before any shot is drawn (`docs/pictures/level.md`, "Overload the eye"). One row for every two seconds of the film. Five things or more in each, separated by commas, every one with its own way to go. The layout is never the same twice in a row. The hush is the one row that may say "hush". One thing leads in each row, and the rest goes on round it. Say how full it is from 0 to 10: it swings, and it is highest near the end.
+Before any shot is drawn (`docs/pictures/level.md`, "Burst, then rest"). One row for every two or three seconds of the film. A burst names three things or more, separated by commas, each with its own way to go. One row in four says "rest", and the one thing that goes on in it. After a rest comes another layout. One thing leads in each row. Say how full it is from 0 to 10: it swings, and it is highest near the end.
 
 | Seconds | What moves, and which way | How the frame is laid out | What leads | How full |
 | --- | --- | --- | --- | --- |

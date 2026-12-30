@@ -404,20 +404,21 @@ test('looked: what was opened since the film began is counted, and nothing else'
   }
 });
 
-test('check: what moves at once is planned, five things to a row, and no layout stands', () => {
-  const plan = (rows) => `## What moves at once\n\n| Seconds | What moves, and which way | How the frame is laid out | What leads | How full |\n| --- | --- | --- | --- | --- |\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n\n## Rules\n`;
-  const five = 'the wheel turns, the wall runs left, a hand falls, the letters roll, a sheet passes the lens';
-  const good = [['0-2', five, 'one hand fills it', 'the hand', '6'], ['2-4', five, 'a wall of forty', 'the wall', '8'], ['4-6', 'hush', 'one finger', 'the finger', '1'], ['6-8', five, 'a strip across', 'the strip', '9']];
-  assert.deepEqual(movesFindings(plan(good), 8), []);
+test('check: what moves and what rests is planned: a burst has three things or more, and one row in five at least is a rest', () => {
+  const plan = (rows) => `## What moves, and what rests\n\n| Seconds | What moves, and which way | How the frame is laid out | What leads | How full |\n| --- | --- | --- | --- | --- |\n${rows.map((r) => `| ${r.join(' | ')} |`).join('\n')}\n\n## Rules\n`;
+  const burst = 'the wheel turns, the wall runs left, a hand falls';
+  const good = [['0-2', burst, 'one hand fills it', 'the hand', '6'], ['2-4', burst, 'a wall of forty', 'the wall', '8'], ['4-6', 'rest: the wheel goes on by a tooth', 'a wall of forty', 'the wheel', '1'], ['6-8', burst, 'a strip across', 'the strip', '9']];
+  assert.deepEqual(movesFindings(plan(good), 8), [], 'a rest keeps the picture before it');
   assert.deepEqual(movesFindings(plan(good).replaceAll('\n', '\r\n'), 8), []);
   assert.match(movesFindings(plan(good), 30)[0].msg, /4 rows, and this film needs 10/);
-  assert.match(movesFindings(plan([...good, ['8-10', 'the hand, the wall', 'a row', 'the hand', '10']]), 8)[0].msg, /1 of 5 rows .* fewer than five things \(8-10\)/);
-  assert.match(movesFindings(plan([...good, ['8-10', five, 'A strip across', 'the strip', '10']]), 8)[0].msg, /keeps its layout .*\(8-10\)/);
-  assert.match(movesFindings(plan([...good, ['8-10', 'a second hush', 'dark', 'a dot', '10']]), 8)[0].msg, /2 rows with a hush/);
-  const fuller = (...n) => movesFindings(plan(n.map((x, i) => [`${i}`, five, `layout ${i}`, 'the hand', x])), 8).map((x) => x.msg);
-  assert.deepEqual(fuller(3, 7, 2, 6, 9), []);
+  assert.match(movesFindings(plan([...good, ['8-10', 'the hand, the wall', 'a row', 'the hand', '10']]), 8)[0].msg, /1 of 5 rows .* neither a burst nor a rest \(8-10\)/);
+  assert.match(movesFindings(plan([...good, ['8-10', burst, 'A strip across', 'the strip', '10']]), 8)[0].msg, /keeps its layout .*\(8-10\)/);
+  assert.deepEqual(movesFindings(plan([...good.slice(0, 3), ['6-8', 'rest: the dot', 'dark', 'a dot', '0'], good[3]]), 8), [], 'two rests are welcome');
+  assert.match(movesFindings(plan(good.map((r) => [r[0], burst, `layout ${r[0]}`, r[3], r[4]])), 8)[0].msg, /has no rests in 4 rows/, 'a film that never stops');
+  const fuller = (...n) => movesFindings(plan(n.map((x, i) => [`${i}`, i === 1 ? 'rest: the wheel' : burst, `layout ${i}`, 'the hand', x])), 8).map((x) => x.msg);
+  assert.deepEqual(fuller(7, 3, 2, 6, 9), []);
   assert.match(fuller(6, 7, 8, 9)[0], /as full at one end/);
-  assert.match(fuller(3, 9, 2, 6, 5, 4)[0], /fullest before its last third/);
+  assert.match(fuller(9, 2, 6, 5, 4)[0], /fullest before its last third/);
   assert.match(fuller(3, 6, 6, 6, 9)[0], /three rows in a row/);
   assert.match(fuller(3, '', 6, 9)[0], /1 of 4 rows .* do not say what leads/);
   assert.deepEqual(levels(movesFindings('')), ['error']);

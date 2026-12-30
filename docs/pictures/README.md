@@ -1,8 +1,8 @@
 # Films made of pictures
 
-The third kind of film, and only when the person asks for it. A film for a product is a [screen film or an act film](../../.agents/skills/make-launch-film/SKILL.md#first-which-film). This page is for the film that stands on pictures instead, where one thing becomes the next and everything moves at once. [Press](../media/press.jpg) and [Moons](../media/moons.jpg) are such films. Make one when the person asks for it, or when the product has no screen to show. `npm run new -- <film> --picture` begins it.
+One shape of the product is found in many real pictures, and one thing becomes the next. [Moons](../media/moons.jpg) and [Press](../media/press.jpg) are such films. Make one when what people get with the product is worth looking at, and is something else each time, or when there is no screen to show. ([The other two kinds](../../.agents/skills/make-launch-film/SKILL.md#first-which-film).) `npm run new -- <film> --picture` begins it.
 
-Their rules contradict the ones here on purpose. Once you are here, stay here.
+Their pages have rules of their own. Once you are here, stay here. One rule is the same everywhere: [burst, then rest](level.md#burst-then-rest).
 
 You are the director, and [the level is enterprise, always](../standard.md#enterprise-level-always): a film that a company would pay a studio for. Nobody has to ask for it, and only the best of what you make goes on. First say what the product does, so plainly that it can be shown. Then find one chain of things, each turning into
 the next, that shows it being done. Prove it moving in eight seconds. Then build it, look at it, and fix it until a stranger stops for it.
@@ -26,7 +26,7 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 | A move will not come | [Craft](../craft.md) and its pages. [Cinetic](../../.agents/skills/make-launch-film/cinetic/GUIDE.md), another author's motion guide, bundled whole |
 | Something went wrong | [Lessons](../lessons.md): what went wrong on the films behind this kit |
 
-Two films are the level. **`films/press` for how a film explains and moves:** [frame by frame](../../films/press/README.md#frame-by-frame). It is what a new film is measured by, and its owner approved it. **`films/moons` for how carefully a frame is made:** [frame by frame](../../films/moons/README.md#frame-by-frame). It stands on old pictures because it is a film about this kit,
+Two films are the level. **`films/press` for how a film explains and one thing becomes the next:** [frame by frame](../../films/press/README.md#frame-by-frame). It is what a new film is measured by, and its owner approved it. **`films/moons` for how carefully a frame is made:** [frame by frame](../../films/moons/README.md#frame-by-frame). It stands on old pictures because it is a film about this kit,
 and a film for a product does not: there an old picture is [half a second long](flashes.md). Look at both sheets (`docs/media/press.jpg`, `docs/media/moons.jpg`), read both pages (21 KB) and the `timing.ts` of Press, to learn how it is made. Never use their things or their chains: a film that could be mistaken for one that is here has failed.
 (`films/dot` is there for one reason, to show how a screen is drawn in code. As a film it did not explain its product.)
 
@@ -54,7 +54,7 @@ The commands, engine and fonts are in this folder. If the folder you are in has 
 `https://github.com/AbdiAreys/launch-film-kit` next to the product, run `npm install` there, and make the film in that copy.
 Never build inside a plugin's cache.
 
-The starter film from `npm run new` is ten seconds long, moves and has a tune. It is one idea, [the product's button made many](kinetic.md#one-thing-made-many), with one [flash](flashes.md) in it, and it is [as full of movement](level.md#overload-the-eye) as yours has to be. Learn how one thing comes out of another in it, then replace all of it: `npm run check` fails a film that still
+The starter film from `npm run new` is ten seconds long, moves and has a tune. It is one idea, [the product's button made many](kinetic.md#one-thing-made-many), with one [flash](flashes.md) in it, Learn how one thing comes out of another in it, then replace all of it: `npm run check` fails a film that still
 has its picture, colours or words. A new film is as long as its proof, and gets more bars in `timing.ts` when the proof holds.
 
 Then send the owner **one** message: what you read about the product, the four things only they can answer (what it must
@@ -87,7 +87,7 @@ feels something. Write three out.
 *Gate: a fresh agent can repeat the chain, say why each link follows, and say what the product does. A chain that is only about its own changes is thrown out, however good they are.*
 
 **3. The moving proof. This is the main gate.** [One frame you would print, then eight seconds from it](taste.md#4-one-frame-you-would-print). Two of them, from two chains that have nothing in common, and one is thrown away. Eight seconds each, with music: the opening and the hardest change, in their
-final materials. First at a quarter of the size, moving within minutes: stills hide a dead film. [Overload the eye](level.md#overload-the-eye): five things at once and a new layout every two seconds, planned in `brief.md` before the first shot. No second scene before it. Before you design a move, watch four that somebody else finished (`npm run pieces -- see`).
+final materials. First at a quarter of the size, moving within minutes: stills hide a dead film. [Burst, then rest](level.md#burst-then-rest), planned in `brief.md` before the first shot. No second scene before it. Before you design a move, watch four that somebody else finished (`npm run pieces -- see`).
 *Gate: hide the words (`--no-words`) and a fresh agent names what it sees. `npm run qa -- <film> --early` says `THE PROOF HOLDS`: two reviewers for the design, two for the film. Until it does, `demo` and `render` refuse anything longer than 14 seconds. `START AGAIN` means that: another idea, not more polish. Then the owner sees both, side by side.*
 
 Then write the plan, one line for each place, and `timing.ts`.
@@ -140,7 +140,7 @@ and list those choices at the end. Spending money and publishing still need a ye
    plain-coloured 3D shape. No AI video, no founder to camera, and no faces at all: not generated, not from a photo site. (A face that was drawn before photography may be in a [flash](flashes.md).)
 5. **The frame holds and the parts move.** A camera move is a rare accent that goes somewhere and lands: never in and back out, no slow push, pull or drift. Fast moves are blurred. No kind of change more than twice in a film,
    unless it is the film's one rule.
-6. **[Overload the eye](level.md#overload-the-eye).** Five things move at once, against each other, each on its own clock, and no layout stands longer than two seconds. One hush in the film, right before its largest change. Nothing shakes, jitters or wobbles to fill the time, everything that moves has a cause you can see, and every thing is drawn whole
+6. **[Burst, then rest](level.md#burst-then-rest).** Much moves at once, for one reason, and then nothing new comes until it has been seen: two or three rests in ten seconds, as in Moons. The longest is right before the largest change. Nothing shakes, jitters or wobbles to fill the time, everything that moves has a cause you can see, and every thing is drawn whole
    ([finesse](level.md#finesse)). Before you show a cut, lay one frame of each shot side by side and go through [taste](level.md#taste).
 7. **The look belongs to the product.** `brief.md` names it: [kinetic](kinetic.md), unless the real screen is the best thing there is, and then [tech](tech.md). Old pictures come in as [flashes](flashes.md), half a second on a word that means it, and never as the film. It is [art or flat motion, never a texture](level.md#art-or-flat-never-a-texture): nothing knitted, woven, wooden or stone from the first frame to the last. In both, many places,
    and one rule that holds them together from the first frame to the mark. **No plain rectangles and no plain lines as a layout:** a picture fills the frame, or one real thing does ([taste in the level](level.md#taste)).

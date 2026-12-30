@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {assets} from '../../src/engine/assets';
 import {Shutter} from '../../src/engine/Shutter';
 import {Branch} from './Branch';
 import {Call, Controls} from './Call';
@@ -8,6 +9,8 @@ import {Others} from './Joined';
 import {One} from './One';
 import {C, PICTURES, pic} from './theme';
 import {E} from './timing';
+
+const {Mix} = assets('chameleon');
 
 const All: React.FC = () => {
   const f = useCurrentFrame();
@@ -28,5 +31,6 @@ export const Film: React.FC = () => (
         <All />
       </Shutter>
     </Pictures>
+    <Mix />
   </AbsoluteFill>
 );

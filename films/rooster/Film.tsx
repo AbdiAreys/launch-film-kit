@@ -5,6 +5,7 @@ import {act, cry, face, voice, where} from './acting';
 import {BLACK, C, SUN, WHITE} from './theme';
 import {E} from './timing';
 import {Swap, drawn, ink, line, shout, widthOf} from './type';
+import {assets} from '../../src/engine/assets';
 import {Shutter} from '../../src/engine/Shutter';
 import {ease, lerp, pluck, press, ramp, swell} from '../../src/engine/motion';
 import {outline, zoomed} from '../../src/engine/shapes';
@@ -244,5 +245,6 @@ const Tag: React.FC<{f: number}> = ({f}) => {
   return <Svg>{['Live translation', 'for your calls.'].map((v, i) => <path key={i} d={line('big', v, 640, 912 + i * 78, 62, {part: (u) => [0, Math.min(1, Math.max(0, t(i) * 1.6 - u * 0.6))] as const})} fill={C.cream} />)}</Svg>;
 };
 
+const {Mix} = assets('rooster');
 const Whole: React.FC = () => { const f = useCurrentFrame(); return f < E.shrink ? <Crow /> : <Call />; };
-export const Film: React.FC = () => <Shutter samples={10} when={[[0, 13], [34, 48], [68, 86], [103, 126], [143, 170], [177, 192], [200, 215], [E.open, E.open + 22]]}><Whole /></Shutter>;
+export const Film: React.FC = () => <><Shutter samples={10} when={[[0, 13], [34, 48], [68, 86], [103, 126], [143, 170], [177, 192], [200, 215], [E.open, E.open + 22]]}><Whole /></Shutter><Mix /></>;

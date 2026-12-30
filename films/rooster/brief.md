@@ -8,7 +8,7 @@ The product is invented, and the order was the same as for [Chameleon](../chamel
 
 **Look:** act
 
-**Music:** none was asked for
+**Music:** none was asked for. Later: warm and slow under quick pictures, with nothing that strikes
 
 **Code on screen:** no
 

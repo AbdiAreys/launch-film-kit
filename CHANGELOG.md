@@ -6,10 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.3.0] - 2026-12-30
 
-**Two kinds of launch film for software, and one short method.** A screen film stands on the product's own interface, an act film lets one real thing act out what the product does. Each has two examples that you can play, take apart and read about frame by frame. This version was built from 0.2.0 again: the look, the surfaces and the example films that were on `main` after it are in the history up to commit `e007a82`.
+**Three kinds of launch film for software, and one short method.** An act film lets one real thing do what the product does, a picture film finds one shape of the product in many real pictures, and a screen film stands on the product's own interface. [Chameleon](films/chameleon/README.md), [Moons](films/moons/README.md), [Press](films/press/README.md), [Slowlane](films/slowlane/README.md) and [Bygone](films/bygone/README.md) are the examples: play them, take them apart, read about them frame by frame. This version was built from 0.2.0 again: the look, the surfaces and the example films that were on `main` after it are in the history up to commit `e007a82`.
 
 ### Added
 
+- [Something that was true before the product](.agents/skills/pitch-launch-film/SKILL.md#something-that-was-true-before-the-product): what the ideas of Moons, Chameleon and Rooster have in common, and the first step of every film now.
+- Chameleon and Rooster have music. [soft.py](tools/sound/soft.py) makes such a piece from a film's chords and a few choices, for a `sound/make.py` of twenty lines.
 - **Smooth.** [What made two films jagged and one not](docs/parts.md#smooth): what belongs together moves as one sheet, large moves are calmer, places are no longer rounded to whole pixels, words no longer snap from line to line, and `npm run demo -- <film> --60` draws the version to send. Cursors go in one soft curve and lie still.
 - **Host Grotesk is the voice of a new film,** and `check` speaks up at a serif that nobody asked for ([set-film-type](.agents/skills/set-film-type/SKILL.md#the-voice-is-host-grotesk)). Sayso and Bygone are set in it now.
 - **Nothing strikes.** A film has [one calm piece of music and no effects](docs/craft-sound.md#nothing-strikes) unless its owner asks for them, and the kit's own films and starters are mixed again that way. `npm run sound` ends with a list of the blows in a mix. The skill [launch-sfx](.agents/skills/launch-sfx/SKILL.md) takes effects out, and plans the few somebody asked for in `sfx-plan.json`, each with a picture event, a level and a reason.
@@ -29,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `check` fails a film with page furniture on screen: counters like "01 / 05", timecodes, REC, figure numbers. The reviewers of the design count the kind that has no words, such as corner brackets.
 - A film whose sound is all in its own `make.py` no longer needs a `foley.json`, and `npm run photos -- inks` leaves out the pictures of the starter film.
 - The search for old pictures leaves out the inside of bodies, illness and death, and no longer takes the famous works that one museum adds to every answer.
-- **Overload the eye** ([the rule](docs/pictures/level.md#overload-the-eye)): five things move at once, against each other, and no layout stands longer than two seconds. `npm run bar` measures how much of the picture moves at once and in how many directions, and asks for more movement in every look.
+- **Burst, then rest** ([the rule](docs/pictures/level.md#burst-then-rest)), in every kind of film. Much moves, for one reason, and then nothing new comes until it has been seen. [Moons](films/moons/README.md) is the balance to aim for, `npm run bar` counts the rests, and a brief plans them before anything is drawn. An earlier version of this page asked for five things moving in every frame, and what came out was nervous.
   `brief.md` plans it before a shot is drawn, `npm run qa -- <film> --early` grades no proof that is short of it, and `clock` and `wave` build a crowd that lands on the beat.
 - Motion blur (`Shutter`) keeps a flat colour exactly as it is. It used to land a few steps darker, in a block round whatever moved.
 - `npm run photos -- crop` takes one part out of a large picture and keeps its credit, and `cut` takes many pictures at once and shows every edge on light, black and a strong colour.
