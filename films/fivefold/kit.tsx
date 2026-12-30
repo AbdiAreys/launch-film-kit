@@ -10,7 +10,7 @@ export const H = 1080;
 /** Colour is state: coral is lost, shell is whole, and the sea comes once, at the end. `-s` is the shadow on it. One ink, the darkest blue of the star. */
 export const C = {
   lost: '#FF5A43', lostS: '#C93522', whole: '#F6DEC8', wholeS: '#D6B497', sea: '#21C7B0', seaS: '#0E8F80',
-  ink: '#111D38', paper: '#FFFCF7', pale: '#7C8296', line: '#E7DFD5', blue: '#2C4C86', on: '#FFF7EC',
+  ink: '#111D38', paper: '#FFFCF7', pale: '#7C8296', line: '#E7DFD5', blue: '#2C4C86', on: '#FFF7EC', mark: '#CFDDF5',
 };
 
 const F = filmFonts('fivefold', fonts);

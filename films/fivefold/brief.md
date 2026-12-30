@@ -22,8 +22,8 @@ The product does not exist, so these are its rules.
 
 - Fivefold keeps a database in five places at once, and each of the five holds everything.
 - Lose any four, and the fifth goes on alone. The other four grow back from it by themselves.
-- You can practise it on your own database: "Unplug how many?", 1, 2, 3 or 4 places.
-- The one case: Tern Ferries sells tickets from it. Four places are cut off, 41 seconds later all five are there again, and no ticket is lost.
+- You can practise it on your own database: "Unplug four".
+- The one case: Tern Ferries sells tickets from it. Four places are cut off, 41 seconds later all five are there again, and no ticket is lost. The prices that run along the arms, the number and "Two seats, last ferry home." are made up for it.
 
 ## What it does, in one act
 
@@ -38,9 +38,9 @@ The product does not exist, so these are its rules.
 | Your database, in five places. Lose one. | The words stand on the arms. Frankfurt turns white and breaks off, and "one." goes with it. A new arm pushes the old one out | 0 to 2 |
 | Lose two. | "two." has come up on the new arm. Tokyo and Frankfurt go, with both words, and are back | 2 to 4 |
 | Lose four. Keep one. | Four arms fly off with what stood on them. São Paulo runs from edge to edge with the middle and four stumps, and carries the line | 4 to 7 |
-| Tickets sold today | The number goes on under the last arm, and along with it onto the product's page. A hand unplugs four, and it goes on from one | 5.5 to 12 |
-| Always up. | Four arms fail one after another. Each has its successor under it already, and the words do not move | 12 to 13.5 |
-| Fivefold | It comes apart into its five arms and each becomes a whole star, then each of those does it again, until living stars cover the frame | 13.5 to 16 |
+| Two seats, last ferry home. | The number goes on under the last arm, and somebody gets home. Then it goes along to the product's screen, which is the star itself: every arm is a place, and what is sold runs in along it. A hand unplugs four, the last arm takes all the sales, and the number takes all the room | 5.5 to 11.5 |
+| Always up. | Four arms fail one after another. Each has its successor under it already, and the words do not move | 11.5 to 13 |
+| Fivefold | It comes apart into its five arms and each becomes a whole star, then each of those does it again, until living stars cover the frame, and the name lies among them | 13 to 16 |
 
 ## How one picture becomes the next
 
@@ -52,8 +52,9 @@ There is no cut. The frames are in [timing.ts](timing.ts).
 | `snap2` | Five arms on shell, two words on two of them | Three of them | Coral, which opens from the breaks. The words leave on their arms |
 | `back2` | Three arms on coral | The star | Five arms on shell, with "four." |
 | `snap4` | Five arms on shell | One arm and the middle | That arm from edge to edge, with four stumps, on coral. The others leave in four directions |
-| `screen` | One arm with four small ones, what biologists call a comet, and the number under it | The arm and the number | The whole star in the large panel of the product, and the number at its place on the page |
-| `claim` | The panel | The panel, which is the frame again, and the star | The promise, standing on the star |
+| `screen` | One arm with four small ones, what biologists call a comet, and the number under it | The arm and the number | The whole star, as large as before, on the product's screen, with the number beside it |
+| `cut` | The star, the number and the button | One arm and the number | The arm along the bottom with every sale on it, and the number across the top |
+| `claim` | The screen | The star | The promise, standing on the star |
 | `name` | One star | Each of its arms | Five stars, on the colour of the sea |
 | `many` | Five stars | Each arm of each of them | Twenty-five, and hardly any sea |
 
@@ -114,4 +115,13 @@ And one small one from the same list: calm came back over the ground in four fra
 
 And what was broken: words that went in one frame, the button that was red before the hand was there, the line on the page that was twelve frames late, the arm cut off at the end. "Up in one" was read as "in one go", and "Places to unplug: 4" as place number four: both say it otherwise now.
 
-**Cut 7,** this one. Bar: nothing below on the general rows and nothing short on the nine for an act film; 38% of the picture moves at once and it rests 3.1 times in ten seconds. `check`, `npm test` and `typecheck` pass. `audit` passes with four warnings: twice the disc behind the star opens or closes in one frame, a scrap of a word it reads in the crowd of stars, and an ending that stands for 0.93 seconds where it asks for one. No new reviewer has seen it, no person has heard it, and the person has not said anything about any cut.
+**Cut 7.** Bar: nothing below, nothing short. `npm run qa`, round 2, by six new agents that had not read the kit's notes: ready to show. Both strangers say what the product is within 1.6 seconds. The idea is great, "they could not agree" whether it or Chameleon is better, and feeling is not yet there ([qa.json](qa.json)). What was mended after it:
+
+1. Frames 230 to 360: on the product's page the star was a small picture beside a table, "a slide", for a third of the film. Instead: the star is the screen, at the size it had before. What is sold runs in along its arms, and there is no table.
+2. Frames 276 to 286: the arm that was torn off flew across the number, in the moment in which the number is the proof. Instead: it goes out below it, and then the number takes the room that the four have left.
+3. "Nobody is there for whom it matters that the ferry can still be booked." Instead: while one arm lies there alone, somebody buys "Two seats, last ferry home."
+4. The dividing, "the great scene of the film", took one second. Instead: it takes nearly two, and the name lies among the stars and not on top of them.
+
+Two of them read "Lose Oregon one.", because that arm stands between the words. Its name has moved towards the tip, and the names are paler than the headline. The arm is still there.
+
+**Cut 8,** this one. Bar: nothing below, nothing short. `check`, `audit`, `npm test` and `typecheck` pass, without a warning. The reviewers saw cut 7 and not this one. No person has heard it, and the person has not said anything about any cut.

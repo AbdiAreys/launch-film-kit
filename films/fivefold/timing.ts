@@ -15,16 +15,17 @@ export const E = {
   snap4: 135, // everything goes but one arm
   keep: 153, // that arm runs from edge to edge and carries "Keep one."
   sold: 165, // under it the tickets go on
-  comet: 186, // the four stumps begin to grow
-  screen: 210, // whole again, and the frame is a panel of the product. The number goes along to its place on the page
-  press: 255, // a hand unplugs four
-  cut: 270, // they are gone, and the tickets go on
+  home: 175, // and somebody gets home
+  comet: 198, // the four stumps begin to grow
+  screen: 225, // whole again, and the frame is the product's screen. The number goes along to its place on it
+  press: 255, // a hand unplugs four of them
+  cut: 270, // they are gone, and the number takes all their room
   back: 315, // whole again
-  claim: 360, // Always up.
-  fail: 377, // four arms give up one after another, each has its successor under it, and the words stand
-  name: 405, // it comes apart into five, each a whole star
-  many: 421, // and each of them into five
-  word: 431, // the name on top of all of them
+  claim: 345, // Always up.
+  fail: 361, // four arms give up one after another, each has its successor under it, and the words stand
+  name: 390, // it comes apart into five, each a whole star
+  many: 416, // and each of them into five
+  word: 434, // the name on top of all of them
 } as const;
 
 const shots = {main: {from: 0, to: G.total, events: E}} satisfies Timing['shots'];

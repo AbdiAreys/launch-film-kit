@@ -1,23 +1,23 @@
 import {flow, flowBox, go, type Box} from '../../src/engine/flow';
 import {clamp01, rand} from '../../src/engine/motion';
-import {ARMS, aim, type Arm, type Body, type Lie, type Piece} from './star';
+import {ARMS, aim, type Arm, type Body, type Lie, type Piece, type Words} from './star';
 import {C, H, W} from './kit';
 import {E} from './timing';
 
 // What the star does, frame by frame. It is one star from the first frame to the one where it becomes many, and the words stand on its arms: they go when the arm goes.
 
 export const FULL: Box = {x: 0, y: 0, w: W, h: H, r: 0};
-/** The part of the product's page that the star lives in. */
-export const PANEL: Box = {x: 40, y: 40, w: 1130, h: 1000, r: 30};
+/** The product's screen. The star is as large on it as it was before. */
+export const PANEL: Box = {x: 28, y: 28, w: W - 56, h: H - 56, r: 36};
 export const panel = (f: number) => flowBox(f, [[0, FULL], [E.screen, PANEL], [E.claim, FULL]], 0.36);
 
 /** Each time it comes back it is a little larger. */
 const HERO = (k: number): Lie => ({x: 1000, y: 572, k, r: 0});
 /** One arm from edge to edge, lying flat. */
 const ALONE: Lie = {x: 205, y: 505, k: 2, r: -0.47};
-const TILE: Lie = {x: 612, y: 430, k: 0.7, r: 0};
-/** One arm and the stumps in the panel are as large as the panel. */
-const TILE_ALONE: Lie = {x: 330, y: 340, k: 0.94, r: 0};
+const TILE: Lie = {x: 965, y: 604, k: 1.02, r: 0};
+/** One arm along the bottom, under the number. */
+const TILE_ALONE: Lie = {x: 330, y: 790, k: 1.72, r: -0.47};
 const CLAIM: Lie = {x: 1010, y: 600, k: 1.2, r: 0};
 const LIES: [number, Lie][] = [[0, HERO(1.06)], [E.back1, HERO(1.12)], [E.back2, HERO(1.18)], [E.snap4 + 8, ALONE], [E.screen, TILE], [E.cut + 7, TILE_ALONE], [E.back, TILE], [E.claim, CLAIM]];
 /** What breaks off pushes the rest the other way. */
@@ -44,7 +44,20 @@ const said = (arm: Arm, f: number): Piece['say'] => {
   if (f < E.snap4 + 30 && lost < 3) return arm === 'b' ? {text: COUNT[lost], em: 262, from: 0.985, end: true} : arm === 'e' ? {text: 'Lose', em: 262, from: 0.9} : undefined;
   if (arm === 'c' && f > E.keep - 6 && f < E.screen) return {text: 'Keep one.', em: 130, from: 0.25, see: Math.min(clamp01((f - E.keep + 2) / 5), clamp01((E.screen - 11 - f) / 4)), then: clamp01((f - E.keep - 3) / 5)};
   const up = Math.min(clamp01((f - E.claim - 3) / 5), clamp01((E.name - 6 - f) / 4));
-  return up <= 0 || f < E.claim ? undefined : arm === 'e' ? {text: 'Always', em: 206, from: 0.92, see: up} : arm === 'b' ? {text: 'up.', em: 262, from: 0.1, see: Math.min(up, clamp01((f - E.claim - 7) / 5))} : undefined;
+  return up <= 0 || f < E.claim ? undefined : arm === 'e' ? {text: 'Always', em: 206, from: 0.92, see: up, lift: 0.03} : arm === 'b' ? {text: 'up.', em: 206, from: 0.24, lift: 0.03, see: Math.min(up, clamp01((f - E.claim - 7) / 5))} : undefined;
+};
+/** What is sold runs in along the arms, from the tip to the middle. When four are gone the last one takes all of it: twice as many, and faster. */
+const PRICES = ['€94', '€71', '€38', '€46', '€138', '€19', '€42', '€58', '€115', '€33'];
+const GAP = 235;
+const ease = (p: number) => p * p * (3 - 2 * p);
+const rides = (arm: Arm, f: number): Words[] => {
+  const see = Math.min(clamp01((f - E.screen - 3) / 6), clamp01((E.claim - 7 - f) / 5)); if (see <= 0) return [];
+  const on = ARMS.indexOf(arm); const busy = arm === 'c' ? go(f, E.cut + 5, 0.36) - go(f, E.back, 0.36) : 0;
+  const way = 2.4 * f + 4 * Math.min(E.back - E.cut, Math.max(0, f - E.cut)) + 97 * on; const last = Math.floor(way / GAP);
+  return Array.from({length: 5}, (_, n): Words => {
+    const i = last - n; const d = way - i * GAP; const text = PRICES[(((i * 3 + on * 2) % 10) + 10) % 10]; const wide = 0.6 * 84 * text.length; const back = arm !== 'b' && arm !== 'c';
+    return {text, em: 84, from: 1 - (d + 60) / 800 + ((back ? 1 : -1) * wide) / 1600, see: 1, lift: -0.95 * (1 - see * (i % 2 ? busy : 1) * ease(clamp01(d / 55)) * ease(clamp01((560 - d) / 55)))};
+  }).filter((r) => r.lift! > -0.94);
 };
 /** A stump is there as soon as the arm has left it, and what grows, grows out of the stump. */
 const STUMP = 0.24;
@@ -91,6 +104,8 @@ const FAMILY = (() => {
   for (let n = 0; n < 5; n++) for (const own of ARMS) { const best = [...free].sort((p, q) => Math.hypot(PLACES[p].x - FIVE[own].x, PLACES[p].y - FIVE[own].y) - Math.hypot(PLACES[q].x - FIVE[own].x, PLACES[q].y - FIVE[own].y))[0]; free.delete(best); out[own].push(best); }
   return out;
 })();
+/** The name lies in the heap and not on it: these of the twenty-five are over its letters. */
+const TOP = [13, 16, 17, 19];
 /** The twenty-five go on growing until the last frame. */
 const swell = (f: number) => 1 + 0.07 * clamp01((f - E.many) / 60);
 /** And they grow calm under the name. */
@@ -100,7 +115,7 @@ const five = (f: number): Body[] => ARMS.flatMap((own): Body[] => {
   if (f < E.many + 0.6 * FIRST[own] - 5) return [parent];
   return FAMILY[own].map((place, i) => {
     const to = PLACES[place]; const arm = ARMS[(i + ARMS.indexOf(own)) % 5]; const turn = FIVE[own].r + 1.5 * (rand(place * 11 + 4) - 0.5);
-    return child(arm, parent.lie, {...to, k: to.k * swell(f), r: turn}, f, E.many + 0.6 * FIRST[own] + 0.3 * i, 0.42, 37 * ARMS.indexOf(own) + 23 * place);
+    return {...child(arm, parent.lie, {...to, k: to.k * swell(f), r: turn}, f, E.many + 0.6 * FIRST[own] + 0.3 * i, 0.42, 37 * ARMS.indexOf(own) + 23 * place), top: TOP.includes(5 * ARMS.indexOf(own) + i)};
   });
 });
 
@@ -114,12 +129,12 @@ export const bodies = (f: number): Body[] => {
   if (now && leave && f < leave + 18) {
     const here = now.gone ? lie(now.snap) : at;
     out.push({lie: here, pieces: now.arms.map((arm): Piece => {
-      const crack = go(f, now.snap + 2, 0.6); const away = go(f, leave + (now.gone ? 0.6 * LATE[arm] : 0), 0.36) * (arm === 'a' ? 1250 : 1900); const to = aim(arm) + (arm === 'a' ? 0.6 : 0); const [x, y, r] = LIES_AT[arm]; // Oregon goes straight up, past the word
-      return {arm, white: 1, say: said(arm, now.snap - 3), curl: curl(arm, now.snap, 1, 1), off: {x: x * crack + away * Math.cos(to), y: y * crack + away * Math.sin(to), r: r * crack}};
+      const crack = go(f, now.snap + 2, 0.6); const away = go(f, leave + (now.gone ? 0.6 * LATE[arm] : 0), 0.36) * (arm === 'a' ? 1250 : 1900); const word = now.snap < E.screen; const to = aim(arm) + (word && arm === 'a' ? 0.6 : 0); const [x, y, r] = word || arm !== 'b' ? LIES_AT[arm] : [90, 24, 0.12]; // Oregon goes straight up, past the word, and later Frankfurt under the number
+      return {arm, white: 1, say: said(arm, now.snap - 3), ride: rides(arm, now.snap - 3), curl: curl(arm, now.snap, 1, 1), off: {x: x * crack + away * Math.cos(to), y: y * crack + away * Math.sin(to), r: r * crack}};
     })});
   }
   const g = now ? grown(f, now) : 1;
-  out.push({lie: at, disc: {}, pieces: ARMS.map((arm): Piece => { const grow = now?.arms.includes(arm) ? g : 1; const dead = going(arm); return {arm, grow, say: said(arm, f), curl: curl(arm, f, grow, f > E.claim ? 0 : dead), white: dead}; })});
+  out.push({lie: at, disc: {}, pieces: ARMS.map((arm): Piece => { const grow = now?.arms.includes(arm) ? g : 1; const dead = going(arm); return {arm, grow, say: said(arm, f), ride: grow > 0.5 ? rides(arm, f) : [], curl: curl(arm, f, grow, f > E.claim ? 0 : dead), white: dead}; })});
   for (const [arm, late] of FAIL) {
     const t = E.fail + late; if (f < t || f > t + 22) continue;
     const away = go(f, t + 5, 0.36) * 1900; const side = arm === 'b' || arm === 'e' ? 130 * go(f, t + 1, 0.6) : 0; // under the word, not through it

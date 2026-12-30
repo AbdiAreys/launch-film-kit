@@ -18,5 +18,5 @@ with tempfile.TemporaryDirectory() as tmp:
     heavy = Path(tmp) / 'heavy.ttf'
     font.flavor = None
     font.save(heavy)
-    subprocess.run([sys.executable, '-B', ROOT / 'tools' / 'fonts' / 'outlines.py', Path(__file__).with_name('heavy.json'), 'Lose one. two. four. Keep Always up.', heavy], check=True)
+    subprocess.run([sys.executable, '-B', ROOT / 'tools' / 'fonts' / 'outlines.py', Path(__file__).with_name('heavy.json'), 'Lose one. two. four. Keep Always up. €0123456789', heavy], check=True)
 print({k: v['w'] for k, v in json.loads(Path(__file__).with_name('heavy.json').read_text()).items()})
