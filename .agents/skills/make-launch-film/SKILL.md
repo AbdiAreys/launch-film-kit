@@ -36,7 +36,7 @@ These eight hold in every screen film. Each has its step below.
 
 **Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes. Nobody may lay your film beside an example and think the same hand made both. Strike what they used: phones on a road, code lines becoming photographs, a wall of tiles that parts for the name, as the starter's does, a black ground with furniture and one bright accent.
 
-You may break one of the eight for a better idea. Say which, and why, in `brief.md`.
+Break one of the eight for a better idea, and say why in `brief.md`.
 
 ## 0. Begin
 
@@ -73,13 +73,13 @@ It is right when a frame without words says what happens, and when the next prod
 
 ## 4. The product, as if it had to ship
 
-No screenshot and no recording: they cannot move and do not belong to the film. Draw the whole window in code, from the real one if there is one ([how](../../../docs/ui.md)): navigation, title, who did it and when, the numbers, the one control that matters. Three sizes of type, one spacing unit, hairlines, corners that agree, nothing under 20 pixels. The control is a part of its own, so that it can stand alone.
+No screenshot, no recording: they cannot move. Draw the whole window in code, from the real one if there is one ([how](../../../docs/ui.md)): navigation, title, who did it and when, the numbers, the one control that matters. Three sizes of type, one spacing unit, hairlines, corners that agree, nothing under 20 pixels. The control is a part of its own, so that it can stand alone.
 
 One ground with a tint of the photographs in it, or pure black. One ink. **One accent, and it means one thing:** ours, new, on. One typeface, chosen with the film's own words: `npm run fonts -- suggest`, `sheet`, `use` ([set-film-type](../set-film-type/SKILL.md)). No logo? The mark is a shape that something in the story turns into.
 
 ## 5. Twelve stills, before anything moves
 
-`npm run stills -- <film> <twelve frames> --sheet 3`. One brand, twelve different pictures, two for each part of the table. At least nine are full to the edges, and only the place where the words stand is empty. One card in the middle of nothing is the usual fault: "too plain". Make every still again that you would not put on the company's website.
+`npm run stills -- <film> <twelve frames> --sheet 3`. One brand, twelve different pictures, two for each part of the table. Two are very near: one button or one number as large as the frame. At least nine are full to the edges, and only the place where the words stand is empty. One card in the middle of nothing is the usual fault: "too plain". Make every still again that you would not put on the company's website.
 
 **Show this sheet to the person, and wait for the answer if there is somebody to answer.**
 
@@ -108,7 +108,7 @@ A first whole cut is a draft, however good the idea is. For each round:
 1. `npm run motion -- <film> --changes` lays out **every frame of every change**, large. Look at all of them, or give the sheets and points 1 to 7 to a new agent, which sees more than the one who drew it.
 2. Look for: half a word, an empty card, a thing that jumps, something before its cause, a hand on a word, a sentence that says the opposite when half of it is gone.
 3. Write **at most four faults** in `brief.md` under the cut: the frames, what is wrong, what will be there instead. Mend only those. Keep every cut.
-4. `npm run bar -- <film>` says whether it is nervous, dead, stiff, plain or empty. `npm run check -- <film>` finds what is broken. Neither knows whether it is good.
+4. `npm run bar -- <film>` says whether it is nervous, dead, stiff, plain or empty. `npm run check -- <film>` finds what is broken.
 
 Tell the film back without its words. What you cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Until then it is a cut, and you call it one. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
 

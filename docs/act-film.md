@@ -16,7 +16,7 @@ Of the rest take the one that
 
 - has a skin worth looking at: scales, wet flesh, fur, bark, feathers, dough, scratched metal,
 - does the verb with **its own body**, so that nothing has to be drawn on it,
-- has two or three parts that move by themselves: a jaw, an eye, a comb, a tail, a lid,
+- has two or three parts that move by themselves: a jaw, an eye, a comb, a tail, a lid. A tree or a rock has none, however good its skin is,
 - can do most of the film without help.
 
 Round, smooth and plain is out. So is anything that only stands for the product, like a bridge for "connects".
@@ -80,7 +80,7 @@ const mouth = put(at, bend([628, 392]));                              // so the 
 
 `npm run photos -- look <photo>` shows it with a grid, to read the places off. The first layer is its shadow: the same mesh, moved the way the light falls, in a darker tone of the ground.
 
-- **It moves as it does in life, and only that far.** A bend is for a part that stays joined to the rest. Drag it further and the skin round it smears into stripes. Learn how it moves: a rooster gathers itself, throws its head up, holds the cry while the comb trembles with it, and lets go. A chameleon's eye arrives before its head does.
+- **It moves as it does in life, and only that far.** A bend is for a part that stays joined to the rest. Drag it further, or sway the whole picture, and the skin smears into stripes. Learn how it moves: a rooster gathers itself, throws its head up, holds the cry while the comb trembles with it, and lets go. A chameleon's eye arrives before its head does.
 - **Every part has a clock of its own.** Eye, jaw, throat, skin, word and ground never start on one frame. The eye goes first.
 - **Cause before effect.** The tongue touches the word, then the word bends, then it is gone.
 - Fast in, a long tail, and the next move begins in that tail. When nothing happens it breathes, looks and blinks.

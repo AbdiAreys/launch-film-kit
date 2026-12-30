@@ -216,7 +216,7 @@ export const PRODUCT = [
  * One of them rests four times in ten seconds and the other never, so that is free. Both keep one thing on stage, fill the frame with it, change the ground with it, and never cut. */
 export const ACT = [
   {key: 'hook', label: 'movement in the first 1.5 s', unit: '', min: 8, fix: 'Begin inside the act: the mouth is open and the word is on its way on frame 0.'},
-  {key: 'motion', label: 'movement', unit: '', min: 10, fix: 'The thing hardly acts. It moves in its own parts, as far as they go in life, and what it does happens to the words.'},
+  {key: 'motion', label: 'movement', unit: '', min: 10, fix: 'The thing hardly acts. It moves in its own parts, as far as they go in life, and what it does happens to the words. Never sway or bend the whole picture to reach this number, it smears: if the thing has no parts that move, it is the wrong thing (docs/act-film.md, step 1).'},
   {key: 'at_once', label: 'part of the picture that moves at once', unit: '%', min: 0.35, fix: 'It is too small, or only one part of it moves. Let it fill 60 to 90% of the frame, and give eyes, skin, words and ground a clock of their own.'},
   {key: 'ground_changes_30s', label: 'changes of ground in 30 s', unit: '/30s', min: 6, fix: 'Same act, same place, one thing changed: the ground is what shows it. Let the new one come out of the thing.'},
   {key: 'colour', label: 'strong colour', unit: '%', min: 0.4, fix: 'One flat, loud colour behind it, taken from the thing or hard against it.'},
