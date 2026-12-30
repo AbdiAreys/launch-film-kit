@@ -2,19 +2,95 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy>=1.26", "scipy>=1.11", "soundfile>=0.12", "pyloudnorm>=0.1"]
 # ///
-"""The music of the film: eighteen seconds in F minor at 120, slow dark techno played softly. It closes a little when arms are lost and opens when the star is whole,
-each over a bar. It is thinnest while one arm lies there alone, and fullest under the name. Nothing in it strikes, and there are no effects. The instruments are in tools/sound/soft.py."""
+"""The music of the film: eighteen seconds of dark techno on one low F at 120. A machine: kick, a driven bass in sixteenths, struck metal, a drone.
+
+One singer, held vowels of a disc of about 1919, played slower until no word is left. While one arm lies there alone the machine has almost gone and hers is the one
+voice. Under the name the same recording is there five times. Every change takes a bar, nothing strikes, and there are no effects.
+Metal, hats and shaker are the recordings in assets/samples (CC0). Kick, drone and bass are made here and in tools/sound/soft.py."""
 import sys
+from fractions import Fraction
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools' / 'sound'))
-from soft import Piece
+import numpy as np
+import soundfile as sf
+from scipy.signal import resample_poly
+KIT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(KIT / 'tools' / 'sound'))
+from soft import FPS, SR, Piece, db, filt, hz, soft
 
 p = Piece(sys.argv[1], seed=23); E = p.E
-Fm, Db, Bbm, C = (41, (56, 60, 63, 67)), (37, (56, 60, 65, 68)), (34, (58, 61, 65, 68)), (36, (55, 60, 63, 65))
-p.chords([(0, *Fm), (60, *Fm), (120, *Db), (180, *Bbm), (240, *Fm), (300, *Db), (360, *Bbm), (420, *C), (480, 29, (56, 60, 63, 67, 72))])
-p.open([(0, .42), (E['back1'], .55), (E['snap4'], .4), (E['keep'], .16), (E['comet'], .22), (E['whole'], .62), (E['screen'], .6), (E['cut'], .42), (E['back'], .66), (E['claim'], .6), (E['name'], 1), (p.FRAMES, .85)])
-p.kick(root=43.65); p.bass((1, 2, 3), seconds=.09); p.pad(gain=-27); p.chord((3, 6, 14)); p.figure((0, None, 3, None, None, 1, None, 2), gain=-25); p.hats(gain=-27)
-# the bottom leaves while there is one arm, and half of it under the promise, so that the name has all of it. A bar each way
-low = p.line([(0, .85), (E['snap4'], .85), (E['keep'], .2), (E['comet'], .2), (E['whole'] + 15, 1), (E['back'] + 30, .95), (E['claim'] + 15, .5), (E['name'] - 15, .5), (E['name'] + 10, 1.15), (p.FRAMES, 1.1)])[:, None]
-p.bus['kick'] *= low; p.bus['bass'] *= low
-p.write(sys.argv[2])
+p.bus |= {k: np.zeros((p.M, 2)) for k in ('drone', 'metal', 'voice')}
+
+# F stays under everything. What moves over it is a half step up, and home again: no sevenths, no ninths, nothing that comforts
+F, Gb, Db, C = (29, (53, 60, 65)), (29, (54, 61, 66)), (29, (53, 61, 65)), (29, (55, 60, 64))
+p.chords([(0, *F), (E['two'], *Db), (E['snap2'] + 30, *F), (E['four'], *Gb), (E['keep'], *F), (E['screen'], *F), (E['press'], *Gb), (E['back'], *Db), (E['claim'] - 15, *C), (E['name'], 29, (53, 60, 65, 68))])
+p.open([(0, .55), (E['back1'], .6), (E['snap4'], .5), (E['keep'], .15), (E['comet'], .2), (E['whole'] + 15, .7), (E['screen'], .55), (E['cut'], .5), (E['back'], .7), (E['claim'], .5), (E['name'], 1), (p.FRAMES, .8)])
+machine = p.line([(0, .9), (E['snap4'], .9), (E['keep'], .16), (E['comet'], .16), (E['whole'] + 15, 1), (E['back'] + 30, 1), (E['claim'] + 15, .55), (E['name'] - 15, .55), (E['name'] + 10, 1.15), (p.FRAMES, 1.1)])[:, None]
+
+p.kick(gain=-4.5, root=43.65)
+p.pad(gain=-37)
+p.chord((3, 10), gain=-22, seconds=.1)
+
+# bass: sixteenths between the kicks, driven until it growls, an octave up now and then
+for s in range(int(p.FRAMES / p.step) - 6):
+    f = s * p.step
+    if s % 4 == 0: continue
+    x = p.tone(p.now(f)[1] + (12 if s % 32 in (7, 14, 27) else 0), .085, min(1, p.at(f) + .2), .008, .035)
+    p.put('bass', filt(np.tanh(3.2 * x / np.abs(x).max()), 'lowpass', 500 + 1900 * p.at(f)), f, -14 + (2.5 if s % 4 == 2 else 0))
+
+# drone: F and C, sawtooth, overdriven, dark. It is what is left when the machine goes
+t = np.arange(p.M) / SR
+for side in (-1, 1):
+    y = sum(np.sin(2 * np.pi * hz(m) * (1 + side * .0011) * h * t + p.rng.uniform(0, 6)) / h for m in (41, 48, 53.04) for h in range(1, 12))
+    y = np.tanh(1.6 * y / np.abs(y).max() * (1 + .35 * np.sin(2 * np.pi * t / 4 + side)))
+    y = filt(y, 'lowpass', 260) * (1 - p.how) + filt(y, 'lowpass', 900) * p.how
+    p.put('drone', filt(y, 'highpass', 75) * soft(p.M, .03, .5), 0, -21, .6 * side)
+
+
+def sample(name, slower, seconds, low, high):
+    """A recording, played slower, from its attack, cut short. It comes in over 3 ms."""
+    x = sf.read(KIT / 'assets' / 'samples' / f'{name}.flac', always_2d=True)[0].mean(1)
+    x = x[max(0, int(np.argmax(np.abs(x) > np.abs(x).max() * .25)) - 60):][:int(SR * 2)]
+    r = Fraction(slower).limit_denominator(40)
+    x = resample_poly(x, r.numerator, r.denominator)[:int(seconds * 3 * SR)]
+    x = filt(filt(x, 'highpass', low), 'lowpass', high) * np.exp(-np.arange(len(x)) / SR / seconds)
+    x[:144] *= np.linspace(0, 1, 144)
+    x[-240:] *= np.linspace(1, 0, 240)
+    return x / np.abs(x).max()
+
+
+# metal: an anvil, a brake drum and a rim, slowed down. Two bars that keep turning, like something with teeth
+ANVIL, BRAKE = sample('anvil', 1.9, .09, 300, 3000), sample('brake-soft', 1.5, .13, 250, 2600)
+RIM = [sample(f'rimshot-{i}', 1.6, .04, 350, 3200) for i in (1, 2, 3)]
+for s in range(int(p.FRAMES / p.step) - 5):
+    f, k = s * p.step, s % 32
+    if k in (6, 22, 29): p.put('metal', ANVIL, f, -21 + (0, 1, -3)[(6, 22, 29).index(k)], (-.45, .45, .1)[(6, 22, 29).index(k)], wet=-3)
+    if k in (11, 27): p.put('metal', BRAKE, f, -20, .35 if k == 11 else -.35, wet=-2)
+    if k in (3, 9, 13, 19, 25, 30, 31): p.put('metal', RIM[s % 3], f, -25 + p.rng.uniform(-2, 1), p.rng.uniform(-.6, .6), wet=-9)
+HAT, SHAKER = [sample(f'hat-{i}', 1, .03, 5500, 10500) for i in (1, 2)], [sample(f'shaker-hi-{i}', 1, .028, 4800, 9500) for i in (1, 2)]
+for s in range(int(p.FRAMES / p.step) - 5):
+    if s % 4 == 2: p.put('hats', HAT[s // 4 % 2], s * p.step, -23, .1)
+    p.put('hats', SHAKER[s % 2], s * p.step, -32 + (0, 2, 0, 3)[s % 4] + p.rng.uniform(-1.5, 1), (-.4, .4)[s % 2])
+
+# the voice. Playing her slower is what takes her down, so a low note is also a long one
+DISC = sf.read(KIT / 'films' / 'moons' / 'sound' / 'voice.flac')[0]
+VOWEL = {'ab': (22.77, 3.8, 68), 'eb': (12.47, 5.2, 75)}
+
+
+def sing(vowel, note, start, end, gain, pan, rise=.45, fall=.9):
+    at, long, root = VOWEL[vowel]
+    r = Fraction(2 ** ((root - note) / 12)).limit_denominator(60)
+    x = resample_poly(DISC[int(at * SR):int((at + long) * SR)], r.numerator, r.denominator)[:int(((end - start) / FPS + fall) * SR)]
+    x = filt(filt(x / np.sqrt((x ** 2).mean()) * .1, 'highpass', 140), 'lowpass', 2400)
+    p.put('voice', x * soft(len(x), rise, fall), start, gain, pan, wet=3)
+
+
+sing('ab', 53, E['back1'] - 20, E['two'] + 15, -9, -.3)
+sing('eb', 60, E['snap2'], E['back2'] + 15, -10, .3)
+sing('ab', 56, E['keep'] - 8, E['whole'], -1, 0)                                            # one arm, one voice
+sing('eb', 60, E['press'] - 10, E['back'], -9, .25)
+sing('ab', 53, E['back'], E['claim'], -10, -.25)
+for i, (vowel, note) in enumerate((('ab', 53), ('ab', 60), ('ab', 65), ('eb', 68), ('eb', 72))):  # five arms, five of her
+    sing(vowel, note, E['name'] - 14 + 2 * i, p.FRAMES + 40, -5 - .8 * i, (0, -.5, .5, -.85, .85)[i], .4)
+
+for k in ('kick', 'bass', 'metal', 'hats'): p.bus[k] *= machine
+p.write(sys.argv[2], {'drone': 0, 'metal': 0, 'voice': 0, 'chord': 5})

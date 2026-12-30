@@ -101,4 +101,6 @@ And one small one from the same list: calm came back over the ground in four fra
 3. Frames 442 to 479: "Always" touches Sydney. Instead: the star stands further to the right.
 4. Frames 20 to 34: Tokyo comes down to the top of "Lose". Instead: the star is pushed up, not down.
 
-**Cut 5,** this one: those four are mended. `check`, `npm test` and `typecheck` pass. Nobody has listened to the sound yet, neither a person nor `npm run listen`, whose models could not be fetched on the machine this was made on, so `npm run qa` has not started either. The person has not said anything about any cut.
+**Cut 5.** Those four are mended. `check`, `npm test` and `typecheck` pass.
+
+**Cut 6,** this one: the same picture with new music. `npm run listen` was run for the first time, on cut 5, and heard "ambient synth pad", "inspirational corporate background" and "warm and cozy", where this page asks for dark techno. So the pads, the sevenths and the tune are gone. In their place are a driven bass, struck metal and one old voice: she is alone while there is one arm, and there five times under the name. It now hears "minimal electronic", "techno", "futuristic" and "dark and tense". No person has heard it yet, and the person has not said anything about any cut.
