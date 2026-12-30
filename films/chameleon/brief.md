@@ -34,6 +34,15 @@ The product does not exist, so these are its rules.
 | never translated: branch | The animal sits on the word's own branch, and turns twice with the word beside it. The branch does not turn | 5 to 8 |
 | Tongues, same voice, joins your call | The branch splits into the name, and the name becomes one more tile of the call | 8 to 10 |
 
+## What is seen of it
+
+| Seconds | The picture | From where, and how large | What it does there |
+| --- | --- | --- | --- |
+| 0 to 3 | Its head, the mouth open | From the side, cut off by the left edge, most of the height | Takes a word, swallows it, turns, and gives it back |
+| 3 to 5 | Three heads in a call | One from the left, one from the front, one from the right, each in its tile | One tongue goes through all three |
+| 5 to 8 | The whole animal on a branch | From the side, from edge to edge | Climbs in, and turns twice while the branch does not |
+| 8 to 10 | The name, with the rolled tail for its O | The whole animal over the letters, then a tile with three heads behind it | Sits on its name, and the others look at it |
+
 ## How one picture becomes the next
 
 There is no cut. The frames are in [timing.ts](timing.ts).

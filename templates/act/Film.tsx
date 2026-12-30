@@ -8,7 +8,8 @@ import {C, FONT, H, Mix, NAME, W, type} from './kit';
 import {E} from './timing';
 
 // Two half discs, to show how an act film is built and not what yours looks like. The same act three times in the same place, with one thing changed. Then the frame is one of three on the
-// product's screen, and one press sends the act through all of them. Then the name comes out of it. Your thing is a photograph that acts: src/engine/puppet.tsx, and docs/act-film.md.
+// product's screen, and one press sends the act through all of them. Then the name comes out of it. The discs have
+// only one side. Your thing is a photograph that acts (src/engine/puppet.tsx), and after the three acts it is seen another way every two to four seconds: docs/act-film.md, step 2.
 
 const ACTS = [{at: E.one, says: 'One', ground: C.first}, {at: E.two, says: 'Two', ground: C.second}, {at: E.three, says: 'Three', ground: C.third}];
 const FULL: Box = {x: 0, y: 0, w: W, h: H, r: 0};

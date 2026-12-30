@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy>=1.26", "scipy>=1.11", "soundfile>=0.12", "pyloudnorm>=0.1"]
 # ///
-"""The music of the film: ten seconds in A minor at 120 that open like a morning, from one low chord to the wide one under the name.
+"""The music of the film: fourteen seconds in A minor at 120 that open like a morning, from one low chord to the wide one under the name.
 Nothing in it strikes, and there are no effects. The instruments are in tools/sound/soft.py."""
 import sys
 from pathlib import Path
