@@ -285,6 +285,10 @@ export const mixFindings = ({mixSeconds, filmSeconds, lufs, peak, ceiling = -1},
   return out;
 };
 
+/** A mix that no component plays: the film would be mute, and `bar` would blame the mix. */
+export const muteFindings = (sources) =>
+  Object.values(sources).some((s) => /<(?:Mix|Html5Audio|Audio)\b/.test(stripComments(s))) ? [] : [f('error', 'The film has a mix and nothing plays it, so it is mute. Put <Mix /> from assets() into Film.tsx.')];
+
 /** cues.json against the film's events: a cue that sounds on a run of 3 or more events under 11 frames apart is a tap on
  * every word, card or count. The studied films give a group one sound, or none; only one of them measurably hits every
  * word, and there each word is its own shouted cut. Typing (class "key") and texture are exempt, and so is a cue whose

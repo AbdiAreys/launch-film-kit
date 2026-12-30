@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, flashFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, stageFindings, planFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, flashFindings, fontFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, muteFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, stageFindings, planFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
 import {staged} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {loadPieces, pieceFindings} from './pieces.mjs';
@@ -107,6 +107,7 @@ if (!assets.mix) add([{level: 'warn', msg: `No mix yet (public/${film}/audio/mix
 else {
   const file = path.join(ROOT, 'public', assets.mix);
   const l = loudness(file);
+  add(muteFindings(sources));
   add(mixFindings({mixSeconds: duration(file), filmSeconds: TIMING.grid.total / 30, lufs: l?.lufs ?? null, peak: l?.peak ?? null, ceiling: fs.existsSync(planFile) ? -2 : -1}));
 }
 

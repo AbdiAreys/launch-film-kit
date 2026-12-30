@@ -34,7 +34,7 @@ Say what one can see. This is the hero of Chameleon, word for word. The dog and 
 
 **What will close later is photographed open.** Nobody can invent the inside of a mouth. **What will come off is a photograph of its own:** the branch that falls, the leaf, the lid. Ask for it alone, and for the body once more without it. Take three different things before you choose, and open each at full size. If it is dull, change the thing and not the words.
 
-Then everything else with `--like` the hero, so that it is the same animal in the same light. For another state of the same picture, "Edit the reference picture. Keep exactly the same animal, the same pose, the same position and size in the frame, the same outline, the same camera, light and shadow. Change only this: ...". Two such pictures lie exactly on each other, so one can turn into the other scale by scale (`turn` in the engine). `npm run photos -- cut` takes a thing off its ground.
+Then everything else with `--like` the hero, so that it is the same animal in the same light. For another state of the same picture, "Edit the reference picture. Keep exactly the same animal, the same pose, the same position and size in the frame, the same outline, the same camera, light and shadow. Change only this: ...". Two such pictures lie exactly on each other, so one can turn into the other scale by scale (`turn` in the engine). `npm run photos -- cut` takes a thing off its ground. Then finish all the states in one go, `npm run photos -- bw hero,hero-blue <film> --keep-colour`: each on its own is cropped to its own edge, and they no longer fit.
 
 ## 3. The act, three times
 
@@ -93,4 +93,4 @@ const mouth = put(at, bend([628, 392]));                              // so the 
 
 Then ask somebody who has not read the brief what the product does. If the answer is about the animal, the middle is too weak.
 
-`npm run bar -- <film>` holds it to what both films do: it moves from the first frame, at least a third of the picture moves at once, the ground changes with the thing, and there is no cut. They measure 13 to 21 for movement. One rests four times in ten seconds and the other never, so that part is yours.
+`npm run bar -- <film>` holds it to what both films do: it moves from the first frame, at least a third of the picture moves at once, the ground changes with the thing, and there is no cut. They measure 13 to 21 for movement, and the least that passes is 10. One rests four times in ten seconds and the other never, so that part is yours.

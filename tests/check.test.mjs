@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, flashFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, stageFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
+import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, effectFindings, explainFindings, explainRows, flashFindings, foundFindings, furnitureFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, muteFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, stageFindings, starterFindings, staggerFindings, referencedAssets, screenText, sortFindings, staleEvents, themeFindings} from '../tools/cli/check-rules.mjs';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {looked, lookedFindings, lookedFor} from '../tools/cli/looked.mjs';
 import {parseLoudness, parseMomentary} from '../tools/cli/media.mjs';
@@ -99,6 +99,11 @@ test('the starter film may not be left in a finished one', () => {
   const found = starterFindings(starter);
   for (const p of Object.keys(starter)) assert.ok(found.some((x) => x.level === 'error' && x.msg.startsWith(p)), `${p} is found`);
   assert.deepEqual(starterFindings({'a.tsx': `<Line words={['Say', 'less.']} />`}), []);
+});
+
+test('a film that has a mix has to play it', () => {
+  assert.deepEqual(muteFindings({'Film.tsx': '<AbsoluteFill><Mix /></AbsoluteFill>'}), []);
+  assert.equal(muteFindings({'Film.tsx': '<AbsoluteFill>{/* <Mix /> */}</AbsoluteFill>'})[0].level, 'error');
 });
 
 test('letters: warns when they are drawn from a font the film does not have', () => {

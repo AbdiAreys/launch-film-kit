@@ -45,11 +45,13 @@ npm run photos -- <command> ...
                                                                           --ellipse cuts a round thing by its shape, no
                                                                           model: a plate, a cup from above (0.5,0.5,0.3,0.4
                                                                           are shares of the width and the height)
-  bw <name|file> [film] [--keep-colour]                                   the finished photo -> public/<film>/photos/<name>.webp
+  bw <name|file>[,<name|file>] [film] [--keep-colour]                     the finished photo -> public/<film>/photos/<name>.webp
                                                                           (black and white, alpha); --keep-colour leaves the
                                                                           colours alone: a cut-out stays a .webp with alpha,
                                                                           a whole photo becomes a plain .jpg. When <name> has
-                                                                          a cut-out, that is the one used
+                                                                          a cut-out, that is the one used. Several names with
+                                                                          commas are states of one picture: they are cropped
+                                                                          alike and still lie exactly on each other
   look <name|file>                                                        the picture with a grid over it, to read the centre
                                                                           and the radius of its shape from
   place <film> <name|file> cx,cy,r [--at x,y,r]                           lays the picture so that its own shape stands where
@@ -165,13 +167,17 @@ if (cmd === 'search') {
   const [w, h] = cropped.out.trim().split(' ').map(Number);
   console.log(`${rel(out)}: ${w}x${h}.${Math.max(w, h) < 1000 ? ' That is small: it can only stand small in the frame, or you need a larger scan.' : ''} Now cut, bw or place ${args[2]} like any other picture.`);
 } else if (cmd === 'bw') {
-  const input = findInput(args[0], 'any');
+  const inputs = (args[0] ?? '').split(',').map((a) => findInput(a, 'any'));
   const film = filmForAssets(args[1]);
-  const name = baseName(input);
-  refuseFaces(input, name);
-  const out = path.join(ROOT, 'public', film, 'photos', `${name}.${o['keep-colour'] && !/\.(png|webp)$/i.test(input) ? 'jpg' : 'webp'}`);
-  uv(['pillow', 'numpy'], 'finish.py', [input, out, ...(o['keep-colour'] ? ['--keep-colour'] : [])]);
-  console.log(`${rel(out)}. Next: npm run photos -- credits ${film}`);
+  if (inputs.length > 1 && inputs.some((i) => !/\.(png|webp)$/i.test(i))) die('Several states of one picture are cut out first: npm run photos -- cut <name>, for each of them.');
+  for (const input of inputs) {
+    const name = baseName(input);
+    refuseFaces(input, name);
+    const out = path.join(ROOT, 'public', film, 'photos', `${name}.${o['keep-colour'] && !/\.(png|webp)$/i.test(input) ? 'jpg' : 'webp'}`);
+    const others = inputs.filter((i) => i !== input);
+    uv(['pillow', 'numpy'], 'finish.py', [input, out, ...(o['keep-colour'] ? ['--keep-colour'] : []), ...(others.length ? ['--with', ...others] : [])]);
+    console.log(`${rel(out)}. Next: npm run photos -- credits ${film}`);
+  }
 } else if (cmd === 'look') {
   const input = findInput(args[0], 'any');
   const out = path.join(RAW, `look_${baseName(input)}.jpg`);

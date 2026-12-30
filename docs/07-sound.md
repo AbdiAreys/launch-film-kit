@@ -46,7 +46,7 @@ of the tool that reads it.
 | `cues.json` | in older films: which sound plays on which picture event | `mix.py` |
 | `foley.json` | in older films: the sounds to model | `foley.py` |
 | `score.json` | the arrangement for the sampler | `score.py` |
-| `make.py` | the music as one script, called with `events.json` and the file to write, in place of `score.json`. [Bygone](../films/bygone/sound/make.py) has one. The effects stay in `sfx-plan.json` | `sound.mjs` |
+| `make.py` | the music as one script, called with `events.json` and the file to write, in place of `score.json`. Its events have the name of their shot in front: `main.drop`. [Bygone](../films/bygone/sound/make.py) has one. The effects stay in `sfx-plan.json` | `sound.mjs` |
 | `music-plan.json` | the arrangement in words, for ElevenLabs | `compose.mjs` |
 | `sfx.json` | the effect prompts, and the takes you picked | `sfx.mjs`, `foley.py` |
 | `conform.json` | which bar of a track goes under which bar of the film | `conform.py` |
