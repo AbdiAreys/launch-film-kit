@@ -60,6 +60,7 @@ jobs:
         run: |
           mkdir -p films/ci-starter/blender
           cp tools/blender/starter/*.py films/ci-starter/blender/
+          "$(command -v python3 || command -v python)" tools/blender/polyhaven.py public/ci-starter/textures black_walnut_veneer_01:1k denim_fabric_05:1k
           npm run 3d -- ci-starter object --still 48 --quick
       - uses: actions/upload-artifact@v4
         with:
