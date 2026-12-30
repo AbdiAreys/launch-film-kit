@@ -174,7 +174,7 @@ export const Screen: React.FC<React.ComponentProps<typeof Main>> = (p) => {
           <span style={{width: 11, height: 11, borderRadius: 6, background: c}} /><span style={{...type(20, i ? C.soft : C.ink), flex: 1}}>{n}</span><span style={mono(16, C.soft)}>{v}</span>
         </div>
       ))}
-      <Face n={8} size={44} style={abs(28, WH - 74)} />
+      <Face n={8} size={44} style={{...abs(28, WH - 74, 44, 44)}} />
       <div style={{...abs(84, WH - 72), ...type(19)}}>Mira Okafor</div>
       <div style={{...abs(84, WH - 48), ...type(16, C.soft, 400)}}>Harbor Stays</div>
       <div style={abs(290, 40)}><Main {...p} /></div>
