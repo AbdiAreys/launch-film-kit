@@ -2,26 +2,29 @@
 // 30 frames a second. A beat is 15 frames, a bar 60. With `flow` the frame of an event is the frame on which its move is fastest.
 import {makeGrid, type Timing} from '../../src/engine/grid.ts';
 
-export const G = makeGrid(120, 9);
+export const G = makeGrid(120, 8);
 
 /** When what happens. One film, no cuts. */
 export const E = {
-  snap1: 15, // Frankfurt breaks off. It has been turning white since before the first frame
-  back1: 45, // and is back: the new arm pushes the old one out
-  two: 75, // "two.", and the next two turn white
-  snap2: 90,
-  back2: 120,
-  four: 150, // "four."
-  snap4: 165, // everything goes but one arm
-  keep: 183, // "Keep one." One arm, the middle, and four stumps: never an arm alone
-  comet: 213, // the four stumps begin to grow
-  whole: 240,
-  screen: 270, // the frame is a panel of the product
-  press: 315, // a hand pulls the plug on four
-  cut: 330, // they are gone, and the tickets go on
-  back: 375, // whole again
-  claim: 435, // Always up.
-  name: 480, // it comes apart into five, each becomes a whole star, and the name stands among them
+  snap1: 15, // Frankfurt breaks off, and "one." goes with it. It has been turning white since before the first frame
+  back1: 45, // and is back: the new arm pushes the old one out, and "two." stands on it
+  pale2: 60, // the next two turn white
+  snap2: 75,
+  back2: 105, // "Lose" and "four." on the new ones
+  pale4: 119,
+  snap4: 135, // everything goes but one arm
+  keep: 153, // that arm runs from edge to edge and carries "Keep one."
+  sold: 165, // under it the tickets go on
+  comet: 186, // the four stumps begin to grow
+  screen: 210, // whole again, and the frame is a panel of the product. The number goes along to its place on the page
+  press: 255, // a hand unplugs four
+  cut: 270, // they are gone, and the tickets go on
+  back: 315, // whole again
+  claim: 360, // Always up.
+  fail: 377, // four arms give up one after another, each has its successor under it, and the words stand
+  name: 405, // it comes apart into five, each a whole star
+  many: 421, // and each of them into five
+  word: 431, // the name on top of all of them
 } as const;
 
 const shots = {main: {from: 0, to: G.total, events: E}} satisfies Timing['shots'];

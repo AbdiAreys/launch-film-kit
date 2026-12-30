@@ -1,0 +1,378 @@
+{
+ "version": 1,
+ "rounds": [
+  {
+   "n": 1,
+   "date": "2026-12-30",
+   "sha": "8b34931656059ae6",
+   "source": "1e5b388cfd4f485b-6048a841d6991870",
+   "file": "out/fivefold/demo.mp4",
+   "early": false,
+   "reviewers": "new agents",
+   "trusted": {
+    "picture": true,
+    "sound": true
+   },
+   "ears": "read",
+   "told": 4,
+   "measured": {
+    "check": true,
+    "audit": true,
+    "bar": false
+   },
+   "against": "the kit's example",
+   "best": true,
+   "design": {
+    "ok": false,
+    "reasons": [
+     "10 of 12 frames carry a mark of the average, most often: a cut-out or an object on a plain ground with words beside it, like a slide; one heavy sans, one size, one left edge, as in the frame before; a list, a table or a dashboard with small labels"
+    ],
+    "marked": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "lacks": [
+     "this film lacks a picture that changes with what happens in it. The starfish keeps nearly the same pose, size and place, and the two words stay at the bottom left, whether one arm is gone or four. Start with frame 5, the best moment of the film: one arm left alive, and it lies at middling size on empty red while the headline sits where it always sat. Let that one arm run across the whole frame, bigger than anything before it, and let the letters lose or gain something with it. Then carry that into frames 7 to 10, where the animal is put in a card beside a list.",
+     "In A the animal and the words never touch. The starfish acts, and the headline stands in the lower left corner in the same navy sans, at the same size, in seven of twelve frames, as a caption to it. the other one's words ride on the tongue, sit on the animal's back and take its tail for a letter. Start with A5: one arm left alone is the strongest moment of the idea, and it is a middling object with bare red round it and 'Keep one.' parked beside it. Let that arm run from edge to edge and carry the line itself, so that losing arms changes the words and the page too. Then do the same for the name in A12, which is now five copies of one cut-out strewn round a word."
+    ],
+    "better": [
+     "other",
+     "other"
+    ]
+   },
+   "better": "other",
+   "great": [
+    "idea"
+   ],
+   "greatForOne": [],
+   "notYet": [
+    "product",
+    "pace",
+    "look"
+   ],
+   "doubts": [
+    "flow",
+    "motion"
+   ],
+   "otherGreat": [
+    "flow",
+    "surprise"
+   ],
+   "keep": [
+    {
+     "t": 6.5,
+     "what": "One arm alone on the red, four small buds at its stump, the deep sound gone, and two words beside it."
+    },
+    {
+     "t": 6.6,
+     "what": "The single arm alone on red with four stubs beginning to swell, and the time the film gives it."
+    }
+   ],
+   "bigger": [
+    {
+     "t": 16.1,
+     "what": "Every separated arm becomes an animal of its own. It is the one thing nobody sees coming, it is over in half a second, and it ends as five small ornaments round a name."
+    },
+    {
+     "t": 16.5,
+     "what": "Each of the five arms leaves and starts to become a starfish of its own. That is the wildest thing the animal can do, and it ends as five small copies round a name that then stand still. It could go on until the frame is full of them."
+    }
+   ],
+   "sells": [
+    {
+     "what": "A database that is kept in five cities at once, keeps working while even one of them is left, and grows the lost ones back by itself.",
+     "clearAt": 1.7,
+     "leaveAt": 13.3,
+     "lines": 6,
+     "said": [],
+     "misread": [
+      {
+       "t": 0,
+       "reads": "Lose one.",
+       "means": "Your database, in five places. Lose one. The first half is a tiny line in the corner, gone at 2.4 and never repeated, while a huge line and a breaking arm hold the eye. It is the only line that says what the product is before 8.9."
+      },
+      {
+       "t": 10.8,
+       "reads": "Up in one. Still selling.",
+       "means": "It still runs in one of the five places. Read alone, 'up in one' sounds like 'up in one go'."
+      }
+     ]
+    },
+    {
+     "what": "Fivefold, a database that lives in five cities at once, keeps working when four of them go dark, and grows them back by itself.",
+     "clearAt": 1.6,
+     "leaveAt": 13.2,
+     "lines": 6,
+     "said": [
+      "Always up."
+     ],
+     "misread": [
+      {
+       "t": 0,
+       "reads": "Lose one. (one what?)",
+       "means": "Your database is in five places, lose one of them. The line that says what it is about is tiny in the corner, and the breaking arm pulls the eye away from it."
+      },
+      {
+       "t": 10.9,
+       "reads": "Places to unplug: 4, as if place number 4 is switched off",
+       "means": "Unplug four places at once. The buttons are counts and look like the numbers of places."
+      }
+     ]
+    }
+   ],
+   "grades": {
+    "idea": [
+     {
+      "grade": "great",
+      "t": 5.6,
+      "why": "In one sentence: a starfish that loses its arms and grows them back, and every arm is a city your data lives in. Five arms, five places, the name Fivefold, and at 16.1 even a single arm makes a whole animal. Everything in the film comes out of that sentence."
+     },
+     {
+      "grade": "great",
+      "t": 7.8,
+      "why": "One sentence: cut a starfish down to one arm and the arm grows a whole starfish, so keep one place and the database is whole again. This animal really does it, the five arms are the five places, and the name is the number. Everything on screen comes from it."
+     }
+    ],
+    "product": [
+     {
+      "grade": "not yet",
+      "t": 10.5,
+      "why": "9 seconds without the product, from 0.0 s (Only the starfish as a picture of the database: it loses one, two and four arms and grows them back. No request, no product screen and no result of a customer until the panel slides in at 8.9.). Somebody presses 4 under 'Places to unplug', four arms fall off, and the ticket count of a ferry company goes on from 48,250 to 48,292 without a stop. That is proof and not a claim, and it is easy to want. It is asked only once and it comes late, yet by then you know exactly what you are looking at."
+     },
+     {
+      "grade": "not yet",
+      "t": 11.2,
+      "why": "9 seconds without the product, from 0.0 s (The starfish stands in for the database. It carries city names, but nobody uses the product and nothing is served by it until the screen comes in at 8.9 s. It is a clear metaphor, and it is still one.). Somebody presses 4, four cities break off, and the ticket count beside them goes on from 48,250 to 48,269 while new rows come in. That is proof you can watch, and it says at once why a ferry company would want this. It is shown once, after nine seconds of the animal alone, and it is strong enough to carry the film."
+     }
+    ],
+    "flow": [
+     {
+      "grade": "good",
+      "t": 8.9,
+      "why": "Nothing is swapped. The red opens out of the wound, the cream opens in the shape of the healing animal, and at 8.9 the whole picture draws back and turns out to be one half of the product's screen. The speed drops to nothing between the rounds, but the same animal carries every change."
+     },
+     {
+      "grade": "not yet",
+      "t": 4.5,
+      "why": "The star never leaves, and the ground grows out of its body each time, which is well made. Between those changes the film stops and starts again: whole, broken, whole, wait, next line. The headlines fade out and in on the same spot. The screen comes and goes by pulling back to a card and pushing in again. One thing stays while its state is changed, and until 16.4 s nothing turns into anything new."
+     }
+    ],
+    "motion": [
+     {
+      "grade": "not yet",
+      "t": 11,
+      "why": "The drying from the tip and the clean break belong to this film alone. Then the same round runs four times, at 0.5, 3.1, 5.6 and 11.0: dry, snap, slide out, flood of red, flood of cream. The loose arms glide off like cut paper and the body hardly answers the loss."
+     },
+     {
+      "grade": "good",
+      "t": 5.5,
+      "why": "Death creeps along an arm from the tip, the arm snaps and drifts, the stump twitches and swells. That belongs to this film and to no other, and each movement has its cause. The star leans after each loss, and in the rests it sways while the counter goes on selling."
+     }
+    ],
+    "pace": [
+     {
+      "grade": "not yet",
+      "t": 13.4,
+      "why": "It moves on frame 1 and the hush from 6.0 to 7.6 is meant. But after 'Lose one' you can say the next two rounds in advance, from 12.9 to 14.3 only a counter and its short list tick on, and after 16.6 the name stands still for more than a second while the big animal has become five small ones."
+     },
+     {
+      "grade": "not yet",
+      "t": 13.2,
+      "why": "The first eight seconds climb well from one to two to four, and the hush at 6.3 s is meant. After the arms are back at 12.7 s the point is made. Most of the frame then waits until 14.3 s, and again under 'Always up.' from 15.0 to 16.3 s. The end trades one huge star for five small ones, and from about 17 s almost nothing moves. This is where I would have scrolled on."
+     }
+    ],
+    "native": [
+     {
+      "grade": "good",
+      "t": 0.2,
+      "why": "The names of the cities bend with the arms and change from white to dark as the drying passes under them, and the film's own ground becomes the picture in the product's screen at 9.5. The big line at the lower left and the column of figures only stand beside the animal, yet they share its colours and its calm."
+     },
+     {
+      "grade": "good",
+      "t": 11.5,
+      "why": "The city names are printed on the skin and bend with the arms. The red of the button is the red that floods the ground when the arms fall. Pressing the button breaks the animal beside it, so screen and star act together. It sits as a card next to a list, but cause and colour run across the gap."
+     }
+    ],
+    "look": [
+     {
+      "grade": "not yet",
+      "t": 12,
+      "why": "The design is average: 10 of 12 frames carry a mark of the average, most often: a cut-out or an object on a plain ground with words beside it, like a slide; one heavy sans, one size, one left edge, as in the frame before; a list, a table or a dashboard with small labels. Blue on coral at 6.5 is a poster. But the animal is seen from the same side, at nearly the same size, with a two-line caption at the lower left for nine seconds, then beside a column of small grey labels for five more, and the last frame looks like wrapping paper."
+     },
+     {
+      "grade": "not yet",
+      "t": 15.4,
+      "why": "The first frame is a fine poster: cobalt skin on coral, big calm letters. Then it is the same poster again, two words at the lower left and the star at the right, for about eight of the first nine seconds and once more at 14.7 s. The last picture is one cut-out copied five times, with a leg cut off by the lower edge."
+     }
+    ],
+    "sound": [
+     {
+      "grade": "not heard",
+      "t": 6,
+      "why": "not heard. The chart shows a steady beat from the first frame. The deep notes fall away from 6.0 to 7.5, just while one arm is left alone, they come back as it heals at 8.0, and the higher notes open with the name at 16.0."
+     },
+     {
+      "grade": "not heard",
+      "t": 6,
+      "why": "I could not hear it. On the chart a beat runs from the first frame. The low end drops away from about 6.0 to 7.5 s, exactly while one arm is left, and a held high note rises there. The beat is back when the star is whole, and the loudest second is the 16th, when the arms part and the name comes. It follows the story and never stops."
+     }
+    ],
+    "feeling": [
+     {
+      "grade": "good",
+      "t": 6.6,
+      "why": "After three rounds of breaking, one arm lies alone on the red, small, and its buds stir while the sound thins out. You are on its side, and at 8.0 you are glad. It is a quiet moment and the film around it leads there."
+     },
+     {
+      "grade": "good",
+      "t": 6.7,
+      "why": "Four arms are gone, the red is empty, the beat has thinned out, and one stump hangs there and slowly begins to swell. I felt sorry for it, and then I was relieved. For a film about a database that is a lot, and the rest of the film prepares it."
+     }
+    ],
+    "surprise": [
+     {
+      "grade": "good",
+      "t": 16.1,
+      "why": "You expect the starfish to heal once it has healed for the first time. You do not expect the arms to leave and each become a whole one. I would mention that to somebody, although it passes quickly."
+     },
+     {
+      "grade": "good",
+      "t": 7.8,
+      "why": "I knew 'Lose two.' before it came. I did not know that one arm would grow a whole animal, nor that at 16.5 s each arm would walk off to become its own. Both are strange, a little gruesome and true, and I would tell somebody about the first."
+     }
+    ]
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": 1,
+   "round": 1,
+   "t": 12.5,
+   "kind": "untrue",
+   "area": "picture",
+   "severity": "should",
+   "what": "All five arms are back, blue and with their city names, while the line beside them still says \"Up in one. Still selling.\" and button 4 is still red, for about 12 frames (376 to 387) until \"Whole again in 41 seconds.\" comes.",
+   "fix": "Change the line and the button when the names come back on the four arms, at about frame 376, or let the names fade in only at frame 388.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 2,
+   "round": 1,
+   "t": 10.5,
+   "kind": "untrue",
+   "area": "picture",
+   "severity": "should",
+   "what": "Button 4 turns red at frame 315 while the tip of the pointer is still a few pixels below it on the empty page; the tip only reaches the lower edge of the button one frame later.",
+   "fix": "Bring the pointer onto the button two or three frames earlier, or turn the button red two or three frames later.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 3,
+   "round": 1,
+   "t": 2.4,
+   "kind": "jump",
+   "area": "picture",
+   "severity": "should",
+   "what": "The words fade in over several frames but go in a single one: \"one.\" and \"Your database, in five places.\" at 2.4 s, and in the same way \"Lose four.\" at 6.0 s, \"Keep one.\" at 8.6 s and \"Always up.\" at 16.0 s, while the starfish moves on.",
+   "fix": "Fade the words out over three or four frames, as they come in.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 4,
+   "round": 1,
+   "t": 16.5,
+   "kind": "cut-off",
+   "area": "picture",
+   "severity": "should",
+   "what": "On the end card the lowest arm of the lower left starfish is cut by the bottom edge of the frame, so that its tip is missing up to the last frame, while the other four starfish are whole.",
+   "fix": "Move the lower left starfish up by about ten pixels, or make it a little smaller.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 5,
+   "round": 1,
+   "t": 10.5,
+   "kind": "product",
+   "area": "standard",
+   "severity": "must",
+   "what": "9 seconds without the product, from 0.0 s (Only the starfish as a picture of the database: it loses one, two and four arms and grows them back. No request, no product screen and no result of a customer until the panel slides in at 8.9.). Somebody presses 4 under 'Places to unplug', four arms fall off, and the ticket count of a ferry company goes on from 48,250 to 48,292 without a stop. That is proof and not a claim, and it is easy to want. It is asked only once and it comes late, yet by then you know exactly what you are looking at. / 9 seconds without the product, from 0.0 s (The starfish stands in for the database. It carries city names, but nobody uses the product and nothing is served by it until the screen comes in at 8.9 s. It is a clear metaphor, and it is still one.). Somebody presses 4, four cities break off, and the ticket count beside them goes on from 48,250 to 48,269 while new rows come in. That is proof you can watch, and it says at once why a ferry company would want this. It is shown once, after nine seconds of the animal alone, and it is strong enough to carry the film.",
+   "fix": "Let the picture do what each line says, or cut the line (docs/pictures/explain.md) / Let the picture do what each line says, or cut the line (docs/pictures/explain.md)",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "round": 1,
+   "t": 13.4,
+   "kind": "pace",
+   "area": "standard",
+   "severity": "should",
+   "what": "It moves on frame 1 and the hush from 6.0 to 7.6 is meant. But after 'Lose one' you can say the next two rounds in advance, from 12.9 to 14.3 only a counter and its short list tick on, and after 16.6 the name stands still for more than a second while the big animal has become five small ones. / The first eight seconds climb well from one to two to four, and the hush at 6.3 s is meant. After the arms are back at 12.7 s the point is made. Most of the frame then waits until 14.3 s, and again under 'Always up.' from 15.0 to 16.3 s. The end trades one huge star for five small ones, and from about 17 s almost nothing moves. This is where I would have scrolled on.",
+   "fix": "Tell the counting faster and with a turn in it, and let the last idea be the largest thing in the film and still be growing when it stops. / Once the screen has proved it, the film should be racing towards its last picture. The multiplying at the end wants to be the largest and longest event of the film and still be growing when it stops.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 7,
+   "round": 1,
+   "t": 12,
+   "kind": "look",
+   "area": "standard",
+   "severity": "must",
+   "what": "The design is average: 10 of 12 frames carry a mark of the average, most often: a cut-out or an object on a plain ground with words beside it, like a slide; one heavy sans, one size, one left edge, as in the frame before; a list, a table or a dashboard with small labels. Blue on coral at 6.5 is a poster. But the animal is seen from the same side, at nearly the same size, with a two-line caption at the lower left for nine seconds, then beside a column of small grey labels for five more, and the last frame looks like wrapping paper. / The first frame is a fine poster: cobalt skin on coral, big calm letters. Then it is the same poster again, two words at the lower left and the star at the right, for about eight of the first nine seconds and once more at 14.7 s. The last picture is one cut-out copied five times, with a leg cut off by the lower edge.",
+   "fix": "this film lacks a picture that changes with what happens in it. The starfish keeps nearly the same pose, size and place, and the two words stay at the bottom left, whether one arm is gone or four. Start with frame 5, the best moment of the film: one arm left alive, and it lies at middling size on empty red while the headline sits where it always sat. Let that one arm run across the whole frame, bigger than anything before it, and let the letters lose or gain something with it. Then carry that into frames 7 to 10, where the animal is put in a card beside a list. / In A the animal and the words never touch. The starfish acts, and the headline stands in the lower left corner in the same navy sans, at the same size, in seven of twelve frames, as a caption to it. the other one's words ride on the tongue, sit on the animal's back and take its tail for a letter. Start with A5: one arm left alone is the strongest moment of the idea, and it is a middling object with bare red round it and 'Keep one.' parked beside it. Let that arm run from edge to edge and carry the line itself, so that losing arms changes the words and the page too. Then do the same for the name in A12, which is now five copies of one cut-out strewn round a word.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  },
+  {
+   "id": 8,
+   "round": 1,
+   "t": 4.5,
+   "kind": "flow",
+   "area": "standard",
+   "severity": "must",
+   "what": "The star never leaves, and the ground grows out of its body each time, which is well made. Between those changes the film stops and starts again: whole, broken, whole, wait, next line. The headlines fade out and in on the same spot. The screen comes and goes by pulling back to a card and pushing in again. One thing stays while its state is changed, and until 16.4 s nothing turns into anything new.",
+   "fix": "Let one loss set off the next, so that the star is never simply reset. What breaks off has somewhere to go, and the way into the screen could come out of the animal and not out of the camera.",
+   "status": "open",
+   "note": "",
+   "seen": [
+    1
+   ]
+  }
+ ],
+ "owner": []
+}

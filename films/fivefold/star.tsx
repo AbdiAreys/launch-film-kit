@@ -1,7 +1,8 @@
 import React from 'react';
-import {word, wordWidth, type Outlines} from '../../src/engine/letters';
+import {pathOf, word, wordWidth, type Outlines} from '../../src/engine/letters';
 import {clamp01, lerp} from '../../src/engine/motion';
 import {moved, rgb, sheet, strip, type Layer, type Mesh, type XY} from '../../src/engine/puppet';
+import heavy from './heavy.json';
 import outlines from './outlines.json';
 import shape from './star.json';
 import {C, H, W, skin} from './kit';
@@ -9,11 +10,12 @@ import {C, H, W, skin} from './kit';
 // The sea star. Five arms, each a photograph laid along a line that can bend, and the disc they grow from. All lengths are in its own pixels: an arm is about 800 long and 150 wide.
 
 const FONT = outlines as unknown as Outlines;
+const HEAVY = heavy as unknown as Outlines;
 export const ARMS = ['a', 'b', 'c', 'd', 'e'] as const;
 export type Arm = (typeof ARMS)[number];
 /** Which place each arm is. Arms that go to the left are read from the tip inwards, so no name stands on its head. */
 export const PLACE: Record<Arm, {name: string; back: boolean; mid: number}> = {
-  a: {name: 'Oregon', back: true, mid: 0.56}, b: {name: 'Frankfurt', back: false, mid: 0.55}, c: {name: 'São Paulo', back: false, mid: 0.52}, d: {name: 'Sydney', back: true, mid: 0.46}, e: {name: 'Tokyo', back: true, mid: 0.52},
+  a: {name: 'Oregon', back: true, mid: 0.56}, b: {name: 'Frankfurt', back: false, mid: 0.55}, c: {name: 'São Paulo', back: false, mid: 0.52}, d: {name: 'Sydney', back: true, mid: 0.34}, e: {name: 'Tokyo', back: true, mid: 0.52},
 };
 const N = 40;
 const EM = 100;
@@ -28,8 +30,10 @@ export const aim = (a: Arm) => REST[a].way[12];
 
 /** Where the star lies: its disc is at (x, y), `k` times its size, turned by `r` radians. */
 export type Lie = {x: number; y: number; k: number; r: number};
-/** One arm, or a piece that was one. `grow` 0 to 1. `curl` bends it, most at the tip. `white` is how far it has turned, from the tip. `off` moves it away and turns it about its middle. */
-export type Piece = {arm: Arm; grow?: number; curl?: number; white?: number; off?: {x: number; y: number; r: number}};
+/** One arm, or a piece that was one. `grow` 0 to 1. `curl` bends it, most at the tip. `white` is how far it has turned, from the tip. `off` moves it away and turns it about its middle. `say` is what stands on it. */
+export type Piece = {arm: Arm; grow?: number; curl?: number; white?: number; off?: {x: number; y: number; r: number}; say?: Words};
+/** Words that stand on an arm: `em` their size in the star's own pixels, `from` where they begin on the arm, or end with `end`. `see` how much of them is there, `then` of all but the first word. */
+export type Words = {text: string; em: number; from: number; end?: boolean; see?: number; then?: number};
 
 const bent = (p: Piece, lie: Lie) => {
   const R = REST[p.arm]; const g = p.grow ?? 1; const curl = p.curl ?? 0;
@@ -100,3 +104,28 @@ export const Names: React.FC<{bodies: Body[]}> = ({bodies}) => (
     });
   })}</svg>
 );
+
+/** The words that stand on the arms. Every letter is stiff and stands on the skin under it, and leans a little less than the skin does, so a word tilts with its arm, comes with it, grows with it and goes with it. */
+export const Standing: React.FC<{bodies: Body[]}> = ({bodies}) => (
+  <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>{bodies.flatMap((b, n) => b.pieces.filter((p) => p.say).map((p) => {
+    const say = p.say!; const {back} = PLACE[p.arm]; const q = bent(p, b.lie); const way = back ? -1 : 1; const em = say.em; const track = -0.035 * em;
+    const see = (say.see ?? 1) * clamp01((q.g - 0.5) / 0.25); if (see <= 0) return null;
+    const wide = wordWidth(HEAVY, say.text, em, track); const start = say.end ? say.from - wide / q.long : say.from; const k = b.lie.k * q.g; const first = say.text.indexOf(' ');
+    const [cx, cy] = q.line(start); const [ex, ey] = q.line(start + (way * wide) / q.long); const whole = Math.atan2(ey - cy, ex - cx);
+    const letters = word(HEAVY, say.text, em, 0, 0, track).map((l, i) => {
+      if (l.ch === ' ') return null;
+      const s = start + (way * (l.x + l.w / 2)) / q.long; const [px, py] = q.line(s); const [ax, ay] = q.line(s - 0.05); const [bx, by] = q.line(s + 0.05);
+      const local = Math.atan2(way * (by - ay), way * (bx - ax)); const tilt = whole + 0.3 * Math.atan2(Math.sin(local - whole), Math.cos(local - whole)); const [tx, ty] = [Math.cos(tilt), Math.sin(tilt)]; const up = q.half(s) * 0.97;
+      const [ox, oy] = [px + Math.sin(local) * up, py - Math.cos(local) * up];
+      const d = pathOf(l.pts, ([x, y]) => { const [u, v] = [(x - l.x - l.w / 2) * k, y * k]; return [ox + u * tx - v * ty, oy + u * ty + v * tx]; });
+      return {d, see: first > 0 && i > first ? see * (say.then ?? 1) : see};
+    }).filter((l) => l !== null);
+    return (
+      <g key={`${n}${p.arm}`}>
+        {letters.map((l, i) => <path key={i} d={l.d} fill={C.ink} opacity={l.see} />)}
+      </g>
+    );
+  }))}</svg>
+);
+/** Many stars on each other, in one picture: each throws its shadow on the ones below it. */
+export const heap = (all: Body[], shade: string): Layer[] => all.flatMap((b) => { const {shadow, body} = layersOf(b, shade); return [...shadow.map((l): Layer => ({...l, flat: [l.flat![0], l.flat![1], l.flat![2], 0.3]})), ...body]; });

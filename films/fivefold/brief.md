@@ -22,7 +22,7 @@ The product does not exist, so these are its rules.
 
 - Fivefold keeps a database in five places at once, and each of the five holds everything.
 - Lose any four, and the fifth goes on alone. The other four grow back from it by themselves.
-- You can practise it on your own database: "Places to unplug", 1, 2, 3 or 4 of them.
+- You can practise it on your own database: "Unplug how many?", 1, 2, 3 or 4 places.
 - The one case: Tern Ferries sells tickets from it. Four places are cut off, 41 seconds later all five are there again, and no ticket is lost.
 
 ## What it does, in one act
@@ -35,12 +35,12 @@ The product does not exist, so these are its rules.
 
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
-| Your database, in five places. Lose one. | The arm called Frankfurt turns white and breaks off, and a new one pushes it out of the picture | 0 to 2.5 |
-| Lose two. | Oregon and Tokyo go, and are back | 2.5 to 5 |
-| Lose four. Keep one. | Four arms fly off in four directions. São Paulo lies there with the middle and four stumps. They grow, and it is whole | 5 to 9 |
-| Tickets sold today | The frame is a panel of the product. A hand pulls the plug on four, and the tickets go on being sold from one | 9 to 14.5 |
-| Always up. | The whole star, large, with all five names | 14.5 to 16 |
-| Fivefold | It comes apart into its five arms, and every arm becomes a whole star. Five of them stand round the name | 16 to 18 |
+| Your database, in five places. Lose one. | The words stand on the arms. Frankfurt turns white and breaks off, and "one." goes with it. A new arm pushes the old one out | 0 to 2 |
+| Lose two. | "two." has come up on the new arm. Tokyo and Frankfurt go, with both words, and are back | 2 to 4 |
+| Lose four. Keep one. | Four arms fly off with what stood on them. São Paulo runs from edge to edge with the middle and four stumps, and carries the line | 4 to 7 |
+| Tickets sold today | The number goes on under the last arm, and along with it onto the product's page. A hand unplugs four, and it goes on from one | 5.5 to 12 |
+| Always up. | Four arms fail one after another. Each has its successor under it already, and the words do not move | 12 to 13.5 |
+| Fivefold | It comes apart into its five arms and each becomes a whole star, then each of those does it again, until living stars cover the frame | 13.5 to 16 |
 
 ## How one picture becomes the next
 
@@ -48,14 +48,14 @@ There is no cut. The frames are in [timing.ts](timing.ts).
 
 | At | What is there | What of it stays | What it becomes |
 | --- | --- | --- | --- |
-| `back1` | Four arms on coral, the white one beside them | The star | Five arms on shell. The new arm pushes the old one out, and calm spreads from the star |
-| `snap2` | Five arms on shell | Three of them | Coral, which opens from the breaks |
-| `back2` | Three arms on coral | The star | Five arms on shell |
-| `snap4` | Five arms on shell | One arm and the middle | That arm with four stumps, on coral. The white arms leave in four directions |
-| `whole` | One arm with four small ones, what biologists call a comet | All of it | The star, on shell |
-| `screen` | The whole frame | The star on its ground, as one picture | The large panel of the product |
-| `claim` | The panel | The panel, which is the frame again, and the star | The promise beside the star |
+| `back1` | Four arms on coral, the white one beside them with its word | The star | Five arms on shell. The new arm pushes the old one out and brings the next word |
+| `snap2` | Five arms on shell, two words on two of them | Three of them | Coral, which opens from the breaks. The words leave on their arms |
+| `back2` | Three arms on coral | The star | Five arms on shell, with "four." |
+| `snap4` | Five arms on shell | One arm and the middle | That arm from edge to edge, with four stumps, on coral. The others leave in four directions |
+| `screen` | One arm with four small ones, what biologists call a comet, and the number under it | The arm and the number | The whole star in the large panel of the product, and the number at its place on the page |
+| `claim` | The panel | The panel, which is the frame again, and the star | The promise, standing on the star |
 | `name` | One star | Each of its arms | Five stars, on the colour of the sea |
+| `many` | Five stars | Each arm of each of them | Twenty-five, and hardly any sea |
 
 ## The look
 
@@ -103,4 +103,15 @@ And one small one from the same list: calm came back over the ground in four fra
 
 **Cut 5.** Those four are mended. `check`, `npm test` and `typecheck` pass.
 
-**Cut 6,** this one: the same picture with new music. `npm run listen` was run for the first time, on cut 5, and heard "ambient synth pad", "inspirational corporate background" and "warm and cozy", where this page asks for dark techno. So the pads, the sevenths and the tune are gone. In their place are a driven bass, struck metal and one old voice: she is alone while there is one arm, and there five times under the name. It now hears "minimal electronic", "techno", "futuristic" and "dark and tense". No person has heard it yet, and the person has not said anything about any cut.
+**Cut 6.** the same picture with new music. `npm run listen` was run for the first time, on cut 5, and heard "ambient synth pad", "inspirational corporate background" and "warm and cozy", where this page asks for dark techno. So the pads, the sevenths and the tune are gone. In their place are a driven bass, struck metal and one old voice: she is alone while there is one arm, and there five times under the name. It now hears "minimal electronic", "techno", "futuristic" and "dark and tense". 
+
+`npm run qa`, round 1, on this cut: go again. The idea is great; the product, the look and the flow are not there yet, and it does not hold its own beside Chameleon ([qa.json](qa.json)). What was mended, in the order of its weight:
+
+1. The words stood in the lower left corner like a caption, seven frames of twelve. Instead: they stand on the arms, and come and go with them. The one arm that is left is the largest thing so far.
+2. Nine seconds without the product, and the same break told four times. Instead: each round is a bar, and the number of tickets sold goes on under the last arm from 5.5 seconds and takes the picture along to the page.
+3. "Always up." and nothing did it. Instead: four arms fail under it, and it stands.
+4. The end was five small copies round a name. Instead: five become twenty-five, the largest picture of the film.
+
+And what was broken: words that went in one frame, the button that was red before the hand was there, the line on the page that was twelve frames late, the arm cut off at the end. "Up in one" was read as "in one go", and "Places to unplug: 4" as place number four: both say it otherwise now.
+
+**Cut 7,** this one. Bar: nothing below on the general rows and nothing short on the nine for an act film; 38% of the picture moves at once and it rests 3.1 times in ten seconds. `check`, `npm test` and `typecheck` pass. `audit` passes with four warnings: twice the disc behind the star opens or closes in one frame, a scrap of a word it reads in the crowd of stars, and an ending that stands for 0.93 seconds where it asks for one. No new reviewer has seen it, no person has heard it, and the person has not said anything about any cut.

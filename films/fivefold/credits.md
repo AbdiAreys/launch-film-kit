@@ -17,7 +17,7 @@ Enlarged four times with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), 
 
 ## Sound
 
-The music is made in [sound/make.py](sound/make.py), for this film: eighteen seconds on one low F, with nothing in it that strikes, and no effects.
+The music is made in [sound/make.py](sound/make.py), for this film: sixteen seconds on one low F, with nothing in it that strikes, and no effects.
 
 - The voice: held vowels of Florence Easton, "O mio babbino caro", recorded about 1919, the same file as in [Moons](../moons/credits.md), played slower.
 - Anvil, brake drum, rim, hats and shaker: recordings of the Versilian Community Sample Library, CC0 1.0, listed in [assets/samples](../../assets/samples/CREDITS.md).
