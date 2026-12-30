@@ -14,7 +14,7 @@
   "main.dune": "the music plays a note for it", "main.peek": "Kit does not want to be heard", "main.terrace": "the music plays a note for it", "main.pool": "the music plays a note for it",
   "main.snow": "the music plays a note for it", "main.again": "the music plays a note for it", "main.tug": "nobody lets go", "main.let": "the music falls here by itself",
   "main.all": "a word makes no sound", "main.nobody": "a word makes no sound", "main.take": "the pop when it lands is enough", "main.flood": "the music opens here by itself",
-  "main.notes": "three small tags: the music carries them", "main.walk": "the hand only looks", "main.open": "the press was heard a moment ago", "main.go": "a word makes no sound",
+  "main.near": "the music opened a moment ago", "main.look": "the row is felt in the hand and not heard", "main.look2": "as main.look", "main.look3": "as main.look", "main.doubt": "a doubt makes no sound", "main.sure": "the press comes right after", "main.open": "the press was heard a moment ago", "main.go": "a word makes no sound",
   "main.close": "the music carries it", "main.spell": "a word makes no sound", "main.line": "a word makes no sound"
  }
 }

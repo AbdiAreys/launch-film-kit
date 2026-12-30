@@ -24,7 +24,7 @@ export const PEOPLE: Record<Who, {name: string; color: string; on: string; tempe
   ines: {name: 'Ines', color: '#F2452B', on: '#FFFFFF', temper: TEMPER.eager},
   bo: {name: 'Bo', color: '#2342E6', on: '#FFFFFF', temper: TEMPER.heavy, note: 'Still mine.'},
   olu: {name: 'Olu', color: '#0B7A4A', on: '#FFFFFF', temper: TEMPER.dreamy, note: 'That light!'},
-  kit: {name: 'Kit', color: '#FFC61A', on: '#10151C', temper: TEMPER.shy, note: 'Not mine.'},
+  kit: {name: 'Kit', color: '#FFC61A', on: '#10151C', temper: TEMPER.shy, note: 'Or mine?'},
 };
 
 export const PICS = ['sea', 'town', 'dune', 'terrace', 'loungers', 'snow'] as const;

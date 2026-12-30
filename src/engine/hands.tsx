@@ -11,13 +11,13 @@ import {lerp, press, rand} from './motion';
 export type Temper = {w: number; over: number; bow: number; idle: number; slow: number; lean: number};
 export const TEMPER = {
   /** First to be there, and then a little too far. */
-  eager: {w: 0.62, over: 0.09, bow: 0.05, idle: 9, slow: 26, lean: 1.1},
+  eager: {w: 0.62, over: 0.09, bow: 0.05, idle: 9, slow: 48, lean: 1.1},
   /** In a straight line, slowly, and exactly there. */
-  heavy: {w: 0.36, over: 0, bow: 0, idle: 4, slow: 70, lean: 0.5},
+  heavy: {w: 0.36, over: 0, bow: 0, idle: 4, slow: 90, lean: 0.5},
   /** Never straight, and it looks about while it waits. */
-  dreamy: {w: 0.32, over: 0.03, bow: 0.3, idle: 22, slow: 34, lean: 0.9},
+  dreamy: {w: 0.32, over: 0.03, bow: 0.3, idle: 22, slow: 62, lean: 0.9},
   /** Small quick steps, and it would rather not. */
-  shy: {w: 0.55, over: 0, bow: -0.12, idle: 10, slow: 19, lean: 0.8},
+  shy: {w: 0.55, over: 0, bow: -0.12, idle: 10, slow: 37, lean: 0.8},
 } satisfies Record<string, Temper>;
 
 /** Where it goes, and the frame on which it is fastest on its way there. The last part changes its temper for this one way. */

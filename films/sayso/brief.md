@@ -10,7 +10,7 @@ Nobody ordered this film: the product is invented. The owner of the kit sent thr
 > Cursors moving with actual personality
 > Simplified UI that sells the feeling
 
-Taken for granted: 19 seconds, wide, for a tool that teams use.
+Taken for granted: 22 seconds, wide, for a tool that teams use.
 
 **Look:** product
 
@@ -31,12 +31,12 @@ The product does not exist, so these are its rules.
 
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
-| This one. No. This one. | Each of them drags a favourite over the last one, and at the end all four pull at the same picture | 0 to 6 |
-| Everybody has a favourite. Nobody decides. | Six small pictures and one button. Three hands come near the button, and none presses it | 6 to 9 |
-| ____ decides. | The hand that fought hardest takes "Nobody" out of the sentence and puts "Ines" there. The frame takes her colour | 9 to 11 |
-| Still mine. | The others say what they think, and she looks at each picture, goes back once, and presses | 11 to 13 |
-| Go somewhere. | The picture is the site, and all of them jump | 13 to 15 |
-| One question. One name. | The picture closes into the last letter of the name | 15 to 18 |
+| This one. No. This one. | Each of them drags a favourite over the last one, and at the end all four pull at the same picture | 0 to 7 |
+| Everybody has a favourite. Nobody decides. | Six small pictures and one button. Three hands come near the button, and none presses it | 7 to 10 |
+| ____ decides. | The hand that fought hardest takes "Nobody" out of the sentence and puts "Ines" there. The frame takes her colour | 10 to 12 |
+| Still mine. | She goes near. Each picture is as large as a window, with its owner on it and what they think. She pulls the row along, two beats for each, looks back once, and presses | 12 to 17 |
+| Go somewhere. | The picture is the site, and all of them jump | 17 to 19 |
+| One question. One name. | The picture closes into the last letter of the name | 19 to 22 |
 
 ## How one picture becomes the next
 
@@ -50,6 +50,7 @@ The product does not exist, so these are its rules.
 | `nobody` | "Everybody has a favourite." | The six cards | "Nobody decides." |
 | `out` | That sentence | "decides." | A sentence with a gap in it |
 | `flood` | The name on a tag | The name and its colour | The name in the sentence, and the colour of the whole frame |
+| `near` | Six small cards | The same row | Large pictures that she pulls past her |
 | `open` | The card of the sea | The sea | The site |
 | `close` | The site | The sea | What is inside the o of the name |
 
