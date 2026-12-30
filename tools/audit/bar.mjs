@@ -202,10 +202,12 @@ export const TECH = {
 };
 /** "**Look:** product", where a new film starts: the product's own screens on a quiet ground (make-launch-film). It is held to how such films breathe, and to nothing else. Measured on five that
  * well-known software companies paid for: nearly nothing changes in 47% to 69% of their frames, and they rest three to five times in ten seconds. Four cuts in which everything moved all the
- * time had 2% and no rest at all, and their owner said "so overtuned". Films/press, which is the other kind, has 4%. */
+ * time had 2% and no rest at all, and their owner said "so overtuned". Films/press, which is the other kind, has 4%. Two studied films in which everything flows still have 25%, so that is the least.
+ * How it gets from one picture to the next is measured on 71 studied films: the middle one cuts hard 1.4 times in ten seconds, and 56 of them 3.5 times at most. Two cuts with 4.5 and 7.5 were "too stiff" for their owner, and one with 3.0 was not. */
 export const PRODUCT = [
-  {key: 'calm_share', label: 'frames in which nearly nothing changes', unit: '%', min: 0.35, fix: 'It is nervous. The words stand, a change is over in 6 to 14 frames, and then nothing new comes until it has been read.'},
+  {key: 'calm_share', label: 'frames in which nearly nothing changes', unit: '%', min: 0.25, fix: 'It is nervous. The words stand, a change is over in 6 to 14 frames, and then nothing new comes until it has been read.'},
   {key: 'rests_10s', label: 'rests in ten seconds', unit: '', min: 2.5, fix: 'It never stops. After every change comes a rest of half a second or more in which only the product goes on.'},
+  {key: 'cuts_10s', label: 'hard cuts in ten seconds', unit: '', max: 3.5, fix: 'It is stiff: one scene is swapped for the next. Build one stage on which things stay, and let the thing that matters travel, grow or close up until it is the next one (`flow` in src/engine/flow.ts). Keep a hard cut for a moment that is a shock. Never hide one behind a blur, a wipe or a fade.'},
   {key: 'still_share', label: 'time in which nothing at all moves', unit: '%', max: 0.3, fix: 'It is dead between its changes. In a rest the product keeps working, small: a graph runs on, people in a crowd scroll, a number counts. Never a drift, a wobble or a slow zoom.'},
   {key: 'motion', label: 'movement', unit: '', min: 2, fix: 'Hardly anything happens. More of what the product does has to be seen while it is done.'},
   {key: 'at_once', label: 'part of the picture that moves at once', unit: '%', min: 0.12, fix: 'Too plain: calm words with nothing round them. Give the frame the one picture that everything is made of, and let it work to all four edges.'},

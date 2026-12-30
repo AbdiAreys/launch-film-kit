@@ -123,7 +123,26 @@ def calm(path):
         else:
             rests += run >= 9
             run = 0
-    return {"calm_share": round(float((d < 0.01).mean()), 3), "rests_10s": round(rests / max(n / 30, 0.1) * 10, 1)}
+    return {"calm_share": round(float((d < 0.01).mean()), 3), "rests_10s": round(rests / max(n / 30, 0.1) * 10, 1), **changes(v, n / 30)}
+
+
+def changes(v, seconds):
+    """How a film gets from one picture to the next. A hard cut: more than a fifth of the picture is another one, all in one frame. Pictures that flash by, up to 12 frames apart, are one cut.
+    A change that travels: five frames or more in a row in each of which a tenth of the picture changes, and none of them does most of it."""
+    if len(v) < 4:
+        return {}
+    step = np.abs(np.diff(v, axis=0))
+    d, share = step.mean((1, 2)), (step > 14).mean((1, 2))
+    cuts = [i for i in range(1, len(d) - 1) if share[i] > 0.22 and d[i] > 2.2 * max(d[i - 1], d[i + 1], 0.6)]
+    hard = sum(1 for k, i in enumerate(cuts) if k == 0 or i - cuts[k - 1] > 12)
+    travels = i = 0
+    while i < len(d):
+        j = i
+        while j < len(d) and share[j] > 0.10:
+            j += 1
+        travels += j - i >= 5 and d[i:j].max() < 0.45 * d[i:j].sum()
+        i = max(j, i + 1)
+    return {"cuts_10s": round(hard / max(seconds, 0.1) * 10, 1), "travel_share": round(float(travels / max(1, travels + hard)), 2)}
 
 
 def flat_share(path):

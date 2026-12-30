@@ -60,13 +60,20 @@ test('bar: a product film rests, and is neither nervous nor dead', () => {
     {calm_share: 0.67, rests_10s: 3.3, still_share: 0.11, motion: 2.65, at_once: 0.209},
     {calm_share: 0.61, rests_10s: 4.6, still_share: 0.074, motion: 11.64, at_once: 0.244},
   ];
-  const short = (m) => lively(m, 'product').filter((r) => r.verdict === 'short').map((r) => r.key);
+  const short = (m) => lively(m, 'product').filter((r) => r.verdict === 'short' && r.key !== 'cuts_10s').map((r) => r.key);
   assert.ok(paid.filter((m) => !short(m).length).length >= 4, 'at most one of the five misses, by a little');
   assert.deepEqual(short({calm_share: 0.02, rests_10s: 0, still_share: 0.01, motion: 30, at_once: 0.4}), ['calm_share', 'rests_10s']);
   assert.deepEqual(short({calm_share: 0.04, rests_10s: 1, still_share: 0, motion: 24.3, at_once: 0.4}), ['calm_share', 'rests_10s']);
   assert.deepEqual(short({calm_share: 0.81, rests_10s: 5.7, still_share: 0.46, motion: 4, at_once: 0.13}), ['still_share'], 'the first cut of films/slowlane, in which everything stood still in a rest');
   assert.deepEqual(short({calm_share: 0.61, rests_10s: 5.7, still_share: 0.295, motion: 6.51, at_once: 0.106}), ['at_once'], 'its sixth cut: "right, but too plain"');
   assert.deepEqual(short({calm_share: 0.361, rests_10s: 4.5, still_share: 0.125, motion: 14.34, at_once: 0.275}), [], 'the cut that is in the kit');
+});
+
+test('bar: a product film that swaps its scenes is stiff', () => {
+  const stiff = (cuts_10s) => lively({cuts_10s}, 'product').find((r) => r.key === 'cuts_10s').verdict === 'short';
+  for (const cuts of [0, 0.9, 1.2, 1.2]) assert.ok(!stiff(cuts), 'four studied films in which everything flows');
+  assert.ok(!stiff(3), 'films/slowlane');
+  assert.ok(stiff(4.5) && stiff(7.5), 'two cuts whose owner said "the motions were too stiff"');
 });
 
 test('bar: an empty ground and a rest are no fault in a product film', () => {
