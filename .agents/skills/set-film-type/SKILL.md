@@ -53,6 +53,16 @@ If two fonts do the same job, drop one.
 7. **Set the sizes, then look at every shot again.** A new font has other widths. Run `npm run stills` on each shot and look for
    words that touch the picture, words set too close, and lines that break badly.
 
+## When the words set the pace
+
+A line that stands still while everything round it moves is what the viewer keeps time by. Give that job to a serif cut for reading, at 400 to 500, large and close: Newsreader, Source Serif, Literata and their kind.
+
+- **It is what somebody says:** "This one." "No. This one." Two to five words, with a full stop. It never explains the product.
+- **One line, one thought, then a rest.** The line comes, the hands move, and the next line comes when they are done. A short answer straight after a long line is the joke.
+- **It stands in the picture,** on its calm part and in an ink taken from it, and it goes with that picture.
+- **The interface keeps its sans.** The serif is a person and the sans is the product. Where the two meet, a name in a sentence, is the moment to build the film round.
+- Cream paper under it is what everybody does. Put it on the photograph, or on one strong colour.
+
 ## Size
 
 - **Two sizes far apart, not five near each other.** One quiet size for lines, and one at least three times that for the word or number

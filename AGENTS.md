@@ -30,13 +30,14 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 | --- | --- |
 | `films/<film>/` | One film: `brief.md`, `timing.ts` (every frame number), `kit.tsx` (colours, letters, parts; a film of pictures keeps its colours in `theme.ts`), `Film.tsx`, `shots/`, `sound/`, and `blender/` with rendered 3D. `index.ts` registers it; there is no list to edit |
 | `films/slowlane/`, `films/bygone/` | **The examples of a screen film**, for invented products: [how they and a third one were built](docs/three-films.md), and [Slowlane](films/slowlane/README.md) and [Bygone](films/bygone/README.md) frame by frame. Take over how they are made, never their look |
+| `films/sayso/` | A screen film without a window: serif lines set its pace, four cursors are its actors, and the product is one sentence. [Why and how](films/sayso/brief.md) |
 | `films/chameleon/`, `films/rooster/` | **The examples of an act film**, both for the same invented product: [Chameleon](films/chameleon/README.md) and [Rooster](films/rooster/README.md) frame by frame |
 | `films/press/` | The example of a film made of pictures, about this kit: [what it does, frame by frame](films/press/README.md#frame-by-frame). Learn how it is made, never reuse its look |
 | `films/moons/` | Another one, made of old pictures: [frame by frame](films/moons/README.md#frame-by-frame) |
 | `films/dot/` | A second film about the kit, only to see how a product's screen is drawn in code. It does not explain its product, so it is no example of a film |
 | `films/hourfold/` | An older example, for an invented product: one device on plain ground |
 | `public/<film>/` | What the film loads: `photos/`, `audio/`, `fonts/`, `captures/` (the real product, to draw its screens from); `3d/` and `textures/` only with rendered 3D |
-| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, and the [parts](docs/parts.md): how everything moves (`flow.ts`), a product's screen (`product.tsx`), a photograph that acts (`puppet.tsx`), letters as shapes (`letters.ts`) |
+| `src/engine/` | Shared code with no look of its own: beat grid, easings, text measuring, fonts, asset loading, captures, joins between shots, and the [parts](docs/parts.md): how everything moves (`flow.ts`), a product's screen (`product.tsx`), cursors with a character (`hands.tsx`), a photograph that acts (`puppet.tsx`), letters as shapes (`letters.ts`) |
 | `src/cinetic/` | 192 finished moves by [Leonxlnx](https://github.com/Leonxlnx/cinetic): type, joins, camera, interface, objects. `npm run pieces` finds one by its job. Take the move and never its look, one or two in a film ([how](docs/parts.md#pieces)) |
 | `templates/` | What `npm run new` copies: `film/` for a screen film, `act/` with `--act`, `picture/` with `--picture` |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |

@@ -14,7 +14,7 @@ to the width of the frame, lose its window, change its colour, come apart, and t
 - **There is only a description:** write down one person's real afternoon with it first: who, what they clicked, which numbers they saw. Then draw that. The owner signs it
   off, or it goes into `brief.md` as an assumption.
 
-Then choose **the one part that does the job**: a row, a field, a switch, a dial. The whole program is on screen once at most. It stands on a picture or on a real thing, and never as one coloured band above the next: rows of bars are [the layout nobody designed](pictures/taste.md#first-leave-the-average), also when the product really is a list. Then the things in the list are the picture, and its rows are only where they stand.
+Then choose **the one part that does the job**: a row, a field, a switch, a dial. **Then make it less, until only the feeling is left:** a question, six small pictures and one button that nobody dares to press say more about a team than its whole window ([Sayso](../films/sayso/Film.tsx), where the product is one sentence with room for one name). The whole program is on screen once at most. It stands on a picture or on a real thing, and never as one coloured band above the next: rows of bars are [the layout nobody designed](pictures/taste.md#first-leave-the-average), also when the product really is a list. Then the things in the list are the picture, and its rows are only where they stand.
 
 ## 2. Two lists, before any code
 

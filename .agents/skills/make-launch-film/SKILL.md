@@ -17,9 +17,9 @@ You make the film a good software company would pay a studio for. Go down the st
 | Look at these | [Slowlane](../../../docs/media/slowlane.jpg), [Bygone](../../../docs/media/bygone.jpg) | [Chameleon](../../../docs/media/chameleon.jpg), [Rooster](../../../docs/media/rooster.jpg) |
 | Method | This page | [An act film](../../../docs/act-film.md), then steps 7, 8 and "Always" here |
 
-Open the two sheets of your kind now: that is the level. Take over how they are made, never how they look. In doubt, make a screen film.
+Open the two sheets of your kind now: that is the level. Take over how they are made, never their look. In doubt, make a screen film.
 
-[How the screen films were built, and what was wrong with their first cuts](../../../docs/three-films.md) is the one page to read before you begin one.
+Before you begin, read [how they were built, and what was wrong with their first cuts](../../../docs/three-films.md).
 
 ## What holds, and what is yours
 
@@ -28,13 +28,13 @@ These eight hold in every screen film. Each has its step below.
 1. **One case.** The film follows one thing with a name and a number, from the trouble to the end.
 2. **One picture** that everything is made of, taken from what the product does.
 3. **The customer's world is real:** photographs, names, places, prices.
-4. **The product is drawn whole,** in code, as if it had to ship. Then one control, near.
+4. **The product is drawn in code,** as if it had to ship: whole once, then one control, near. Or only [the least that sells the feeling](../../../docs/ui.md#1-read-the-real-one).
 5. **One stage.** Things become the next thing. At most three hard cuts in the film.
-6. **Calm words.** One sans at medium weight, two to six words, standing still.
+6. **Calm words** [set the pace](../set-film-type/SKILL.md#when-the-words-set-the-pace). A sans or text serif at medium weight, two to six words, standing still.
 7. **Pause anywhere, and it is a whole picture.**
 8. **Three rounds** on the first whole cut, each with a list of faults.
 
-**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes. Nobody may lay your film beside an example and think the same hand made both. Strike what they used: phones on a road, code lines becoming photographs, a wall of tiles that parts for the name, as the starter's does, a black ground with furniture and one bright accent.
+**Everything else is yours,** and it has to come out different every time: the idea, dark or light, the colours, the typeface, what is in the photographs, how things travel, the order inside a part, the jokes. Nobody may lay your film beside an example and see the same hand. Strike what they used: phones on a road, code lines becoming photographs, a wall of tiles that parts for the name, as the starter's does, name tags on cursors, a black ground with furniture and one bright accent.
 
 Break one of the eight for a better idea, and say why in `brief.md`.
 
@@ -42,13 +42,13 @@ Break one of the eight for a better idea, and say why in `brief.md`.
 
 `npm run new -- <film> --name "Product"` makes the folder, `brief.md` and a small moving starter. No `films/` here? Clone `https://github.com/AbdiAreys/launch-film-kit` beside the product, run `npm install`, and work there.
 
-Read what the product says about itself. Look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you take for granted, and which film you make, and go on.
+Read what the product says about itself. Look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you take for granted and which film you make. Go on.
 
 ## 1. One case, in six lines
 
 Do not tell the product, tell **one case** of it: the two-second wait that somebody in Oslo still needs, row 8,214,067 that broke, the 400 people who saw the bug. Everything on screen belongs to that case, and its numbers agree from the first frame to the last.
 
-Write it in `brief.md` as six lines somebody could retell. Beside each line goes **the one picture that proves it without words.** "Only one percent gets it" is a hundred phones, and one of them is new. If a line has no such picture, change the line. Claim nothing the person did not confirm.
+Write it in `brief.md` as six lines. Beside each goes **the one picture that proves it without words.** "Only one percent gets it" is a hundred phones, and one of them is new. If a line has no such picture, change the line. Claim nothing the person did not confirm.
 
 This order carried every screen film here. Move the borders, leave no part out:
 
@@ -93,7 +93,7 @@ Then build one component that draws the whole film. Each thing is on it from the
 - `flow` and `flowBox` ([flow.ts](../../../src/engine/flow.ts)) move everything. The frame of a key is where the move is fastest: put it on a beat. The next move begins before the last has settled. Neighbours follow the touched one, 1 to 3 frames apart.
 - **Burst, then rest.** A change takes 6 to 14 frames. Then nothing new for 12, or for 20 to 40 where there is something to read. Four or five rests in ten seconds.
 - **In a rest the product goes on:** a graph runs, a number counts, a thumb tries again. Never a drift, wobble, pulse or slow zoom.
-- **A hand causes it.** It arrives, presses, and the next thing happens because of that. Crowds change in a wave from there, each one in a single frame, all in 12 to 24.
+- **A hand causes it,** and [the hand is somebody](../../../docs/parts.md#hands-that-are-somebody). It presses, and the next thing happens. Crowds change in a wave from there, each one in a single frame, all in 12 to 24.
 - **Words are whole.** They come word by word, three frames apart, on their final place (`Say`), and leave as whole words. No edge travels through a word, a tile or a page, unless a solid thing you can see lies over it. What opens has its content in it.
 - The camera stands and things move. Nothing bounces, bends or stretches. Pictures are cropped.
 

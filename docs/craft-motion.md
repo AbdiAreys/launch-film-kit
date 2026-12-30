@@ -114,7 +114,7 @@ and settle.
 - **Enlarge far past real size,** 140 to 280%. Text under 2.5% H is texture, so treat it as texture.
 - **Flat and square for work.** Tilting a working screen is rarer than it looks and costs legibility. Tilt to arrive, then lie flat.
 - **Keep it alive on arrival:** counters still running, one row still coming in.
-- **The cursor is optional.** 16 of 39 films have none. If you use one, make it larger than life, let it enter, rest and press, and take it away.
+- **The cursor is optional.** 16 of 39 films have none. If you use one, make it larger than life, let it enter, rest and press, and take it away. When it does more than that it is an actor, and has [a temper](parts.md#hands-that-are-somebody).
 
 ## Twelve moves
 

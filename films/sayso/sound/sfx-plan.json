@@ -1,0 +1,20 @@
+{
+ "about": "Every effect of the film and why it is there (skill launch-sfx). A cue names an event from timing.ts, never a frame. npm run sound -- sayso --plan prints them with their frames.",
+ "seed": 5,
+ "cues": [
+  {"on": "main.sea", "when": "lands", "recipe": "ceramic_tick", "gain": -15, "pan": 0.3, "why": "Ines lets go of the first picture"},
+  {"on": "main.town", "when": "lands", "recipe": "ceramic_tick", "params": {"pitch_hz": 900}, "gain": -15, "pan": -0.3, "why": "Bo lets go of his, and he is heavier"},
+  {"on": "main.grab", "recipe": "ceramic_tick", "params": {"pitch_hz": 900}, "gain": -14, "pan": -0.3, "why": "Bo takes hold of the word Nobody"},
+  {"on": "main.out", "recipe": "velvet_air_swell", "params": {"dur_ms": 420}, "gain": -16, "pan": -0.3, "why": "The word is pulled out of the sentence and out of the frame"},
+  {"on": "main.name", "when": "lands", "recipe": "soft_bubble_pop", "params": {"note": "D"}, "gain": -11.5, "pan": -0.2, "why": "Her name stops in the sentence"},
+  {"on": "main.pick", "recipe": "ceramic_tick", "gain": -13, "pan": -0.4, "why": "The press the film is about: Ines decides"},
+  {"on": "main.last", "recipe": "ceramic_tick", "gain": -14, "pan": 0.3, "why": "Ines presses on the last letter, and the picture stays"}
+ ],
+ "silent": {
+  "main.dune": "the music plays a note for it", "main.peek": "Kit does not want to be heard", "main.terrace": "the music plays a note for it", "main.pool": "the music plays a note for it",
+  "main.snow": "the music plays a note for it", "main.again": "the music plays a note for it", "main.tug": "nobody lets go", "main.let": "the music falls here by itself",
+  "main.all": "a word makes no sound", "main.nobody": "a word makes no sound", "main.take": "the pop when it lands is enough", "main.flood": "the music opens here by itself",
+  "main.notes": "three small tags: the music carries them", "main.walk": "the hand only looks", "main.open": "the press was heard a moment ago", "main.go": "a word makes no sound",
+  "main.close": "the music carries it", "main.spell": "a word makes no sound", "main.line": "a word makes no sound"
+ }
+}

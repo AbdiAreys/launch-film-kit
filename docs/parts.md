@@ -4,12 +4,13 @@ The moves in [the examples](../AGENTS.md#files) that kept working, as shared cod
 thing to act. Pick the ones your chain asks for: two or three in a film, never the same one twice, and always with your own
 colours, letters and pictures. A film that uses them the way the example does is a copy.
 
-**Every film uses the first one.** The next three are what [screen films](../.agents/skills/make-launch-film/SKILL.md) and [act films](act-film.md) are built from. The rest came out of [films made of pictures](pictures/README.md), and is there for whoever needs it.
+**Every film uses the first one.** The next four are what [screen films](../.agents/skills/make-launch-film/SKILL.md) and [act films](act-film.md) are built from. The rest came out of [films made of pictures](pictures/README.md), and is there for whoever needs it.
 
 | Part | Use it when | File |
 | --- | --- | --- |
 | [How a thing gets to its next place](#how-a-thing-gets-to-its-next-place) | always | `flow.ts` |
 | [The product's screen](#the-products-screen) | words, a hand, a number, a graph or a crowd is on it | `product.tsx` |
+| [Hands that are somebody](#hands-that-are-somebody) | a cursor does more than press once | `hands.tsx` |
 | [A photograph that acts](#a-photograph-that-acts) | a real thing has to open, look, swallow, breathe or turn its colour | `puppet.tsx` |
 | [Letters as shapes](#letters-as-shapes) | a word is pulled, shouted, or turns into another word | `letters.ts` |
 | [Letters that take the room they are given](#letters-that-take-the-room-they-are-given) | the name or the claim can act out what it says | `stretch.ts` |
@@ -43,7 +44,27 @@ One table of places for everything that lives longer than one scene: that is the
 
 ## The product's screen
 
-`Say` puts a line there word by word and then leaves it alone. `Cursor` is a hand. `Count` counts through true numbers. `Graph` draws a live line with its limit, `quiet` is the noise of a normal day, and `own` gives each one of a crowd a clock, so that never two change together. [Slowlane](../films/slowlane/screen.tsx) uses all of them. How the screen itself is drawn is in [the product's screen in code](ui.md).
+`Say` puts a line there word by word and then leaves it alone. `Cursor` is a hand that presses. `Count` counts through true numbers. `Graph` draws a live line with its limit, `quiet` is the noise of a normal day, and `own` gives each one of a crowd a clock, so that never two change together. [Slowlane](../films/slowlane/screen.tsx) uses all of them. How the screen itself is drawn is in [the product's screen in code](ui.md).
+
+## Hands that are somebody
+
+A cursor that goes from A to B in the same curve every time is a machine. `hands.tsx` gives each one a temper: how quick it is, how far it goes past the place and back, how round its way is, how it shifts while it waits. The arrow leans into its way, and its name tag hangs behind and swings.
+
+```ts
+import {Hand, TEMPER, hop, pose, taps, type Hold, type Way} from '../../src/engine/hands';
+
+const ways: Way[] = [[0, 2100, 620], [E.near, 940, 908, {w: 0.34}], [E.away, 700, 1220, {w: 0.8}]];   // comes slowly, stops short of the button, and is gone
+const drag: Hold = {from: E.take, to: E.name, at: (f) => cornerOf(card(f))};                         // while it holds a thing it is where the thing is
+const p = pose(f, ways, TEMPER.shy, [drag]);                                                           // eager, heavy, dreamy, shy, or numbers of your own
+```
+
+- **Write what it wants before where it goes.** "She was first everywhere, and now she is not sure" gives you the places. Without that sentence it only wanders.
+- **Personality is in what it does:** it stops short, comes back to the same picture, runs away, pulls at what somebody else holds, jumps when it is glad. Two or three of these are a character.
+- **It waits by lying still,** with a small shift now and then. A hand that floats is a screen saver.
+- **It never lies on a word** that is being read, unless it takes that word away. Send it round, or bring the picture in from the other side.
+- **It leaves over an edge,** and is out of the frame before it comes in from another one.
+
+[Sayso](../films/sayso/Film.tsx) is made of four of them.
 
 ## A photograph that acts
 
