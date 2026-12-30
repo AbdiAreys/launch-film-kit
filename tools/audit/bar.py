@@ -157,6 +157,24 @@ def flat_share(path):
     return round(float((v.max((2, 4)) - v.min((2, 4)) <= 3).mean()), 3)
 
 
+def hollow(path):
+    """Stretches of frames with almost nothing on them: more than nine tenths of the picture is one plain colour. [first, last], in frames of the film.
+    A name on its ground may be one of them. A picture that is caught between two others may not: whoever pauses there sees an empty box."""
+    w, h = 160, 90
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"scale={w}:{h}:flags=area", "-fps_mode", "passthrough", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
+    n = len(raw) // (w * h * 3)
+    runs = []
+    for i, x in enumerate(np.frombuffer(raw[: n * w * h * 3], np.uint8).reshape(n, -1, 3).astype(np.int16)):
+        q = (x >> 3) @ np.array([1, 32, 1024])
+        ground = x[q == np.bincount(q).argmax()].mean(0)
+        if (np.abs(x - ground).max(1) < 7).mean() > 0.9:
+            if runs and runs[-1][1] == i - 1:
+                runs[-1][1] = i
+            else:
+                runs.append([i, i])
+    return runs
+
+
 def sound(path):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
     a = np.frombuffer(raw[: len(raw) // 8 * 8], np.float32).reshape(-1, 2)
@@ -191,7 +209,7 @@ def sound(path):
 
 def one(path):
     try:
-        return {"file": path, "m": {**picture(path), **at_once(path), **calm(path), "flat_share": flat_share(path), **sound(path)}}
+        return {"file": path, "m": {**picture(path), **at_once(path), **calm(path), "flat_share": flat_share(path), "hollow": hollow(path), **sound(path)}}
     except Exception as e:  # one bad file must not stop a batch
         return {"file": path, "error": str(e)}
 

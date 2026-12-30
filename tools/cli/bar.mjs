@@ -125,6 +125,8 @@ const printFilm = (rep) => {
     }
     for (const p of short) console.log(`  fix: ${p.label}: ${LOOKS[rep.look].find((l) => l.key === p.key).fix}`);
   }
+  const empty = rep.look === 'product' || rep.look === 'act' ? rep.metrics.hollow ?? [] : [];
+  if (empty.length) console.log(`\n  look at frames ${empty.map(([a, b]) => (a === b ? a : `${a} to ${b}`)).join(', ')}: almost nothing is on them. The name may stand like that. A picture on its way to the next one may not (pause anywhere, and it is a whole picture).`);
   if (rep.stripes) console.log(`\n  plain bars and lines: three or more in ${Math.round(rep.stripes.many * 100)}% of the frames  ${stripeWords(rep.stripes) ? 'too many' : 'ok'}`);
   if (rep.stripes && stripeWords(rep.stripes)) console.log(`  fix: ${stripeWords(rep.stripes)}`);
   console.log(rep.summary.meets ? 'Meets the bar.' : `Below the bar on ${rep.summary.failing} of ${rep.rows.length}${rep.lively.length ? `, short of ${rep.look === 'product' ? 'a screen film' : rep.look === 'act' ? 'an act film' : 'a lively film'} on ${short.length} of ${rep.lively.length}` : ''}.`);

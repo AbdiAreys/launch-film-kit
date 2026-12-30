@@ -108,7 +108,7 @@ A first whole cut is a draft, however good the idea is. For each round:
 1. `npm run motion -- <film> --changes` lays out **every frame of every change**, large. Look at all of them, or give the sheets and points 1 to 7 to a new agent, which sees more than the one who drew it.
 2. Look for: half a word, an empty card, a thing that jumps, something before its cause, a hand on a word, a sentence that says the opposite when half of it is gone.
 3. Write **at most four faults** in `brief.md` under the cut: the frames, what is wrong, what will be there instead. Mend those and nothing else. Keep every cut.
-4. `npm run bar -- <film>` says whether it is nervous, dead, stiff or plain. `npm run check -- <film>` finds what is broken. Neither knows whether it is good.
+4. `npm run bar -- <film>` says whether it is nervous, dead, stiff, plain or empty. `npm run check -- <film>` finds what is broken. Neither knows whether it is good.
 
 Tell the film back without its words. What you cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Until then it is a cut, and you call it one. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
 

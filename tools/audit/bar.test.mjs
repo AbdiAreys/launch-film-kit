@@ -136,4 +136,6 @@ test('bar.py: a flat ground is nearly all flat, and a textured one is not', {ski
   const [a, b] = r.stdout.trim().split(/\r?\n/).map((l) => JSON.parse(l).m);
   assert.ok(a.flat_share > 0.95, `flat ${a.flat_share}`);
   assert.ok(b.flat_share < 0.5, `worked ${b.flat_share}`);
+  assert.deepEqual(a.hollow, [[0, 59]], 'every frame of a plain colour is empty');
+  assert.deepEqual(b.hollow, []);
 });
