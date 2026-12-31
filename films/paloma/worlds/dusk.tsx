@@ -1,8 +1,8 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {flow, go} from '../../../src/engine/flow';
-import {lerp, rand} from '../../../src/engine/motion';
-import {Ask, C, Fold, H, Page, TONE, W, Weave, X, Y, code, css, mix, over, tone, type Tone} from '../kit';
+import {lerp, rand, swell} from '../../../src/engine/motion';
+import {Ask, C, Ride, Fold, H, Page, TONE, W, X, Y, code, css, mix, over, tone, type Tone} from '../kit';
 import {between, mark, put, SEVEN, type P, type Strip} from '../shape';
 import {E} from '../timing';
 import {Halves, Hem, Label, sunken, TEETH, Tooth, tooth, toothX} from './zip';
@@ -22,7 +22,7 @@ const Body: React.FC<{x: number; y: number; k: number; grown: number; T: Tone}> 
 /** Where goose `i` of a flock is: first in its own small wedge, then as one arm of the one they all make. */
 const place = (i: number, you: boolean): {alone: P; one: P} => {
   const r = Math.ceil(i / 2), s = i % 2 ? -1 : 1;
-  return {alone: [(you ? 1010 : 830) - 112 * r, (you ? 214 : 540) + s * 56 * r], one: [1390 - 116 * i - (you ? 0 : 58), 392 + (you ? -1 : 1) * (you ? 41 * i + 6 : 41 * i + 40)]};
+  return {alone: [(you ? 1010 : 830) - 112 * r, (you ? 272 : 562) + s * 49 * r], one: [880 - 116 * i - (you ? 0 : 58), 404 + (you ? -1 : 1) * (you ? 41 * i + 6 : 41 * i + 40)]};
 };
 const at = (f: number, i: number, you: boolean): P => {
   const {alone, one} = place(i, you), k = go(f, E.skein, 0.3, 0.9 * i + (you ? 0 : 2));
@@ -49,10 +49,10 @@ const Flock: React.FC<{f: number; you: boolean}> = ({f, you}) => {
 };
 
 const Tag: React.FC<{f: number; you: boolean}> = ({f, you}) => {
-  const k = go(f, E.same, 0.4, you ? 0 : 3), [x, y] = at(f, 0, you), turn = go(f, E.renumber, 0.4);
+  const k = go(f, E.same + 2, 0.4, you ? 0 : 7), [x, y] = at(f, 0, you), turn = go(f, E.renumber, 0.4);
   if (k < 0.01) return null;
   return (
-    <div style={{position: 'absolute', left: 0, top: 0, transform: `translate(${x + 96}px, ${y - 41 + (you ? -26 : 26) * go(f, E.skein, 0.3)}px)`, filter: css('mid')}}>
+    <div style={{position: 'absolute', left: 0, top: 0, transform: `translate(${x + 96}px, ${y - 41 + (you ? -104 : 104) * go(f, E.skein - 2, 0.3) - (you ? 0 : 34 * swell(f, E.renumber, 3))}px)`, filter: css('mid')}}>
       <div style={{width: 212 * k, height: 82, overflow: 'hidden', clipPath: 'polygon(28px 0, 100% 0, 100% 100%, 28px 100%, 0 50%)', background: `linear-gradient(${TONE.ink[0]} 50%, ${TONE.ink[1]} 50%)`}}>
         <div style={{...code(56, you ? '#FF9A5C' : '#6CCBFF'), position: 'absolute', left: 52, top: 13, display: 'flex'}}>
           <span>004</span>
@@ -61,6 +61,13 @@ const Tag: React.FC<{f: number; you: boolean}> = ({f, you}) => {
       </div>
     </div>
   );
+};
+
+/** The strip that you typed on does it itself: it goes up, knocks the number on, and is the one that all fourteen fly behind. */
+const lead = (f: number) => {
+  const y = flow(f, [[0, 948], [E.renumber - 3, 640, 0.34], [E.skein + 1, 414, 0.34]]), x = flow(f, [[0, 960], [E.renumber - 4, 1190, 0.3], [E.skein + 3, 1404, 0.3], [E.wing - 1, 3400, 0.24]]);
+  const v = flow(f - 1, [[0, 948], [E.renumber - 3, 640, 0.34], [E.skein + 1, 414, 0.34]]) - y;
+  return {x, y: y + 9 * Math.sin(f / 9) * go(f, E.skein + 4, 0.3), k: lerp(1, 0.8, go(f, E.renumber - 4, 0.3)), turn: -0.16 * v};
 };
 
 export const Dusk: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
@@ -73,13 +80,13 @@ export const Dusk: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
         {/* the sky opens out of the horizon, sheet after sheet, and each is lighter */}
         <clipPath id="sky"><rect x={-100} y={-100} width={W + 200} height={s + 100} /></clipPath>
         <g clipPath="url(#sky)">
-          {cloth > 0.01 && <><Weave id="sky-weave" d={`M0 -20H${W}V${s}H0Z`} dark={0.13 * cloth} /><Halves up sunk={sunken(f)} bend={([x, y]) => [x, y + s - Y]} /><Hem up rim={rim(s, -1)} k={cloth} /></>}
+          {cloth > 0.01 && <><Halves up sunk={sunken(f)} bend={([x, y]) => [x, y + s - Y]} /><Hem up rim={rim(s, -1)} k={cloth} /></>}
           {[0, 1, 2, 3, 4].map((i) => { const k = go(f, E.dusk + 4, 0.32, 1.6 * i); return <Fold key={i} s={put(mark(0, 0, 1500, 1500, 76), X + 330, s + 60 - (690 - 142 * i) * k, 1, 90)} tone={[mix(C.you, '#FFE0C6', 0.2 + 0.19 * i), mix(C.you, '#FFD2B0', 0.12 + 0.19 * i)]} lines={0} lift="high" />; })}
         </g>
         <clipPath id="sea"><rect x={-100} y={s} width={W + 200} height={H} /></clipPath>
         <rect y={s} width={W} height={H} fill={C.them} />
         <g clipPath="url(#sea)">
-          {cloth > 0.01 && <><Weave id="sea-weave" d={`M0 ${s}H${W}V${H + 20}H0Z`} run={-1} dark={0.13 * cloth} /><Halves up={false} sunk={sunken(f)} bend={([x, y]) => [x, y + s - Y]} /><Hem up={false} rim={rim(s, 1)} k={cloth} /></>}
+          {cloth > 0.01 && <><Halves up={false} sunk={sunken(f)} bend={([x, y]) => [x, y + s - Y]} /><Hem up={false} rim={rim(s, 1)} k={cloth} /></>}
           {[0, 1, 2].map((i) => { const k = go(f, E.dusk + 4, 0.32, 1.6 * i); return <Fold key={i} s={put(mark(0, 0, 1500, 1500, 82), X + 330, s - 30 + (330 - 82 * i) * k, 1, -90)} tone={[mix(C.them, '#003C86', 0.16 + 0.26 * i), mix(C.them, '#003C86', 0.26 + 0.26 * i)]} lines={0} />; })}
           {/* what glints on the water is "=" */}
           {Array.from({length: 26}, (_, i) => { const k = go(f, E.dusk + 12, 0.36, 9 * rand(i + 3)); const y = 24 + 250 * rand(i * 3 + 1) ** 1.3, w = (34 + 0.42 * y) * k; return <g key={i} opacity={0.75} fill="#8FD6FF">{[0, 1].map((q) => <rect key={q} x={W * rand(i * 7 + 2) - w / 2} y={s + y + q * (7 + 0.045 * y)} width={w} height={2.5 + 0.018 * y} />)}</g>; })}
@@ -89,7 +96,7 @@ export const Dusk: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
       </Page>
       <Label f={f} y={s} />
       <Tag f={f} you /><Tag f={f} you={false} />
-      {!bare && <Ask f={f} at={E.dusk + 6} text="we both made migration 42" from={E.dusk + 12} to={E.same + 20} sent={E.renumber - 4} left={[43, 42]} settled={E.renumber} />}
+      {!bare && <Ride {...lead(f)}><Ask f={f} at={E.dusk + 8} text="renumber jonah's" from={E.dusk + 13} to={E.same + 18} sent={E.renumber - 13} left={[43, 42]} settled={E.renumber} /></Ride>}
     </AbsoluteFill>
   );
 };

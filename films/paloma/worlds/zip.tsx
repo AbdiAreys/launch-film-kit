@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {flow, go} from '../../../src/engine/flow';
 import {pathOf} from '../../../src/engine/letters';
-import {Ask, C, CODE, H, Page, TONE, W, Weave, X, Y, centred, code, css, mix, over} from '../kit';
+import {Ask, C, CODE, H, Page, TONE, W, X, Y, centred, code, css, mix, over} from '../kit';
 import {mark, path, put, SEVEN, type P} from '../shape';
 import {E} from '../timing';
 import {areaOf, Written} from './clash';
@@ -36,11 +36,10 @@ export const tooth = (x: number, y: number, up: boolean, turn = 0, k = 1) => put
 export const Halves: React.FC<{up: boolean; sunk: number; seam?: number; bend?: (p: P) => P; inks?: [string, string]; split?: number}> = ({up, sunk, seam = Y, bend = (p) => p, inks = [C.done, C.done], split = 0}) => {
   const s = up ? -1 : 1, id = `half-${up}`;
   const d = BOTH.map((l) => pathOf(l.pts, ([x, y]) => bend([x, (up ? Math.min(y, Y - 26) : Math.max(y, Y + 26)) - s * 400 * sunk + seam - Y])));
-  // embroidered: thick white thread, laid across each letter, so it lies higher than the cloth and shines another way
-  return <g filter={over('low')}><pattern id={`${id}-thread`} width={13} height={60} patternUnits="userSpaceOnUse" patternTransform="rotate(58)"><rect width={13} height={60} fill="none" /><rect width={4} height={60} fill={C.ink} opacity={0.17} /><rect x={4} width={3} height={60} fill="#fff" opacity={0.3} /></pattern>{[0, 1].map((k) => (split >= W && k ? null : <g key={k} clipPath={`url(#${id}-${k})`}><clipPath id={`${id}-${k}`}><rect x={k ? split : -100} y={-500} width={k ? W + 500 : (split || W) + 100} height={H + 1000} /></clipPath>{d.map((p, i) => <path key={i} d={p} fillRule="evenodd" fill={inks[k]} />)}{d.map((p, i) => <path key={`t${i}`} d={p} fillRule="evenodd" fill={`url(#${id}-thread)`} />)}</g>))}</g>;
+  return <g filter={over('low')}>{[0, 1].map((k) => (split >= W && k ? null : <g key={k} clipPath={`url(#${id}-${k})`}><clipPath id={`${id}-${k}`}><rect x={k ? split : -100} y={-500} width={k ? W + 500 : (split || W) + 100} height={H + 1000} /></clipPath>{d.map((p, i) => <path key={i} d={p} fillRule="evenodd" fill={inks[k]} />)}</g>))}</g>;
 };
 
-const Half: React.FC<{f: number; up: boolean}> = ({f, up}) => {
+const Half: React.FC<{f: number; up: boolean; bare?: boolean}> = ({f, up, bare}) => {
   const s = up ? -1 : 1, x0 = slider(f);
   const wide = flow(f, [[0, 0], [E.zip + 3, 285, 0.34]]);
   const edge = (x: number) => Y + s * gape(x - x0, wide);
@@ -55,8 +54,7 @@ const Half: React.FC<{f: number; up: boolean}> = ({f, up}) => {
       <g filter={over('high')}><g clipPath={f < E.zip + 12 ? `url(#grown-${id})` : undefined}><path d={`M-60 ${far}L${rim(0)}L${W + 60} ${far}Z`} fill={up ? C.you : C.them} /></g></g>
       <g clipPath={f < E.zip + 12 ? `url(#grown-${id})` : undefined}>
       <g clipPath={`url(#tape-${id})`}>
-        <Weave id={`weave-${id}`} d={`M-60 ${far}L${rim(0)}L${W + 60} ${far}Z`} run={up ? 1 : -1} dark={0.13 * go(f, E.zip + 3, 0.36)} />
-        <Halves up={up} sunk={sunken(f)} bend={([x, y]) => [x, y + s * gape(x - x0, wide)]} inks={[C.done, up ? '#7A2100' : '#003F8C']} split={x0 + 72} />
+        {!bare && <Halves up={up} sunk={sunken(f)} bend={([x, y]) => [x, y + s * gape(x - x0, wide)]} inks={[C.done, up ? '#7A2100' : '#003F8C']} split={x0 + 72} />}
       </g>
       <Hem up={up} rim={rim} k={go(f, E.zip + 3, 0.36)} />
       </g>
@@ -155,13 +153,14 @@ export const RESULT = PARTS.map(([t]) => t).join('');
 const LABEL = {y: 934, w: 1560, h: 172, em: 76};
 /** A label of cloth, sewn on under the seam: it is rolled out, then seven stitches of yours and seven of Jonah's hold it, and where a stitch pulls the cloth gives. It rolls up again to the middle, and there the next strip opens. */
 export const Label: React.FC<{f: number; y?: number}> = ({f, y = Y}) => {
-  const out = go(f, E.result + 1, 0.28), back = go(f, E.dusk - 3, 0.34);
-  if (out < 0.004 || back > 0.99) return null;
+  const out = go(f, E.result + 1, 0.28), back = go(f, E.dusk - 6, 0.6);
+  if (f < E.result - 9 || back > 0.995) return null;
   const {w, h, em} = LABEL;
   const l = (w / 2) * back, r = w * out - (w / 2) * back;
   const edge = Array.from({length: 113}, (_, i) => (i * w) / 112), pull = (x: number) => 7 * (0.5 + 0.5 * Math.cos((2 * Math.PI * (x - w / 14)) / (w / 7))) ** 3;
   const cloth = `M${edge.map((x) => `${x.toFixed(1)} ${pull(x).toFixed(1)}`).join('L')}L${[...edge].reverse().map((x) => `${x.toFixed(1)} ${(h - pull(x)).toFixed(1)}`).join('L')}Z`;
-  const roll = (x: number, k: number, key: string) => k > 0.01 && <path key={key} d={`M${x - 26 * k} -4H${x + 26 * k}V${h + 4}H${x - 26 * k}Z`} fill="url(#rolled)" />;
+  const tall = go(f, E.result - 5, 0.6), high = (h / 2 + 4) * tall;
+  const roll = (x: number, k: number, key: string) => k > 0.01 && <path key={key} d={`M${x - 26 * k} ${h / 2 - high}H${x + 26 * k}V${h / 2 + high}H${x - 26 * k}Z`} fill="url(#rolled)" />;
   return (
     <AbsoluteFill style={{filter: css('low')}}>
       <div style={{position: 'absolute', left: X - w / 2, top: LABEL.y + y - Y - h / 2, width: w, height: h}}>
@@ -169,8 +168,6 @@ export const Label: React.FC<{f: number; y?: number}> = ({f, y = Y}) => {
           <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, clipPath: `path("${cloth}")`, background: '#FBF8FF'}}>
             <div style={{...code(em), position: 'absolute', left: 0, width: w, textAlign: 'center', top: h / 2 - em * 0.54, WebkitTextStroke: '3.5px currentColor'}}>{PARTS.map(([t, c]) => <span key={t} style={{color: c}}>{t}</span>)}</div>
             <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0}}>
-              <pattern id="satin" width={24} height={6} patternUnits="userSpaceOnUse"><rect width={24} height={2} fill={C.ink} opacity={0.07} /><rect y={2} width={24} height={2} fill="#fff" opacity={0.34} /></pattern>
-              <rect width={w} height={h} fill="url(#satin)" />
               {/* the folds that run from every stitch */}
               {Array.from({length: SEVEN}, (_, i) => { const x = ((i + 0.5) * w) / SEVEN, k = go(f, E.result + 9, 0.5, 1.5 * i); return <g key={i} opacity={k} fill={C.ink}>{[-1, 1].map((d) => <g key={d} transform={`translate(${x} ${d < 0 ? 26 : h - 26}) scale(1 ${-d})`} fillOpacity={0.075}><path d="M-6 0L-86 20L-62 26Z" /><path d="M-4 4L-40 40L-26 44Z" /><path d="M4 4L30 42L44 36Z" /><path d="M6 0L70 26L92 16Z" /></g>)}</g>; })}
             </svg>
@@ -186,20 +183,22 @@ export const Label: React.FC<{f: number; y?: number}> = ({f, y = Y}) => {
               </g>
             ));
           })}
-          {roll(r, 1 - out, 'out')}{back > 0.01 && [roll(l, 1 - 0.3 * back, 'l'), roll(r, 1 - 0.3 * back, 'r')]}
+          {roll(r, 1 - out, 'out')}{back > 0.01 && [roll(l, Math.min(1, back / 0.14, (1 - back) / 0.2), 'l'), roll(r, Math.min(1, back / 0.14, (1 - back) / 0.2), 'r')]}
         </svg>
       </div>
     </AbsoluteFill>
   );
 };
 
-export const Zip: React.FC<{f: number}> = ({f}) => {
+/** We go near when the strip takes hold of the zip, and back as it runs away with it. */
+export const near = (f: number): React.CSSProperties => { const k = 1 + 0.34 * go(f, E.zip + 6, 0.26) * (1 - go(f, E.pull2 + 3, 0.2)); return {transform: `scale(${k})`, transformOrigin: `${Math.min(900, 0.55 * slider(f) + 180)}px ${Y}px`}; };
+export const Zip: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
   const x = slider(f), body = go(f, E.zip + 1, 0.38);
   return (
     <AbsoluteFill>
-      {f > E.zip - 1 && f < E.whole + 6 && <Inside x={x} />}
-      <Half f={f} up={false} />
-      <Half f={f} up />
+      {f > E.zip + 1 && f < E.whole + 6 && <Inside x={x} />}
+      <Half f={f} up={false} bare={bare} />
+      <Half f={f} up bare={bare} />
       {f < E.zip + 14 && <><Written f={f} side="you" /><Written f={f} side="them" /></>}
       <Teeth f={f} />
       {x < W + 300 && <AbsoluteFill style={{transform: `scale(${body})`, transformOrigin: `${x}px ${Y}px`}}><Slider x={x} /></AbsoluteFill>}

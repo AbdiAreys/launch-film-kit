@@ -53,28 +53,28 @@ def put(bus, x, frame, gain=0., pan=0., wet=None):
     if wet is not None: SEND[i:i + len(x)] += x * db(wet)
 
 
-# from this frame: the bass, and the notes over it. D minor while they quarrel, F the first time something is whole, and F for good at the end
+# from this frame: the bass, and the notes over it. D minor while they quarrel, F the first time something is whole, F where the two lights are one, and F for good at the end
 SONG = [(0, 38, (57, 60, 64, 65)), (E['file'], 34, (57, 60, 62, 65)), (E['zip'], 36, (55, 60, 62, 67)), (E['whole'], 29, (57, 60, 64, 67)),
         (E['dusk'], 31, (58, 62, 65, 69)), (E['renumber'], 34, (58, 62, 65, 72)), (E['yard'], 38, (57, 60, 65, 72)), (E['yard'] + BAR, 36, (55, 60, 64, 71)),
-        (E['knit'], 34, (58, 62, 65, 74)), (E['knit'] + BAR, 36, (60, 64, 67, 74)), (E['one'], 38, (57, 62, 64, 69)), (E['answer'], 34, (57, 62, 65, 69)),
+        (E['knit'], 34, (58, 62, 65, 74)), (E['knit'] + BAR, 36, (60, 64, 67, 74)), (E['one'], 38, (57, 62, 64, 69)), (E['answer'], 34, (57, 62, 65, 69)), (E['through'], 29, (57, 60, 65, 69)),
         (E['row1'], 31, (58, 62, 65, 69)), (E['row5'], 36, (60, 62, 67, 72)), (E['open'], 29, (57, 60, 67, 72)), (E['flock'], 29, (57, 60, 65, 76))]
 now = lambda f: [c for c in SONG if c[0] <= f + 1][-1]
 END, OFF, OPEN_AT = E['flock'], E['off'], E['open']
-OPEN = line([(0, .62), (E['file'], .42), (E['zip'], .5), (E['whole'], .8), (E['dusk'], .6), (E['yard'], .72), (E['knit'], .74), (E['last'], .95), (E['one'] - 6, .7), (E['one'] + 12, .16), (E['called'], .2),
-             (E['row1'], .34), (OFF - 8, .92), (OPEN_AT, 1), (END, 1), (FRAMES, .7)])
+OPEN = line([(0, .62), (E['file'], .42), (E['zip'], .5), (E['whole'], .8), (E['dusk'], .6), (E['yard'], .72), (E['knit'], .74), (E['last'], .95), (E['one'] - 6, .7), (E['one'] + 12, .16), (E['through'] - 3, .22), (E['through'] + 4, .6),
+             (E['row1'], .5), (OFF - 8, .92), (OPEN_AT, 1), (END, 1), (FRAMES, .7)])
 
 # the kick: a sine that falls. There is no click in it and nothing over 700 Hz
 t = np.arange(int(.6 * SR)) / SR
 K = np.sin(2 * np.pi * np.cumsum(46 + 70 * np.exp(-t / .03) + 40 * np.exp(-t / .09)) / SR) * np.where(t < .075, 1, np.exp(-(t - .075) / .062)); K = filt(np.tanh(2.1 * K) / np.tanh(2.1), 'lowpass', 520) * edge(len(K), .004, .05)
 KICKS = [f for f in range(0, END + 1, BEAT) if not OFF <= f < OPEN_AT]
-near = line([(0, .9), (E['one'] - 10, 1), (E['one'] + 4, .06), (E['through'], .1), (E['row1'], .35), (OFF - 6, 1), (FRAMES, 1)])
+near = line([(0, .9), (E['one'] - 10, 1), (E['one'] + 4, .06), (E['through'] - 3, .1), (E['through'], .6), (E['row1'], .7), (OFF - 6, 1), (FRAMES, 1)])
 for f in KICKS: put('kick', K, f, -4.5 if f < E['push'] else -6)
-BUS['kick'] = filt(BUS['kick'], 'lowpass', 120) * (1 - near)[:, None] * .7 * (.25 + .75 * line([(0, 1), (E['one'] - 6, 1), (E['one'] + 6, 0), (E['row1'] - 8, .1), (E['row1'] + 6, 1), (FRAMES, 1)]))[:, None] + BUS['kick'] * near[:, None]
+BUS['kick'] = filt(BUS['kick'], 'lowpass', 120) * (1 - near)[:, None] * .7 * (.25 + .75 * line([(0, 1), (E['one'] - 6, 1), (E['one'] + 6, 0), (E['through'] - 6, .1), (E['through'] + 4, 1), (FRAMES, 1)]))[:, None] + BUS['kick'] * near[:, None]
 duck = np.ones(M, 'f4')
 for f in KICKS:
     i = f * F; u = np.arange(int(.45 * SR)) / SR; g = 1 - np.exp(-np.maximum(u - .03, 0) / .11); duck[i:i + len(g)] = np.minimum(duck[i:i + len(g)], g)
 h = np.hanning(1100); duck = np.convolve(np.r_[duck[550:], np.ones(550, 'f4')], h / h.sum(), 'same').astype('f4')
-still = line([(0, 1), (E['one'] - 6, 1), (E['one'] + 8, .15), (E['row1'] - 4, .3), (E['row1'] + 24, 1), (FRAMES, 1)]); ducked = lambda d: (1 - d * still * (1 - duck))[:, None]
+still = line([(0, 1), (E['one'] - 6, 1), (E['one'] + 8, .15), (E['through'] - 4, .3), (E['through'] + 16, 1), (FRAMES, 1)]); ducked = lambda d: (1 - d * still * (1 - duck))[:, None]
 
 
 def tone(m, seconds, bright, rise, fall, seed=0., odd=1.):
@@ -97,11 +97,11 @@ def saw(m, seconds, cut, sweep, q=2.2, rise=.005, fall=.05, decay=.2, det=.0):
 at = lambda f: float(OPEN[min(M - 1, max(0, int(f * F)))])
 for s in range(int(END / S)):
     f = s * S
-    if s % 4 == 0 or f < 24 or OFF - 2 <= f < OPEN_AT or E['one'] + 8 <= f < E['row1']: continue
+    if s % 4 == 0 or f < 24 or OFF - 2 <= f < OPEN_AT or E['one'] + 8 <= f < E['through']: continue
     root = now(f)[1]; root += 12 if s % 16 in (6, 15) and f >= E['yard'] else 0
     put('bass', np.tanh(1.5 * saw(root, .1, 150 + 420 * at(f), 1.6, 1.6, .016, .05, .3)), f, -11 - (0, 1.5, 2, 0)[s % 4] - 15 * (1 - min(1, max(0, (f - 24) / 88))) - (2 if f < E['whole'] else 0))
 put('bass', tone(29, 1.5, .4, .02, .9), END, -8)
-for a, b in ((E['one'], E['answer']), (E['answer'], E['row1'])): put('bass', tone(now(a)[1], (b - a) / 30, .1, .5, .5), a, -19)
+for a, b in ((E['one'], E['answer']), (E['answer'], E['through'])): put('bass', tone(now(a)[1], (b - a) / 30, .1, .5, .5), a, -19)
 
 # two people, seven notes each. The figure is seven sixteenths long over a bar of sixteen, so it never lies the same way twice
 SEVEN = (0, 2, 1, 3, 2, 0, 3); Q, Z = E['file'], E['whole']
@@ -121,8 +121,8 @@ person('you', .62, 0, 0, E['push'], Q, -21, every=1); person('them', -.62, 0, 2,
 person('you', .62, 0, 0, Q, Z, -27); person('them', -.62, 0, 12, Q, Z, -29, odd=.35)
 # and each in the room that the other one leaves
 person('you', .55, 0, 0, Z, E['one'], -20); person('them', -.55, 1, 12, Z, E['one'], -22, odd=.35)
-person('you', .55, 0, 0, E['yours'], E['row1'], -27, every=8); person('them', -.55, 4, 0, E['yours'], E['row1'], -27, every=8, odd=.35)
-person('you', .5, 0, 0, E['row1'], OFF, -21); person('them', -.5, 1, 12, E['row1'], OFF, -22.5, odd=.35)
+person('you', .55, 0, 0, E['yours'], E['through'], -27, every=8); person('them', -.55, 4, 0, E['yours'], E['through'], -27, every=8, odd=.35)
+person('you', .5, 0, 0, E['through'], OFF, -21); person('them', -.5, 1, 12, E['through'], OFF, -22.5, odd=.35)
 person('you', .5, 0, 0, OPEN_AT, END, -18.5); person('them', -.5, 1, 12, OPEN_AT, END, -20, odd=.35)
 
 # the chord, held, many slightly wrong sines: it is always there, so nothing is ever empty
@@ -167,7 +167,7 @@ def sample(name, seconds, hp, lp):
 CARD = [sample(f'card-{i}', .05, 1800, 7500) for i in (1, 2, 3, 4)]; SHK = [sample(f'shaker-hi-{i}', .035, 7000, 15000) for i in (1, 2)]; HAT = [sample(f'hat-{i}', .05, 6500, 15000) for i in (1, 2)]
 SKIN = [sample(f'cajon-low-{i}', .12, 70, 900) for i in (1, 2)]; RAIL = [sample('anvil', .06, 500, 2300), sample('brick-tick-1', .04, 500, 2400), sample('brick-tick-3', .04, 500, 2400)]
 for s in range(int(END / S)):
-    f = s * S; k = s % 16; quiet = E['one'] <= f < E['row1']; bare = -5.5 if E['file'] <= f < E['whole'] else -14 * (1 - min(1, max(0, (f - 24) / 88))) - 2.5 if f < E['file'] else 0; full = E['whole'] <= f < E['one'] or f >= OPEN_AT
+    f = s * S; k = s % 16; quiet = E['one'] <= f < E['through']; bare = -5.5 if E['file'] <= f < E['whole'] else -14 * (1 - min(1, max(0, (f - 24) / 88))) - 2.5 if f < E['file'] else 0; full = E['whole'] <= f < E['one'] or f >= OPEN_AT
     if OFF <= f < OPEN_AT: continue
     if f < 24: continue
     if k % 4 == 2: put('paper', CARD[(s // 4) % 4], f, -34 if quiet else -28 + bare, (-.18, .18)[s // 4 % 2], wet=-14)
@@ -192,7 +192,7 @@ breath = line([(0, 1), (OFF - 1, 1), (OFF + 8, .27), (OPEN_AT - 7, .27), (OPEN_A
 low = filt(mix, 'lowpass', 120); side = (low[:, :1] - low[:, 1:]) / 2; mix = mix + np.concatenate([-side, side], 1)
 mix = Pedalboard([Compressor(-18, 1.7, 25, 160), PeakFilter(3600, -3, .7), HighShelfFilter(8500, 5)])(mix[:N].astype('f4'), SR)
 mix[:240] *= np.linspace(0, 1, 240)[:, None]; k = int(1.3 * SR); mix[-k:] *= (np.cos(np.linspace(0, np.pi / 2, k)) ** 1.2)[:, None]
-ride = db(line([(0, -2.4), (E['file'], -4.2), (E['zip'], -3), (E['whole'], -1.6), (E['dusk'], -3), (E['yard'], -2), (E['last'], -.9), (E['one'] - 6, -1.2), (E['one'] + 10, -6.5), (E['called'], -6), (E['row1'], -5), (OFF - 4, -1.4), (OPEN_AT, .9), (END, .9), (FRAMES, 0)], N))[:, None]
+ride = db(line([(0, -2.4), (E['file'], -4.2), (E['zip'], -3), (E['whole'], -1.6), (E['dusk'], -3), (E['yard'], -2), (E['last'], -.9), (E['one'] - 6, -1.2), (E['one'] + 10, -6.5), (E['through'] - 3, -5.8), (E['through'] + 3, -3.2), (E['row1'], -3.2), (OFF - 4, -1.4), (OPEN_AT, .9), (END, .9), (FRAMES, 0)], N))[:, None]
 mix = mix * ride; mix = mix / np.percentile(np.abs(mix), 99.9) * db(-4.5)
 mix = Pedalboard([Limiter(-3, 120)])(mix.astype('f4'), SR); mix = (mix * db(-14 - Meter(SR).integrated_loudness(mix))).astype('f4')
 top, a = db(-3.2), np.abs(mix); mix = np.where(a < top * .7, mix, np.sign(mix) * top * (.7 + .3 * np.tanh((a / top - .7) / .3))).astype('f4')

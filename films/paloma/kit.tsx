@@ -1,4 +1,5 @@
 import React from 'react';
+import {AbsoluteFill} from 'remotion';
 import {assets} from '../../src/engine/assets';
 import {go} from '../../src/engine/flow';
 import {filmFonts} from '../../src/engine/fonts';
@@ -69,26 +70,15 @@ export const Mark: React.FC<{x: number; y: number; h: number; open?: number; you
   );
 };
 
-/** The weave of a cloth: rows of small "<", so fine that it is a surface and not a pattern. Put it over what is printed on the cloth. */
-export const Weave: React.FC<{id: string; d: string; run?: 1 | -1; dark?: number}> = ({id, d, run = 1, dark = 0.13}) => (
-  <>
-    <pattern id={id} width={52} height={30} patternUnits="userSpaceOnUse">
-      <path d={run > 0 ? 'M-2 -1L26 15L-2 31M24 -1L52 15L24 31M50 -1L78 15L50 31' : 'M54 -1L26 15L54 31M28 -1L0 15L28 31M2 -1L-26 15L2 31'} fill="none" stroke={C.ink} strokeOpacity={dark} strokeWidth={7} />
-      <path d={run > 0 ? 'M7 -1L35 15L7 31M33 -1L61 15L33 31M-19 -1L9 15L-19 31' : 'M45 -1L17 15L45 31M19 -1L-9 15L19 31M71 -1L43 15L71 31'} fill="none" stroke="#FFFFFF" strokeOpacity={dark * 0.8} strokeWidth={3} />
-    </pattern>
-    <path d={d} fill={`url(#${id})`} />
-  </>
-);
-
 // ---------- the product: one strip that you say it to ----------
 export const ASK = {x: X, y: 948, h: 96, em: 46};
 const NOTCH = 40;
 /** The prompt of Paloma. It opens out of the mark on `at`, `text` is typed from `from` on and complete on `to`, and `sent` presses it. `left`: the number of conflicts, and what it becomes on `settled`. */
-export const Ask: React.FC<{f: number; at: number; text: string; from: number; to: number; sent: number; gone?: number; left?: readonly [number, number]; settled?: number; now?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({f, at, text, from, to, sent, gone = Infinity, left, settled = Infinity, now, children, style}) => {
-  const open = go(f, at, 0.4) * (1 - go(f, gone, 0.44));
+export const Ask: React.FC<{f: number; at: number; text: string; from: number; to: number; sent: number; gone?: number; stays?: boolean; left?: readonly [number, number]; settled?: number; now?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({f, at, text, from, to, sent, gone = Infinity, stays, left, settled = Infinity, now, children, style}) => {
+  const open = go(f, at, 0.4) * (stays ? 1 : 1 - go(f, gone, 0.44));
   if (open < 0.002) return null;
   const n = f < from ? 0 : Math.min(text.length, 1 + Math.floor(((f - from) / Math.max(1, to - from)) * (text.length - 1)));
-  const p = press(f, sent, 3), seen = clamp01((open - 0.55) * 4);
+  const p = press(f, sent, 3), seen = clamp01((go(f, at, 0.4) - 0.9) * 12) * (1 - clamp01((f - gone + 8) / 3));
   const caret = n < text.length || (f < sent && Math.floor((f - to) / 9) % 2 === 0);
   return (
     <div style={{position: 'absolute', left: ASK.x, top: ASK.y, width: 0, height: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', filter: css('high'), transform: `scale(${1 - 0.045 * p})`, ...style}}>
@@ -104,6 +94,8 @@ export const Ask: React.FC<{f: number; at: number; text: string; from: number; t
     </div>
   );
 };
+/** The strip somewhere else, at work: its middle, how large, how far it leans. */
+export const Ride: React.FC<{x: number; y: number; k?: number; turn?: number; children: React.ReactNode}> = ({x, y, k = 1, turn = 0, children}) => <AbsoluteFill style={{transform: `translate(${(x - ASK.x).toFixed(2)}px, ${(y - ASK.y).toFixed(2)}px) rotate(${turn.toFixed(3)}deg) scale(${k.toFixed(4)})`, transformOrigin: `${ASK.x}px ${ASK.y}px`}}>{children}</AbsoluteFill>;
 /** How many are left: the number turns over like a page. */
 export const Tally: React.FC<{f: number; left: readonly [number, number]; at: number; now?: number; seen: number}> = ({f, left, at, now, seen}) => {
   const k = go(f, at, 0.42);

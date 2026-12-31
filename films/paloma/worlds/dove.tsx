@@ -2,12 +2,13 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {flow, go} from '../../../src/engine/flow';
 import {clamp01, lerp, rand} from '../../../src/engine/motion';
-import {Bird, C, Fold, H, NAME, Page, TONE, W, X, Y, mix, over, say, type Tone} from '../kit';
+import {ASK, Bird, C, Fold, H, NAME, Page, TONE, W, X, Y, mix, over, say, type Tone} from '../kit';
 import {between, feather, mark, SEVEN, type Strip} from '../shape';
 import {E, ROWS} from '../timing';
 import {Clash} from './clash';
 import {Dusk} from './dusk';
 import {Knit} from './knit';
+import {Lit} from './stage';
 import {Yard} from './yard';
 import {Zip} from './zip';
 
@@ -16,7 +17,7 @@ import {Zip} from './zip';
 const PITCH = 82, HALF = 74;
 /** Where the middle of letter `c` of the 21 is. */
 const cell = (c: number) => X + (c - 10) * PITCH + (c < 7 ? -26 : c > 13 ? 26 : 0);
-const BIRD = {x: X, y: 436, k: 0.76};
+const BIRD = {x: X, y: 452, k: 0.74};
 /** The mark for strip `i` of a wing as it stands in the row, in the bird's own measure. The outmost strip is the first letter of the line. */
 const letter = (i: number): Strip => mark((cell(SEVEN - 1 - i) - PITCH * 0.36 - BIRD.x) / BIRD.k, (Y - BIRD.y) / BIRD.k, HALF / BIRD.k, 34 / BIRD.k, 50);
 
@@ -24,21 +25,25 @@ const letter = (i: number): Strip => mark((cell(SEVEN - 1 - i) - PITCH * 0.36 - 
 const INNER = [10, 9, 11, 8, 12, 7, 13];
 /** The seven places that the film has been to, in the state in which each of them was settled. */
 const PLACES: readonly ((f: number) => React.ReactNode)[] = [
-  () => <AbsoluteFill style={{background: '#fff'}} />,
+  () => <Lit />,
   (f) => <Clash f={E.squeeze + 6 + f} bare />,
-  () => <Clash f={E.asks - 10} />,
-  () => <Zip f={E.dusk - 20} />,
+  () => <Clash f={E.asks - 10} bare />,
+  () => <Zip f={E.dusk - 20} bare />,
   (f) => <Dusk f={E.wing - 40 + f} bare />,
   () => <Yard f={E.slack - 16} bare />,
   () => <Knit f={E.dark - 10} bare />,
 ];
+/** How wide the strip is when it says "keep jonah's" and how many are left. */
+const BAR = {w: 27.6 * (13 + 12) + 299};
 /** On every beat the two marks part in the middle of the frame, and between them is one of the seven places. A letter of each kind stays behind in the row. */
 export const Row: React.FC<{f: number}> = ({f}) => {
-  const off = go(f, E.off - 1, 0.5), band = go(f, E.row1 + 1, 0.36);
+  const off = go(f, E.off - 1, 0.5), band = go(f, E.row1 + 3, 0.3), wide = lerp(BAR.w / 2, X + 90, go(f, E.row1 + 3, 0.38)), tall = lerp(ASK.h / 2, 136, band), high = lerp(ASK.y, Y, go(f, E.row1 + 2, 0.36));
+  const violet = (i: 0 | 1, dark: string) => mix(mix(TONE.ask[i], TONE.ink[i], go(f, E.row1 + 4, 0.34)), dark, off);
   const dim = (T: Tone): Tone => [mix(T[0], '#170A28', off), mix(T[1], '#0E0419', off)];
   return (
-    <AbsoluteFill style={{background: '#fff'}}>
+    <AbsoluteFill>
       {ROWS.map((at, n) => {
+        if (!n) return f < E.row2 + 20 && f >= E.row1 + 10 ? <Lit key={n} /> : null;
         // the door: a diamond with the angle of the marks, that goes on past the edges of the frame
         const x = 2250 * go(f, at + 2, 0.25), next = ROWS[n + 1] ?? Infinity;
         if (x < 4 || f > next + 20) return null;
@@ -46,21 +51,22 @@ export const Row: React.FC<{f: number}> = ({f}) => {
         return (
           <React.Fragment key={n}>
             <AbsoluteFill style={{clipPath: x > 2150 ? undefined : `polygon(${X - x}px ${Y}px, ${X}px ${Y - y}px, ${X + x}px ${Y}px, ${X}px ${Y + y}px)`}}>{PLACES[n](f - at)}</AbsoluteFill>
-            {x < 2100 && n > 0 && <Page><g filter={over('high')}>{[false, true].map((flip) => <Fold key={String(flip)} s={mark(-x - 24, 0, 1300, 74, 50)} flip={flip} tone={flip ? TONE.them : TONE.you} lines={4} />).map((node, i) => <g key={i} transform={`translate(${X} ${Y})`}><clipPath id={`door-${n}-${i}`}><rect x={i ? 0 : -3000} y={-3000} width={3000} height={6000} /></clipPath><g clipPath={`url(#door-${n}-${i})`}>{node}</g></g>)}</g></Page>}
+            {x < 2100 && <Page><g filter={over('high')}>{[false, true].map((flip) => <Fold key={String(flip)} s={mark(-x - 24, 0, 1300, 74, 50)} flip={flip} tone={flip ? TONE.them : TONE.you} lines={4} />).map((node, i) => <g key={i} transform={`translate(${X} ${Y})`}><clipPath id={`door-${n}-${i}`}><rect x={i ? 0 : -3000} y={-3000} width={3000} height={6000} /></clipPath><g clipPath={`url(#door-${n}-${i})`}>{node}</g></g>)}</g></Page>}
           </React.Fragment>
         );
       })}
       <AbsoluteFill style={{background: '#0A0312', opacity: off}} />
       <Page>
-        <g filter={over('far')} transform={`translate(0 ${Y}) scale(1 ${band})`}><rect x={-60} y={-136} width={W + 120} height={136.5} fill={mix(TONE.ink[0], '#12061F', off)} /><rect x={-60} width={W + 120} height={136} fill={mix(TONE.ink[1], '#0A0312', off)} /></g>
+        {/* the strip that you typed on comes up, and is the line that the marks stand on */}
+        {f >= E.row1 - 4 && <g filter={over('far')} transform={`translate(${X} ${high})`}><path d={`M${-wide} 0L${-wide + 40} ${-tall}H${wide - 40}L${wide} 0Z`} fill={violet(0, '#12061F')} /><path d={`M${-wide} 0L${-wide + 40} ${tall}H${wide - 40}L${wide} 0Z`} fill={violet(1, '#0A0312')} /></g>}
         {ROWS.map((at, n) => {
           // the two marks shoot up out of the band, and then they part
-          const p = go(f, at + 1, 0.36), up = go(f, at - 3, 0.62);
+          const late = n ? 0 : 8, p = go(f, at + 1 + late, 0.36), up = go(f, at - 3 + late, 0.62);
           if (up < 0.02) return null;
           const s = between(mark(-30, 0, 420 * up, 96 * Math.min(1, 1.6 * up), 50), mark(cell(n) - X - PITCH * 0.36, 0, HALF, 34, 50), p);
-          const lift = p < 0.7 ? 'high' : 'mid', q = go(f, at + 3, 0.4), T = [mix('#D9C6F2', '#170A28', off), mix('#A98BD6', '#0E0419', off)];
+          const lift = p < 0.7 ? 'high' : 'mid', q = go(f, at + 3 + late, 0.4), T = [mix('#D9C6F2', '#170A28', off), mix('#A98BD6', '#0E0419', off)];
           return (
-            <g key={n} transform={`translate(${X} ${Y})`}>
+            <g key={n} transform={`translate(${X} ${high})`}>
               <g filter={over('mid')}>{[-1, 1].map((d) => <rect key={d} x={cell(INNER[n]) - X - 30 * q} y={d * lerp(0, 21, q) - 12} width={60 * q} height={24} fill={T[d < 0 ? 0 : 1]} />)}</g>
               <Fold s={s} tone={dim(TONE.you)} lines={5} lift={lift} /><Fold s={s} flip tone={dim(TONE.them)} lines={5} lift={lift} />
             </g>
@@ -72,7 +78,7 @@ export const Row: React.FC<{f: number}> = ({f}) => {
 };
 
 /** How high the wings are: up on the break, and then one stroke to a bar. */
-const beat = (f: number) => flow(f, [[0, 1], [E.open + 15, 0.02, 0.3], [E.open + 31, 0.78, 0.26], [E.open + 47, 0.2, 0.24], [E.flock - 3, 1, 0.26], [E.flock + 11, -0.18, 0.28], [E.flock + 30, 0.52, 0.2]]);
+const beat = (f: number) => flow(f, [[0, 0.66], [E.open + 15, 0.02, 0.3], [E.open + 31, 0.6, 0.26], [E.open + 47, 0.1, 0.24], [E.flock - 3, 0.66, 0.26], [E.flock + 11, -0.18, 0.28], [E.flock + 30, 0.52, 0.2]]);
 
 /** Forty-three of them are small, and the one that asked is large: forty-four in all. */
 const FLOCK = 43;
@@ -131,7 +137,7 @@ export const Dove: React.FC<{f: number}> = ({f}) => {
           strip={(_, i, s) => between(letter(i), s, go(f, E.open + 2, 0.36, 0.45 * (6 - i)))} />
       </Page>
       <div style={{...say(196, '#FFFFFF', 640), position: 'absolute', left: 0, width: W, textAlign: 'center', top: 752, clipPath: `inset(calc(${100 - back(100, E.name)}% + ${40 - back(40, E.name)}px) 0 -40px 0)`, transform: `translateY(${70 - back(70, E.name)}px)`}}>{NAME}</div>
-      <div style={{...say(60, C.ink, 560), position: 'absolute', left: 0, width: W, textAlign: 'center', top: 944, clipPath: `inset(calc(${100 - back(100, E.line)}% + ${20 - back(20, E.line)}px) 0 -20px 0)`, transform: `translateY(${40 - back(40, E.line)}px)`}}>Merge conflicts, settled.</div>
+      <div style={{...say(64, '#FFFFFF', 600), position: 'absolute', left: 0, width: W, textAlign: 'center', top: 944, clipPath: `inset(calc(${100 - back(100, E.line)}% + ${20 - back(20, E.line)}px) 0 -20px 0)`, transform: `translateY(${40 - back(40, E.line)}px)`}}>Merge conflicts, settled.</div>
     </AbsoluteFill>
   );
 };

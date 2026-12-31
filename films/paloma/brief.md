@@ -64,12 +64,12 @@ True of merge conflicts as Git writes them, and of what Paloma does with them:
 
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
-| You changed line 12. So did Jonah. | Two rows of marks run into each other and push | 0 to 4 |
+| You changed line 12. Jonah changed line 12. | Two rows of marks run into each other and push | 0 to 4 |
 | keep both | Somebody types it, the strip they typed on becomes the pull of a zip, and it closes over the word. The line that comes out has both changes in it | 6 to 12 |
-| we both made migration 42 | Two flocks fly under one number. One of them takes the next number, and they fly as one | 12.5 to 17 |
-| keep both routes | Wagons of both run into each other's gaps and are one train | 17 to 21 |
-| do the rest | The number of conflicts is knitted into a jersey and runs from 41 down to 1, and what is settled is white | 21 to 25.5 |
-| This one is yours to call. | Two sides that are both right stand still. It waits, somebody answers, and only then do they go through each other | 25.5 to 29.5 |
+| renumber jonah's | Two flocks fly under one number. The strip you typed on goes up, knocks the second number on, and all fourteen fly behind it | 12.5 to 17 |
+| keep both routes | Wagons of both run into each other's gaps, and the strip you typed on couples them and takes the train away | 17 to 21 |
+| do the rest | The strip goes over a jersey like the carriage of a knitting machine, once on every beat, and behind it the number is 28, 15, 6 and 1. What is settled is white | 21 to 25.5 |
+| This one is yours to call. keep jonah's | Two sides that are both right stand still. It waits, somebody answers, only then do they go through each other, and the line that was kept stands in the white | 25.5 to 29.5 |
 | Paloma. Merge conflicts, settled. | Seven, seven and seven stand in a row and open into the bird | 30 to 38.4 |
 
 ## The worlds
@@ -78,11 +78,11 @@ True of merge conflicts as Git writes them, and of what Paloma does with them:
 | --- | --- | --- | --- | --- | --- |
 | 0 to 4.2 | Two people, one line | Folded paper as large as the frame, that is pushed together like an accordion | the points of both sides / seven strips of each / the file with the line they both changed | Nothing yet: this is the quarrel | a side of a quarrel |
 | 4.2 to 8.5 | The file | The product's own screen, all of the frame and no window | the strip you type on / the two bands with seven marks each / the lines of the file round them | It is asked to keep both | the letter in the file |
-| 8.5 to 12.5 | The zip | One machine, seen from very near | the slider and its pull / the teeth and the cut word / the other conflicts, in the dark behind the open zip | It makes one line out of two, sews it on, and the first white comes into the film | a tooth of a zip, and a stitch of the label |
+| 8.5 to 12.5 | The zip | One machine, seen from very near | the slider and its pull, from near / the teeth and the cut word / the other conflicts, in the dark behind the open zip | It makes one line out of two, sews it on, and the first white comes into the film | a tooth of a zip, and a stitch of the label |
 | 12.5 to 17 | The migrations | A landscape, sheets of sky over sheets of sea | the numbers they carry / two skeins of seven geese / five sheets of sky and three of sea | It gives the second of two equal numbers the next one | a goose, and the skein of all fourteen |
-| 17 to 21.1 | The routes | A plan, straight from above | a bridge over the line / fourteen tracks and eight wagons / the standing trains of the yard | It puts what both added into one list, in order | a junction where two tracks become one |
+| 17 to 21.1 | The routes | A plan, straight from above | a bridge over the line / fourteen tracks and six wagons / two sheds with seven roofs each | It puts what both added into one list, in order | a junction where two tracks become one |
 | 21.1 to 25.4 | The rest | Cloth, 672 stitches that each know what they are | the strip you type on / the number in stitches / the field of stitches, and the dark under it | It settles forty by itself and stops at the one it may not | a stitch |
-| 25.4 to 29.6 | The one | Two lights on black, and nothing else | the question and its two answers / two strips point to point / the dark | It asks, and waits | two people who are both right |
+| 25.4 to 29.6 | The one | A stage at night: a tall screen of folded paper, a floor and two lamps | the question and its two answers / two marks of light that break over the folds / the screen, the beams and the floor | It asks, and waits | two people who are both right |
 | 29.6 to 34.1 | The row | Doors, one to a beat, each a diamond between the two marks | the two marks that part / the row of what is settled / the place behind the door | It goes through the seven places once more and keeps a letter of each kind from every one | a door |
 | 34.1 to 38.4 | The dove | Folded sheets that open: seven, seven and seven become a wing, a tail and a wing | the bird and its name / a flock of forty-three / the marks its wings push away | It is all of them, in the order in which Git writes them | a feather |
 
@@ -132,3 +132,14 @@ True of merge conflicts as Git writes them, and of what Paloma does with them:
 4. 940 to 960: the label under "both" is only half rolled out. It is whole.
 
 **The music, after cut 3.** `npm run listen` heard "ambient synth pads" and "inspirational corporate background music" where this page says dark techno. It was made again: a sequencer for each of the two people, a bass that rolls, recorded metal, hats and shakers, real cellos under it, and the voice cut into sixteenths. Now it hears techno and synthwave, "energetic and driving", "confident and cool". Nobody with ears has said yet whether it is good.
+
+**Cut 4.** After the first round of `npm run qa`: two graders who saw it beside Moons both liked this one better, and it was still sent back. Both asked for the same thing: "It is the only time the product has a hand in the work. Let it do every job with its own body." The four things that changed:
+
+1. The strip that you type on does the work in every place. It pulls the zip, knocks 0042 on to 0043 and flies in front of the skein, pushes the train together and takes it away, knits the number down, and in the end it is the line that the three rows of marks stand on.
+2. A texture was the look for ten seconds: woven cloth, embroidered letters, a satin label. All of it is flat now, and only the jersey is made of something.
+3. The quiet pictures were slides. The one that is left stands on a stage, in two lights that turn white where they meet. The yard has its two sheds. The words in the file lie on two belts that push against each other.
+4. Words that were read wrong: "So did Jonah" stood on the left of what it answers, "migration 42" stood beside "43 conflicts", and nobody could see that "jonah's right" meant the value on the left. Both sides say the same sentence now, the strip says "renumber jonah's" and "keep jonah's", and the line that was kept goes to the middle.
+
+And everything that the reviewers called broken and that was in the film: marks and words cut by the edge of their band, a roll and a bar that came too early, a goose and a dove that flew out of the frame, a request that was sent before it was typed, words cut by the closing strip, a 0 that was gone at once. The music opens where the light does.
+
+**Cut 5.** Seen in cut 4: 682 to 683, every row over the carriage changed at once, because the next time it came past began before it had turned round. 389: the strip opened over what was left of the label. 928: "you" and "jonah" looked out from behind the band.

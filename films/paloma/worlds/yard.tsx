@@ -2,8 +2,8 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {go} from '../../../src/engine/flow';
 import {clamp01, lerp, swell} from '../../../src/engine/motion';
-import {Ask, C, CODE, Fold, H, Page, TONE, W, mix, over, type Tone} from '../kit';
-import {line, mark, type P} from '../shape';
+import {Ask, C, CODE, Fold, Ride, H, Page, TONE, W, mix, over, type Tone} from '../kit';
+import {SEVEN, line, mark, type P} from '../shape';
 import {E} from '../timing';
 import {behindNear} from './dusk';
 
@@ -28,7 +28,13 @@ const STEPS = [-1500, -900, -500, -300, -130, -95, -62, -30, 0, 30, 62, 95, 130,
 const rail = (i: number, up: boolean, off: number, slack: number, y: number): P[] => STEPS.map((s) => { const [x, yy, a] = on(i, up, s, slack, y); const o = off * (1 - slack); return [x - o * Math.sin(a), yy + o * Math.cos(a)]; });
 
 const LEN = 176, PIT = 190;
-const CARS = ['/coupon', '/vat', '/gift', '/rates', '/points', '/taxes', '/refund', '/fees'].map((name, k) => ({name, up: k % 2 === 0, track: [6, 6, 5, 4, 3, 2, 1, 0][k], slot: 1806 - PIT * k}));
+const CARS = ['/coupon', '/vat', '/gift', '/rates', '/points', '/taxes'].map((name, k) => ({name, up: k % 2 === 0, track: [6, 6, 5, 4, 3, 2][k], slot: 1822 - PIT * k}));
+/** The strip is the engine: it comes onto the line behind the last of them, pushes them together and then takes the whole train away. */
+const ENGINE = {x: 392, k: 0.7};
+const engine = (f: number, off: number) => {
+  const k = go(f, E.coupled - 12, 0.3), hit = go(f, E.coupled, 0.5);
+  return {x: lerp(960, ENGINE.x - 96, go(f, E.coupled - 15, 0.3)) + 96 * hit + 2900 * off, y: lerp(948, LINE, k), k: lerp(1, ENGINE.k, k), turn: 13 * Math.sin(Math.PI * k)};
+};
 
 /** The wagons are lighter than the marks, because there are words on them. */
 const PAINT: {you: Tone; them: Tone} = {you: ['#FF9F68', '#FF7A2B'], them: ['#74D0FF', '#35B2FF']};
@@ -45,30 +51,32 @@ const Car: React.FC<{x: number; y: number; turn: number; T: Tone; name?: string;
 export const Yard: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
   const slack = Math.min(1, 1.08 * go(f, E.slack - 1, 0.46)), off = go(f, E.slack - 2, 0.26);
   const tracks = Array.from({length: 14}, (_, n) => ({n, i: 6 - (n >> 1), up: n % 2 === 0}));
-  // the train closes up with one push that runs through it from the front
-  const nudge = (k: number) => 14 * swell(f, E.coupled + 1.6 * k, 3);
+  // the push runs through the train from the back, and what stood loose is one train
+  const loose = (k: number) => -(34 + 11 * k) * (1 - go(f, E.coupled + 1.1 * (CARS.length - k), 0.55));
   return (
-    <AbsoluteFill style={{clipPath: f < E.yard + 16 ? behindNear(f) : undefined, background: mix('#CDB8EE', C.ink, slack)}}>
+    <AbsoluteFill style={{clipPath: f < E.yard + 16 ? behindNear(f) : undefined, background: mix('#C9AFF2', C.ink, slack)}}>
       <Page>
         <g opacity={1 - clamp01(slack * 1.6)}>
           {/* the light falls through between the roofs that we do not see: long sheets of it, with the fold of everything else */}
           {[0, 1, 2].map((k) => <Fold key={k} s={mark(-250 + 760 * k, LINE, 900, 250, 50)} flip tone={['#DCCBF6', '#C3ACE8']} lines={0} />)}
-          {/* what stands about in the yard */}
+          {/* what comes out of the sheds */}
           {[0, 1, 2, 3].map((r) => <path key={r} d={`M${1120 + 70 * r} ${[96, 208, 792, 904][r]}H${W + 60}`} stroke="#A78CD6" strokeOpacity={0.9} strokeWidth={30} strokeDasharray="8 20" />)}
           {[0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3].slice(r % 2).map((k) => <Car key={`${r}${k}`} x={1330 + 40 * r + k * 206 + 700 * off} y={[96, 208, 792, 904][r]} turn={0} T={['#9C7FD0', '#7C5DB4']} long={188} />))}
+          {/* the two sheds, seen from above: seven roofs behind each other, and each throws its shade on the next */}
+          {[-1, 1].map((d) => <g key={d} transform={`translate(${900 * off} ${d * 260 * off})`}>{Array.from({length: SEVEN}, (_, r) => SEVEN - 1 - r).map((r) => <Fold key={r} s={mark(-(1590 + 104 * r), d < 0 ? 96 : 904, 205, 96, 66)} flip tone={r % 2 ? ['#F6EEFF', '#A98BDB'] : ['#E6D6FB', '#9577CB']} lines={0} lift="high" />)}</g>)}
           {tracks.map(({n, i, up}) => <path key={n} d={line(rail(i, up, 0, slack, LINE))} fill="none" stroke="#B9A0E2" strokeWidth={74} />)}
           {tracks.map(({n, i, up}) => <path key={n} d={line(rail(i, up, 0, slack, LINE))} fill="none" stroke="#7C5DB4" strokeWidth={56} strokeDasharray="11 17" />)}
         </g>
         {tracks.map(({n, i, up}) => [-1, 1].map((q) => { const m = 2 * n + (q > 0 ? 1 : 0); const T = up ? TONE.you : TONE.them; return <path key={m} d={line(rail(i, up, q * 17, slack, ROWS_Y(m)))} fill="none" stroke={T[0]} strokeWidth={lerp(6.5, 11, slack)} />; }))}
         {CARS.map(({name, up, track, slot}, k) => {
-          const x0 = joinX(track), wait = -360 - 26 * (k % 3), s = lerp(wait - 900 * (1 - go(f, E.yard + 6, 0.3, 0.8 * k)), slot - x0, go(f, E.roll + 5 * k, 0.25)) + nudge(k) + 2700 * off;
+          const x0 = joinX(track), wait = -330 - 26 * (k % 3), s = lerp(wait - 900 * (1 - go(f, E.yard + 3, 0.4, 0.5 * k)), slot - x0, go(f, E.roll + 6 + 4.6 * k, 0.25)) + loose(k) + 2900 * off;
           const [x, y, turn] = on(track, up, s);
           return <Car key={name} x={x} y={y} turn={turn} T={up ? PAINT.you : PAINT.them} name={name} />;
         })}
         {/* the bridge over the line, nearer to us than everything else */}
-        <g transform={`translate(${(1 - go(f, E.yard + 8, 0.3)) * 500 + 1300 * go(f, E.slack - 1, 0.24)} 0)`}><Fold s={{...mark(1303, LINE, 720, 46, 80)}} tone={['#4A2878', '#2A1246']} lines={3} fine={0.3} lift="far" /></g>
+        <g transform={`translate(${(1 - go(f, E.yard + 8, 0.3)) * 500 + 1300 * go(f, E.slack - 1, 0.24)} 0)`}><Fold s={{...mark(1330, LINE, 720, 46, 80)}} tone={['#4A2878', '#2A1246']} lines={3} fine={0.3} lift="far" /></g>
       </Page>
-      {!bare && <Ask f={f} at={E.yard + 10} text="keep both routes" from={E.routes + 2} to={E.routes + 16} sent={E.roll - 4} gone={E.slack - 7} left={[42, 41]} settled={E.coupled} />}
+      {!bare && <Ride {...engine(f, off)}><Ask f={f} at={E.yard + 12} text="keep both routes" from={E.routes + 1} to={E.routes + 11} sent={E.roll - 2} left={[42, 41]} settled={E.coupled} /></Ride>}
     </AbsoluteFill>
   );
 };
