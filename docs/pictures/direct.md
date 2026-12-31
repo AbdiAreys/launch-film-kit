@@ -60,7 +60,7 @@ the sheet automatically.
 
 ## 4. Devices
 
-Write at least 24, using [moves.md](moves.md) as ways to dig, not as pictures to copy. Each is one sentence, "X is also
+Write at least 24, using [how others found theirs](../examples.md#how-they-found-the-idea) as ways to dig, not as pictures to copy. Each is one sentence, "X is also
 Y" or "the one thing that never changes is Z", and cites the facts it rests on. A device fails when:
 
 - none of its facts names a rival it is false for (a rival could make this film too);

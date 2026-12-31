@@ -18,7 +18,7 @@ What the person would play under it. Left alone: slow, heavy, hypnotic techno ([
 
 **Code on screen:** no
 
-"yes" when the people who use the product write code. "last card" for the one line that installs it.
+"no" for almost every film. "yes" when code is what the product works on. "last card" for the one line that installs it.
 
 ## Claims allowed on screen
 

@@ -6,7 +6,7 @@ A film made with this kit is about a product. An old painting may still be in it
 
 The owner of our films liked [Moons](../../films/moons/README.md), which is made of old pictures from its first frame to its last, and then said about using that for a product: "cool as flashes in a film, but impractical if the entire film is around it". What they asked for instead: "there should only be flashes of rennaissance designs when a word or something can have a double meaning that fits the rennaisance image of like icarus for example, say someone is innovating, trying to reach the pinnacle(sun) icarus would flash right there", and "it would flash for like a half second in a sequence".
 
-So there are two ways an old picture gets into a film. A flash, which is this page and is for every film. And a whole film in [plates](plates.md), which is for the few products that are about such pictures.
+So there are two ways an old picture gets into a film. A flash, which is this page and is for every film. And a whole film in [plates](plates.md), which is for the few products that are about such pictures. A sea chart, a plan or a record is a thing from somebody's work and no old painting: it can be one of the six places in [a world film](../../.agents/skills/make-launch-film/SKILL.md).
 
 ## The word means it twice
 

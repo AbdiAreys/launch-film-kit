@@ -41,7 +41,7 @@ own launch film was kept. A device may come later, when it carries that.
    a thing. "The phone that did not ring at 3 am" is.
 3. **Ban the obvious.** Ask an agent that has seen none of this for the launch film it would make. Strike everything on its
    list, everything an earlier film in `films/` did, and anything a rival could use without changing a word.
-4. **Write ten chains,** one line each, with [chains](../../../docs/pictures/chains.md) open. If you can, let three agents write ten
+4. **Write ten chains,** one line each, with [chains](../../../docs/pictures/chains.md) and [how others found theirs](../../../docs/examples.md#how-they-found-the-idea) open. If you can, let three agents write ten
    each under different limits: only photographs, only one object, only one colour changing. They get the facts and not your idea. What two of them find separately is strong. One more has only seen your last film, and says what a stranger misses in it.
 5. **Pick three and write them out.** For each: what is moving on frame 1; the middle frame of every change; the picture
    people would send to a friend; how the last shot answers the first; the tune's instruments in each world; and why it

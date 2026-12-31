@@ -43,7 +43,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 | `templates/` | What `npm run new` copies: `world/` for a new film, `film/` with `--screen`, `act/` with `--act`, `picture/` with `--picture` |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
 | `memory/` | The devices earlier films used and what owners picked, so no film repeats one |
-| `docs/` | A guide for each kind of work (`01` to `09`), [the product's screen in code](docs/ui.md), [craft](docs/craft.md) and its pages, [lessons](docs/lessons.md), [the scope](docs/scope.md) of a new film. `docs/pictures/` goes deeper into chains, plates, flashes and rests |
+| `docs/` | A guide for each kind of work (`01` to `09`), [the product's screen in code](docs/ui.md), [craft](docs/craft.md) and its pages, [lessons](docs/lessons.md), [the scope](docs/scope.md) of a new film and [examples](docs/examples.md) from the films it was drawn from. `docs/pictures/` goes deeper into chains, plates, flashes and rests |
 | `references/`, `out/` | Other people's films, and everything generated. Never committed |
 
 ## Commands

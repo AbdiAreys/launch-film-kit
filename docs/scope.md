@@ -22,7 +22,7 @@ The test has two halves. Beside those films yours does not look like a guest. An
 
 ## How one thing becomes the next
 
-Nearly all the great moments are one of these. Take four or more in a film, none more than twice.
+Nearly all the great moments are one of these. Take four or more in a film, none more than twice. [Nine of them, second by second](examples.md).
 
 | The way | How it goes |
 | --- | --- |

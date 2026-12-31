@@ -71,7 +71,7 @@ What makes Moons deep is that nothing lies on a page. In every world:
 
 ## 4. How each becomes the next
 
-Fill in "How one picture becomes the next", a row for every change: the event, what is there, what of it stays, what it becomes, the way. Put each event into `timing.ts` at once, with its beat. Every part gets a new job: the lid of the melon is the lid of the can, the letter is the mountain. [The ways](../../../docs/scope.md#how-one-thing-becomes-the-next). No way more than twice, one hard cut at most, and never a slide, a fade or a zoom that could join any two pictures.
+Fill in "How one picture becomes the next", a row for every change: the event, what is there, what of it stays, what it becomes, the way. Put each event into `timing.ts` at once, with its beat. Every part gets a new job: the lid of the melon is the lid of the can, the letter is the mountain. [The ways](../../../docs/scope.md#how-one-thing-becomes-the-next), and [nine of the best, second by second](../../../docs/examples.md): answer the question of two or three. No way more than twice, one hard cut at most, and never a slide, a fade or a zoom that could join any two pictures.
 
 **The product causes it.** Somebody types or presses, and the world changes because of that: asked, done, seen. Three requests or more, each about something else. [Would a stranger know what it does?](../../../docs/pictures/explain.md)
 
