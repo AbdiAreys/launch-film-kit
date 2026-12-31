@@ -53,7 +53,7 @@ export const assetFindings = (timing, assets, refs) => {
 };
 
 /** Code, commands and file names on screen. Nobody a launch film is for reads code: show what the product makes. A film
- * whose viewers write code for a living may show it, and says so in brief.md with "**Code on screen:** yes". "last card" allows the one line
+ * for a product that works on code may show it, and says so in brief.md with "**Code on screen:** yes". "last card" allows the one line
  * that installs the thing, once. */
 export const codeFindings = (sources, briefText = '') => {
   if (/\*\*Code on screen:\*\*\s*yes/i.test(String(briefText))) return [];
@@ -62,7 +62,7 @@ export const codeFindings = (sources, briefText = '') => {
   let left = /\*\*Code on screen:\*\*\s*last card/i.test(String(briefText)) ? 1 : 0;
   for (const [file, source] of Object.entries(sources ?? {})) {
     const hit = jsxText(source).find((t) => looks.some((re) => re.test(t)) && !(looks[0].test(t) && left-- > 0));
-    if (hit) out.push(f('warn', `${file}: "${hit.trim().slice(0, 60)}" puts code on screen. Show what the product makes instead. If the viewers write code, put "**Code on screen:** yes" in brief.md; for the one line that installs it, "last card".`));
+    if (hit) out.push(f('warn', `${file}: "${hit.trim().slice(0, 60)}" puts code on screen. Show what the product makes instead. If code is what the product works on, put "**Code on screen:** yes" in brief.md; for the one line that installs it, "last card".`));
   }
   return out;
 };

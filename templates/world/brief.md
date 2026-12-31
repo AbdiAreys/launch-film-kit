@@ -20,7 +20,7 @@ What the person would play under it. Left alone: slow, heavy, hypnotic techno ([
 
 **Code on screen:** no
 
-"yes" when the people who use the product write code. "last card" for the one line that installs it.
+"no" for almost every film. "yes" when code is what the product works on. "last card" for the one line that installs it.
 
 ## Claims allowed on screen
 
@@ -64,7 +64,7 @@ Six or more, each five seconds at most, and no two built the same way ([ways to 
 
 ## How one picture becomes the next
 
-Written before anything moves. "At" is the name of the event: write it into `timing.ts` now, with its beat, in place of the starter's. The way is one from [the scope](../../docs/scope.md#how-one-thing-becomes-the-next) or your own, none more than twice. If nothing stays, write `Nothing: a cut, because ...`. One of those at most.
+Written before anything moves. "At" is the name of the event: write it into `timing.ts` now, with its beat, in place of the starter's. The way is one from [the scope](../../docs/scope.md#how-one-thing-becomes-the-next) or your own, with the seconds it takes, and none comes more than twice. If nothing stays, write `Nothing: a cut, because ...`. One of those at most.
 
 | At | What is there | What of it stays | What it becomes | The way |
 | --- | --- | --- | --- | --- |
