@@ -65,11 +65,11 @@ True of merge conflicts as Git writes them, and of what Paloma does with them:
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
 | You changed line 12. Jonah changed line 12. | Two rows of marks run into each other and push | 0 to 4 |
-| keep both | Somebody types it, the strip they typed on becomes the pull of a zip, and it closes over the word. The line that comes out has both changes in it | 6 to 12 |
-| renumber jonah's | Two flocks fly under one number. The strip you typed on goes up, knocks the second number on, and all fourteen fly behind it | 12.5 to 17 |
+| keep both | While somebody types it the two sides already come nearer, the strip they typed on becomes the pull of a zip, and it closes over the word. The line that comes out has both changes in it | 6 to 12 |
+| we both made migration 42 | Two flocks fly under one number. The strip you typed on comes from the right with its point against the second number, knocks it on, and all fourteen fly behind it | 12.5 to 17 |
 | keep both routes | Wagons of both run into each other's gaps, and the strip you typed on couples them and takes the train away | 17 to 21 |
 | do the rest | The strip goes over a jersey like the carriage of a knitting machine, once on every beat, and behind it the number is 28, 15, 6 and 1. What is settled is white | 21 to 25.5 |
-| This one is yours to call. keep jonah's | Two sides that are both right stand still. It waits, somebody answers, only then do they go through each other, and the line that was kept stands in the white | 25.5 to 29.5 |
+| This one is yours to call. jonah's right | Two sides that are both right stand beak to beak. It waits. Somebody types a name, stops, and goes on. Yours steps back and lowers its head, Jonah's comes over, it is white where they touch, and the line that was kept stands in the white | 25.5 to 29.5 |
 | Paloma. Merge conflicts, settled. | Seven, seven and seven stand in a row and open into the bird | 30 to 38.4 |
 
 ## The worlds
@@ -143,3 +143,12 @@ True of merge conflicts as Git writes them, and of what Paloma does with them:
 And everything that the reviewers called broken and that was in the film: marks and words cut by the edge of their band, a roll and a bar that came too early, a goose and a dove that flew out of the frame, a request that was sent before it was typed, words cut by the closing strip, a 0 that was gone at once. The music opens where the light does.
 
 **Cut 5.** Seen in cut 4: 682 to 683, every row over the carriage changed at once, because the next time it came past began before it had turned round. 389: the strip opened over what was left of the label. 928: "you" and "jonah" looked out from behind the band.
+
+**Cut 6.** After the second round of `npm run qa`: thirteen old faults were looked for by somebody who did not know that, and none was there any more. Both graders liked cut 5 better than cut 3, and both said the same about what was missing: "Nobody gives in to anybody." The four things that changed:
+
+1. The last answer is about two people again. "jonah's right" is back, and since the line that was kept stays on screen nobody can read it wrong. Whoever types it stops after the name. Your side steps back and lowers its head, and Jonah's comes over to it before the light opens.
+2. The first request was a wait of a second and a half in front of a page that stood still. Now the two sides come nearer with every letter, meet when it is sent, and grow into the zip from there.
+3. How many are left stands on a darker piece of its own. It was read as the end of the sentence ("migration 42 43 conflicts"). So "we both made migration 42" is back too, and there are 48 in all, so that no count is a 42.
+4. The stage was read as a curtain, which made cloth the look for ten seconds again. It is a screen of folded paper that stands on a floor: eight wide panels, two flat colours to a fold, and a foot that goes in and out.
+
+And what was called broken: /gift behind the post, 28 and 15 under the strip, the strip that was wider from one frame to the next, the 0043 that it covered, and "both", which stood half outside the picture until the camera had gone back.

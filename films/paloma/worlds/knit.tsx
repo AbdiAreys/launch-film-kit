@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {flow, go} from '../../../src/engine/flow';
 import {clamp01, ease, lerp, ramp, swell} from '../../../src/engine/motion';
-import {Ask, C, Ride, H, Page, TONE, W, X, mix} from '../kit';
+import {Ask, C, Ride, H, Page, TONE, W, X, mix, over as over_} from '../kit';
 import {E} from '../timing';
 import {ROWS_Y} from './yard';
 
@@ -13,9 +13,9 @@ const FONT: Record<string, string> = {
   '0': '01110100011000110001100011000101110', '1': '00100011000010000100001000010001110', '2': '01110100010000100110010001000011111', '3': '01110100010000100110000011000101110', '4': '00010001100101010010111110001000010',
   '5': '11111100001111000001000011000101110', '6': '01110100001000011110100011000101110', '7': '11111000010001000100010000100001000', '8': '01110100011000101110100011000101110', '9': '01110100011000101111000010000101110',
 };
-const COUNT = [41, 28, 15, 6, 1] as const;
-/** The strip that you typed on is the carriage of the knitting machine: it goes up over the cloth and down again, once on every beat, and behind it is another number. */
-const carriage = (f: number) => flow(f, [[0, 948], ...COUNT.slice(1).map((_, i) => [E.go + 8 + 16 * i, i % 2 ? 948 : 34, 0.27] as [number, number, number])]);
+const COUNT = [45, 28, 15, 6, 1] as const;
+/** The strip that you typed on is the carriage of the knitting machine: it goes up over the cloth and down again, once on every beat, and behind it is another number. It turns outside the number, so that each of them is seen whole. */
+const carriage = (f: number) => flow(f, [[0, 948], ...COUNT.slice(1).map((_, i) => [E.go + 8 + 16 * i, i % 2 ? (i === COUNT.length - 2 ? 948 : 1090) : -190, 0.28] as [number, number, number])]);
 /** The frame on which it goes over each row for the first, second, third and fourth time. What lies under its place at the bottom follows by itself. */
 const STEP = COUNT.map((_, i) => Array.from({length: ROWS}, (_, r) => {
   if (!i) return -1;
@@ -35,7 +35,7 @@ const lit = (n: number, c: number, r: number) => {
   return d < t.length && u < 10 && FONT[t[d]][(y >> 1) * 5 + (u >> 1)] === '1';
 };
 type Yarn = 'wild' | 'ink' | 'done';
-const yarn = (k: number, c: number, r: number): Yarn => (k === 0 ? (lit(41, c, r) ? 'ink' : 'wild') : lit(COUNT[k], c, r) ? 'wild' : 'done');
+const yarn = (k: number, c: number, r: number): Yarn => (k === 0 ? (lit(COUNT[0], c, r) ? 'ink' : 'wild') : lit(COUNT[k], c, r) ? 'wild' : 'done');
 
 /** One half of a stitch: a loop of yarn, lying from the outside down to the middle. */
 const loop = (x: number, y: number, s: 1 | -1, kx: number, ky: number) => {
@@ -85,7 +85,9 @@ export const Knit: React.FC<{f: number; bare?: boolean; over?: boolean}> = ({f, 
         {Object.entries(fill).map(([k, c]) => pile[k] && <path key={k} d={pile[k].join('')} fill={c} stroke={C.ink} strokeOpacity={0.34} strokeWidth={2.5} />)}
         {pile.twist && <path d={pile.twist.join('')} stroke={C.ink} strokeOpacity={0.17} strokeWidth={2.2} fill="none" />}
       </Page>
-      {!bare && <Ride x={X} y={carriage(f)} k={1 + 0.5 * go(f, E.go - 2, 0.4) * (1 - go(f, E.go + 68, 0.34))}><Ask f={f} at={E.knit + 10} text="do the rest" from={E.rest} to={E.rest + 10} sent={E.go - 4} gone={E.dark} left={[41, 1]} now={COUNT[STEP.filter((t) => f >= t[10]).length - 1]} /></Ride>}
+      {/* the needle that the carriage sits on, as wide as the cloth */}
+      {!bare && <Page><g filter={over_('mid')} transform={`translate(${X} ${carriage(f)}) scale(${go(f, E.go - 3, 0.36) * (1 - go(f, E.go + 68, 0.34))} 1)`}><path d={`M${-X - 40} 0V-26H${X + 40}V0Z`} fill={TONE.plum[0]} /><path d={`M${-X - 40} 0V26H${X + 40}V0Z`} fill={TONE.plum[1]} /></g></Page>}
+      {!bare && <Ride x={X} y={carriage(f)} k={1 + 0.5 * go(f, E.go - 2, 0.4) * (1 - go(f, E.go + 68, 0.34))}><Ask f={f} at={E.knit + 10} text="do the rest" from={E.rest} to={E.rest + 10} sent={E.go - 4} gone={E.dark} left={[45, 1]} now={COUNT[STEP.filter((t) => f >= t[10]).length - 1]} /></Ride>}
     </AbsoluteFill>
   );
 };

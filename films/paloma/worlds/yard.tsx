@@ -52,16 +52,13 @@ export const Yard: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
   const slack = Math.min(1, 1.08 * go(f, E.slack - 1, 0.46)), off = go(f, E.slack - 2, 0.26);
   const tracks = Array.from({length: 14}, (_, n) => ({n, i: 6 - (n >> 1), up: n % 2 === 0}));
   // the push runs through the train from the back, and what stood loose is one train
-  const loose = (k: number) => -(34 + 11 * k) * (1 - go(f, E.coupled + 1.1 * (CARS.length - k), 0.55));
+  const loose = (k: number) => -(12 + 6 * k) * (1 - go(f, E.coupled + 1.1 * (CARS.length - k), 0.55));
   return (
     <AbsoluteFill style={{clipPath: f < E.yard + 16 ? behindNear(f) : undefined, background: mix('#C9AFF2', C.ink, slack)}}>
       <Page>
         <g opacity={1 - clamp01(slack * 1.6)}>
           {/* the light falls through between the roofs that we do not see: long sheets of it, with the fold of everything else */}
           {[0, 1, 2].map((k) => <Fold key={k} s={mark(-250 + 760 * k, LINE, 900, 250, 50)} flip tone={['#DCCBF6', '#C3ACE8']} lines={0} />)}
-          {/* what comes out of the sheds */}
-          {[0, 1, 2, 3].map((r) => <path key={r} d={`M${1120 + 70 * r} ${[96, 208, 792, 904][r]}H${W + 60}`} stroke="#A78CD6" strokeOpacity={0.9} strokeWidth={30} strokeDasharray="8 20" />)}
-          {[0, 1, 2, 3].flatMap((r) => [0, 1, 2, 3].slice(r % 2).map((k) => <Car key={`${r}${k}`} x={1330 + 40 * r + k * 206 + 700 * off} y={[96, 208, 792, 904][r]} turn={0} T={['#9C7FD0', '#7C5DB4']} long={188} />))}
           {/* the two sheds, seen from above: seven roofs behind each other, and each throws its shade on the next */}
           {[-1, 1].map((d) => <g key={d} transform={`translate(${900 * off} ${d * 260 * off})`}>{Array.from({length: SEVEN}, (_, r) => SEVEN - 1 - r).map((r) => <Fold key={r} s={mark(-(1590 + 104 * r), d < 0 ? 96 : 904, 205, 96, 66)} flip tone={r % 2 ? ['#F6EEFF', '#A98BDB'] : ['#E6D6FB', '#9577CB']} lines={0} lift="high" />)}</g>)}
           {tracks.map(({n, i, up}) => <path key={n} d={line(rail(i, up, 0, slack, LINE))} fill="none" stroke="#B9A0E2" strokeWidth={74} />)}
@@ -69,14 +66,14 @@ export const Yard: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
         </g>
         {tracks.map(({n, i, up}) => [-1, 1].map((q) => { const m = 2 * n + (q > 0 ? 1 : 0); const T = up ? TONE.you : TONE.them; return <path key={m} d={line(rail(i, up, q * 17, slack, ROWS_Y(m)))} fill="none" stroke={T[0]} strokeWidth={lerp(6.5, 11, slack)} />; }))}
         {CARS.map(({name, up, track, slot}, k) => {
-          const x0 = joinX(track), wait = -330 - 26 * (k % 3), s = lerp(wait - 900 * (1 - go(f, E.yard + 3, 0.4, 0.5 * k)), slot - x0, go(f, E.roll + 6 + 4.6 * k, 0.25)) + loose(k) + 2900 * off;
+          const x0 = joinX(track), wait = -300 - 24 * (k % 3), s = lerp(wait - 900 * (1 - go(f, E.yard + 3, 0.4, 0.5 * k)), slot - x0, go(f, E.roll + 6 + 4.6 * k, 0.25)) + loose(k) + 2900 * off;
           const [x, y, turn] = on(track, up, s);
           return <Car key={name} x={x} y={y} turn={turn} T={up ? PAINT.you : PAINT.them} name={name} />;
         })}
         {/* the bridge over the line, nearer to us than everything else */}
-        <g transform={`translate(${(1 - go(f, E.yard + 8, 0.3)) * 500 + 1300 * go(f, E.slack - 1, 0.24)} 0)`}><Fold s={{...mark(1330, LINE, 720, 46, 80)}} tone={['#4A2878', '#2A1246']} lines={3} fine={0.3} lift="far" /></g>
+        <g transform={`translate(${(1 - go(f, E.yard + 8, 0.3)) * 500 + 1300 * go(f, E.slack - 1, 0.24)} 0)`}><Fold s={{...mark(1312, LINE, 720, 46, 80)}} tone={['#4A2878', '#2A1246']} lines={3} fine={0.3} lift="far" /></g>
       </Page>
-      {!bare && <Ride {...engine(f, off)}><Ask f={f} at={E.yard + 12} text="keep both routes" from={E.routes + 1} to={E.routes + 11} sent={E.roll - 2} left={[42, 41]} settled={E.coupled} /></Ride>}
+      {!bare && <Ride {...engine(f, off)}><Ask f={f} at={E.yard + 12} text="keep both routes" from={E.routes + 1} to={E.routes + 11} sent={E.roll - 2} left={[46, 45]} settled={E.coupled} /></Ride>}
     </AbsoluteFill>
   );
 };

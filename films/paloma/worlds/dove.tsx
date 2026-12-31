@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {flow, go} from '../../../src/engine/flow';
 import {clamp01, lerp, rand} from '../../../src/engine/motion';
-import {ASK, Bird, C, Fold, H, NAME, Page, TONE, W, X, Y, mix, over, say, type Tone} from '../kit';
+import {ASK, askWide, Bird, C, Fold, H, NAME, Page, TONE, W, X, Y, mix, over, say, type Tone} from '../kit';
 import {between, feather, mark, SEVEN, type Strip} from '../shape';
 import {E, ROWS} from '../timing';
 import {Clash} from './clash';
@@ -33,8 +33,8 @@ const PLACES: readonly ((f: number) => React.ReactNode)[] = [
   () => <Yard f={E.slack - 16} bare />,
   () => <Knit f={E.dark - 10} bare />,
 ];
-/** How wide the strip is when it says "keep jonah's" and how many are left. */
-const BAR = {w: 27.6 * (13 + 12) + 299};
+/** How wide the strip is when it says "jonah's right" and how many are left. */
+const BAR = {w: askWide(13)};
 /** On every beat the two marks part in the middle of the frame, and between them is one of the seven places. A letter of each kind stays behind in the row. */
 export const Row: React.FC<{f: number}> = ({f}) => {
   const off = go(f, E.off - 1, 0.5), band = go(f, E.row1 + 3, 0.3), wide = lerp(BAR.w / 2, X + 90, go(f, E.row1 + 3, 0.38)), tall = lerp(ASK.h / 2, 136, band), high = lerp(ASK.y, Y, go(f, E.row1 + 2, 0.36));
@@ -81,7 +81,7 @@ export const Row: React.FC<{f: number}> = ({f}) => {
 const beat = (f: number) => flow(f, [[0, 0.66], [E.open + 15, 0.02, 0.3], [E.open + 31, 0.6, 0.26], [E.open + 47, 0.1, 0.24], [E.flock - 3, 0.66, 0.26], [E.flock + 11, -0.18, 0.28], [E.flock + 30, 0.52, 0.2]]);
 
 /** Forty-three of them are small, and the one that asked is large: forty-four in all. */
-const FLOCK = 43;
+const FLOCK = 47;
 /** Where the small ones are in the air. They begin anywhere and then make room for each other, for the large one and for its name. */
 const PERCH: readonly (readonly [number, number, number])[] = (() => {
   const at = Array.from({length: FLOCK}, (_, n) => { const side = n % 2 ? 1 : -1; return [X + side * (430 + 500 * rand(n * 7 + 1)), 90 + 940 * rand(n * 11 + 4), lerp(0.075, 0.13, rand(n * 5 + 1) ** 1.4)] as [number, number, number]; });

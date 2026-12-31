@@ -22,7 +22,7 @@ const Body: React.FC<{x: number; y: number; k: number; grown: number; T: Tone}> 
 /** Where goose `i` of a flock is: first in its own small wedge, then as one arm of the one they all make. */
 const place = (i: number, you: boolean): {alone: P; one: P} => {
   const r = Math.ceil(i / 2), s = i % 2 ? -1 : 1;
-  return {alone: [(you ? 1010 : 830) - 112 * r, (you ? 272 : 562) + s * 49 * r], one: [880 - 116 * i - (you ? 0 : 58), 404 + (you ? -1 : 1) * (you ? 41 * i + 6 : 41 * i + 40)]};
+  return {alone: [(you ? 940 : 760) - 112 * r, (you ? 272 : 562) + s * 49 * r], one: [880 - 116 * i - (you ? 0 : 58), 404 + (you ? -1 : 1) * (you ? 41 * i + 6 : 41 * i + 40)]};
 };
 const at = (f: number, i: number, you: boolean): P => {
   const {alone, one} = place(i, you), k = go(f, E.skein, 0.3, 0.9 * i + (you ? 0 : 2));
@@ -65,9 +65,10 @@ const Tag: React.FC<{f: number; you: boolean}> = ({f, you}) => {
 
 /** The strip that you typed on does it itself: it goes up, knocks the number on, and is the one that all fourteen fly behind. */
 const lead = (f: number) => {
-  const y = flow(f, [[0, 948], [E.renumber - 3, 640, 0.34], [E.skein + 1, 414, 0.34]]), x = flow(f, [[0, 960], [E.renumber - 4, 1190, 0.3], [E.skein + 3, 1404, 0.3], [E.wing - 1, 3400, 0.24]]);
-  const v = flow(f - 1, [[0, 948], [E.renumber - 3, 640, 0.34], [E.skein + 1, 414, 0.34]]) - y;
-  return {x, y: y + 9 * Math.sin(f / 9) * go(f, E.skein + 4, 0.3), k: lerp(1, 0.8, go(f, E.renumber - 4, 0.3)), turn: -0.16 * v};
+  const up = (t: number) => flow(t, [[0, 948], [E.renumber - 6, 562, 0.36], [E.skein, 414, 0.34]]), y = up(f);
+  // it comes from the right, with its point against the number, so that nobody loses sight of the number while it changes
+  const x = flow(f, [[0, 960], [E.renumber - 8, 1590, 0.34], [E.renumber - 1, 1538, 0.5], [E.skein + 6, 1452, 0.3], [E.wing - 1, 3400, 0.24]]);
+  return {x, y: y + 9 * Math.sin(f / 9) * go(f, E.skein + 4, 0.3), k: lerp(1, 0.68, go(f, E.renumber - 8, 0.32)), turn: -0.16 * (up(f - 1) - y)};
 };
 
 export const Dusk: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
@@ -96,7 +97,7 @@ export const Dusk: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
       </Page>
       <Label f={f} y={s} />
       <Tag f={f} you /><Tag f={f} you={false} />
-      {!bare && <Ride {...lead(f)}><Ask f={f} at={E.dusk + 8} text="renumber jonah's" from={E.dusk + 13} to={E.same + 18} sent={E.renumber - 13} left={[43, 42]} settled={E.renumber} /></Ride>}
+      {!bare && <Ride {...lead(f)}><Ask f={f} at={E.dusk + 8} text="we both made migration 42" from={E.dusk + 13} to={E.same + 25} sent={E.renumber - 14} left={[47, 46]} settled={E.renumber} /></Ride>}
     </AbsoluteFill>
   );
 };

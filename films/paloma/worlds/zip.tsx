@@ -191,7 +191,7 @@ export const Label: React.FC<{f: number; y?: number}> = ({f, y = Y}) => {
 };
 
 /** We go near when the strip takes hold of the zip, and back as it runs away with it. */
-export const near = (f: number): React.CSSProperties => { const k = 1 + 0.34 * go(f, E.zip + 6, 0.26) * (1 - go(f, E.pull2 + 3, 0.2)); return {transform: `scale(${k})`, transformOrigin: `${Math.min(900, 0.55 * slider(f) + 180)}px ${Y}px`}; };
+export const near = (f: number): React.CSSProperties => { const k = 1 + 0.34 * go(f, E.zip + 6, 0.26) * (1 - go(f, E.pull2 - 4, 0.22)); return {transform: `scale(${k})`, transformOrigin: `${Math.min(900, 0.55 * slider(f) + 180)}px ${Y}px`}; };
 export const Zip: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
   const x = slider(f), body = go(f, E.zip + 1, 0.38);
   return (
@@ -216,7 +216,7 @@ export const Pull: React.FC<{f: number}> = ({f}) => {
   return (
     <>
     <AbsoluteFill style={{transform: `translate(${px}px, ${py}px) rotate(${(5 * Math.sin(Math.PI * k) - 0.05 * v * k).toFixed(3)}deg)`, transformOrigin: `${960 - 470}px 948px`}}>
-      <Ask f={f} at={E.asks} text="keep both" from={E.asks + 9} to={E.typed + 4} sent={E.sent} left={[44, 43]} settled={E.pull + 3} />
+      <Ask f={f} at={E.asks} text="keep both" from={E.asks + 9} to={E.typed + 4} sent={E.sent} left={[48, 47]} settled={E.pull + 3} />
     </AbsoluteFill>
       {k > 0.9 && <Page><g transform={`translate(${x} ${Y})`}><circle cx={EYE + 45} r={13} fill={C.ink} /><Eye half={1} /></g></Page>}
     </>

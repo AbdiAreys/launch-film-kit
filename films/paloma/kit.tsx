@@ -73,11 +73,14 @@ export const Mark: React.FC<{x: number; y: number; h: number; open?: number; you
 // ---------- the product: one strip that you say it to ----------
 export const ASK = {x: X, y: 948, h: 96, em: 46};
 const NOTCH = 40;
+/** How wide the strip is with `n` letters on it, when one figure says how many are left. */
+export const askWide = (n: number) => 298 + (n + 11) * ASK.em * 0.6;
 /** The prompt of Paloma. It opens out of the mark on `at`, `text` is typed from `from` on and complete on `to`, and `sent` presses it. `left`: the number of conflicts, and what it becomes on `settled`. */
-export const Ask: React.FC<{f: number; at: number; text: string; from: number; to: number; sent: number; gone?: number; stays?: boolean; left?: readonly [number, number]; settled?: number; now?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({f, at, text, from, to, sent, gone = Infinity, stays, left, settled = Infinity, now, children, style}) => {
+export const Ask: React.FC<{f: number; at: number; text: string; from: number; to: number; sent: number; gone?: number; stays?: boolean; left?: readonly [number, number]; settled?: number; now?: number; /** After so many letters whoever is typing stops for so many frames. */ thinks?: readonly [number, number]; children?: React.ReactNode; style?: React.CSSProperties}> = ({f, at, text, from, to, sent, gone = Infinity, stays, left, settled = Infinity, now, thinks = [0, 0], children, style}) => {
   const open = go(f, at, 0.4) * (stays ? 1 : 1 - go(f, gone, 0.44));
   if (open < 0.002) return null;
-  const n = f < from ? 0 : Math.min(text.length, 1 + Math.floor(((f - from) / Math.max(1, to - from)) * (text.length - 1)));
+  const pace = (text.length - 1) / Math.max(1, to - from - thinks[1]), pause = from + (thinks[0] - 1) / pace;
+  const n = f < from ? 0 : Math.min(text.length, 1 + Math.floor((f - from - (thinks[1] ? Math.min(thinks[1], Math.max(0, f - pause)) : 0)) * pace));
   const p = press(f, sent, 3), seen = clamp01((go(f, at, 0.4) - 0.9) * 12) * (1 - clamp01((f - gone + 8) / 3));
   const caret = n < text.length || (f < sent && Math.floor((f - to) / 9) % 2 === 0);
   return (
@@ -85,7 +88,7 @@ export const Ask: React.FC<{f: number; at: number; text: string; from: number; t
       <div style={{flex: 'none', height: ASK.h, clipPath: `polygon(${50 - 50 * open}% 50%, calc(${50 - 50 * open}% + ${NOTCH * open}px) 0, calc(${50 + 50 * open}% - ${NOTCH * open}px) 0, ${50 + 50 * open}% 50%, calc(${50 + 50 * open}% - ${NOTCH * open}px) 100%, calc(${50 - 50 * open}% + ${NOTCH * open}px) 100%)`, background: `linear-gradient(${TONE.ask[0]} 50%, ${TONE.ask[1]} 50%)`, display: 'flex', alignItems: 'center', gap: 26, padding: '0 66px 0 58px'}}>
         <svg width={64} height={56} viewBox="-32 -28 64 56" style={{overflow: 'visible', flex: 'none'}}><Mark x={0} y={0} h={25} you={['#FF9A5C', '#FF5C00']} them={['#8FD6FF', '#1FAEFF']} open={6 * p + 5 * go(f, sent, 0.4) * (1 - go(f, sent + 14, 0.4))} /></svg>
         <div style={{...code(ASK.em, '#FBF5FF'), position: 'relative', opacity: seen}}>
-          <span style={{visibility: 'hidden'}}>{text} </span>
+          <span style={{visibility: 'hidden'}}>{text}</span>
           <span style={{position: 'absolute', left: 0, top: 0}}>{text.slice(0, n)}{caret && <span style={{display: 'inline-block', width: 5, height: ASK.em * 0.98, background: '#E3D2FF', verticalAlign: '-0.16em', marginLeft: 3}} />}</span>
         </div>
         {left && <Tally f={f} left={left} at={settled} now={now} seen={seen} />}
@@ -96,11 +99,11 @@ export const Ask: React.FC<{f: number; at: number; text: string; from: number; t
 };
 /** The strip somewhere else, at work: its middle, how large, how far it leans. */
 export const Ride: React.FC<{x: number; y: number; k?: number; turn?: number; children: React.ReactNode}> = ({x, y, k = 1, turn = 0, children}) => <AbsoluteFill style={{transform: `translate(${(x - ASK.x).toFixed(2)}px, ${(y - ASK.y).toFixed(2)}px) rotate(${turn.toFixed(3)}deg) scale(${k.toFixed(4)})`, transformOrigin: `${ASK.x}px ${ASK.y}px`}}>{children}</AbsoluteFill>;
-/** How many are left: the number turns over like a page. */
+/** How many are left, on a darker piece of its own, so that nobody reads it as the end of the sentence. The number turns over like a page. */
 export const Tally: React.FC<{f: number; left: readonly [number, number]; at: number; now?: number; seen: number}> = ({f, left, at, now, seen}) => {
   const k = go(f, at, 0.42);
   return (
-    <div style={{...code(ASK.em, '#F3EBFF'), opacity: seen, display: 'flex', borderLeft: '3px solid #A98AEE', paddingLeft: 26, marginLeft: 4, height: 58, alignItems: 'center'}}>
+    <div style={{...code(ASK.em, '#D9C6FF'), opacity: seen, display: 'flex', height: ASK.h, margin: '0 -66px 0 0', padding: '0 66px 0 58px', alignItems: 'center', clipPath: `polygon(0 0, 100% 0, 100% 100%, 0 100%, ${NOTCH}px 50%)`, background: `linear-gradient(${TONE.plum[0]} 50%, ${TONE.plum[1]} 50%)`}}>
       <div style={{position: 'relative', height: 58, overflow: 'hidden', width: `${String(left[0]).length}ch`}}>{(now === undefined ? left : [now]).map((v, i) => <span key={i} style={{position: 'absolute', right: 0, top: 6, transform: `translateY(${now === undefined ? 58 * (i - k) : 0}px)`}}>{v}</span>)}</div><span> conflict<span style={{opacity: now === 1 || (left[0] === 1 && k < 0.5) ? 0 : 1}}>s</span></span>
     </div>
   );
