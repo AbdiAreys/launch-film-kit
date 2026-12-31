@@ -27,14 +27,14 @@ Go down the steps in order. Open another page only where one names it.
 
 `npm run new -- <film> --name "Product"` makes the folder, `brief.md` and a small moving starter. No `films/` here? Clone `https://github.com/AbdiAreys/launch-film-kit` beside the product, run `npm install`, and work there.
 
-Read what the product says about itself. Look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions only they can answer. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you assume. Go on.
+Read what the product says about itself, and look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you assume. Go on.
 
 ## 1. What only they have
 
 Write ten facts into `brief.md` that are true of this product or of its people, and of no rival: who uses it, at what hour, with what on the table, what it is named after, what its mark looks like turned round, what people did before it. Then:
 
 - **The shape.** The product's control, its mark, or what it works on has one simple outline: a disc, a wedge, a notch, a tab, a curve. It keeps its place while everything round it changes, and grows only when the film goes into it.
-- **The family of pictures.** Where in *their* world is that shape already? Look at three kinds before you take one: `npm run photos -- search`, `art`, or `kinds` and `kind`, then `sheet`. Two words find more than five. Sea charts, stage lights, a city at night, seed packets, race tracks from above, tickets, tailors' patterns, records, shop signs. [Old paintings only as flashes](../../../docs/pictures/flashes.md), unless the product is about them.
+- **The family of pictures,** for the [few worlds](#a-picture-is-not-wallpaper) that have one. Where in *their* world is that shape already? Look at three kinds: `npm run photos -- search` or `art`, then `sheet`. Two words find more than five. [Old paintings only as flashes](../../../docs/pictures/flashes.md), unless the product is about them.
 - **`Only for them:`** one line that says what in this film would be false with a rival's name on it. No such line, no film: look again, [in ten places](../pitch-launch-film/SKILL.md#something-that-was-true-before-the-product).
 
 Your first idea is everybody's. Write it down, and leave it.
@@ -58,6 +58,12 @@ Fill in "The worlds" in `brief.md` before you draw. One row for each: the second
 - **One, alone, on black,** lit from one side. Once in a film.
 
 A thing on a plain ground with a word behind it is one world. It is never the film.
+
+### A picture is not wallpaper
+
+"it shouldnt feel the need to have a picture in every background". A photograph is there only when the film uses something in it. Other worlds stand on the product's own page, a strong colour, black, or inside something large you drew. Moons is full of pictures because its product makes pictures.
+
+**Before the product's screen comes up over a picture, the picture [goes out of focus](../../../docs/parts.md#depth-and-the-way-into-the-next-world),** and stays so until the screen has gone.
 
 ## 3. Depth
 
@@ -107,8 +113,8 @@ Skill [score-launch-film](../score-launch-film/SKILL.md). [Dark techno](../../..
 
 A first whole cut is a draft. For each round:
 
-1. `npm run motion -- <film> --changes` lays out **every frame of every change**, large. Look at all, or give the sheets and steps 2 to 6 to a new agent, which sees more than the one who drew it.
-2. Look for: half a word, an empty card, a thing that jumps, something before its cause, a hand on a word, a world with one layer, a way of changing for the third time.
+1. `npm run motion -- <film> --changes` lays out **every frame of every change**, large. Look at all, or give the sheets and steps 2 to 6 to a new agent.
+2. Look for: half a word, an empty card, a thing that jumps, something before its cause, a hand on a word, a sharp picture behind a screen, a world with one layer, a way of changing for the third time.
 3. Write **at most four faults** in `brief.md` under the cut: the frames, what is wrong, what will be there instead. Mend only those. Keep every cut.
 4. `npm run bar -- <film>` says whether it is nervous, dead, plain or empty. `npm run check -- <film>` finds what is broken.
 

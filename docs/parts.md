@@ -71,6 +71,7 @@ const come = go(f, E.harbour + 4, 0.3), leave = go(f, E.map + 4, 0.3);          
 ```
 
 - **Three layers or more, and they overlap.** A word that is behind the thing and before the ground is in the picture. A word beside the thing is a caption.
+- **A picture behind the product's screen is out of focus.** Two sharp things are read as one mess. `<OutOfFocus p={go(f, E.ask - 8, 0.35) - go(f, E.gone, 0.35)} />` stands between them, and is soft before the screen is there. It works on whatever was drawn before it: a photograph, a wall, a whole world. [Most worlds need no picture](../.agents/skills/make-launch-film/SKILL.md#a-picture-is-not-wallpaper).
 - **One light.** Every shadow comes from `cast(lift)`. The higher a thing is, the wider and paler its shadow.
 - **Past us, and never back.** `come` ends at 1 before anybody reads, and then nothing drifts.
 - **An opening is one way of many.** Twice in a film is the most. In the starter the others are blades that fly apart, a frame that turns out to be one card of many, letters that grow out of the button, and wheels that close in from outside.

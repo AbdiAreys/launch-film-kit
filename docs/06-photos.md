@@ -1,6 +1,6 @@
-# Photos: the material every film is made of
+# Photos: where they come from, and how they are used
 
-Anything real on screen is a real photograph, found online and credited: a sky, a circuit board, a desk at 2 am, a row of servers, a street at night. Nothing is simulated in code, and nothing is generated. Unsplash and local background removal cost nothing.
+A film needs few of them, and [none as wallpaper](../.agents/skills/make-launch-film/SKILL.md#a-picture-is-not-wallpaper). Anything real on screen is a real photograph, found online and credited: a sky, a circuit board, a desk at 2 am, a row of servers, a street at night. Nothing is simulated in code, and nothing is generated. Unsplash and local background removal cost nothing.
 Engravings, charts and old prints are found with `photos -- art`: [plates](pictures/plates.md).
 
 Hourfold is the proof. It is a scheduling app, which has nothing to look at, and the film is the sky at each of the 24 hours, cut from 22 photographs, graded until they made one day. That gathering took longer than any shot, and it is why the film works.
