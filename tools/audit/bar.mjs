@@ -185,6 +185,12 @@ export const KINETIC = {
   colour: {min: 0.1, fix: 'Nearly grey. Give one ground of the film to the colour that acts (docs/pictures/kinetic.md).'},
   light_range: {min: 0.3},
 };
+/** "**Look:** world", what a new film says: many layered places round one shape (make-launch-film). films/moons is the balance to aim for, and this is the column it is held to as well. */
+export const WORLD = {
+  ground_changes_30s: {min: 5, fix: 'It stays in one place. Bring the next world: another picture, built another way (make-launch-film, step 2).'},
+  colour: {min: 0.1, fix: 'Nearly grey. Hold one colour back and give it a whole world (docs/scope.md).'},
+  light_range: {min: 0.3, fix: 'Every world is as bright as the last one. Put a dark place next to a light one.'},
+};
 /** What changes when brief.md says "**Look:** plates" (docs/pictures/plates.md), from films/moons with the same room to spare as above. */
 export const PLATES = {
   ground_changes_30s: {min: 5, fix: 'Another plate, or the same one taken apart, each time the product does something (docs/pictures/plates.md).'},
@@ -198,7 +204,7 @@ export const TECH = {
   colour: {min: null, max: 0.25, fix: 'Too much colour for a tech film. Near-black or near-white grounds, and one signal colour that is on only when it means something (docs/pictures/tech.md).'},
   light_range: {min: 0.25},
 };
-/** "**Look:** product", where a new film starts: the product's own screens on a quiet ground (make-launch-film). It is held to how such films breathe, and to nothing else. Measured on five that
+/** "**Look:** product": the product's own screens on a quiet ground (docs/screen-film.md). It is held to how such films breathe, and to nothing else. Measured on five that
  * well-known software companies paid for: nearly nothing changes in 47% to 69% of their frames, and they rest three to five times in ten seconds. Four cuts in which everything moved all the
  * time had 2% and no rest at all, and their owner said "so overtuned". Films/press, which is the other kind, has 4%. Two studied films in which everything flows still have 25%, so that is the least.
  * How it gets from one picture to the next is measured on 71 studied films: the middle one cuts hard 1.4 times in ten seconds, and 56 of them 3.5 times at most. Two cuts with 4.5 and 7.5 were "too stiff" for their owner, and one with 3.0 was not. */
@@ -228,7 +234,7 @@ export const ACT = [
 /** Press, the first film made with the kit, rests once in ten seconds. */
 const COLOUR = {rests_10s: {min: 1}};
 const look = (changes) => LIVELY.map((row) => ({...row, ...changes[row.key]}));
-export const LOOKS = {product: PRODUCT, act: ACT, kinetic: look(KINETIC), plates: look(PLATES), tech: look(TECH), colour: look(COLOUR)};
+export const LOOKS = {world: look(WORLD), product: PRODUCT, act: ACT, kinetic: look(KINETIC), plates: look(PLATES), tech: look(TECH), colour: look(COLOUR)};
 
 /** The rows of a look for one film: {key, label, value, need, verdict: 'ok' | 'short'}. */
 export const lively = (m = {}, look = 'colour') =>

@@ -1,6 +1,6 @@
 # __NAME__
 
-The method is [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md). This page is what you decided on the way, in short lines.
+The method is [a screen film](../../docs/screen-film.md). This page is what you decided on the way, in short lines.
 
 ## What they said
 
@@ -10,7 +10,7 @@ The person's own words, copied and never improved: what the film must say, the f
 
 **Look:** product
 
-The product's own screens on a quiet ground. For the other kind of film, start again with `npm run new -- <film> --picture`.
+The product's own screens on a quiet ground. For a film that goes through many places, start again with `npm run new -- <film>`.
 
 **Music:** dark techno
 

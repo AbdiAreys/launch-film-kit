@@ -49,7 +49,7 @@ export const fingerprint = (root, film) => {
 
 /** Video bitrate in kbit/s that makes a file of `seconds` come out at `targetBytes`, leaving room for audio and the
  * container; never above `capKbps`, because a phone copy has no use for more. */
-export const phoneKbps = (seconds, targetBytes, audioKbps = 128, capKbps = 8000) => {
+export const phoneKbps = (seconds, targetBytes, audioKbps = 256, capKbps = 8000) => {
   const total = (targetBytes * 8) / seconds / 1000;
   return Math.max(300, Math.min(capKbps, Math.floor((total - audioKbps) * 0.96)));
 };

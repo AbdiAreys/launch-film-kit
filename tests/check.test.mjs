@@ -249,7 +249,7 @@ test('finesse: a thing that shakes with no cause written down is an error', () =
 });
 
 test('finesse: the example films and the starter shake nothing without a cause', () => {
-  for (const d of ['films/press', 'films/hourfold', 'templates/film', 'templates/picture']) {
+  for (const d of ['films/press', 'films/hourfold', 'templates/world', 'templates/film', 'templates/picture']) {
     const names = fs.readdirSync(new URL(`../${d}/`, import.meta.url), {recursive: true}).map(String).filter((n) => /\.tsx?$/.test(n));
     assert.ok(names.length > 3, d);
     assert.deepEqual(shakeFindings(Object.fromEntries(names.map((n) => [n, fs.readFileSync(new URL(`../${d}/${n.replaceAll('\\', '/')}`, import.meta.url), 'utf8')]))), [], d);
@@ -342,7 +342,7 @@ test('a look that is a material stops the film, and art or flat motion does not'
   assert.deepEqual(levels(themeFindings('**Look:** plates.\nThe ground is dark wood grain')), ['error']);
   assert.deepEqual(themeFindings('**Look:** plates. Engravings of engines, and one thread that stays\n\nThe can stands on a gingham cloth for two seconds.'), []);
   assert.deepEqual(themeFindings(''), []);
-  for (const file of ['templates/film', 'templates/picture', 'films/press', 'films/moons', 'films/hourfold', 'films/dot']) assert.deepEqual(themeFindings(fs.readFileSync(path.join(ROOT, file, 'brief.md'), 'utf8')), [], file);
+  for (const file of ['templates/world', 'templates/film', 'templates/picture', 'films/press', 'films/moons', 'films/hourfold', 'films/dot']) assert.deepEqual(themeFindings(fs.readFileSync(path.join(ROOT, file, 'brief.md'), 'utf8')), [], file);
 });
 
 test('colours: a theme is held against its own pictures, the brand, and the films that came with the kit', () => {

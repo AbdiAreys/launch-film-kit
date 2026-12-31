@@ -10,6 +10,10 @@ open source. The address.
 
 **Look:** colour
 
+**The shape:** the play button, a wedge with three soft corners
+
+**Only for them:** every shot is there as a drawing before it is real, which is what the kit does, and the film ends inside its own making
+
 **Code on screen:** last card
 
 ## What it does, and who asks
@@ -37,6 +41,37 @@ open source. The address.
 
 A slice of melon, a can of soda, three other flavours, a font that is stretched, made loud and made to dance, a mountain and the way up it, a climbing app, a guitar being played, and the table this film was made on.
 None of these products exist. No real brand is shown.
+
+## The worlds
+
+| Seconds | The world | Built as | In front / with the shape / behind | What the product does there |
+| --- | --- | --- | --- | --- |
+| 0 to 4.6 | A wedge of melon on a table | One thing, larger than the frame, on a ground that is painted with the words | The hand of light / the wedge and its shadow / the words on the ground, a wall of another colour | Somebody made a soda, and asks |
+| 4.6 to 9.6 | Four cans, one after the other, and into the last | The word is the place, letters as high as the can stand behind it | Drops, and the tab of the can / the can / the letters, a wall of light | Draws every shot, then makes it real |
+| 9.6 to 12.8 | A font, one letter after the other | Letters that push each other, until they fill the frame | The newest letter / the row it pushes along / the black inside the can, and the colours each one brings | The person asks for a change, and gets it |
+| 12.8 to 14.7 | DANCE | A wall of letters, four rows past both edges, one A grows out of it | The A / the rows, each with a beat of its own / a ground for every letter | They ask again, and the picture obeys at once |
+| 14.7 to 17.5 | A mountain | Edge to edge, a real photograph | Trees / the peak, which was the letter A / the name behind it, and sky | Makes a film for an app |
+| 17.5 to 21.5 | The climbing app | The screen as a thing, built round the picture | The block of colour that goes from row to row / the route / the app and the mountain in its window | The app is used |
+| 21.5 to 22.4 | One string, and almost nothing else | One, alone, on black | The string | It waits |
+| 22.4 to 27.2 | A guitar | Inside it, so near that the wood is the ground | The pick / the strings / letters, one of them the hole of the guitar | Writes the music |
+| 27.2 to 29.6 | Eight materials | A race, one ground on every beat | The pick, near the lens / the mark / a ground of its own for each | Whatever you made |
+| 29.6 to 33.4 | The table this film was made on | The film's own shots, small, all playing | The line that runs under them / the shots / the notes it leaves | You ask, it draws, it films, it scores |
+| 33.4 to 38.4 | The mark, in chrome | A mirror, with the whole room in it | The name / the mark / the room it mirrors | The name, and the line that gets it |
+
+## How one picture becomes the next
+
+| At | What is there | What of it stays | What it becomes | The way |
+| --- | --- | --- | --- | --- |
+| `fan` | Six wedges | Their outline | A whole melon | It is put together |
+| `pop` | The melon, turned | Its round edge | The lid of a can | Same outline, new material |
+| `hits` | A can, drawn | The drawing | The real can | A front makes it real, another one each time |
+| `dive` | The open can | The black inside it | The ground of a line of type | A small thing is the door |
+| `peak` | A wall of letters | One A | A mountain | A part gets a new job, the letter is the ridge |
+| `app` | The mountain | The route, and its number | The app | The picture is a window, and the app is built round it |
+| `twang` | The app | The route | A string | A part gets a new job, the line is played |
+| `split` | One string | The string | A guitar | It opens |
+| `open` | The mark | The mark, pressed | The table of the kit | A small thing is the door |
+| `close` | The table | The play button | The mark, in chrome | Same outline, new material |
 
 ## The chain
 

@@ -6,7 +6,7 @@ from that. Then you ask again.
 
 Read [the standard](standard.md) before the first round. Two things have to be great, not everything. So a round is not only a list of faults: it also says what to protect and what to make far bigger.
 
-**A screen film or an act film** has shown its twelve stills and been through its [three rounds](../.agents/skills/make-launch-film/SKILL.md#8-three-rounds) before it comes here, and begins with step 1 below. **For a film made of pictures** the first round is a small one, `--early`, and it grades [the proof](pictures/taste.md#5-eight-seconds-from-that-frame). Until two reviewers find something great in it, and neither its look, its motion nor its flow is `not yet`, no longer film is rendered. Before it starts it asks what you [looked at](pictures/README.md#nothing-comes-from-your-head): a film that nobody looked anything up for is not graded.
+**A world film, a screen film or an act film** has shown its twelve stills and been through its [three rounds](../.agents/skills/make-launch-film/SKILL.md#8-three-rounds) before it comes here, and begins with step 1 below. **For a film made of pictures** the first round is a small one, `--early`, and it grades [the proof](pictures/taste.md#5-eight-seconds-from-that-frame). Until two reviewers find something great in it, and neither its look, its motion nor its flow is `not yet`, no longer film is rendered. Before it starts it asks what you [looked at](pictures/README.md#nothing-comes-from-your-head): a film that nobody looked anything up for is not graded.
 
 ## What you need before starting
 

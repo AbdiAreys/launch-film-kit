@@ -1,6 +1,6 @@
 # Flashes: an old picture for half a second
 
-> For [films made of pictures](README.md). A film about a product follows [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+> For [films made of pictures](README.md). [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md) is the method of a new film, and wins where the two disagree.
 
 A film made with this kit is about a product. An old painting may still be in it, the way one good quotation may be in a speech: on one word, for about half a second, and then the film goes on as if nothing had happened.
 
@@ -66,6 +66,6 @@ flashes: [{from: shots.ask.from + press, to: shots.ask.to, word: 'sunrise', phot
 <Typed text="Live by sunrise" ... />   {/* after it, so it stays on top */}
 ```
 
-`npm run new` makes a film with one in it. `npm run check` reads `flashes` and stops a film in which one is too long, too close to the next or on a word that is not on screen, in which `brief.md` does not say what else the word means, or in which an old picture is anywhere else.
+`npm run new -- <film> --picture` makes a film with one in it. `npm run check` reads `flashes` and stops a film in which one is too long, too close to the next or on a word that is not on screen, in which `brief.md` does not say what else the word means, or in which an old picture is anywhere else.
 
 *Look at:* the frame before it, the middle of it and the frame after it, side by side. The word is in one place in all three, and so is the thing.

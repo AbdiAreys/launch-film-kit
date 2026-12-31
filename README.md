@@ -4,33 +4,40 @@
 
 <p align="center">
   <b>Launch films for software, made by your coding agent.</b><br>
-  <a href="docs/media/chameleon-720p.mp4">Chameleon</a> ·
   <a href="docs/media/moons-720p.mp4">Moons</a> ·
   <a href="docs/media/press-720p.mp4">Press</a> ·
   <a href="docs/media/slowlane-720p.mp4">Slowlane</a> ·
-  <a href="docs/media/bygone-720p.mp4">Bygone</a>
+  <a href="docs/media/bygone-720p.mp4">Bygone</a> ·
+  <a href="docs/media/chameleon-720p.mp4">Chameleon</a>
 </p>
 
-Say what your software does. Your agent comes back with a film of it: your interface rebuilt so that it can move, real photographs that act, letters chosen for it. It renders on your own computer, and you keep the film **and everything it is made of, to change**.
+Say what your software does. Your agent comes back with a film that could belong to nobody else: many places, several layers deep, that turn into each other, with your interface rebuilt so that it can move in them. It renders on your own computer, and you keep the film **and everything it is made of, to change**.
 
 <p align="center">
-  <a href="#three-films-to-choose-from">Three films to choose from</a> ·
+  <a href="#what-it-makes">What it makes</a> ·
   <a href="#install">Install</a> ·
   <a href="#ask-for-one">Ask for one</a> ·
   <a href="#why-it-does-not-look-generated">Why it does not look generated</a> ·
   <a href="AGENTS.md">The map</a>
 </p>
 
-## Three films to choose from
+## What it makes
 
-| Act film | Picture film | Screen film |
-| --- | --- | --- |
-| One real thing does with its own body what your product does. No screen explains it faster | One shape of your product turns up in one real picture after another, and each becomes the next | Your product at work, large enough to read, in the world of the people who use it |
-| For a product that is one verb. 10 to 20 seconds | When what people get is worth looking at. 10 to 35 seconds | For a place where work happens. 20 to 30 seconds |
-| [![Twelve frames of Chameleon: its tongue takes a word, its skin turns from green to blue to yellow, a video call with three of them, a branch that becomes the name Tongues](docs/media/chameleon.jpg)](docs/media/chameleon-720p.mp4) | [![Twelve frames of Moons: a red sun in an old painting, a pointer boxing a red moon as my app, Need a launch film on a strip with a play button, a white camellia with a red heart, a paper wheel of 1540 with the clock of the film in the middle, couples dancing on a disc of 1893, a song written as a circle, a song written as a heart, a second moon in pink, and the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4) | [![Twelve frames of Slowlane: a house as large as the frame with the words 4,000,000 people use your app, phones in the lanes of a road, one apricot lane, the product's window, and the name](docs/media/slowlane.jpg)](docs/media/slowlane-720p.mp4) |
-| **[Chameleon](films/chameleon/README.md)** is for Tongues, which translates a call while people talk | **[Moons](films/moons/README.md)** is about this kit. One round shape that never leaves its place, in pictures between 110 and 750 years old | **[Slowlane](films/slowlane/README.md)** gives a new version to one percent of the people first. Its film is a road |
-| | [![Press, a film about this kit: a wedge of melon becomes a can of soda, a font shouts its own words, a letter grows into a mountain, a guitar pick is the play button](docs/media/press.webp)](docs/media/press-720p.mp4) | [![Twelve frames of Bygone: a line of old code on black, the pages and people it came from, and the reason in orange](docs/media/bygone.jpg)](docs/media/bygone-720p.mp4) |
-| | **[Press](films/press/README.md)** is about this kit too. A soda, a font, a letter and a song, each growing out of the one before | **[Bygone](films/bygone/README.md)** knows why a line of code is the way it is. Its lines open into what they were written for |
+One shape of your product goes through six whole places or more. Each is built another way and several layers deep, each becomes the next, and at the end they are all one picture, with your name in it.
+
+| | |
+| --- | --- |
+| [![Twelve frames of Moons: a red sun in an old painting, a pointer boxing a red moon as my app, Need a launch film on a strip with a play button, a white camellia with a red heart, a paper wheel of 1540 with the clock of the film in the middle, couples dancing on a disc of 1893, a song written as a circle, a song written as a heart, a second moon in pink, and the pictures round the name](docs/media/moons.jpg)](docs/media/moons-720p.mp4) | [![Press, a film about this kit: a wedge of melon becomes a can of soda, a font shouts its own words, a letter grows into a mountain, a guitar pick is the play button](docs/media/press.webp)](docs/media/press-720p.mp4) |
+| **[Moons](films/moons/README.md)** is about this kit. One round shape that never leaves its place, in pictures between 110 and 750 years old | **[Press](films/press/README.md)** is about this kit too. A soda, a font, a letter and a song, each growing out of the one before |
+
+Your film uses [what these and 69 launch films we took apart have in common](docs/scope.md), and looks like none of them: its shape, its pictures and its colours come from your product and the people who use it.
+
+Two other kinds are there when you ask for them:
+
+| Your product on its own screen | One real thing that acts it out |
+| --- | --- |
+| [![Twelve frames of Slowlane: a house as large as the frame with the words 4,000,000 people use your app, phones in the lanes of a road, one apricot lane, the product's window, and the name](docs/media/slowlane.jpg)](docs/media/slowlane-720p.mp4) | [![Twelve frames of Chameleon: its tongue takes a word, its skin turns from green to blue to yellow, a video call with three of them, a branch that becomes the name Tongues](docs/media/chameleon.jpg)](docs/media/chameleon-720p.mp4) |
+| [How](docs/screen-film.md). **[Slowlane](films/slowlane/README.md)** gives a new version to one percent of the people first, and [Bygone](films/bygone/README.md) knows why a line of code is the way it is | [How](docs/act-film.md). **[Chameleon](films/chameleon/README.md)** is for Tongues, which translates a call while people talk |
 
 Click a picture to watch the film. Each has a page that follows it frame by frame and says why it works, and each plays on your machine as soon as you have cloned the kit: `npm run studio`. Tongues, Slowlane and Bygone do not exist.
 
@@ -89,7 +96,8 @@ An agent left alone makes the same film every time: a card in the middle, a heav
 
 | What it is firm about | How |
 | --- | --- |
-| **The idea comes first, in words.** Something that was true before your product existed and already says what it does. No other product could use it | [Ten true sentences](.agents/skills/pitch-launch-film/SKILL.md#something-that-was-true-before-the-product), then the kind of film |
+| **The idea comes first, in words.** Something that was true before your product existed and already says what it does. No other product could use it | [One thing that was already true in ten places](.agents/skills/pitch-launch-film/SKILL.md#something-that-was-true-before-the-product) |
+| **Six worlds, and depth.** Every place is built another way, with something in front, something behind, and one light | The brief plans them, `npm run check` counts them, and two new agents are asked whether the design would survive with another thing in it. If it would, it is a template |
 | **Burst, then rest.** Much moves, for one reason, and then nothing new comes until you have seen it | [The balance of Moons](docs/pictures/level.md#burst-then-rest), and `npm run bar` counts the rests |
 | **You see it before it moves.** | Twelve still frames, then rough cuts. Your words beat every number |
 | **Everything becomes the next thing.** Nothing is swapped, nothing slides in from nowhere | A table of what becomes what, and `npm run motion -- <film> --changes`, which lays out every change large enough to look at |
@@ -105,7 +113,7 @@ There is no AI video here, nobody talking to camera, and no faces.
 ## Work on it yourself
 
 ```sh
-npm run new -- acme --name "Acme"        # a screen film: the folder, the brief and a start. Or --act, or --picture
+npm run new -- acme --name "Acme"        # the folder, the brief and a start. Or --screen, or --act
 npm run capture -- look https://acme.com --film acme
 npm run photos -- shoot hero "Studio photograph, a brass padlock..."
 npm run studio                           # scrub it while the agent edits

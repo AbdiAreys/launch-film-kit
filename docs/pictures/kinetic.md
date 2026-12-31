@@ -1,6 +1,6 @@
-# Kinetic: the look a new film starts from
+# Kinetic: the control made many
 
-> For [films made of pictures](README.md). A film about a product follows [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+> For [films made of pictures](README.md). [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md) is the method of a new film, and wins where the two disagree.
 
 `**Look:** kinetic` in `brief.md`, and `npm run new -- <film> --picture` writes it there. The product is on screen from the first frame to the last, and what it touches moves.
 

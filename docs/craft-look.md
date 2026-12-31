@@ -1,6 +1,6 @@
 # Craft: ground, colour, light and photographs
 
-> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [screen film](../.agents/skills/make-launch-film/SKILL.md), [act film](act-film.md),
+> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [world film](../.agents/skills/make-launch-film/SKILL.md), [screen film](screen-film.md), [act film](act-film.md),
 > [film made of pictures](pictures/README.md).
 
 Ground, colour, light and photographs, from 39 launch films ([how we studied them](craft.md)), and nine ways to put a photograph in motion. Rendered objects have [their own page](craft-3d.md),

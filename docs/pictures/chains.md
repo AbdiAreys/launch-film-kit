@@ -1,6 +1,6 @@
 # Chains: the idea and the joins
 
-> For [films made of pictures](README.md). A film about a product follows [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+> For [films made of pictures](README.md). [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md) is the method of a new film, and wins where the two disagree.
 
 A launch film is remembered as one thing turning into another. A list of features with a cut between each is forgotten,
 however well each picture is made. So the idea is written as a chain, and the joins are the idea.

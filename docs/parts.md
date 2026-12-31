@@ -4,11 +4,12 @@ The moves in [the examples](../AGENTS.md#files) that kept working, as shared cod
 thing to act. Pick the ones your chain asks for: two or three in a film, never the same one twice, and always with your own
 colours, letters and pictures. A film that uses them the way the example does is a copy.
 
-**Every film uses the first one.** The next four are what [screen films](../.agents/skills/make-launch-film/SKILL.md) and [act films](act-film.md) are built from. The rest came out of [films made of pictures](pictures/README.md), and is there for whoever needs it.
+**Every film uses the first one.** The next four are what [screen films](screen-film.md) and [act films](act-film.md) are built from. The rest came out of [films made of pictures](pictures/README.md), and is there for whoever needs it.
 
 | Part | Use it when | File |
 | --- | --- | --- |
 | [How a thing gets to its next place](#how-a-thing-gets-to-its-next-place) | always | `flow.ts` |
+| [Depth, and the way into the next world](#depth-and-the-way-into-the-next-world) | a picture has layers, and is seen through the shape | `world.tsx` |
 | [The product's screen](#the-products-screen) | words, a hand, a number, a graph or a crowd is on it | `product.tsx` |
 | [Hands that are somebody](#hands-that-are-somebody) | a cursor does more than press once | `hands.tsx` |
 | [A photograph that acts](#a-photograph-that-acts) | a real thing has to open, look, swallow, breathe or turn its colour | `puppet.tsx` |
@@ -51,6 +52,28 @@ Two of three films were called "too jagged", and the third was not. Measured sid
 - **Quickness 0.34 for something large, 0.38 for the rest, and never above 0.42 over a long way.** At its fastest a thing goes 0.27 times that number of its way in one frame.
 - **Place what moves with `abs` from `flow.ts`, never with `left` and `top`.** Those are rounded to whole pixels, so a slow thing goes, waits, and goes again. `src/Root.tsx` turns every film by a twenty-fifth of a degree for the same reason: words that stand exactly level snap from line to line.
 - **Send 60 frames a second:** `npm run demo -- <film> --60`. The steps are half as large. The one with 30 is for you and for the tools.
+
+## Depth, and the way into the next world
+
+A world is a whole picture round the one shape that keeps its place: a ground, what is with the shape, what is in front of it. `Layer` puts everything of one depth on one sheet, and near sheets pass faster than far ones. `Through` shows the next world in an opening that is the shape itself at first and the whole frame at the end. The starter film (`npm run new -- <film>`) uses both.
+
+```tsx
+import {cast} from '../../src/engine/depth';
+import {Layer, Through} from '../../src/engine/world';
+
+const come = go(f, E.harbour + 4, 0.3), leave = go(f, E.map + 4, 0.3);          // 0 to 1, each of them once
+<Through p={go(f, E.harbour + 5, 0.3)} shape={mark(100)} turn={45}>            {/* points round (0, 0), or the radius of a circle */}
+  <Layer z={0}><Photo name="harbour" w={W} h={H} /></Layer>                     {/* the ground stands still, and runs to all four edges */}
+  <Layer z={0.8} come={come} leave={leave} lift={34}><Word /></Layer>          {/* `lift` pixels above it: the shadow has the outline of the word */}
+  <Layer z={2.4} come={come} leave={leave} soft={5}><Rope /></Layer>           {/* right before the lens: larger, softer, first to go */}
+</Through>
+<Button />                                                                     {/* the shape, last and outside of everything */}
+```
+
+- **Three layers or more, and they overlap.** A word that is behind the thing and before the ground is in the picture. A word beside the thing is a caption.
+- **One light.** Every shadow comes from `cast(lift)`. The higher a thing is, the wider and paler its shadow.
+- **Past us, and never back.** `come` ends at 1 before anybody reads, and then nothing drifts.
+- **An opening is one way of many.** Twice in a film is the most. In the starter the others are blades that fly apart, a frame that turns out to be one card of many, letters that grow out of the button, and wheels that close in from outside.
 
 ## The product's screen
 
@@ -260,7 +283,7 @@ Slow is a second or more for each wave. Faster than that is a tremble, and a tre
 than about 3% of the frame in one frame. Without it fast flat motion stutters, and beside a rendered shot it looks like a slide.
 
 Never round words or a product's screen. A line of text that is averaged over a move is a grey smear, and somebody will pause on it
-([pause anywhere](../.agents/skills/make-launch-film/SKILL.md#what-holds-and-what-is-yours)). There the move itself gets softer: `go` and `flow` at 0.34 to 0.42 for
+([pause anywhere](screen-film.md#what-holds-and-what-is-yours)). There the move itself gets softer: `go` and `flow` at 0.34 to 0.42 for
 anything as large as the frame, and it stays sharp all the way. Slowlane had eight blurred joins, and it is calmer without them.
 
 ## What none of them replace

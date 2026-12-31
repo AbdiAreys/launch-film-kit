@@ -6,7 +6,7 @@ import path from 'node:path';
 import {ROOT, capture, cli, die, loadTiming, pickFilm, readJson, rel, renderFor} from './lib.mjs';
 import {EXAMPLE, addFindings, applyRecheck, claimFixed, emptyLedger, heldUp, refuse, stateLine, toRecheck, verdict} from '../qa/ledger.mjs';
 import {SHIPPED, proof, sourceOf} from '../qa/gate.mjs';
-import {chainFindings, explainFindings, foundFindings, inkFindings, lookOf, movesFindings, staged, stageFindings} from './check-rules.mjs';
+import {WORLDS, chainFindings, explainFindings, foundFindings, inkFindings, lookOf, movesFindings, staged, stageFindings} from './check-rules.mjs';
 import {hearing} from './listen.mjs';
 import {lookedFindings, lookedFor} from './looked.mjs';
 import {inksOf} from './scan.mjs';
@@ -75,6 +75,11 @@ const sha = createHash('sha256').update(fs.readFileSync(video)).digest('hex').sl
 const clock = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
 const list = (xs) => xs.join(', ') || 'nothing';
+const briefText = fs.existsSync(path.join(ROOT, 'films', film, 'brief.md')) ? fs.readFileSync(path.join(ROOT, 'films', film, 'brief.md'), 'utf8') : '';
+/** A world film, a screen film or an act film is held beside the kit's own film of that kind, and by its own few rules (make-launch-film). */
+const product = staged(briefText);
+const beside = {world: ['moons', 'press'], act: ['chameleon', 'rooster']}[lookOf(briefText)] ?? ['slowlane', 'bygone'];
+
 const show = (measured) => {
   const v = verdict(ledger, {sha, measured});
   const last = ledger.rounds.at(-1);
@@ -96,7 +101,7 @@ const show = (measured) => {
   }
   if (last?.design) {
     const d = last.design;
-    console.log(`\n  The design, from twelve still frames beside ${product ? 'Slowlane' : film === 'moons' ? 'Press' : 'Moons'}: ${d.ok ? 'somebody chose this.' : `AVERAGE. ${d.reasons.join(', and ')}.`}${d.marked.length ? ` Frames with a mark of the average: ${d.marked.join(', ')} of 12.` : ''}`);
+    console.log(`\n  The design, from twelve still frames beside ${product ? beside.find((id) => id !== film).replace(/^./, (c) => c.toUpperCase()) : film === 'moons' ? 'Press' : 'Moons'}: ${d.ok ? 'somebody chose this.' : `AVERAGE. ${d.reasons.join(', and ')}.`}${d.marked.length ? ` Frames with a mark of the average: ${d.marked.join(', ')} of 12.` : ''}`);
     for (const l of d.lacks) console.log(`    What it lacks: ${l}`);
   }
   if (last?.grades) {
@@ -121,10 +126,6 @@ if (o.status) process.exit(show(ledger.rounds.at(-1)?.sha === sha ? ledger.round
 
 // ---- the round
 
-const briefText = fs.existsSync(path.join(ROOT, 'films', film, 'brief.md')) ? fs.readFileSync(path.join(ROOT, 'films', film, 'brief.md'), 'utf8') : '';
-/** A screen film or an act film is held beside the kit's own film of that kind, and by its own few rules (make-launch-film). */
-const product = staged(briefText);
-const beside = lookOf(briefText) === 'act' ? ['chameleon', 'rooster'] : ['slowlane', 'bygone'];
 
 // a proof of what? A brief that is written after the film explains nothing: two cold films were made first and argued for later
 if (o.early) {
@@ -315,7 +316,7 @@ for (const name of ['design-1', 'design-2']) {
   const named = (s) => s.replace(new RegExp(`\\b${me}(?= (?:lacks|has|is|needs|mostly|goes|does)\\b|'s\\b)`, 'g'), 'this film').replace(new RegExp(`\\b${it}(?= (?:lacks|has|is|needs|mostly|goes|does)\\b|'s\\b)`, 'g'), 'the other one');
   seen.push({film: got[me], better: got.better === 'same' ? 'same' : got.better === me ? 'this' : 'other', gap: got.gap, lacks: named(got.lacks)});
 }
-const design = seen.length === 2 ? combineDesign(seen) : null;
+const design = seen.length === 2 ? combineDesign(seen, {worlds: lookOf(briefText) === 'world' ? WORLDS : 0}) : null;
 if (design && !design.ok) {
   for (const [i, v] of views.entries()) v.film.grades.look = {grade: 'not yet', t: v.film.grades.look.t, why: i ? v.film.grades.look.why : `The design is average: ${design.reasons.join(', and ')}. ${v.film.grades.look.why}`.trim(), lift: design.lacks[i] ?? v.film.grades.look.lift};
 }

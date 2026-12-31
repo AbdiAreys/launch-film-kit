@@ -1,6 +1,6 @@
 # Craft: rendered objects, and thirteen Blender set-ups
 
-> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [screen film](../.agents/skills/make-launch-film/SKILL.md), [act film](act-film.md),
+> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [world film](../.agents/skills/make-launch-film/SKILL.md), [screen film](screen-film.md), [act film](act-film.md),
 > [film made of pictures](pictures/README.md).
 
 Only for a film whose owner asked for rendered 3D ([05-blender](05-blender.md) has the rules and the commands). Everything else is made of type, the product, photographs and flat motion: [craft-look](craft-look.md).

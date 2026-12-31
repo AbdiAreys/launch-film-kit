@@ -1,6 +1,6 @@
 # Sayso
 
-The method is [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md). This page is what was decided on the way.
+The method is [a screen film](../../docs/screen-film.md). This page is what was decided on the way.
 
 ## What they said
 

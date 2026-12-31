@@ -28,7 +28,7 @@ one conversation plus a machine check. Do it first.
    saved the first film about three hours, and asking earlier would have saved more. A vertical cut is composed on its own, never cropped from 16:9, and
    roughly doubles the picture work. Length: 30 to 45 s works best, and 10 to 20 s holds one request. The web address the film ends on. Deadline. Where it will be posted.
 6. **Budgets** per paid tool. Say what each step costs before you spend it.
-   **Which film:** [a screen film or an act film](../.agents/skills/make-launch-film/SKILL.md#first-which-film). Say which one you would make and why, and show the two sheets of that kind. Never [a texture](pictures/level.md#art-or-flat-never-a-texture) for a look.
+   **Which film:** [a world film](../.agents/skills/make-launch-film/SKILL.md#first-which-film), unless they ask for their product on its screen or for one thing that acts it out. Show the sheets of Moons and Press. Never [a texture](pictures/level.md#art-or-flat-never-a-texture) for a look.
 7. **Hard rules.** No AI video. No faces, generated or from a photo site. Real brands allowed or not. Words they hate.
 8. **The machine.** Can you use it fully, and when? Are games or other GPU programs running? Is it on mains power?
 9. **3D.** A flat film is a complete film, and the default. Rendered 3D is worth it when it lets a real thing move in a way it otherwise

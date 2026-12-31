@@ -18,7 +18,7 @@ It also counts plain bars and lines: a film with three or more of them in most o
 A film meets the bar with no "far below" and at most two "below", and, unless it is meant to be calm, with every row of the
 second table: how fast it starts, how long you wait for something new, how much colour and how many places.
 Write "**Energy:** calm" in brief.md for a quiet film. For a video file, name its film with --film, or say --energy.
-"**Look:**" in brief.md is product (the skill make-launch-film: how often it rests, and whether it is dead or nervous), kinetic (docs/pictures/kinetic.md), tech (docs/pictures/tech.md), plates (docs/pictures/plates.md) or colour, and each is held to its own numbers. For a video file, --film or --look; without them, colour.
+"**Look:**" in brief.md is world (the skill make-launch-film: the balance of films/moons), product (docs/screen-film.md: how often it rests, and whether it is dead or nervous), kinetic (docs/pictures/kinetic.md), tech (docs/pictures/tech.md), plates (docs/pictures/plates.md) or colour, and each is held to its own numbers. For a video file, --film or --look; without them, colour.
 
 A film id picks its newest render in out/<film>/. A video path measures any file.
 --json prints the scores and rows as JSON instead of tables.

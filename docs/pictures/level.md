@@ -1,8 +1,8 @@
 # The level: what a finished film here does
 
-> For [films made of pictures](README.md). A film about a product follows [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+> For [films made of pictures](README.md). [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md) is the method of a new film, and wins where the two disagree.
 
-`brief.md` names the look: [kinetic](kinetic.md), where a new film starts, or [tech](tech.md). `colour` is kinetic on many strong grounds, the way Press is made, and [plates](plates.md) is a whole film of old pictures, for the few products that are about them. This page holds for all of them. Where it
+`brief.md` names the look: `world` for a new film, [kinetic](kinetic.md) or [tech](tech.md). `colour` is kinetic on many strong grounds, the way Press is made, and [plates](plates.md) is a whole film of old pictures, for the few products that are about them. This page holds for all of them. Where it
 asks for strong colour, a film on black or on two grounds reads: strong light, strong contrast, and the product's own ink when it means something.
 
 Every film made with this kit is held to this page, and graded on [the standard](../standard.md). It says what [the example](../../films/press/README.md) does, second by second and in numbers,

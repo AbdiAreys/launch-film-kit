@@ -51,7 +51,7 @@ test('fingerprint changes with a source file or a 3D frame, not with the mix or 
 
 test('phoneKbps: fits the target, never above the cap', () => {
   const k = phoneKbps(50, 27e6);
-  assert.ok(k <= 8000 && ((k + 128) * 1000 * 50) / 8 < 27e6);
+  assert.ok(k <= 8000 && ((k + 256) * 1000 * 50) / 8 < 27e6);
   assert.equal(phoneKbps(2, 27e6), 8000);
   assert.ok(phoneKbps(600, 27e6) < phoneKbps(50, 27e6));
 });

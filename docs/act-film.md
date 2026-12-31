@@ -4,7 +4,9 @@ One real thing acts out what the product does, with its own body. A chameleon ta
 
 [Chameleon](../films/chameleon/README.md) is the example. [Look at it](media/chameleon.jpg) before you go on. [Rooster](../films/rooster/README.md) was made for the same invented product by another agent from the same half page, and nothing in one could stand in the other. Yours is as far from both. The person they were made for called the first cut of each "fire", liked the idea of both, and wanted them "just without the constant motion". Rooster never rested then. [What gave it its rests](../films/rooster/README.md#from-never-to-five-rests).
 
-Take this kind when what the product does is **one verb that a body could do**: say again, split, carry, undo, guard, wait, sort. A product that is a place where people work wants a [screen film](../.agents/skills/make-launch-film/SKILL.md). An act can also be the first ten seconds of one.
+**Make one only when the person asks for one.** It is the shortest method here, so agent after agent took it, and what came out was a chameleon, a rooster, a starfish and five ducks, each cut out on a flat ground with one large word. Their owner: "i want unique depth, not the same design every single time with different animals". A new film is [a world film](../.agents/skills/make-launch-film/SKILL.md). An act can be one world of it, for five seconds.
+
+Take this kind when what the product does is **one verb that a body could do**: say again, split, carry, undo, guard, wait, sort. A product that is a place where people work wants a [screen film](screen-film.md). An act can also be the first ten seconds of one.
 
 `npm run new -- <film> --act --name "Product"` makes the folder. What you decide goes into its `brief.md`.
 
@@ -54,7 +56,7 @@ The heart of both films, and most of what makes them clear:
 | Share of the film | What happens |
 | --- | --- |
 | First third, five seconds at most | The act, three times, in the first picture. It is under way on frame 0 |
-| Middle | The product does it. The frame turns into its real screen, small, with three of them in it. It is drawn whole ([step 4](../.agents/skills/make-launch-film/SKILL.md#4-the-product-as-if-it-had-to-ship)), and the thing is the largest part of it: no empty panel, no empty half of a page. **One control, a hand, and the act goes through the whole screen.** It is not the first third with a frame round it: the thing is seen from another side here, or there are others beside it. Then the second thing the product does, if there is one, in a picture of its own |
+| Middle | The product does it. The frame turns into its real screen, small, with three of them in it. It is drawn whole ([step 4](screen-film.md#4-the-product-as-if-it-had-to-ship)), and the thing is the largest part of it: no empty panel, no empty half of a page. **One control, a hand, and the act goes through the whole screen.** It is not the first third with a frame round it: the thing is seen from another side here, or there are others beside it. Then the second thing the product does, if there is one, in a picture of its own |
 | Last fifth | The name. The thing says it, carries it, or turns into it, and that is a picture nobody has seen yet |
 
 ## 4. Words that live with it
