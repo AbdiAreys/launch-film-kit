@@ -65,10 +65,10 @@ const Tag: React.FC<{f: number; you: boolean}> = ({f, you}) => {
 
 /** The strip that you typed on does it itself: it goes up, knocks the number on, and is the one that all fourteen fly behind. */
 const lead = (f: number) => {
-  const up = (t: number) => flow(t, [[0, 948], [E.renumber - 6, 562, 0.36], [E.skein, 414, 0.34]]), y = up(f);
+  const up = (t: number) => flow(t, [[0, 948], [E.renumber - 5, 562, 0.36], [E.skein, 414, 0.34]]), y = up(f);
   // it comes from the right, with its point against the number, so that nobody loses sight of the number while it changes
-  const x = flow(f, [[0, 960], [E.renumber - 8, 1590, 0.34], [E.renumber - 1, 1538, 0.5], [E.skein + 6, 1452, 0.3], [E.wing - 1, 3400, 0.24]]);
-  return {x, y: y + 9 * Math.sin(f / 9) * go(f, E.skein + 4, 0.3), k: lerp(1, 0.68, go(f, E.renumber - 8, 0.32)), turn: -0.16 * (up(f - 1) - y)};
+  const x = flow(f, [[0, 960], [E.renumber - 10, 1518, 0.34], [E.renumber - 1, 1496, 0.5], [E.skein + 6, 1446, 0.3], [E.wing - 1, 3400, 0.24]]);
+  return {x, y: y + 9 * Math.sin(f / 9) * go(f, E.skein + 4, 0.3), k: flow(f, [[0, 1], [E.renumber - 10, 0.61, 0.34], [E.skein + 7, 0.68, 0.3]]), turn: -0.16 * (up(f - 1) - y)};
 };
 
 export const Dusk: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {

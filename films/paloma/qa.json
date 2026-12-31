@@ -501,6 +501,265 @@
      }
     ]
    }
+  },
+  {
+   "n": 3,
+   "date": "2026-12-31",
+   "sha": "db499cb1faa15452",
+   "source": "6c67e94dd152ba7f-8284056b15f237a9",
+   "file": "out/paloma/demo.mp4",
+   "early": false,
+   "reviewers": "new agents",
+   "trusted": {
+    "picture": true,
+    "sound": true
+   },
+   "ears": "read",
+   "told": 2,
+   "measured": {
+    "check": true,
+    "audit": true,
+    "bar": true
+   },
+   "against": "the best cut so far (round 2)",
+   "best": true,
+   "design": {
+    "ok": true,
+    "reasons": [],
+    "marked": [
+     2,
+     3,
+     9,
+     10,
+     12
+    ],
+    "lacks": [],
+    "better": [
+     "this",
+     "this"
+    ]
+   },
+   "better": "this",
+   "great": [
+    "native",
+    "surprise"
+   ],
+   "greatForOne": [
+    "idea"
+   ],
+   "notYet": [
+    "look"
+   ],
+   "doubts": [],
+   "otherGreat": [
+    "surprise"
+   ],
+   "keep": [
+    {
+     "t": 34.3,
+     "what": "The conflict markers, orange arrows, white equals signs and blue arrows, lift and become the wings and body of a white dove, and only then comes the name that means dove."
+    },
+    {
+     "t": 34.2,
+     "what": "The seven <<<<<<<, the ======= and the seven >>>>>>> that were collected on the bar lift up and become the feathers and the body of a white dove"
+    }
+   ],
+   "bigger": [
+    {
+     "t": 28.6,
+     "what": "The bow. Your own side gives in, in about half a second, in a figure that is hard to read once it folds, answering a request in some of the smallest letters of the film. It is the only human thing here and could own the whole frame."
+    },
+    {
+     "t": 28.7,
+     "what": "The orange figure that gives way and the blue one that comes to meet it. It is the heart of the film and gets half a second; it could have the whole frame, more time and a real gesture"
+    }
+   ],
+   "sells": [
+    {
+     "what": "A helper for programmers that settles merge conflicts when you tell it in a few words what you want, and hands the last real decision back to you.",
+     "clearAt": 9.3,
+     "leaveAt": null,
+     "lines": 5,
+     "said": [
+      "Merge conflicts, settled."
+     ],
+     "misread": [
+      {
+       "t": 15,
+       "reads": "we both made migration 42, 46 confli",
+       "means": "46 conflicts. The towed banner runs out of the right edge just as the counter drops, and its letters are at their smallest."
+      },
+      {
+       "t": 24,
+       "reads": "do the rest, 6 conflicts, with the upper half cut off by the top of the frame (also at 23.5 s with 28)",
+       "means": "do the rest, 6 conflicts. The large knitted number still says it."
+      },
+      {
+       "t": 27.9,
+       "reads": "jonah's right, as in the one on the right, while Jonah's blue bird stands on the left",
+       "means": "Jonah is right"
+      }
+     ]
+    },
+    {
+     "what": "Paloma: you say in your own words what clashes, and it settles the merge conflicts between your code and a colleague's and leaves you only the one that needs a person.",
+     "clearAt": 10.9,
+     "leaveAt": 20.2,
+     "lines": 10,
+     "said": [
+      "Merge conflicts, settled."
+     ],
+     "misread": [
+      {
+       "t": 5,
+       "reads": "const vat = rates[cart.cou",
+       "means": "rates[cart.country]: the larger code runs out of the frame on the right for more than three seconds"
+      },
+      {
+       "t": 14.2,
+       "reads": "we both made migration 42 47 conflicts",
+       "means": "Migration 42, and beside it a counter with 47 conflicts left: two numbers next to each other, kept apart only by the darker half of the pill"
+      },
+      {
+       "t": 15,
+       "reads": "46 conflict, cut off by the right edge",
+       "means": "46 conflicts: the pill hangs out of the frame at the moment its count falls"
+      },
+      {
+       "t": 23,
+       "reads": "the pill is almost out of the top of the frame, and half out again at 24.1",
+       "means": "28 and then 6 conflicts left; for a moment only the knitted number says it"
+      },
+      {
+       "t": 28.4,
+       "reads": "jonah's right: the one on the right",
+       "means": "Jonah is right. His figure and his 60s stand on the left, so whoever takes it for a side looks at the wrong one for half a second"
+      }
+     ]
+    }
+   ],
+   "grades": {
+    "idea": [
+     {
+      "grade": "good",
+      "t": 34.3,
+      "why": "One sentence: two people changed the same line, and the marks of their quarrel become a dove. Orange against blue runs through every scene, and each scene is another kind of conflict: a line, a number, routes, all the rest, a decision. Joining two colours with a zip, rails and wool is a road others would find too. The end could belong to nobody else."
+     },
+     {
+      "grade": "great",
+      "t": 34.2,
+      "why": "One sentence holds it: two people changed the same line, and the marks of their conflict fold into a dove. Orange is you, blue is Jonah, every scene makes one thing out of the two, and the last one says that peace begins when somebody types jonah's right. No other kind of product could sign this"
+     }
+    ],
+    "product": [
+     {
+      "grade": "good",
+      "t": 9.3,
+      "why": "'keep both' is typed, hooks itself to a zip, closes it, the counter falls from 48 to 47 and the joined line of code lies there at 11.2 s. Then again with a doubled migration number, with routes, and with forty-four at once. At 13.8 s the person only states the problem, 'we both made migration 42', and it works out the answer."
+     },
+     {
+      "grade": "good",
+      "t": 14.9,
+      "why": "Keep both gives a real line with the coupon of one and the vat of the other (10.9). Then somebody only says what went wrong, we both made migration 42, and it finds the answer itself: 0043. Routes and the whole rest follow, and a counter on a dark tail of its own keeps the score. The request is large enough to read and is carried out each time while it stands there"
+     }
+    ],
+    "flow": [
+     {
+      "grade": "good",
+      "t": 13,
+      "why": "The teeth of the zip come loose and fly off as two flocks. At 21.2 s the rails run together and become the yarn of the next scene. The wedges flatten into the conflict bands, and the bands become the two halves of the zip. The one plain cover is the block of arrows that slides over sea and birds at 17.4 s and leaves a station behind it."
+     },
+     {
+      "grade": "good",
+      "t": 13,
+      "why": "Wedges turn over into arrows, arrows into two fields, the zip into a horizon and its teeth into birds, the tracks at 21.0 into threads and the threads into stitches. The giant chevrons at 16.9 run on in the direction of the birds, and the recap at 30.3 is one opening diamond on the beat. The eye is handed over nearly every time"
+     }
+    ],
+    "motion": [
+     {
+      "grade": "good",
+      "t": 23,
+      "why": "Things are pushed, zipped, towed, coupled and knitted, and the cause is on screen. The request is a needle across the frame, and the wool changes exactly along it. While 'keep both' is typed, from 6.3 to 8.2 s, the two bands already close the gap. Most of the frame waits for about ten seconds in all, longest at 11 to 12.5 s and at 26.3 to 28.9 s, and both of those are there to be read."
+     },
+     {
+      "grade": "good",
+      "t": 7.5,
+      "why": "Things move because something pushes them: the arrows are pressed together by the request until the ======= is gone, the slider pulls, the carriage knits row by row, one figure yields and the other comes. The long rests have a reason, a line being typed or wagons being shunted. In 14.5 of 38 seconds less than a tenth of the frame moves, most of it in the hush at 26"
+     }
+    ],
+    "pace": [
+     {
+      "grade": "good",
+      "t": 30.2,
+      "why": "The wedge is moving on frame 1. The rush through the wool drops into a dark, quiet stage at 26 s, and the hush makes the run of diamond windows at 30 to 33 s land. After a breath of black it opens on the dove and the frame goes on filling until the end. The station from 18 to 20.7 s is the slowest part, but the wagons keep taking turns."
+     },
+     {
+      "grade": "good",
+      "t": 30.3,
+      "why": "It moves on the first frame, the first wait is a slow squeeze, then four jobs that get larger, a real hush at 26, six pictures in three seconds from 30.3, black, and the dove as the largest thing in the film with a flock that comes in and stays. The slackest second is 19.6 to 20.7, when the wagons are already coupled"
+     }
+    ],
+    "native": [
+     {
+      "grade": "great",
+      "t": 23,
+      "why": "The product's own request is a thing in every world: the pull of the zip at 9 s, the banner behind the flocks at 15.5 s, the last wagon at 20 s, the needle that knits at 23 s, and the dark bar that carries the markers at 31 s. It is folded from the same paper and lit by the same light as the rest. Take it out and nothing in the picture would move."
+     },
+     {
+      "grade": "great",
+      "t": 22.7,
+      "why": "The request pill always has a job: it hangs on the slider at 8.8, flies with the birds, is coupled on as the last wagon at 20.0, becomes the carriage of the knitting machine with its rail across the whole frame at 22.7 and grows into the bar that collects the marks. Take it away and the scene does not work any more. Even its two halves are cut like the arrows of the film"
+     }
+    ],
+    "look": [
+     {
+      "grade": "not yet",
+      "t": 9.5,
+      "why": "A texture is its theme for 11 seconds (the words: the joined line is a strip of cloth or paper laced on with orange and blue thread, the ground and the big numbers: knitted wool, the ground: a hanging in broad pleats, cloth, dark first and then white, the ground: knitted wool again, behind the bar). The zip closing the giant word is a poster. So are the flocks over the sea at 16 s, the wool at 22.5 s, the stage with its huge wing shadows at 27 s and the dove at 35 s. Each is another place, all in the same folded paper and the same two colours. The weakest frames are the code cut off by the right edge at 5.5 s and the pale station with its tiny labels."
+     },
+     {
+      "grade": "not yet",
+      "t": 26.8,
+      "why": "A texture is its theme for 10 seconds (the ground: knitted wool; the big numbers are knitted into it too, the ground: a pleated screen, folded paper, the ground: broad white pleats, folded paper, the ground: knitted wool again, in the recap). Two hard colours, black that is black, folded edges everywhere, and each part is another place: the zipped word at 11.0, flocks over a folded sea at 15.7, the lilac yard, the wool, the dove. The last conflict has become a picture of its own: two large folded creatures head to head, their giant shadows on the screen behind them, the line of words above"
+     }
+    ],
+    "sound": [
+     {
+      "grade": "not heard",
+      "t": 26,
+      "why": "Not heard. On paper: music from the first frame on one steady beat, growing slowly from about -16 to -13.5 dB until 25 s. It falls to about -23 dB with the low end gone for the quiet stage, returns with the arrows at 29.3 s, leaves a hole at 33.6 to 34.1 s exactly while the picture is black, then plays the ending and rings out. The sound is identical in both films."
+     },
+     {
+      "grade": "not heard",
+      "t": 25.5,
+      "why": "I could not hear it. On the picture of the sound a steady beat runs from the first second and fills up slowly, the low end leaves with the last conflict at 25.5 and returns at 29.3, and there is a hole under the black at 33.6 before the dove. The sound picture and the table of A and B are identical"
+     }
+    ],
+    "feeling": [
+     {
+      "grade": "good",
+      "t": 28.6,
+      "why": "The film opens on 'You changed line 12.' and ends with you typing 'jonah's right'. The music thins out, the two birds stand beak to beak, and yours lowers its wing. Someone admits that the other was right, which is more than a setting."
+     },
+     {
+      "grade": "good",
+      "t": 28.6,
+      "why": "The music goes down, two figures stand head to head, the cursor waits, and then somebody types what people hate to type: jonah's right. The orange one gives way, the blue one comes over, and where they touch it turns white. It is small and short and it is true, and the dove afterwards belongs to it"
+     }
+    ],
+    "surprise": [
+     {
+      "grade": "great",
+      "t": 34.3,
+      "why": "Arrows, equals signs, arrows: the ugliest marks in a programmer's day rise as feathers and make a dove. I had not seen it and did not see it coming, and it is what I would tell somebody. The zip teeth that fly away as birds at 13 s come second."
+     },
+     {
+      "grade": "great",
+      "t": 34.2,
+      "why": "I have never seen conflict marks become the feathers of a bird, and it is prepared before your eyes for four seconds without giving itself away. The teeth of the zip that fly off at 13.0 and the request that knits at 22.7 are the next things I would tell somebody"
+     }
+    ]
+   }
   }
  ],
  "findings": [
@@ -633,10 +892,11 @@
    "severity": "should",
    "what": "The count '0 conflicts' is gone too soon: the 0 is whole for only about three frames, still sits lower than the word beside it, and the bar is already closing over it.",
    "fix": "Let the 0 land on the line and hold for about half a second before the bar closes.",
-   "status": "closed",
-   "note": "gone in round 2",
+   "status": "claimed",
+   "note": "The 0 lands sooner and stands for more than a second, and the kept line is wiped away before the bar comes",
    "seen": [
-    1
+    1,
+    3
    ]
   },
   {
@@ -694,10 +954,11 @@
    "what": "A texture is its theme for 10 seconds (the ground and the word 'both': woven cloth, with stitching and a zip, the ground and the number: knitted wool, the ground and the word, seen again behind the band: woven cloth, the ground, seen again behind the band: knitted wool). Orange, blue and a dark violet, folded like paper and lit from one side: 3.0, 9.0, 14.5, 22.0, 31.0 and 37.5 could each hang on a wall, and each place is built another way from the same angle. The code page at 6.8 and the two arrows with small labels on black at 27.0 are the plain ones, and all of it is drawn, with nothing real in it. / A texture is its theme for 10 seconds (the ground: woven orange and blue cloth with stitched seams; the word both and the label with the merged line are cloth too, the ground and the numbers: knitted wool, the ground: the same cloth again, in the look back, the ground: the same knitting again, in the look back). The two arrows at 3.0, the flocks over a folded sun and sea at 13.7, the lilac yard at 19.4 and the dove at 37.5 would all make a poster, and each is another place built another way. Clean, loud colours with real black behind them. Cloth and wool take about ten seconds, and each time there is a reason: something is being closed, something is being knitted together.",
    "fix": "Choose art or flat motion for the look, and keep a texture for one thing at a time (docs/pictures/level.md) / Choose art or flat motion for the look, and keep a texture for one thing at a time (docs/pictures/level.md)",
    "status": "claimed",
-   "note": "The stage is a screen of folded paper with a foot on the floor, no curtain. The jersey is the only thing that is made of a material",
+   "note": "The finished line stands on a folded strip and no longer on a sewn label, and the screen is pulled flat once nothing is left to settle. Only the jersey is made of something",
    "seen": [
     1,
-    2
+    2,
+    3
    ]
   },
   {
@@ -709,8 +970,8 @@
    "severity": "should",
    "what": "The orange tile /gift comes to rest exactly behind the dark post while the other five tiles stand free, so that from about 19.2 s to the end of the stretch the post hides the middle of its word and little more than 'ft' can be read.",
    "fix": "Shift the resting places of the row a little along the track so that the post stands in a gap between two tiles.",
-   "status": "claimed",
-   "note": "The post stands between two wagons, the strip keeps its width, and it turns outside the numbers",
+   "status": "closed",
+   "note": "gone in round 3",
    "seen": [
     2
    ]
@@ -724,8 +985,8 @@
    "severity": "should",
    "what": "Between frames 891 and 892 the pill grows from about 616 to 652 pixels wide in a single frame, and its half-faded text 'keep jonah's | 0 conflicts' and its icon are gone in the same frame.",
    "fix": "Let the text finish its fade and start the next pill at exactly the width of the old one, then widen it over several frames.",
-   "status": "claimed",
-   "note": "The post stands between two wagons, the strip keeps its width, and it turns outside the numbers",
+   "status": "closed",
+   "note": "gone in round 3",
    "seen": [
     2
    ]
@@ -739,8 +1000,8 @@
    "severity": "should",
    "what": "The pill lies over the big knitted number the whole time it shows 28 and then 15: the 28 is never seen whole, and the foot of the 15 is still under the pill at its lowest point (frame 707) before the number begins to change to 6.",
    "fix": "Let the pill travel about 60 pixels further down, clear of the digits' foot, before it turns back up.",
-   "status": "claimed",
-   "note": "The post stands between two wagons, the strip keeps its width, and it turns outside the numbers",
+   "status": "closed",
+   "note": "gone in round 3",
    "seen": [
     2
    ]
@@ -754,10 +1015,70 @@
    "severity": "should",
    "what": "The place for it is there: the beat stops, the stage is dark, a cursor blinks and nobody helps you. Then you type 'keep jonah's', which is an order to a tool. I admired the light and felt little for you or for Jonah. The dove moves more than the decision does. / The hush, the dark stage and the two birds face to face prepare something, and then the person types 'keep jonah's', which is choosing a setting. Nobody gives in to anybody. The birds hardly react either: they hold their pose while their quarrel is decided.",
    "fix": "Let the quiet moment be about two people and not about a value: somebody gives way, and you can tell that it costs a little and does good. / Let it be about the two people and not about the value: something that costs the one who types it a little, and a sign that the other side has noticed.",
-   "status": "claimed",
-   "note": "Somebody types jonah's, stops, and types right. One bird steps back and lowers its head, the other comes over, and it is white where they touch",
+   "status": "closed",
+   "note": "gone in round 3",
    "seen": [
     2
+   ]
+  },
+  {
+   "id": 18,
+   "round": 3,
+   "t": 8.5,
+   "kind": "broken",
+   "area": "picture",
+   "severity": "should",
+   "what": "For about four frames (253 to 256, 8.43 to 8.53 s) the blue bar's >>>>>>> marks pile up over each other into a dark tangled lump, while the orange <<<<<<< marks above spread out evenly.",
+   "fix": "Spread the blue marks in the same order as the orange ones, so that they do not cross on their way to becoming teeth.",
+   "status": "claimed",
+   "note": "Jonah's marks spread in the same order as yours",
+   "seen": [
+    3
+   ]
+  },
+  {
+   "id": 19,
+   "round": 3,
+   "t": 4.7,
+   "kind": "cut-off",
+   "area": "picture",
+   "severity": "should",
+   "what": "From about 4.6 to 8.3 s the code line 11 above the bars, 'const vat = rates[cart.cou...', runs out of the right edge of the frame in the middle of a word, and from about 7.3 s line 13 is also sliced through by the bottom edge.",
+   "fix": "Shorten line 11 so that it ends inside the frame, and keep line 13 wholly in or wholly out of the picture.",
+   "status": "claimed",
+   "note": "Line 11 is shorter and ends inside the picture, and line 13 stays out of it",
+   "seen": [
+    3
+   ]
+  },
+  {
+   "id": 20,
+   "round": 3,
+   "t": 30.1,
+   "kind": "covered",
+   "area": "picture",
+   "severity": "should",
+   "what": "The purple ribbon and the first chevrons slide over 'timeout = 60s' while the words are still at full strength, so that for about four frames only the upper parts of the letters stick out above the ribbon.",
+   "fix": "Fade or wipe the words away before the ribbon reaches them.",
+   "status": "claimed",
+   "note": "The 0 lands sooner and stands for more than a second, and the kept line is wiped away before the bar comes",
+   "seen": [
+    3
+   ]
+  },
+  {
+   "id": 21,
+   "round": 3,
+   "t": 31.2,
+   "kind": "cut-off",
+   "area": "picture",
+   "severity": "should",
+   "what": "The code on line 11, 'const vat = rates[cart.cou...', runs out of the right edge of the frame in the middle of a word and stays like that until the next diamond covers it at about 31.5 s.",
+   "fix": "Set the line smaller or further left, or shorten it, so that it ends inside the frame.",
+   "status": "claimed",
+   "note": "Line 11 is shorter and ends inside the picture, and line 13 stays out of it",
+   "seen": [
+    3
    ]
   }
  ],

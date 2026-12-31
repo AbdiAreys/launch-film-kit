@@ -69,7 +69,7 @@ True of merge conflicts as Git writes them, and of what Paloma does with them:
 | we both made migration 42 | Two flocks fly under one number. The strip you typed on comes from the right with its point against the second number, knocks it on, and all fourteen fly behind it | 12.5 to 17 |
 | keep both routes | Wagons of both run into each other's gaps, and the strip you typed on couples them and takes the train away | 17 to 21 |
 | do the rest | The strip goes over a jersey like the carriage of a knitting machine, once on every beat, and behind it the number is 28, 15, 6 and 1. What is settled is white | 21 to 25.5 |
-| This one is yours to call. jonah's right | Two sides that are both right stand beak to beak. It waits. Somebody types a name, stops, and goes on. Yours steps back and lowers its head, Jonah's comes over, it is white where they touch, and the line that was kept stands in the white | 25.5 to 29.5 |
+| This one is yours to call. jonah is right | Two birds that are both right stand beak to beak. It waits. Somebody types a name, stops, and goes on. Yours shuts its eyes, steps back and lowers its head, Jonah's comes over, it is white where they touch, and the line that was kept stands in the white | 25.5 to 29.5 |
 | Paloma. Merge conflicts, settled. | Seven, seven and seven stand in a row and open into the bird | 30 to 38.4 |
 
 ## The worlds
@@ -78,13 +78,13 @@ True of merge conflicts as Git writes them, and of what Paloma does with them:
 | --- | --- | --- | --- | --- | --- |
 | 0 to 4.2 | Two people, one line | Folded paper as large as the frame, that is pushed together like an accordion | the points of both sides / seven strips of each / the file with the line they both changed | Nothing yet: this is the quarrel | a side of a quarrel |
 | 4.2 to 8.5 | The file | The product's own screen, all of the frame and no window | the strip you type on / the two bands with seven marks each / the lines of the file round them | It is asked to keep both | the letter in the file |
-| 8.5 to 12.5 | The zip | One machine, seen from very near | the slider and its pull, from near / the teeth and the cut word / the other conflicts, in the dark behind the open zip | It makes one line out of two, sews it on, and the first white comes into the film | a tooth of a zip, and a stitch of the label |
+| 8.5 to 12.5 | The zip | One machine, seen from very near | the slider and its pull, from near / the teeth and the cut word / the other conflicts, in the dark behind the open zip | It makes one line out of two, and the first white comes into the film | a tooth of a zip, and what holds the finished line at both ends |
 | 12.5 to 17 | The migrations | A landscape, sheets of sky over sheets of sea | the numbers they carry / two skeins of seven geese / five sheets of sky and three of sea | It gives the second of two equal numbers the next one | a goose, and the skein of all fourteen |
 | 17 to 21.1 | The routes | A plan, straight from above | a bridge over the line / fourteen tracks and six wagons / two sheds with seven roofs each | It puts what both added into one list, in order | a junction where two tracks become one |
-| 21.1 to 25.4 | The rest | Cloth, 672 stitches that each know what they are | the strip you type on / the number in stitches / the field of stitches, and the dark under it | It settles forty by itself and stops at the one it may not | a stitch |
+| 21.1 to 25.4 | The rest | Cloth, 672 stitches that each know what they are | the strip you type on / the number in stitches / the field of stitches, and the dark under it | It settles forty-four by itself and stops at the one it may not | a stitch |
 | 25.4 to 29.6 | The one | A stage at night: a tall screen of folded paper, a floor and two lamps | the question and its two answers / two marks of light that break over the folds / the screen, the beams and the floor | It asks, and waits | two people who are both right |
 | 29.6 to 34.1 | The row | Doors, one to a beat, each a diamond between the two marks | the two marks that part / the row of what is settled / the place behind the door | It goes through the seven places once more and keeps a letter of each kind from every one | a door |
-| 34.1 to 38.4 | The dove | Folded sheets that open: seven, seven and seven become a wing, a tail and a wing | the bird and its name / a flock of forty-three / the marks its wings push away | It is all of them, in the order in which Git writes them | a feather |
+| 34.1 to 38.4 | The dove | Folded sheets that open: seven, seven and seven become a wing, a tail and a wing | the bird and its name / a flock of forty-seven / the marks its wings push away | It is all of them, in the order in which Git writes them | a feather |
 
 **The first scene:** the zip, because the product does its work there. Nobody was there to ask, so a new agent laid it beside Moons, four times, another one each time, and all four said no: "clean vector" while Moons has age and depth. What they named was made again after every look: a slider with hard facets and an eye, letters and cloth of different thread, the label sewn on under the seam where it hides nothing, and the other conflicts inside the open zip. The last one: "Frame 1 comes close: a bold idea, and a slider that feels built. I might hang frame 1 on a wall, never frame 2." I went on without a yes, and the person who asked for this film has not seen it.
 
@@ -152,3 +152,12 @@ And everything that the reviewers called broken and that was in the film: marks 
 4. The stage was read as a curtain, which made cloth the look for ten seconds again. It is a screen of folded paper that stands on a floor: eight wide panels, two flat colours to a fold, and a foot that goes in and out.
 
 And what was called broken: /gift behind the post, 28 and 15 under the strip, the strip that was wider from one frame to the next, the 0043 that it covered, and "both", which stood half outside the picture until the camera had gone back.
+
+**Cut 7.** After the third round of `npm run qa`: both graders liked cut 6 better than cut 5 and call the feeling good now, and both name the same moment as the one that should be far larger: "It is the heart of the film and gets half a second." The four things that changed:
+
+1. The bow. The answer lands on the beat, eight frames sooner, so your side has the time to give way before Jonah's comes over. The two of them are birds that somebody can recognise in a still picture: each has an eye, they blink while nobody answers, and yours shuts it when it gives in. When the question has gone we are nearer to them.
+2. "jonah's right" was read as "the one on the right", twice, and his bird is on the left. It says "jonah is right".
+3. The kit counted a texture for eleven seconds: the line that is left was a label of cloth with stitches, and the screen kept its pleats after everything was settled. The line stands on a folded strip now, like the one you typed on, held by one mark of yours and one of Jonah's, and the screen is pulled flat as soon as there is nothing left to settle. Only the jersey is made of something.
+4. The words that stay are dark wherever one of the lights falls on them, as in the file, so they can be read the whole way from the night into the white.
+
+And what was called broken: line 11 of the code ran out of the picture, Jonah's seven marks piled up over each other before they became teeth, "timeout = 60s" was still there when the bar came, and the strip hung out of the picture while its number changed.

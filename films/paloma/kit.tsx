@@ -73,6 +73,8 @@ export const Mark: React.FC<{x: number; y: number; h: number; open?: number; you
 // ---------- the product: one strip that you say it to ----------
 export const ASK = {x: X, y: 948, h: 96, em: 46};
 const NOTCH = 40;
+/** What is typed at the last conflict: that he is right, and not which side to take. */
+export const LAST = 'jonah is right';
 /** How wide the strip is with `n` letters on it, when one figure says how many are left. */
 export const askWide = (n: number) => 298 + (n + 11) * ASK.em * 0.6;
 /** The prompt of Paloma. It opens out of the mark on `at`, `text` is typed from `from` on and complete on `to`, and `sent` presses it. `left`: the number of conflicts, and what it becomes on `settled`. */

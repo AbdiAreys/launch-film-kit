@@ -150,41 +150,30 @@ const Eye: React.FC<{half: -1 | 1}> = ({half}) => (
 /** The finished line. White comes into the film with it, and each of them can see what is still theirs. */
 const PARTS: readonly (readonly [string, string])[] = [['total = (price ', C.ink], ['- coupon', '#E24A00'], [') ', C.ink], ['* vat', '#0070D0']];
 export const RESULT = PARTS.map(([t]) => t).join('');
-const LABEL = {y: 934, w: 1560, h: 172, em: 76};
-/** A label of cloth, sewn on under the seam: it is rolled out, then seven stitches of yours and seven of Jonah's hold it, and where a stitch pulls the cloth gives. It rolls up again to the middle, and there the next strip opens. */
+const LABEL = {y: 934, w: 1640, h: 172, em: 76, tip: 62, band: 54};
+/** The line that is left, on a strip that is folded like the one you typed on. One mark of yours holds it at one end and one of Jonah's at the other: they open it, pull it tight, first you and on the next beat he, and close it again to the middle, where the next strip opens. */
 export const Label: React.FC<{f: number; y?: number}> = ({f, y = Y}) => {
-  const out = go(f, E.result + 1, 0.28), back = go(f, E.dusk - 6, 0.6);
-  if (f < E.result - 9 || back > 0.995) return null;
-  const {w, h, em} = LABEL;
-  const l = (w / 2) * back, r = w * out - (w / 2) * back;
-  const edge = Array.from({length: 113}, (_, i) => (i * w) / 112), pull = (x: number) => 7 * (0.5 + 0.5 * Math.cos((2 * Math.PI * (x - w / 14)) / (w / 7))) ** 3;
-  const cloth = `M${edge.map((x) => `${x.toFixed(1)} ${pull(x).toFixed(1)}`).join('L')}L${[...edge].reverse().map((x) => `${x.toFixed(1)} ${(h - pull(x)).toFixed(1)}`).join('L')}Z`;
-  const tall = go(f, E.result - 5, 0.6), high = (h / 2 + 4) * tall;
-  const roll = (x: number, k: number, key: string) => k > 0.01 && <path key={key} d={`M${x - 26 * k} ${h / 2 - high}H${x + 26 * k}V${h / 2 + high}H${x - 26 * k}Z`} fill="url(#rolled)" />;
+  const out = go(f, E.result + 1, 0.28), back = go(f, E.dusk - 6, 0.6), tall = go(f, E.result - 5, 0.6) * (1 - go(f, E.dusk - 1, 0.5));
+  if (f < E.result - 5 || back > 0.995 || tall < 0.01) return null;
+  const {w, h, em, tip, band} = LABEL, m = h / 2, up = m * tall;
+  const tug = (at: number) => 22 * (go(f, at, 0.3) - go(f, at + 7, 0.34)), l = Math.min((w / 2) * back, w / 2 - tip - band) - tug(E.dusk - 34), r = Math.max(l + 2 * (tip + band), w * out - (w / 2) * back) + tug(E.dusk - 18), t = tip * tall;
+  // the upper and the lower half of something between two points `a` and `b` that both have the slant of an end
+  const half = (d: 1 | -1, a: number, b: number, s: 1 | -1, e: 1 | -1) => path([[a, m], [a + s * t, m + d * up], [b + e * t, m + d * up], [b, m]]);
+  const TONES = [['#FFFFFF', '#E6DAF5'], TONE.you, TONE.them] as const;
   return (
     <AbsoluteFill style={{filter: css('low')}}>
-      <div style={{position: 'absolute', left: X - w / 2, top: LABEL.y + y - Y - h / 2, width: w, height: h}}>
-        <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, clipPath: `inset(-4px ${w - r}px -4px ${l}px)`}}>
-          <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, clipPath: `path("${cloth}")`, background: '#FBF8FF'}}>
-            <div style={{...code(em), position: 'absolute', left: 0, width: w, textAlign: 'center', top: h / 2 - em * 0.54, WebkitTextStroke: '3.5px currentColor'}}>{PARTS.map(([t, c]) => <span key={t} style={{color: c}}>{t}</span>)}</div>
-            <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0}}>
-              {/* the folds that run from every stitch */}
-              {Array.from({length: SEVEN}, (_, i) => { const x = ((i + 0.5) * w) / SEVEN, k = go(f, E.result + 9, 0.5, 1.5 * i); return <g key={i} opacity={k} fill={C.ink}>{[-1, 1].map((d) => <g key={d} transform={`translate(${x} ${d < 0 ? 26 : h - 26}) scale(1 ${-d})`} fillOpacity={0.075}><path d="M-6 0L-86 20L-62 26Z" /><path d="M-4 4L-40 40L-26 44Z" /><path d="M4 4L30 42L44 36Z" /><path d="M6 0L70 26L92 16Z" /></g>)}</g>; })}
-            </svg>
-          </div>
-        </div>
+      <div style={{position: 'absolute', left: X - w / 2, top: LABEL.y + y - Y - m, width: w, height: h}}>
         <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-          <linearGradient id="rolled" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#B9A8D4" /><stop offset="0.35" stopColor="#FFFFFF" /><stop offset="0.6" stopColor="#E3D8F1" /><stop offset="1" stopColor="#8F7BB5" /></linearGradient>
-          {Array.from({length: SEVEN}, (_, i) => {
-            const x = ((i + 0.5) * w) / SEVEN, k = go(f, E.result + 9, 0.5, 1.5 * i);
-            return x < l + 20 || x > r - 20 || k < 0.01 ? null : [-1, 1].map((d) => (
-              <g key={`${i}${d}`} transform={`translate(${x} ${d < 0 ? 24 : h - 24}) scale(${k} ${-d * k})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M-30 -46L0 0L30 -46" stroke={C.ink} strokeOpacity={0.3} strokeWidth={15} transform={`translate(3 ${-5 * d})`} /><path d="M-30 -46L0 0L30 -46" stroke={d < 0 ? TONE.you[1] : TONE.them[1]} strokeWidth={14} /><path d="M-32 -47L-2 -1L28 -47" stroke={d < 0 ? TONE.you[0] : TONE.them[0]} strokeWidth={6} />
-              </g>
-            ));
-          })}
-          {roll(r, 1 - out, 'out')}{back > 0.01 && [roll(l, Math.min(1, back / 0.14, (1 - back) / 0.2), 'l'), roll(r, Math.min(1, back / 0.14, (1 - back) / 0.2), 'r')]}
+          {([-1, 1] as const).map((d, i) => (
+            <g key={d}>
+              <path d={half(d, l, r, 1, -1)} fill={TONES[0][i]} />
+              <path d={half(d, l, l + band, 1, 1)} fill={TONES[1][i]} /><path d={half(d, r - band, r, -1, -1)} fill={TONES[2][i]} />
+            </g>
+          ))}
         </svg>
+        <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, clipPath: `path("${path([[l + band, m], [l + band + t, m - up], [r - band - t, m - up], [r - band, m], [r - band - t, m + up], [l + band + t, m + up]])}")`}}>
+          <div style={{...code(em), position: 'absolute', left: 0, width: w, textAlign: 'center', top: m - em * 0.54, WebkitTextStroke: '3.5px currentColor'}}>{PARTS.map(([p, c]) => <span key={p} style={{color: c}}>{p}</span>)}</div>
+        </div>
       </div>
     </AbsoluteFill>
   );

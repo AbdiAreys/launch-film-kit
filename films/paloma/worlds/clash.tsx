@@ -11,7 +11,7 @@ import {E} from '../timing';
 const EM = 94, CW = EM * 0.6, ROW = 136, LEFT = 318;
 /** What the two of them wrote. */
 export const YOURS = 'total = price - coupon', THEIRS = 'total = price * vat';
-const AROUND: readonly (readonly [number, string])[] = [[9, 'export function checkout(cart) {'], [10, '  const price = sum(cart.items)'], [11, '  const vat = rates[cart.country]'], [13, '  return charge(total)'], [14, '}']];
+const AROUND: readonly (readonly [number, string])[] = [[9, 'export function pay(cart) {'], [10, '  const price = sum(cart)'], [11, '  const vat = rates[cart.to]'], [13, '  return charge(total)'], [14, '}']];
 
 /** Where the points of the two sides are. Jonah's comes from the left, meets yours and pushes it along. */
 const tips = (f: number) => {
@@ -86,7 +86,7 @@ export const Written: React.FC<{f: number; side: 'you' | 'them'}> = ({f, side}) 
           const big = mark(s * xs[i], Y, 760, 0.8 * Math.abs(xs[i + 1] - xs[i]) + 34, swept(s * (xs[i] - was[i])));
           const cell = LEFT + CW * (side === 'you' ? i + 0.16 : SEVEN - 1 - i + 0.84);
           const small = between(big, mark(s * cell - WAIT.reduce((v, at) => v + 12 * swell(f, at + 1.5 * i, 2.4), 0), row, 31, 14, 48), go(f, E.file - 3, 0.5, 0.5 * i));
-          const teeth = put(mark(0, 0, 30, 18, 40), s * (W * (i + 0.5)) / SEVEN, Y - s * 8, 1, -90 * s);
+          const teeth = put(mark(0, 0, 30, 18, 40), (s > 0 ? W * (i + 0.5) : -W * (SEVEN - i - 0.5)) / SEVEN, Y - s * 8, 1, -90 * s);
           return <Fold key={i} s={k > 0 ? between(small, teeth, k) : small} flip={s < 0} tone={tone(tone(T, ['#2A1246', '#12061F'], go(f, E.file + 2, 0.42)), T, k)} lines={f > E.file + 6 ? 0 : 5} lift={f < E.file ? 'mid' : f > E.zip - 8 ? 'low' : undefined} />;
         })}</g>
       </Page>
@@ -117,8 +117,8 @@ const Side: React.FC<{f: number; side: 'you' | 'them'; bare?: boolean}> = ({f, s
 
 /** The file under it all. Before the two sides meet, line 12 is one line. */
 const File: React.FC<{f: number}> = ({f}) => {
-  const apart = 2 * ROW * go(f, E.jonah + 1, 0.36), under = 190 * go(f, E.file, 0.36);
-  const down = (n: number) => Math.sign(n - 12) * apart + (n > 12 ? under : n < 11 ? -0.3 * apart : 0) - Math.sign(n - 12) * nearer(f);
+  const apart = 2 * ROW * go(f, E.jonah + 1, 0.36), under = 262 * go(f, E.file, 0.36);
+  const down = (n: number) => Math.sign(n - 12) * apart + (n > 12 ? under : n < 11 ? -0.3 * apart - 0.25 * under : 0) - Math.sign(n - 12) * nearer(f);
   return (
     <AbsoluteFill style={{background: C.ink}}>
       {/* a file is a pile of strips, one for each line, and every one of them lies a little over the next */}

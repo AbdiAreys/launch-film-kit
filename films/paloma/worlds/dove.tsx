@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {flow, go} from '../../../src/engine/flow';
 import {clamp01, lerp, rand} from '../../../src/engine/motion';
-import {ASK, askWide, Bird, C, Fold, H, NAME, Page, TONE, W, X, Y, mix, over, say, type Tone} from '../kit';
+import {ASK, askWide, Bird, C, Fold, H, NAME, Page, TONE, W, X, Y, mix, over, say, type Tone, LAST} from '../kit';
 import {between, feather, mark, SEVEN, type Strip} from '../shape';
 import {E, ROWS} from '../timing';
 import {Clash} from './clash';
@@ -33,8 +33,8 @@ const PLACES: readonly ((f: number) => React.ReactNode)[] = [
   () => <Yard f={E.slack - 16} bare />,
   () => <Knit f={E.dark - 10} bare />,
 ];
-/** How wide the strip is when it says "jonah's right" and how many are left. */
-const BAR = {w: askWide(13)};
+/** How wide the strip is with the last request on it and how many are left. */
+const BAR = {w: askWide(LAST.length)};
 /** On every beat the two marks part in the middle of the frame, and between them is one of the seven places. A letter of each kind stays behind in the row. */
 export const Row: React.FC<{f: number}> = ({f}) => {
   const off = go(f, E.off - 1, 0.5), band = go(f, E.row1 + 3, 0.3), wide = lerp(BAR.w / 2, X + 90, go(f, E.row1 + 3, 0.38)), tall = lerp(ASK.h / 2, 136, band), high = lerp(ASK.y, Y, go(f, E.row1 + 2, 0.36));

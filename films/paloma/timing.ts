@@ -18,7 +18,7 @@ export const E = {
   // 11, 12  all the rest
   knit: b(11), rest: b(11, 2), go: b(11, 3), last: b(12, 2.5), dark: b(13) - 4,
   // 13, 14  the one that is not a machine's
-  one: b(13), yours: b(13, 2), answer: b(14), called: b(14, 2.5), through: b(14, 4),
+  one: b(13), yours: b(13, 2), answer: b(13, 4.5), called: b(14, 2), through: b(14, 4),
   // 15, 16  seven and seven and seven, in the order Git writes them
   row1: b(15), row2: b(15, 2), row3: b(15, 3), row4: b(15, 4), row5: b(16, 1), row6: b(16, 2), row7: b(16, 3), off: b(16, 4),
   // 17, 18  Paloma

@@ -27,10 +27,10 @@ const on = (i: number, up: boolean, s: number, slack = 0, y = LINE): [number, nu
 const STEPS = [-1500, -900, -500, -300, -130, -95, -62, -30, 0, 30, 62, 95, 130, 700, 2200];
 const rail = (i: number, up: boolean, off: number, slack: number, y: number): P[] => STEPS.map((s) => { const [x, yy, a] = on(i, up, s, slack, y); const o = off * (1 - slack); return [x - o * Math.sin(a), yy + o * Math.cos(a)]; });
 
-const LEN = 176, PIT = 190;
+const LEN = 176, PIT = 196;
 const CARS = ['/coupon', '/vat', '/gift', '/rates', '/points', '/taxes'].map((name, k) => ({name, up: k % 2 === 0, track: [6, 6, 5, 4, 3, 2][k], slot: 1822 - PIT * k}));
 /** The strip is the engine: it comes onto the line behind the last of them, pushes them together and then takes the whole train away. */
-const ENGINE = {x: 392, k: 0.7};
+const ENGINE = {x: 385, k: 0.67};
 const engine = (f: number, off: number) => {
   const k = go(f, E.coupled - 12, 0.3), hit = go(f, E.coupled, 0.5);
   return {x: lerp(960, ENGINE.x - 96, go(f, E.coupled - 15, 0.3)) + 96 * hit + 2900 * off, y: lerp(948, LINE, k), k: lerp(1, ENGINE.k, k), turn: 13 * Math.sin(Math.PI * k)};
@@ -52,7 +52,7 @@ export const Yard: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
   const slack = Math.min(1, 1.08 * go(f, E.slack - 1, 0.46)), off = go(f, E.slack - 2, 0.26);
   const tracks = Array.from({length: 14}, (_, n) => ({n, i: 6 - (n >> 1), up: n % 2 === 0}));
   // the push runs through the train from the back, and what stood loose is one train
-  const loose = (k: number) => -(12 + 6 * k) * (1 - go(f, E.coupled + 1.1 * (CARS.length - k), 0.55));
+  const loose = (k: number) => -(8 + 5 * k) * (1 - go(f, E.coupled + 1.1 * (CARS.length - k), 0.55));
   return (
     <AbsoluteFill style={{clipPath: f < E.yard + 16 ? behindNear(f) : undefined, background: mix('#C9AFF2', C.ink, slack)}}>
       <Page>
@@ -71,7 +71,7 @@ export const Yard: React.FC<{f: number; bare?: boolean}> = ({f, bare}) => {
           return <Car key={name} x={x} y={y} turn={turn} T={up ? PAINT.you : PAINT.them} name={name} />;
         })}
         {/* the bridge over the line, nearer to us than everything else */}
-        <g transform={`translate(${(1 - go(f, E.yard + 8, 0.3)) * 500 + 1300 * go(f, E.slack - 1, 0.24)} 0)`}><Fold s={{...mark(1312, LINE, 720, 46, 80)}} tone={['#4A2878', '#2A1246']} lines={3} fine={0.3} lift="far" /></g>
+        <g transform={`translate(${(1 - go(f, E.yard + 8, 0.3)) * 500 + 1300 * go(f, E.slack - 1, 0.24)} 0)`}><Fold s={{...mark(1308, LINE, 720, 38, 80)}} tone={['#4A2878', '#2A1246']} lines={3} fine={0.3} lift="far" /></g>
       </Page>
       {!bare && <Ride {...engine(f, off)}><Ask f={f} at={E.yard + 12} text="keep both routes" from={E.routes + 1} to={E.routes + 11} sent={E.roll - 2} left={[46, 45]} settled={E.coupled} /></Ride>}
     </AbsoluteFill>

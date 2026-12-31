@@ -56,7 +56,7 @@ def put(bus, x, frame, gain=0., pan=0., wet=None):
 # from this frame: the bass, and the notes over it. D minor while they quarrel, F the first time something is whole, F where the two lights are one, and F for good at the end
 SONG = [(0, 38, (57, 60, 64, 65)), (E['file'], 34, (57, 60, 62, 65)), (E['zip'], 36, (55, 60, 62, 67)), (E['whole'], 29, (57, 60, 64, 67)),
         (E['dusk'], 31, (58, 62, 65, 69)), (E['renumber'], 34, (58, 62, 65, 72)), (E['yard'], 38, (57, 60, 65, 72)), (E['yard'] + BAR, 36, (55, 60, 64, 71)),
-        (E['knit'], 34, (58, 62, 65, 74)), (E['knit'] + BAR, 36, (60, 64, 67, 74)), (E['one'], 38, (57, 62, 64, 69)), (E['answer'], 34, (57, 62, 65, 69)), (E['through'], 29, (57, 60, 65, 69)),
+        (E['knit'], 34, (58, 62, 65, 74)), (E['knit'] + BAR, 36, (60, 64, 67, 74)), (E['one'], 38, (57, 62, 64, 69)), (E['one'] + BAR, 34, (57, 62, 65, 69)), (E['through'], 29, (57, 60, 65, 69)),
         (E['row1'], 31, (58, 62, 65, 69)), (E['row5'], 36, (60, 62, 67, 72)), (E['open'], 29, (57, 60, 67, 72)), (E['flock'], 29, (57, 60, 65, 76))]
 now = lambda f: [c for c in SONG if c[0] <= f + 1][-1]
 END, OFF, OPEN_AT = E['flock'], E['off'], E['open']
@@ -101,7 +101,7 @@ for s in range(int(END / S)):
     root = now(f)[1]; root += 12 if s % 16 in (6, 15) and f >= E['yard'] else 0
     put('bass', np.tanh(1.5 * saw(root, .1, 150 + 420 * at(f), 1.6, 1.6, .016, .05, .3)), f, -11 - (0, 1.5, 2, 0)[s % 4] - 15 * (1 - min(1, max(0, (f - 24) / 88))) - (2 if f < E['whole'] else 0))
 put('bass', tone(29, 1.5, .4, .02, .9), END, -8)
-for a, b in ((E['one'], E['answer']), (E['answer'], E['through'])): put('bass', tone(now(a)[1], (b - a) / 30, .1, .5, .5), a, -19)
+for a, b in ((E['one'], E['one'] + BAR), (E['one'] + BAR, E['through'])): put('bass', tone(now(a)[1], (b - a) / 30, .1, .5, .5), a, -19)
 
 # two people, seven notes each. The figure is seven sixteenths long over a bar of sixteen, so it never lies the same way twice
 SEVEN = (0, 2, 1, 3, 2, 0, 3); Q, Z = E['file'], E['whole']
@@ -149,12 +149,12 @@ VOICE = sf.read(HERE.parents[1] / 'moons' / 'sound' / 'voice.flac', dtype='f4')[
 def sing(k, m, seconds):
     s, n, root = CUT[k]; x = VOICE[int((s + .2) * SR):int((s + n - .1) * SR)]
     return time_stretch(x[None], SR, len(x) / SR / seconds, m - root, preserve_formants=False, transient_mode='smooth')[0]
-for a, b, k, m, g in ((E['zip'], E['dusk'], 'ab', 60, -21), (E['dusk'], E['yard'], 'eb', 62, -20), (E['knit'], E['one'], 'ab', 62, -20), (E['one'], E['answer'], 'eb', 64, -17), (E['answer'], E['row1'], 'ab', 62, -18),
+for a, b, k, m, g in ((E['zip'], E['dusk'], 'ab', 60, -21), (E['dusk'], E['yard'], 'eb', 62, -20), (E['knit'], E['one'], 'ab', 62, -20), (E['one'], E['one'] + BAR, 'eb', 64, -17), (E['one'] + BAR, E['row1'], 'ab', 62, -18),
                       (E['row1'], OPEN_AT, 'eb', 67, -19), (OPEN_AT, END + 8, 'ab', 60, -15.5), (END, FRAMES + 20, 'eb', 65, -14.5), (END, FRAMES + 20, 'ab', 60, -18)):
     x = filt(filt(sing(k, m, (b - a) / 30 + .7), 'highpass', 170), 'lowpass', 2400); x = (x * edge(len(x), .35, .65)).astype('f4')
     for p, d in ((-.6, 0), (.6, .7)): put('voice', x, a - 4 + d, g - 5, p, wet=-2)
     # and the same breath cut into sixteenths, so that it is a part of the rhythm
-    if a == E['one'] or a == E['answer'] or b > END: continue
+    if a == E['one'] or a == E['one'] + BAR or b > END: continue
     y = filt(filt(sing(k, m + 12, (b - a) / 30 + .3), 'highpass', 420), 'lowpass', 4200); u = np.arange(len(y)) / F / S; step = np.floor(u).astype(int) % 16; on = np.isin(step, (2, 3, 6, 10, 11, 13)); gate = np.convolve(on.astype('f4'), np.hanning(900) / np.hanning(900).sum(), 'same')
     put('chop', (y * gate * edge(len(y), .1, .2)).astype('f4'), a, g - 1, .0, wet=-7); put('chop', filt((y * gate * edge(len(y), .1, .2)).astype('f4'), 'lowpass', 2200), a + 3 * S, g - 8, .7); put('chop', filt((y * gate * edge(len(y), .1, .2)).astype('f4'), 'lowpass', 2200), a + 6 * S, g - 12, -.7)
 
