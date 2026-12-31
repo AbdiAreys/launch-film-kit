@@ -57,7 +57,7 @@ Every line of the film, and what does it on screen while it is there. Whoever re
 
 ## The worlds
 
-Six or more, each five seconds at most, and no two built the same way ([ways to build one](../../.agents/skills/make-launch-film/SKILL.md#2-six-worlds-or-more)). "Built as" begins with the way, then a comma. The layers are divided by a `/`: what is in front, what is with the shape, what is behind.
+Six or more, each five seconds at most, and no two built the same way ([ways to build one](../../.agents/skills/make-launch-film/SKILL.md#2-six-worlds-or-more)). "Built as" begins with the way, then a comma. The layers are divided by a `/`: what is in front, what is with the shape, what is behind. Behind it is a photograph only where the film [uses something in it](../../.agents/skills/make-launch-film/SKILL.md#a-picture-is-not-wallpaper).
 
 | Seconds | The world | Built as | In front / with the shape / behind | What the product does there |
 | --- | --- | --- | --- | --- |

@@ -5,7 +5,7 @@ import {clamp01} from './motion';
 import {outline} from './shapes';
 import type {Point} from './stretch';
 
-// A world is a whole picture, three layers deep or more, round the one shape that stays where it is. These two give it its depth and open the next one. They have no look of their own.
+// A world is a whole picture, three layers deep or more, round the one shape that stays where it is. These give it its depth and open the next one. They have no look of their own.
 // Draw the shape itself last and outside of them: it does not come, it does not leave, it is what everything passes.
 
 /** Everything that stands at one depth, as one sheet the size of the frame. `z` 0 is the ground, 1 is as near as the shape, 2 and more is in front of it. `come` and `leave` go from 0 to 1 with `go` or `flow`,
@@ -16,6 +16,9 @@ export const Layer: React.FC<{z: number; come?: number; leave?: number; x?: numb
   const filter = [soft ? `blur(${soft}px)` : '', cast(lift, dark) ?? ''].join(' ').trim();
   return <AbsoluteFill style={{transformOrigin: `${x ?? width / 2}px ${y ?? height / 2}px`, transform: size === 1 ? undefined : `scale(${size})`, filter: filter || undefined}}>{children}</AbsoluteFill>;
 };
+
+/** Everything drawn before it goes out of focus: a picture behind the product's screen would be read as well, and then neither is. Put it between the two. `p` goes to 1 before the screen comes, and back to 0 when it has gone. */
+export const OutOfFocus: React.FC<{p: number; soft?: number}> = ({p, soft = 26}) => (p <= 0 ? null : <AbsoluteFill style={{backdropFilter: `blur(${soft * clamp01(p)}px)`}} />);
 
 /** The next world, seen through the shape. At `p` 0 the opening IS the shape, at 1 it is the whole frame, and the other way round when `p` goes back to 0: then the world closes into the shape.
  *  `shape` is the radius of a circle, or points round (0, 0). `edge` is how thick the old world is: its cut edge throws a shadow on the new one. `turn` turns the opening while it grows. */
