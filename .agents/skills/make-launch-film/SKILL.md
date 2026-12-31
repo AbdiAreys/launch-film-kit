@@ -27,7 +27,7 @@ Go down the steps in order. Open another page only where one names it.
 
 `npm run new -- <film> --name "Product"` makes the folder, `brief.md` and a small moving starter. No `films/` here? Clone `https://github.com/AbdiAreys/launch-film-kit` beside the product, run `npm install`, and work there.
 
-Read what the product says about itself, and look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you assume. Go on.
+Read what the product says about itself. Look at its real screen: `npm run capture -- look <address> --film <film>`. Then send the person **one** message: what you read, and four questions. What must it say? Which two to four films do they love? What music would they play under it? When and where does it go out? Say what you assume. Go on.
 
 ## 1. What only they have
 
@@ -86,7 +86,7 @@ Fill in "How one picture becomes the next", a row for every change: the event, w
 `npm run stills -- <film> <twelve frames> --sheet 3`. Lay the sheet beside Moons and Press, and hide the words:
 
 1. Are there six or more places, or one place in six colours?
-2. Could the main thing be swapped for another, another animal or another object, and the design stay the same? Then the design is a template. Begin again at step 1.
+2. Could the main thing be swapped for another, another animal or object, and the design stay the same? Then the design is a template. Begin again at step 1.
 3. Is every frame deep and full, with its own way of being built?
 4. Would the person hang one of them up?
 
@@ -124,7 +124,7 @@ Tell the film back without its words. What you cannot tell is missing. Before it
 
 ## Always
 
-- **Crossed out, because films here used it:** a cut-out animal on a flat bright ground, one giant word behind it, a small line at the top left; a chameleon, a rooster, a starfish, ducks; a red disc through old prints; a melon, a can, a guitar; phones on a road; a wall of tiles that parts for the name; a wall of lit windows at night. And all of `memory/devices.log`.
+- **Crossed out, because films here used it:** a cut-out animal on a flat bright ground, one giant word behind it, a small line at the top left; a chameleon, a rooster, a starfish, ducks; a red disc through old prints; a melon, a can, a guitar; phones on a road; a wall of tiles that parts for the name; a wall of lit windows. And all of `memory/devices.log`.
 - Say what you can perceive. Most models see stills and hear nothing. Never describe motion or sound you have not seen, heard or measured.
 - Ask before money and before publishing. Every paid step has `--dry-run`. No key in a file, a log or a commit.
 - Every photograph, font and sample that is not yours gets a line in `credits.md`. No AI video, no recognisable people.
