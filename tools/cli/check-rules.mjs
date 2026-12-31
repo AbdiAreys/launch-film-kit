@@ -168,6 +168,9 @@ const viewFindings = (text) => {
 export const WORLDS = 6;
 export const LAYERS = 3;
 export const ONE_WORLD = 5;
+/** How many different things the shape has to be, over all worlds. In films/moons it is a moon, a play button, the heart of a flower, a hub. A cold film laid one lens on the middle of every picture, moved everything
+ * else out of its way, and had one layout in seven worlds. */
+export const SHAPES = 4;
 const first = (cell) => String(cell ?? '').split(/[,;:]/)[0].toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const worldFindings = (text) => {
   const rows = tableRows(text, 'the worlds').filter((r) => r.some(Boolean));
@@ -180,6 +183,28 @@ const worldFindings = (text) => {
   if (flat.length > 1) out.push(f('error', `${flat.length} worlds have fewer than ${LAYERS} layers (${flat.slice(0, 3).map((r) => `"${r[1]}"`).join(', ')}). What is in front / with the shape / behind it, with a "/" between them. One world may stand alone (make-launch-film, step 3).`));
   const long = full.filter((r) => { const [a, b] = [...r[0].matchAll(/\d+(?:\.\d+)?/g)].map(Number); return b - a > ONE_WORLD; });
   if (long.length) out.push(f('error', `"${long[0][1]}" stays from ${long[0][0]}. No world stays longer than ${ONE_WORLD} seconds: the product does the next thing, and that brings the next one (make-launch-film, step 2).`));
+  const is = full.map((r) => first(r[5]));
+  const things = new Set(is.filter(Boolean)).size;
+  if (is.some((x) => !x)) out.push(f('error', `${is.filter((x) => !x).length} worlds do not say what the shape is there. The last column under "## The worlds" names the part of that picture which it is: its sun, its hub, the letter O (make-launch-film, step 2).`));
+  else if (things < SHAPES) out.push(f('error', `The shape is ${things === 1 ? 'one and the same thing' : `only ${things} different things`} in ${full.length} worlds ("${full[0][5]}"). Then it is a badge that lies on the pictures, and everything else has to keep out of its way. It is a part of each picture, and at least ${SHAPES} different ones (make-launch-film, step 2).`));
+  return out;
+};
+
+/** How many ideas are drawn before one is built. A cold film took the first thought, forty seconds old, wrote seven worlds in one piece before it had seen a picture, and mended that for two hours. */
+export const IDEAS = 3;
+/** Who may choose between them, and who may say that the first scene holds: anybody but the one who made it. */
+const SOMEBODY = /\b(?:the person|a new agent)\b/i;
+/** What has to be settled before the whole of a world film is drawn: three ideas as pictures, one of them chosen, one scene of it finished. Nothing for the other kinds. */
+export const ideaFindings = (briefText) => {
+  const text = String(briefText ?? '');
+  if (lookOf(text) !== 'world') return [];
+  const rows = tableRows(text, 'Three ideas').filter((r) => says(r[0]) > 3 && says(r[1]) && says(r[2]));
+  if (rows.length < IDEAS) return [f('error', `brief.md has ${rows.length} of ${IDEAS} ideas. Under "## Three ideas": the idea in one sentence, the shape and where the product has it, what its picture shows. Each is drawn in ideas.tsx, npm run stills -- <film> --ideas lays them over Moons, and one is chosen (make-launch-film, step 1).`)];
+  const line = (name) => new RegExp(`^\\*\\*${name}:\\*\\*[ \\t]*(.*)$`, 'im').exec(text)?.[1] ?? '';
+  const out = [];
+  if (new Set(rows.map((r) => first(r[1]))).size < IDEAS) out.push(f('error', `The ideas in brief.md have the same shape ("${rows[0][1]}"). That is one idea in ${rows.length} dresses: find another shape in the product for each (make-launch-film, step 1).`));
+  const waits = [['Picked', 'which idea, who chose it, and why the others lost', 1], ['The first scene', 'which world was finished before the others, who laid it beside Moons, and what they said', 5]].filter(([name]) => says(line(name)) < 5 || !SOMEBODY.test(line(name)));
+  for (const [name, what, step] of waits) out.push(f('error', `brief.md has nothing after "**${name}:**" that somebody else said. There goes ${what}: "the person", in their own words, or "a new agent" when nobody is there. Never you (make-launch-film, step ${step}).`));
   return out;
 };
 

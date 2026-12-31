@@ -59,3 +59,16 @@ export const contactSheet = (files, sheet, cols) => {
   if (r.error?.code === 'ENOENT') return 'ffmpeg is not installed. Install ffmpeg, then run npm run doctor.';
   return r.ok ? null : `ffmpeg could not tile the pictures: ${r.err.trim().split(/\r?\n/).pop()}`;
 };
+
+/** Seconds of docs/media/moons-720p.mp4, the strongest frame first. */
+const MOONS = [9.6, 30, 2.4, 13, 5.2, 18.2, 21.8, 6.45, 15.5, 25.2, 7.8, 0.3];
+/** A sheet with as many frames of Moons under it, as large as its own: a film is compared with the example only when both are in one picture. An agent that was told to lay them side by side looked at the example once, before it began, and later wrote that its stills beat it. False when it could not be made, as in a copy of the kit without docs/media. */
+export const besideMoons = (sheet, count, cols, video, out) => {
+  if (!fs.existsSync(video)) return false;
+  const parts = MOONS.slice(0, count).sort((a, b) => a - b).map((t, i) => [t, `${out}.${i}.jpg`]);
+  const moons = `${out}.moons.jpg`;
+  const ok = parts.every(([t, file]) => capture('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-ss', String(t), '-i', video, '-frames:v', '1', '-q:v', '2', file]).ok) && !contactSheet(parts.map(([, file]) => file), moons, cols)
+    && capture('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-i', sheet, '-i', moons, '-filter_complex', '[0]scale=1920:-2,pad=iw:ih+40:0:0:white[a];[1]scale=1920:-2[b];[a][b]vstack', '-frames:v', '1', '-q:v', '3', out]).ok;
+  for (const file of [moons, ...parts.map(([, x]) => x)]) fs.rmSync(file, {force: true});
+  return ok;
+};

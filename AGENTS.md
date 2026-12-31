@@ -20,7 +20,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 ## Five things that always hold
 
 1. **[What a company would pay a studio for](docs/standard.md#enterprise-level-always), whether or not anybody asks for it.** A film is finished when the person who asked for it says so. Until then it is a cut, and you say so when you send it.
-2. **Show it early.** Twelve stills before anything moves, then rough cuts. The person's words beat every number and every reviewer.
+2. **Show it early.** Three ideas as pictures, one finished scene, twelve stills, and only then rough cuts. The person chooses. Their words beat every number and every reviewer.
 3. **Each rule has one home,** and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
 4. **A few things hold, and the rest is free:** six worlds, each built another way and three layers deep, in [a world film](.agents/skills/make-launch-film/SKILL.md), eight in [a screen film](docs/screen-film.md#what-holds-and-what-is-yours), seven steps in [an act film](docs/act-film.md), and in every kind [burst, then rest](docs/pictures/level.md#burst-then-rest): much moves, and then nothing new comes until it has been seen. Hold them, then surprise.
 5. **Each kind of film is measured by its own rules.** `**Look:**` in `brief.md` says which one it is, `world` for a new film, `product` for a screen film, `act` for an act film, `kinetic` and three more for the older [films made of pictures](docs/pictures/README.md), and `check`, `bar` and `qa` read it there.

@@ -2,7 +2,7 @@
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import {staged, stageFindings} from '../cli/check-rules.mjs';
+import {ideaFindings, staged, stageFindings} from '../cli/check-rules.mjs';
 import {ROOT, die, readJson, renderFor} from '../cli/lib.mjs';
 import {fingerprint} from '../cli/master-plan.mjs';
 import {emptyLedger, stateLine, verdict} from './ledger.mjs';
@@ -52,8 +52,11 @@ export const proof = (film, root = ROOT) => {
   if (owner.length) return {ok: true, why: 'The owner has seen it.'};
   if (rounds.some(holds)) return {ok: true, why: 'Its proof holds.'};
   if (isProduct(film, root)) {
+    const brief = fs.readFileSync(path.join(root, 'films', film, 'brief.md'), 'utf8');
+    const ideas = ideaFindings(brief);
+    if (ideas.length) return {ok: false, plan: true, why: ideas.map((x) => x.msg).join(' ')};
     if (!stills(film, root)) return {ok: false, why: 'There is no sheet of twelve stills of it yet.'};
-    const plan = stageFindings(fs.readFileSync(path.join(root, 'films', film, 'brief.md'), 'utf8'));
+    const plan = stageFindings(brief);
     return plan.length ? {ok: false, plan: true, why: plan.map((x) => x.msg).join(' ')} : {ok: true, why: 'Its twelve stills are there, and its brief says what stays in every change.'};
   }
   const last = rounds.at(-1);
@@ -67,7 +70,7 @@ export const proof = (film, root = ROOT) => {
 export const needProof = (film, seconds, root = ROOT) => {
   const p = proof(film, root);
   if (p.ok || seconds <= PROOF) return;
-  if (p.plan) die(`This would be ${seconds.toFixed(1)} s of ${film}. ${p.why}\n\nFirst cuts are stiff because each scene is swapped for the next, and that is decided here, before a move is written.`);
+  if (p.plan) die(`This would be ${seconds.toFixed(1)} s of ${film}. ${p.why}\n\nWhat a film is gets decided here, before a move is written. No round after this one has saved a weak idea, or scenes that are swapped for each other.`);
   if (isProduct(film, root)) die(`This would be ${seconds.toFixed(1)} s of ${film}. ${p.why} Nothing long is drawn before them, because a weak picture does not get better when it moves:
 
   npm run stills -- ${film} <twelve frames> --sheet 3

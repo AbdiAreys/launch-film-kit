@@ -61,7 +61,7 @@ Both sides of that were learned the hard way. Of a film that kept one layout for
 
 ## In numbers
 
-`npm run bar -- <film>` holds a film to the column of its look. A film that is quiet on purpose says `**Energy:** calm` in its `brief.md`.
+`npm run bar -- <film>` holds a film to the column of its look. **A world film has no column:** it fails only when it never rests (under two rests in ten seconds), when nothing new comes for more than 4 s, or when it stands still for more than 20% of its time. The rest is printed beside the numbers of Moons, to be read. A cold film was given arcs that turn round every scene because its movement was short, and it was no better for it. A film that is quiet on purpose says `**Energy:** calm` in its `brief.md`.
 
 | | Kinetic | Tech | Moons (plates) | Press (colour) | Twelve tech launches, the middle one |
 | --- | --- | --- | --- | --- | --- |

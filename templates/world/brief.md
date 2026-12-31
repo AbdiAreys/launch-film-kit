@@ -36,9 +36,22 @@ Ten facts that are true of this product or of the people who use it, and of no r
 
 **The film everybody would make for this, which I leave:** 
 
+The first thing you thought of, and what the name says when it is drawn: two circles for "Overlap".
+
+## Three ideas
+
+Each has another shape at its heart, and each is one finished frame in `ideas.tsx` before any of them is built ([step 1](../../.agents/skills/make-launch-film/SKILL.md#three-ideas-as-pictures)).
+
+| The idea, in one sentence | Its shape, and where the product has it | What its picture shows |
+| --- | --- | --- |
+
+**Picked:** 
+
+Which one, who chose it, and why the others lost: "the person", in their own words, or "a new agent" when nobody is there. Never you.
+
 **The shape:** 
 
-The one outline that keeps its place while everything round it changes, and where in the product it comes from.
+The one outline that stays while everything round it changes, and where in the product it comes from.
 
 **The family of pictures:** 
 
@@ -57,10 +70,14 @@ Every line of the film, and what does it on screen while it is there. Whoever re
 
 ## The worlds
 
-Six or more, each five seconds at most, and no two built the same way ([ways to build one](../../.agents/skills/make-launch-film/SKILL.md#2-six-worlds-or-more)). "Built as" begins with the way, then a comma. The layers are divided by a `/`: what is in front, what is with the shape, what is behind. Behind it is a photograph only where the film [uses something in it](../../.agents/skills/make-launch-film/SKILL.md#a-picture-is-not-wallpaper).
+Six or more, each five seconds at most, and no two built the same way ([ways to build one](../../.agents/skills/make-launch-film/SKILL.md#2-six-worlds-or-more)). "Built as" begins with the way, then a comma. The layers are divided by a `/`: what is in front, what is with the shape, what is behind. Behind it is a photograph only where the film [uses something in it](../../.agents/skills/make-launch-film/SKILL.md#a-picture-is-not-wallpaper). The last column is the part of that picture which the shape is, and at least four of them differ: [it is never a badge](../../.agents/skills/make-launch-film/SKILL.md#the-shape-is-in-the-picture).
 
-| Seconds | The world | Built as | In front / with the shape / behind | What the product does there |
-| --- | --- | --- | --- | --- |
+| Seconds | The world | Built as | In front / with the shape / behind | What the product does there | The shape is |
+| --- | --- | --- | --- | --- | --- |
+
+**The first scene:** 
+
+Which world was finished before the others, who laid it beside Moons, and what they said: "the person" or "a new agent" ([step 5](../../.agents/skills/make-launch-film/SKILL.md#5-one-scene-then-twelve-stills)).
 
 ## How one picture becomes the next
 
