@@ -39,7 +39,7 @@ Write ten facts into `brief.md` that are true of this product or of its people, 
 
 ### Three ideas, as pictures
 
-Your first idea is everybody's, and so is the name drawn as a picture: two circles for "Overlap". Write it down, and leave it.
+Your first idea is everybody's, and so is the name drawn as a picture: a bridge for "Bridge". Write it down, and leave it.
 
 Draw three others in `ideas.tsx`, each round another shape, each one whole frame as finished as the film will be. No plan and no timing before that. `npm run stills -- <film> --ideas` lays them over Moons in `beside.jpg`.
 

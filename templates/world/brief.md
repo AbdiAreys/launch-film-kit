@@ -36,7 +36,7 @@ Ten facts that are true of this product or of the people who use it, and of no r
 
 **The film everybody would make for this, which I leave:** 
 
-The first thing you thought of, and what the name says when it is drawn: two circles for "Overlap".
+The first thing you thought of, and what the name says when it is drawn: a bridge for "Bridge".
 
 ## Three ideas
 
