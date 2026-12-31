@@ -76,10 +76,10 @@ export const themeFindings = (briefText) => {
   return hit ? [f('error', `The look in brief.md is a material ("${hit[0]}"). A film is art or flat motion, and a texture belongs to one thing in it for a few seconds: docs/pictures/level.md, "Art or flat, never a texture".`)] : [];
 };
 
-/** The look brief.md names: 'product' for the product's own screens on a quiet ground, where a new film starts. The others are films made of pictures (docs/pictures/README.md). */
+/** The look brief.md names: 'world' for many layered places round one shape, where a new film starts, 'product' for the product's own screens, 'act' for one thing that acts. The others are the older films made of pictures (docs/pictures/README.md). */
 export const lookOf = (briefText) => /^\*\*Look:\*\*\s*(\w+)/im.exec(String(briefText ?? ''))?.[1]?.toLowerCase() ?? '';
-/** The two kinds the method is about: 'product', the product's own screen, and 'act', one real thing that acts out what the product does (docs/act-film.md). Both are one stage with a plan of what stays, and have few rules. */
-export const staged = (briefText) => ['product', 'act'].includes(lookOf(briefText));
+/** The three kinds the method is about: 'world' (make-launch-film), 'product' (docs/screen-film.md) and 'act' (docs/act-film.md). Each is one stage with a plan of what stays, is proved in twelve stills, and has few rules. */
+export const staged = (briefText) => ['world', 'product', 'act'].includes(lookOf(briefText));
 
 /** What the starter films (templates/) say and wear. A film that still shows any of it is not finished. */
 export const starterFindings = (sources) => {
@@ -88,7 +88,7 @@ export const starterFindings = (sources) => {
     const text = String(source);
     const left = ['Live by sunrise', 'What it is, in five words', 'flash-aurora', 'const CROWD = Array.from({length: 35}, (_, i): Required<Box> => ({x: -75'].filter((s) => text.includes(s));
     if (left.length) out.push(f('error', `${file} still shows the starter film (${left[0]}). Put the film's own thing there.`));
-    if (['#1B6F7A', '#F6E3C0', '#F2A81D'].every((c) => text.includes(c))) out.push(f('error', `${file} still has the starter film's colours. Yours come from the product, or from your own pictures: npm run photos -- inks (docs/pictures/taste.md).`));
+    if ([['#1B6F7A', '#F6E3C0', '#F2A81D'], ['#2431E8', '#FF4A2B', '#0F4A38']].some((worn) => worn.every((c) => text.includes(c)))) out.push(f('error', `${file} still has the starter film's colours. Yours come from the product, or from your own pictures: npm run photos -- inks (docs/pictures/taste.md).`));
   }
   return out;
 };
@@ -163,6 +163,26 @@ const viewFindings = (text) => {
   return out;
 };
 
+/** How many places a world film goes through, how many layers each has, and how long it may stay in one, in seconds. films/moons has ten and films/press seven. After the method began with act films, agent
+ * after agent made the same film, a cut-out on a flat ground with one large word, and their owner said: "i want unique depth, not the same design every single time with different animals". */
+export const WORLDS = 6;
+export const LAYERS = 3;
+export const ONE_WORLD = 5;
+const first = (cell) => String(cell ?? '').split(/[,;:]/)[0].toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const worldFindings = (text) => {
+  const rows = tableRows(text, 'the worlds').filter((r) => r.some(Boolean));
+  const full = rows.filter((r) => says(r[1]) && says(r[2]) && says(r[3]));
+  if (full.length < WORLDS) return [f('error', `brief.md plans ${full.length} of at least ${WORLDS} worlds. Under "## The worlds": the seconds, what is seen, how it is built, what is in front / with the shape / behind it, what the product does there (make-launch-film, step 2).`)];
+  const out = [];
+  const twice = full.filter((r, i) => full.findIndex((o) => first(o[2]) === first(r[2])) !== i);
+  if (twice.length) out.push(f('error', `Two worlds are built the same way: "${twice[0][2]}". Another picture in the same layout is the same world, so build it another way (make-launch-film, step 2).`));
+  const flat = full.filter((r) => r[3].split('/').filter(says).length < LAYERS);
+  if (flat.length > 1) out.push(f('error', `${flat.length} worlds have fewer than ${LAYERS} layers (${flat.slice(0, 3).map((r) => `"${r[1]}"`).join(', ')}). What is in front / with the shape / behind it, with a "/" between them. One world may stand alone (make-launch-film, step 3).`));
+  const long = full.filter((r) => { const [a, b] = [...r[0].matchAll(/\d+(?:\.\d+)?/g)].map(Number); return b - a > ONE_WORLD; });
+  if (long.length) out.push(f('error', `"${long[0][1]}" stays from ${long[0][0]}. No world stays longer than ${ONE_WORLD} seconds: the product does the next thing, and that brings the next one (make-launch-film, step 2).`));
+  return out;
+};
+
 /** The most hard cuts a film about a product plans. The three it was learned from have three, none and none. */
 const PLANNED_CUTS = 3;
 /** One case that the whole film follows, and for every large change what stays on screen while it happens. Films whose brief had neither came out with a good idea and stiff movement: each scene
@@ -170,23 +190,31 @@ const PLANNED_CUTS = 3;
 export const stageFindings = (briefText, timing) => {
   const out = [];
   const text = String(briefText ?? '');
-  const act = lookOf(text) === 'act';
+  const [act, world] = [lookOf(text) === 'act', lookOf(text) === 'world'];
   const line = (name) => new RegExp(`^\\*\\*${name}:\\*\\*[ \\t]*(.*)$`, 'im').exec(text)?.[1] ?? '';
   if (act) {
     if (says(line('The act')) < 4) out.push(f('error', 'brief.md names no act. After "**The act:**" goes what the product does, as one verb, and the real thing that does it with its own body (docs/act-film.md, step 1).'));
     const things = line('Eight things').split(/[,;]/).filter((x) => x.trim()).length;
     if (things < 8) out.push(f('error', `brief.md has ${things} of eight things. After "**Eight things:**" go eight that could act it out, from eight corners of life, with commas between them. The first three are everybody's (docs/act-film.md, step 1).`));
     out.push(...viewFindings(text));
-  } else if (says(line('The one case')) < 4) out.push(f('error', 'brief.md names no case. After "**The one case:**" goes the one thing with a name and a number that the whole film follows, from the trouble to the end (make-launch-film, step 1).'));
+  } else if (world) {
+    if (says(line('The shape')) < 4) out.push(f('error', 'brief.md names no shape. After "**The shape:**" goes the one outline that stays while everything round it changes, and where in the product it comes from (make-launch-film, step 1).'));
+    if (says(line('Only for them')) < 6) out.push(f('error', 'brief.md does not say what makes this film theirs. After "**Only for them:**" goes what in it would be false with a rival\'s name on it (make-launch-film, step 1).'));
+    out.push(...worldFindings(text));
+  } else if (says(line('The one case')) < 4) out.push(f('error', 'brief.md names no case. After "**The one case:**" goes the one thing with a name and a number that the whole film follows, from the trouble to the end (docs/screen-film.md, step 1).'));
   const rows = tableRows(text, 'becomes the next').filter((r) => r.some(Boolean));
   const least = act ? 4 : 5;
-  if (rows.length < least) return [...out, f('error', `brief.md does not say how one picture becomes the next: ${rows.length} of at least ${least} changes. Under "## How one picture becomes the next": the event, what is there, what of it stays, what it becomes (make-launch-film, step 6).`)];
+  if (rows.length < least) return [...out, f('error', `brief.md does not say how one picture becomes the next: ${rows.length} of at least ${least} changes. Under "## How one picture becomes the next": the event, what is there, what of it stays, what it becomes (${world ? 'make-launch-film, step 4' : 'docs/screen-film.md, step 6'}).`)];
   const known = new Set(Object.values(timing?.shots ?? {}).flatMap((s) => Object.keys(s.events ?? {})));
   const strange = !timing ? [] : rows.map((r) => r[0].replace(/`/g, '').replace(/^\w+\./, '')).filter((n) => !known.has(n));
   if (strange.length) out.push(f('error', `${strange.length === 1 ? 'A change happens' : `${strange.length} changes happen`} on an event that is not in timing.ts: ${strange.slice(0, 4).join(', ')}. The first column is the name of the event.`));
   const swaps = rows.filter((r) => !r[2] || /^(?:nothing|none|no\b|-)/i.test(r[2]));
-  const cuts = act ? 1 : PLANNED_CUTS;
-  if (swaps.length > cuts) out.push(f('error', `In ${swaps.length} of ${rows.length} changes nothing stays: that is a film of slides. ${act ? 'One hard cut' : 'Three hard cuts'} at most. In the others one thing is there before, during and after, and the eye follows it (make-launch-film, step 6).`));
+  const cuts = act || world ? 1 : PLANNED_CUTS;
+  if (swaps.length > cuts) out.push(f('error', `In ${swaps.length} of ${rows.length} changes nothing stays: that is a film of slides. ${cuts === 1 ? 'One hard cut' : 'Three hard cuts'} at most. In the others one thing is there before, during and after, and the eye follows it (${world ? 'make-launch-film, step 4' : 'docs/screen-film.md, step 6'}).`));
+  const ways = world ? rows.map((r) => first(r[4])) : [];
+  if (ways.some((w) => !w)) out.push(f('error', 'A change in brief.md has no way. The last column says how it happens, in the words of docs/scope.md or your own (make-launch-film, step 4).'));
+  const worn = ways.find((w, i) => w && ways.indexOf(w) === i && ways.filter((o) => o === w).length > 2);
+  if (worn) out.push(f('error', `${ways.filter((o) => o === worn).length} changes happen in one way ("${worn}"). No way more than twice in a film (make-launch-film, step 4).`));
   return out;
 };
 

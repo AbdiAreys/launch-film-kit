@@ -23,6 +23,8 @@ A thing that is done with such conviction that nobody else would have done it is
 - `gap`: `none` when both could hang in one exhibition, `some` when one is weaker and still belongs there, `class` when the weaker one is a class below, and hanging it there would embarrass somebody.
 - `lacks`: the one thing the weaker one lacks, said so that its maker would know what to do next. Name a frame.
 - `average`, for each film: would most capable designers, or most programs, have arrived at about this for such a product? `yes` or `no`, and the frame that shows it.
+- `template`, for each film: take its main thing out and put another in its place, another animal, another object, another photograph. Does the design work just as well, with the same frames? `yes` or `no`. A design that grew out of its thing falls apart when the thing is gone.
+- `places`, for each film: how many really different places or pictures the twelve frames show, as a number. The same build with another ground, another word or another photograph is the same place.
 
 ## Answer
 
@@ -30,6 +32,6 @@ Then this JSON and nothing after it. `codes` are the three letters drawn at the 
 
 ```json
 {"told": "nothing", "codes": {"A": "ABC", "B": "ABC"}, "better": "A or B", "gap": "none, some or class", "lacks": "",
- "A": {"average": "yes or no", "why": "", "frames": [{"n": 1, "layout": "", "fills": "picture", "tells": []}]},
- "B": {"average": "yes or no", "why": "", "frames": []}}
+ "A": {"average": "yes or no", "template": "yes or no", "places": 0, "why": "", "frames": [{"n": 1, "layout": "", "fills": "picture", "tells": []}]},
+ "B": {"average": "yes or no", "template": "yes or no", "places": 0, "why": "", "frames": []}}
 ```

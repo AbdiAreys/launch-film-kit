@@ -1,0 +1,82 @@
+# __NAME__
+
+The method is [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md). This page is what you decided on the way, in short lines.
+
+## What they said
+
+The person's own words, copied and never improved: what the film must say, the films they love, the music they would play under it, where and when it goes out. Then what you took for granted.
+
+-
+
+**Look:** world
+
+Six places or more round one shape. For the product on its own screen, start again with `npm run new -- <film> --screen`.
+
+**Energy:** lively
+
+**Music:** dark techno
+
+What the person would play under it. Left alone: slow, heavy, hypnotic techno ([which music](../../docs/craft-sound.md#which-music)). "playful" only when they ask for it.
+
+**Code on screen:** no
+
+"yes" when the people who use the product write code. "last card" for the one line that installs it.
+
+## Claims allowed on screen
+
+Word for word, each with who said it. Nothing else is claimed.
+
+-
+
+## What only they have
+
+Ten facts that are true of this product or of the people who use it, and of no rival ([step 1](../../.agents/skills/make-launch-film/SKILL.md#1-what-only-they-have)).
+
+-
+
+**The film everybody would make for this, which I leave:** 
+
+**The shape:** 
+
+The one outline that keeps its place while everything round it changes, and where in the product it comes from.
+
+**The family of pictures:** 
+
+Where in their world that shape already is, and the two other kinds you looked at and left.
+
+**Only for them:** 
+
+What in this film would be false with a rival's name on it.
+
+## What it does, and who asks
+
+Every line of the film, and what does it on screen while it is there. Whoever reads only the second column can say what the product does ([explain it](../../docs/pictures/explain.md)).
+
+| The line | What proves it, without words | Seconds |
+| --- | --- | --- |
+
+## The worlds
+
+Six or more, each five seconds at most, and no two built the same way ([ways to build one](../../.agents/skills/make-launch-film/SKILL.md#2-six-worlds-or-more)). "Built as" begins with the way, then a comma. The layers are divided by a `/`: what is in front, what is with the shape, what is behind.
+
+| Seconds | The world | Built as | In front / with the shape / behind | What the product does there |
+| --- | --- | --- | --- | --- |
+
+## How one picture becomes the next
+
+Written before anything moves. "At" is the name of the event: write it into `timing.ts` now, with its beat, in place of the starter's. The way is one from [the scope](../../docs/scope.md#how-one-thing-becomes-the-next) or your own, none more than twice. If nothing stays, write `Nothing: a cut, because ...`. One of those at most.
+
+| At | What is there | What of it stays | What it becomes | The way |
+| --- | --- | --- | --- | --- |
+
+## The look
+
+One line each: the light and where it comes from, the colour that is held back and what it means, the face of the letters, the film's own way of moving. Then: what would make somebody think this is another film from this kit, and what you did about it.
+
+-
+
+## Cuts
+
+One line for each cut: what changed, and what the person said about it, in their words. Under it, for the next round, at most four faults: the frames, what is wrong, what will be there instead.
+
+-

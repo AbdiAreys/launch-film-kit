@@ -1,6 +1,6 @@
 # Craft: what good launch films do
 
-> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [screen film](../.agents/skills/make-launch-film/SKILL.md), [act film](act-film.md),
+> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [world film](../.agents/skills/make-launch-film/SKILL.md), [screen film](screen-film.md), [act film](act-film.md),
 > [film made of pictures](pictures/README.md).
 
 Start here, then open the page for the job in front of you:

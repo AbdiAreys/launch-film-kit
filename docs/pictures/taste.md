@@ -1,6 +1,6 @@
 # Where taste comes from: find it, never invent it
 
-> For [films made of pictures](README.md). A film about a product follows [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+> For [films made of pictures](README.md). [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md) is the method of a new film, and wins where the two disagree.
 
 The films made with this kit that looked good on the first try had one thing in common, and it was not a style. **Almost nothing in them was made up.** The colours, the shape and the layout were read off something that was already good, a product's own control or a picture by somebody better, so only a few things were left to decide.
 The films that looked cheap were the other way round: a theme thought of in words, colours typed in as hex, a layout made from boxes, and then forty seconds of it.
@@ -92,7 +92,7 @@ One still, at full size, before anything moves: the frame is full, and one thing
 
 ## 5. Eight seconds from that frame
 
-Start on it, and let [every thing be made out of the last one](chains.md#ways-one-thing-becomes-another): asked, done, had. `npm run new` gives you a film of ten seconds that is built exactly this way, to see how one thing comes out of another. It is one idea from its first frame to its last, and it meets the numbers that yours is held to.
+Start on it, and let [every thing be made out of the last one](chains.md#ways-one-thing-becomes-another): asked, done, had. `npm run new -- <film> --picture` gives you a film of ten seconds that is built exactly this way, to see how one thing comes out of another. It is one idea from its first frame to its last, and it meets the numbers that yours is held to.
 
 - **Settle the movement before you polish anything.** [Burst, then rest](level.md#burst-then-rest): write the table "What moves, and what rests" in `brief.md` first, then draw. A proof that is short of it is not graded.
 - **Both ends of size, close together.** Within five seconds something is so near that it runs over the edges, and something is small and alone in a lot of room. A film that keeps one distance is a slide show, however well it moves.

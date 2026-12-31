@@ -6,9 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **A new film is a world film, the way Moons and Press are made.** One shape of the product goes through six whole places or more. Each is built another way, at least three layers deep, and stays five seconds at most; each becomes the next, and no way of changing comes more than twice. [make-launch-film](.agents/skills/make-launch-film/SKILL.md) is that method now, and [the scope](docs/scope.md) is what 69 launch films, Moons and Press have in common: what to take over, and what never.
+  The method used to offer an act film first, and to look for ideas in nature. Agent after agent made one cut-out animal on a flat ground with a huge word behind it. The owner of the kit: "i want unique depth, not the same design every single time with different animals", and of Moons: "it was exactly the type I wanted produced consistently".
+- `npm run new -- <film>` starts a world film. A film on the product's own screen is `--screen`, and its method has a page of its own, [a screen film](docs/screen-film.md). An [act film](docs/act-film.md) is made only when somebody asks for one.
+- `check` asks a world film's brief for its shape, for what is true of no rival, for the six worlds with their layers, and for the way each one becomes the next. The two reviewers of the design are asked whether another thing could take the place of the main one, and how many different places they see. If it could, or if there are fewer than six, the look is `not yet`.
 - **An act film shows its one thing in at least four pictures, and none of them for longer than five seconds** ([step 2](docs/act-film.md#2-its-photographs)). The page used to ask for one large picture that keeps its place. An agent that followed it made a film with a good idea and one starfish from above in it, and the person it was made for said: "the image stays too stagnant in this film". It had met every number, because a ground that changes colour counts as movement.
   Now `brief.md` plans the pictures before the first is taken, `check` asks for that plan, `npm run bar` says how long a film shows one and the same photograph, and the reviewers look for it too. Between two pictures the thing still stands and rests.
 - [Rooster](films/rooster/README.md#from-never-to-five-rests) rests. Its third cut is 14 seconds long, with the same pictures and moves: every word stands once it is there, and what trembled settles.
+
+### Added
+
+- [world.tsx](src/engine/world.tsx): layers at a depth, one light, and the next world seen through the shape until it is everywhere ([parts](docs/parts.md#depth-and-the-way-into-the-next-world)).
+
+### Fixed
+
+- The phone copy of `npm run master` has the sound of the 1080p copy. At 128 kb/s the encoder put a blow of 6 dB over full scale into a mix that had none.
+- `npm run qa -- <film> --status` stopped with an error on a film whose design had been looked at.
 
 ## [0.3.0] - 2026-12-30
 

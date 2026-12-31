@@ -1,6 +1,6 @@
 # Tech: a film that looks like the product was built by people who know what they are doing
 
-> For [films made of pictures](README.md). A film about a product follows [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md), which asks for calm words and rests, and wins where the two disagree.
+> For [films made of pictures](README.md). [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md) is the method of a new film, and wins where the two disagree.
 
 `**Look:** tech` in `brief.md` chooses it. A new film starts from [kinetic](kinetic.md). Take this look instead when the best thing you have is the real screen, and the owner wants to see it: an interface
 people already know. It [moves like Press](plates.md#move-it-like-press) too.

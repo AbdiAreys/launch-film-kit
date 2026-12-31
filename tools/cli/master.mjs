@@ -172,7 +172,7 @@ for (let tries = 0; tries < 3; tries++) {
   const v = `scale=${pw}:${ph}:flags=lanczos,${setparams}`;
   const vopts = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', `${kbps}k`, '-maxrate', `${Math.round(kbps * 1.6)}k`, '-bufsize', `${kbps * 2}k`, '-pix_fmt', 'yuv420p', '-g', gop];
   if (run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', picture, '-vf', v, ...vopts, '-pass', '1', '-passlogfile', log, '-an', '-f', 'null', os.devNull]) !== 0) die('The first pass of the phone copy failed.');
-  const args = ['-hide_banner', '-loglevel', 'error', '-y', '-i', picture, ...audioIn, '-vf', v, ...vopts, '-pass', '2', '-passlogfile', log, ...tags, ...(mix ? aac(128) : ['-an']), '-shortest', '-movflags', '+faststart', files.phone];
+  const args = ['-hide_banner', '-loglevel', 'error', '-y', '-i', picture, ...audioIn, '-vf', v, ...vopts, '-pass', '2', '-passlogfile', log, ...tags, ...(mix ? aac(256) : ['-an']), '-shortest', '-movflags', '+faststart', files.phone];
   if (run('ffmpeg', args) !== 0) die('The second pass of the phone copy failed.');
   if (fs.statSync(files.phone).size < 29e6) break;
   kbps = Math.floor(kbps * 0.8);

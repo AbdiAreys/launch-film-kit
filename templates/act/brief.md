@@ -10,7 +10,7 @@ The person's own words, copied and never improved: what the film must say, the f
 
 **Look:** act
 
-One real thing acts out what the product does. For a film that stands on the product's screen, start again with `npm run new -- <film>`.
+One real thing acts out what the product does. Only when the person asked for one. For a film that goes through many places, start again with `npm run new -- <film>`.
 
 **Music:** dark techno
 

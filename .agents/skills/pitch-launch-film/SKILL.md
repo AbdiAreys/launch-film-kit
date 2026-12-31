@@ -11,29 +11,23 @@ can be beautiful. So say [what the product does](../../../docs/pictures/explain.
 
 **Which idea you are looking for:**
 
-- A [screen film](../make-launch-film/SKILL.md#1-one-case-in-six-lines) needs one case with a name and a number, and one picture of the product's verb that can fill a frame from edge to edge. Take steps 1 to 3 here, then write ten pairs of a case and a picture.
-- An [act film](../../../docs/act-film.md#1-the-verb-and-eight-things) needs one real thing that does the verb with its own body. Take steps 1 to 3 here, then twenty things instead of eight.
-- A [film made of pictures](../../../docs/pictures/README.md) needs a chain. Take all six steps.
+- A [world film](../make-launch-film/SKILL.md), which a new film is, needs one shape, six places it is found in, and a chain that goes through them. Take all six steps.
+- A [screen film](../../../docs/screen-film.md#1-one-case-in-six-lines) needs one case with a name and a number, and one picture of the product's verb that can fill a frame from edge to edge. Take steps 1 to 3, then write ten pairs of a case and a picture.
+- An [act film](../../../docs/act-film.md#1-the-verb-and-eight-things) needs one real thing that does the verb with its own body. Only when the person asks for one.
 
 The tests at the end are for all three.
 
 ## Something that was true before the product
 
-Moons, Chameleon and Rooster are the films of this kit whose ideas the person they were made for called "very cool, and unique". This is what they have in common. Each begins with a fact about the world that was there long before the product, and that already says what the product does:
+People have always drawn round things, the moon, a wheel, a dance, a song in a circle, each in their own way, and the round play button is in all of them already. That is [Moons](../../../films/moons/README.md). A slice of melon, a letter A, a mountain and a guitar pick are one shape, and it is the play button. That is [Press](../../../films/press/README.md). Neither was thought up: both were there, and somebody noticed.
 
-| Film | The fact | What it says about the product |
-| --- | --- | --- |
-| [Chameleon](../../../films/chameleon/README.md) | It changes its skin and stays the same animal, and its tongue is quicker than you can see | The same voice, at once, in another language. The product is called Tongues |
-| [Rooster](../../../films/rooster/README.md) | Every language writes its cry in another way, and it is the same bird | The same |
-| [Moons](../../../films/moons/README.md) | People have always drawn round things, the moon, a wheel, a dance, a song in a circle, each in their own way | The round play button is in all of them already. Press it, and the picture round it changes |
+So before any film, look for **one thing that has been true for a long time in ten different places,** and that your product is the newest case of. Go through the world of the people who use it, their work, their city, their hours, their tools, what they read, wear, play and keep, and through music, maps, games, printing, sport, building, the sky. Write ten places down and look each one up. Keep the thing when
 
-So before any film, write **ten true sentences about the world that contain the product's verb**, from nature, sport, kitchens, old crafts, language, music, maps. Look each one up. Keep the ones that
+- every place is another picture, with its own scale, light and age,
+- somebody would tell it at dinner, without the product,
+- the product's own shape or gesture is in all of them, and nobody has to explain it.
 
-- are worth telling somebody at dinner, without the product,
-- need no explanation once the product's name is added,
-- can be photographed, and are something else in every picture, or do it again and again.
-
-A comparison that you made up is no fact. A bridge does not connect teams, and nobody has ever said "the brain of your company" at dinner.
+**One animal that does what the product does is not such a thing.** It is one place. It gave four films in a row that were one film, and their owner said so. A comparison that you made up is none either: a bridge does not connect teams, and nobody has ever said "the brain of your company" at dinner.
 
 ## How to get there
 

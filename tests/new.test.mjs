@@ -6,7 +6,8 @@ import test from 'node:test';
 import {pathToFileURL} from 'node:url';
 import {ROOT} from '../tools/cli/lib.mjs';
 import {lookOf} from '../tools/cli/check-rules.mjs';
-import {fill, musicPlan, newFilm, tokens} from '../tools/cli/new.mjs';
+import {fill, kindOf, musicPlan, newFilm, tokens} from '../tools/cli/new.mjs';
+import {cast, opened, pass, round} from '../src/engine/depth.ts';
 
 // a folder that looks like a checkout: the engine's grid maths, which every timing.ts imports
 const checkout = () => {
@@ -16,10 +17,50 @@ const checkout = () => {
   return root;
 };
 
-test('new: a film starts as a product film, nearly empty, with its brief, its sound and nothing to copy', () => {
+const FILES = ['Film.tsx', 'banned.txt', 'brief.md', 'credits.md', 'fonts.json', 'index.ts', 'kit.tsx', 'sound/music-plan.json', 'sound/score.json', 'sound/sfx-plan.json', 'timing.ts'];
+
+test('new: a film starts as a world film, with its brief, its sound and six worlds that show how it is built', async () => {
   const root = checkout();
-  const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 10});
-  assert.deepEqual(files, ['Film.tsx', 'banned.txt', 'brief.md', 'credits.md', 'fonts.json', 'index.ts', 'kit.tsx', 'sound/music-plan.json', 'sound/score.json', 'sound/sfx-plan.json', 'timing.ts']);
+  assert.deepEqual(newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 14}), FILES);
+  const of = (f) => fs.readFileSync(path.join(root, 'films', 'northwind', f), 'utf8');
+  for (const f of FILES) assert.doesNotMatch(of(f), /__[A-Z_0-9]+__/, `${f} has no unfilled token`);
+  for (const f of FILES.filter((x) => x.endsWith('.json'))) JSON.parse(of(f));
+  assert.match(of('kit.tsx'), /NAME = "Northwind \\"Pro\\""/);
+  assert.equal(lookOf(of('brief.md')), 'world');
+  assert.ok(!fs.existsSync(path.join(root, 'public', 'northwind', 'photos')), 'no picture comes with it');
+  // the changes come in the order they are told in, and every request is typed before the change it causes
+  const {E} = await import(pathToFileURL(path.join(root, 'films', 'northwind', 'timing.ts')).href);
+  const order = ['askBig', 'big', 'rings', 'askAll', 'all', 'letters', 'askOne', 'one', 'name', 'line'];
+  assert.deepEqual(Object.keys(E), order);
+  order.slice(1).forEach((k, i) => assert.ok(E[k] > E[order[i]], `${k} comes after ${order[i]}`));
+});
+
+test('new: one kind of film at a time, and a world film when none is named', () => {
+  assert.equal(kindOf({}), 'world');
+  assert.equal(kindOf({screen: true}), 'screen');
+  assert.throws(() => kindOf({screen: true, act: true}), /one kind: choose --screen or --act/);
+});
+
+test('depth: an opening is the shape at first and the whole frame at the end, and what is near passes faster', () => {
+  const frame = {x: 700, y: 500, w: 1920, h: 1080, turn: 45};
+  const inside = (pts, [px, py]) => pts.reduce((on, [x, y], i) => { const [u, v] = pts[(i + 1) % pts.length]; return y > py !== v > py && px < ((u - x) * (py - y)) / (v - y) + x ? !on : on; }, false);
+  const star = Array.from({length: 80}, (_, i) => { const a = (2 * Math.PI * i) / 80; const r = 90 + 40 * Math.cos(4 * a); return [r * Math.cos(a), r * Math.sin(a)]; });
+  for (const shape of [round(100), star, [[-200, -40], [200, -40], [200, 40], [-200, 40]]]) {
+    opened(shape, 0, frame).forEach(([x, y], i) => assert.ok(Math.hypot(x - 700 - shape[i][0], y - 500 - shape[i][1]) < 1e-9, 'at 0 it is the shape, in its place'));
+    for (const corner of [[1, 1], [1919, 1], [1919, 1079], [1, 1079]]) assert.ok(inside(opened(shape, 1, frame), corner), `at 1 it holds ${corner}`);
+  }
+  for (const z of [0, 0.5, 1, 3]) assert.equal(pass(z, 1, 0), 1, 'in its place nothing is moved');
+  assert.equal(pass(0, 0.2, 0), 1, 'the ground stands still');
+  assert.ok(pass(3, 1, 0.5) > pass(1, 1, 0.5) && pass(1, 1, 0.5) > pass(0.3, 1, 0.5), 'leaving, the near one is ahead');
+  assert.ok(pass(3, 0.5) < pass(1, 0.5) && pass(1, 0.5) < 1, 'coming, it has further to go');
+  assert.equal(cast(0), undefined);
+  assert.match(cast(20), /^drop-shadow\(7\.0px 20\.0px/);
+});
+
+test('new --screen: a film on the product\'s own screen starts nearly empty, with nothing to copy', () => {
+  const root = checkout();
+  const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 10, screen: true});
+  assert.deepEqual(files, FILES);
   const of = (f) => fs.readFileSync(path.join(root, 'films', 'northwind', f), 'utf8');
   for (const f of files) assert.doesNotMatch(of(f), /__[A-Z_0-9]+__/, `${f} has no unfilled token`);
   for (const f of files.filter((x) => x.endsWith('.json'))) JSON.parse(of(f));
@@ -60,9 +101,9 @@ test('new: the starter timing is clean for other tempos and lengths', async () =
   const grid = await import(pathToFileURL(path.join(ROOT, 'src', 'engine', 'grid.ts')).href);
   for (const [bpm, bars] of [[90, 5], [112.5, 12], [120, 40], [150, 24]]) {
     const root = checkout();
-    for (const kind of ['x', 'p', 'a']) {
+    for (const kind of ['w', 's', 'p', 'a']) {
       const id = kind;
-      newFilm({root, id, bpm, bars, picture: kind === 'p', act: kind === 'a'});
+      newFilm({root, id, bpm, bars, screen: kind === 's', picture: kind === 'p', act: kind === 'a'});
       const {TIMING} = await import(pathToFileURL(path.join(root, 'films', id, 'timing.ts')).href + `?${bpm}-${bars}`);
       assert.deepEqual(grid.timingProblems(TIMING), [], `${id}: ${bpm} BPM, ${bars} bars`);
       assert.equal(TIMING.grid.total, grid.makeGrid(bpm, bars).total);

@@ -149,6 +149,8 @@ side before a cut is shown.
 **The made-up room lost the viewer in the fourth second.** A film opened on real old prints, and its owner called that part the best yet. Then came a room, a desk and a notebook from an image model, and "u lost the visual taste right after". With
 real plates to the end the same story kept them. Rule: one kind of picture from the first frame to the last, and nothing generated in between ([plates](pictures/plates.md)).
 
+**One method, one film, four animals.** The kit offered its shortest method first, one real thing that acts out the product, and told agents to look for ideas in nature. They made a chameleon, a rooster, a starfish and five ducks, all cut out on a flat ground with one huge word behind them. Asking for four pictures of the animal instead of one gave the same film with four pictures. Their owner: "at this rate it'll never design something like the moons film". Rule: [six places, each built another way](../.agents/skills/make-launch-film/SKILL.md#2-six-worlds-or-more), and when two films in a row look alike, the fault is in the method and not in the films.
+
 **A coupon told the story.** Two films explained a double charge with a printed coupon that came back twice. The owner liked the design and wanted the coupon gone. A prop is a second story. Rule:
 [show what goes wrong on the thing itself](pictures/explain.md#show-what-goes-wrong-on-the-thing-itself).
 

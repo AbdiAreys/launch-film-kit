@@ -1,6 +1,6 @@
 # Craft: motion, type and interface
 
-> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [screen film](../.agents/skills/make-launch-film/SKILL.md), [act film](act-film.md),
+> For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [world film](../.agents/skills/make-launch-film/SKILL.md), [screen film](screen-film.md), [act film](act-film.md),
 > [film made of pictures](pictures/README.md).
 
 Curves, durations, sizes and twelve moves, from 39 launch films ([how we studied them](craft.md)). Frames are at 30 per second. Sizes are shares of frame height (H).

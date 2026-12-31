@@ -1,8 +1,8 @@
 # Films made of pictures
 
-One shape of the product is found in many real pictures, and one thing becomes the next. [Moons](../media/moons.jpg) and [Press](../media/press.jpg) are such films. Make one when what people get with the product is worth looking at, and is something else each time, or when there is no screen to show. ([The other two kinds](../../.agents/skills/make-launch-film/SKILL.md#first-which-film).) `npm run new -- <film> --picture` begins it.
+**A new film starts with [make-launch-film](../../.agents/skills/make-launch-film/SKILL.md#first-which-film), which grew out of these pages and is shorter.** It wins where the two disagree, and sends you here for one thing at a time: [chains](chains.md), [flashes](flashes.md), [plates](plates.md), [burst, then rest](level.md#burst-then-rest). What follows is the longer method that [Moons](../media/moons.jpg) and [Press](../media/press.jpg) were made with. `npm run new -- <film> --picture` still begins a film by it.
 
-Their pages have rules of their own. Once you are here, stay here. One rule is the same everywhere: [burst, then rest](level.md#burst-then-rest).
+Its pages have rules of their own. If you begin here, stay here. One rule is the same everywhere: [burst, then rest](level.md#burst-then-rest).
 
 You are the director, and [the level is enterprise, always](../standard.md#enterprise-level-always): a film that a company would pay a studio for. Nobody has to ask for it, and only the best of what you make goes on. First say what the product does, so plainly that it can be shown. Then find one chain of things, each turning into
 the next, that shows it being done. Prove it moving in eight seconds. Then build it, look at it, and fix it until a stranger stops for it.
@@ -13,7 +13,7 @@ Deliver a 16:9 film cut on a beat grid, a 1080p copy under 30 MB, a keyframe she
 ## What to read, and when
 
 `npm run new -- <film> --picture`. Then seven files before the first frame: this one, [explain it first](explain.md), [where taste comes from](taste.md), [the level](level.md), [chains](chains.md), the page of your look
-([kinetic](kinetic.md), where a new film starts, or [tech](tech.md)) and [parts](../parts.md). The level says what a finished film does; [the standard](../standard.md) is what it is graded on. Open the rest when you get there:
+([kinetic](kinetic.md) or [tech](tech.md)) and [parts](../parts.md). The level says what a finished film does; [the standard](../standard.md) is what it is graded on. Open the rest when you get there:
 
 | Step | Open |
 | --- | --- |
@@ -54,7 +54,7 @@ The commands, engine and fonts are in this folder. If the folder you are in has 
 `https://github.com/AbdiAreys/launch-film-kit` next to the product, run `npm install` there, and make the film in that copy.
 Never build inside a plugin's cache.
 
-The starter film from `npm run new` is ten seconds long, moves and has a tune. It is one idea, [the product's button made many](kinetic.md#one-thing-made-many), with one [flash](flashes.md) in it, Learn how one thing comes out of another in it, then replace all of it: `npm run check` fails a film that still
+The starter film from `npm run new -- <film> --picture` is ten seconds long, moves and has a tune. It is one idea, [the product's button made many](kinetic.md#one-thing-made-many), with one [flash](flashes.md) in it, Learn how one thing comes out of another in it, then replace all of it: `npm run check` fails a film that still
 has its picture, colours or words. A new film is as long as its proof, and gets more bars in `timing.ts` when the proof holds.
 
 Then send the owner **one** message: what you read about the product, the four things only they can answer (what it must
@@ -75,7 +75,7 @@ not depend on the answer.
 
 Six steps. Each has one gate, and a gate is something you look at, never a form you fill in.
 
-**1. Say what it does.** `npm run new -- <film>`, then `brief.md`. First [the four plain lines](explain.md#1-four-plain-lines-before-any-idea): who, what they ask for in their own words, what the product
+**1. Say what it does.** `npm run new -- <film> --picture`, then `brief.md`. First [the four plain lines](explain.md#1-four-plain-lines-before-any-idea): who, what they ask for in their own words, what the product
 does with it that can be seen, what they have afterwards. Then the table: every line of the film, and what does it on screen while it is there. Then the claims the owner
 confirmed, and six to ten specific things to show. If the brand is only a name and a mark, make its set-up first.
 Watch two to four films the owner loves: they set the level and are never the source.

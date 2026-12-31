@@ -282,7 +282,7 @@ export const readDesign = (text) => {
       return null;
     }
     const frames = x.frames.map((f, i) => ({n: Number(f?.n) || i + 1, layout: String(f?.layout ?? '').trim(), fills: String(f?.fills ?? '').trim(), tells: (Array.isArray(f?.tells) ? f.tells : []).map((t) => String(t).trim().toLowerCase()).filter((t) => t in TELLS)}));
-    return {average: /^y/i.test(String(x.average ?? '')), why: String(x.why ?? '').trim(), frames};
+    return {average: /^y/i.test(String(x.average ?? '')), template: /^y/i.test(String(x.template ?? '')), places: Number(x.places) || null, why: String(x.why ?? '').trim(), frames};
   };
   const codes = Object.fromEntries(['A', 'B'].map((l) => [l, String(parsed.codes?.[l] ?? '').toUpperCase()]));
   return {better: ['A', 'B'].includes(parsed.better) ? parsed.better : 'same', gap: ['some', 'class'].includes(parsed.gap) ? parsed.gap : 'none', lacks: String(parsed.lacks ?? '').trim(), codes, A: film('A'), B: film('B'), problems};
@@ -292,9 +292,10 @@ export const readDesign = (text) => {
 const AVERAGE_FRAMES = 7 / 12;
 /**
  * Two reviewers on the look of one film. `views` is [{film, better, gap, lacks}], `better` said as this, other or same. It is designed unless both say that it is what most would have made, or that it is
- * a class below, or most of its frames carry a mark of the average for both of them. A film may lose against the example and still be designed.
+ * a class below, or most of its frames carry a mark of the average for both of them. A film may lose against the example and still be designed. With `worlds`, the least number of places it has to show, it
+ * is also stopped when both could swap its main thing for another, or both count fewer places: one design "with different animals" was made again and again, and each time it met every number.
  */
-export const combineDesign = (views) => {
+export const combineDesign = (views, {worlds = 0} = {}) => {
   const [a, b] = views.map((v) => v.film);
   const marked = (b?.frames ?? []).filter((f) => f.tells.length && a.frames.some((g) => g.n === f.n && g.tells.length)).map((f) => f.n);
   const count = {};
@@ -303,6 +304,8 @@ export const combineDesign = (views) => {
   const reasons = [];
   if (views.length > 1 && views.every((v) => v.film.average)) reasons.push('both say most designers, or most programs, would have made it like this');
   if (views.length > 1 && views.every((v) => v.better === 'other' && v.gap === 'class')) reasons.push('both say it is a class below the example');
+  if (worlds && views.length > 1 && views.every((v) => v.film.template)) reasons.push('both could put another thing in its place and keep the design, so it is a template');
+  if (worlds && views.length > 1 && views.every((v) => v.film.places && v.film.places < worlds)) reasons.push(`both see only ${Math.max(...views.map((v) => v.film.places))} different places in it, and it needs ${worlds}`);
   if (marked.length > a.frames.length * AVERAGE_FRAMES) reasons.push(`${marked.length} of ${a.frames.length} frames carry a mark of the average, most often: ${most.join('; ')}`);
   return {ok: !reasons.length, reasons, marked, most, lacks: views.filter((v) => v.better !== 'this').map((v) => v.lacks).filter(Boolean), better: views.map((v) => v.better)};
 };
