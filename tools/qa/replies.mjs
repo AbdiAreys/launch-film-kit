@@ -14,6 +14,7 @@ export const TELLS = {
   glow: 'near-black with a glow, a grid, dust, glass or a gradient',
   lost: 'small things in the middle of a frame that is otherwise empty, and nothing answers them',
   wallpaper: 'a photograph that is only there to fill the frame, or one that is sharp behind a screen, a panel or small words and is read with them',
+  badge: 'one shape or logo laid on the middle of a picture that has no place for it: take it away, and nothing is missing. A sun in a sky or a hub in a wheel is not one',
   pasted: 'things from different worlds put on top of each other: another light, another grain, a hard edge',
   editorial: 'cream paper, black and one warm orange or red, an italic serif for the clever word, spaced capitals in a typewriter face, pills: the look of every second landing page',
   furniture: 'page numbers, counters like 01 / 05, timecodes, corner brackets, progress bars, small capitals over a headline',

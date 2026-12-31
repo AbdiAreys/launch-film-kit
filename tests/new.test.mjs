@@ -17,7 +17,7 @@ const checkout = () => {
   return root;
 };
 
-const FILES = ['Film.tsx', 'banned.txt', 'brief.md', 'credits.md', 'fonts.json', 'index.ts', 'kit.tsx', 'sound/music-plan.json', 'sound/score.json', 'sound/sfx-plan.json', 'timing.ts'];
+const FILES = ['Film.tsx', 'banned.txt', 'brief.md', 'credits.md', 'fonts.json', 'ideas.tsx', 'index.ts', 'kit.tsx', 'sound/music-plan.json', 'sound/score.json', 'sound/sfx-plan.json', 'timing.ts'];
 
 test('new: a film starts as a world film, with its brief, its sound and six worlds that show how it is built', async () => {
   const root = checkout();
@@ -60,7 +60,7 @@ test('depth: an opening is the shape at first and the whole frame at the end, an
 test('new --screen: a film on the product\'s own screen starts nearly empty, with nothing to copy', () => {
   const root = checkout();
   const files = newFilm({root, id: 'northwind', name: 'Northwind "Pro"', bpm: 120, bars: 10, screen: true});
-  assert.deepEqual(files, FILES);
+  assert.deepEqual(files, FILES.filter((x) => x !== 'ideas.tsx'));
   const of = (f) => fs.readFileSync(path.join(root, 'films', 'northwind', f), 'utf8');
   for (const f of files) assert.doesNotMatch(of(f), /__[A-Z_0-9]+__/, `${f} has no unfilled token`);
   for (const f of files.filter((x) => x.endsWith('.json'))) JSON.parse(of(f));

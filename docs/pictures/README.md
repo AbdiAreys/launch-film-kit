@@ -95,7 +95,7 @@ Then write the plan, one line for each place, and `timing.ts`.
 **4. The whole film, rough, then the seven questions.** One still each, then every shot moving at low resolution in `npm run demo` with the score, in one sitting. Show it to the owner, or to a fresh agent, and ask
 [the seven questions](explain.md#6-the-rough-cut-and-seven-questions). Throw out what does not explain, cut it again, three to five times. This is where our example became good. Only then every world at full
 quality, and the joins one at a time.
-*Gate: every section tells something about the product, and it is seen at work once from request to result. `npm run check -- <film> --picture` names no word that is cut off or covered, `npm run bar` says it meets the bar, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
+*Gate: every section tells something about the product, and it is seen at work once from request to result. `npm run check -- <film> --picture` names no word that is cut off or covered, `npm run bar` finds nothing broken, `npm run smooth` lists nothing you have not looked at, and you have seen the middle frame of every
 join and every scene playing, with the words on.*
 
 **5. Fresh eyes, until it is ready.** `npm run qa -- <film>`: new agents of your own kind open every frame, take the sound apart and grade the film against [the standard](../standard.md), without a

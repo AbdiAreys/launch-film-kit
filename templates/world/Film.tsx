@@ -11,7 +11,7 @@ import {C, Card, Cut, FONT, Fan, H, Mix, NAME, R, Sheet, W, X, Y, line, mark, ty
 import {E, G} from './timing';
 
 // Six small worlds round one button, to show how such a film is built and not what yours looks like. Each is built another way and three layers deep or more; each becomes the next in a way of its own, and half
-// of them because somebody asked for it. The button never leaves its place. Yours are real places: photographs, plates, the product's screen, letters, maps. The method: .agents/skills/make-launch-film/SKILL.md
+// of them because somebody asked for it. The button is a part of each world: what the fans turn on, the joint of a letter, the hub of the rings. Yours are real places: photographs, plates, the product's screen, letters, maps. The method: .agents/skills/make-launch-film/SKILL.md
 
 const ASKS = [{from: E.askBig, to: E.big, says: 'Make it big'}, {from: E.askAll, to: E.all, says: 'Show me everything'}, {from: E.askOne, to: E.one, says: 'Now just the one'}];
 const here = (f: number, from: number, to: number) => f >= from - 6 && f < to + 34;
@@ -32,14 +32,17 @@ const Fans: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-// ---------- 2, a word as large as the frame, behind the thing ----------
+// ---------- 2, a word as large as the frame. The button is the joint of its I: take it out, and the letter falls apart ----------
 const Big: React.FC<{f: number}> = ({f}) => {
   const [come, leave] = [go(f, E.big + 6, 0.3), go(f, E.rings + 4, 0.32)];
   return (
     <AbsoluteFill style={{background: `radial-gradient(90% 120% at 30% 12%, #FF7A4F, ${C.red} 45%, #D92A17)`}}>
       <Layer z={0.3} come={come} leave={leave}><Cut r={640} turn={45 - 60 * (1 - come)} fill="#E93A20" lift={30} /></Layer>
       <Layer z={0.8} come={come} leave={leave} lift={34} dark={0.45}>
-        <svg width={W} height={H} style={{overflow: 'visible'}}><text x={X + 58} y={Y + 372} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={1060} letterSpacing={-30} fill="#FFE3EC">BIG</text></svg>
+        <svg width={W} height={H} style={{overflow: 'visible'}}>
+          <mask id="joint" maskUnits="userSpaceOnUse" x={-W} y={-H} width={3 * W} height={3 * H}><rect x={-W} y={-H} width={3 * W} height={3 * H} fill="#fff" /><path d={line(R + 20)} transform={`translate(${X} ${Y})`} fill="#000" /></mask>
+          <text mask="url(#joint)" x={X + 58} y={Y + 372} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={1060} letterSpacing={-30} fill="#FFE3EC">BIG</text>
+        </svg>
       </Layer>
       <Layer z={2.4} come={come} leave={leave} soft={5}>
         <Sheet lift={60}>{[[-930, 470, 330, 20], [960, -430, 300, 50], [1010, 520, 170, 10]].map(([x, y, r, turn], i) => <path key={i} d={line(r)} fill={i === 1 ? C.pink : C.wine} transform={`translate(${x} ${y}) rotate(${turn})`} />)}</Sheet>

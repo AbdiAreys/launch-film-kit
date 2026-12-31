@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT, capture, cli, die, readJson, rel, videoTarget, which} from './lib.mjs';
-import {LOOKS, METRICS, lively, score, summary} from '../audit/bar.mjs';
+import {LOOKS, METRICS, besideMoons, lively, score, summary, thin} from '../audit/bar.mjs';
 import {stripeWords, stripes} from '../audit/stripes.mjs';
 
 const {values: o, positionals} = cli(
@@ -18,7 +18,7 @@ It also counts plain bars and lines: a film with three or more of them in most o
 A film meets the bar with no "far below" and at most two "below", and, unless it is meant to be calm, with every row of the
 second table: how fast it starts, how long you wait for something new, how much colour and how many places.
 Write "**Energy:** calm" in brief.md for a quiet film. For a video file, name its film with --film, or say --energy.
-"**Look:**" in brief.md is world (the skill make-launch-film: the balance of films/moons), product (docs/screen-film.md: how often it rests, and whether it is dead or nervous), kinetic (docs/pictures/kinetic.md), tech (docs/pictures/tech.md), plates (docs/pictures/plates.md) or colour, and each is held to its own numbers. For a video file, --film or --look; without them, colour.
+"**Look:**" in brief.md is world (the skill make-launch-film: only what is broken, and its other numbers beside those of films/moons, to be read), product (docs/screen-film.md: how often it rests, and whether it is dead or nervous), kinetic (docs/pictures/kinetic.md), tech (docs/pictures/tech.md), plates (docs/pictures/plates.md) or colour, and each is held to its own numbers. For a video file, --film or --look; without them, colour.
 
 A film id picks its newest render in out/<film>/. A video path measures any file.
 --json prints the scores and rows as JSON instead of tables.
@@ -118,18 +118,23 @@ const printFilm = (rep) => {
   }
   const short = rep.lively.filter((p) => p.verdict !== 'ok');
   if (rep.lively.length) {
-    console.log(rep.look === 'product' ? '\n  a screen film: calm words, quick changes, a product that works' : rep.look === 'act' ? '\n  an act film: one real thing, on stage from the first frame to the last' : `\n  a lively film, ${rep.look} look`);
+    console.log(rep.look === 'product' ? '\n  a screen film: calm words, quick changes, a product that works' : rep.look === 'act' ? '\n  an act film: one real thing, on stage from the first frame to the last' : rep.look === 'world' ? '\n  a world film: is it nervous, or dead' : `\n  a lively film, ${rep.look} look`);
     for (const p of rep.lively) {
       const unit = LOOKS[rep.look].find((l) => l.key === p.key).unit;
       console.log(`  ${p.label.padEnd(32)}  ${fmtValue(p.value, unit).padStart(vw)}  ${`${p.side} ${fmtValue(p.need, unit)}`.padEnd(20)}  ${p.verdict}`);
     }
     for (const p of short) console.log(`  fix: ${p.label}: ${LOOKS[rep.look].find((l) => l.key === p.key).fix}`);
   }
+  if (rep.look === 'world') {
+    console.log(`\n  ${'to be read, not to be reached'.padEnd(32)}  ${'this film'.padStart(vw)}  Moons`);
+    for (const p of besideMoons(rep.metrics)) console.log(`  ${p.label.padEnd(32)}  ${fmtValue(p.value, p.unit).padStart(vw)}  ${fmtValue(p.moons, p.unit)}`);
+    if (thin(rep.metrics)) console.log('  It has less than half the movement of Moons. That comes from the pictures: they are small, or little happens in them. Nothing you add to this cut cures it, and an arc, a ring or a drift that is there for this number is seen at once. Go back to step 5, take the two weakest worlds, and draw them again round what the product does there.');
+  }
   const empty = rep.look === 'product' || rep.look === 'act' ? rep.metrics.hollow ?? [] : [];
   if (empty.length) console.log(`\n  look at frames ${empty.map(([a, b]) => (a === b ? a : `${a} to ${b}`)).join(', ')}: almost nothing is on them. The name may stand like that. A picture on its way to the next one may not (pause anywhere, and it is a whole picture).`);
   if (rep.stripes) console.log(`\n  plain bars and lines: three or more in ${Math.round(rep.stripes.many * 100)}% of the frames  ${stripeWords(rep.stripes) ? 'too many' : 'ok'}`);
   if (rep.stripes && stripeWords(rep.stripes)) console.log(`  fix: ${stripeWords(rep.stripes)}`);
-  console.log(rep.summary.meets ? 'Meets the bar.' : `Below the bar on ${rep.summary.failing} of ${rep.rows.length}${rep.lively.length ? `, short of ${rep.look === 'product' ? 'a screen film' : rep.look === 'act' ? 'an act film' : 'a lively film'} on ${short.length} of ${rep.lively.length}` : ''}.`);
+  console.log(rep.summary.meets ? 'Nothing is broken that a number can find. That does not make it good: only somebody who looks at it can say so.' : `Below the bar on ${rep.summary.failing} of ${rep.rows.length}${rep.lively.length ? `, short of ${rep.look === 'product' ? 'a screen film' : rep.look === 'act' ? 'an act film' : rep.look === 'world' ? 'a world film' : 'a lively film'} on ${short.length} of ${rep.lively.length}` : ''}.`);
 };
 
 if (o.json) {

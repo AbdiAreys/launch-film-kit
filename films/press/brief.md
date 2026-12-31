@@ -44,19 +44,19 @@ None of these products exist. No real brand is shown.
 
 ## The worlds
 
-| Seconds | The world | Built as | In front / with the shape / behind | What the product does there |
-| --- | --- | --- | --- | --- |
-| 0 to 4.6 | A wedge of melon on a table | One thing, larger than the frame, on a ground that is painted with the words | The hand of light / the wedge and its shadow / the words on the ground, a wall of another colour | Somebody made a soda, and asks |
-| 4.6 to 9.6 | Four cans, one after the other, and into the last | The word is the place, letters as high as the can stand behind it | Drops, and the tab of the can / the can / the letters, a wall of light | Draws every shot, then makes it real |
-| 9.6 to 12.8 | A font, one letter after the other | Letters that push each other, until they fill the frame | The newest letter / the row it pushes along / the black inside the can, and the colours each one brings | The person asks for a change, and gets it |
-| 12.8 to 14.7 | DANCE | A wall of letters, four rows past both edges, one A grows out of it | The A / the rows, each with a beat of its own / a ground for every letter | They ask again, and the picture obeys at once |
-| 14.7 to 17.5 | A mountain | Edge to edge, a real photograph | Trees / the peak, which was the letter A / the name behind it, and sky | Makes a film for an app |
-| 17.5 to 21.5 | The climbing app | The screen as a thing, built round the picture | The block of colour that goes from row to row / the route / the app and the mountain in its window | The app is used |
-| 21.5 to 22.4 | One string, and almost nothing else | One, alone, on black | The string | It waits |
-| 22.4 to 27.2 | A guitar | Inside it, so near that the wood is the ground | The pick / the strings / letters, one of them the hole of the guitar | Writes the music |
-| 27.2 to 29.6 | Eight materials | A race, one ground on every beat | The pick, near the lens / the mark / a ground of its own for each | Whatever you made |
-| 29.6 to 33.4 | The table this film was made on | The film's own shots, small, all playing | The line that runs under them / the shots / the notes it leaves | You ask, it draws, it films, it scores |
-| 33.4 to 38.4 | The mark, in chrome | A mirror, with the whole room in it | The name / the mark / the room it mirrors | The name, and the line that gets it |
+| Seconds | The world | Built as | In front / with the shape / behind | What the product does there | The shape is |
+| --- | --- | --- | --- | --- | --- |
+| 0 to 4.6 | A wedge of melon on a table | One thing, larger than the frame, on a ground that is painted with the words | The hand of light / the wedge and its shadow / the words on the ground, a wall of another colour | Somebody made a soda, and asks | A wedge of melon |
+| 4.6 to 9.6 | Four cans, one after the other, and into the last | The word is the place, letters as high as the can stand behind it | Drops, and the tab of the can / the can / the letters, a wall of light | Draws every shot, then makes it real | The lid of a can |
+| 9.6 to 12.8 | A font, one letter after the other | Letters that push each other, until they fill the frame | The newest letter / the row it pushes along / the black inside the can, and the colours each one brings | The person asks for a change, and gets it | A letter |
+| 12.8 to 14.7 | DANCE | A wall of letters, four rows past both edges, one A grows out of it | The A / the rows, each with a beat of its own / a ground for every letter | They ask again, and the picture obeys at once | The letter A |
+| 14.7 to 17.5 | A mountain | Edge to edge, a real photograph | Trees / the peak, which was the letter A / the name behind it, and sky | Makes a film for an app | The ridge of the mountain |
+| 17.5 to 21.5 | The climbing app | The screen as a thing, built round the picture | The block of colour that goes from row to row / the route / the app and the mountain in its window | The app is used | The way up it, on the map |
+| 21.5 to 22.4 | One string, and almost nothing else | One, alone, on black | The string | It waits | A string |
+| 22.4 to 27.2 | A guitar | Inside it, so near that the wood is the ground | The pick / the strings / letters, one of them the hole of the guitar | Writes the music | The pick |
+| 27.2 to 29.6 | Eight materials | A race, one ground on every beat | The pick, near the lens / the mark / a ground of its own for each | Whatever you made | The mark of the kit |
+| 29.6 to 33.4 | The table this film was made on | The film's own shots, small, all playing | The line that runs under them / the shots / the notes it leaves | You ask, it draws, it films, it scores | The play button of the shots |
+| 33.4 to 38.4 | The mark, in chrome | A mirror, with the whole room in it | The name / the mark / the room it mirrors | The name, and the line that gets it | The mark, in chrome |
 
 ## How one picture becomes the next
 

@@ -10,7 +10,7 @@ The test has two halves. Beside those films yours does not look like a guest. An
 
 ## What they do
 
-1. **They are built from changes, not from shots.** One thing keeps its place, size and direction, and everything else about it changes. In 48 of the films a part of one picture gets a new job in the next. Weak films keep only the font and the ground.
+1. **They are built from changes, not from shots.** Through a change one thing keeps its place, size and direction, and everything else about it is another. It is never the same badge on seven pictures: [it is in them](../.agents/skills/make-launch-film/SKILL.md#the-shape-is-in-the-picture). In 48 of the films a part of one picture gets a new job in the next. Weak films keep only the font and the ground.
 2. **How it changes comes from the product.** A thing that takes screenshots takes one of the film you are watching. A slider moves the pictures that lie on it. With a rival's name on it, it would be false.
 3. **One thing is constant, one is new, in every part.** The card stays, and its world is a phone, a street, a book. That gives a film variety without making it five films.
 4. **The art comes from inside the business:** the smallest real part of the product made huge, one limb of its mark doing the work, or what its customer has in their hands. The weakest art is a general idea: a robot, a padlock, a galaxy, a mountain wallpaper.

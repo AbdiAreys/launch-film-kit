@@ -82,6 +82,9 @@ test('a product film goes on when its twelve stills are there, and no reviewer o
   const row = '| `press` | a wall of phones | one phone | the window |\n';
   w('films/f/brief.md', `**Look:** product\n\n**The one case:** row 8,214,067 of the table\n\n## How one picture becomes the next\n\n| At | There | Stays | Becomes |\n| --- | --- | --- | --- |\n${row.repeat(5)}`);
   assert.equal(proof('f', root).ok, true);
+  w('films/f/brief.md', '**Look:** world\n');
+  assert.equal(proof('f', root).ok, false, 'a world film begins with three ideas, and its twelve stills do not open it');
+  assert.match(proof('f', root).why, /0 of 3 ideas/);
   w('films/f/brief.md', '**Look:** kinetic\n');
   assert.equal(proof('f', root).ok, false, 'the other kind is graded');
 });

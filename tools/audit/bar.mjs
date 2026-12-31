@@ -126,6 +126,8 @@ export const METRICS = [
 
 /** A film about a product stands on a quiet ground that is mostly empty, and it rests. What is a fault in the other films is how these are made. */
 const CALM_GROUND = {still_share: {limit: 0.3}, fill: {worse: 'none'}, empty_share: {worse: 'none'}};
+/** In a world film nothing is added for a number: how much moves and how full it is are said, and not judged. */
+const SAID = {motion: {worse: 'none'}, fill: {worse: 'none'}};
 
 const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 
@@ -135,7 +137,7 @@ const finite = (v) => typeof v === 'number' && Number.isFinite(v);
  */
 export const score = (m = {}, bar = {}, look = 'colour') => {
   const metrics = bar?.metrics ?? bar ?? {};
-  return METRICS.map((metric) => ({...metric, ...(look === 'product' || look === 'act' ? CALM_GROUND[metric.key] : {})})).map(({key, label, worse, advice, limit}) => {
+  return METRICS.map((metric) => ({...metric, ...(look === 'product' || look === 'act' ? CALM_GROUND : look === 'world' ? SAID : {})[metric.key]})).map(({key, label, worse, advice, limit}) => {
     const raw = m?.[key];
     const value = finite(raw) ? raw : null;
     const b = metrics[key] ?? {};
@@ -185,12 +187,19 @@ export const KINETIC = {
   colour: {min: 0.1, fix: 'Nearly grey. Give one ground of the film to the colour that acts (docs/pictures/kinetic.md).'},
   light_range: {min: 0.3},
 };
-/** "**Look:** world", what a new film says: many layered places round one shape (make-launch-film). films/moons is the balance to aim for, and this is the column it is held to as well. */
-export const WORLD = {
-  ground_changes_30s: {min: 5, fix: 'It stays in one place. Bring the next world: another picture, built another way (make-launch-film, step 2).'},
-  colour: {min: 0.1, fix: 'Nearly grey. Hold one colour back and give it a whole world (docs/scope.md).'},
-  light_range: {min: 0.3, fix: 'Every world is as bright as the last one. Put a dark place next to a light one.'},
-};
+/** "**Look:** world", what a new film says: many layered places round one shape (make-launch-film). It is held only to what is broken: a film that never stops, and one that stands still. Its movement, its colours and
+ * its grounds used to have a least number too. A cold film was short of three of them, and got turning arcs round every scene and another ground to pass. It passed, and its owner turned it down at first sight. */
+export const WORLD = [
+  {key: 'rests_10s', label: 'rests in ten seconds', unit: '', min: 2, fix: 'It never stops. Take something out: after a burst nothing new comes for half a second or more, and one thing goes on (docs/pictures/level.md, "Burst, then rest").'},
+  {key: 'longest_wait', label: 'longest wait for something new', unit: 's', max: 4, fix: 'One picture stands for this long and nothing new comes. Leave it sooner: the product does the next thing.'},
+  {key: 'still_share', label: 'time standing still', unit: '%', max: STILL_MAX, fix: 'Shorten the holds, where npm run smooth says they are. Never put a thing there that moves so that something moves.'},
+];
+/** What else is measured of a world film, and what films/moons has. It is there to be read, and nobody passes or fails it. */
+export const MOONS = {hook: 14, motion: 20, at_once: 0.64, ways: 4.7, ground_changes_30s: 11, colour: 0.38, light_range: 0.39};
+/** The numbers of a world film beside those of Moons: [{key, label, unit, value, moons}]. */
+export const besideMoons = (m = {}) => LIVELY.filter((r) => r.key in MOONS).map(({key, label, unit}) => ({key, label, unit, value: finite(m?.[key]) ? m[key] : null, moons: MOONS[key]}));
+/** Less than half the movement of Moons. Two cold films had that, and it was right about both. What was wrong was the cure: movement was added, and the scenes stayed small. */
+export const thin = (m = {}) => finite(m?.motion) && m.motion < MOONS.motion / 2;
 /** What changes when brief.md says "**Look:** plates" (docs/pictures/plates.md), from films/moons with the same room to spare as above. */
 export const PLATES = {
   ground_changes_30s: {min: 5, fix: 'Another plate, or the same one taken apart, each time the product does something (docs/pictures/plates.md).'},
@@ -234,7 +243,7 @@ export const ACT = [
 /** Press, the first film made with the kit, rests once in ten seconds. */
 const COLOUR = {rests_10s: {min: 1}};
 const look = (changes) => LIVELY.map((row) => ({...row, ...changes[row.key]}));
-export const LOOKS = {world: look(WORLD), product: PRODUCT, act: ACT, kinetic: look(KINETIC), plates: look(PLATES), tech: look(TECH), colour: look(COLOUR)};
+export const LOOKS = {world: WORLD, product: PRODUCT, act: ACT, kinetic: look(KINETIC), plates: look(PLATES), tech: look(TECH), colour: look(COLOUR)};
 
 /** The rows of a look for one film: {key, label, value, need, verdict: 'ok' | 'short'}. */
 export const lively = (m = {}, look = 'colour') =>
