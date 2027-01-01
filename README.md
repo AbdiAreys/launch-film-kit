@@ -98,7 +98,7 @@ An agent left alone makes the same film every time: a card in the middle, a heav
 | --- | --- |
 | **The idea comes first, in words.** Something that was true before your product existed and already says what it does. No other product could use it | [One thing that was already true in ten places](.agents/skills/pitch-launch-film/SKILL.md#something-that-was-true-before-the-product) |
 | **Six worlds, and depth.** Every place is built another way, with something in front, something behind, and one light | The brief plans them, `npm run check` counts them, and two new agents are asked whether the design would survive with another thing in it. If it would, it is a template |
-| **It races, and it rests.** A plan of fast and slow parts is written before the film: what strong launch films have and weak ones lack | [The rhythm](docs/rhythm.md), from 46 films measured in every frame. `npm run check` stops a plan at one speed, and `npm run pace` lays the plan beside the film |
+| **It races, and it rests.** A plan of fast and slow parts is written before the film: what strong launch films have and weak ones lack | [The rhythm](docs/rhythm.md), from 56 films measured in every frame. `npm run check` stops a plan that stays at one speed and goes to sleep, and `npm run pace` lays the plan beside the film |
 | **You see it before it moves.** | Twelve still frames, then rough cuts. Your words beat every number |
 | **Everything becomes the next thing.** Nothing is swapped, nothing slides in from nowhere | A table of what becomes what, and `npm run motion -- <film> --changes`, which lays out every change large enough to look at |
 | **Pause anywhere, and it is a whole picture** | No half words, no empty boxes. The same command shows them |

@@ -26,9 +26,26 @@ test('one speed from the first second to the last is an error', () => {
   assert.ok(found.some((m) => m.includes('nothing is fast from 0.0 s') || m.includes('nothing is fast from 0 s')), found.join('\n'));
 });
 
-test('a film that is mostly interface, or has no largest part, is an error', () => {
-  assert.ok(errors(rhythmFindings(plan(GOOD.map(([a, b, p, m, n]) => [a, b, p, n < 5 ? 'interface' : m, n])), 24, 'product')).some((m) => m.includes('interface')));
-  assert.ok(errors(rhythmFindings(plan(GOOD.map(([a, b, p, m, n]) => [a, b, p === 'peak' ? 'show' : p, m, n])), 24, 'world')).some((m) => m.includes('no peak')));
+test('one thing that strong films do as well is a warning, two together are an error', () => {
+  const screen = GOOD.map(([a, b, p, m, n]) => [a, b, p, n < 5 ? 'interface' : m, n]);
+  const only = rhythmFindings(plan(screen), 24, 'product');
+  assert.deepEqual(errors(only), []);
+  assert.ok(only.some((x) => x.level === 'warn' && x.msg.includes('interface')));
+  const both = rhythmFindings(plan(screen.map(([a, b, p, m, n]) => [a, b, p, m, Math.min(n, 3)])), 24, 'product');
+  assert.ok(errors(both).some((m) => m.includes('interface')) && errors(both).some((m) => m.includes('nothing is fast')), JSON.stringify(both));
+});
+
+test('a calm film passes when the person asked for one, and is still told', () => {
+  const calm = GOOD.map(([a, b, p]) => [a, b, p, 'interface', 2]);
+  assert.ok(errors(rhythmFindings(plan(calm), 24, 'product')).length);
+  assert.ok(errors(rhythmFindings(`**Calm:** <their words>\n${plan(calm)}`, 24, 'product')).length, 'the empty line of a template is nobody\'s word');
+  const asked = rhythmFindings(`**Calm:** "keep it slow and quiet"\n${plan(calm)}`, 24, 'product');
+  assert.deepEqual(errors(asked), []);
+  assert.ok(asked.length >= 3);
+});
+
+test('a film without a largest part is told so', () => {
+  assert.ok(rhythmFindings(plan(GOOD.map(([a, b, p, m, n]) => [a, b, p === 'peak' ? 'show' : p, m, n])), 24, 'world').some((x) => x.level === 'warn' && x.msg.includes('no peak')));
 });
 
 test('holes, another length and empty plans are found', () => {
