@@ -43,6 +43,8 @@ already on screen take the shape of the fault, and let the repair undo that shap
 | It is too slow | A clock, a spinner | It turns heavily. Then the weight is gone |
 | One of many is wrong | A red cross on it | All of them carry the same small thing, a clock for example. It changes on one, and the others stay as they are |
 
+**Show what the product is made of, once, and let it work there.** An invented tool for going back in time was a white strip on which the words changed, for four cuts. Three new agents, one after the other, said that one never sees the product. In the fifth the strip is the day itself: the versions, each with its hour and what was new in it, and the key goes back over them to lunch. It took no more room, and no second more.
+
 And bring back the place where it went wrong: the same button and the same people, who now get through. A tick in another picture proves nothing.
 
 The words name it once, small, on the product's own control: "ran twice", then "ran once".

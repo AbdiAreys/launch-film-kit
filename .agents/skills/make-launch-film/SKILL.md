@@ -85,15 +85,15 @@ Nothing lies on a page. In every world:
 
 ## 4. The rhythm, and how each becomes the next
 
-**Plan where it races and where it rests before you build a scene:** "The rhythm" in `brief.md`, by [the plan](../../../docs/rhythm.md#the-plan). Read its numbers aloud. `4 2 3 5 1 4 2` is a film, `3 3 3 2 3` is slow however well it is drawn.
+**Plan where it races and where it rests before you build a scene:** "The rhythm" in `brief.md`, by [the plan](../../../docs/rhythm.md#the-plan). `4 2 3 5 1 4 2` is a film, `3 3 3 2 3` is slow however well it is drawn.
 
-Fill in "How one picture becomes the next", a row for every change. Every number lives in `timing.ts`. Every part gets a new job: the lid of the melon is the lid of the can, the letter is the mountain. [The ways](../../../docs/scope.md#how-one-thing-becomes-the-next), and [nine of the best, second by second](../../../docs/examples.md): answer the question of two or three. No way more than twice, one hard cut at most, and never a slide, a fade or a zoom that could join any two pictures.
+Fill in "How one picture becomes the next", a row for every change. Every part gets a new job: the lid of the melon is the lid of the can, the letter is the mountain. [The ways](../../../docs/scope.md#how-one-thing-becomes-the-next), and [nine of the best, second by second](../../../docs/examples.md): answer the question of two or three. No way more than twice, one hard cut at most, and never a slide, a fade or a zoom that could join any two pictures.
 
-**The product causes it.** Somebody types or presses, and the world changes because of that: asked, done, seen. Three requests or more, each about something else. [Would a stranger know what it does?](../../../docs/pictures/explain.md)
+**The product causes it.** Somebody types or presses, and the world changes because of that: asked, done, seen. Three requests or more, each about something else. **One world shows its real screen at work,** not a control whose words change. [Would a stranger know what it does?](../../../docs/pictures/explain.md)
 
 ## 5. One scene, then twelve stills
 
-**Finish one world first,** the one in which the product does its work. `npm run stills -- <film> <frame> --sheet 1` puts it over a frame of Moons. Draw it again until the person, or a new agent, says that it belongs there. Only then draw the others.
+**Finish one world first,** the one in which the product does its work. `npm run stills -- <film> <frame> --sheet 1` puts it over a frame of Moons. Draw it again until the person, or a new agent, says that it belongs there.
 
 Then `npm run stills -- <film> <twelve frames> --sheet 3`. Open `beside.jpg`, and hide the words:
 
