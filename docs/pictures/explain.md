@@ -41,6 +41,9 @@ already on screen take the shape of the fault, and let the repair undo that shap
 | It is out of order | Numbered cards in a queue | The rings of the thing no longer meet. They turn until the line across them is whole |
 | Something is missing | An empty box with a question mark | There is a hole in it, and the next thing comes through the hole |
 | It is too slow | A clock, a spinner | It turns heavily. Then the weight is gone |
+| One of many is wrong | A red cross on it | All of them carry the same small thing, a clock for example. It changes on one, and the others stay as they are |
+
+And bring back the place where it went wrong: the same button and the same people, who now get through. A tick in another picture proves nothing.
 
 The words name it once, small, on the product's own control: "ran twice", then "ran once".
 

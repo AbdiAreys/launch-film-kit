@@ -6,8 +6,10 @@ import {ROOT, readJson, which} from '../cli/lib.mjs';
 import {sha} from '../fonts/store.mjs';
 
 const WORDS = /\b(faces?|portraits?|selfies?|headshots?|wom[ae]n|m[ae]n|girls?|boys?|guys?|lad(?:y|ies)|child(?:ren)?|kids?|bab(?:y|ies)|toddlers?|teen(?:ager)?s?|persons?|people|humans?|crowds?|famil(?:y|ies)|couples?|friends|founders?|employees?|colleagues?|coworkers?|models?|nurses?|doctors?|students?|teachers?|chefs?|baristas?)\b/i;
+/** Things that are called a face or a model and are nobody: a clock face, the face of a cliff, a model ship. The same list is in unsplash.py. */
+const THINGS = /\b(?:clock|watch|dial|compass|cliff|rock|mountain|glacier|coin|cube|dice)\s+faces?\b|\bfaces?\s+of\s+(?:an?\s+|the\s+)?(?:clock|watch|dial|compass|cliff|rock|mountain|glacier|coin|cube|dice)\b|\b(?:scale|ship|train|paper|architect\w*)\s+models?\b|\bmodel\s+(?:ships?|trains?|railways?|cars?|planes?|houses?|buildings?|cit(?:y|ies))\b/gi;
 /** The word in a search that asks for a person, or null. */
-export const personWord = (query) => query.match(WORDS)?.[0] ?? null;
+export const personWord = (query) => query.replace(THINGS, ' ').match(WORDS)?.[0] ?? null;
 
 /** A face in a work older than photography was drawn, and is nobody's likeness taken without asking. The same number is in unsplash.py. */
 export const DRAWN_BEFORE = 1840;

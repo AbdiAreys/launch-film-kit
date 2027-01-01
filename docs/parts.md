@@ -71,6 +71,10 @@ const come = go(f, E.harbour + 4, 0.3), leave = go(f, E.map + 4, 0.3);          
 ```
 
 - **Three layers or more, and they overlap.** A word that is behind the thing and before the ground is in the picture. A word beside the thing is a caption.
+- **Take a photograph apart before you write on it.** Cut out what is in front in it (a swimmer, the spray, a rope), lay that back exactly where it was, and put the words and the light between the two. A pool with its words on top was sent back twice by a new agent. The same pool with a diver right through the word was not. Cover one letter at most, and darken the ground behind the others.
+- **What could move in a photograph may move.** Two cars on a road are cut out, the road is laid over the gap from beside it, and they drive. In the evening there are twelve of them, with their lights on.
+- **A photograph that ends goes into the dark.** Light only its bend, its edge, the part you chose it for. Carried on as in a mirror it turns into a pattern, and everybody sees it.
+- **A control that changes its job is never empty on the way.** Its key stays in its round end while the words change.
 - **A picture behind the product's screen is out of focus.** Two sharp things are read as one mess. `<OutOfFocus p={go(f, E.ask - 8, 0.35) - go(f, E.gone, 0.35)} />` stands between them, and is soft before the screen is there. It works on whatever was drawn before it: a photograph, a wall, a whole world. [Most worlds need no picture](../.agents/skills/make-launch-film/SKILL.md#a-picture-is-not-wallpaper).
 - **One light.** Every shadow comes from `cast(lift)`. The higher a thing is, the wider and paler its shadow.
 - **Past us, and never back.** `come` ends at 1 before anybody reads, and then nothing drifts.
