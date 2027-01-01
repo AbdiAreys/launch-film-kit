@@ -24,7 +24,8 @@ THE MAP: films/<film>/sound/conform.json. Without one, film bar 1 is the track's
     ["11:3-21", "11:3"]
   ],
   "tail": 0.12,
-  "stop": {"at": "sign.dot", "tail": 3.2},       the music ends on a picture event and rings for this long
+  "stop": {"at": "sign.dot", "tail": 3.2},       the music ends on a picture event and rings for this long: the hit on that beat is
+                                  still played, and then only the room it was played in is left. "fade": true fades it out instead
   "eq": ["hp 24", "high 6500 2"]                 the same filter words as score.py
 }
 
@@ -136,6 +137,39 @@ def conform(x, first, per, entries, film_beat, n, tail):
     return out, joins
 
 
+def fade_out(y, k, tail):
+    t = min(int(tail * SR), len(y) - k)
+    y[k:k + t] *= (np.cos(np.linspace(0, np.pi / 2, t)) ** 2)[:, None]
+    y[k + t:] = 0
+    return y
+
+
+def ring(y, k, beat, tail):
+    """A track that is cut off at its end sounds cut off, and one that is faded sounds turned down. Here the hit at `k` is played, the band stops, and the last two
+    beats go on sounding in a room: noise that dies, its high end first."""
+    hit = min(k + int(0.6 * beat), len(y))
+    out = y.copy()
+    down = min(int(0.09 * SR), len(y) - hit)
+    out[hit:hit + down] *= (np.cos(np.linspace(0, np.pi / 2, down)) ** 2)[:, None]
+    out[hit + down:] = 0
+    m = int((tail + 0.5) * SR)
+    t = np.arange(m) / SR
+    noise = np.random.default_rng(7).standard_normal((m, 2))
+    room = eq(noise, ['lp 1400']) * (10 ** (-3 * t / tail))[:, None] + 0.35 * eq(noise, ['hp 1400', 'lp 7000']) * (10 ** (-3 * t / (0.45 * tail)))[:, None]
+    room[:int(0.012 * SR)] = 0
+    room /= np.sqrt((room ** 2).sum(0))
+    a = max(0, k - beat)
+    send = eq(out[a:hit + down], ['hp 90']) * np.linspace(0.25, 1, hit + down - a)[:, None]
+    size = len(send) + m
+    wet = np.fft.irfft(np.fft.rfft(send, size, 0) * np.fft.rfft(room, size, 0), size, 0)[:len(y) - a]
+    played, tailed = out[max(0, hit - beat):hit], wet[hit - a:hit - a + beat]
+    if len(tailed):                               # the room starts 9 dB under what was just played
+        wet *= lin(float(db(np.sqrt(np.mean(played ** 2)))) - 9 - float(db(np.sqrt(np.mean(tailed ** 2)) + 1e-9)))
+    enter = np.clip((np.arange(len(wet)) + a - k) / (hit - k + 1), 0, 1)[:, None]
+    out[a:a + len(wet)] += wet * enter
+    return out
+
+
 def label(beat):
     return f'{int(beat // 4) + 1}:{beat % 4 + 1:g}'
 
@@ -180,9 +214,7 @@ def main():
             k = int(beats_at(s['at']) * film_beat * SR)
         else:
             sys.exit(f"conform.json: stop at {s['at']!r}: not an event of this film and not a place like \"20:3\"")
-        t = min(int(s.get('tail', 1.5) * SR), n - k)
-        y[k:k + t] *= (np.cos(np.linspace(0, np.pi / 2, t)) ** 2)[:, None]
-        y[k + t:] = 0
+        y = ring(y, k, int(film_beat * SR), float(s.get('tail', 1.5))) if not s.get('fade') else fade_out(y, k, float(s.get('tail', 1.5)))
     fade = int(0.35 * SR)
     y[-fade:] *= (np.cos(np.linspace(0, np.pi / 2, fade)) ** 2)[:, None]
     y *= lin(a.lufs - loudness(y)[0])

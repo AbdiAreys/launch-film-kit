@@ -8,7 +8,7 @@ The product is invented, and the order was the same as for [Chameleon](../chamel
 
 **Look:** act
 
-**Music:** none was asked for. Later: warm and slow under quick pictures, with nothing that strikes
+**Music:** none was asked for. Later: minimal techno by a real artist, one passage without a join
 
 **Code on screen:** no
 
@@ -31,6 +31,22 @@ The product does not exist, so these are its rules.
 | SAME VOICE | The spikes of its comb rise and fall like a voice, and push the words up | 4.8 to 6.3 |
 | More red! Louder! Bigger! | Three birds in a call cry in their own languages, and half a second later the line is pushed out by one in English | 6.9 to 10.5 |
 | TONGUES | The last bird fills the frame and calls the name | 10.5 to 14 |
+
+## The rhythm
+
+[How it is read](../../docs/rhythm.md#the-plan). Written down from the finished film.
+
+| Seconds | Part | What is seen | Mostly | Pace |
+| --- | --- | --- | --- | --- |
+| 0 to 1.67 | hook | A cry in Japanese | picture | 4 |
+| 1.67 to 3.17 | show | French | picture | 4 |
+| 3.17 to 4.77 | show | English | picture | 4 |
+| 4.77 to 6.33 | line | The comb says same voice | words | 3 |
+| 6.33 to 6.87 | reveal | The comb is the mark on a button | words | 5 |
+| 6.87 to 10.13 | show | Three tiles | interface | 4 |
+| 10.13 to 10.5 | rest | All three stand | interface | 1 |
+| 10.5 to 10.87 | peak | Bigger | picture | 5 |
+| 10.87 to 14 | sign | TONGUES, line | words | 2 |
 
 ## What is seen of it
 

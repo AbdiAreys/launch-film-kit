@@ -124,6 +124,7 @@ const skip = which('uv') && which('ffmpeg') ? false : 'uv or ffmpeg is not insta
 
 test('bar.py: a flat ground is nearly all flat, and a textured one is not', {skip}, () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-bar-'));
+  test.after(() => fs.rmSync(dir, {recursive: true, force: true}));
   const make = (name, src) => {
     const file = path.join(dir, name);
     const r = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', src, '-t', '2', '-pix_fmt', 'yuv420p', file], {encoding: 'utf8'});

@@ -75,6 +75,17 @@ replies are in `out/<film>/study/<reference>/`.
   agent that can only see images can do the same. Never act on a model claim you have not seen.
 - The shot log shows measured times where the model was within 2 frames; "(est.)" marks its own.
 
+## Rebuild five seconds
+
+The study says what happens. To learn why it works, take the five to ten seconds you like best and make them again in code, one to one, in a folder under `out/`. It is the fastest teacher there is.
+
+1. **Guess first.** Write down how you would do every move: how long, which curve, what overlaps. Ten lines, before you open a frame.
+2. **Look at every frame, at the film's own frame rate.** All sixty of a second if it has sixty: `npm run watch` and a contact sheet at two frames a second show what happens and never how. Measure each move: where the thing is, frame by frame, and how much of the way is done.
+3. **Build it,** and lay your frame beside theirs, for every second frame. Different? Measure again, do not tune by feeling.
+4. **Write down where your guess was wrong,** and what the difference makes one feel. That is the lesson. Ours from six such clips are [the moves in rhythm](rhythm.md#the-move).
+
+The clip is theirs. It stays in `out/`, and no shape, picture or line of it goes into your film.
+
 ## 5. Lessons that still apply
 
 - **Scene detection has blind spots.** It misses continuous zooms and match moves and counts strobe flashes as cuts.

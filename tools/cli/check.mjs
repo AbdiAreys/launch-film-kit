@@ -6,12 +6,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {FRAME_TIMEOUT, ROOT, browserOptions, cli, filmIds, loadTiming, pickFilm, readJson, rel} from './lib.mjs';
 import {assetFindings, bannedFindings, captureFindings, chainFindings, creditFindings, cueFindings, faceFindings, effectFindings, explainFindings, flashFindings, fontFindings, foundFindings, furnitureFindings, ideaFindings, inkFindings, letterFindings, missingComponents, mixFindings, movesFindings, musicFindings, muteFindings, openingFindings, parseBanned, pastedFindings, plainRenderFindings, seeThrough, shakeFindings, codeFindings, stageFindings, planFindings, staggerFindings, starterFindings, referencedAssets, sortFindings, staleEvents, themeFindings} from './check-rules.mjs';
-import {staged} from './check-rules.mjs';
+import {lookOf, staged} from './check-rules.mjs';
 import {duration, loudness, momentary, rawFrame} from './media.mjs';
 import {loadPieces, pieceFindings} from './pieces.mjs';
 import {crowdFindings, pictureFindings, pictureFrames, wordFindings} from './qc-metrics.mjs';
 import {inksOf, scan} from './scan.mjs';
 import {SHIPPED} from '../qa/gate.mjs';
+import {rhythm, rhythmFindings} from '../audit/rhythm.mjs';
 import {WORDS_TAG} from '../../src/engine/words.ts';
 import {drawn, facesIn} from '../photos/faces.mjs';
 import {catalog, filmFontsDir, readFilmFonts, sha} from '../fonts/store.mjs';
@@ -76,6 +77,7 @@ add(plainRenderFindings(Object.fromEntries((fs.existsSync(blenderDir) ? fs.readd
 add(themeFindings(brief));
 if (!film.startsWith('zz-')) add(explainFindings(brief));
 if (!film.startsWith('zz-')) add(product ? stageFindings(brief, TIMING) : chainFindings(brief, TIMING));
+if (!film.startsWith('zz-') && (product || rhythm(brief).length)) add(rhythmFindings(brief, TIMING.grid.total / 30, lookOf(brief)));
 if (!film.startsWith('zz-') && !SHIPPED.includes(film)) add(ideaFindings(brief));
 if (!film.startsWith('zz-') && !product && !SHIPPED.includes(film)) {
   add(foundFindings(brief));

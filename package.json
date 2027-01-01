@@ -43,6 +43,7 @@
     "assets": "node tools/cli/scan.mjs",
     "3d": "node tools/cli/3d.mjs",
     "sound": "node tools/cli/sound.mjs",
+    "music": "node tools/cli/music.mjs",
     "beats": "node tools/cli/beats.mjs",
     "arc": "node tools/cli/arc.mjs",
     "listen": "node tools/cli/listen.mjs",

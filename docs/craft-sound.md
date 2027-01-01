@@ -3,16 +3,13 @@
 What to write in the sound column of the plan. From 38 launch films with sound ([how we studied them](craft.md)), measured on the files. How to make and mix it is in
 [07-sound](07-sound.md). Frames are at 30 per second.
 
-## Nothing strikes
+## No effects, unless they ask
 
-**A film has one calm piece of music and no effects, unless its owner asks for them.** The owner of this kit heard clicks, pops, claps and deep falls that had all been planned, tuned and mixed by the pages below, and wrote: "the BANG the POP, its so unnecessary, stop it, it hurts to listen to". So in a film that nobody has asked more of:
+**A film has one real piece of music and no effects.** The owner of this kit heard clicks, pops, claps and deep falls that had all been planned, tuned and mixed by the pages below, and wrote: "the BANG the POP, its so unnecessary, stop it, it hurts to listen to". So in a film that nobody has asked more of: no click under a press, no pop under a card, no boom under the name, no riser, no whoosh.
 
-- No click under a press, no pop under a card, no boom under the name, no riser, no clap.
-- **The music does not hit either.** The kick is soft: no click on it, 4 ms to come in, nothing over 700 Hz. A chord breathes in over 50 ms or more. Nothing falls onto a big moment.
-- **What the picture changes in the music takes a bar.** A filter that opens in one frame, a level that jumps, or a bass that is taken away and thrown back is a bang too.
-- `npm run sound` counts the blows at its end. Aim at none of 9 dB and fewer than five of 6 dB, with 2.5 to 6 kHz at least 25 dB under the whole: that is where a mix hurts. [Bygone](../films/bygone/sound/make.py) went from 46 blows to none.
+**The music may hit.** It has a kick, hats and a bass, and it opens where the film does. We once took the bang out of the music as well: a soft kick with nothing over 700 Hz, no blow over 6 dB, 25 dB less in the ears' loudest range. Those limits threw out 31 of 31 professional takes, and what was left sounded, in the same owner's words, "horrible with just claude designed sound". A mix that hurts has an effect in it or is clipped. It does not have too good a drummer.
 
-That is this owner's ear and not a law: many good launch films hit much harder. What follows here about hits, gaps and built sounds is for a film whose owner wants to hear them.
+What follows here about hits and built sounds is for a film whose owner wants to hear them.
 
 ## What sound has to do
 
@@ -27,10 +24,17 @@ More sounds do not help. In 12 of 16 pairs we measured, the passage our breakdow
 
 ## Which music
 
-Ask the owner, in the first message: what would they play under this film? Write the answer in `brief.md` as `**Music:**`. Nothing dates or cheapens a film for a serious product
-like a cheerful tune nobody asked for.
+Ask the owner, in the first message: what would they play under this film? Write the answer in `brief.md` as `**Music:**`. Nothing dates or cheapens a film for a serious product like a cheerful tune nobody asked for.
 
-**With no answer, it is dark techno, [played softly](#nothing-strikes).** The owner of this kit turned down two scores of marimba and plucked strings as too jolly and picked this sound as the default:
+**Somebody has to have played it.** Take the first of these that you can have:
+
+1. **The owner's own track,** or one they have the rights to.
+2. **ElevenLabs,** with a key or the connector and their yes to the price. The prompt is below.
+3. **A real track that is free to use.** `npm run music -- "dark minimal techno" --film <film>` looks through two archives of artists who allow it, with their name (CC BY) or without (CC0). It measures each one and puts the best first. `npm run music -- fit --film <film>` then looks through all of them for the passage that goes up and down with [the plan of the film](rhythm.md#the-plan) and comes back on its peak, in one piece. `npm run music -- use 3 --film <film>` takes number 3 into the film and writes the credit, which goes wherever the film goes. Listen to three before you take one: `npm run listen -- out/music/<file>`.
+
+**Never a whole score made in code.** We made five, from sines, noise and filters. A listening model put them at 11 to 64% "real", the three films whose sounds had been recorded or produced at 92 or more, and 21 of 22 passages from real electronic songs at 47 or more. Measured beside 31 takes and 22 launch films, the middle of our mix never let go between two notes, half of what it had from 2 to 8 kHz was bare tones, and every bar came back the same. Mending one of these at a time changed nearly nothing. A `make.py` may arrange recordings, as [Moons](../films/moons/README.md#the-sound) does with a singer of 1919 and a deck of cards. `npm run listen` fails a mix that sounds computed.
+
+**With no answer, it is dark techno.** The owner of this kit turned down two scores of marimba and plucked strings as too jolly and picked this sound as the default:
 
 > Slow heavy mechanical techno, exactly 112.5 BPM, 4/4, F minor. Thick four-on-the-floor kick from the very first beat, steady sixteenth-note analogue bass pulse like a train on rails, metallic percussion loop,
 > crisp hats, a low distorted synth drone, no melody. A woman's voice, close and whispered, then smeared through a vocoder, delay and long reverb so the words can barely be made out; the voice is a texture inside
@@ -40,9 +44,9 @@ like a cheerful tune nobody asked for.
 - **Your tempo, not this one.** Say the film's own BPM and drop the word "slow" when it is fast. At 150 it still works.
 - **The voice says two or three words of the film's own,** so blurred that somebody has to listen twice. Give it four to six short lines. Lay the clearest one under the same line on
   screen: a voice that breathes "nobody noticed" as those words appear is worth more than any effect.
-- **Ask for the breakdown and the last hit in words.** Half the takes run flat from end to end. Take the one with a shape, or make the shape when you cut it: no low end in the quiet scene, one empty beat before
-  the biggest moment, the biggest hit on the name.
-- **Two films must not sound the same.** Change the key, the metal, the words and the shape.
+- **Ask for the breakdown and the last hit in words.** Half the takes run flat from end to end. Take the one with a shape.
+- **For a free track, search for the same words:** dark, minimal, hypnotic, techno, and the film's tempo. Leave out what the models call chiptune, playful, happy or children. If somebody sings, have a speech model write the words down and read them: the song that fitted one of our films best was about something else entirely.
+- **Two films must not sound the same.** Another artist, another key, another shape.
 
 **Playful music** (marimba, plucked strings, ukulele, whistling, bells, claps on two and four, a major key) is for a film whose owner asks for it, as in `films/press`. Then
 the brief says `**Music:** playful`.
@@ -237,7 +241,8 @@ The last chord comes after [the climax](pictures/level.md#go-out-on-the-climax) 
 | First sound | By 0.15 s, or after a deliberate 0.4 to 0.7 s |
 | No bass | At least one stretch of a second or more before the last act |
 | Gap before the biggest hit | 125 to 600 ms, 20 dB down or more |
-| Edge | No `SHARP` and no `BLOW` line from `npm run sound` |
+| Edge | No `SHARP` line from `npm run sound` |
+| A person played it | `npm run listen` does not say that it sounds computed |
 | The last hit | Still heard through a 150 Hz high-pass |
 
 **Do not trust a model that says what it hears.** Ours heard silence at a film's loudest point, muffled music that was bright, beats the cuts did not follow, and interface pops at

@@ -22,7 +22,9 @@ the others do not, and what not to copy.
 4. **Trust nothing unproven.** Models invent whole films when an upload fails. Each clip ends with a slate the model must read back, and the tool refuses an
    answer without it. It also compares shot times with the measured cuts. Measured numbers win.
 5. **Look yourself.** Open the frame sheet of every move you plan to borrow.
-6. **Write the vocabulary** in `films/<film>/reference-analysis.md`: each move with its time. A move without a time does not exist.
+6. **Rebuild the best five seconds,** one to one, at the film's own frame rate ([how](../../../docs/02-reference-study.md#rebuild-five-seconds)). Write your guess down first: where it was wrong is what you learned.
+7. **Write its rhythm** as the table in [rhythm](../../../docs/rhythm.md#the-plan): part, seconds, pace from 1 to 5. Read only the numbers aloud.
+8. **Write the vocabulary** in `films/<film>/reference-analysis.md`: each move with its time. A move without a time does not exist.
 
 One question about one moment: `npm run watch -- ref1.mp4 "How does the logo arrive?" --from 3 --to 6`.
 

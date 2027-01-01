@@ -37,6 +37,25 @@ open source. The address.
 | It draws. It films. | The film's own shots as drawings, which turn real one after the other | 30.4 to 32 |
 | It scores. | A line runs under the shots and leaves notes, which sound | 32 to 33 |
 
+## The rhythm
+
+[How it is read](../../docs/rhythm.md#the-plan). Written down from the finished film.
+
+| Seconds | Part | What is seen | Mostly | Pace |
+| --- | --- | --- | --- | --- |
+| 0 to 2 | hook | I made a soda. Make me a launch film | words | 5 |
+| 2 to 7.9 | show | Melon, can, four times input and result | picture | 4 |
+| 7.9 to 8.67 | rest | The tab, 18 frames | picture | 3 |
+| 8.67 to 11.5 | show | The dive into the black, and the letters push each other along | words | 4 |
+| 11.5 to 14.7 | show | They grow tall, fill the frame, and dance | words | 5 |
+| 14.7 to 17.5 | rest | The mountain | picture | 2 |
+| 17.5 to 21.5 | show | The route app | interface | 3 |
+| 21.5 to 22.92 | rest | The string | picture | 1 |
+| 22.92 to 27.2 | show | The guitar plays the words | picture | 4 |
+| 27.2 to 29.6 | peak | A new ground on every beat | mark | 5 |
+| 29.6 to 33.4 | line | You ask, it draws, it films, it scores | words | 5 |
+| 33.4 to 38.4 | sign | The mark turns, one sentence | mark | 2 |
+
 ## What the film shows
 
 A slice of melon, a can of soda, three other flavours, a font that is stretched, made loud and made to dance, a mountain and the way up it, a climbing app, a guitar being played, and the table this film was made on.

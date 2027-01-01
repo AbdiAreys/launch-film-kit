@@ -39,6 +39,13 @@ The verb, and the one of the eight that does it with its own body.
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
 
+## The rhythm
+
+Before anything is drawn: [the plan](../../docs/rhythm.md#the-plan). A row for each part. Part is hook, problem, reveal, show, widen, rest, peak, line or sign. Mostly is what one looks at: picture, words, interface or mark. Pace is 1 (stands) to 5 (storm). When the film changes, this changes with it, and `npm run pace -- __ID__` lays the finished film beside it.
+
+| Seconds | Part | What is seen | Mostly | Pace |
+| --- | --- | --- | --- | --- |
+
 ## What is seen of it
 
 At least four pictures, each on screen for five seconds at most, and no two alike. Another ground, word or colour is the same picture ([step 2](../../docs/act-film.md#2-its-photographs)).

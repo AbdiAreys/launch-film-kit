@@ -30,8 +30,11 @@
 
 ## Sound
 
-- The voice in `sound/make.py`: held vowels of Florence Easton, "O mio babbino caro", recorded about 1919, the same file as in [Moons](../moons/credits.md), an octave and more down.
-- The hi-hats and the soft drum are samples of the kit ([CREDITS.md](../../CREDITS.md)). Kick, bass, chords and air are made in `sound/make.py`.
+One song and no effects.
+
+| What | Title | By | Licence | Where | Changed |
+| --- | --- | --- | --- | --- | --- |
+| Music | "Reverendum" | Mas&Delayer | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://archive.org/details/va-deeper-shades-vol-5-nyb-053 | cut to the film's length and levelled |
 
 ## Invented
 

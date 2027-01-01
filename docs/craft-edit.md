@@ -3,33 +3,8 @@
 > For looking things up. Much of it records what 39 films by other people did. Where it disagrees with the method of your film, the method wins: [world film](../.agents/skills/make-launch-film/SKILL.md), [screen film](screen-film.md), [act film](act-film.md),
 > [film made of pictures](pictures/README.md).
 
-How long shots last, where a film rests, and how one shot hands over to the next. From 39 launch films ([how we studied them](craft.md)). Frames are at 30 per
-second.
-
-## Plan by section, not by average
-
-An average shot length tells you nothing. One film held a single 58-second take and another showed 65 pictures in its first second. Both were good.
-
-| Section | Typical length of one shot | Notes |
-| --- | --- | --- |
-| Hook | Under 0.8 s, or over 3 s | Pick a side. Few good hooks sit between |
-| Name or title | 2 to 4 s | One shot |
-| Demo | 1.8 to 3.1 s a step | The clearest pattern in the study |
-| Montage | 0.1 to 0.5 s; 1.3 s when each item must be understood | |
-| Peak | One or two long shots, or a fast run | In most films it is the long shot |
-| End | 2 to 3.5 s a card | Never fast |
-
-## Burst, then hold
-
-18 of 39 films use a burst: 6 to 18 pictures in 1 to 3 seconds. They share three things.
-
-1. **Something does not move.** A word, a face, a frame, a layout or a centre stays on the same pixels while the pictures change. It held in every burst we
-   opened frame by frame, which makes it the most reliable rule in the study.
-2. **A hold pays it back.** At least 1.5 s on one picture. When the burst ends an act, hold longer than the burst lasted.
-3. **The last picture is longer than the rest,** like a brake light: 6, 6, 6, 6, 26 frames.
-
-Two bursts never stand next to each other. Keep the brightness close from picture to picture. More than three flashes in a second can harm photosensitive
-viewers, and `npm run audit` looks for it.
+How one shot hands over to the next, and how long a line needs. From 39 launch films ([how we studied them](craft.md)). Frames are at 30 per second. How a whole film is built in time, where it
+rests and where it races, is [rhythm](rhythm.md).
 
 ## Cuts and the beat
 
@@ -53,11 +28,6 @@ Count from the first word appearing to the line starting to leave.
 | Text as texture | Anything. Put one large thing beside it that can be read |
 
 Under 0.15 s a word, nothing is read. In 15 of the 39 films some text left too soon, and the line that suffers most is the last one.
-
-## How much moves
-
-One lead mover, and everything else still. A crowd of moving things is a single event, about once a film. Things that arrive together are
-staggered. When a line must be read, the picture around it goes quiet.
 
 ## What crosses the cut
 
@@ -146,47 +116,3 @@ Found on our own films; check every cut for them on a strip of the 5 frames eith
   move starts at full speed. After a still match, start the move from rest (`ease.travel`); after a moving one, keep the
   speed it had.
 - **The same line, a new size.** A line that stays across a cut keeps its size, weight and baseline to the pixel.
-
-## Eight pacing plans
-
-Starting points for a 45-second film of 1,350 frames. They are built from measured lengths and have not been tested as whole films. Rewrite them round your idea and never ship one
-unchanged.
-
-**1. Burst and breath.** For lots of output. 150 BPM.
-Title words 96 · white card 48 · burst of 14 pictures, line pinned 96 · near-empty breath 96 · one subject, four looks 192 · one control, three results 192 · burst of 12 48 · one long look 144 · pull back over everything 192 ·
-clear 48 · mark 96 · address 102.
-
-**2. Shards, white, calm.** For a product that removes a mess. 120 BPM.
-Claims against complaints, 15 frames each 120 · one picture that says all is well 60 · complaints stack up 120 · the same word in six places 30 · white, and silence 150 · the whole product 120 · one unbroken take 300 ·
-the solved state 120 · promise 120 · mark and address 210.
-
-**3. One long take.** For a product that explains itself on one screen. 80 BPM.
-Headline, colours flipping every 45 180 · ten words, 9 each 90 · a typed sentence 90 · the take, moving wide, close, along, back 630 · one line 180 · mark 180.
-
-**4. Three loops, each shorter.** For one action with different inputs. 120 BPM.
-Claim and name 120 · setup 180 · loop one 240 · loop two 180 · loop three 120 · all results together 180 · a line 120 · mark over the opening picture 210.
-
-**5. Wrong, fix, right.** For a tool that changes an outcome. 90 BPM.
-Name 60 · it goes wrong 140 · the tool 200 · it goes right 160 · second loop 300 · third loop, two thirds the length 200 · the best result 100 · one line on the last picture's ground, near silence 190.
-Cut scene time as you repeat. Keep the tool on screen as long as before.
-
-**6. Follow the cursor.** For a working product where each step causes the next. 100 BPM.
-Promise 90 · name among examples 108 · whole page 144 · into a panel 108 · rest on a plain line 90 · one control, very close 36 · its effect 72 · detail 72 · work area 108 · the result, changing three or four times 234 · the decisive press
-36 · reactions 90 · line and mark 162.
-Every camera move follows a click within 6 frames.
-
-**7. One object, many forms.** For a hero object where each feature can be acted out. 100 BPM.
-Empty, arrive, still 72 · first change 108 · form one 216 · form two 216 · form three 252 · the largest form 162 · cleared to silence 54 · object and title 144 · mark in the same place 126.
-No form starts before the last one has been still.
-
-**8. Build, stumble, recover, gather.** For a product that can fix its own failure. 100 BPM.
-Sketch and request 144 · click and wait 72 · result, in four steps 144 · title 72 · three changes 72 · it fails, and silence 72 · fixed 72 · eight results 288 · all of it gathered 144 · burst of 18, name pinned 72 · line 72 · mark 126.
-
-## Checks before you lock the picture
-
-- The film's one long breath sits just before its biggest moment, and the biggest moment is past the halfway point.
-- Every line passes the reading time above. The closing line passes it twice.
-- Every burst has a still thing and a hold.
-- You know what crosses each join, or you chose a plain cut on purpose.
-- No single shot of one to three frames stands alone.
-- Count cuts by looking. Software misses cuts between similar pictures and finds false ones in flashes and fast zooms.

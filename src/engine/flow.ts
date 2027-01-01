@@ -25,6 +25,11 @@ export const flow = (f: number, keys: readonly Key[], w = 0.38, late = 0): numbe
 /** 0 to 1 around one frame. */
 export const go = (f: number, at: number, w = 0.38, late = 0) => step(f - late - at + lead(w), w);
 
+/** 0 to 1 after something caused it: a press, a landing, a beat. Two thirds of the way is over in the first frame and nine tenths in the second, and it creeps to its place. Nothing that is struck starts slowly. */
+export const struck = (f: number, at: number, k = 1.15): number => (f <= at ? 0 : 1 - Math.exp(-k * (f - at)));
+/** A way in steps, one on each beat or half beat, each of them struck: [frame, value], the first is where it stands before. Shorten the time between the steps and it builds up by itself. */
+export const stairs = (f: number, keys: readonly (readonly [at: number, to: number])[], k = 1.15): number => keys.slice(1).reduce((v, [at, to], i) => v + (to - keys[i][1]) * struck(f, at, k), keys[0][1]);
+
 export type Box = {x: number; y: number; w: number; h: number; r?: number};
 /** One thing that becomes the next: a line of code, then a card, then a window. The side that goes first is quicker and the side behind it slower,
  *  so it reaches out and then draws itself in. It never overshoots. Put a picture into it with a cover fit: the box changes, the picture is never bent. */

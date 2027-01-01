@@ -49,7 +49,7 @@ Then the other pictures of your plan, with `--like` the hero, so that it is the 
 
 ## 3. The act, three times
 
-The heart of both films, and most of what makes them clear:
+The heart of both films, and most of what makes them clear. When it races and when it rests is [a plan of its own](rhythm.md#the-plan), in `brief.md`:
 
 **The same act, in the same place, three times, with one thing changed.** The chameleon says はい, Oui, Sim. The rooster crows in Japanese, French and English. Animal, size and place stay, **for these three and no longer**: the ground, the word and the skin change. After the second time the viewer knows the rule, and enjoys the third. Then they have seen this picture. If it comes back, it is small and one of several.
 

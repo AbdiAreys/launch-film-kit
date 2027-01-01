@@ -18,7 +18,11 @@
 
 ## Sound
 
-All of it is made in [sound/make.py](sound/make.py), for this film: ten seconds in D minor, with nothing in it that strikes. There are no samples and no effects.
+One song and no effects.
+
+| What | Title | By | Licence | Where | Changed |
+| --- | --- | --- | --- | --- | --- |
+| Music | "Aimlessly Wandering" | Mehta | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://archive.org/details/yarn013 | cut to the film's length and levelled |
 
 ## Invented
 

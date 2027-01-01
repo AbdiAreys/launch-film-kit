@@ -45,6 +45,8 @@ film, about 2 dB over the one before it.
 
 Both sides of that were learned the hard way. Of a film that kept one layout for ten of its thirteen seconds and moved one thing in it, they had said: "the film lacks visual complexity, not enough movement". This page then asked for five things moving in every frame. Of two films made under an order like that they said: "its so overtuned, its so sloppy".
 
+This is the balance of ten seconds. The balance of the whole film, which part races and which stands, is [the rhythm](../rhythm.md).
+
 1. **In a burst, much happens for one reason.** Three things or more move, each its own way, and at least one of them is as large as a quarter of the frame. One press sets it off: what was touched goes first, its neighbours a frame later, the far corner a third of a second after it ([`wave`](../parts.md#a-crowd-on-the-beat)). It is over in 6 to 20 frames.
 2. **Then a rest: half a second to a second and a half** in which nothing new comes. The eye arrives, reads and enjoys the picture. Two or three in ten seconds. Two bursts in a row without one are a blur.
 3. **In a rest one thing goes on,** the one the film is about, slowly and for its own reason: the wheel turns a tooth on the beat, the disc plays, the couples take a step. Never a drift, a wobble or a zoom to fill the time.

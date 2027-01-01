@@ -22,7 +22,7 @@ Window (with none, a film picks 8 windows with the most movement change plus eve
   --frames A-B      an inclusive frame range at the working rate
   --shot NAME       a shot from films/<film>/timing.ts
   --event NAME      an event from films/<film>/timing.ts, for example hook.land.2
-Window flags can be repeated to make several sheets in one call.
+All of these but --from and --to can be repeated, to make several sheets in one call.
 
   --changes         every frame of every change in the whole film, large, 20 on a sheet: for the rounds of make-launch-film.
                     Small sheets hide half a word. Look at all of them, or give them to a new agent
