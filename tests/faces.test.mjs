@@ -8,7 +8,8 @@ import {facesIn, personWord} from '../tools/photos/faces.mjs';
 
 test('faces: a search for a person is recognised, a search for a thing is not', () => {
   for (const q of ['nurse portrait natural light', 'happy woman laptop', 'team of people', 'Two founders', 'babies']) assert.ok(personWord(q), q);
-  for (const q of ['server rack blue light', 'desk at night', 'mandarin orange', 'clock dial', 'interface', 'surface of water']) assert.equal(personWord(q), null, q);
+  for (const q of ['server rack blue light', 'desk at night', 'mandarin orange', 'clock dial', 'interface', 'surface of water', 'old clock face closeup', 'the face of a cliff', 'rock face in snow', 'architectural model', 'model railway bridge']) assert.equal(personWord(q), null, q);
+  for (const q of ['woman beside a clock face', 'fashion model', 'face in a watch shop']) assert.ok(personWord(q), q);
 });
 
 test('faces: a photo with a face is an error, and not having looked is said out loud', () => {

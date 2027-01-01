@@ -132,11 +132,11 @@ A first whole cut is a draft. For each round:
 
 Then take the best thing in it, and make it bigger.
 
-Tell the film back without its words. What you cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Send `npm run demo -- <film> --60`. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
+After every cut, an agent that knows nothing tells the film back. What it cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Send `npm run demo -- <film> --60`. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
 
 ## Always
 
 - **Crossed out, because films here used it:** a cut-out animal on a flat bright ground, one giant word behind it; a red disc through old prints, two of them under a white strip; a melon, a can, a guitar; phones on a road; a wall of tiles that parts for the name; a wall of lit windows. And all of `memory/devices.log`.
-- Say what you can perceive. Never describe motion or sound you have not seen, heard or measured.
+- Never describe motion or sound you have not seen, heard or measured.
 - Ask before money and before publishing. Every paid step has `--dry-run`. No key in a file, a log or a commit.
 - Every photograph, font and sample that is not yours gets a line in `credits.md`. No AI video, no recognisable people.

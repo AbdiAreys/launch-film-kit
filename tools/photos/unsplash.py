@@ -84,6 +84,8 @@ def fetch(url):
 
 
 PEOPLE = re.compile(r"\b(faces?|portraits?|selfies?|headshots?|wom[ae]n|m[ae]n|girls?|boys?|guys?|lad(y|ies)|child(ren)?|kids?|bab(y|ies)|person|people|crowds?)\b", re.I)
+# Things that are called a face and are nobody: a clock face, the face of a cliff. The same list is in faces.mjs.
+THINGS = re.compile(r"\b(?:clock|watch|dial|compass|cliff|rock|mountain|glacier|coin|cube|dice)\s+faces?\b|\bfaces?\s+of\s+(?:an?\s+|the\s+)?(?:clock|watch|dial|compass|cliff|rock|mountain|glacier|coin|cube|dice)\b", re.I)
 
 
 def drawn(p):
@@ -92,6 +94,11 @@ def drawn(p):
 
 def words(p):
     return f"{p.get('alt_description') or ''} {p.get('description') or ''}"
+
+
+def people(p):
+    """Whether the photo is described as one of people."""
+    return bool(PEOPLE.search(THINGS.sub(" ", words(p))))
 
 
 def search(slug, orientation, query, pages=1):
@@ -103,8 +110,8 @@ def search(slug, orientation, query, pages=1):
         url = "https://api.unsplash.com/search/photos?" + urllib.parse.urlencode(params)
         data = api(url)
         print("total:", data.get("total"))
-        results += [p for p in data["results"] if not PEOPLE.search(words(p))]
-        print("left out, people in them:", sum(1 for p in data["results"] if PEOPLE.search(words(p))))
+        results += [p for p in data["results"] if not people(p)]
+        print("left out, people in them:", sum(1 for p in data["results"] if people(p)))
     path = os.path.join(RAW, f"search_{slug}.json")
     old = []
     if os.path.exists(path):

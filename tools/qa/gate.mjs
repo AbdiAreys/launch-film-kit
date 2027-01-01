@@ -55,7 +55,7 @@ export const proof = (film, root = ROOT) => {
     const brief = fs.readFileSync(path.join(root, 'films', film, 'brief.md'), 'utf8');
     const ideas = ideaFindings(brief);
     if (ideas.length) return {ok: false, plan: true, why: ideas.map((x) => x.msg).join(' ')};
-    if (!stills(film, root)) return {ok: false, why: 'There is no sheet of twelve stills of it yet.'};
+    if (!stills(film, root)) return {ok: false, why: `There is no sheet of twelve stills of it yet in out/${film}/stills. Stills that were drawn with --out lie somewhere else and do not count.`};
     const plan = stageFindings(brief);
     return plan.length ? {ok: false, plan: true, why: plan.map((x) => x.msg).join(' ')} : {ok: true, why: 'Its twelve stills are there, and its brief says what stays in every change.'};
   }
