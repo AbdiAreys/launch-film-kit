@@ -18,6 +18,8 @@ It comes from 46 launch films, all motion design, none led by a talking face. We
 
 What does *not* tell them apart: the length of the hook (2 to 3 s), when the product is clear (about 10 s), the longest still picture (2 to 3 s). Weak films rest as much as strong ones. They have nothing to rest from.
 
+Then we held this against ten more films that the owner had sent, measured the same way. No single number decides: 7 of all 18 strong films break exactly one of the rules 1, 2 and 4 below. **Two of them together stop 16 of the 18 weak ones,** and 5 strong ones. Those five are carried by something else: [one story that nobody could put in another order](#the-middle).
+
 ## The plan
 
 In `brief.md`, under "The rhythm", one row for each part: seconds, part, what is seen, what one mostly looks at, and its pace.
@@ -30,7 +32,7 @@ In `brief.md`, under "The rhythm", one row for each part: seconds, part, what is
 | 4 | Large moves follow each other |
 | 5 | A storm: a picture every few frames, or the whole frame moves |
 
-Read only the numbers, aloud. `4 2 3 5 1 4 3 2 4 3 5 3` is [Moons](../films/moons/README.md). `2 3 3 3 3 3 2 2 3 3 3 2` was a film of ours that its owner called too stiff. `npm run check` stops a plan at one speed, `npm run pace -- <film>` lays the finished film beside it.
+Read only the numbers, aloud. `4 2 3 5 1 4 3 2 4 3 5 3` is [Moons](../films/moons/README.md). `2 3 3 3 3 3 2 2 3 3 3 2` was a film of ours that its owner called too stiff. `npm run check` warns of one of the rules 1, 2 and 4 and stops a plan that breaks two. `npm run pace -- <film>` lays the finished film beside it. Only a person can ask for a calm film: then their words stand in `brief.md` as `**Calm:**`, and the story has to carry it alone.
 
 1. **Put 4 or 5 right beside 1 or 2,** three times in half a minute. A 3 between them takes the force out of both.
 2. **Never more than 12 seconds without a 4.** That is where a demo goes to sleep. Let the product set off something large, and go back.
@@ -38,11 +40,13 @@ Read only the numbers, aloud. `4 2 3 5 1 4 3 2 4 3 5 3` is [Moons](../films/moon
 4. **At most half of it is interface.** The screen is there for the press. What the press does happens in the world. Then the screen again.
 5. **Pictures, words and interface take turns.** A line alone for up to three seconds, then a scene of three to five that acts it out.
 
-### Four that worked
+### Six that worked
 
 - **One errand, 32 s:** `4 4 5 3 4 3 4 2 4 1 2`. A mess is built out of the parts that will be the product. One invented job goes through every feature, so each answers the one before. Then one last problem, and the peak is that nothing happens any more.
 - **A loop that gets faster, 69 s:** `3 1 5 4 4 4 5 1 4 3 4 5 5 2 3`. Taught slowly, run in half the time, and in half of that. At 43% progress stops and the bass is gone. The answer to that is the second half.
 - **Ask, doubt, answer, 45 s:** `5 4 4 3 2 3 5 1 5 4 3 3 1 5 1`. The name comes only at 19 s. A still picture in silence stands before the drop. It begins and ends with the same storm in the same place.
+- **One thought, 25 s:** `5 3 3 4 3 2 4 2 2 3`. Six seconds of 25 different worlds round one fixed mark, then a nearly empty frame and one typed thought. That thought is sorted, bought, seen on a phone: each container becomes the next scene.
+- **One dinner, 51 s, calm:** `3 2 2 4 2 2 2 3 3 3 3 2 4 2 1`. It breaks rules 1 to 4, and we graded it among the best. Somebody writes to three friends in the first two seconds, nobody answers, and everything the product can do is the next step of that one evening.
 - **A riddle, 20 s:** `2 3 4 5 2 4 2 2`. One outline, 62 pictures, each held for a shorter time: 1.5 s, 1, 0.7, 0.5, 0.25, 0.12. Then a brake, two seconds of quiet, and the name.
 
 ## The move
@@ -65,11 +69,18 @@ Read only the numbers, aloud. `4 2 3 5 1 4 3 2 4 3 5 3` is [Moons](../films/moon
 
 This is where films go wrong. Weak ones show five features for six seconds each at one speed. Strong ones show two or three, for four seconds, and differently: 2, 4, 6 and 11 seconds, so that three pass and one is told. **One person, one job, one thing that is handed from feature to feature.** Halfway, something turns: they change their mind, it gets stuck, one more problem comes.
 
+**Try to swap two scenes.** If the film still makes sense, it is a list, and no speed will save it. Four ways to tie them together:
+
+- One thing goes through every feature and changes: a car as wire, as clay, rough, finished.
+- The result comes first, at 3 seconds, and the making of it later.
+- The same round again and again, shorter each time: 9 seconds, 6, 4, 3.
+- What else it can do comes once, in a second and a half, and only when the story is over.
+
 **Show a screen too near first:** one line of it, its letters a tenth of the frame high. Draw back while that line is being typed, so that the button comes into view as the hand comes for it. Nobody has to search a window they have just met.
 
 ## The end
 
-The last picture answers the first: the same place, the same storm, the wish fulfilled. The name stands for two or three seconds and not for six. How to arrive there: [go out on the climax](pictures/level.md#go-out-on-the-climax).
+The last picture answers the first: the same place, the same storm, the wish fulfilled, or the first line again with two words changed. The name stands for two or three seconds and not for six. How to arrive there: [go out on the climax](pictures/level.md#go-out-on-the-climax).
 
 ## Balance in the frame
 
