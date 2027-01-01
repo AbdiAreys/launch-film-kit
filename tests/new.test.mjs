@@ -12,6 +12,7 @@ import {cast, opened, pass, round} from '../src/engine/depth.ts';
 // a folder that looks like a checkout: the engine's grid maths, which every timing.ts imports
 const checkout = () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-new-'));
+  test.after(() => fs.rmSync(root, {recursive: true, force: true}));
   fs.mkdirSync(path.join(root, 'src', 'engine'), {recursive: true});
   fs.copyFileSync(path.join(ROOT, 'src', 'engine', 'grid.ts'), path.join(root, 'src', 'engine', 'grid.ts'));
   return root;

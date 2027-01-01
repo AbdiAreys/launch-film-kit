@@ -7,7 +7,11 @@ import {imageSize} from '../tools/cli/scan.mjs';
 import {blenderCandidates, cli, filmForAssets, filmIds, pickFilm, renderFor, videoTarget} from '../tools/cli/lib.mjs';
 import {filmOf, onlyFonts, shotRange} from '../tools/cli/remotion.mjs';
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lf-'));
+const tmp = () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-'));
+  test.after(() => fs.rmSync(dir, {recursive: true, force: true}));
+  return dir;
+};
 
 test('cli: parses flags and positionals, and rejects an unknown flag without a stack trace', () => {
   const r = cli('usage', {scale: {type: 'string'}, picture: {type: 'boolean'}}, ['hourfold', '--scale', '2', '--picture']);

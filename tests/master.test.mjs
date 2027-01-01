@@ -26,6 +26,7 @@ test('resumePlan: keeps finished chunks, redoes missing, short, vanished and sta
 
 test('fingerprint changes with a source file or a 3D frame, not with the mix or the generated asset list', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-fp-'));
+  test.after(() => fs.rmSync(root, {recursive: true, force: true}));
   const w = (p, t) => {
     fs.mkdirSync(path.dirname(path.join(root, p)), {recursive: true});
     fs.writeFileSync(path.join(root, p), t);

@@ -56,7 +56,9 @@ bold = Image.new('RGB', (400, 300), (24, 40, 66)); ImageDraw.Draw(bold).ellipse(
 for name, im in (('lines', lines), ('bold', bold)): im.save(os.path.join(RAW, 'thumbs', name + '.jpg'))
 a, b = strength({'id': 'bold'}), strength({'id': 'lines'})
 print(a > b + 1)`;
-  const r = spawnSync('uv', ['run', '--quiet', '--with', 'pillow', '--with', 'opencv-python-headless', '--with', 'numpy', 'python', '-c', code], {cwd: ROOT, encoding: 'utf8', env: {...process.env, LF_RAW_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'plates-'))}});
+  const raw = fs.mkdtempSync(path.join(os.tmpdir(), 'plates-'));
+  test.after(() => fs.rmSync(raw, {recursive: true, force: true}));
+  const r = spawnSync('uv', ['run', '--quiet', '--with', 'pillow', '--with', 'opencv-python-headless', '--with', 'numpy', 'python', '-c', code], {cwd: ROOT, encoding: 'utf8', env: {...process.env, LF_RAW_DIR: raw}});
   assert.equal(r.stdout.trim(), 'True', r.stderr);
 });
 

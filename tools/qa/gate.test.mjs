@@ -9,6 +9,7 @@ import {EXAMPLE, emptyLedger} from './ledger.mjs';
 
 const kit = () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-gate-'));
+  test.after(() => fs.rmSync(root, {recursive: true, force: true}));
   const w = (p, t) => {
     fs.mkdirSync(path.dirname(path.join(root, p)), {recursive: true});
     fs.writeFileSync(path.join(root, p), t);

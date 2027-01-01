@@ -74,6 +74,7 @@ test('real run: a box moving at constant speed gives a flat speed curve and no o
   const uv = spawnSync('uv', ['--version'], {encoding: 'utf8'});
   if (uv.error || uv.status !== 0) return t.skip('uv is not installed');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-motion-'));
+  test.after(() => fs.rmSync(dir, {recursive: true, force: true}));
   const clip = path.join(dir, 'box.mp4');
   const make = spawnSync(
     'ffmpeg',
