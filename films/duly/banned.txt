@@ -1,0 +1,7 @@
+# Words that must never appear on screen, one per line. npm run check reads this. Replace these with the ones your
+# brand hates; "#" starts a comment.
+unleash
+seamless
+revolutionize
+game-changing
+supercharge

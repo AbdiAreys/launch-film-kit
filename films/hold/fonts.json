@@ -1,0 +1,23 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Small and dry beside the cord, which writes every large word itself.",
+      "family": "Familjen Grotesk",
+      "kind": "grotesk",
+      "id": "familjen-grotesk",
+      "package": "@fontsource-variable/familjen-grotesk",
+      "version": "6.0.2",
+      "license": "OFL-1.1",
+      "ascent": 1.025,
+      "descent": 0.225,
+      "files": [
+        {
+          "file": "familjen-grotesk-latin-wght-normal.woff2",
+          "style": "normal",
+          "weight": "400 700",
+          "sha256": "e93b12bc61bdb1f8d00e385d2586da081433817b298be18f6ae7b2203ed04fd1"
+        }
+      ]
+    }
+  }
+}

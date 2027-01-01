@@ -1,0 +1,23 @@
+{
+  "fonts": {
+    "voice": {
+      "why": "Wide, heavy figures that can stand on the ground like buildings.",
+      "family": "Archivo",
+      "kind": "grotesk",
+      "id": "archivo",
+      "package": "@fontsource-variable/archivo",
+      "version": "6.0.2",
+      "license": "OFL-1.1",
+      "ascent": 0.878,
+      "descent": 0.21,
+      "files": [
+        {
+          "file": "archivo-latin-standard-normal.woff2",
+          "style": "normal",
+          "weight": "100 900",
+          "sha256": "39e5ac09cbca157a9ae3551dcb5423fdc78967238dd0caff002ea7a32f32ad82"
+        }
+      ]
+    }
+  }
+}
