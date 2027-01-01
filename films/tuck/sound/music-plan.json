@@ -1,0 +1,39 @@
+{
+ "about": "Music for Tuck, in the kit's default sound. Ask the owner first, then put two or three words of the film's own in \"voice\" and move the sections to the film's bars.",
+ "model": "music_v2_5",
+ "styles": [
+  "120 BPM, 4/4",
+  "heavy mechanical techno",
+  "minor key",
+  "low distorted synth drone",
+  "dark, confident, hypnotic",
+  "clean expensive club production"
+ ],
+ "avoid": [
+  "melody",
+  "sung chorus",
+  "piano",
+  "marimba",
+  "plucked strings",
+  "bells",
+  "uplifting chords",
+  "hand claps"
+ ],
+ "sections": [
+  {
+   "name": "Groove",
+   "text": "full groove from the first beat, thick kick, sixteenth-note bass pulse, metallic percussion loop, the voice low inside the rhythm",
+   "styles": [
+    "thick four-on-the-floor kick",
+    "steady sixteenth-note analogue bass pulse",
+    "metallic percussion",
+    "whispered woman's voice smeared through vocoder, delay and long reverb, words barely understandable, a texture inside the rhythm"
+   ],
+   "voice": [
+    "keep it running",
+    "keep it running"
+   ],
+   "bars": "1-5"
+  }
+ ]
+}
