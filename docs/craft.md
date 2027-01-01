@@ -8,7 +8,8 @@ Start here, then open the page for the job in front of you:
 | Page | Open it when |
 | --- | --- |
 | This one | Choosing the idea, the story, the words, the opening and the ending |
-| [craft-edit](craft-edit.md) | Deciding how long shots last, where the film rests, how one shot hands over to the next. Eight pacing plans |
+| [rhythm](rhythm.md) | Planning the film in time: where it races, where it rests, what one looks at, how a move is built |
+| [craft-edit](craft-edit.md) | How one shot hands over to the next, and how long a line needs |
 | [craft-motion](craft-motion.md) | Animating type, interface, cursor or camera. Curves, durations, sizes, twelve moves |
 | [craft-sound](craft-sound.md) | Planning music, silence and effects. Levels, the inside of a hit, thirteen sounds you can build |
 | [craft-look](craft-look.md) | Choosing ground, colour and light. Nine ways to put a photograph in motion |

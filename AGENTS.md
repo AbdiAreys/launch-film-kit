@@ -22,7 +22,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 1. **[What a company would pay a studio for](docs/standard.md#enterprise-level-always), whether or not anybody asks for it.** A film is finished when the person who asked for it says so. Until then it is a cut, and you say so when you send it.
 2. **Show it early.** Three ideas as pictures, one finished scene, twelve stills, and only then rough cuts. The person chooses. Their words beat every number and every reviewer.
 3. **Each rule has one home,** and the other pages link to it. If two pages disagree, the one that is linked to is right: fix the other.
-4. **A few things hold, and the rest is free:** six worlds, each built another way and three layers deep, in [a world film](.agents/skills/make-launch-film/SKILL.md), eight in [a screen film](docs/screen-film.md#what-holds-and-what-is-yours), seven steps in [an act film](docs/act-film.md), and in every kind [burst, then rest](docs/pictures/level.md#burst-then-rest): much moves, and then nothing new comes until it has been seen. Hold them, then surprise.
+4. **A few things hold, and the rest is free:** six worlds, each built another way and three layers deep, in [a world film](.agents/skills/make-launch-film/SKILL.md), eight in [a screen film](docs/screen-film.md#what-holds-and-what-is-yours), seven steps in [an act film](docs/act-film.md), and in every kind [burst, then rest](docs/pictures/level.md#burst-then-rest): much moves, and then nothing new comes until it has been seen, by [a plan of fast and slow parts](docs/rhythm.md) that is written first. Hold them, then surprise.
 5. **Each kind of film is measured by its own rules.** `**Look:**` in `brief.md` says which one it is, `world` for a new film, `product` for a screen film, `act` for an act film, `kinetic` and three more for the older [films made of pictures](docs/pictures/README.md), and `check`, `bar` and `qa` read it there.
 
 ## Files
@@ -43,7 +43,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 | `templates/` | What `npm run new` copies: `world/` for a new film, `film/` with `--screen`, `act/` with `--act`, `picture/` with `--picture` |
 | `tools/` | `cli/` holds the npm commands; the folders beside it do the work |
 | `memory/` | The devices earlier films used and what owners picked, so no film repeats one |
-| `docs/` | A guide for each kind of work (`01` to `09`), [the product's screen in code](docs/ui.md), [craft](docs/craft.md) and its pages, [lessons](docs/lessons.md), [the scope](docs/scope.md) of a new film and [examples](docs/examples.md) from the films it was drawn from. `docs/pictures/` goes deeper into chains, plates, flashes and rests |
+| `docs/` | A guide for each kind of work (`01` to `09`), [the product's screen in code](docs/ui.md), [craft](docs/craft.md) and its pages, [rhythm](docs/rhythm.md), [lessons](docs/lessons.md), [the scope](docs/scope.md) of a new film and [examples](docs/examples.md) from the films it was drawn from. `docs/pictures/` goes deeper into chains, plates, flashes and rests |
 | `references/`, `out/` | Other people's films, and everything generated. Never committed |
 
 ## Commands
@@ -55,7 +55,7 @@ On a cloud machine (Claude Code on the web, a container), run `bash tools/cloud/
 | Start | `doctor` `new` `capture` |
 | Learn | `study` `watch` |
 | Find the idea | `spark` `direct` `sketch` `pick` |
-| Build | `studio` `stills` `photos` `fonts` `pieces` `beats` `sound` `demo`, and with rendered 3D `textures` `3d` |
+| Build | `studio` `stills` `photos` `fonts` `pieces` `music` `beats` `sound` `demo`, and with rendered 3D `textures` `3d` |
 | Judge | `qa` (new agents look at every frame, take the sound apart and grade the film), `listen` (what the sound is like, in words, for an agent that cannot hear), `check` `bar` `pace` `smooth` `audit` `motion` `arc` `review` |
 | Finish | `render` `master` |
 | The kit itself | `assets` (what each film has in `public/`) `typecheck`, and `npm test` |

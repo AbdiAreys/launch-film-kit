@@ -28,7 +28,11 @@
 
 ## Sound
 
-- All of it is made in `sound/make.py`, for this film. There are no samples in it, and the voice is made in code too.
+One song and no effects.
+
+| What | Title | By | Licence | Where | Changed |
+| --- | --- | --- | --- | --- | --- |
+| Music | "Static" | Practitune | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | https://archive.org/details/onmp142 | cut to the film's length and levelled |
 
 ## Invented
 

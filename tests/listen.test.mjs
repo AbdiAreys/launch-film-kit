@@ -25,6 +25,15 @@ test('listen: only what is clearly there is said, and only large faults of the m
   assert.deepEqual(heardFindings(dark, beside, asked), ['The film clips at 0:12.']);
 });
 
+test('listen: a score that a script worked out is found, and real music is not', () => {
+  const at = (p_real, song) => heardFindings(dark, {realness: {p_real}, actions: [{weight: 'critical', action: 'Realness: likely code-synthesized'}, {weight: 'major', action: 'No salient hits (0.00/s): add impacts'}]}, asked, song);
+  assert.equal(at(0.11).length, 1);
+  assert.match(at(0.64)[0], /sounds computed: 0\.64.*npm run music/);
+  assert.deepEqual(at(0.92), [], 'and nobody is told to add hits');
+  assert.deepEqual(at(0.6, true), [], 'seven of 22 passages of real electronic songs are this uncertain');
+  assert.match(at(0.29, true)[0], /another passage/);
+});
+
 test('listen: a film is not graded before somebody listened to the mix it has now', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'heard-'));
   const put = (file, text, at) => {

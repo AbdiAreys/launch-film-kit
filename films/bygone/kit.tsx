@@ -1,5 +1,5 @@
 import React from 'react';
-import {abs} from '../../src/engine/flow';
+import {abs, struck} from '../../src/engine/flow';
 import {assets} from '../../src/engine/assets';
 import {filmFonts} from '../../src/engine/fonts';
 import {useWidths} from '../../src/engine/measure';
@@ -21,14 +21,9 @@ export const say = (size: number, color: string = C.ink, weight = 500): React.CS
 export const code = (size: number, color: string = C.ink, weight = 400): React.CSSProperties => ({fontFamily: MONO, fontSize: size, color, fontWeight: weight, letterSpacing: size > 60 ? '-0.035em' : 0, lineHeight: 1.2, whiteSpace: 'pre', fontVariantLigatures: 'none'});
 
 // ------------------------------------------------------------------------ whole or not at all
-// Stop the film anywhere and it is a whole picture: no edge goes through a letter. A word is there or it is not; it never comes out from behind nothing.
-const seen = (v: boolean): React.CSSProperties => ({visibility: v ? 'visible' : 'hidden'});
-/** A sentence that is there word by word, on its place, and that goes word by word from its start. */
-export const Say: React.FC<{f: number; at: number; gap?: number; out?: number; quit?: number; children: string}> = ({f, at, gap = 2, out = 1e6, quit = 1, children}) => (
-  <>{children.split(' ').map((w, i) => <span key={i} style={seen(f >= at + i * gap && f < out + i * quit)}>{i ? ' ' : ''}{w}</span>)}</>
-);
-/** A name, letter by letter. */
-export const Spell: React.FC<{f: number; at: number; children: string}> = ({f, at, children}) => <>{children.split('').map((w, i) => <span key={i} style={seen(f >= at + i)}>{w}</span>)}</>;
+// Stop the film anywhere and it is a whole picture: no edge goes through a letter, and a sentence or a name is there whole on its first frame.
+/** How large something is that comes whole: on its first frame only the last fiftieth of its size is missing. 0 before that. */
+export const wholeAt = (f: number, at: number) => (f < at ? 0 : 1 - 0.045 * (1 - struck(f, at - 1, 0.7)));
 
 /** How wide one letter of line 214 is, for a size of 1. */
 export const ADV = 0.565;
@@ -53,6 +48,11 @@ export const useWide = (): Wide | null => {
 
 /** The one shape of this film: square where a line of code begins, round where it ends. */
 export const bar = (h: number, background: string): React.CSSProperties => ({height: h, background, borderRadius: `${h * 0.12}px ${h / 2}px ${h / 2}px ${h * 0.12}px`, boxSizing: 'border-box'});
+
+/** The word of the shop under a thing. One shape on one place, and only the word in it is changed. */
+export type Sold = 'Buy' | 'Paid' | 'Failed';
+const CHIP: Record<Sold, [string, string]> = {Buy: ['#232325', '#C9C7C2'], Paid: [C.ink, C.black], Failed: ['#232325', '#A5A39E']};
+export const Chip: React.FC<{said: Sold; style?: React.CSSProperties}> = ({said, style}) => <div style={{position: 'absolute', width: 68, ...bar(28, CHIP[said][0]), ...say(18, CHIP[said][1], 600), lineHeight: '28px', textAlign: 'center', ...style}}>{said}</div>;
 
 /** The mark: a line, and under it the reason. Two bars of that shape are a B. `h` is the height of both together. */
 export const MARK = {w: 0.86, top: 0.74, gap: 0.07};

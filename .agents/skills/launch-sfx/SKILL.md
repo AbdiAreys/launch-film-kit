@@ -5,13 +5,13 @@ description: Decide whether a launch film in this repo gets sound effects at all
 
 # No effects, unless they ask
 
-**A film has no effects.** The owner of this kit heard every sound below, planned and mixed as this page says, and called them bangs and pops that hurt ([nothing strikes](../../../docs/craft-sound.md#nothing-strikes)). The music carries the film. Write this and stop reading:
+**A film has no effects.** The owner of this kit heard every sound below, planned and mixed as this page says, and called them bangs and pops that hurt ([why](../../../docs/craft-sound.md#no-effects-unless-they-ask)). The music carries the film. Write this and stop reading:
 
 ```json
 {"cues": [], "silent": {"main.*": "the music carries every change by itself"}}
 ```
 
-If somebody says that a film bangs, pops or hurts, take **all** effects out first, then look at the music: `npm run sound` ends with a list of its blows. Do not turn them down and send the same thing again.
+If somebody says that a film bangs, pops or hurts, take **all** effects out first, then listen for what is left: `npm run listen`. Do not turn them down and send the same thing again.
 
 **Go on only when the owner asks for effects in their own words.** Then nobody should be able to name a single one. The music comes first and is [one piece that never breaks](../../../docs/craft-sound.md#one-piece-of-music-never-broken). No key, no sound library.
 

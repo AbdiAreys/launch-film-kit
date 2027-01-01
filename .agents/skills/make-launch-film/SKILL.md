@@ -5,9 +5,9 @@ description: Make a launch film of 10 to 75 seconds for software (an app, an AI 
 
 # Make a launch film
 
-Somebody built a thing, and they launch it once. You make the film they send to everybody they know. It has to be the best thing anyone has made for them, and it could not have been made for anybody else.
+Somebody built a thing, and they launch it once. You make the film they send to everybody they know: the best thing anyone has made for them, and for nobody else.
 
-**[Moons](../../../docs/media/moons.jpg) is the kind of film this kit is for.** Its owner: "it was exactly the type I wanted produced consistently". [Press](../../../docs/media/press.jpg) is the other one. Open both sheets now, then read [Moons frame by frame](../../../films/moons/README.md#frame-by-frame). Yours belongs beside them, and nobody could take it for either.
+**[Moons](../../../docs/media/moons.jpg) is the kind of film this kit is for.** Its owner: "it was exactly the type I wanted produced consistently". [Press](../../../docs/media/press.jpg) is the other one. Open both, then read [Moons frame by frame](../../../films/moons/README.md#frame-by-frame). Yours belongs beside them, and nobody could take it for either.
 
 Go down the steps in order. Open another page only where one names it.
 
@@ -65,7 +65,7 @@ Fill in "The worlds" in `brief.md`, a row for each. **Every world is built anoth
 
 ### The shape is in the picture
 
-It is the sun of one world, the hub of the next, the O in a word. Choose, crop and build each picture round it. **Take it out: is there a hole?** If nothing is missing it is a badge, and everything else will keep out of its way: one layout in six colours. Over the film it is four different things or more.
+It is the sun of one world, the hub of the next, the O in a word. Choose, crop and build each picture round it. **Take it out: is there a hole?** If not it is a badge: one layout in six colours. Over the film it is four different things or more.
 
 ### A picture is not wallpaper
 
@@ -83,9 +83,11 @@ Nothing lies on a page. In every world:
 - **Words live between the layers,** on the control, on a card, behind the thing. Never a caption in a corner.
 - When the world changes, near things move more than far ones: `Layer` and `Through` in [world.tsx](../../../docs/parts.md#depth-and-the-way-into-the-next-world).
 
-## 4. How each becomes the next
+## 4. The rhythm, and how each becomes the next
 
-Fill in "How one picture becomes the next", a row for every change. Put each event into `timing.ts` at once, with its beat. Every part gets a new job: the lid of the melon is the lid of the can, the letter is the mountain. [The ways](../../../docs/scope.md#how-one-thing-becomes-the-next), and [nine of the best, second by second](../../../docs/examples.md): answer the question of two or three. No way more than twice, one hard cut at most, and never a slide, a fade or a zoom that could join any two pictures.
+**Plan where it races and where it rests before you build a scene:** "The rhythm" in `brief.md`, by [the plan](../../../docs/rhythm.md#the-plan). Read its numbers aloud. `4 2 3 5 1 4 2` is a film, `3 3 3 2 3` is slow however well it is drawn.
+
+Fill in "How one picture becomes the next", a row for every change. Every number lives in `timing.ts`. Every part gets a new job: the lid of the melon is the lid of the can, the letter is the mountain. [The ways](../../../docs/scope.md#how-one-thing-becomes-the-next), and [nine of the best, second by second](../../../docs/examples.md): answer the question of two or three. No way more than twice, one hard cut at most, and never a slide, a fade or a zoom that could join any two pictures.
 
 **The product causes it.** Somebody types or presses, and the world changes because of that: asked, done, seen. Three requests or more, each about something else. [Would a stranger know what it does?](../../../docs/pictures/explain.md)
 
@@ -98,17 +100,17 @@ Then `npm run stills -- <film> <twelve frames> --sheet 3`. Open `beside.jpg`, an
 1. Are there six or more places, or one place in six colours?
 2. Could the main thing be swapped for another, and the design stay the same? Then it is a template. Begin again at step 1.
 3. Is every frame deep and full?
-4. Would the person hang one of them up?
+4. Would the person hang one up?
 
 Make every still again that is weaker than the worst of Moons. **Show this picture to the person, and wait for the answer if anybody is there.**
 
 ## 6. Then it moves
 
-One component draws the whole film. Plain blocks first, right in size and colour, and run all of it: `npm run demo -- <film>`. Can the eye follow one thing through every change? Then the real parts. Every number is in `timing.ts`.
+One component draws the whole film. Plain blocks first, right in size and colour, and run all of it: `npm run demo -- <film>`. Can the eye follow one thing through every change? Then the real parts.
 
-- **[Burst, then rest](../../../docs/pictures/level.md#burst-then-rest).** Much moves for one reason, over in 6 to 20 frames. Then nothing new for half a second to a second and a half, while one thing goes on. The longest rest comes before the largest change.
-- **A run-up and a landing.** It leaves slowly, flies, and stops on the beat. The next picture takes over speed and direction.
-- **Movement is the material.** Look at four finished moves first (`npm run pieces -- --job join`), and make up one that no film here has.
+- **[Burst, then rest](../../../docs/pictures/level.md#burst-then-rest).** Much moves for one reason, for half a second. Then nothing new, while one thing goes on. The longest rest comes before the largest change.
+- **[After a cause, the first frame does most of the way](../../../docs/rhythm.md#the-move).** Only what starts by itself starts slowly.
+- Look at four finished moves (`npm run pieces -- --job join`), and make up one that no film here has.
 - The camera stands and the parts move. Nothing shakes, bounces, bends or drifts. Words stand still and whole while they are read, in [Host Grotesk or the brand's own face](../set-film-type/SKILL.md).
 - **Pause anywhere, and it is a whole picture.**
 - **The product's screen is drawn in code** ([how](../../../docs/ui.md)) and takes the light and material of the world it lies in.
@@ -117,20 +119,20 @@ One component draws the whole film. Plain blocks first, right in size and colour
 
 ## 7. One piece of music
 
-Skill [score-launch-film](../score-launch-film/SKILL.md). [Dark techno](../../../docs/craft-sound.md#which-music) unless they asked for something else: one piece, first frame to last, that never stops or jumps for the picture. [Nothing strikes](../../../docs/craft-sound.md#nothing-strikes), and there are no effects unless they ask.
+Skill [score-launch-film](../score-launch-film/SKILL.md). [Dark techno](../../../docs/craft-sound.md#which-music) unless they asked for something else: one piece, first frame to last, that never stops or jumps for the picture. Theirs, or ElevenLabs, or a real free one (`npm run music`), never synths you wrote. [No effects](../../../docs/craft-sound.md#no-effects-unless-they-ask) unless they ask.
 
 ## 8. Three rounds
 
 A first whole cut is a draft. For each round:
 
-1. `npm run motion -- <film> --changes` lays out **every frame of every change**, large. Look at all, or give the sheets and steps 2 to 6 to a new agent.
+1. `npm run pace -- <film>` lays your plan beside what moves. Then `npm run motion -- <film> --changes`: **every frame of every change**, large. Look at all, or give them to a new agent.
 2. Look for: half a word, an empty card, a thing that jumps, something before its cause, a hand on a word, a sharp picture behind a screen, a world with one layer, a way of changing for the third time.
 3. Write **at most four faults** in `brief.md` under the cut: the frames, what is wrong, what will be there instead. Mend only those. Keep every cut.
 4. `npm run check -- <film>` and `npm run bar -- <film>` find what is broken. Passing says nothing about the design. Never add a thing for a number.
 
 Then take the best thing in it, and make it bigger.
 
-Tell the film back without its words. What you cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Until then it is a cut. Send `npm run demo -- <film> --60`. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
+Tell the film back without its words. What you cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Send `npm run demo -- <film> --60`. Then `npm run render`, and `npm run master` for 4K60 ([delivery](../../../docs/09-master-deliver.md)).
 
 ## Always
 

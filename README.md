@@ -98,12 +98,12 @@ An agent left alone makes the same film every time: a card in the middle, a heav
 | --- | --- |
 | **The idea comes first, in words.** Something that was true before your product existed and already says what it does. No other product could use it | [One thing that was already true in ten places](.agents/skills/pitch-launch-film/SKILL.md#something-that-was-true-before-the-product) |
 | **Six worlds, and depth.** Every place is built another way, with something in front, something behind, and one light | The brief plans them, `npm run check` counts them, and two new agents are asked whether the design would survive with another thing in it. If it would, it is a template |
-| **Burst, then rest.** Much moves, for one reason, and then nothing new comes until you have seen it | [The balance of Moons](docs/pictures/level.md#burst-then-rest), and `npm run bar` counts the rests |
+| **It races, and it rests.** A plan of fast and slow parts is written before the film: what strong launch films have and weak ones lack | [The rhythm](docs/rhythm.md), from 46 films measured in every frame. `npm run check` stops a plan at one speed, and `npm run pace` lays the plan beside the film |
 | **You see it before it moves.** | Twelve still frames, then rough cuts. Your words beat every number |
 | **Everything becomes the next thing.** Nothing is swapped, nothing slides in from nowhere | A table of what becomes what, and `npm run motion -- <film> --changes`, which lays out every change large enough to look at |
 | **Pause anywhere, and it is a whole picture** | No half words, no empty boxes. The same command shows them |
 | **Your product is drawn, never pasted** | [The screen in code](docs/ui.md), with true names, times and amounts in it |
-| **One calm piece of music.** No bangs, no pops, no whooshes, unless you ask for them | [Nothing strikes](docs/craft-sound.md#nothing-strikes), and `npm run sound` lists every blow in a mix |
+| **Real music, and no effects.** Your own track, one made by ElevenLabs, or a free one by a real artist. No bangs, no pops, no whooshes, unless you ask for them | `npm run music` finds and credits a free track, and `npm run listen` fails a score that [sounds computed](docs/craft-sound.md#which-music) |
 | **It is measured against films that somebody liked** | `npm run bar` reads movement, rests, cuts and colour. `npm run qa` hands the film to new agents that open every frame and compare it with the examples blind |
 
 [How the first films were built, what was wrong with every first cut, and what mended it](docs/three-films.md) is on one page.
@@ -130,7 +130,7 @@ Add `-- --help` to any of these. [AGENTS.md](AGENTS.md) lists every command. An 
 | `UNSPLASH_ACCESS_KEY` (free) | Finding photographs from the command line | Old pictures need no key; photographs you download by hand |
 | [Antigravity](https://antigravity.google) or [Codex](https://openai.com/codex/), signed in | Photographs made to measure, on the plan you have: `npm run photos -- shoot` | Free photographs from Unsplash, which is how Slowlane was made |
 | `GEMINI_API_KEY` or `OPENAI_API_KEY` | A model that watches your references and your film | The tools write clips and questions for you to attach in a chat |
-| `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | A sampler plays your score on public-domain recordings, or the film makes its music in code, as Slowlane and Bygone do |
+| `ELEVENLABS_API_KEY` | Music and effects made for your film. Commercial use needs a paid plan | `npm run music` finds a real track that is free to use, as in Slowlane and Bygone |
 | [Blender](https://www.blender.org/download/) 4.2+ | [Short rendered accents](docs/worlds.md): a thing that turns, opens or is flown through | A flat film, which is a fine film |
 
 Keys are read from environment variables and never written down. Anything that spends money shows its price first.

@@ -8,7 +8,7 @@ The product is invented. The order was the first ten seconds of its launch film,
 
 **Look:** act
 
-**Music:** none was asked for. Later: warm and slow under quick pictures, with nothing that strikes
+**Music:** none was asked for. Later: tech house by a real artist, one passage without a join: its bass leaves when the call has been won
 
 **Code on screen:** no
 
@@ -33,6 +33,21 @@ The product does not exist, so these are its rules.
 | Tongues | A hand presses the one switch in a call, and one tongue goes through all three tiles and leaves the word in each | 3 to 5 |
 | never translated: branch | The animal sits on the word's own branch, and turns twice with the word beside it. The branch does not turn | 5 to 8 |
 | Tongues, same voice, joins your call | The branch splits into the name, and the name becomes one more tile of the call | 8 to 10 |
+
+## The rhythm
+
+[How it is read](../../docs/rhythm.md#the-plan). Written down from the finished film.
+
+| Seconds | Part | What is seen | Mostly | Pace |
+| --- | --- | --- | --- | --- |
+| 0 to 1.27 | hook | A tongue takes a word, the skin changes | picture | 4 |
+| 1.27 to 2.67 | show | The same again by another way | picture | 3 |
+| 2.67 to 3.67 | reveal | The frame is a tile in a call | interface | 4 |
+| 3.67 to 5.33 | show | Switched on, every tile says it | interface | 4 |
+| 5.33 to 6.37 | show | A word on a card is never translated | picture | 2 |
+| 6.37 to 7.8 | show | Two more languages | picture | 3 |
+| 7.8 to 8.87 | line | The branch is the name, same voice | words | 3 |
+| 8.87 to 10 | sign | Three heads look at the name | picture | 2 |
 
 ## What is seen of it
 

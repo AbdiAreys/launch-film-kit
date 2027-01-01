@@ -10,16 +10,15 @@ Plan what should sound, and where nothing should, with [craft-sound](craft-sound
 A coding agent cannot hear. Measure everything, and get a model that can listen (`npm run review` uses Gemini) or the
 owner to check by ear.
 
-There are three ways to make the sound, and they share everything after the music and the effects exist:
+The music comes from [the first of three places](craft-sound.md#which-music) that you can have. Everything after it is the same:
 
-| | Music | Effects | Cost |
-| --- | --- | --- | --- |
-| **ElevenLabs** (the main path) | `music-plan.json`, takes, cut to the bars | `sfx.json`, takes, the best ones picked | credits; needs `ELEVENLABS_API_KEY` |
-| **Sampler** (no key) | `score.json` played on CC0 recordings | `foley.json`, modelled from physics and noise | nothing |
-| **The film's own script** (no key) | `make.py`, one piece in which [the picture plays the drums](craft-sound.md#the-picture-plays-the-drums) | in the same piece | nothing |
+| | Music | Cost |
+| --- | --- | --- |
+| **A track of the owner's** | `--score track:<file>`, cut to the bars | nothing |
+| **ElevenLabs** | `music-plan.json`, takes, cut to the bars | credits; needs `ELEVENLABS_API_KEY` and a yes |
+| **A real track that is free to use** | `npm run music -- "<words>" --film <id>`, then `fit`, then `use <n>`, which writes `track.json`, the map and the credit | nothing; needs the internet once |
 
-The sampler is a real way to finish a film, and it is how the example film in `films/hourfold` ships. Its ceiling is lower:
-it plays what you write, so it is as good as your arrangement, and its instruments are few.
+Two older ways are still there. The sampler plays your `score.json` on CC0 recordings of real instruments: it is as good as your arrangement, its instruments are few, and [Hourfold](../films/hourfold/README.md) ships with it. A film's own `make.py` is for a piece made of recordings in which [the picture plays the drums](craft-sound.md#the-picture-plays-the-drums). Neither may be a score of synths.
 
 ## One command
 
@@ -30,8 +29,8 @@ npm run sound -- <id>
 It writes the events, makes or cuts the music, makes the effects, mixes, masters, checks every cue against the picture and
 puts the result in `public/<id>/audio/mix.flac`, where the film plays it from. It needs `uv` and `ffmpeg`.
 
-- `--score own`, `--score elevenlabs`, `--score samples` or `--score track:<file>` picks the music. Left out, it uses the film's own
-  `make.py` when there is one, ElevenLabs when the key is set and the film has takes, otherwise the sampler.
+- `--score track`, `--score track:<file>`, `--score own`, `--score elevenlabs` or `--score samples` picks the music. Left out, it uses the track
+  in `track.json` when there is one, then the film's own `make.py`, then ElevenLabs when the key is set and the film has takes, otherwise the sampler.
 - `--foley takes` or `--foley models` picks the effects. `--take 3` tries another music take.
 - It never spends credits. Takes are only made by the two commands below, and those ask first.
 - It ends with an error when a cue is off its frame or cannot be heard, or when a picture event has no sound and no reason
@@ -46,8 +45,8 @@ of the tool that reads it.
 | `cues.json` | in older films: which sound plays on which picture event | `mix.py` |
 | `foley.json` | in older films: the sounds to model | `foley.py` |
 | `score.json` | the arrangement for the sampler | `score.py` |
-| `make.py` | the music as one script, called with `events.json` and the file to write, in place of `score.json`. Its events have the name of their shot in front: `main.drop`. [Bygone](../films/bygone/sound/make.py) has one. The effects stay in `sfx-plan.json` | `sound.mjs` |
-| `../../tools/sound/soft.py` | [a calm piece](craft-sound.md#nothing-strikes) out of a film's chords, its figure and how far it opens, to be used from its `make.py`. [Chameleon](../films/chameleon/sound/make.py) is twenty lines |
+| `make.py` | a piece arranged from recordings, called with `events.json` and the file to write, in place of `score.json`. Its events have the name of their shot in front: `main.drop`. [Moons](../films/moons/sound/make.py) has one. The effects stay in `sfx-plan.json` | `sound.mjs` |
+| `track.json` | the free track the film uses: where it comes from, its tempo and who made it. `npm run music -- use <n>` writes it, and `npm run sound` fetches the file again when it is not there | `sound.mjs` |
 | `music-plan.json` | the arrangement in words, for ElevenLabs | `compose.mjs` |
 | `sfx.json` | the effect prompts, and the takes you picked | `sfx.mjs`, `foley.py` |
 | `conform.json` | which bar of a track goes under which bar of the film | `conform.py` |
@@ -115,15 +114,17 @@ It says which design it took, where the hit is, and what it did not understand. 
 ### 3. Cut it to the film
 
 `conform.json` maps film bars to track bars: `["2-10", 2]` lays the track's bars 2 to 10 under the film's, `["11:1-11:2",
-null]` is two beats of silence, `"stop"` ends the music on a picture event. `conform.py` measures the track, cuts 10 ms
+null]` is two beats of silence, `"stop"` ends the music on a picture event: the hit on that beat is still played, and after it only the room rings, for as long as `"tail"` says. `conform.py` measures the track, cuts 10 ms
 before the downbeats, crosses over in 8 ms where two bars were not neighbours, and levels the result. It never stretches,
 and it refuses a track whose tempo is more than 1% off. It works the same on a licensed track or your own recording:
 `npm run sound -- <id> --score track:song.wav`.
 
-A map with one row is the best one: [the music is not broken](craft-sound.md#one-piece-of-music-never-broken) to follow the picture. Listen at every join it lists. Change the map, not the film, when one sounds wrong. When the owner cuts shots, write the
+A song that `npm run music` found has its map already: `fit` looks for the passage, and `use` writes it. A map with one row is the best one: [the music is not broken](craft-sound.md#one-piece-of-music-never-broken) to follow the picture. Listen at every join it lists. Change the map, not the film, when one sounds wrong. When the owner cuts shots, write the
 new map: never splice a hole.
 
-### 4. Music without a key
+### 4. The sampler
+
+A stand-in, to have some sound from the first minute, and for a film that wants a few real instruments and nothing else. The music of a film is a song somebody made: steps 2 and 3, with a key or without.
 
 `score.json` is an arrangement in plain text: chords by name, notes as `F4/2`, drums as `X..o-.x.`, then swells, filter
 rides and hard stops. `score.py` plays it on the recordings in `assets/samples/` (credits in `assets/samples/CREDITS.md`)
@@ -205,7 +206,7 @@ must stay, design the new picture onto its frame.
 - `npm run sound -- <id>` ends without an error: no cue off its frame, none inaudible, no event forgotten.
 - `npm run check -- <id>` passes: length within one frame, -14 LUFS within 0.5, true peak at or under -1 dBTP.
 - Pull sound and picture around five or six events from the rendered film and see that they line up.
-- A model or the owner has listened, and you checked each of its claims against a measurement before acting on it. A
+- `npm run listen -- <id>` names the music you meant, and does not call it computed. Then a model that hears, or the owner, has listened, and you checked each of its claims against a measurement before acting on it. A
   listening model is right about what bothers it and often wrong about why: it reported a missing low end that measured
   within half a dB of the reference.
 - The credits spent and the source of the music are written down. If the mix holds generated or licensed audio, its licence

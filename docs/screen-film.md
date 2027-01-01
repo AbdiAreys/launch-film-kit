@@ -33,16 +33,16 @@ Do not tell the product, tell **one case** of it: the two-second wait that someb
 
 Write it in `brief.md` as six lines. Beside each goes **the one picture that proves it without words.** "Only one percent gets it" is a hundred phones, and one of them is new. If a line has no such picture, change the line. Claim nothing the person did not confirm.
 
-This order carried every screen film here. Leave no part out:
+This order carried every screen film here. Leave no part out. The last column is [its pace](rhythm.md#the-plan), from 1, it stands, to 5, a storm. Screen films turn out slow and even when nobody plans that, so it goes into `brief.md` with the lines.
 
-| Seconds | Part |
-| --- | --- |
-| 0 to 6 | The customer's world at work, as large as the frame. Then the case goes wrong in it |
-| 6 to 8 | The name. It comes out of the picture |
-| 8 to 12 | The product, whole. Then its one control, and a hand presses it |
-| 12 to 20 | What it does by itself, step by step, with the numbers of the case |
-| 20 to 24 | The whole crowd again, and changed. The largest frame of the film |
-| 24 to 27 | The end: the film's own picture, the mark, the name, one short line |
+| Seconds | Part | Pace |
+| --- | --- | --- |
+| 0 to 6 | The customer's world at work, as large as the frame, faster and faster. Then the case goes wrong in it, and everything stops | 5, then 1 |
+| 6 to 8 | The name. It comes out of the picture | 2 |
+| 8 to 12 | The product, whole. Then its one control, and a hand presses it | 2 |
+| 12 to 20 | What it does by itself, with the numbers of the case: what the press sets off in the world, not rows in a window | 4, and 2 to read it |
+| 20 to 24 | The whole crowd again, and changed. The largest frame of the film | 1, then 5 |
+| 24 to 27 | The end: the film's own picture, the mark, the name, one short line | 2 |
 
 ## 2. The world of the customer
 
@@ -74,7 +74,8 @@ Then build one component that draws the whole film. Each thing is on it from the
 
 - 30 frames a second, 120 beats a minute, 15 frames a beat. Every number is in `timing.ts`, named after what somebody sees.
 - `flow` and `flowBox` ([flow.ts](../src/engine/flow.ts)) move everything. The frame of a key is where the move is fastest: put it on a beat. The next move begins before the last has settled. [What belongs together moves together](parts.md#smooth), as one sheet.
-- **Burst, then rest.** A change takes 6 to 14 frames. Then nothing new for 12, or for 20 to 40 where there is something to read. Four or five rests in ten seconds.
+- **Burst, then rest.** A change takes 6 to 14 frames, and [what a press sets off does most of its way in the first](rhythm.md#the-move). Then nothing new for 12, or for 20 to 40 where there is something to read.
+- **The screen is there for the press.** What the press does is seen in the world of the customer. At most half of the film is interface.
 - **In a rest the product goes on:** a graph runs, a number counts, a thumb tries again. Never a drift, wobble, pulse or slow zoom.
 - **A hand causes it,** and [the hand is somebody](parts.md#hands-that-are-somebody). It presses, and the next thing happens. Crowds change in a wave from there, each one in a single frame, all in 12 to 24.
 - **Words are whole.** They come word by word, three frames apart, on their final place (`Say`), and leave as whole words. No edge travels through a word, a tile or a page, unless a solid thing you can see lies over it. What opens has its content in it.
@@ -82,7 +83,7 @@ Then build one component that draws the whole film. Each thing is on it from the
 
 ## 7. One piece of music
 
-Skill [score-launch-film](../.agents/skills/score-launch-film/SKILL.md). [Dark techno](craft-sound.md#which-music) unless they asked for something else: one piece, first frame to last, that never stops or jumps for the picture. [Nothing strikes](craft-sound.md#nothing-strikes), and there are no effects unless they ask.
+Skill [score-launch-film](../.agents/skills/score-launch-film/SKILL.md). [Dark techno](craft-sound.md#which-music) unless they asked for something else: one piece, first frame to last, that never stops or jumps for the picture. Somebody has to have played it: theirs, ElevenLabs, or a real track that is free to use (`npm run music`). There are [no effects](craft-sound.md#no-effects-unless-they-ask) unless they ask.
 
 ## 8. Three rounds
 
@@ -91,7 +92,7 @@ A first whole cut is a draft. For each round:
 1. `npm run motion -- <film> --changes` lays out **every frame of every change**, large. Look at all, or give the sheets and points 1 to 7 to a new agent, which sees more than the one who drew it.
 2. Look for: half a word, an empty card, a thing that jumps, something before its cause, a hand on a word, a sentence that says the opposite when half of it is gone.
 3. Write **at most four faults** in `brief.md` under the cut: the frames, what is wrong, what will be there instead. Mend only those. Keep every cut.
-4. `npm run bar -- <film>` says whether it is nervous, dead, stiff, plain or empty. `npm run check -- <film>` finds what is broken.
+4. `npm run pace -- <film>` lays your plan beside what really moves. `npm run bar -- <film>` says whether it is nervous, dead, stiff, plain or empty. `npm run check -- <film>` finds what is broken.
 
 Tell the film back without its words. What you cannot tell is missing. Before it goes out, `npm run qa -- <film>` has new agents open every frame. Whether it is good, only the person can say. Until then it is a cut, and you call it one. Send `npm run demo -- <film> --60`. Then `npm run render`, and `npm run master` for 4K60 ([delivery](09-master-deliver.md)).
 

@@ -68,6 +68,13 @@ Every line of the film, and what does it on screen while it is there. Whoever re
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
 
+## The rhythm
+
+Before anything is drawn: [the plan](../../docs/rhythm.md#the-plan). A row for each part. Part is hook, problem, reveal, show, widen, rest, peak, line or sign. Mostly is what one looks at: picture, words, interface or mark. Pace is 1 (stands) to 5 (storm). When the film changes, this changes with it, and `npm run pace -- __ID__` lays the finished film beside it.
+
+| Seconds | Part | What is seen | Mostly | Pace |
+| --- | --- | --- | --- | --- |
+
 ## The worlds
 
 Six or more, each five seconds at most, and no two built the same way ([ways to build one](../../.agents/skills/make-launch-film/SKILL.md#2-six-worlds-or-more)). "Built as" begins with the way, then a comma. The layers are divided by a `/`: what is in front, what is with the shape, what is behind. Behind it is a photograph only where the film [uses something in it](../../.agents/skills/make-launch-film/SKILL.md#a-picture-is-not-wallpaper). The last column is the part of that picture which the shape is, and at least four of them differ: [it is never a badge](../../.agents/skills/make-launch-film/SKILL.md#the-shape-is-in-the-picture).

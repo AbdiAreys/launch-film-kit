@@ -37,6 +37,13 @@ Then what goes wrong today, the name, what you do with the product, what it does
 | The line | What proves it, without words | Seconds |
 | --- | --- | --- |
 
+## The rhythm
+
+Before anything is drawn: [the plan](../../docs/rhythm.md#the-plan). A row for each part. Part is hook, problem, reveal, show, widen, rest, peak, line or sign. Mostly is what one looks at: picture, words, interface or mark. Pace is 1 (stands) to 5 (storm). When the film changes, this changes with it, and `npm run pace -- __ID__` lays the finished film beside it.
+
+| Seconds | Part | What is seen | Mostly | Pace |
+| --- | --- | --- | --- | --- |
+
 ## How one picture becomes the next
 
 Seven to twelve large changes, written before anything moves. "At" is the name of the event in `timing.ts`. If nothing stays, write `Nothing: a cut, because ...`. Three of those at most.

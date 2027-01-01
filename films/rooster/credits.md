@@ -13,7 +13,11 @@
 
 ## Sound
 
-All of it is made in [sound/make.py](sound/make.py), for this film: fourteen seconds in A minor, with nothing in it that strikes. There are no samples and no effects.
+One song and no effects.
+
+| What | Title | By | Licence | Where | Changed |
+| --- | --- | --- | --- | --- | --- |
+| Music | "Hoy & Monk (Original Mix)" | Sven Laux | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | https://archive.org/details/miniatura031SvenLaux-HoyMonkEp | cut to the film's length and levelled |
 
 ## Invented
 

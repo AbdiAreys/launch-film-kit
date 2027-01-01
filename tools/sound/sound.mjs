@@ -7,17 +7,18 @@ import {join, relative, resolve} from 'node:path';
 import {flags} from './eleven.mjs';
 import {REPO, die, loadFilm, paths, rel} from './film.mjs';
 
-const HELP = `npm run sound -- <film> [--plan] [--score own | elevenlabs | samples | track:<file>] [--foley takes | models] [--take N]
+const HELP = `npm run sound -- <film> [--plan] [--score track | track:<file> | elevenlabs | own | samples] [--foley takes | models] [--take N]
 
 Makes the film's sound and puts the finished mix in public/<film>/audio/mix.flac, where the film plays it from.
 
 --plan    only checks films/<film>/sound/sfx-plan.json and prints every effect with its frame, its level and its reason. Makes no sound
 --score   where the music comes from
-            own          films/<film>/sound/make.py, a script that plays the whole sound itself (see films/moons). No key needed
+            track        the song that films/<film>/sound/track.json names (npm run music), cut to the film's bars (conform.json). Fetched when it is not here
+            track:FILE   the owner's own track, cut to the film's bars (conform.json)
             elevenlabs   a take you made with compose.mjs, cut to the film's bars (conform.json)
-            samples      films/<film>/sound/score.json, played on the CC0 recordings in assets/samples. No key needed
-            track:FILE   your own or a licensed track, cut to the film's bars (conform.json)
-          Left out: own when the film has a make.py, elevenlabs when ELEVENLABS_API_KEY is set and the film has takes,
+            own          films/<film>/sound/make.py, which plays recordings (see films/moons). A whole score from computed tones sounds thin: npm run listen finds it
+            samples      films/<film>/sound/score.json, played on the CC0 recordings in assets/samples
+          Left out: track when the film has a track.json, own when it has a make.py, elevenlabs when ELEVENLABS_API_KEY is set and the film has takes,
           otherwise samples.
 --take    which ElevenLabs take, instead of "pick" in music-plan.json
 --foley   takes: the effect takes that sfx.json picks, and models for the rest. models: every sound from foley.json.
@@ -49,7 +50,7 @@ const run = (label, cmd, args, ok = [0]) => {
   return r.status;
 };
 const py = (label, script, args, ok) => run(label, 'uv', ['run', '--quiet', `tools/sound/${script}`, ...args], ok);
-const need = (file, why) => existsSync(file) || die(`No ${rel(file)}. ${why}`);
+const need = (file, why) => existsSync(file) ? file : die(`No ${rel(file)}. ${why}`);
 
 if (a.plan) {
   if (!plan) die(`No ${rel(sound('sfx-plan.json'))}. The skill launch-sfx shows one.`);
@@ -62,16 +63,20 @@ const musicDir = join(p.takes, 'music');
 const takes = existsSync(musicDir) ? readdirSync(musicDir).filter((f) => /^take-\d+\.(mp3|opus|wav)$/.test(f)).sort((x, y) => parseInt(x.slice(5)) - parseInt(y.slice(5))) : [];
 const planned = existsSync(sound('music-plan.json'));
 const keyed = Boolean(process.env.ELEVENLABS_API_KEY);
-let score = a.score ?? (existsSync(sound('make.py')) ? 'own' : undefined);
+let score = a.score ?? (existsSync(sound('track.json')) ? 'track' : existsSync(sound('make.py')) ? 'own' : undefined);
 if (!score) {
   score = keyed && planned && takes.length ? 'elevenlabs' : 'samples';
   const why = score === 'elevenlabs' ? `the key is set and there are ${takes.length} take(s)`
     : takes.length ? 'ELEVENLABS_API_KEY is not set; your takes still work with --score elevenlabs'
     : keyed && planned ? `no takes yet: node tools/sound/compose.mjs ${id} --takes 3` : 'no ElevenLabs takes';
   console.log(`Music: ${score} (${why})`);
+  if (score === 'samples') console.log(`That is a stand-in, to have some sound from the first minute. The film gets real music: npm run music -- "dub techno" --film ${id}`);
 }
-const track = score.startsWith('track:') ? resolve(score.slice(6)) : undefined;
-if (!track && !['own', 'elevenlabs', 'samples'].includes(score)) die(`--score ${score}: use own, elevenlabs, samples or track:<file>`);
+const named = score === 'track' ? JSON.parse(readFileSync(need(sound('track.json'), `npm run music -- "dub techno" --film ${id} finds one.`), 'utf8')) : undefined;
+const fetched = named && spawnSync('uv', ['run', '--quiet', 'tools/sound/tracks.py', '--fetch', rel(sound('track.json'))], {cwd: REPO, encoding: 'utf8', windowsHide: true});
+if (fetched && fetched.status !== 0) die(`The track "${named.title}" could not be fetched from ${named.page}. Is this computer online?`);
+const track = named ? resolve(REPO, fetched.stdout.trim().split(/\r?\n/).at(-1)) : score.startsWith('track:') ? resolve(score.slice(6)) : undefined;
+if (!track && !['own', 'elevenlabs', 'samples'].includes(score)) die(`--score ${score}: use track, track:<file>, elevenlabs, own or samples`);
 if (a.take != null && score !== 'elevenlabs') die('--take only goes with --score elevenlabs');
 const foley = a.foley ?? (['own', 'samples'].includes(score) ? 'models' : 'takes');
 if (!['takes', 'models'].includes(foley)) die(`--foley ${foley}: use takes or models`);
@@ -114,7 +119,6 @@ py('Foley', 'foley.py', [rel(models), rel(folder), ...picks]);
 // 3 means the mix is made but a cue is late, buried or missing
 const status = py('Mix', 'mix.py', [id, '--bed', rel(bed), ...(plan ? ['--cues', rel(join(p.work, 'cues.json'))] : [])], [0, 3]);
 if (plan) py('Every effect on its frame', 'marks.py', [id]);
-py('Does it strike?', 'blows.py', [id]);
 
 // FLAC, not AAC: an AAC encoder puts about 21 ms of silence in front, and not every player takes it off again.
 mkdirSync(p.public, {recursive: true});
@@ -123,6 +127,6 @@ run('Delivery', 'ffmpeg', ['-hide_banner', '-v', 'error', '-y', '-i', rel(join(p
 for (const f of ['mix.m4a', 'mix.wav']) if (existsSync(join(p.public, f))) rmSync(join(p.public, f));
 const made = Object.values(JSON.parse(readFileSync(join(folder, 'index.json'), 'utf8')));
 const taken = made.filter((f) => f[0].from === 'take').length;
-console.log(`${rel(out)}: ${(statSync(out).size / 1e6).toFixed(1)} MB. Music: ${track ? rel(track) : score === 'own' ? 'its own make.py' : score === 'samples' ? 'score.json on assets/samples' : 'an ElevenLabs take'}. Effects: ${made.length - taken} modelled, ${taken} from takes.`);
-if (track || score === 'elevenlabs' || taken) console.log('This mix holds audio that is not CC0. Check its licence before you put the file in a public repo.');
+console.log(`${rel(out)}: ${(statSync(out).size / 1e6).toFixed(1)} MB. Music: ${named ? `"${named.title}" by ${named.artist}, ${named.licence}` : track ? rel(track) : score === 'own' ? 'its own make.py' : score === 'samples' ? 'score.json on assets/samples' : 'an ElevenLabs take'}. Effects: ${made.length - taken} modelled, ${taken} from takes.`);
+if ((track && !named) || score === 'elevenlabs' || taken) console.log('This mix holds audio that is not CC0. Check its licence before you put the file in a public repo.');
 if (status) die(`\nThe mix is made, but the lines above marked OFF FRAME, INAUDIBLE or NO SOUND need fixing in ${rel(sound(plan ? 'sfx-plan.json' : 'cues.json'))}.`);

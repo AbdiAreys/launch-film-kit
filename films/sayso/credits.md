@@ -15,9 +15,12 @@
 
 ## Sound
 
-- The voice in `sound/make.py`: held vowels of Florence Easton, "O mio babbino caro", recorded about 1919, the same file as in [Moons](../moons/credits.md), an octave and more down.
-- The hi-hats, the shaker and the soft drum are samples of the kit ([CREDITS.md](../../CREDITS.md)). Kick, bass, chords and air are made in `sound/make.py`.
+One song and no effects.
+
+| What | Title | By | Licence | Where | Changed |
+| --- | --- | --- | --- | --- | --- |
+| Music | "Straight To The Light" | Alex, featuring Snowflake | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | https://ccmixter.org/files/AlexBeroza/29630 | cut to the film's length and levelled |
 
 ## Invented
 
-Sayso, Ines, Bo, Kit and Olu do not exist.
+Sayso, Ines, Bo, Kit, Olu, Ada, Tom and Mia do not exist.

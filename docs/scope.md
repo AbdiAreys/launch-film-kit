@@ -43,7 +43,7 @@ Ask of each: **what stays, and which job does every part get next?** If the hone
 - **A fast change** speeds up for about a third of a second, is swapped on its most blurred, thinnest or darkest frame, and the next picture takes the last of the speed and brakes for 0.3 to 0.7 seconds.
 - **A burst of pictures:** every one real, whole and different. One thing does not move. A tenth of a second says "many", three or four tenths let people look. The gaps get shorter, and the last one stays longest.
 - **Teach, then race:** the same nine pictures slowly, then in half the time, then in half of that. Nobody has to read them again.
-- **Something new every two or three seconds,** a new world every two to five.
+- **Something new every two or three seconds,** a new world every two to five. Where the whole film races and where it rests is [the plan](rhythm.md#the-plan).
 - **Leading lines** are about 1% of the height of the frame. Letters under 25 pixels are gone on a phone.
 - **Three layers or more in a frame.** Moons has a disc, a control, four rings, each with its shadow, and black.
 

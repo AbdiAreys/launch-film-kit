@@ -41,6 +41,25 @@ Its pictures are old prints, because it is a film about this kit ([plates](../..
 | Nah the red one | The pointer presses the red one, and the two close into one | 22.4 to 23.5 |
 | Launch Film Kit, its free, go make one | The wheels of the film come back whole, one on each beat, and close round the moon that was picked. They wind up until the day goes dark. Then the light comes from behind the moon and through the paper, an eclipse, with the couples dancing in front of it and the name on the moon | 23.5 to 32 |
 
+## The rhythm
+
+[How it is read](../../docs/rhythm.md#the-plan). Written down from the finished film.
+
+| Seconds | Part | What is seen | Mostly | Pace |
+| --- | --- | --- | --- | --- |
+| 0 to 2.13 | hook | Eight pictures round a fixed disc | picture | 4 |
+| 2.13 to 3.2 | problem | A box, my app | interface | 2 |
+| 3.2 to 6.13 | reveal | Six pictures dealt, the control opens, need a launch film | interface | 3 |
+| 6.13 to 8.53 | peak | Click, burst, the wheel spins up | picture | 5 |
+| 8.53 to 10.67 | rest | Heres cut 1, thoughts? | interface | 1 |
+| 10.67 to 14.93 | show | Make it move more | picture | 4 |
+| 14.93 to 19.2 | show | A love song | picture | 3 |
+| 19.2 to 23.47 | show | Pink | interface | 2 |
+| 23.47 to 26.67 | widen | Everything comes back, winds itself up | picture | 4 |
+| 26.67 to 27.73 | rest | Dark | picture | 3 |
+| 27.73 to 29.87 | peak | The eclipse, the name | picture | 5 |
+| 29.87 to 32 | sign | The sun comes round | picture | 3 |
+
 ## What the film shows
 
 Nine prints and paintings of evenings and flowers, one map of the sky, one camellia, two carved dishes, three paper wheels, a disc that makes a couple dance, two love songs written as a circle and a heart, one engraved moon, one painted eclipse, and one control. They are all real pictures. No real brand is shown.
